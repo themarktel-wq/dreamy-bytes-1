@@ -13,6 +13,18 @@
     "README.md",
     "cover.png"
    ]
+  },
+  "d20261129-07": {
+   "slug": "repair-shop-daily-profit-sheet",
+   "name": "Repair Shop Daily Profit Sheet",
+   "status": "built",
+   "qa": "pass (1977 formulas, 0 errors, 420 values match independent maths; LibreOffice only)",
+   "price_usd": 24,
+   "files": [
+    "Repair-Shop-Daily-Profit-Sheet.xlsx",
+    "README.md",
+    "cover.png"
+   ]
   }
  }
 }
