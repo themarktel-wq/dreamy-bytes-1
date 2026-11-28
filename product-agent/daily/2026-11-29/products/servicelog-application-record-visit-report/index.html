@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ServiceLog - Application Record and Visit Report Generator</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#166534;--acc2:#dcfce7}
+.doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:10px 0}.doc h2{margin:0;font-size:20px}.doc td,.doc th{font-size:14px}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+.prow{display:grid;gap:6px;grid-template-columns:2fr 2fr 1fr 1fr auto;align-items:end;margin:6px 0}
+@media (max-width:600px){.prow{grid-template-columns:1fr 1fr}}
+.logo{max-height:60px;max-width:220px}
+.sig{display:flex;gap:20px;margin-top:26px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:12px}
+@media print{.doc{border:0;padding:0;margin:0}}
+</style></head><body>
+<header class="top"><h1>ServiceLog</h1><p>Capture every pest control visit once and print a customer-ready service report. You choose which fields are required. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs noprint" id="tabs"><button data-t="visit" class="on">New visit</button><button data-t="history">History &amp; reports</button><button data-t="cust">Customers</button><button data-t="settings">Fields &amp; business</button><button data-t="help">How it works</button></div>
+
+<section id="t-visit">
+ <div class="card noprint"><h2>Record a visit</h2><p class="note" id="sampleNote"></p>
+  <div class="grid"><div><label>Customer / property</label><select id="v_cust"></select></div><div><label>Service date</label><input id="v_date" type="date"></div><div><label>Technician (name / licence no. if you use one)</label><input id="v_tech"></div><div><label>Next service date (optional)</label><input id="v_next" type="date"></div></div>
+  <div class="grid" style="margin-top:8px"><div><label>Target pests</label><input id="v_pests"></div><div><label>Areas treated</label><input id="v_areas"></div></div>
+  <h3>Products applied</h3><div id="prods"></div><div class="row"><button class="btn sec" id="addProd">+ Add product</button></div>
+  <div id="extraBox"></div>
+  <div class="grid" style="margin-top:8px"><div><label>Notes / recommendations for the customer</label><textarea id="v_notes"></textarea></div></div>
+  <div class="row"><button class="btn" id="saveVisit">Save visit</button><span id="v_msg" class="mut"></span></div></div>
+</section>
+
+<section id="t-history" class="hidden">
+ <div class="card noprint"><h2>Search visits</h2><div class="grid"><div><label>Search (customer, address, pest, product, EPA reg. no., technician, notes)</label><input id="h_q"></div></div><div class="row"><button class="btn sec" id="expcsv">Export CSV (all visits)</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec" style="margin:0;cursor:pointer">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label><button class="btn del" id="clearSample">Remove sample data</button></div><div class="tw"><table id="hTbl"></table></div></div>
+ <div class="doc printable hidden" id="report"></div><div class="row noprint hidden" id="reportBtns"><button class="btn" id="print">Print report</button><button class="btn sec" id="closeReport">Close report</button></div>
+</section>
+
+<section id="t-cust" class="hidden"><div class="card"><h2>Add a customer / property</h2><div class="grid"><div><label>Name</label><input id="c_name"></div><div><label>Service address</label><input id="c_addr"></div><div><label>Phone</label><input id="c_phone" type="tel"></div><div><label>Email</label><input id="c_email"></div></div><div class="row"><button class="btn" id="addCust">Add customer</button></div></div>
+ <div class="card"><h2>Customers</h2><div class="tw"><table id="cTbl"></table></div></div></section>
+
+<section id="t-settings" class="hidden">
+ <div class="card"><h2>Business details (printed on reports)</h2><div class="grid"><div><label>Business name</label><input id="s_biz"></div><div><label>Phone / licence number line</label><input id="s_line"></div><div><label>Logo (optional)</label><input id="logoFile" type="file" accept="image/*"></div></div><div class="row"><img id="logoPrev" class="logo hidden" alt="logo"><button class="btn del hidden" id="rmLogo">Remove logo</button></div>
+  <label style="margin-top:8px">Text printed at the bottom of every report (your own terms, safety notes, re-entry instructions)</label><textarea id="s_terms"></textarea></div>
+ <div class="card"><h2>Required fields</h2><div class="note">Pick the fields that must be filled in before a visit can be saved. The starting selection (product name, EPA registration number and quantity) follows commonly described application-record basics, but rules differ by state and country. Set what YOUR regulator requires. This tool does not give compliance advice.</div><div id="reqBox"></div></div>
+ <div class="card"><h2>Extra record fields</h2><div class="note">Add any field your state or customer needs (for example applicator licence no., wind speed, temperature, site conditions).</div><div class="tw"><table id="exTbl"></table></div><div class="row"><button class="btn sec" id="addExtra">+ Add field</button></div></div>
+ <div class="card"><h2>Units</h2><div class="grid"><div><label>Quantity units (comma separated)</label><input id="s_units"></div></div></div>
+</section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How ServiceLog works</h2>
+<p><b>1.</b> Add each customer / property once. <b>2.</b> After each visit fill in the form: date, technician, target pests, areas, and one row per product with its EPA registration number and quantity. <b>3.</b> Save: the app checks your required-fields list and tells you what is missing. <b>4.</b> In History, search by customer, pest, product or EPA number, open a visit and print the customer report.</p>
+<p><b>Your fields, your rules.</b> You decide which fields are required and can add extra fields, because recordkeeping rules differ by state and country.</p>
+<p><b>Honest notes.</b> ServiceLog is a record-keeping aid, not compliance advice. Check your state or national agency's current recordkeeping rules, retention periods and approved formats. Sample customers and product entries are fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+var DEFAULT_S={biz:'',line:'',terms:'Please keep children and pets away from treated areas until dry, or as the product label directs. Contact us with any questions.',logo:'',units:'oz, ml, gal, lb, g, each',
+ required:{date:1,tech:1,pests:0,areas:0,pName:1,pEpa:1,pQty:1,pUnit:0},extras:[]};
+var REQ_LABELS={date:'Service date',tech:'Technician',pests:'Target pests',areas:'Areas treated',pName:'Product name',pEpa:'EPA registration number',pQty:'Quantity',pUnit:'Quantity unit'};
+function str(x){return x==null?'':String(x).trim();}
+function validateVisit(S,v){var m=[],R=S.required||{};
+ if(R.date&&!str(v.date))m.push(REQ_LABELS.date);if(R.tech&&!str(v.tech))m.push(REQ_LABELS.tech);if(R.pests&&!str(v.pests))m.push(REQ_LABELS.pests);if(R.areas&&!str(v.areas))m.push(REQ_LABELS.areas);
+ var prods=(v.products||[]).filter(function(p){return str(p.name)||str(p.epa)||str(p.qty);});
+ if((R.pName||R.pEpa||R.pQty||R.pUnit)&&!prods.length)m.push('At least one product');
+ prods.forEach(function(p,i){var n='Product '+(i+1)+' ';if(R.pName&&!str(p.name))m.push(n+REQ_LABELS.pName);if(R.pEpa&&!str(p.epa))m.push(n+REQ_LABELS.pEpa);if(R.pQty&&!(str(p.qty)&&isFinite(parseFloat(p.qty))&&parseFloat(p.qty)>0))m.push(n+REQ_LABELS.pQty);if(R.pUnit&&!str(p.unit))m.push(n+REQ_LABELS.pUnit);});
+ (S.extras||[]).forEach(function(e){if(e.required&&!str((v.extra||{})[e.id]))m.push(e.name||'Extra field');});
+ return m;}
+function searchVisits(D,q){q=str(q).toLowerCase();var out=[];(D.visits||[]).forEach(function(v){var c=(D.customers||[]).filter(function(x){return x.id===v.cust;})[0]||{};
+ if(!q){out.push(v);return;}var hay=[c.name,c.address,v.tech,v.pests,v.areas,v.notes,v.date].concat((v.products||[]).map(function(p){return [p.name,p.epa].join(' ');})).concat(Object.keys(v.extra||{}).map(function(k){return v.extra[k];})).join(' ').toLowerCase();
+ if(q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;}))out.push(v);});
+ out.sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0);});return out;}
+function csvq(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function visitsCSV(D){var ex=(D.S.extras||[]);var head=['date','customer','address','technician','target_pests','areas_treated','product','epa_reg_no','quantity','unit'].concat(ex.map(function(e){return e.name||'extra';})).concat(['next_service','notes']);var rows=[head];
+ searchVisits(D,'').slice().reverse().forEach(function(v){var c=(D.customers||[]).filter(function(x){return x.id===v.cust;})[0]||{};var ps=(v.products||[]).length?v.products:[{}];
+  ps.forEach(function(p){rows.push([v.date,c.name,c.address,v.tech,v.pests,v.areas,p.name,p.epa,p.qty,p.unit].concat(ex.map(function(e){return (v.extra||{})[e.id]||'';})).concat([v.next||'',v.notes||'']));});});
+ return rows.map(function(r){return r.map(csvq).join(',');}).join('\n');}
+//ENDCORE
+var KEY='servicelog.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){return false;}return true;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function sample(){return {S:JSON.parse(JSON.stringify(DEFAULT_S)),customers:[{id:'c1',sample:1,name:'Alex Rivera (sample)',address:'12 Example Street',phone:'',email:''},{id:'c2',sample:1,name:'Harbor Cafe (sample)',address:'88 Dock Road',phone:'',email:''}],
+ visits:[{id:'v1',sample:1,cust:'c1',date:'2026-05-12',tech:'Sample Tech',pests:'Ants',areas:'Kitchen, perimeter',products:[{name:'Sample product A',epa:'SAMPLE-0000-1',qty:'2',unit:'oz'}],extra:{},next:'2026-08-12',notes:'Sealed entry points near the sink.'},
+ {id:'v2',sample:1,cust:'c2',date:'2026-06-03',tech:'Sample Tech',pests:'Cockroaches, flies',areas:'Kitchen, storage, bins',products:[{name:'Sample gel bait B',epa:'SAMPLE-0000-2',qty:'4',unit:'g'},{name:'Sample monitor C',epa:'SAMPLE-0000-3',qty:'6',unit:'each'}],extra:{},next:'2026-07-03',notes:'Please keep bins closed.'}]};}
+var D=ld()||sample();if(!D.S)D.S=JSON.parse(JSON.stringify(DEFAULT_S));if(!D.S.required)D.S.required=DEFAULT_S.required;if(!D.S.extras)D.S.extras=[];
+var PRODS=[{name:'',epa:'',qty:'',unit:''}],EXTRA={},SHOW=null;
+function units(){return D.S.units.split(',').map(function(u){return u.trim();}).filter(Boolean);}
+function render(){var c=$('v_cust').value;$('v_cust').innerHTML=D.customers.length?D.customers.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.name)+' - '+esc(x.address)+'</option>';}).join(''):'<option value="">Add a customer first</option>';if(c&&D.customers.some(function(x){return x.id===c;}))$('v_cust').value=c;
+ $('sampleNote').textContent=D.customers.some(function(x){return x.sample;})?'Sample customers and entries (fictional, with fake EPA numbers) are loaded so you can see how it works. Remove them in History.':'';
+ renderProds();renderExtraInputs();renderHistory();renderCust();renderSettings();renderReport();}
+function renderProds(){var u=units();$('prods').innerHTML=PRODS.map(function(p,i){return '<div class="prow"><div><label>Product name</label><input data-p="name" data-i="'+i+'" value="'+esc(p.name)+'"></div><div><label>EPA registration no.</label><input data-p="epa" data-i="'+i+'" value="'+esc(p.epa)+'"></div><div><label>Quantity</label><input type="number" min="0" step="any" data-p="qty" data-i="'+i+'" value="'+esc(p.qty)+'"></div><div><label>Unit</label><select data-p="unit" data-i="'+i+'"><option value=""></option>'+u.map(function(x){return '<option'+(p.unit===x?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select></div><button class="btn del" data-rp="'+i+'">x</button></div>';}).join('');}
+function renderExtraInputs(){$('extraBox').innerHTML=D.S.extras.length?'<h3>Additional record fields</h3><div class="grid">'+D.S.extras.map(function(e){return '<div><label>'+esc(e.name)+(e.required?' *':'')+'</label><input data-ex="'+esc(e.id)+'" value="'+esc(EXTRA[e.id]||'')+'"></div>';}).join('')+'</div>':'';}
+function custById(id){return D.customers.filter(function(c){return c.id===id;})[0]||{};}
+function renderHistory(){var list=searchVisits(D,$('h_q').value);$('hTbl').innerHTML='<tr><th>Date</th><th>Customer</th><th>Pests</th><th>Products (EPA no.)</th><th>Tech</th><th></th></tr>'+(list.length?list.map(function(v){return '<tr><td>'+esc(v.date)+'</td><td>'+esc(custById(v.cust).name)+'</td><td>'+esc(v.pests)+'</td><td>'+(v.products||[]).map(function(p){return esc(p.name)+(p.epa?' ('+esc(p.epa)+')':'');}).join('; ')+'</td><td>'+esc(v.tech)+'</td><td><button class="btn sec" data-rep="'+esc(v.id)+'">Report</button> <button class="btn del" data-delv="'+esc(v.id)+'">x</button></td></tr>';}).join(''):'<tr><td colspan="6" class="mut">No visits found.</td></tr>');}
+function renderCust(){$('cTbl').innerHTML='<tr><th>Name</th><th>Address</th><th>Phone</th><th>Visits</th><th></th></tr>'+(D.customers.length?D.customers.map(function(c){return '<tr><td>'+esc(c.name)+'</td><td>'+esc(c.address)+'</td><td>'+esc(c.phone)+'</td><td>'+D.visits.filter(function(v){return v.cust===c.id;}).length+'</td><td><button class="btn del" data-delc="'+esc(c.id)+'">x</button></td></tr>';}).join(''):'<tr><td colspan="5" class="mut">No customers yet.</td></tr>');}
+function renderSettings(){var S=D.S;['biz','line','terms','units'].forEach(function(k){if(document.activeElement!==$('s_'+k))$('s_'+k).value=S[k]||'';});
+ $('reqBox').innerHTML=Object.keys(REQ_LABELS).map(function(k){return '<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" data-req="'+k+'"'+(S.required[k]?' checked':'')+'> '+REQ_LABELS[k]+'</label>';}).join('');
+ $('exTbl').innerHTML='<tr><th>Field name</th><th>Required</th><th></th></tr>'+S.extras.map(function(e,i){return '<tr><td><input data-en="'+i+'" value="'+esc(e.name)+'" style="min-width:200px"></td><td><input type="checkbox" data-er="'+i+'"'+(e.required?' checked':'')+'></td><td><button class="btn del" data-rex="'+i+'">x</button></td></tr>';}).join('');
+ $('logoPrev').classList.toggle('hidden',!S.logo);$('rmLogo').classList.toggle('hidden',!S.logo);if(S.logo)$('logoPrev').src=S.logo;}
+function renderReport(){var v=SHOW&&D.visits.filter(function(x){return x.id===SHOW;})[0];var el=$('report');if(!v){el.classList.add('hidden');$('reportBtns').classList.add('hidden');return;}el.classList.remove('hidden');$('reportBtns').classList.remove('hidden');var c=custById(v.cust),S=D.S;
+ el.innerHTML=(S.logo?'<img class="logo" src="'+S.logo+'" alt="">':'')+'<h2>'+esc(S.biz||'Service report')+'</h2><p class="mut">'+esc(S.line)+'</p><h3>Service report</h3><table><tr><td><b>Customer</b></td><td>'+esc(c.name)+'</td><td><b>Date</b></td><td>'+esc(v.date)+'</td></tr><tr><td><b>Address</b></td><td>'+esc(c.address)+'</td><td><b>Technician</b></td><td>'+esc(v.tech)+'</td></tr><tr><td><b>Target pests</b></td><td>'+esc(v.pests)+'</td><td><b>Areas treated</b></td><td>'+esc(v.areas)+'</td></tr></table>'
+ +'<h3>Products applied</h3><table><tr><th>Product</th><th>EPA reg. no.</th><th class="num">Quantity</th></tr>'+((v.products||[]).length?v.products.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.epa)+'</td><td class="num">'+esc(p.qty)+' '+esc(p.unit)+'</td></tr>';}).join(''):'<tr><td colspan="3" class="mut">None recorded</td></tr>')+'</table>'
+ +(S.extras.length?'<h3>Additional record</h3><table>'+S.extras.map(function(e){return '<tr><td>'+esc(e.name)+'</td><td>'+esc((v.extra||{})[e.id]||'')+'</td></tr>';}).join('')+'</table>':'')
+ +(v.notes?'<h3>Notes</h3><p>'+esc(v.notes)+'</p>':'')+(v.next?'<p><b>Next service:</b> '+esc(v.next)+'</p>':'')+(S.terms?'<p class="mut">'+esc(S.terms)+'</p>':'')+'<div class="sig"><div>Technician signature</div><div>Customer signature (optional)</div></div>';}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.p){PRODS[+d.i][d.p]=t.value;return;}if(d.ex){EXTRA[d.ex]=t.value;return;}
+ if(d.en!==undefined){D.S.extras[+d.en].name=t.value;sv();renderExtraInputs();return;}
+ if(t.id==='h_q'){renderHistory();return;}
+ if(t.id&&t.id.indexOf('s_')===0){D.S[t.id.slice(2)]=t.value;sv();if(t.id==='s_units')renderProds();renderReport();}});
+document.addEventListener('change',function(e){var t=e.target,d=t.dataset;if(d.p){PRODS[+d.i][d.p]=t.value;}if(d.req){D.S.required[d.req]=t.checked?1:0;sv();}if(d.er!==undefined){D.S.extras[+d.er].required=t.checked;sv();renderExtraInputs();}});
+$('logoFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var s=Math.min(1,300/img.width),cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);D.S.logo=cv.toDataURL('image/png');sv();render();};img.src=r.result;};r.readAsDataURL(f);});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t){['visit','history','cust','settings','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});if(d.t==='history')renderHistory();return;}
+ if(d.rp!==undefined){PRODS.splice(+d.rp,1);if(!PRODS.length)PRODS.push({name:'',epa:'',qty:'',unit:''});renderProds();return;}
+ if(d.rep){SHOW=d.rep;renderReport();$('report').scrollIntoView();return;}
+ if(d.delv){if(confirm('Delete this visit?')){D.visits=D.visits.filter(function(v){return v.id!==d.delv;});if(SHOW===d.delv)SHOW=null;sv();render();}return;}
+ if(d.delc){if(confirm('Delete this customer and all their visits?')){D.customers=D.customers.filter(function(c){return c.id!==d.delc;});D.visits=D.visits.filter(function(v){return v.cust!==d.delc;});sv();render();}return;}
+ if(d.rex!==undefined){D.S.extras.splice(+d.rex,1);sv();render();return;}
+ if(t.id==='addProd'){PRODS.push({name:'',epa:'',qty:'',unit:''});renderProds();return;}
+ if(t.id==='addExtra'){D.S.extras.push({id:uid(),name:'New field',required:false});sv();render();return;}
+ if(t.id==='rmLogo'){D.S.logo='';sv();render();return;}
+ if(t.id==='closeReport'){SHOW=null;renderReport();return;}
+ if(t.id==='print'){window.print();return;}
+ if(t.id==='addCust'){var n=$('c_name').value.trim();if(!n){alert('Enter a name.');return;}D.customers.push({id:uid(),name:n,address:$('c_addr').value,phone:$('c_phone').value,email:$('c_email').value});['c_name','c_addr','c_phone','c_email'].forEach(function(i){$(i).value='';});sv();render();return;}
+ if(t.id==='saveVisit'){if(!$('v_cust').value){alert('Add and select a customer first.');return;}var v={id:uid(),cust:$('v_cust').value,date:$('v_date').value,tech:$('v_tech').value,pests:$('v_pests').value,areas:$('v_areas').value,products:PRODS.filter(function(p){return p.name||p.epa||p.qty;}).map(function(p){return {name:p.name,epa:p.epa,qty:p.qty,unit:p.unit};}),extra:JSON.parse(JSON.stringify(EXTRA)),next:$('v_next').value,notes:$('v_notes').value};
+  var miss=validateVisit(D.S,v);if(miss.length){$('v_msg').textContent='Not saved. Missing: '+miss.join(', ');$('v_msg').style.color='var(--bad)';return;}
+  D.visits.push(v);sv();PRODS=[{name:'',epa:'',qty:'',unit:''}];EXTRA={};['v_pests','v_areas','v_notes','v_next'].forEach(function(i){$(i).value='';});$('v_msg').textContent='Saved.';$('v_msg').style.color='var(--ok)';render();return;}
+ if(t.id==='clearSample'){var ids=D.customers.filter(function(c){return c.sample;}).map(function(c){return c.id;});D.customers=D.customers.filter(function(c){return !c.sample;});D.visits=D.visits.filter(function(v){return !v.sample&&ids.indexOf(v.cust)<0;});SHOW=null;sv();render();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?visitsCSV(D):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'servicelog-visits.csv':'servicelog-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.S&&x.customers&&x.visits){D=x;SHOW=null;sv();render();}else alert('This file is not a ServiceLog backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+$('v_date').value=todayStr();render();
+</script></body></html>
