@@ -14,3 +14,6 @@ Date: 2026-11-27. Everything under Tested was actually run. NOT run on live Twil
 - No market testing. The only demand evidence is vendor-sourced (Low).
 
 Result: PASS for simulated and logic tests; live behaviour unverified (stated in README).
+
+## Update 2026-11-29: duplicate-read fix
+While building a later product the same pattern was reviewed and a real n8n behaviour was found that the original simulator run could not show: a node runs once for every input item. In workflows 1 and 3 the second sheet read (**Read replies**) came right after the first sheet read (**Read leads**), so on a real n8n it would have run once per lead row and returned the replies several times over, which would inflate the weekly reply counts. **Read replies** now has "Execute Once" turned on in workflows 1 and 3. The simulator copy in `qa/` was updated to honour that setting; the three workflows still pass the simulator (3 of 3) and the 54 logic tests still pass (they test the Code-node scripts directly, which were not changed). The setting follows n8n's documented behaviour and was not verified on a live n8n.

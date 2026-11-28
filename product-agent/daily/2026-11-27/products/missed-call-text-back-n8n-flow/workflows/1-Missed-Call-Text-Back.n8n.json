@@ -237,7 +237,8 @@
      "name": "Google Sheets account"
     }
    },
-   "alwaysOutputData": true
+   "alwaysOutputData": true,
+   "executeOnce": true
   },
   {
    "parameters": {

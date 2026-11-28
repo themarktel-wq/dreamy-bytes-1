@@ -11,7 +11,7 @@ for(const T of tests){
  const mkCtx=(item,node)=>{const $itemIndex=Math.max(0,(node._in||[]).indexOf(item));const $=n=>{const o=out[n]||[];return{first:()=>o[0],last:()=>o[o.length-1],all:()=>o,item:o[0]}};return{$itemIndex,$json:item?item.json:{},$,$input:{first:()=>(node._in||[])[0],all:()=>node._in||[],item:(node._in||[])[0]},$now:new Date(),$today:new Date(),JSON,Math,Date,Object,Array,String,Number,Set,Map,RegExp,parseFloat,parseInt,isNaN,encodeURIComponent,decodeURIComponent}};
  const ev=(s,ctx,tag)=>{if(typeof s!=='string'||s[0]!=='=')return s;s=s.slice(1);const m=s.match(/^\s*\{\{([\s\S]*)\}\}\s*$/);try{if(m&&!/\}\}[\s\S]*\{\{/.test(s))return vm.runInNewContext('('+m[1]+')',ctx);return s.replace(/\{\{([\s\S]*?)\}\}/g,(_,e)=>{const r=vm.runInNewContext('('+e+')',ctx);return typeof r==='object'?JSON.stringify(r):r})}catch(e){E(tag+': expression error '+e.message+' in '+s.slice(0,80));return''}};
  const evDeep=(o,ctx,tag)=>{if(Array.isArray(o))return o.map(x=>evDeep(x,ctx,tag));if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=evDeep(o[k],ctx,tag);return r}return ev(o,ctx,tag)};
- const run=(name,items)=>{const n=by[name];if(!n)return;ran.push(name);n._in=items;let res=[],branches=null;const tag=name;
+ const run=(name,items)=>{const n=by[name];if(!n)return;ran.push(name);n._in=items;if(n.executeOnce&&items.length>1)items=items.slice(0,1);let res=[],branches=null;const tag=name;
   try{switch(n.type){
    case 'n8n-nodes-base.webhook':res=[{json:{headers:{},params:{},query:{},body:T.sample}}];break;
    case 'n8n-nodes-base.scheduleTrigger':res=[{json:{timestamp:new Date().toISOString()}}];break;
