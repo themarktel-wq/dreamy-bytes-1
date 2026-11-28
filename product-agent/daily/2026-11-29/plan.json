@@ -1,0 +1,401 @@
+{
+ "date": "2026-11-29",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "pest-control",
+  "repair-shops",
+  "travel-advisors"
+ ],
+ "total": 10,
+ "software_count": 7,
+ "software_share": 0.7,
+ "products": [
+  {
+   "id": "d20261129-01",
+   "niche": "pest-control",
+   "name": "ServiceLog: Application Record and Visit Report Generator",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 35,
+   "unique_concept": "Fill-in form that captures each pest control visit (areas treated, product name, EPA registration number, quantity, technician) and prints a customer-ready service report; record fields are editable because state rules differ.",
+   "persona": "Solo/2-tech pest control operator",
+   "pain_points": "Paper tickets get lost; records asked for later",
+   "pitch_points": "Searchable visit history; consistent reports; no per-customer-count software fee",
+   "features": [
+    "Customer and property list",
+    "Visit form: date, tech, target pests, areas, product, EPA reg no., quantity/unit, notes",
+    "Printable customer service report (logo upload)",
+    "Customer history search, export CSV",
+    "Configurable required-fields list per state (user-defined, no built-in legal claims)",
+    "localStorage"
+   ],
+   "build_spec": "Single-file HTML; fields per P4 as defaults; README: not compliance advice; check your state agency's recordkeeping rules. Unit tests for storage/export + phone width.",
+   "evidence_refs": [
+    "P4",
+    "P3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "Jobber",
+     "GorillaDesk",
+     "FieldRoutes record template (free PDF)"
+    ]
+   },
+   "score_out_of_40": 25,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261129-02",
+   "niche": "pest-control",
+   "name": "Recurring Plan Pricer: Pest Service Plan Calculator",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 29,
+   "unique_concept": "Calculator that prices a recurring service plan from per-visit cost (labor, materials, drive time) plus an allowance for callbacks that you set, and shows plan margin per year.",
+   "persona": "Small pest company owner",
+   "pain_points": "Recurring plans priced by gut",
+   "pitch_points": "Know yearly margin per plan; test callback allowance",
+   "features": [
+    "Cost settings (labor, vehicle, overhead, materials per visit)",
+    "Plan builder: visits per year, callback allowance %, initial service fee",
+    "Price per visit/year at target margin",
+    "Plan comparison table (quarterly/bi-monthly/monthly)",
+    "Printable price sheet, localStorage"
+   ],
+   "build_spec": "Single-file HTML. visit_cost = (service_min + drive_min)/60 x (labor+vehicle+overhead) + materials; annual_cost = visits x visit_cost x (1+callback%); price = annual_cost/(1-margin). Callback % is user-entered (no benchmark claimed). Unit tests.",
+   "evidence_refs": [
+    "P1",
+    "P2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "Jobber",
+     "GorillaDesk",
+     "FieldRoutes"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "No retention/callback data found; callback allowance purely user-set"
+  },
+  {
+   "id": "d20261129-03",
+   "niche": "pest-control",
+   "name": "Pest Business Cost and Margin Sheet",
+   "type": "xlsx",
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 24,
+   "unique_concept": "Spreadsheet that totals chemicals, vehicles, licences, insurance and labour into cost per service and profit per technician-day.",
+   "persona": "Small pest company owner",
+   "pain_points": "Unknown profit per tech day",
+   "pitch_points": "See margin per service type and per tech day",
+   "features": [
+    "Cost inputs (licences, insurance, vehicles, chemicals)",
+    "Service types with price, minutes, materials",
+    "Profit per service and per tech-day",
+    "Break-even customers per route",
+    "Annual summary"
+   ],
+   "build_spec": "tools/sheets openpyxl + recalc; expected-value tests.",
+   "evidence_refs": [
+    "P2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "generic Etsy small-biz sheets",
+     "Bench bookkeeping pages",
+     "Jobber reports"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261129-04",
+   "niche": "repair-shops",
+   "name": "RepairTicket: Intake, Approval and Pickup Tracker",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 35,
+   "unique_concept": "Counter app that records device, pre-existing damage checklist, quoted price and the time/method the customer approved it, then runs a pickup countdown using the shop's own abandoned-device rule.",
+   "persona": "Phone/laptop repair counter owner",
+   "pain_points": "Disputes about damage and approvals; uncollected devices",
+   "pitch_points": "Clear record of what the customer approved; uncollected-device list; no $59-149/mo system",
+   "features": [
+    "Ticket form (customer, device, serial, passcode-yes/no flag, issue, accessories)",
+    "Pre-existing damage checklist with notes",
+    "Estimate and approval record (who/when/how)",
+    "Status board (diagnosing, waiting parts, ready, collected)",
+    "Pickup countdown and abandoned list from user-set days/fees",
+    "Printable intake slip with shop terms text box (user-supplied)",
+    "CSV export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. days_waiting = today - ready_date; storage_fee = max(0, days - free_days) x daily_fee (user-set, example from R3). No legal text built in: README says terms must be reviewed locally. Unit tests + phone width.",
+   "evidence_refs": [
+    "R3",
+    "R2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "RepairShopr",
+     "RepairDesk",
+     "RepairFlow"
+    ]
+   },
+   "score_out_of_40": 26,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261129-05",
+   "niche": "repair-shops",
+   "name": "Repair Price and Margin Calculator",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "unique_concept": "Prices each repair from parts cost, labour minutes, diagnostic fee and a warranty reserve you set, and shows margin after a return rate you enter.",
+   "persona": "Repair counter owner / small shop",
+   "pain_points": "Unsure what margin is left after returns and warranty",
+   "pitch_points": "Price by cost; warranty reserve visible; quote sheet",
+   "features": [
+    "Repair catalogue (device model, repair type, parts cost, labour minutes)",
+    "Pricing: cost/(1 - margin), rounding rule, diagnostic fee",
+    "Warranty reserve % and return rate (user-set)",
+    "Margin after returns",
+    "Price list print, CSV import/export"
+   ],
+   "build_spec": "Single-file HTML. repair_cost = parts + labour_min/60 x rate + warranty_reserve%; price = cost/(1-margin). No markup benchmarks used (none found). Unit tests.",
+   "evidence_refs": [
+    "R3",
+    "R2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "RepairDesk",
+     "RepairShopr",
+     "spreadsheets"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Parts-markup benchmark data not found; method only"
+  },
+  {
+   "id": "d20261129-06",
+   "niche": "repair-shops",
+   "name": "Pickup Nudge: Uncollected Device Reminder n8n Flow",
+   "type": "n8n",
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 45,
+   "unique_concept": "n8n workflow that texts/emails customers about ready or uncollected devices at the days you define, applies your storage-fee wording and flags tickets reaching your abandoned-device date.",
+   "persona": "Repair shop owner",
+   "pain_points": "Devices sit on the shelf; no follow-up routine",
+   "pitch_points": "Fewer uncollected devices; documented contact attempts",
+   "features": [
+    "Tickets sheet (customer, contact, device, ready date, status)",
+    "Reminder schedule (day 1, 3, 7, 14... user-set)",
+    "Final-notice template with your abandoned rule",
+    "Contact attempts logged to sheet",
+    "Owner digest of items near abandoned date",
+    "Credentials placeholders"
+   ],
+   "build_spec": "tools/n8n workflow JSON validated by sim.js; QA states not run live; README: abandoned-property and disposal rules vary by state/country, no legal advice.",
+   "evidence_refs": [
+    "R3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "RepairShopr notifications",
+     "RepairDesk",
+     "manual texts"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261129-07",
+   "niche": "repair-shops",
+   "name": "Repair Shop Daily Profit Sheet",
+   "type": "xlsx",
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 24,
+   "unique_concept": "Spreadsheet logging each repair's price, parts and labour to show daily profit, return rate and best/worst repair types.",
+   "persona": "Repair counter owner",
+   "pain_points": "Unknown margin per repair type",
+   "pitch_points": "See which repairs pay",
+   "features": [
+    "Tickets log (type, price, parts, minutes, returned yes/no)",
+    "Margin and profit per ticket",
+    "Return rate by repair type",
+    "Daily/weekly summary",
+    "Best/worst repair types"
+   ],
+   "build_spec": "tools/sheets openpyxl + recalc; expected-value tests.",
+   "evidence_refs": [
+    "R1",
+    "R2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "generic Etsy sheets",
+     "RepairDesk reports",
+     "RepairShopr reports"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261129-08",
+   "niche": "travel-advisors",
+   "name": "CommissionTrail: Travel Commission Tracker",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 35,
+   "unique_concept": "Tracks every booking's expected commission, expected pay window and status (booked, travelled, invoiced, paid, short-paid, disputed) with an ageing report and a ready-to-send supplier follow-up message.",
+   "persona": "Home-based independent advisor",
+   "pain_points": "Commissions arrive months later; unpaid or short-paid; spreadsheets break",
+   "pitch_points": "See what is owed and how old; chase with the right details; no host-agency fee",
+   "features": [
+    "Bookings (client, supplier, confirmation no., travel dates, booking value, expected commission % and amount)",
+    "Status workflow and expected payment date (user-set per supplier)",
+    "Ageing report: owed, overdue, short-paid",
+    "Follow-up message templates with booking details",
+    "Monthly commission summary, CSV export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. expected = base x pct (user-entered, fees/taxes excluded flag); overdue = today > expected_pay_date and status != paid; short_paid = expected - received. No assumed commission rates. Unit tests + phone width.",
+   "evidence_refs": [
+    "T2",
+    "T3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "Travefy",
+     "TravelJoy",
+     "Fora commission tracking (host-based)"
+    ]
+   },
+   "score_out_of_40": 27,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261129-09",
+   "niche": "travel-advisors",
+   "name": "Trip Planning Fee and Hourly Rate Sheet",
+   "type": "xlsx",
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 24,
+   "unique_concept": "Spreadsheet that works out hours spent per trip (research, itinerary, admin, commission chasing) against planning fees and commissions to show true hourly income and the planning fee needed.",
+   "persona": "Home-based independent advisor",
+   "pain_points": "Unpaid planning hours",
+   "pitch_points": "See true hourly rate; set planning fees",
+   "features": [
+    "Trips with hours by phase and commission received",
+    "Planning fee charged",
+    "True hourly income per trip and average",
+    "Fee needed for target hourly",
+    "Commission-chasing hours impact (user-entered)"
+   ],
+   "build_spec": "tools/sheets openpyxl + recalc; expected-value tests. Earnings figures (T4) not used as benchmarks.",
+   "evidence_refs": [
+    "T2",
+    "T4"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "generic Etsy sheets",
+     "TravelJoy",
+     "Travefy"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Evidence for willingness to pay Low-Med"
+  },
+  {
+   "id": "d20261129-10",
+   "niche": "travel-advisors",
+   "name": "Commission Chaser n8n Flow",
+   "type": "n8n",
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 45,
+   "unique_concept": "n8n workflow that scans a commission Sheet daily and drafts supplier follow-up emails for overdue or short-paid items, logging each attempt.",
+   "persona": "Home-based independent advisor / small agency",
+   "pain_points": "Hours lost chasing commissions",
+   "pitch_points": "Weekly overdue follow-ups drafted; log of attempts",
+   "features": [
+    "Commissions sheet (same columns as CommissionTrail CSV)",
+    "Daily check of overdue/short-paid rows",
+    "Draft email with booking details (Gmail draft, not auto-send)",
+    "Attempt log and next follow-up date",
+    "Weekly digest"
+   ],
+   "build_spec": "tools/n8n workflow JSON validated by sim.js; creates drafts only; QA states not run live (Gmail/Sheets).",
+   "evidence_refs": [
+    "T2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (78 entries) and daily 2026-11-24..28 products; no duplicate",
+    "competitors": [
+     "Fora/Sion style tracking (host/vendor)",
+     "Travefy",
+     "manual"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Companion to product 08; evidence is vendor-heavy"
+  }
+ ],
+ "stage_counts": {
+  "build1": 4,
+  "build2": 3,
+  "build3": 3
+ },
+ "stage_software": {
+  "build1": 3,
+  "build2": 2,
+  "build3": 2
+ },
+ "dropped_below_gate": [
+  {
+   "name": "Repair Terms and Warranty Pack (docx)",
+   "score": 23,
+   "reason": "free Jotform/POS templates exist"
+  },
+  {
+   "name": "Pest Callback Policy + Service Agreement Pack",
+   "score": 22,
+   "reason": "no callback/retreat evidence"
+  },
+  {
+   "name": "Travel Deposit and Final Payment Deadline Tracker",
+   "score": 21,
+   "reason": "no evidence found"
+  }
+ ],
+ "stage_note": "Only 10 products pass the 24/40 gate (3/4/3 per niche); stages hold 4/3/3, below the 4-5 target, rather than padding with weak ideas.",
+ "blocked_or_missing": [
+  "Reddit/Facebook group threads not returned by WebSearch",
+  "Meta Ad Library not reachable",
+  "No direct WebFetch tool: research used search-result summaries only",
+  "IBISWorld/NPMA/ASTA reports not read in full",
+  "No pest-control retention/callback data; no repair parts-markup data; no travel commission-rate or host-split data",
+  "Counts/revenue conflict across IBISWorld, NPMA and ASTA sources"
+ ]
+}
