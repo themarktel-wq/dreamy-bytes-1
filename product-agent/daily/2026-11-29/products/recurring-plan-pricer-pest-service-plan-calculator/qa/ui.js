@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const errs = []; const res = {};
+  const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+  p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.goto('file://' + process.cwd() + '/index.html');
+  res.stats = (await p.locator('#costStats').innerText()).replace(/\n/g, ' | ');
+  res.plans = (await p.locator('#plans tr').allInnerTexts()).map(s => s.replace(/\s+/g, ' ')).slice(0, 3);
+  res.overflow = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  res.sens = (await p.locator('#sens tr').allInnerTexts()).map(s => s.replace(/\s+/g, ' '));
+  await p.fill('input[data-i="0"][data-f="today"]', '250'); res.today = (await p.locator('#pr0').innerText()).replace(/\s+/g, ' ');
+  await p.fill('#callbackPct', '0'); await p.fill('#roundStep', '0'); res.noRound = (await p.locator('#pr0').innerText()).replace(/\s+/g, ' ').slice(0, 60);
+  await p.fill('input[data-i="3"][data-f="name"]', 'Custom'); await p.fill('input[data-i="3"][data-f="visits"]', '2'); res.custom = (await p.locator('#pr3').innerText()).replace(/\s+/g, ' ').slice(0, 60);
+  await p.fill('#labor', ''); res.blank = (await p.locator('#plans').innerText()).includes('NaN');
+  await p.fill('#labor', '25'); await p.fill('#company', 'Test Pest Co'); res.sheet = (await p.locator('#sheet').innerText()).replace(/\s+/g, ' ').slice(0, 120);
+  await p.emulateMedia({ media: 'print' }); res.printSheetVisible = await p.locator('#sheet').isVisible(); res.printCostsHidden = !(await p.locator('#costStats').isVisible()); res.sheetHasCostWords = /margin|cost|profit/i.test(await p.locator('#sheet').innerText()); await p.emulateMedia({ media: 'screen' });
+  await p.reload(); res.persist = await p.inputValue('#company');
+  await p.screenshot({ path: 'shot-phone.png' });
+  const d = await b.newPage({ viewport: { width: 1200, height: 1000 } }); await d.goto('file://' + process.cwd() + '/index.html'); await d.screenshot({ path: 'shot-desktop.png', clip: { x: 0, y: 290, width: 1200, height: 560 } });
+  console.log(JSON.stringify(res, null, 1), 'ERRORS', JSON.stringify(errs)); await b.close();
+})();

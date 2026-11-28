@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recurring Plan Pricer</title>
+<style>
+:root{--bg:#f3f6f1;--card:#fff;--ink:#222a33;--mut:#6b7280;--acc:#3f6b3a;--line:#dfe6dc;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--acc);color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{max-width:1080px;margin:0 auto;padding:10px 12px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}h2{font-size:16px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.row>label{flex:1 1 140px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+input,select,button{font:inherit}input,select{border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:#fff;color:var(--ink);width:100%}button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}button.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:right;font-size:13px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;color:var(--mut)}th:first-child,td:first-child{text-align:left}td input{padding:5px 6px;font-size:13px;text-align:right}td:first-child input{text-align:left}.neg{color:var(--red)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#eef4ec;border-radius:8px;padding:8px 12px;font-size:13px;flex:1 1 130px}.stat b{font-size:19px;display:block}
+.note{font-size:12px;color:var(--mut)}.banner{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:8px 10px;font-size:13px;margin:10px 0}
+.sheet{display:none}.sheet h2{font-size:20px}.sheet table{min-width:0}
+@media(max-width:640px){.row>label{flex:1 1 45%}}@media print{body{background:#fff}header,main>*:not(.sheet){display:none!important}.sheet{display:block}main{padding:0}}
+</style></head><body>
+<header><h1>Recurring Plan Pricer</h1><p>Price a recurring pest-control service plan from your own costs, a callback allowance you set and a target margin. Runs in your browser; nothing is sent anywhere.</p></header>
+<main>
+<div class="banner">The starting numbers are <b>examples</b>. The callback allowance is purely your own estimate: this tool does not claim any typical callback rate. Check it against your own records.</div>
+<section class="card"><h2>1. Your costs</h2><div class="row">
+<label>Technician labor per hour (loaded)<input id="labor" type="number" min="0" step="0.5"></label><label>Vehicle cost per hour<input id="vehicle" type="number" min="0" step="0.5"></label><label>Overhead per hour<input id="overhead" type="number" min="0" step="0.5"></label>
+<label>Service minutes per visit<input id="serviceMin" type="number" min="0" step="5"></label><label>Drive minutes per visit<input id="driveMin" type="number" min="0" step="5"></label><label>Materials per visit<input id="materials" type="number" min="0" step="0.5"></label></div>
+<div class="row" style="margin-top:8px"><label>Initial service minutes<input id="initMin" type="number" min="0" step="5"></label><label>Initial service materials<input id="initMaterials" type="number" min="0" step="0.5"></label><label>Initial service fee you charge<input id="initialFee" type="number" min="0" step="1"></label>
+<label>Callback allowance % (your estimate)<input id="callbackPct" type="number" min="0" step="1"></label><label>Target margin %<input id="margin" type="number" min="0" max="95" step="1"></label><label>Round price per visit up to nearest<input id="roundStep" type="number" min="0" step="1"></label></div>
+<p class="note">Visit cost = (service + drive minutes) / 60 x (labor + vehicle + overhead per hour) + materials. Annual cost = visits x visit cost x (1 + callback allowance). Price = annual cost / (1 - target margin). Callbacks are return visits at no charge; the allowance spreads their cost across the plan.</p>
+<div class="stats" id="costStats"></div></section>
+<section class="card"><h2>2. Plan comparison</h2><div class="tw"><table><thead><tr><th>Plan</th><th>Visits per year</th><th>Annual cost</th><th>Price per visit</th><th>Annual price</th><th>Profit per year</th><th>Margin</th><th>First-year profit (with initial fee)</th><th>Price you charge today (per year)</th><th>Margin at today's price</th><th>Callback % that breaks even</th></tr></thead><tbody id="plans"></tbody></table></div>
+<p class="note">"Price you charge today" is optional: enter it to see the margin you earn now and how many callbacks the plan could absorb before it loses money.</p></section>
+<section class="card"><h2>3. Callback allowance test</h2><div class="row"><label>Plan<select id="sensPlan"></select></label></div><div class="tw" style="margin-top:8px"><table style="min-width:520px"><thead><tr><th>If callbacks add</th><th>Annual cost</th><th>Profit at the price above</th><th>Margin</th></tr></thead><tbody id="sens"></tbody></table></div>
+<p class="note">Uses the plan's calculated annual price (or the price you charge today if you entered one). Shows what happens if callbacks turn out higher or lower than your allowance.</p></section>
+<section class="card"><h2>4. Price sheet</h2><div class="row"><label>Your company name<input id="company" type="text"></label></div><p class="note">Prints a customer-facing sheet with prices only (no costs or margins).</p><div class="row"><button id="print">Print price sheet</button></div></section>
+<section class="sheet card" id="sheet"></section>
+</main>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+function num(v, d) { var n = Number(v); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+// s: {labor, vehicle, overhead (all per hour), serviceMin, driveMin, materials, initMin, initMaterials, margin (0-0.95 as %), callbackPct, roundStep}
+function hourlyCost(s) { return Math.max(0, num(s.labor)) + Math.max(0, num(s.vehicle)) + Math.max(0, num(s.overhead)); }
+function visitCost(s) { return (Math.max(0, num(s.serviceMin)) + Math.max(0, num(s.driveMin))) / 60 * hourlyCost(s) + Math.max(0, num(s.materials)); }
+function initialCost(s) { return (Math.max(0, num(s.initMin)) + Math.max(0, num(s.driveMin))) / 60 * hourlyCost(s) + Math.max(0, num(s.initMaterials)); }
+function marginFrac(s) { return Math.min(95, Math.max(0, num(s.margin))) / 100; }
+function annualCost(visits, s, callbackPct) { var cb = callbackPct === undefined ? s.callbackPct : callbackPct; return Math.max(0, num(visits)) * visitCost(s) * (1 + Math.max(0, num(cb)) / 100); }
+function priceFor(cost, marginF) { return marginF >= 1 ? null : cost / (1 - marginF); }
+function roundUp(x, step) { step = num(step); if (!(step > 0)) return x; return Math.ceil(x / step - 1e-9) * step; }
+function plan(visits, s) {
+  var v = Math.max(0, Math.floor(num(visits))), cost = annualCost(v, s), mf = marginFrac(s), raw = v > 0 ? priceFor(cost, mf) : null;
+  if (raw === null) return { visits: v, annualCost: cost, perVisitRaw: null, perVisit: null, annualPrice: null, margin: null, profit: null };
+  var pvRaw = raw / v, pv = roundUp(pvRaw, s.roundStep), annual = pv * v;
+  return { visits: v, annualCost: cost, perVisitRaw: pvRaw, perVisit: pv, annualPrice: annual, profit: annual - cost, margin: annual > 0 ? (annual - cost) / annual : null };
+}
+// margin at a price you already charge
+function marginAt(annualPrice, visits, s, callbackPct) { var p = num(annualPrice), c = annualCost(visits, s, callbackPct); return p > 0 ? { profit: p - c, margin: (p - c) / p } : null; }
+function breakEvenCallback(annualPrice, visits, s) { var base = annualCost(visits, s, 0); return base > 0 ? (num(annualPrice) / base - 1) * 100 : null; }
+function sensitivity(visits, s, annualPrice, levels) { return levels.map(function (cb) { var c = annualCost(visits, s, cb), p = num(annualPrice); return { callbackPct: cb, cost: c, profit: p - c, margin: p > 0 ? (p - c) / p : null }; }); }
+function firstYear(visits, s, initialFee) { var p = plan(visits, s); if (p.annualPrice === null) return null; var rev = p.annualPrice + Math.max(0, num(initialFee)), cost = p.annualCost + initialCost(s); return { revenue: rev, cost: cost, profit: rev - cost, margin: rev > 0 ? (rev - cost) / rev : null }; }
+if (false && typeof module !== 'undefined') module.exports = { num: num, hourlyCost: hourlyCost, visitCost: visitCost, initialCost: initialCost, annualCost: annualCost, priceFor: priceFor, roundUp: roundUp, plan: plan, marginAt: marginAt, breakEvenCallback: breakEvenCallback, sensitivity: sensitivity, firstYear: firstYear };
+
+(function(){
+var KEY='rpp.v1',$=function(i){return document.getElementById(i)},S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||!S.s)S={s:{labor:25,vehicle:8,overhead:12,serviceMin:30,driveMin:20,materials:6,initMin:60,initMaterials:15,margin:35,callbackPct:10,roundStep:1},initialFee:99,company:'',sel:0,plans:[{name:'Quarterly',visits:4,today:''},{name:'Bi-monthly',visits:6,today:''},{name:'Monthly',visits:12,today:''},{name:'',visits:'',today:''}]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function m(x){return x===null||x===undefined?'n/a':(x<0?'-':'')+Math.abs(x).toFixed(2)}function pc(x){return x===null||x===undefined?'n/a':(x*100).toFixed(1)+'%'}
+var IDS=['labor','vehicle','overhead','serviceMin','driveMin','materials','initMin','initMaterials','margin','callbackPct','roundStep'];
+function render(rebuild){
+ IDS.forEach(function(k){if(document.activeElement!==$(k))$(k).value=S.s[k]});if(document.activeElement!==$('initialFee'))$('initialFee').value=S.initialFee;if(document.activeElement!==$('company'))$('company').value=S.company;
+ $('costStats').innerHTML='<div class="stat"><b>'+m(hourlyCost(S.s))+'</b>cost per hour</div><div class="stat"><b>'+m(visitCost(S.s))+'</b>cost per visit</div><div class="stat"><b>'+m(initialCost(S.s))+'</b>cost of initial service</div>';
+ if(rebuild)$('plans').innerHTML=S.plans.map(function(p,i){return '<tr id="pr'+i+'"><td><input data-i="'+i+'" data-f="name" value="'+esc(p.name)+'"></td><td><input type="number" min="0" step="1" data-i="'+i+'" data-f="visits" value="'+esc(p.visits)+'" style="width:70px"></td><td data-c="cost"></td><td data-c="pv"></td><td data-c="ap"></td><td data-c="pr"></td><td data-c="mg"></td><td data-c="fy"></td><td><input type="number" min="0" step="1" data-i="'+i+'" data-f="today" value="'+esc(p.today)+'" style="width:90px"></td><td data-c="tm"></td><td data-c="be"></td></tr>'}).join('');
+ var sheetRows='';
+ S.plans.forEach(function(p,i){var row=$('pr'+i);if(!row)return;var set=function(c,t,cls){var el=row.querySelector('[data-c='+c+']');el.textContent=t;el.className=cls||''};
+  if(p.name===''||!(Number(p.visits)>0)){['cost','pv','ap','pr','mg','fy','tm','be'].forEach(function(c){set(c,'')});return}
+  var pl=plan(p.visits,S.s),fy=firstYear(p.visits,S.s,S.initialFee),t=marginAt(p.today,p.visits,S.s),be=breakEvenCallback(p.today,p.visits,S.s);
+  set('cost',m(pl.annualCost));set('pv',m(pl.perVisit));set('ap',m(pl.annualPrice));set('pr',m(pl.profit),pl.profit<0?'neg':'');set('mg',pc(pl.margin));set('fy',fy?m(fy.profit):'n/a');
+  set('tm',t?pc(t.margin):'',t&&t.margin<0?'neg':'');set('be',be===null||!(Number(p.today)>0)?'':be.toFixed(0)+'%',be!==null&&be<0?'neg':'');
+  if(pl.annualPrice!==null)sheetRows+='<tr><td>'+esc(p.name)+'</td><td>'+pl.visits+' visits per year</td><td>'+m(pl.perVisit)+' per visit</td><td>'+m(pl.annualPrice)+' per year</td></tr>'});
+ var keep=$('sensPlan').value;$('sensPlan').innerHTML=S.plans.map(function(p,i){return p.name&&Number(p.visits)>0?'<option value="'+i+'"'+(String(i)===keep?' selected':'')+'>'+esc(p.name)+'</option>':''}).join('');
+ var si=Number($('sensPlan').value||0),sp=S.plans[si];
+ if(sp&&Number(sp.visits)>0){var pl2=plan(sp.visits,S.s),price=Number(sp.today)>0?Number(sp.today):pl2.annualPrice;$('sens').innerHTML=sensitivity(sp.visits,S.s,price,[0,5,10,15,20,30]).map(function(r){return '<tr><td>'+r.callbackPct+'% extra cost'+(r.callbackPct===Number(S.s.callbackPct)?' (your allowance)':'')+'</td><td>'+m(r.cost)+'</td><td class="'+(r.profit<0?'neg':'')+'">'+m(r.profit)+'</td><td class="'+(r.profit<0?'neg':'')+'">'+pc(r.margin)+'</td></tr>'}).join('')}else $('sens').innerHTML='';
+ $('sheet').innerHTML='<h2>'+esc(S.company||'Recurring service plans')+'</h2><p>Pest control service plans</p><table><thead><tr><th>Plan</th><th>Visits</th><th>Per visit</th><th>Per year</th></tr></thead><tbody>'+sheetRows+'</tbody></table>'+(Number(S.initialFee)>0?'<p>Initial service: '+m(Number(S.initialFee))+' (one-time)</p>':'')+'<p style="font-size:12px">Prices are estimates and may vary by property and pest. Callbacks between scheduled visits are included in the plan price.</p>';
+ save()}
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset&&t.dataset.f){var p=S.plans[t.dataset.i];if(p){p[t.dataset.f]=t.dataset.f==='name'?t.value:(t.value===''?'':Number(t.value));render(false)}}
+ else if(IDS.indexOf(t.id)>=0){S.s[t.id]=t.value===''?'':Number(t.value);render(false)}else if(t.id==='initialFee'){S.initialFee=t.value===''?'':Number(t.value);render(false)}else if(t.id==='company'){S.company=t.value;render(false)}else if(t.id==='sensPlan')render(false)});
+$('print').onclick=function(){window.print()};
+load();render(true);
+})();
+</script></body></html>

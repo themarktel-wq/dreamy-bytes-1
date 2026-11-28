@@ -1,0 +1,18 @@
+{
+ "stage": "build3",
+ "date": "2026-11-29",
+ "products": {
+  "d20261129-02": {
+   "slug": "recurring-plan-pricer-pest-service-plan-calculator",
+   "name": "Recurring Plan Pricer: Pest Service Plan Calculator",
+   "status": "built",
+   "qa": "pass (44 unit assertions, Chromium only)",
+   "price_usd": 29,
+   "files": [
+    "index.html",
+    "README.md",
+    "cover.png"
+   ]
+  }
+ }
+}
