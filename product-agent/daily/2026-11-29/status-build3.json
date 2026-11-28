@@ -25,6 +25,23 @@
     "README.md",
     "cover.png"
    ]
+  },
+  "d20261129-10": {
+   "slug": "commission-chaser-n8n-flow",
+   "name": "Commission Chaser n8n Flow",
+   "status": "built",
+   "qa": "pass (simulated + 45 logic tests; not run on live n8n/Gmail/Sheets)",
+   "price_usd": 45,
+   "files": [
+    "workflows/Commission-Chaser.n8n.json",
+    "sheet-templates/ (3 CSV headers)",
+    "README.md",
+    "cover.png"
+   ]
   }
+ },
+ "summary": {
+  "built": 3,
+  "failed": 0
  }
 }

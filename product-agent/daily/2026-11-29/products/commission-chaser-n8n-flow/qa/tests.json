@@ -1,0 +1,154 @@
+[
+ {
+  "file": "01-commission-chaser.json",
+  "title": "Commission Chaser: supplier follow-up drafts",
+  "sample": {},
+  "mocks": {
+   "Read commissions": [
+    {
+     "client": "Sample Client A",
+     "supplier": "Sample Hotels",
+     "confirmation": "CONF-1001",
+     "travel_start": "2026-10-12",
+     "travel_end": "2026-10-19",
+     "booking_value": 1200,
+     "commission_pct": 10,
+     "expected_commission": 120,
+     "status": "booked",
+     "expected_pay_date": "2026-11-18",
+     "received": 0,
+     "received_date": "",
+     "outstanding": 120,
+     "days_overdue": 0,
+     "shortfall": 0,
+     "notes": ""
+    },
+    {
+     "client": "Sample Client B",
+     "supplier": "Sample Hotels",
+     "confirmation": "CONF-1002",
+     "travel_start": "2026-10-17",
+     "travel_end": "2026-10-24",
+     "booking_value": 2000,
+     "commission_pct": 10,
+     "expected_commission": 200,
+     "status": "booked",
+     "expected_pay_date": "2026-11-23",
+     "received": 150,
+     "received_date": "2026-11-26",
+     "outstanding": 50,
+     "days_overdue": 0,
+     "shortfall": 0,
+     "notes": ""
+    },
+    {
+     "client": "Sample Client C",
+     "supplier": "Sample Cruises",
+     "confirmation": "CONF-2001",
+     "travel_start": "2026-11-01",
+     "travel_end": "2026-11-08",
+     "booking_value": 3000,
+     "commission_pct": 10,
+     "expected_commission": 300,
+     "status": "booked",
+     "expected_pay_date": "2026-11-25",
+     "received": 0,
+     "received_date": "",
+     "outstanding": 300,
+     "days_overdue": 0,
+     "shortfall": 0,
+     "notes": ""
+    },
+    {
+     "client": "Sample Client D",
+     "supplier": "Sample Tours",
+     "confirmation": "CONF-3001",
+     "travel_start": "2026-12-21",
+     "travel_end": "2026-12-28",
+     "booking_value": 800,
+     "commission_pct": 10,
+     "expected_commission": 80,
+     "status": "booked",
+     "expected_pay_date": "2027-01-07",
+     "received": 0,
+     "received_date": "",
+     "outstanding": 80,
+     "days_overdue": 0,
+     "shortfall": 0,
+     "notes": ""
+    },
+    {
+     "client": "Sample Client E",
+     "supplier": "Sample Hotels",
+     "confirmation": "CONF-1003",
+     "travel_start": "2026-09-22",
+     "travel_end": "2026-09-29",
+     "booking_value": 900,
+     "commission_pct": 10,
+     "expected_commission": 90,
+     "status": "paid",
+     "expected_pay_date": "2026-10-29",
+     "received": 90,
+     "received_date": "2026-11-01",
+     "outstanding": 0,
+     "days_overdue": 0,
+     "shortfall": 0,
+     "notes": ""
+    },
+    {
+     "client": "Sample Client F",
+     "supplier": "Unlisted Supplier",
+     "confirmation": "CONF-4001",
+     "travel_start": "2026-10-02",
+     "travel_end": "2026-10-09",
+     "booking_value": 750,
+     "commission_pct": 10,
+     "expected_commission": 75,
+     "status": "booked",
+     "expected_pay_date": "2026-11-08",
+     "received": 0,
+     "received_date": "",
+     "outstanding": 75,
+     "days_overdue": 0,
+     "shortfall": 0,
+     "notes": ""
+    }
+   ],
+   "Read chase log": [
+    {
+     "logged_at": "2026-11-25",
+     "supplier": "Sample Cruises",
+     "confirmation": "CONF-2001",
+     "client": "Sample Client C",
+     "outstanding": 300,
+     "attempt_no": 1,
+     "next_follow_up": "2026-12-02"
+    }
+   ],
+   "Read suppliers": [
+    {
+     "supplier": "Sample Hotels",
+     "email": "commissions@sample-hotels.example",
+     "contact": "Sample Accounts"
+    },
+    {
+     "supplier": "Sample Cruises",
+     "email": "ar@sample-cruises.example",
+     "contact": ""
+    },
+    {
+     "supplier": "Sample Tours",
+     "email": "pay@sample-tours.example",
+     "contact": ""
+    }
+   ]
+  },
+  "expect": [
+   "Create Gmail draft",
+   "Append chase log",
+   "Email summary to owner"
+  ],
+  "notexpect": [],
+  "trigger": "cron"
+ }
+]

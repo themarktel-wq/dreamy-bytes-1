@@ -1,0 +1,561 @@
+{
+ "name": "Commission Chaser: supplier follow-up drafts",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "daysInterval": 1,
+       "triggerAtHour": 8,
+       "triggerAtMinute": 30
+      }
+     ]
+    }
+   },
+   "id": "8da694b0-acce-563e-87fc-42d401a0e968",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Agency",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "bbccfb32-2dae-592f-8065-249b5b8d53fd",
+       "name": "yourName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "0a4a4429-2af7-5cf3-ac39-4ae34e530b6e",
+       "name": "currencySymbol",
+       "value": "$",
+       "type": "string"
+      },
+      {
+       "id": "e38b1806-2ac2-5e52-91be-31d9c245543b",
+       "name": "graceDays",
+       "value": "2",
+       "type": "string"
+      },
+      {
+       "id": "cfdabf19-fcdc-537c-9f8b-1a420a33c144",
+       "name": "followUpDays",
+       "value": "7",
+       "type": "string"
+      },
+      {
+       "id": "24f1f133-dd31-54d4-89be-8732654f3fd2",
+       "name": "shortTolerance",
+       "value": "1",
+       "type": "string"
+      },
+      {
+       "id": "0951aa5c-2b27-5e69-9ac7-be59add98654",
+       "name": "defaultLagDays",
+       "value": "45",
+       "type": "string"
+      },
+      {
+       "id": "7b5d2fb1-1a3b-5480-8049-c76f17931675",
+       "name": "digestWeekday",
+       "value": "1",
+       "type": "string"
+      },
+      {
+       "id": "7e9bf5dc-3579-5735-9e70-a8c1cfa4fbbb",
+       "name": "testToday",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "db21dad9-9b3c-5935-a654-dc5cc903a0dc",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Commissions",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "ebe75940-2c75-59a1-9259-eacb48195168",
+   "name": "Read commissions",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Chase Log",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "6edfb180-10c5-55a6-b427-95ddeb03345e",
+   "name": "Read chase log",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Suppliers",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "90329993-e18a-5b01-93c3-9634fcd7f280",
+   "name": "Read suppliers",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1120,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json, DAY = 864e5;\nconst isoOk = s => /^\\d{4}-\\d{2}-\\d{2}/.test(String(s || '').trim());\nconst toDay = s => { const p = String(s).trim().slice(0, 10).split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };\nlet T; if (isoOk(c.testToday)) T = toDay(c.testToday); else { const n = new Date(); T = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }\nconst iso = t => new Date(t).toISOString().slice(0, 10), todayStr = iso(T);\nconst cur = c.currencySymbol || '$', money = v => cur + (Math.round(Number(v) * 100) / 100).toFixed(2);\nconst grace = Number(c.graceDays === '' || c.graceDays === undefined ? 2 : c.graceDays), every = Number(c.followUpDays || 7), tol = Number(c.shortTolerance === '' || c.shortTolerance === undefined ? 1 : c.shortTolerance), lag = Number(c.defaultLagDays || 45);\nconst me = c.yourName || '', biz = c.businessName || '';\nconst num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\\-]/g, '')); return isFinite(n) ? n : 0; };\nconst key = (s, conf, client) => (String(s || '').trim() + '|' + String(conf || client || '').trim()).toLowerCase();\nconst rows = $('Read commissions').all().map(i => i.json), log = $('Read chase log').all().map(i => i.json), sup = $('Read suppliers').all().map(i => i.json);\nconst emails = {}; sup.forEach(s => { if (s.supplier && s.email) emails[String(s.supplier).trim().toLowerCase()] = { email: String(s.email).trim(), contact: s.contact || '' }; });\nconst attempts = {}; log.forEach(l => { if (!l.supplier) return; const k = key(l.supplier, l.confirmation, l.client), t = isoOk(l.logged_at) ? toDay(l.logged_at) : null; const a = attempts[k] || (attempts[k] = { n: 0, last: null }); a.n++; if (t !== null && (a.last === null || t > a.last)) a.last = t; });\nconst skipped = [], waiting = [], groups = {}; let overdueTotal = 0, overdueCount = 0;\nfor (const r of rows) {\n  if (!r.supplier && !r.client && !r.confirmation) continue;\n  const status = String(r.status || '').toLowerCase();\n  if (/paid$|^paid|cancel|void|closed|written/.test(status) && !/less|short|partial/.test(status)) continue;\n  const exp = num(r.expected_commission), rec = num(r.received), out = Math.round((exp - rec) * 100) / 100;\n  if (!r.supplier || !(exp > 0)) { skipped.push((r.confirmation || r.client || 'row') + ' (needs supplier and expected_commission)'); continue; }\n  if (out < 0.01) continue;\n  let pay = isoOk(r.expected_pay_date) ? toDay(r.expected_pay_date) : (isoOk(r.travel_end) ? toDay(r.travel_end) + lag * DAY : null);\n  const hasPay = pay !== null, daysOver = hasPay ? Math.round((T - pay) / DAY) : null;\n  const short = rec > 0 && out >= tol, overdue = hasPay && daysOver > grace;\n  if (!overdue && !short) continue;\n  if (overdue) { overdueTotal += out; overdueCount++; }\n  const k = key(r.supplier, r.confirmation, r.client), a = attempts[k] || { n: 0, last: null };\n  const nextDue = a.last === null ? null : a.last + every * DAY;\n  if (nextDue !== null && nextDue > T) { waiting.push((r.confirmation || r.client) + ' (' + r.supplier + '): next follow-up ' + iso(nextDue)); continue; }\n  const sk = String(r.supplier).trim().toLowerCase(), g = groups[sk] || (groups[sk] = { supplier: String(r.supplier).trim(), items: [] });\n  g.items.push({ conf: r.confirmation || '', client: r.client || '', start: r.travel_start || '', end: r.travel_end || '', exp, rec, out, short: short ? out : 0, payTxt: hasPay ? iso(pay) : '', daysOver: overdue ? daysOver : 0, disputed: /disput/.test(status), notes: r.notes || '', attempt: a.n + 1, key: k });\n}\nconst ord = k => { const m = k % 100, e = (m >= 11 && m <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[k % 10] || 'th'); return k + e; };\nconst out = [], noEmail = [], lines = [];\nfor (const g of Object.values(groups)) {\n  const s = emails[g.supplier.toLowerCase()];\n  if (!s || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(s.email)) { noEmail.push(g.supplier + ' (' + g.items.length + ' item' + (g.items.length > 1 ? 's' : '') + ', ' + money(g.items.reduce((t, x) => t + x.out, 0)) + ')'); continue; }\n  const maxA = Math.max(...g.items.map(x => x.attempt)), total = g.items.reduce((t, x) => t + x.out, 0);\n  const itemLines = g.items.map(x => '- Confirmation ' + (x.conf || 'n/a') + ', client ' + (x.client || 'n/a') + ', travel ' + (x.start || '?') + ' to ' + (x.end || '?') + ': expected commission ' + money(x.exp) + (x.rec > 0 ? ', received ' + money(x.rec) + (x.short ? ' (short by ' + money(x.short) + ')' : '') : ', nothing received') + (x.payTxt ? ', expected by ' + x.payTxt : '') + (x.daysOver ? ' (' + x.daysOver + ' days overdue)' : '') + (x.attempt > 1 ? ' [request #' + x.attempt + ']' : '') + (x.disputed ? ' [disputed]' : ''));\n  const hello = 'Hello ' + (s.contact || g.supplier + ' accounts team') + ',\\n\\n';\n  const intro = maxA === 1 ? 'I am checking on commission for the following bookings' + (biz ? ' made through ' + biz : '') + ':' : (maxA === 2 ? 'Following up on my earlier request about commission for these bookings' + (biz ? ' made through ' + biz : '') + ', which still shows as unpaid or short-paid:' : 'This is my ' + ord(maxA) + ' request about commission that is still outstanding' + (biz ? ' for bookings made through ' + biz : '') + ':');\n  const ask = maxA >= 3 ? 'Please confirm the payment status and the date each will be paid, or the reason for any difference. If I do not hear back I will raise this with my host agency or account manager.' : 'Could you please confirm the payment status and the date each will be paid, or the reason for any difference?';\n  const body = hello + intro + '\\n\\n' + itemLines.join('\\n') + '\\n\\nTotal outstanding: ' + money(total) + '.\\n' + ask + '\\n\\nThank you,\\n' + me;\n  out.push({ json: { kind: 'draft', supplier: g.supplier, to: s.email, subject: (maxA > 1 ? 'Follow-up: ' : '') + 'Commission status request - ' + g.items.length + ' booking' + (g.items.length > 1 ? 's' : ''), body, count: g.items.length, total: Math.round(total * 100) / 100, logRows: g.items.map(x => ({ logged_at: todayStr, supplier: g.supplier, confirmation: x.conf, client: x.client, outstanding: x.out, attempt_no: x.attempt, next_follow_up: iso(T + every * DAY), note: 'Gmail draft created' })) } });\n  lines.push('Draft created for ' + g.supplier + ': ' + g.items.length + ' item(s), ' + money(total) + (maxA > 1 ? ' (request #' + maxA + ')' : ''));\n}\nconst dig = [];\nif (lines.length) dig.push('Drafts created (review and send them from Gmail):', ...lines.map(l => '- ' + l), '');\nif (noEmail.length) dig.push('No valid supplier email in the Suppliers tab:', ...noEmail.map(l => '- ' + l), '');\nif (waiting.length) dig.push('Waiting for the next follow-up date:', ...waiting.slice(0, 20).map(l => '- ' + l), '');\nif (skipped.length) dig.push('Skipped rows:', ...skipped.map(l => '- ' + l), '');\nconst wd = new Date(T).getUTCDay(), digestDay = Number(c.digestWeekday === '' || c.digestWeekday === undefined ? 1 : c.digestWeekday);\nif (dig.length && (lines.length || wd === digestDay || noEmail.length)) {\n  const head = 'Commission chase summary for ' + todayStr + '\\nOverdue commission items: ' + overdueCount + ' (' + money(overdueTotal) + ' outstanding)\\n\\n';\n  out.push({ json: { kind: 'digest', to: c.ownerEmail, subject: 'Commission chase summary ' + todayStr, body: head + dig.join('\\n').trim() } });\n}\nreturn out.length ? out : [{ json: { none: true } }];"
+   },
+   "id": "4b263e1a-6cee-54c6-b980-aa7145007c8e",
+   "name": "Classify",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1340,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "9efdf785-8bef-5a42-8675-09db0258cc43",
+       "leftValue": "={{ !!(!$json.none) }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "4ad976c6-dafc-58a1-a626-95df05590e18",
+   "name": "Anything to do",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1560,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "093243ed-5681-5f8f-bf18-4ae5a992be19",
+       "leftValue": "={{ !!($json.kind === 'draft') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "38c8aff2-aed2-51a2-9012-2e88f4569b8b",
+   "name": "Draft or summary",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1780,
+    180
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $json.subject }}",
+    "message": "={{ $json.body }}",
+    "emailType": "text",
+    "options": {
+     "toList": "={{ [$json.to] }}"
+    }
+   },
+   "id": "dc29049d-faf1-5c23-96b6-0eb004658cef",
+   "name": "Create Gmail draft",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    2000,
+    60
+   ],
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "",
+     "name": "Gmail account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "return $input.all().flatMap(i => i.json.logRows.map(r => ({ json: r })));"
+   },
+   "id": "833d85d7-147b-5f9e-ad45-f18431d04219",
+   "name": "Row: chase log",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2220,
+    60
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Chase Log",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "09160329-5f63-5bb9-ae40-b4f5352b21f3",
+   "name": "Append chase log",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2440,
+    60
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.body }}",
+    "options": {}
+   },
+   "id": "a4f8662e-b8c8-596d-9456-3ee4823f1c19",
+   "name": "Email summary to owner",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2000,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Commission Chaser: supplier follow-up drafts\nEvery morning scans your commission sheet (same columns as the CommissionTrail CSV) for overdue or short-paid commissions, groups them by supplier and creates one Gmail DRAFT per supplier (it never sends). Each attempt is logged in a Chase Log tab so follow-ups are spaced out, and you get a summary email.\n\n**Setup**\n1. Commissions tab: paste the CommissionTrail CSV export (columns client, supplier, confirmation, travel_start, travel_end, booking_value, commission_pct, expected_commission, status, expected_pay_date, received, received_date, outstanding, days_overdue, shortfall, notes).\n2. Suppliers tab: supplier, email, contact (supplier name must match the Commissions tab). Chase Log tab: logged_at, supplier, confirmation, client, outstanding, attempt_no, next_follow_up, note.\n3. Open the Config node and fill in your values; connect the credentials shown on each node.\n4. Activate the workflow.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "ac49acbb-1912-50f4-90af-34775a816b4f",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read commissions",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read commissions": {
+   "main": [
+    [
+     {
+      "node": "Read chase log",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read chase log": {
+   "main": [
+    [
+     {
+      "node": "Read suppliers",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read suppliers": {
+   "main": [
+    [
+     {
+      "node": "Classify",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Classify": {
+   "main": [
+    [
+     {
+      "node": "Anything to do",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Anything to do": {
+   "main": [
+    [
+     {
+      "node": "Draft or summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Draft or summary": {
+   "main": [
+    [
+     {
+      "node": "Create Gmail draft",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Row: chase log",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Email summary to owner",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Row: chase log": {
+   "main": [
+    [
+     {
+      "node": "Append chase log",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

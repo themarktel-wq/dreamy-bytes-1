@@ -1,0 +1,16 @@
+# QA report: Commission Chaser n8n Flow (d20261129-10)
+Date: 2026-11-29. Everything under Tested was actually run. NOT run on a real n8n instance, real Gmail or real Google Sheets.
+
+## Tested
+- Simulator (`qa/sim.js`, the repo's local n8n simulator with mocked Google Sheets, Gmail and SMTP; the copy in `qa/` was extended to know the Gmail node type, the Respond to Webhook node, n8n's "Always Output Data" setting and "Execute Once"; these follow n8n's documentation and were not verified on a live n8n): the workflow follows its real connections, evaluates every {{ }} expression, runs the Code nodes, takes both IF branches, creates the draft, appends the log rows and sends the summary, with no undefined/NaN/[object Object] in any text. Result: 1 of 1 passed (12 nodes ran).
+- Logic unit tests (`qa/unit.js`, Node, the exact Classify script extracted from the workflow JSON, fixed clock): 45 assertions, 0 failed. Covers: one draft per supplier with the supplier email, contact greeting, item details, days overdue and total; log rows with attempt number and next follow-up date; several items for one supplier (case/space-insensitive) in one draft; short-paid lines; the grace-day boundary (2 days late waits, 3 days late is chased, configurable); not-yet-due, paid, fully received, cancelled and void rows skipped; "Paid less than quoted" still chased; short-paid chased before the pay date; tolerance configurable; currency strings such as "$1,200.50" parsed; blank pay date falls back to travel end plus the default lag; follow-up spacing (6 days waits, exactly 7 days is due), attempt numbering and escalating wording including ordinals (2nd, 3rd, 5th, 11th, 12th, 13th, 21st, 22nd); a log entry for another booking does not delay this one; suppliers with a missing or invalid email appear in the summary instead of a draft; skipped rows reported; summary rules (sent when drafts are created, when a supplier email is missing, or on the digest weekday); two suppliers give two drafts and correct totals; empty sheets return nothing; no undefined/NaN. A first draft wrote "3th request"; the tests caught it and an ordinal helper was added.
+- A real-n8n behaviour was designed in after review: a node runs once per input item, so the second and third sheet reads have "Execute Once" turned on (otherwise the Suppliers and Chase Log reads would repeat once per commission row), and the log rows are produced from all draft items together. The draft and the log row run in parallel from the same IF so each uses its own item.
+- JSON validity of the workflow file.
+
+## Not tested
+- Import into a real n8n instance. The Gmail draft node parameters (`resource: draft`, `operation: create`, `options.toList`) were written from n8n's node definition and not verified; the README tells the user to re-select the To field if n8n asks after import.
+- Real Google Sheets reads (dates must be text in YYYY-MM-DD, numbers may arrive as text, which the script handles) and appends; real Gmail draft creation; real SMTP.
+- Time zones (the script uses the server's local date; testToday overrides).
+- No market testing. The only demand evidence is vendor-heavy (Med-Low).
+
+Result: PASS for simulated and logic tests; live behaviour unverified (stated in README).
