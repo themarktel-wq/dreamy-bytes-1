@@ -1,0 +1,622 @@
+{
+ "name": "01 Pickup Nudge 1: ready-device reminders, final notice and abandoned-date flag",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "daysInterval": 1,
+       "triggerAtHour": 9,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "id": "ca589b7b-742e-5871-9569-29ef18b6df24",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Repair Shop",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "80e8b3cc-f110-5cec-8181-283d02caf7a3",
+       "name": "channel",
+       "value": "email",
+       "type": "string"
+      },
+      {
+       "id": "7efb0f1d-2485-5fa4-a7a9-c313d37710ca",
+       "name": "reminderDays",
+       "value": "1,3,7,14",
+       "type": "string"
+      },
+      {
+       "id": "01226684-c311-5aea-9e25-2d91a61c4cce",
+       "name": "finalDay",
+       "value": "30",
+       "type": "string"
+      },
+      {
+       "id": "cd2b7f69-e619-5e47-a0a2-8cd9ec297d54",
+       "name": "abandonedDay",
+       "value": "60",
+       "type": "string"
+      },
+      {
+       "id": "c9b1ddeb-7dc8-54e1-948f-06c23a3d0c06",
+       "name": "digestLeadDays",
+       "value": "14",
+       "type": "string"
+      },
+      {
+       "id": "a2c39295-c822-5694-9a6e-b965882fc6b1",
+       "name": "storageFeeText",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "7a824575-3259-53f5-b46f-e6ad47163ed7",
+       "name": "shopPhone",
+       "value": "555-0100",
+       "type": "string"
+      },
+      {
+       "id": "4d0c7a14-6592-5a34-9fee-4746ba84ee2d",
+       "name": "twilioSid",
+       "value": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "dae48a6b-a099-523e-85fc-b985a9a02b76",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Tickets",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "3f8d0770-27a9-52ff-b685-97f69a512455",
+   "name": "Read Tickets",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json;\nconst todayD = new Date(); todayD.setUTCHours(0, 0, 0, 0); const today = todayD.toISOString().slice(0, 10);\nconst days = String(c.reminderDays).split(/[,;\\s]+/).map(Number).filter(x => x > 0).sort((a, b) => a - b);\nconst FINAL = Number(c.finalDay), AB = Number(c.abandonedDay);\nconst dd = s => { const t = Date.parse(String(s || '').slice(0, 10) + 'T00:00:00Z'); return isNaN(t) ? null : Math.floor((todayD.getTime() - t) / 864e5); };\nconst addDays = (s, n) => new Date(Date.parse(String(s).slice(0, 10) + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);\nconst first = s => String(s || '').trim().split(/\\s+/)[0] || 'there';\nconst out = [];\nfor (const r of $input.all().map(i => i.json)) {\n  if (!r || !r.ticket_id) continue;\n  const status = String(r.status || '').trim().toLowerCase();\n  if (!['ready', 'final-notice-sent'].includes(status)) continue;\n  const age = dd(r.ready_date); if (age === null) continue;\n  const count = Number(r.reminders_sent) || 0; const log = String(r.contact_log || '');\n  const email = String(r.email || '').trim(), phone = String(r.phone || '').trim();\n  const channel = (c.channel === 'sms' && phone) ? 'sms' : (email ? 'email' : (phone ? 'sms' : 'none'));\n  const base = { ticket_id: r.ticket_id, customer: r.customer, to_email: email, to_phone: phone, channel, status, reminders_sent: count, last_reminder: String(r.last_reminder || ''), contact_log: log };\n  const addLog = (act) => (log ? log + ' | ' : '') + today + ' ' + act + ' via ' + channel;\n  let item = null;\n  if (status === 'final-notice-sent') {\n    if (age >= AB) item = { ...base, action: 'abandon', channel: 'owner', status: 'abandoned-review', contact_log: (log ? log + ' | ' : '') + today + ' reached abandoned date: owner review', subject: 'Review: ' + r.device + ' (' + r.ticket_id + ') reached your abandoned date', text: r.customer + \"'s \" + r.device + ' (ticket ' + r.ticket_id + ') has been ready ' + age + ' days and a final notice was sent. It has reached your ' + AB + '-day date. Decide what to do under your own policy and local rules; this flow does not dispose of anything.' };\n  } else if (channel !== 'none' && base.last_reminder !== today) {\n    const abDate = addDays(r.ready_date, AB);\n    if (age >= FINAL) item = { ...base, action: 'final', status: 'final-notice-sent', reminders_sent: count, last_reminder: today, contact_log: addLog('final notice'), subject: 'Final notice: your ' + r.device + ' is ready for collection',\n      text: 'Hi ' + first(r.customer) + ', your ' + r.device + ' has been ready for collection at ' + c.businessName + ' since ' + String(r.ready_date).slice(0, 10) + '. Please collect it by ' + abDate + '. ' + (c.storageFeeText ? c.storageFeeText + ' ' : '') + 'If you cannot come in, call us on ' + c.shopPhone + '.' };\n    else if (count < days.length && age >= days[count]) item = { ...base, action: 'reminder', reminders_sent: count + 1, last_reminder: today, contact_log: addLog('reminder ' + (count + 1)), subject: 'Your ' + r.device + ' is ready',\n      text: 'Hi ' + first(r.customer) + ', good news: your ' + r.device + ' is ready for collection at ' + c.businessName + '. Please pick it up when you can, or call us on ' + c.shopPhone + ' if you need a different time.' };\n  }\n  if (item) out.push({ json: item });\n}\nreturn out;"
+   },
+   "id": "921a0c34-6947-5063-b942-9ea8b150ee1f",
+   "name": "Decide",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "948f4e51-9236-56be-820a-afe9cf3cfac7",
+       "leftValue": "={{ !!($json.action === 'abandon') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "ef59580b-81e8-5cc0-aba2-b44ac410c26e",
+   "name": "IF jsonaction  abandon",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "911a9d3b-3b7c-512c-802e-903535f5aa4a",
+   "name": "Alert owner",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    180
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Tickets",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "ticket_id": "={{ $('Decide').item.json.ticket_id }}",
+      "status": "={{ $('Decide').item.json.status }}",
+      "reminders_sent": "={{ $('Decide').item.json.reminders_sent }}",
+      "last_reminder": "={{ $('Decide').item.json.last_reminder }}",
+      "contact_log": "={{ $('Decide').item.json.contact_log }}"
+     },
+     "matchingColumns": [
+      "ticket_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "6ba810eb-a9db-5d12-9bdd-52dded935773",
+   "name": "Mark abandoned-review",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    180
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "8e1c7b8d-efae-5512-be30-af36c78e303e",
+       "leftValue": "={{ !!($json.channel === 'sms') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "5ffef821-9366-5b36-be40-b0bdbfa79362",
+   "name": "IF jsonchannel  sms",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1340,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ 'https://api.twilio.com/2010-04-01/Accounts/' + $('Config').first().json.twilioSid + '/Messages.json' }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBasicAuth",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "To",
+       "value": "={{ $json.to_phone }}"
+      },
+      {
+       "name": "From",
+       "value": "={{ $('Config').first().json.twilioFrom }}"
+      },
+      {
+       "name": "Body",
+       "value": "={{ $json.text }}"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "fb081dde-6e01-5d4e-a2df-1d846761806d",
+   "name": "Send SMS",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1560,
+    300
+   ],
+   "credentials": {
+    "httpBasicAuth": {
+     "id": "",
+     "name": "Twilio (Basic Auth: Account SID / Auth Token)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Tickets",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "ticket_id": "={{ $('Decide').item.json.ticket_id }}",
+      "status": "={{ $('Decide').item.json.status }}",
+      "reminders_sent": "={{ $('Decide').item.json.reminders_sent }}",
+      "last_reminder": "={{ $('Decide').item.json.last_reminder }}",
+      "contact_log": "={{ $('Decide').item.json.contact_log }}"
+     },
+     "matchingColumns": [
+      "ticket_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "da97ce4a-1fa6-5d3f-aaf5-c552a2b281c5",
+   "name": "Mark sent (sms)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to_email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "cdc17744-51d1-5a8a-a9c5-8c86969ef5b1",
+   "name": "Send email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    540
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Tickets",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "ticket_id": "={{ $('Decide').item.json.ticket_id }}",
+      "status": "={{ $('Decide').item.json.status }}",
+      "reminders_sent": "={{ $('Decide').item.json.reminders_sent }}",
+      "last_reminder": "={{ $('Decide').item.json.last_reminder }}",
+      "contact_log": "={{ $('Decide').item.json.contact_log }}"
+     },
+     "matchingColumns": [
+      "ticket_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "0f273e9c-63e4-56e3-a660-630977330f90",
+   "name": "Mark sent (email)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    540
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Pickup Nudge 1: ready-device reminders, final notice and abandoned-date flag\nRuns every morning. Reads your Tickets sheet, sends reminders at the days you define, a final notice with your own storage wording, and flags tickets that reach your abandoned date for YOUR review. Every contact is logged to the sheet.\n\n**Setup**\n1. Create a Google Sheet with a tab named Tickets using the header row in sheet-templates/Tickets.csv; paste its ID into the Config node (sheetId).\n2. In Config set your shop name and phone, owner email, channel (email default or sms), the reminder days, the day of the final notice (finalDay) and the day you treat an item as reviewable for abandonment (abandonedDay).\n3. storageFeeText is YOUR wording about storage fees or disposal (leave blank if you have none). The flow never invents a fee or a legal rule: abandoned-property rules vary by state and country, so check yours.\n4. Attach credentials on nodes with a warning icon: Google Sheets OAuth2, SMTP, and Twilio (HTTP Basic Auth) only for SMS. Dates are YYYY-MM-DD (plain text). Test with your own contact details first, then activate.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "c852156b-5dd5-5cd3-92c8-768169f62597",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Tickets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Tickets": {
+   "main": [
+    [
+     {
+      "node": "Decide",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Decide": {
+   "main": [
+    [
+     {
+      "node": "IF jsonaction  abandon",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonaction  abandon": {
+   "main": [
+    [
+     {
+      "node": "Alert owner",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IF jsonchannel  sms",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Alert owner": {
+   "main": [
+    [
+     {
+      "node": "Mark abandoned-review",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonchannel  sms": {
+   "main": [
+    [
+     {
+      "node": "Send SMS",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send SMS": {
+   "main": [
+    [
+     {
+      "node": "Mark sent (sms)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send email": {
+   "main": [
+    [
+     {
+      "node": "Mark sent (email)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

@@ -1,0 +1,692 @@
+[
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "day 1: first reminder by email",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T1",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-27",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email",
+   "Mark sent (email)"
+  ],
+  "notexpect": [
+   "Send SMS",
+   "Alert owner"
+  ],
+  "contains": [
+   [
+    "Send email",
+    "is ready for collection"
+   ],
+   [
+    "Send email",
+    "555-0100"
+   ],
+   [
+    "Mark sent (email)",
+    "\"reminders_sent\":1"
+   ],
+   [
+    "Mark sent (email)",
+    "\"status\":\"ready\""
+   ],
+   [
+    "Mark sent (email)",
+    "reminder 1 via email"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "day 0: nothing yet",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T2",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-28",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Send SMS"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "day 2 after reminder 1: waits for day 3",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T3",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-26",
+     "status": "ready",
+     "reminders_sent": 1,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "day 3 after reminder 1: second reminder",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T4",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-25",
+     "status": "ready",
+     "reminders_sent": 1,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Mark sent (email)",
+    "\"reminders_sent\":2"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "day 15 with 3 sent: fourth reminder",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T5",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-13",
+     "status": "ready",
+     "reminders_sent": 3,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Mark sent (email)",
+    "\"reminders_sent\":4"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "day 20 with all 4 sent: quiet until the final notice",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T6",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-08",
+     "status": "ready",
+     "reminders_sent": 4,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "day 31: final notice with owner storage text and abandoned date",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T7",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-10-28",
+     "status": "ready",
+     "reminders_sent": 4,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "Final notice"
+   ],
+   [
+    "Send email",
+    "collect it by 2026-12-27"
+   ],
+   [
+    "Mark sent (email)",
+    "\"status\":\"final-notice-sent\""
+   ],
+   [
+    "Mark sent (email)",
+    "final notice via email"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "workflow was off: day 40 with 0 sent jumps to final notice",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T8",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-10-19",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "Final notice"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "final notice sent, day 45: nothing",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T9",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-10-14",
+     "status": "final-notice-sent",
+     "reminders_sent": 4,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Alert owner"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "final notice sent, day 61: owner review only, no customer message",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T10",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-09-28",
+     "status": "final-notice-sent",
+     "reminders_sent": 4,
+     "last_reminder": "",
+     "contact_log": "x"
+    }
+   ]
+  },
+  "expect": [
+   "Alert owner",
+   "Mark abandoned-review"
+  ],
+  "notexpect": [
+   "Send email",
+   "Send SMS"
+  ],
+  "contains": [
+   [
+    "Alert owner",
+    "does not dispose of anything"
+   ],
+   [
+    "Mark abandoned-review",
+    "\"status\":\"abandoned-review\""
+   ],
+   [
+    "Mark abandoned-review",
+    "x | 2026-11-28"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "collected, abandoned-review and unknown statuses are ignored",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T11",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-23",
+     "status": "collected",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    },
+    {
+     "ticket_id": "T12",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-09-19",
+     "status": "abandoned-review",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    },
+    {
+     "ticket_id": "T13",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-23",
+     "status": "",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Alert owner"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "no duplicate on the same day",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T14",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-25",
+     "status": "ready",
+     "reminders_sent": 1,
+     "last_reminder": "2026-11-28",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "bad date and no contact details are skipped",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T15",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "soon",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    },
+    {
+     "ticket_id": "T16",
+     "customer": "Dana Smith",
+     "phone": "",
+     "email": "",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-23",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Send SMS"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "phone-only customer gets SMS",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T17",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-27",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send SMS",
+   "Mark sent (sms)"
+  ],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [
+   [
+    "Send SMS",
+    "+15551230001"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "two tickets same action",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "T18",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-27",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    },
+    {
+     "ticket_id": "T19",
+     "customer": "Lee Park",
+     "phone": "+15551230001",
+     "email": "lee@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-27",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "Lee"
+   ],
+   [
+    "Send email",
+    "Dana"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-01-daily-reminders.json",
+  "title": "empty sheet",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {}
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Alert owner"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-02-weekly-digest.json",
+  "title": "digest: near the date, waiting count and review list",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "D1",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-10-09",
+     "status": "final-notice-sent",
+     "reminders_sent": 4,
+     "last_reminder": "",
+     "contact_log": ""
+    },
+    {
+     "ticket_id": "D2",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-18",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    },
+    {
+     "ticket_id": "D3",
+     "customer": "Lee Park",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "Pixel 7",
+     "ready_date": "2026-09-24",
+     "status": "abandoned-review",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email digest",
+    "Devices waiting for collection: 2"
+   ],
+   [
+    "Email digest",
+    "Dana Smith, iPhone 12 (ticket D1): 50 days waiting"
+   ],
+   [
+    "Email digest",
+    "Lee Park, Pixel 7 (ticket D3)"
+   ],
+   [
+    "Email digest",
+    "1 near your date, 1 to review"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "pickup-nudge-02-weekly-digest.json",
+  "title": "digest sends nothing when nothing needs attention",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Tickets": [
+    {
+     "ticket_id": "D4",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-18",
+     "status": "ready",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    },
+    {
+     "ticket_id": "D5",
+     "customer": "Dana Smith",
+     "phone": "+15551230001",
+     "email": "dana@example.com",
+     "device": "iPhone 12",
+     "ready_date": "2026-11-23",
+     "status": "collected",
+     "reminders_sent": 0,
+     "last_reminder": "",
+     "contact_log": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Email digest"
+  ],
+  "contains": [],
+  "trigger": "x"
+ }
+]

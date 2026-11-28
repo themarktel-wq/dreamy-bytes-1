@@ -1,0 +1,289 @@
+{
+ "name": "02 Pickup Nudge 2: weekly digest of uncollected devices",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "weeksInterval": 1,
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 8,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "id": "80a15144-742e-5596-a3f4-f49a4adbe52e",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Repair Shop",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "80e8b3cc-f110-5cec-8181-283d02caf7a3",
+       "name": "channel",
+       "value": "email",
+       "type": "string"
+      },
+      {
+       "id": "7efb0f1d-2485-5fa4-a7a9-c313d37710ca",
+       "name": "reminderDays",
+       "value": "1,3,7,14",
+       "type": "string"
+      },
+      {
+       "id": "01226684-c311-5aea-9e25-2d91a61c4cce",
+       "name": "finalDay",
+       "value": "30",
+       "type": "string"
+      },
+      {
+       "id": "cd2b7f69-e619-5e47-a0a2-8cd9ec297d54",
+       "name": "abandonedDay",
+       "value": "60",
+       "type": "string"
+      },
+      {
+       "id": "c9b1ddeb-7dc8-54e1-948f-06c23a3d0c06",
+       "name": "digestLeadDays",
+       "value": "14",
+       "type": "string"
+      },
+      {
+       "id": "a2c39295-c822-5694-9a6e-b965882fc6b1",
+       "name": "storageFeeText",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "7a824575-3259-53f5-b46f-e6ad47163ed7",
+       "name": "shopPhone",
+       "value": "555-0100",
+       "type": "string"
+      },
+      {
+       "id": "4d0c7a14-6592-5a34-9fee-4746ba84ee2d",
+       "name": "twilioSid",
+       "value": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "dac3b2d7-6593-584d-a05f-d979c014dc98",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Tickets",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "ab247113-3cf3-5cc5-b857-b287ceaa4083",
+   "name": "Read Tickets",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json;\nconst todayD = new Date(); todayD.setUTCHours(0, 0, 0, 0);\nconst dd = s => { const t = Date.parse(String(s || '').slice(0, 10) + 'T00:00:00Z'); return isNaN(t) ? null : Math.floor((todayD.getTime() - t) / 864e5); };\nconst AB = Number(c.abandonedDay), LEAD = Number(c.digestLeadDays);\nconst rows = $input.all().map(i => i.json).filter(r => r && r.ticket_id);\nconst open = rows.filter(r => ['ready', 'final-notice-sent'].includes(String(r.status || '').trim().toLowerCase()) && dd(r.ready_date) !== null);\nconst near = open.filter(r => dd(r.ready_date) >= AB - LEAD).sort((a, b) => dd(b.ready_date) - dd(a.ready_date));\nconst review = rows.filter(r => String(r.status || '').trim().toLowerCase() === 'abandoned-review');\nif (!near.length && !review.length) return [];\nconst L = ['Devices waiting for collection: ' + open.length];\nif (near.length) { L.push(''); L.push('Within ' + LEAD + ' days of your ' + AB + '-day date (or past it):'); near.forEach(r => L.push('- ' + r.customer + ', ' + r.device + ' (ticket ' + r.ticket_id + '): ' + dd(r.ready_date) + ' days waiting, ' + (Number(r.reminders_sent) || 0) + ' reminders, status ' + r.status)); }\nif (review.length) { L.push(''); L.push('Marked for your abandoned-device review:'); review.forEach(r => L.push('- ' + r.customer + ', ' + r.device + ' (ticket ' + r.ticket_id + ')')); }\nreturn [{ json: { subject: 'Uncollected devices: ' + near.length + ' near your date, ' + review.length + ' to review', text: L.join('\\n'), near: near.length, review: review.length } }];"
+   },
+   "id": "d3784462-341c-5b5d-a668-3ae8bc195b0d",
+   "name": "Digest",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "ed5ea0f6-517f-5020-9ecf-b99a88828137",
+   "name": "Email digest",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1120,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Pickup Nudge 2: weekly digest of uncollected devices\nEvery Monday it emails you the devices still waiting, those near or past your abandoned date and those flagged for review. Sends nothing when nothing needs attention.\n\n**Setup**\n1. Create a Google Sheet with a tab named Tickets using the header row in sheet-templates/Tickets.csv; paste its ID into the Config node (sheetId).\n2. In Config set your shop name and phone, owner email, channel (email default or sms), the reminder days, the day of the final notice (finalDay) and the day you treat an item as reviewable for abandonment (abandonedDay).\n3. storageFeeText is YOUR wording about storage fees or disposal (leave blank if you have none). The flow never invents a fee or a legal rule: abandoned-property rules vary by state and country, so check yours.\n4. Attach credentials on nodes with a warning icon: Google Sheets OAuth2, SMTP, and Twilio (HTTP Basic Auth) only for SMS. Dates are YYYY-MM-DD (plain text). Test with your own contact details first, then activate.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "a0b2d28d-64bd-562f-bbc3-b62715b4d01f",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Tickets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Tickets": {
+   "main": [
+    [
+     {
+      "node": "Digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Digest": {
+   "main": [
+    [
+     {
+      "node": "Email digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

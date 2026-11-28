@@ -1,0 +1,2 @@
+ticket_id,customer,phone,email,device,ready_date,status,reminders_sent,last_reminder,contact_log
+SAMPLE-1,Sample Customer,+15550000001,sample@example.com,Sample phone,2030-01-05,ready,0,,
