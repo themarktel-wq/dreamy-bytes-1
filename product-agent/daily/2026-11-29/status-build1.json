@@ -1,0 +1,47 @@
+{
+ "stage": "build1",
+ "date": "2026-11-29",
+ "products": [
+  {
+   "id": "d20261129-01",
+   "name": "ServiceLog: Application Record and Visit Report Generator",
+   "slug": "servicelog-application-record-visit-report",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 35,
+   "price_pkr": 9800,
+   "type": "html tool"
+  },
+  {
+   "id": "d20261129-03",
+   "name": "Pest Business Cost and Margin Sheet",
+   "slug": "pest-business-cost-margin-sheet",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 24,
+   "price_pkr": 6720,
+   "type": "xlsx"
+  },
+  {
+   "id": "d20261129-04",
+   "name": "RepairTicket: Intake, Approval and Pickup Tracker",
+   "slug": "repairticket-intake-approval-pickup-tracker",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 35,
+   "price_pkr": 9800,
+   "type": "html tool"
+  },
+  {
+   "id": "d20261129-08",
+   "name": "CommissionTrail: Travel Commission Tracker",
+   "slug": "commissiontrail-travel-commission-tracker",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 35,
+   "price_pkr": 9800,
+   "type": "html tool"
+  }
+ ],
+ "failed": []
+}

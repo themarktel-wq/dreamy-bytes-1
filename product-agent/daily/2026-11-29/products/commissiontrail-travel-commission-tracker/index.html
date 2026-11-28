@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CommissionTrail - Travel Commission Tracker</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#0369a1;--acc2:#e0f2fe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+.script{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px;margin:4px 0;font-size:13px;white-space:pre-wrap}
+</style></head><body>
+<header class="top"><h1>CommissionTrail</h1><p>Track every booking's expected commission, when it should arrive and whether it was paid in full. Ageing report and supplier follow-up messages included. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="book" class="on">Bookings</button><button data-t="age">Ageing &amp; follow-ups</button><button data-t="month">Monthly summary</button><button data-t="sup">Suppliers &amp; settings</button><button data-t="help">How it works</button></div>
+
+<section id="t-book">
+ <div class="card"><h2>Add a booking</h2><div class="grid"><div><label>Client</label><input id="n_client"></div><div><label>Supplier</label><select id="n_supplier"></select></div><div><label>Confirmation no.</label><input id="n_conf"></div><div><label>Travel start</label><input id="n_start" type="date"></div><div><label>Travel end</label><input id="n_end" type="date"></div>
+  <div><label>Booking value (commissionable base)</label><input id="n_value" type="number" min="0" step="0.01"></div><div><label>Expected commission (%)</label><input id="n_pct" type="number" min="0" step="0.1"></div></div>
+  <label class="chk" style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-top:6px"><input type="checkbox" id="n_excl" checked> Value already excludes taxes and fees (commission is usually not paid on them)</label>
+  <div class="row"><button class="btn" id="addBooking">Add booking</button><span id="n_msg" class="mut"></span></div></div>
+ <div class="card"><h2>All bookings</h2><p class="note" id="sampleNote"></p><div class="kpi" id="kpi"></div><div class="row" style="margin-top:8px"><select id="f_status" style="width:auto"><option value="">All statuses</option></select><select id="f_supplier" style="width:auto"><option value="">All suppliers</option></select><input id="f_q" placeholder="Search client, confirmation no." style="max-width:260px"><button class="btn sec" id="expcsv">Export CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec" style="margin:0;cursor:pointer">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label><button class="btn del" id="clearSample">Remove sample data</button></div><div class="tw"><table id="bTbl"></table></div></div>
+ <div class="card hidden" id="editor"></div>
+</section>
+
+<section id="t-age" class="hidden"><div class="card"><h2>Ageing report (outstanding commission)</h2><div class="tw"><table id="ageTbl"></table></div><div class="note">Outstanding = expected commission minus anything received, for bookings not marked paid. Overdue = today is after the expected pay date. "Not yet due" means the expected pay date is still ahead.</div></div>
+ <div class="card"><h2>Short-paid and disputed</h2><div class="tw"><table id="shortTbl"></table></div></div>
+ <div class="card"><h2>Supplier follow-up messages</h2><div id="followups"></div></div></section>
+
+<section id="t-month" class="hidden"><div class="card"><h2>Monthly commission summary</h2><div class="tw"><table id="monTbl"></table></div><div class="note">Expected commission is grouped by the month travel ends. Received is grouped by the month the payment arrived.</div></div></section>
+
+<section id="t-sup" class="hidden"><div class="card"><h2>Suppliers and expected pay lag</h2><div class="tw"><table id="supTbl"></table></div><div class="row"><button class="btn sec" id="addSup">+ Add supplier</button></div><div class="note">Pay lag = days after travel ends that you expect this supplier to pay. Type what YOUR suppliers actually do: no supplier terms or commission rates are built in. You can also override the expected pay date on any booking.</div></div>
+ <div class="card"><h2>Your details (used in messages)</h2><div class="grid"><div><label>Your name</label><input id="s_name"></div><div><label>Agency / business name</label><input id="s_biz"></div></div></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How CommissionTrail works</h2>
+<p><b>Expected commission</b> = booking value x commission %. Enter the value that commission is actually calculated on; quoted rates often exclude taxes and fees, so tick the box when your value already excludes them.</p>
+<p><b>Expected pay date</b> = travel end + the supplier's pay lag in days, unless you type a date on the booking.</p>
+<p><b>Statuses:</b> booked, travelled, invoiced, paid, short-paid, disputed. <b>Overdue</b> = today is after the expected pay date and the booking is not paid. <b>Short-paid</b> = something was received but less than expected: shortfall = expected - received.</p>
+<p><b>Follow-ups:</b> one message per supplier listing every overdue or short-paid booking with confirmation number, client, travel dates and amounts. Copy it into your email.</p>
+<p><b>Honest notes.</b> No commission rate, supplier term or payment time is assumed: every number comes from you. Reports from the travel press say unpaid and short-paid commissions are a real problem, but this tool does not estimate how much of yours is at risk. Sample bookings are fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+var STATUSES=['booked','travelled','invoiced','paid','short-paid','disputed'];
+var DEFAULT_S={name:'',biz:'',suppliers:[{n:'Supplier A',lag:45},{n:'Supplier B',lag:60},{n:'Supplier C',lag:30}]};
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function dayDiff(a,b){return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000);}
+function addDays(d,n){return new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);}
+function expectedAmt(b){return r2(num(b.value)*num(b.pct)/100);}
+function lagFor(S,name){var s=(S.suppliers||[]).filter(function(x){return x.n===name;})[0];return s?num(s.lag):0;}
+function payDate(S,b){if(b.payDate)return b.payDate;if(!b.end)return '';return addDays(b.end,lagFor(S,b.supplier));}
+function received(b){return num(b.received);}
+function isPaid(b){return b.status==='paid';}
+function outstanding(b){if(isPaid(b))return 0;return Math.max(0,r2(expectedAmt(b)-received(b)));}
+function shortfall(b){var e=expectedAmt(b),r=received(b);return r>0&&r<e-0.005?r2(e-r):0;}
+function overdueDays(S,b,today){if(isPaid(b))return 0;var pd=payDate(S,b);if(!pd||today<=pd)return 0;return dayDiff(pd,today);}
+function bucket(days){return days<=0?'Not yet due':(days<=30?'1-30 days overdue':(days<=60?'31-60 days overdue':(days<=90?'61-90 days overdue':'Over 90 days overdue')));}
+var BUCKETS=['Not yet due','1-30 days overdue','31-60 days overdue','61-90 days overdue','Over 90 days overdue'];
+function ageing(D,today){var A={};BUCKETS.forEach(function(k){A[k]={count:0,amount:0};});(D.bookings||[]).forEach(function(b){var o=outstanding(b);if(o<=0)return;var k=bucket(overdueDays(D.S,b,today));A[k].count++;A[k].amount=r2(A[k].amount+o);});return A;}
+function supplierSummary(D,today){var m={};(D.bookings||[]).forEach(function(b){var s=m[b.supplier]||(m[b.supplier]={supplier:b.supplier,bookings:0,expected:0,received:0,outstanding:0,overdue:0});s.bookings++;s.expected=r2(s.expected+expectedAmt(b));s.received=r2(s.received+received(b));var o=outstanding(b);s.outstanding=r2(s.outstanding+o);if(o>0&&overdueDays(D.S,b,today)>0)s.overdue=r2(s.overdue+o);});return Object.keys(m).map(function(k){return m[k];});}
+function monthly(D){var m={};var get=function(k){return m[k]||(m[k]={month:k,count:0,value:0,expected:0,received:0});};(D.bookings||[]).forEach(function(b){if(b.end){var x=get(b.end.slice(0,7));x.count++;x.value=r2(x.value+num(b.value));x.expected=r2(x.expected+expectedAmt(b));}if(b.receivedDate&&received(b)>0){var y=get(b.receivedDate.slice(0,7));y.received=r2(y.received+received(b));}});return Object.keys(m).sort().map(function(k){return m[k];});}
+function chaseItems(D,supplier,today){return (D.bookings||[]).filter(function(b){return b.supplier===supplier&&!isPaid(b)&&outstanding(b)>0&&(overdueDays(D.S,b,today)>0||shortfall(b)>0);}).sort(function(a,b){return overdueDays(D.S,b,today)-overdueDays(D.S,a,today);});}
+function followUp(D,supplier,today){var it=chaseItems(D,supplier,today);if(!it.length)return '';var f=function(v){return '$'+r2(v).toFixed(2);};var me=D.S.name||'',biz=D.S.biz||'';
+ var lines=it.map(function(b){var od=overdueDays(D.S,b,today),sf=shortfall(b);return '- Confirmation '+(b.conf||'n/a')+', client '+b.client+', travel '+(b.start||'?')+' to '+(b.end||'?')+': expected commission '+f(expectedAmt(b))+(sf>0?', received '+f(received(b))+' (short by '+f(sf)+')':'')+(od>0?', expected by '+payDate(D.S,b)+' ('+od+' days overdue)':'')+(b.status==='disputed'?' [disputed]':'');});
+ var tot=it.reduce(function(s,b){return s+outstanding(b);},0);
+ return 'Subject: Commission status request - '+it.length+' booking'+(it.length>1?'s':'')+'\n\nHello '+supplier+' accounts team,\n\nI am checking on commission for the following bookings'+(biz?' made through '+biz:'')+':\n\n'+lines.join('\n')+'\n\nTotal outstanding: '+f(tot)+'.\nCould you please confirm the payment status and the date each will be paid, or the reason for any difference?\n\nThank you,\n'+me;}
+function bookingsCSV(D,today){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['client','supplier','confirmation','travel_start','travel_end','booking_value','commission_pct','expected_commission','status','expected_pay_date','received','received_date','outstanding','days_overdue','shortfall','notes']];
+ (D.bookings||[]).forEach(function(b){rows.push([b.client,b.supplier,b.conf,b.start,b.end,num(b.value),num(b.pct),expectedAmt(b),b.status,payDate(D.S,b),received(b),b.receivedDate||'',outstanding(b),overdueDays(D.S,b,today),shortfall(b),b.notes||'']);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='commissiontrail.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();
+function sample(){var a=function(n){return addDays(TODAY,-n);};var S=JSON.parse(JSON.stringify(DEFAULT_S));
+ return {S:S,bookings:[
+ {id:'b1',sample:1,client:'Jordan family (sample)',supplier:'Supplier A',conf:'SAMPLE-1001',start:a(95),end:a(88),value:4000,pct:10,status:'invoiced',received:0,notes:''},
+ {id:'b2',sample:1,client:'Lee honeymoon (sample)',supplier:'Supplier B',conf:'SAMPLE-1002',start:a(30),end:a(23),value:2500,pct:12,status:'travelled',received:0,notes:''},
+ {id:'b3',sample:1,client:'Patel group (sample)',supplier:'Supplier A',conf:'SAMPLE-1003',start:addDays(TODAY,20),end:addDays(TODAY,27),value:1000,pct:8,status:'booked',received:0,notes:''},
+ {id:'b4',sample:1,client:'Ruiz cruise (sample)',supplier:'Supplier C',conf:'SAMPLE-1004',start:a(160),end:a(150),value:3000,pct:10,status:'short-paid',received:220,receivedDate:a(70),notes:'Paid less than quoted'},
+ {id:'b5',sample:1,client:'Kim city break (sample)',supplier:'Supplier B',conf:'SAMPLE-1005',start:a(200),end:a(195),value:6000,pct:10,status:'paid',received:600,receivedDate:a(100),notes:''}]};}
+var D=ld()||sample();if(!D.S)D.S=JSON.parse(JSON.stringify(DEFAULT_S));var OPEN=null;
+function money(v){return '$'+r2(v).toFixed(2);}
+function bk(id){return D.bookings.filter(function(b){return b.id===id;})[0];}
+function supOpts(sel){var c=sel.value;sel.innerHTML=D.S.suppliers.map(function(s){return '<option>'+esc(s.n)+'</option>';}).join('');if(c&&D.S.suppliers.some(function(s){return s.n===c;}))sel.value=c;}
+function render(skipEd){var S=D.S;supOpts($('n_supplier'));var fs=$('f_status'),fp=$('f_supplier'),cs=fs.value,cp=fp.value;fs.innerHTML='<option value="">All statuses</option>'+STATUSES.map(function(s){return '<option>'+s+'</option>';}).join('');fp.innerHTML='<option value="">All suppliers</option>'+S.suppliers.map(function(s){return '<option>'+esc(s.n)+'</option>';}).join('');fs.value=cs;fp.value=cp;
+ $('sampleNote').textContent=D.bookings.some(function(b){return b.sample;})?'Sample bookings (fictional, no real commission rates) are loaded so you can see how it works. Remove them with the button.':'';
+ var exp=0,rec=0,out=0,od=0,cnt=0;D.bookings.forEach(function(b){exp+=expectedAmt(b);rec+=received(b);var o=outstanding(b);out+=o;if(o>0&&overdueDays(S,b,TODAY)>0){od+=o;cnt++;}});
+ $('kpi').innerHTML='<div><span class="mut">Bookings</span><b>'+D.bookings.length+'</b></div><div><span class="mut">Expected commission</span><b>'+money(exp)+'</b></div><div><span class="mut">Received</span><b>'+money(rec)+'</b></div><div><span class="mut">Outstanding</span><b>'+money(out)+'</b></div><div><span class="mut">Overdue</span><b style="color:var(--bad)">'+money(od)+'</b><span class="mut">'+cnt+' booking(s)</span></div>';
+ var q=$('f_q').value.toLowerCase(),list=D.bookings.filter(function(b){return (!cs||b.status===cs)&&(!cp||b.supplier===cp)&&(!q||(b.client+' '+b.conf).toLowerCase().indexOf(q)>=0);}).sort(function(a,b){return (payDate(S,a)||'9')<(payDate(S,b)||'9')?-1:1;});
+ $('bTbl').innerHTML='<tr><th>Client</th><th>Supplier</th><th>Conf.</th><th>Travel end</th><th class="num">Expected</th><th>Status</th><th>Expected pay date</th><th class="num">Outstanding</th><th></th></tr>'+(list.length?list.map(function(b){var o=overdueDays(S,b,TODAY),sf=shortfall(b);return '<tr><td>'+esc(b.client)+'</td><td>'+esc(b.supplier)+'</td><td>'+esc(b.conf)+'</td><td>'+esc(b.end)+'</td><td class="num">'+money(expectedAmt(b))+'</td><td>'+esc(b.status)+(sf?' <span class="pill a">short '+money(sf)+'</span>':'')+'</td><td>'+esc(payDate(S,b))+(o?' <span class="pill r">'+o+' d overdue</span>':'')+'</td><td class="num">'+money(outstanding(b))+'</td><td><button class="btn sec" data-open="'+esc(b.id)+'">Edit</button></td></tr>';}).join(''):'<tr><td colspan="9" class="mut">No bookings found.</td></tr>');
+ var A=ageing(D,TODAY),tot=0;BUCKETS.forEach(function(k){tot+=A[k].amount;});
+ $('ageTbl').innerHTML='<tr><th>Bucket</th><th class="num">Bookings</th><th class="num">Outstanding</th></tr>'+BUCKETS.map(function(k){return '<tr><td>'+k+'</td><td class="num">'+A[k].count+'</td><td class="num">'+money(A[k].amount)+'</td></tr>';}).join('')+'<tr><td><b>Total outstanding</b></td><td></td><td class="num"><b>'+money(tot)+'</b></td></tr>';
+ var sh=D.bookings.filter(function(b){return shortfall(b)>0||b.status==='disputed';});
+ $('shortTbl').innerHTML='<tr><th>Client</th><th>Supplier</th><th>Conf.</th><th class="num">Expected</th><th class="num">Received</th><th class="num">Short by</th><th>Status</th></tr>'+(sh.length?sh.map(function(b){return '<tr><td>'+esc(b.client)+'</td><td>'+esc(b.supplier)+'</td><td>'+esc(b.conf)+'</td><td class="num">'+money(expectedAmt(b))+'</td><td class="num">'+money(received(b))+'</td><td class="num">'+money(shortfall(b)||outstanding(b))+'</td><td>'+esc(b.status)+'</td></tr>';}).join(''):'<tr><td colspan="7" class="mut">None.</td></tr>');
+ window.__fu=[];var h='';S.suppliers.forEach(function(s){var t=followUp(D,s.n,TODAY);if(t){var i=window.__fu.push(t)-1;h+='<div class="card"><b>'+esc(s.n)+'</b> - '+chaseItems(D,s.n,TODAY).length+' booking(s) to chase<div class="script">'+esc(t)+'</div><button class="btn sec" data-copy="'+i+'">Copy message</button></div>';}});$('followups').innerHTML=h||'<p class="mut">Nothing to chase right now.</p>';
+ var mo=monthly(D);$('monTbl').innerHTML='<tr><th>Month</th><th class="num">Bookings (travel end)</th><th class="num">Booking value</th><th class="num">Expected commission</th><th class="num">Received (by payment month)</th></tr>'+(mo.length?mo.map(function(m){return '<tr><td>'+m.month+'</td><td class="num">'+m.count+'</td><td class="num">'+money(m.value)+'</td><td class="num">'+money(m.expected)+'</td><td class="num">'+money(m.received)+'</td></tr>';}).join(''):'<tr><td colspan="5" class="mut">No data.</td></tr>');
+ if(!$('supTbl').contains(document.activeElement))$('supTbl').innerHTML='<tr><th>Supplier</th><th>Pay lag (days)</th><th class="num">Bookings</th><th class="num">Expected</th><th class="num">Outstanding</th><th class="num">Overdue</th><th></th></tr>'+S.suppliers.map(function(s,i){var x=supplierSummary(D,TODAY).filter(function(y){return y.supplier===s.n;})[0]||{bookings:0,expected:0,outstanding:0,overdue:0};return '<tr><td><input data-sn="'+i+'" value="'+esc(s.n)+'" style="min-width:160px"></td><td><input type="number" min="0" data-sl="'+i+'" value="'+num(s.lag)+'" style="width:90px"></td><td class="num">'+x.bookings+'</td><td class="num">'+money(x.expected)+'</td><td class="num">'+money(x.outstanding)+'</td><td class="num">'+money(x.overdue)+'</td><td><button class="btn del" data-rs="'+i+'">x</button></td></tr>';}).join('');
+ ['name','biz'].forEach(function(k){if(document.activeElement!==$('s_'+k))$('s_'+k).value=S[k]||'';});if(!skipEd)renderEditor();else updEd();}
+function renderEditor(){var el=$('editor'),b=OPEN&&bk(OPEN);if(!b){el.classList.add('hidden');return;}el.classList.remove('hidden');var S=D.S;
+ el.innerHTML='<h2>Edit booking: '+esc(b.client)+'</h2><div class="grid"><div><label>Client</label><input data-e="client" value="'+esc(b.client)+'"></div><div><label>Supplier</label><select data-e="supplier">'+S.suppliers.map(function(s){return '<option'+(b.supplier===s.n?' selected':'')+'>'+esc(s.n)+'</option>';}).join('')+'</select></div><div><label>Confirmation no.</label><input data-e="conf" value="'+esc(b.conf)+'"></div><div><label>Travel start</label><input type="date" data-e="start" value="'+esc(b.start)+'"></div><div><label>Travel end</label><input type="date" data-e="end" value="'+esc(b.end)+'"></div><div><label>Booking value</label><input type="number" step="0.01" data-e="value" value="'+num(b.value)+'"></div><div><label>Commission %</label><input type="number" step="0.1" data-e="pct" value="'+num(b.pct)+'"></div><div><label>Status</label><select data-e="status">'+STATUSES.map(function(s){return '<option'+(b.status===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div><div><label>Expected pay date (blank = travel end + supplier lag)</label><input type="date" data-e="payDate" value="'+esc(b.payDate||'')+'"></div><div><label>Received so far</label><input type="number" step="0.01" data-e="received" value="'+(num(b.received)||'')+'"></div><div><label>Received date</label><input type="date" data-e="receivedDate" value="'+esc(b.receivedDate||'')+'"></div><div><label>Notes</label><input data-e="notes" value="'+esc(b.notes||'')+'"></div></div><div class="kpi" id="edKpi" style="margin-top:10px"></div><div class="row"><button class="btn" id="closeEd">Done</button><button class="btn del" data-delb="'+esc(b.id)+'">Delete booking</button></div>';updEd();}
+function updEd(){var b=OPEN&&bk(OPEN);if(!b||!$('edKpi'))return;var o=overdueDays(D.S,b,TODAY);$('edKpi').innerHTML='<div><span class="mut">Expected commission</span><b>'+money(expectedAmt(b))+'</b></div><div><span class="mut">Expected pay date</span><b>'+esc(payDate(D.S,b)||'-')+'</b></div><div><span class="mut">Outstanding</span><b>'+money(outstanding(b))+'</b></div><div><span class="mut">Days overdue</span><b>'+o+'</b></div><div><span class="mut">Short by</span><b>'+money(shortfall(b))+'</b></div>'+((b.status==='paid'&&shortfall(b)>0)?'<div style="grid-column:1/-1;color:var(--bad)">Marked paid but received is less than expected: consider "short-paid".</div>':'');}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.e&&OPEN){var b=bk(OPEN);b[d.e]=['value','pct','received'].indexOf(d.e)>=0?num(t.value):t.value;sv();updEd();return;}
+ if(t.id==='f_q'){render();return;}
+ if(t.id==='s_name'||t.id==='s_biz'){D.S[t.id.slice(2)]=t.value;sv();return;}
+ if(d.sn!==undefined){var old=D.S.suppliers[+d.sn].n;D.S.suppliers[+d.sn].n=t.value;D.bookings.forEach(function(b){if(b.supplier===old)b.supplier=t.value;});sv();return;}
+ if(d.sl!==undefined){D.S.suppliers[+d.sl].lag=num(t.value);sv();return;}});
+document.addEventListener('change',function(e){var t=e.target,d=t.dataset;
+ if(d.e&&OPEN){var b=bk(OPEN);b[d.e]=['value','pct','received'].indexOf(d.e)>=0?num(t.value):t.value;if(d.e==='status'&&t.value==='paid'&&!num(b.received)){b.received=expectedAmt(b);if(!b.receivedDate)b.receivedDate=TODAY;}sv();render(d.e!=='status');return;}
+ if(['f_status','f_supplier'].indexOf(t.id)>=0)render();if(d.sn!==undefined||d.sl!==undefined)render();});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t){['book','age','month','sup','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});render();return;}
+ if(d.open){OPEN=d.open;renderEditor();$('editor').scrollIntoView();return;}
+ if(d.delb){if(confirm('Delete this booking?')){D.bookings=D.bookings.filter(function(b){return b.id!==d.delb;});OPEN=null;sv();render();}return;}
+ if(d.rs!==undefined){D.S.suppliers.splice(+d.rs,1);sv();render();return;}
+ if(d.copy!==undefined){var tx=window.__fu[+d.copy];if(navigator.clipboard)navigator.clipboard.writeText(tx).then(function(){t.textContent='Copied';},function(){prompt('Copy:',tx);});else prompt('Copy:',tx);return;}
+ if(t.id==='closeEd'){OPEN=null;renderEditor();return;}
+ if(t.id==='addSup'){D.S.suppliers.push({n:'New supplier',lag:30});sv();render();return;}
+ if(t.id==='addBooking'){var c=$('n_client').value.trim();if(!c||!$('n_end').value){$('n_msg').textContent='Enter the client and the travel end date.';return;}var b={id:uid(),client:c,supplier:$('n_supplier').value,conf:$('n_conf').value,start:$('n_start').value,end:$('n_end').value,value:num($('n_value').value),pct:num($('n_pct').value),excl:$('n_excl').checked,status:'booked',received:0,notes:''};D.bookings.push(b);sv();['n_client','n_conf','n_start','n_end','n_value','n_pct'].forEach(function(i){$(i).value='';});$('n_msg').textContent='Added. Expected commission '+money(expectedAmt(b))+'.';render();return;}
+ if(t.id==='clearSample'){D.bookings=D.bookings.filter(function(b){return !b.sample;});OPEN=null;sv();render();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var cc=t.id==='expcsv',bl=new Blob([cc?bookingsCSV(D,TODAY):JSON.stringify(D,null,1)],{type:cc?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=cc?'commissiontrail-bookings.csv':'commissiontrail-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.S&&x.bookings){D=x;OPEN=null;sv();render();}else alert('This file is not a CommissionTrail backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+render();
+</script></body></html>
