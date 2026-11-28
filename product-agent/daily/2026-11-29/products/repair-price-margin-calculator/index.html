@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repair Price and Margin Calculator</title>
+<style>
+:root{--ink:#222831;--mut:#5d6773;--bg:#f4f6f8;--line:#d8dee5;--acc:#0f766e;--ok:#157347;--bad:#b42318}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+header{background:var(--acc);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.93}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;color:var(--ink);cursor:pointer}nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1050px;margin:0 auto;padding:14px 12px 40px}section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}.card h2{margin:0 0 8px;font-size:17px}
+.note{color:var(--mut);font-size:13px;margin:4px 0 10px}.warn{background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;padding:8px;border:1px solid #b9c3cc;border-radius:8px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:5px 4px;font-size:13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);white-space:nowrap}td.r,th.r{text-align:right}
+#rt{min-width:980px}#rt td input{padding:6px;font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}.kpi div{background:#e6f4f2;border-radius:10px;padding:10px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.bad{color:var(--bad)}.good{color:var(--ok)}
+button.btn,label.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;display:inline-block;margin:0}button.btn.alt,label.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg{font-size:13px;color:var(--mut);min-height:18px}
+#sheet{display:none}#pl h2{margin:0}#pl table{margin:10px 0}#pl th,#pl td{border:1px solid #cdd5dd;padding:6px 8px}
+@media print{header,nav,.noprint,main>section{display:none!important}main{padding:0}body{background:#fff}#sheet{display:block!important}}
+</style></head><body>
+<header><h1>Repair Price and Margin Calculator</h1><p>Price every repair from parts, labour, warranty reserve and your target margin. Works offline; nothing is uploaded.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<div class="warn">Starting numbers are <b>examples</b>, not market prices or benchmark markups. Everything is calculated from the numbers you enter. Not financial advice.</div>
+<section id="s-set" class="on"><div class="card"><h2>Your shop settings</h2><div class="grid">
+ <div><label for="shop">Shop name</label><input id="shop"></div><div><label for="cur">Currency symbol</label><input id="cur" maxlength="4"></div>
+ <div><label for="rate">Labour rate per hour</label><input id="rate" type="number" min="0" step="0.5"></div><div><label for="mg">Target margin % (of price)</label><input id="mg" type="number" min="0" max="95" step="0.5"></div>
+ <div><label for="wr">Warranty reserve % of repair cost</label><input id="wr" type="number" min="0" step="0.5"></div><div><label for="rr">Return rate % (stress test)</label><input id="rr" type="number" min="0" max="100" step="0.5"></div>
+ <div><label for="rc">Cost of a return, % of parts + labour</label><input id="rc" type="number" min="0" step="5"></div><div><label for="rule">Price rounding</label><select id="rule"><option value="none">None (to the cent)</option><option value="up1">Up to the next whole number</option><option value="up5">Up to the next multiple of 5</option><option value="x99">Up to the next price ending .99</option></select></div>
+ <div><label for="dg">Diagnostic fee</label><input id="dg" type="number" min="0" step="0.5"></div><div><label for="dc">Credit diagnostic fee toward the repair?</label><select id="dc"><option value="yes">Yes</option><option value="no">No</option></select></div></div>
+ <p class="note">Price = repair cost / (1 - target margin), then rounded up by your rule. Repair cost = parts + labour + warranty reserve. The return-rate stress test adds the expected cost of re-doing returned repairs (return rate x return cost) and shows the margin you would really keep. If your warranty reserve already covers returns, set the return cost to 0.</p></div></section>
+<section id="s-cat"><div class="card"><h2>Repair catalogue</h2><p class="note">One row per device model and repair. Prices recalculate as you type.</p><div class="tw"><table id="rt"><thead><tr><th>Device</th><th>Repair</th><th>Parts cost</th><th>Labour min</th><th class="r">Repair cost</th><th class="r">Price</th><th class="r">Margin at price</th><th class="r">Margin after returns</th><th class="r">Price to keep target after returns</th><th></th></tr></thead><tbody></tbody></table></div>
+ <div class="row"><button class="btn" id="addR">Add repair</button><button class="btn alt" id="clrR">Clear catalogue</button></div><div class="kpi" id="rk"></div></div></section>
+<section id="s-pl"><div class="card"><h2>Customer price list</h2><div class="row noprint" style="margin:0 0 10px"><button class="btn" id="print">Print / save as PDF</button><button class="btn alt" id="csv">Export catalogue (CSV)</button><label class="btn alt">Import catalogue (CSV)<input id="impCsv" type="file" accept=".csv,text/csv" hidden></label><button class="btn alt" id="exp">Back up (JSON)</button><label class="btn alt">Restore backup<input id="imp" type="file" accept="application/json" hidden></label><button class="btn alt" id="reset">Reset to examples</button></div><p class="msg noprint" id="msg" role="status"></p><div id="pl"></div></div></section>
+</main>
+<div id="sheet"></div>
+<script id="logic">
+const RP = (function(){
+  const n = x => { x = parseFloat(x); return isFinite(x) ? x : 0; };
+  const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+  function roundPrice(p, rule){ p = r2(p); if (p <= 0) return 0; if (rule === 'up1') return Math.ceil(p - 1e-9); if (rule === 'up5') return Math.ceil(p / 5 - 1e-9) * 5; if (rule === 'x99') return r2(Math.ceil(p + 0.01 - 1e-9) - 0.01); return p; }
+  function calc(row, S){ const rate = n(S.rate), mg = Math.min(95, Math.max(0, n(S.mg))) / 100, wr = Math.max(0, n(S.wr)) / 100, rr = Math.min(100, Math.max(0, n(S.rr))) / 100, rc = Math.max(0, n(S.rc)) / 100;
+    const parts = Math.max(0, n(row.parts)), mins = Math.max(0, n(row.mins)); const labour = mins / 60 * rate; const base = parts + labour; const cost = base * (1 + wr);
+    const raw = cost / (1 - mg), price = roundPrice(raw, S.rule); const marginAt = price > 0 ? (price - cost) / price : null;
+    const expCost = cost + rr * base * rc; const marginRet = price > 0 ? (price - expCost) / price : null; const rawKeep = expCost / (1 - mg), keep = roundPrice(rawKeep, S.rule);
+    return { labour: r2(labour), base: r2(base), cost: r2(cost), raw: r2(raw), price, marginAt, expCost: r2(expCost), marginRet, keep, profit: r2(price - cost) }; }
+  function customerPrice(price, S){ const d = Math.max(0, n(S.dg)); return S.dc === 'yes' ? { price, afterCredit: r2(Math.max(0, price - d)) } : { price, afterCredit: price }; }
+  const pct = x => x === null ? 'n/a' : (Math.round(x * 1000) / 10).toFixed(1) + '%';
+  function parseCsv(text){ const rows = []; let row = [], cur = '', q = false; text = String(text).replace(/^﻿/, ''); for (let i = 0; i < text.length; i++){ const ch = text[i]; if (q){ if (ch === '"'){ if (text[i + 1] === '"'){ cur += '"'; i++; } else q = false; } else cur += ch; } else if (ch === '"') q = true; else if (ch === ','){ row.push(cur); cur = ''; } else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(x => x !== '')) rows.push(row); row = []; } else cur += ch; } row.push(cur); if (row.some(x => x !== '')) rows.push(row); return rows; }
+  function importRows(text){ const rows = parseCsv(text); if (!rows.length) return { added: [], skipped: 0, error: 'The file is empty.' }; const head = rows[0].map(h => String(h).trim().toLowerCase()); const ix = k => head.indexOf(k); if (ix('device') < 0 || ix('repair') < 0) return { added: [], skipped: 0, error: 'Needs "device" and "repair" columns.' }; const added = []; let skipped = 0;
+    rows.slice(1).forEach(r => { const dev = String(r[ix('device')] || '').trim(), rep = String(r[ix('repair')] || '').trim(); if (!dev && !rep){ skipped++; return; } const num = k => { const v = ix(k) >= 0 ? parseFloat(r[ix(k)]) : NaN; return isFinite(v) && v >= 0 ? v : ''; }; added.push({ device: dev, repair: rep, parts: num('parts'), mins: num('minutes') === '' ? num('mins') : num('minutes') }); }); return { added, skipped, error: '' }; }
+  const csvCell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  function toCsv(rows, S){ return ['device,repair,parts,minutes,price'].concat(rows.map(r => [r.device, r.repair, n(r.parts), n(r.mins), calc(r, S).price].map(csvCell).join(','))).join('\n'); }
+  return { n, r2, roundPrice, calc, customerPrice, pct, parseCsv, importRows, toCsv };
+})();
+if (typeof module !== 'undefined') module.exports = RP;
+</script>
+<script id="ui">
+(function(){
+const DEF = { shop: 'Your Repair Shop', cur: '$', rate: 40, mg: 50, wr: 5, rr: 3, rc: 100, rule: 'up5', dg: 25, dc: 'yes',
+  rows: [{ device: 'Example phone A', repair: 'Screen replacement', parts: 60, mins: 45 }, { device: 'Example phone A', repair: 'Battery', parts: 18, mins: 20 }, { device: 'Example phone B', repair: 'Charging port', parts: 12, mins: 40 }, { device: 'Example laptop', repair: 'SSD upgrade and OS install', parts: 55, mins: 60 }] };
+let S; const KEY = 'repairprice-v1'; const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function load(){ try{ const t = localStorage.getItem(KEY); if (t){ const o = JSON.parse(t); S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); if (!Array.isArray(S.rows)) S.rows = []; return; } }catch(e){} S = JSON.parse(JSON.stringify(DEF)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const money = x => (S.cur || '') + (Math.round(x * 100) / 100).toFixed(2);
+const tabs = [['s-set', 'Settings'], ['s-cat', 'Catalogue'], ['s-pl', 'Price list']];
+function showTab(id){ tabs.forEach(t => $(t[0]).classList.toggle('on', t[0] === id)); [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); renderAll(); }
+tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t[1]; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.onclick = () => showTab(t[0]); $('tabs').appendChild(b); });
+const IDS = ['shop', 'cur', 'rate', 'mg', 'wr', 'rr', 'rc', 'rule', 'dg', 'dc'];
+function fill(){ IDS.forEach(k => $(k).value = S[k]); }
+$('s-set').addEventListener('input', () => { IDS.forEach(k => S[k] = $(k).value); save(); });
+const kpi = (l, v, c) => '<div><b class="' + (c || '') + '">' + v + '</b><span>' + l + '</span></div>';
+function rowCells(r){ const c = RP.calc(r, S); return { c, html: '<td class="r cost">' + money(c.cost) + '</td><td class="r price"><b>' + money(c.price) + '</b></td><td class="r mat">' + RP.pct(c.marginAt) + '</td><td class="r mar ' + (c.marginRet !== null && c.marginRet * 100 < RP.n(S.mg) - 0.05 ? 'bad' : '') + '">' + RP.pct(c.marginRet) + '</td><td class="r keep">' + money(c.keep) + '</td>' }; }
+function renderCat(){ const tb = document.querySelector('#rt tbody');
+  tb.innerHTML = S.rows.length ? S.rows.map((r, i) => '<tr data-i="' + i + '"><td><input data-f="device" value="' + esc(r.device) + '" style="min-width:130px"></td><td><input data-f="repair" value="' + esc(r.repair) + '" style="min-width:150px"></td><td><input data-f="parts" type="number" min="0" step="0.01" value="' + esc(r.parts) + '" style="width:80px"></td><td><input data-f="mins" type="number" min="0" step="5" value="' + esc(r.mins) + '" style="width:74px"></td>' + rowCells(r).html + '<td><button class="btn alt" data-del="' + i + '" aria-label="Delete repair">x</button></td></tr>').join('') : '<tr><td colspan="10">No repairs yet. Add one or import a CSV.</td></tr>';
+  const cs = S.rows.map(r => RP.calc(r, S)).filter(c => c.price > 0); const avg = cs.length ? cs.reduce((s, c) => s + c.marginAt, 0) / cs.length : null; const low = cs.length ? Math.min(...cs.map(c => c.marginRet)) : null;
+  $('rk').innerHTML = kpi('Repairs listed', S.rows.length) + kpi('Average margin at your prices', RP.pct(avg)) + kpi('Lowest margin after returns', RP.pct(low), low !== null && low * 100 < RP.n(S.mg) - 0.05 ? 'bad' : ''); }
+$('rt').addEventListener('input', e => { const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return; const r = S.rows[+tr.dataset.i]; r[f] = e.target.value; save(); const cc = rowCells(r); tr.querySelector('.cost').textContent = money(cc.c.cost); tr.querySelector('.price').innerHTML = '<b>' + money(cc.c.price) + '</b>'; tr.querySelector('.mat').textContent = RP.pct(cc.c.marginAt); const m = tr.querySelector('.mar'); m.textContent = RP.pct(cc.c.marginRet); m.className = 'r mar ' + (cc.c.marginRet !== null && cc.c.marginRet * 100 < RP.n(S.mg) - 0.05 ? 'bad' : ''); tr.querySelector('.keep').textContent = money(cc.c.keep); });
+$('rt').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b){ S.rows.splice(+b.dataset.del, 1); save(); renderAll(); } });
+$('addR').onclick = () => { S.rows.push({ device: '', repair: '', parts: '', mins: '' }); save(); renderCat(); };
+$('clrR').onclick = () => { if (confirm('Remove all repairs?')){ S.rows = []; save(); renderCat(); } };
+function plHtml(){ const rows = S.rows.filter(r => RP.calc(r, S).price > 0); const d = RP.n(S.dg);
+  return '<h2>' + esc(S.shop) + '</h2><p>Repair price list' + (d > 0 ? ' &middot; Diagnostic fee ' + money(d) + (S.dc === 'yes' ? ' (credited toward the repair if you go ahead)' : '') : '') + '</p><table><thead><tr><th>Device</th><th>Repair</th><th style="text-align:right">Price</th></tr></thead><tbody>' + (rows.length ? rows.map(r => '<tr><td>' + esc(r.device) + '</td><td>' + esc(r.repair) + '</td><td style="text-align:right">' + money(RP.calc(r, S).price) + '</td></tr>').join('') : '<tr><td colspan="3">No repairs listed.</td></tr>') + '</tbody></table><p style="font-size:12px;color:#5d6773">Prices are estimates until the device is inspected. Warranty terms: ask in store.</p>'; }
+function renderPl(){ $('pl').innerHTML = plHtml(); $('sheet').innerHTML = plHtml(); }
+function renderAll(){ renderCat(); renderPl(); }
+$('print').onclick = () => { renderPl(); window.print(); };
+const dl = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); };
+$('csv').onclick = () => dl('repair-catalogue.csv', RP.toCsv(S.rows, S), 'text/csv'); $('exp').onclick = () => dl('repair-price-backup.json', JSON.stringify(S, null, 1), 'application/json');
+$('impCsv').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { const res = RP.importRows(r.result); if (res.error){ alert('Import failed: ' + res.error); return; } S.rows = S.rows.concat(res.added); save(); renderAll(); $('msg').textContent = 'Imported ' + res.added.length + ' repair(s)' + (res.skipped ? ', skipped ' + res.skipped + ' empty row(s).' : '.'); }; r.readAsText(f); };
+$('imp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try{ const o = JSON.parse(r.result); if (!o || !Array.isArray(o.rows)) throw 0; S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); save(); fill(); renderAll(); $('msg').textContent = 'Backup restored.'; }catch(x){ alert('That file is not a Repair Price backup.'); } }; r.readAsText(f); };
+$('reset').onclick = () => { if (confirm('Reset everything to the example data?')){ S = JSON.parse(JSON.stringify(DEF)); save(); fill(); renderAll(); } };
+load(); fill(); showTab('s-set');
+})();
+</script></body></html>

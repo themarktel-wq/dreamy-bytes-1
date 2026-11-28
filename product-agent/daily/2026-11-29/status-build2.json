@@ -1,0 +1,10 @@
+{
+ "stage": "build2",
+ "date": "2026-11-29",
+ "products": {
+  "d20261129-05": {"slug": "repair-price-margin-calculator", "name": "Repair Price and Margin Calculator", "status": "built", "qa": "pass (23 checks, Chromium only)", "price_usd": 25, "files": ["index.html", "README.md", "cover.png"]},
+  "d20261129-06": {"slug": "pickup-nudge-n8n", "name": "Pickup Nudge: Uncollected Device Reminder n8n Flow", "status": "built", "qa": "pass (simulator only; not run on live n8n/email/SMS/Sheets; not legal advice)", "price_usd": 45, "files": ["workflows/ (2 n8n JSON files)", "sheet-templates/Tickets.csv", "SETUP.md", "README.md", "cover.png"]},
+  "d20261129-09": {"slug": "trip-planning-fee-hourly-rate-sheet", "name": "Trip Planning Fee and Hourly Rate Sheet", "status": "built", "qa": "pass (153 formulas, 0 errors, values match independent maths; LibreOffice only)", "price_usd": 24, "files": ["Trip-Planning-Fee-and-Hourly-Rate-Sheet.xlsx", "README.md", "cover.png"]}
+ },
+ "summary": {"built": 3, "failed": 0}
+}
