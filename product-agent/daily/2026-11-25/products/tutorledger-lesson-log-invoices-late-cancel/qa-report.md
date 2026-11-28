@@ -11,3 +11,6 @@ Result: PASS (tested items below).
 - JSON restore with a real backup file; clipboard permission paths.
 - Legality of late-cancel fees in any jurisdiction; the policy wording is a template.
 - Sample data dates are generated relative to today; date edge cases around time zones were not tested.
+
+## Later fix (2026-11-29)
+While building a later product a keyboard-focus bug pattern was found: typing in a table field (family rate here, source priority in Lead Clock) rebuilt that table and dropped focus after each keystroke. The table is no longer rebuilt while one of its fields has focus. All automated tests above were re-run and pass. Not covered by a new automated typing test.

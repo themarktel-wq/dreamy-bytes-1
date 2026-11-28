@@ -10,3 +10,6 @@ Result: PASS (tested items below).
 - Safari, Firefox, real phones; clipboard permission paths; JSON restore with a real file.
 - Time zone or daylight-saving edge cases (times are the browser's local time); business-hours-only timing is not offered.
 - Real agents: no agent has used it; sample leads are fictional. No effect on response speed or conversion is measured or claimed.
+
+## Later fix (2026-11-29)
+While building a later product a keyboard-focus bug pattern was found: typing in a table field (family rate here, source priority in Lead Clock) rebuilt that table and dropped focus after each keystroke. The table is no longer rebuilt while one of its fields has focus. All automated tests above were re-run and pass. Not covered by a new automated typing test.
