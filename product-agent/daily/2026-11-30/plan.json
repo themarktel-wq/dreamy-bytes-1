@@ -1,0 +1,396 @@
+{
+ "date": "2026-11-30",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "home-daycare",
+  "freelance-creatives",
+  "interior-designers"
+ ],
+ "total": 10,
+ "software_count": 7,
+ "software_share": 0.7,
+ "products": [
+  {
+   "id": "d20261130-01",
+   "niche": "home-daycare",
+   "name": "Tuition and Late-Fee Ledger for Home Daycares",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "unique_concept": "Payment-neutral weekly tuition ledger that applies the provider's own written rules (per-minute late pick-up fee, late-payment fee, absence credits) and prints a family statement.",
+   "persona": "Home daycare provider (3-8 children)",
+   "pain_points": "Chasing tuition; arguments about late pick-ups",
+   "pitch_points": "Rules applied the same for every family; statements in seconds; no per-child fee",
+   "features": [
+    "Families and children, weekly rate, due day",
+    "Attendance log with pick-up time vs closing time",
+    "Late pick-up fee = minutes late x per-minute fee after grace (all user-set)",
+    "Late-payment fee and absence-credit rules (user-set)",
+    "Printable statement per family, payments log by any method",
+    "CSV export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. late_fee = max(0, minutes_late - grace) x fee_per_min; balance = charges - credits - payments. No legal text; README: check your licensing rules and contract. Unit tests with 3 families + phone width.",
+   "evidence_refs": [
+    "C3",
+    "C2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "Procare Home",
+     "MyKidReports (free)",
+     "Kinderflow free tier"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Crowded with free/cheap tools (C2); differentiation is rule-driven fee ledger only"
+  },
+  {
+   "id": "d20261130-02",
+   "niche": "home-daycare",
+   "name": "Home Daycare Rate and Income Sheet",
+   "type": "xlsx",
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "unique_concept": "Spreadsheet that works out cost per child-hour and the weekly rate needed for a target income, with open-slot scenarios (user-entered).",
+   "persona": "Home daycare provider",
+   "pain_points": "Rising costs; unsure of rate",
+   "pitch_points": "See break-even enrolment; test rate change",
+   "features": [
+    "Costs sheet (food, supplies, insurance, utilities share, substitute)",
+    "Capacity and enrolment scenarios",
+    "Cost per child-hour and break-even rate",
+    "Rate increase scenario",
+    "Annual income projection (no tax advice)"
+   ],
+   "build_spec": "tools/sheets openpyxl + recalc; expected-value tests; footer 'not tax advice'.",
+   "evidence_refs": [
+    "C1",
+    "C4"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "generic Etsy daycare sheets",
+     "Procare reports",
+     "spreadsheets"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Weak evidence of willingness to pay; low price"
+  },
+  {
+   "id": "d20261130-03",
+   "niche": "freelance-creatives",
+   "name": "ChangeOrder Desk: Scope and Revision Tracker",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "unique_concept": "Records what a project includes (deliverables and revision rounds), logs every extra request and generates a priced change order the client can approve.",
+   "persona": "Solo web/marketing freelancer",
+   "pain_points": "Clients keep adding requests; unpaid extra work",
+   "pitch_points": "Boundaries on paper; extras priced; client approval record",
+   "features": [
+    "Project scope list and included revision rounds",
+    "Request log (date, requested by, hours estimate, price)",
+    "Auto change order document with approval line",
+    "Running scope vs billed summary",
+    "Print/PDF, CSV export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. extra_price = est_hours x rate (or flat user price); totals vs contract amount. No legal text; README notes: have your contract reference change orders. Unit tests + phone width.",
+   "evidence_refs": [
+    "F3",
+    "F4"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "HoneyBook",
+     "Bonsai",
+     "Dubsado"
+    ]
+   },
+   "score_out_of_40": 25,
+   "score_note": "F3's 75% figure is from a creative-agency report seen via a slide deck (Low-Med)"
+  },
+  {
+   "id": "d20261130-04",
+   "niche": "freelance-creatives",
+   "name": "Project Price Builder: Fixed Fee from Hours",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 29,
+   "unique_concept": "Builds a fixed project price from task hours, buffer, revision allowance and deposit schedule, then shows the effective hourly rate if scope grows by 10-30% (user-set).",
+   "persona": "Solo web/marketing freelancer",
+   "pain_points": "Underpricing fixed projects",
+   "pitch_points": "Price with buffer; see risk if scope grows; deposit plan",
+   "features": [
+    "Task list with hours",
+    "Buffer % and revision allowance hours",
+    "Fixed price = hours x rate x (1 + buffer)",
+    "Effective hourly rate under scope growth scenarios",
+    "Deposit/milestone schedule, printable proposal summary"
+   ],
+   "build_spec": "Single-file HTML. price = sum(hours) x rate x (1+buffer) + revision_hours x rate; effective_rate = price/(hours x (1+growth)). Unit tests.",
+   "evidence_refs": [
+    "F3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "Bonsai",
+     "HoneyBook",
+     "Moxie"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Evidence Low-Med"
+  },
+  {
+   "id": "d20261130-05",
+   "niche": "freelance-creatives",
+   "name": "Invoice Chaser: Late Payment Reminder n8n Flow",
+   "type": "n8n",
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 45,
+   "unique_concept": "n8n flow that reads an invoice Sheet and sends a polite-to-firm reminder ladder, stops when paid, and gives you a weekly outstanding summary.",
+   "persona": "Solo freelancer / tiny agency",
+   "pain_points": "Late payments from clients",
+   "pitch_points": "Consistent reminders; less awkwardness; summary",
+   "features": [
+    "Invoices sheet (client, email, amount, due date, status)",
+    "Reminders at due-3, due, +7, +14 days with tone ladder",
+    "Paid status stops reminders",
+    "Weekly outstanding total",
+    "Gmail drafts or send (user-set), credentials placeholders"
+   ],
+   "build_spec": "tools/n8n workflow JSON validated by sim.js; QA states not run live; README notes late-fee terms must be in your contract.",
+   "evidence_refs": [
+    "F2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "HoneyBook reminders",
+     "Bonsai",
+     "FreshBooks (not verified)"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "F2 is a 2022 New York survey (regional)"
+  },
+  {
+   "id": "d20261130-06",
+   "niche": "freelance-creatives",
+   "name": "Retainer Hours Tracker",
+   "type": "xlsx",
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 24,
+   "unique_concept": "Spreadsheet that tracks retainer hours included vs used per client per month, rolls over rules you set and computes overage billing.",
+   "persona": "Tiny agency / consultant",
+   "pain_points": "Retainers consumed beyond included hours",
+   "pitch_points": "See usage early; bill overage",
+   "features": [
+    "Clients sheet (retainer fee, included hours, rollover rule)",
+    "Time log by client/task",
+    "Monthly usage % and overage amount",
+    "Effective hourly rate per client",
+    "Alerts at 75/90/100% (user-set)"
+   ],
+   "build_spec": "tools/sheets openpyxl + recalc; expected-value tests.",
+   "evidence_refs": [
+    "F3",
+    "F4"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "Bonsai time tracking",
+     "Toggl (free tier)",
+     "generic sheets"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Evidence Low"
+  },
+  {
+   "id": "d20261130-07",
+   "niche": "interior-designers",
+   "name": "Procurement Tracker for Interior Designers",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 35,
+   "unique_concept": "Per-project order board with vendor, deposit/balance, lead time, promised ETA, tracking number and overdue flags, plus a copy-ready client update.",
+   "persona": "Solo interior designer",
+   "pain_points": "Where is the sofa; orders tracked by one person in email",
+   "pitch_points": "One board of everything ordered; overdue vendor list; client updates in a click",
+   "features": [
+    "Projects and clients",
+    "Order lines (item, vendor, PO no., ordered date, lead time weeks, ETA, tracking, status)",
+    "Deposit/balance paid flags (amounts, no accounting claims)",
+    "Overdue and delayed list, vendor follow-up message",
+    "Client update text per project, CSV export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. eta = ordered + lead_time; overdue = today > eta and status != received. Unit tests + phone width.",
+   "evidence_refs": [
+    "I4",
+    "I2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "Studio Designer",
+     "Houzz Pro",
+     "Mydoma"
+    ]
+   },
+   "score_out_of_40": 26,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261130-08",
+   "niche": "interior-designers",
+   "name": "Fee Compare: Flat vs Hourly vs Cost-Plus Calculator",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 29,
+   "unique_concept": "Enter one project's estimated hours, product spend and markup and see what flat, hourly, cost-plus and percentage fees each pay you per hour, with reference ranges shown only as marketplace context.",
+   "persona": "Solo interior designer",
+   "pain_points": "Unsure which fee model pays best",
+   "pitch_points": "Compare models side by side; effective hourly rate",
+   "features": [
+    "Inputs: hours by phase, product spend, markup %, project budget",
+    "Fee models: flat, hourly, cost-plus, % of budget",
+    "Effective hourly rate and total per model",
+    "Risk view if hours grow +20% (user-set)",
+    "Printable comparison"
+   ],
+   "build_spec": "Single-file HTML. effective_rate = fee/hours for each model; cost_plus = spend x markup% ; percent = budget x pct. Fiverr ranges (I3) labelled indicative. Unit tests.",
+   "evidence_refs": [
+    "I3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "generic fee guides",
+     "Studio Designer",
+     "Houzz Pro"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "I3 is marketplace/guide data (Low-Med)"
+  },
+  {
+   "id": "d20261130-09",
+   "niche": "interior-designers",
+   "name": "Weekly Project Status n8n Flow",
+   "type": "n8n",
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 45,
+   "unique_concept": "n8n flow reading the order Sheet to draft a weekly status email per project (arrived, in transit, delayed with new ETA).",
+   "persona": "Solo/small studio",
+   "pain_points": "Clients chase for updates; designers send biweekly updates by hand",
+   "pitch_points": "Weekly updates drafted automatically; fewer client chases",
+   "features": [
+    "Orders sheet (same columns as the Procurement Tracker CSV)",
+    "Weekly grouping by project/client",
+    "Gmail drafts with status table",
+    "Delay highlighting",
+    "Credentials placeholders; drafts only"
+   ],
+   "build_spec": "tools/n8n workflow JSON validated by sim.js; QA states not run live.",
+   "evidence_refs": [
+    "I4"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "Studio Designer client portal",
+     "Houzz Pro",
+     "manual emails"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Companion to product 07; qualitative evidence only"
+  },
+  {
+   "id": "d20261130-10",
+   "niche": "interior-designers",
+   "name": "Design Budget and Markup Sheet",
+   "type": "xlsx",
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 24,
+   "unique_concept": "Per-item sheet showing trade cost, discount, markup, client price and margin, with a project total and deposit schedule (all percentages user-entered).",
+   "persona": "Solo interior designer",
+   "pain_points": "Pricing inconsistent across items",
+   "pitch_points": "See margin per item and per project",
+   "features": [
+    "Items sheet (cost, trade discount, markup, shipping)",
+    "Client price and margin",
+    "Project totals and deposit/balance schedule",
+    "Category summary",
+    "Variance vs client budget"
+   ],
+   "build_spec": "tools/sheets openpyxl + recalc; expected-value tests. No default markup percentages.",
+   "evidence_refs": [
+    "I3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (88 entries) and daily 2026-11-24..29 products; no duplicate",
+    "competitors": [
+     "generic Etsy design sheets",
+     "Houzz Pro estimates",
+     "Mydoma"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Evidence Low (no markup/discount survey found)"
+  }
+ ],
+ "stage_counts": {
+  "build1": 4,
+  "build2": 3,
+  "build3": 3
+ },
+ "stage_software": {
+  "build1": 3,
+  "build2": 2,
+  "build3": 2
+ },
+ "dropped_below_gate": [
+  {
+   "name": "Daycare Parent Contract and Policy Pack",
+   "score": 22,
+   "reason": "free state templates exist (C3); legal-adjacent"
+  },
+  {
+   "name": "Daycare Tax Time-Space Calculator",
+   "score": 0,
+   "reason": "no tax evidence found; tax advice out of scope"
+  },
+  {
+   "name": "Freelancer Utilisation Dashboard",
+   "score": 22,
+   "reason": "duplicates earlier true-hourly-rate sheets"
+  }
+ ],
+ "stage_note": "Only 10 products pass the 24/40 gate (2/4/4 per niche); stages hold 4/3/3, below the 4-5 target.",
+ "blocked_or_missing": [
+  "Reddit/Facebook group threads not returned by WebSearch",
+  "Meta Ad Library not reachable",
+  "No direct WebFetch tool: research used search-result summaries only",
+  "IBISWorld, ACF, Upwork, MBO reports not read in full",
+  "No national home-daycare provider count; no tax evidence for daycare; no scope-creep survey; no interior-designer deposit/markup data",
+  "Freelancer and interior-design counts differ widely across sources"
+ ]
+}
