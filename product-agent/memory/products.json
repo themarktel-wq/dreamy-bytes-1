@@ -778,5 +778,105 @@
   "status": "built, delivered in pack.zip, untested in market",
   "market_results": null,
   "notes": "QA: pass (889 formulas, 0 errors, 216 values match independent maths + 3 round trips; LibreOffice only)"
+ },
+ {
+  "id": "d20261129-01",
+  "type": "html tool",
+  "niche": "pest-control: ServiceLog: Application Record and Visit Report Generator",
+  "price_usd": 35,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261129-02",
+  "type": "html tool",
+  "niche": "pest-control: Recurring Plan Pricer: Pest Service Plan Calculator",
+  "price_usd": 29,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (44 unit assertions, Chromium only)"
+ },
+ {
+  "id": "d20261129-03",
+  "type": "xlsx",
+  "niche": "pest-control: Pest Business Cost and Margin Sheet",
+  "price_usd": 24,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261129-04",
+  "type": "html tool",
+  "niche": "repair-shops: RepairTicket: Intake, Approval and Pickup Tracker",
+  "price_usd": 35,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261129-05",
+  "type": "html tool",
+  "niche": "repair-shops: Repair Price and Margin Calculator",
+  "price_usd": 25,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (23 checks, Chromium only)"
+ },
+ {
+  "id": "d20261129-06",
+  "type": "n8n",
+  "niche": "repair-shops: Pickup Nudge: Uncollected Device Reminder n8n Flow",
+  "price_usd": 45,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (simulator only; not run on live n8n/email/SMS/Sheets; not legal advice)"
+ },
+ {
+  "id": "d20261129-07",
+  "type": "xlsx",
+  "niche": "repair-shops: Repair Shop Daily Profit Sheet",
+  "price_usd": 24,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (1977 formulas, 0 errors, 420 values match independent maths; LibreOffice only)"
+ },
+ {
+  "id": "d20261129-08",
+  "type": "html tool",
+  "niche": "travel-advisors: CommissionTrail: Travel Commission Tracker",
+  "price_usd": 35,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261129-09",
+  "type": "xlsx",
+  "niche": "travel-advisors: Trip Planning Fee and Hourly Rate Sheet",
+  "price_usd": 24,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (153 formulas, 0 errors, values match independent maths; LibreOffice only)"
+ },
+ {
+  "id": "d20261129-10",
+  "type": "n8n",
+  "niche": "travel-advisors: Commission Chaser n8n Flow",
+  "price_usd": 45,
+  "built": "2026-11-29",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (simulated + 45 logic tests; not run on live n8n/Gmail/Sheets)"
  }
 ]
