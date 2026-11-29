@@ -1,0 +1,534 @@
+{
+ "name": "Weekly project status drafts",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "weeksInterval": 1,
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 8,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "id": "abb131c1-a601-5d24-aeb2-665533ae7f61",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Business",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "bbccfb32-2dae-592f-8065-249b5b8d53fd",
+       "name": "yourName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "74a209dd-48b1-5e14-a1cf-df73e95df034",
+       "name": "skipUnchanged",
+       "value": "no",
+       "type": "string"
+      },
+      {
+       "id": "7e9bf5dc-3579-5735-9e70-a8c1cfa4fbbb",
+       "name": "testToday",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "f6f0d927-0ce0-5cfd-8535-7a6c0952bb7c",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Orders",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "83041136-e2a6-5fcb-8167-fe80e3732626",
+   "name": "Read orders",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Projects",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "81fe427c-d9e9-50cd-bb84-c51e2dd13662",
+   "name": "Read projects",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Status Log",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "d29dfe63-7c9f-5fe6-a123-004cbb311771",
+   "name": "Read status log",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1120,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json, DAY = 864e5;\nconst ok = s => /^\\d{4}-\\d{2}-\\d{2}$/.test(String(s || '').trim());\nconst toDay = s => { const p = String(s).trim().split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };\nconst valid = s => { if (!ok(s)) return false; const t = toDay(s), d = new Date(t); return d.toISOString().slice(0, 10) === String(s).trim(); };\nlet T; if (valid(c.testToday)) T = toDay(c.testToday); else { const n = new Date(); T = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }\nconst iso = t => new Date(t).toISOString().slice(0, 10);\nconst pretty = s => { const d = new Date(toDay(s)); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); };\nconst todayStr = iso(T), me = c.yourName || '', skipSame = String(c.skipUnchanged || 'no').toLowerCase() === 'yes';\nconst orders = $('Read orders').all().map(i => i.json), projects = $('Read projects').all().map(i => i.json), log = $('Read status log').all().map(i => i.json);\nconst norm = s => String(s || '').trim().toLowerCase();\nconst clients = {}; projects.forEach(p => { if (p.project) clients[norm(p.project)] = { client: p.client || '', email: String(p.client_email || '').trim(), contact: p.contact_name || '' }; });\nconst lastSig = {}, completed = {}; log.forEach(l => { if (!l.project) return; const k = norm(l.project), t = ok(String(l.logged_at || '').slice(0, 10)) ? toDay(String(l.logged_at).slice(0, 10)) : 0; if (!lastSig[k] || t >= lastSig[k].t) lastSig[k] = { t, sig: String(l.signature || '') }; if (String(l.signature || '').startsWith('COMPLETE')) completed[k] = true; });\nconst eta = o => { if (valid(o.eta)) return String(o.eta).trim(); const lw = parseFloat(o.lead_weeks); if (valid(o.ordered) && isFinite(lw) && lw >= 0) return iso(toDay(o.ordered) + Math.round(lw * 7) * DAY); return ''; };\nconst byProject = {}, skipped = [];\nfor (const o of orders) {\n  if (!o.project && !o.item) continue;\n  if (!o.project) { skipped.push((o.item || 'row') + ' (no project name)'); continue; }\n  const st = norm(o.status); if (st === 'cancelled' || st === 'canceled') continue;\n  const g = byProject[norm(o.project)] || (byProject[norm(o.project)] = { project: String(o.project).trim(), items: [] });\n  const e = eta(o), item = { name: o.item || 'Item', vendor: o.vendor || '', status: st, eta: e, tracking: String(o.tracking || '').trim() };\n  if (st === 'received') item.k = 'arrived'; else if (st === 'planned' || st === '') item.k = 'planned';\n  else if (!e) item.k = 'noeta'; else { const late = Math.round((T - toDay(e)) / DAY); if (late > 0) { item.k = 'late'; item.late = late; } else item.k = 'way'; }\n  g.items.push(item);\n}\nconst out = [], lines = [], noEmail = [], unchanged = [], late = [];\nfor (const k of Object.keys(byProject)) {\n  const g = byProject[k], cl = clients[k] || { client: '', email: '', contact: '' }, it = g.items;\n  const open = it.filter(x => x.k === 'way' || x.k === 'late' || x.k === 'noeta'), planned = it.filter(x => x.k === 'planned'), arrived = it.filter(x => x.k === 'arrived');\n  open.filter(x => x.k === 'late').forEach(x => late.push(g.project + ': ' + x.name + (x.vendor ? ' (' + x.vendor + ')' : '') + ', ' + x.late + ' day' + (x.late === 1 ? '' : 's') + ' past ' + pretty(x.eta)));\n  const complete = !open.length && arrived.length > 0 && !planned.length;\n  if (!open.length && !(complete && !completed[k])) continue;\n  const sig = complete ? 'COMPLETE' : it.map(x => x.name + '|' + x.k + '|' + x.eta).sort().join(';');\n  if (skipSame && lastSig[k] && lastSig[k].sig === sig) { unchanged.push(g.project); continue; }\n  const sec = (t, a) => a.length ? '\\n' + t + '\\n' + a.join('\\n') + '\\n' : '';\n  const hello = 'Hi' + (cl.contact || cl.client ? ' ' + (cl.contact || cl.client) : '') + ',\\n\\n';\n  let body;\n  if (complete) body = hello + 'Good news: every item for ' + g.project + ' has now arrived:\\n\\n' + arrived.map(x => '- ' + x.name).join('\\n') + '\\n\\nI will be in touch about the next steps.\\n\\n' + me;\n  else body = hello + 'Here is where the orders for ' + g.project + ' stand as of ' + pretty(todayStr) + ':\\n' + sec('Arrived', arrived.map(x => '- ' + x.name)) + sec('On the way', it.filter(x => x.k === 'way').map(x => '- ' + x.name + ': expected ' + pretty(x.eta) + (x.tracking ? ' (tracking: ' + x.tracking + ')' : ''))) + sec('Running late', it.filter(x => x.k === 'late').map(x => '- ' + x.name + ': was expected ' + pretty(x.eta) + ' (' + x.late + ' day' + (x.late === 1 ? '' : 's') + ' ago). I am following up with the vendor for a new date' + (x.tracking ? ' (tracking: ' + x.tracking + ')' : '') + '.')) + sec('Ordered, date to be confirmed', it.filter(x => x.k === 'noeta').map(x => '- ' + x.name + ': waiting for the vendor to confirm a date')) + sec('Not ordered yet', planned.map(x => '- ' + x.name)) + '\\nDates are the vendors\\' estimates and can change. I will let you know as soon as I hear more.\\n\\n' + me;\n  const hasEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(cl.email);\n  if (!hasEmail) noEmail.push(g.project);\n  out.push({ json: { kind: 'draft', project: g.project, to: hasEmail ? cl.email : '', subject: (complete ? 'All items have arrived: ' : 'Weekly update: ') + g.project, body, logRow: { logged_at: todayStr, project: g.project, client: cl.client, open_items: open.length, late_items: it.filter(x => x.k === 'late').length, signature: sig } } });\n  lines.push('Draft for ' + g.project + (complete ? ' (all arrived)' : ': ' + open.length + ' open, ' + it.filter(x => x.k === 'late').length + ' late'));\n}\nconst dig = [];\nif (lines.length) dig.push('Drafts created (review and send them from Gmail):', ...lines.map(l => '- ' + l), '');\nif (noEmail.length) dig.push('No valid client email in the Projects tab (address these drafts by hand):', ...noEmail.map(l => '- ' + l), '');\nif (late.length) dig.push('Late items to chase with vendors:', ...late.map(l => '- ' + l), '');\nif (unchanged.length) dig.push('Skipped, nothing changed since the last update:', ...unchanged.map(l => '- ' + l), '');\nif (skipped.length) dig.push('Skipped rows:', ...skipped.map(l => '- ' + l), '');\nif (dig.length) out.push({ json: { kind: 'digest', to: c.ownerEmail, subject: 'Weekly project status summary ' + todayStr, body: 'Weekly project status for ' + todayStr + '\\n\\n' + dig.join('\\n').trim() } });\nreturn out.length ? out : [{ json: { none: true } }];"
+   },
+   "id": "2167fde5-313f-5ca6-b567-af18897804d7",
+   "name": "Classify",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1340,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "57c65c0b-5d2d-5a18-97d9-59db335ece3f",
+       "leftValue": "={{ !!(!$json.none) }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "e87560c2-5e45-5c62-8e07-711e77676195",
+   "name": "Anything to do",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1560,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "f168792a-20fb-5515-a9f1-dc25105d330e",
+       "leftValue": "={{ !!($json.kind === 'draft') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "60748322-473a-5aea-8690-122b862df53c",
+   "name": "Draft or summary",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1780,
+    180
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $json.subject }}",
+    "message": "={{ $json.body }}",
+    "emailType": "text",
+    "options": {
+     "toList": "={{ $json.to ? [$json.to] : [] }}"
+    }
+   },
+   "id": "989b2ce2-8984-5764-9189-141d85cfc046",
+   "name": "Create Gmail draft",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    2000,
+    60
+   ],
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "",
+     "name": "Gmail account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "return $input.all().map(i => ({ json: i.json.logRow }));"
+   },
+   "id": "2bde236a-8ca0-552c-b7af-41c95696d805",
+   "name": "Row: status log",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2220,
+    60
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Status Log",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "697857c1-3bb2-5e09-a07b-a6d33d270e2a",
+   "name": "Append status log",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2440,
+    60
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.body }}",
+    "options": {}
+   },
+   "id": "2ab2f33a-45b4-54f6-b134-c938168af9a2",
+   "name": "Email summary to owner",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2000,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Weekly project status drafts\nEvery Monday reads your order sheet (same columns as the Procurement Tracker CSV), groups the orders by project and creates one Gmail DRAFT per project: what has arrived, what is on the way, what is running late, and what is waiting for a date. It never sends. You also get a summary of late items to chase with vendors.\n\n**Setup**\n1. Orders tab: paste the Procurement Tracker CSV export (project, client, item, vendor, po, status, ordered, lead_weeks, eta, state, days_late, tracking, total, deposit, deposit_paid, balance_paid, outstanding). Status words used: planned, ordered, shipped, received, cancelled.\n2. Projects tab: project, client, client_email, contact_name (project name must match the Orders tab). Status Log tab: logged_at, project, client, open_items, late_items, signature.\n3. Open the Config node and fill in your values; connect the credentials shown on each node.\n4. Activate the workflow.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "96edd896-8f4f-549b-8236-fd094d518c41",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read orders",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read orders": {
+   "main": [
+    [
+     {
+      "node": "Read projects",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read projects": {
+   "main": [
+    [
+     {
+      "node": "Read status log",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read status log": {
+   "main": [
+    [
+     {
+      "node": "Classify",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Classify": {
+   "main": [
+    [
+     {
+      "node": "Anything to do",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Anything to do": {
+   "main": [
+    [
+     {
+      "node": "Draft or summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Draft or summary": {
+   "main": [
+    [
+     {
+      "node": "Create Gmail draft",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Row: status log",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Email summary to owner",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Row: status log": {
+   "main": [
+    [
+     {
+      "node": "Append status log",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

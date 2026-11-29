@@ -25,6 +25,23 @@
     "README.md",
     "cover.png"
    ]
+  },
+  "d20261130-09": {
+   "slug": "weekly-project-status-n8n-flow",
+   "name": "Weekly Project Status n8n Flow",
+   "status": "built",
+   "qa": "pass (simulated + 25 logic tests; not run on live n8n/Gmail/Sheets)",
+   "price_usd": 45,
+   "files": [
+    "workflows/Weekly-Project-Status.n8n.json",
+    "sheet-templates/ (3 CSV headers)",
+    "README.md",
+    "cover.png"
+   ]
   }
+ },
+ "summary": {
+  "built": 3,
+  "failed": 0
  }
 }
