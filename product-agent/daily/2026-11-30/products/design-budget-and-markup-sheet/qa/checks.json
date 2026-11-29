@@ -1,0 +1,1043 @@
+{
+ "file": "/home/user/dreamy-bytes-1/product-agent/daily/2026-11-30/products/design-budget-and-markup-sheet/Design-Budget-and-Markup-Sheet.xlsx",
+ "checks": [
+  [
+   "Items",
+   "J6",
+   2730.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K6",
+   2910.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L6",
+   4073.9999999999995,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M6",
+   1163.9999999999995,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N6",
+   0.28571428571428564,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O6",
+   4073.9999999999995,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P6",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J7",
+   942.5,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K7",
+   2005.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L7",
+   2807.0,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M7",
+   802.0,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N7",
+   0.2857142857142857,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O7",
+   1403.5,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P7",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J8",
+   1260.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K8",
+   1355.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L8",
+   1829.2500000000002,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M8",
+   474.2500000000002,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N8",
+   0.25925925925925936,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O8",
+   1829.2500000000002,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P8",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J9",
+   480.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K9",
+   1000.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L9",
+   1300.0,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M9",
+   300.0,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N9",
+   0.23076923076923078,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O9",
+   650.0,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P9",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J10",
+   1680.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K10",
+   1680.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L10",
+   2268.0,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M10",
+   588.0,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N10",
+   0.25925925925925924,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O10",
+   2268.0,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P10",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J11",
+   416.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K11",
+   1273.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L11",
+   1909.5,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M11",
+   636.5,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N11",
+   0.3333333333333333,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O11",
+   636.5,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P11",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J12",
+   2730.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K12",
+   2940.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L12",
+   3969.0000000000005,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M12",
+   1029.0000000000005,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N12",
+   0.25925925925925936,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O12",
+   3969.0000000000005,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P12",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J13",
+   336.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K13",
+   2166.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L13",
+   2924.1000000000004,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M13",
+   758.1000000000004,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N13",
+   0.25925925925925936,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O13",
+   487.3500000000001,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P13",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J14",
+   1425.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K14",
+   1485.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L14",
+   1930.5,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M14",
+   445.5,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N14",
+   0.23076923076923078,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O14",
+   1930.5,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P14",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J15",
+   807.5,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K15",
+   807.5,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L15",
+   1170.875,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M15",
+   363.375,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N15",
+   0.3103448275862069,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O15",
+   1170.875,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P15",
+   "",
+   0,
+   "flag"
+  ],
+  [
+   "Items",
+   "J16",
+   595.0,
+   1e-09,
+   "net each"
+  ],
+  [
+   "Items",
+   "K16",
+   625.0,
+   1e-09,
+   "line cost"
+  ],
+  [
+   "Items",
+   "L16",
+   625.0,
+   1e-09,
+   "client price"
+  ],
+  [
+   "Items",
+   "M16",
+   0.0,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Items",
+   "N16",
+   0.0,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Items",
+   "O16",
+   625.0,
+   1e-09,
+   "price each"
+  ],
+  [
+   "Items",
+   "P16",
+   "Markup blank",
+   0,
+   "flag"
+  ],
+  [
+   "Categories",
+   "C6",
+   11376.0,
+   1e-09,
+   "cat cost"
+  ],
+  [
+   "Categories",
+   "D6",
+   15603.35,
+   1e-09,
+   "cat price"
+  ],
+  [
+   "Categories",
+   "E6",
+   4227.35,
+   1e-09,
+   "cat profit"
+  ],
+  [
+   "Categories",
+   "I6",
+   5,
+   0,
+   "cat lines"
+  ],
+  [
+   "Categories",
+   "F6",
+   0.2709257947812489,
+   1e-09,
+   "cat margin"
+  ],
+  [
+   "Categories",
+   "G6",
+   7396.65,
+   1e-09,
+   "cat variance"
+  ],
+  [
+   "Categories",
+   "H6",
+   "Under budget",
+   0,
+   "cat status"
+  ],
+  [
+   "Categories",
+   "C7",
+   2485.0,
+   1e-09,
+   "cat cost"
+  ],
+  [
+   "Categories",
+   "D7",
+   3230.5,
+   1e-09,
+   "cat price"
+  ],
+  [
+   "Categories",
+   "E7",
+   745.5,
+   1e-09,
+   "cat profit"
+  ],
+  [
+   "Categories",
+   "I7",
+   2,
+   0,
+   "cat lines"
+  ],
+  [
+   "Categories",
+   "F7",
+   0.23076923076923078,
+   1e-09,
+   "cat margin"
+  ],
+  [
+   "Categories",
+   "G7",
+   1269.5,
+   1e-09,
+   "cat variance"
+  ],
+  [
+   "Categories",
+   "H7",
+   "Under budget",
+   0,
+   "cat status"
+  ],
+  [
+   "Categories",
+   "C8",
+   1680.0,
+   1e-09,
+   "cat cost"
+  ],
+  [
+   "Categories",
+   "D8",
+   2268.0,
+   1e-09,
+   "cat price"
+  ],
+  [
+   "Categories",
+   "E8",
+   588.0,
+   1e-09,
+   "cat profit"
+  ],
+  [
+   "Categories",
+   "I8",
+   1,
+   0,
+   "cat lines"
+  ],
+  [
+   "Categories",
+   "F8",
+   0.25925925925925924,
+   1e-09,
+   "cat margin"
+  ],
+  [
+   "Categories",
+   "G8",
+   1732.0,
+   1e-09,
+   "cat variance"
+  ],
+  [
+   "Categories",
+   "H8",
+   "Under budget",
+   0,
+   "cat status"
+  ],
+  [
+   "Categories",
+   "C9",
+   1273.0,
+   1e-09,
+   "cat cost"
+  ],
+  [
+   "Categories",
+   "D9",
+   1909.5,
+   1e-09,
+   "cat price"
+  ],
+  [
+   "Categories",
+   "E9",
+   636.5,
+   1e-09,
+   "cat profit"
+  ],
+  [
+   "Categories",
+   "I9",
+   1,
+   0,
+   "cat lines"
+  ],
+  [
+   "Categories",
+   "F9",
+   0.3333333333333333,
+   1e-09,
+   "cat margin"
+  ],
+  [
+   "Categories",
+   "G9",
+   -409.5,
+   1e-09,
+   "cat variance"
+  ],
+  [
+   "Categories",
+   "H9",
+   "Over budget",
+   0,
+   "cat status"
+  ],
+  [
+   "Categories",
+   "C10",
+   1432.5,
+   1e-09,
+   "cat cost"
+  ],
+  [
+   "Categories",
+   "D10",
+   1795.875,
+   1e-09,
+   "cat price"
+  ],
+  [
+   "Categories",
+   "E10",
+   363.375,
+   1e-09,
+   "cat profit"
+  ],
+  [
+   "Categories",
+   "I10",
+   2,
+   0,
+   "cat lines"
+  ],
+  [
+   "Categories",
+   "F10",
+   0.2023386928377532,
+   1e-09,
+   "cat margin"
+  ],
+  [
+   "Categories",
+   "G10",
+   704.125,
+   1e-09,
+   "cat variance"
+  ],
+  [
+   "Categories",
+   "H10",
+   "Under budget",
+   0,
+   "cat status"
+  ],
+  [
+   "Categories",
+   "C11",
+   0,
+   1e-09,
+   "cat cost"
+  ],
+  [
+   "Categories",
+   "D11",
+   0,
+   1e-09,
+   "cat price"
+  ],
+  [
+   "Categories",
+   "E11",
+   0,
+   1e-09,
+   "cat profit"
+  ],
+  [
+   "Categories",
+   "I11",
+   0,
+   0,
+   "cat lines"
+  ],
+  [
+   "Categories",
+   "H11",
+   "No budget",
+   0,
+   "cat status"
+  ],
+  [
+   "Categories",
+   "B14",
+   35500,
+   0,
+   "budget total"
+  ],
+  [
+   "Categories",
+   "C14",
+   18246.5,
+   1e-09,
+   "total cost"
+  ],
+  [
+   "Categories",
+   "D14",
+   24807.225,
+   1e-09,
+   "total price"
+  ],
+  [
+   "Categories",
+   "F14",
+   0.26446831517834013,
+   1e-09,
+   "total margin"
+  ],
+  [
+   "Summary",
+   "B5",
+   18246.5,
+   1e-09,
+   "cost"
+  ],
+  [
+   "Summary",
+   "B6",
+   24807.225,
+   1e-09,
+   "price"
+  ],
+  [
+   "Summary",
+   "B7",
+   6560.7249999999985,
+   1e-09,
+   "profit"
+  ],
+  [
+   "Summary",
+   "B8",
+   0.26446831517834013,
+   1e-09,
+   "margin"
+  ],
+  [
+   "Summary",
+   "B9",
+   0.35956073767571856,
+   1e-09,
+   "markup"
+  ],
+  [
+   "Summary",
+   "B10",
+   11,
+   0,
+   "lines"
+  ],
+  [
+   "Summary",
+   "B11",
+   1,
+   0,
+   "blank markups"
+  ],
+  [
+   "Summary",
+   "B12",
+   0.0,
+   1e-09,
+   "low margin"
+  ],
+  [
+   "Summary",
+   "B13",
+   0.3333333333333333,
+   1e-09,
+   "high margin"
+  ],
+  [
+   "Summary",
+   "B14",
+   0.3333333333333333,
+   1e-09,
+   "spread"
+  ],
+  [
+   "Summary",
+   "B15",
+   36000,
+   0,
+   "budget"
+  ],
+  [
+   "Summary",
+   "B16",
+   11192.775000000001,
+   1e-09,
+   "variance"
+  ],
+  [
+   "Summary",
+   "B17",
+   "Under budget",
+   0,
+   "status"
+  ],
+  [
+   "Summary",
+   "B18",
+   0,
+   1e-09,
+   "unallocated"
+  ],
+  [
+   "Schedule",
+   "D6",
+   12403.6125,
+   1e-09,
+   "amount"
+  ],
+  [
+   "Schedule",
+   "E6",
+   12403.6125,
+   1e-09,
+   "cumulative"
+  ],
+  [
+   "Schedule",
+   "D7",
+   7442.1675,
+   1e-09,
+   "amount"
+  ],
+  [
+   "Schedule",
+   "E7",
+   19845.78,
+   1e-09,
+   "cumulative"
+  ],
+  [
+   "Schedule",
+   "D8",
+   4961.445,
+   1e-09,
+   "amount"
+  ],
+  [
+   "Schedule",
+   "E8",
+   24807.225,
+   1e-09,
+   "cumulative"
+  ],
+  [
+   "Schedule",
+   "B12",
+   1.0,
+   1e-09,
+   "pct total"
+  ],
+  [
+   "Schedule",
+   "D12",
+   24807.225,
+   1e-09,
+   "sched total"
+  ],
+  [
+   "Schedule",
+   "A13",
+   "Schedule adds up to 100%",
+   0,
+   "check text"
+  ],
+  [
+   "Summary",
+   "B19",
+   24807.225,
+   1e-09,
+   "sched"
+  ],
+  [
+   "Summary",
+   "B20",
+   0.0,
+   1e-09,
+   "uncovered"
+  ]
+ ],
+ "tot_cost": 18246.5,
+ "tot_price": 24807.225,
+ "cat_price": {
+  "Furniture": 15603.35,
+  "Lighting": 3230.5,
+  "Rugs and textiles": 2268.0,
+  "Window treatments": 1909.5,
+  "Art and accessories": 1795.875
+ },
+ "cat_cost": {
+  "Furniture": 11376.0,
+  "Lighting": 2485.0,
+  "Rugs and textiles": 1680.0,
+  "Window treatments": 1273.0,
+  "Art and accessories": 1432.5
+ }
+}
