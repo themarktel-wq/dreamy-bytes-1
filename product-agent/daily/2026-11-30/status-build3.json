@@ -13,6 +13,18 @@
     "README.md",
     "cover.png"
    ]
+  },
+  "d20261130-02": {
+   "slug": "home-daycare-rate-and-income-sheet",
+   "name": "Home Daycare Rate and Income Sheet",
+   "status": "built",
+   "qa": "pass (119 formulas, 0 errors, 121 values match independent maths + 2 round trips; LibreOffice only)",
+   "price_usd": 19,
+   "files": [
+    "Home-Daycare-Rate-and-Income-Sheet.xlsx",
+    "README.md",
+    "cover.png"
+   ]
   }
  }
 }
