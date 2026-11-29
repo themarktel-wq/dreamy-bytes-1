@@ -1,0 +1,10 @@
+{
+ "stage": "build2",
+ "date": "2026-11-30",
+ "products": {
+  "d20261130-04": {"slug": "project-price-builder", "name": "Project Price Builder: Fixed Fee from Hours", "status": "built", "qa": "pass (24 checks, Chromium only)", "price_usd": 29, "files": ["index.html", "README.md", "cover.png"]},
+  "d20261130-05": {"slug": "invoice-chaser-n8n", "name": "Invoice Chaser: Late Payment Reminder n8n Flow", "status": "built", "qa": "pass (simulator only; not run on live n8n/Gmail/SMTP/Sheets)", "price_usd": 45, "files": ["workflows/ (2 n8n JSON files)", "sheet-templates/Invoices.csv", "SETUP.md", "README.md", "cover.png"]},
+  "d20261130-06": {"slug": "retainer-hours-tracker", "name": "Retainer Hours Tracker", "status": "built", "qa": "pass (1,584 formulas, 0 errors, values match independent maths; LibreOffice only)", "price_usd": 24, "files": ["Retainer-Hours-Tracker.xlsx", "README.md", "cover.png"]}
+ },
+ "summary": {"built": 3, "failed": 0}
+}

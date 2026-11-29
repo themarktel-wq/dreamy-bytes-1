@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Price Builder: Fixed Fee from Hours</title>
+<style>
+:root{--ink:#1f2433;--mut:#5b6476;--bg:#f4f5fa;--line:#d9dce8;--acc:#364fc7;--ok:#157347;--bad:#b42318}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+header{background:var(--acc);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.93}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;color:var(--ink);cursor:pointer}nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:980px;margin:0 auto;padding:14px 12px 40px}section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}.card h2{margin:0 0 8px;font-size:17px}
+.note{color:var(--mut);font-size:13px;margin:4px 0 10px}.warn{background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #b9bfd2;border-radius:8px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:5px 4px;font-size:13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);white-space:nowrap}td.r,th.r{text-align:right}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.kpi div{background:#eceffb;border-radius:10px;padding:10px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+button.btn,label.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;display:inline-block;margin:0}button.btn.alt,label.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg{font-size:13px;color:var(--mut);min-height:18px}
+#pr h2{margin:0}#pr table{margin:10px 0}#pr th,#pr td{border:1px solid #cdd2e2;padding:6px 8px}#sheet{display:none}
+@media print{header,nav,.noprint,main>section{display:none!important}main{padding:0}body{background:#fff}#sheet{display:block!important}}
+</style></head><body>
+<header><h1>Project Price Builder</h1><p>Turn task hours into a fixed price, see what scope growth does to your hourly rate, and print a proposal summary. Works offline; nothing is uploaded.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<div class="warn">Starting numbers are <b>examples</b>, not market rates. Everything is calculated from what you enter. This tool does not predict how much a client will change scope. Not financial or legal advice.</div>
+<section id="s-p" class="on"><div class="card"><h2>Project and rate</h2><div class="grid"><div><label for="biz">Your name / business</label><input id="biz"></div><div><label for="client">Client</label><input id="client"></div><div><label for="title">Project</label><input id="title"></div><div><label for="cur">Currency symbol</label><input id="cur" maxlength="4"></div>
+ <div><label for="rate">Your hourly rate</label><input id="rate" type="number" min="0" step="0.5"></div><div><label for="buf">Buffer % on task hours</label><input id="buf" type="number" min="0" step="1"></div><div><label for="rev">Revision allowance (hours)</label><input id="rev" type="number" min="0" step="0.5"></div></div>
+ <p class="note">Fixed price = task hours x rate x (1 + buffer) + revision hours x rate.</p></div>
+ <div class="card"><h2>Tasks</h2><div class="tw"><table id="tt"><thead><tr><th>Task</th><th>Hours</th><th></th></tr></thead><tbody></tbody></table></div><div class="row"><button class="btn" id="addT">Add task</button><button class="btn alt" id="clrT">Clear tasks</button></div><div class="kpi" id="pk"></div></div></section>
+<section id="s-s"><div class="card"><h2>What if scope grows?</h2><p class="note">Scope growth = extra work the client adds beyond what you planned (tasks plus revision hours). Enter the growth percentages you want to test. The effective rate is the fixed price divided by the hours you would then really work.</p><div id="sk" class="kpi"></div><div class="tw" style="margin-top:10px"><table id="st"><thead><tr><th>Scope growth %</th><th class="r">Hours you work</th><th class="r">Effective hourly rate</th><th class="r">vs your rate</th><th class="r">Change-order fee to restore your rate</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="s-m"><div class="card"><h2>Deposit and milestones</h2><p class="note">Percentages should add up to 100. The last payment absorbs any rounding so the amounts add up exactly.</p><div class="tw"><table id="mt"><thead><tr><th>Payment</th><th>% of price</th><th class="r">Amount</th><th></th></tr></thead><tbody></tbody></table></div><div class="row"><button class="btn" id="addM">Add payment</button></div><p class="msg" id="mm" role="status"></p></div></section>
+<section id="s-pr"><div class="card"><h2>Proposal summary</h2><div class="grid"><div><label for="show">Show task hours on the proposal?</label><select id="show"><option value="no">No (tasks only)</option><option value="yes">Yes</option></select></div><div><label for="valid">Valid for (days)</label><input id="valid" type="number" min="0" step="1"></div></div><label for="terms" style="margin-top:10px">Assumptions and terms (edit freely)</label><textarea id="terms" rows="4"></textarea>
+ <div class="row noprint"><button class="btn" id="print">Print / save as PDF</button><button class="btn alt" id="copy">Copy as text</button><button class="btn alt" id="exp">Back up (JSON)</button><label class="btn alt">Restore backup<input id="imp" type="file" accept="application/json" hidden></label><button class="btn alt" id="reset">Reset to examples</button></div><p class="msg noprint" id="msg" role="status"></p><div id="pr"></div></div></section>
+</main>
+<div id="sheet"></div>
+<script id="logic">
+const PB = (function(){
+  const n = x => { x = parseFloat(x); return isFinite(x) ? x : 0; };
+  const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+  function totals(tasks, S){ const hours = r2(tasks.reduce((s, t) => s + Math.max(0, n(t.hours)), 0) * 1000) / 1000; const rate = Math.max(0, n(S.rate)), buf = Math.max(0, n(S.buf)) / 100, rev = Math.max(0, n(S.rev));
+    const price = r2(hours * rate * (1 + buf) + rev * rate), planned = hours + rev; return { hours, rev, planned, price, bufferValue: r2(hours * rate * buf), revValue: r2(rev * rate), base: r2(hours * rate), effective: planned > 0 ? price / planned : null, breakEvenGrowth: planned > 0 && rate > 0 ? price / (planned * rate) - 1 : null }; }
+  function scenario(tasks, S, growthPct){ const t = totals(tasks, S), g = Math.max(0, n(growthPct)) / 100, rate = Math.max(0, n(S.rate)); const actual = t.planned * (1 + g); const eff = actual > 0 ? t.price / actual : null; const needed = r2(actual * rate); return { growth: g * 100, actual, eff, delta: eff === null ? null : eff - rate, changeOrder: r2(Math.max(0, needed - t.price)) }; }
+  function milestones(price, list){ const total = list.reduce((s, m) => s + Math.max(0, n(m.pct)), 0); let left = r2(price); const out = list.map((m, i) => { const pc = Math.max(0, n(m.pct)); let amt = r2(price * pc / 100); if (i === list.length - 1 && Math.abs(total - 100) < 1e-9) amt = r2(left); left = r2(left - amt); return { name: m.name, pct: pc, amount: amt }; }); return { rows: out, pctTotal: r2(total), ok: Math.abs(total - 100) < 1e-9, sum: r2(out.reduce((s, x) => s + x.amount, 0)) }; }
+  const pct = x => x === null ? 'n/a' : (Math.round(x * 1000) / 10).toFixed(1) + '%';
+  return { n, r2, totals, scenario, milestones, pct };
+})();
+if (typeof module !== 'undefined') module.exports = PB;
+</script>
+<script id="ui">
+(function(){
+const DEF = { biz: 'Your Name', client: 'Example Client', title: 'Website redesign', cur: '$', rate: 75, buf: 15, rev: 6, show: 'no', valid: 30, growth: [10, 20, 30, 50],
+  terms: 'The fixed price covers the tasks listed and the revision hours stated. Work beyond this scope is quoted separately at the hourly rate above before it starts.',
+  tasks: [{ name: 'Discovery and planning', hours: 6 }, { name: 'Design', hours: 20 }, { name: 'Development', hours: 30 }, { name: 'Content and launch', hours: 8 }], ms: [{ name: 'Deposit to start', pct: 30 }, { name: 'On design approval', pct: 30 }, { name: 'On delivery', pct: 40 }] };
+let S; const KEY = 'projectprice-v1'; const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function load(){ try{ const t = localStorage.getItem(KEY); if (t){ const o = JSON.parse(t); S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); if (!Array.isArray(S.tasks)) S.tasks = []; if (!Array.isArray(S.ms)) S.ms = []; if (!Array.isArray(S.growth)) S.growth = DEF.growth.slice(); return; } }catch(e){} S = JSON.parse(JSON.stringify(DEF)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const money = x => (S.cur || '') + (Math.round(x * 100) / 100).toFixed(2); const hrs = x => (Math.round(x * 100) / 100).toString();
+const tabs = [['s-p', 'Price'], ['s-s', 'Scope growth'], ['s-m', 'Payments'], ['s-pr', 'Proposal']];
+function showTab(id){ tabs.forEach(t => $(t[0]).classList.toggle('on', t[0] === id)); [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); renderAll(); }
+tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t[1]; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.onclick = () => showTab(t[0]); $('tabs').appendChild(b); });
+const IDS = ['biz', 'client', 'title', 'cur', 'rate', 'buf', 'rev', 'show', 'valid', 'terms'];
+function fill(){ IDS.forEach(k => $(k).value = S[k]); }
+const kpi = (l, v, c) => '<div><b class="' + (c || '') + '">' + v + '</b><span>' + l + '</span></div>';
+function renderTasks(){ $('tt').querySelector('tbody').innerHTML = S.tasks.length ? S.tasks.map((t, i) => '<tr data-i="' + i + '"><td><input data-f="name" value="' + esc(t.name) + '" style="min-width:160px"></td><td><input data-f="hours" type="number" min="0" step="0.5" value="' + esc(t.hours) + '" style="width:90px"></td><td><button class="btn alt" data-del="' + i + '" aria-label="Delete task">x</button></td></tr>').join('') : '<tr><td colspan="3">No tasks yet.</td></tr>'; renderKpi(); }
+function renderKpi(){ const t = PB.totals(S.tasks, S); $('pk').innerHTML = kpi('Task hours', hrs(t.hours)) + kpi('Fixed price', money(t.price)) + kpi('Buffer included', money(t.bufferValue)) + kpi('Revision allowance', money(t.revValue) + ' (' + hrs(t.rev) + ' h)') + kpi('Effective rate if scope is exactly as planned', t.effective === null ? 'n/a' : money(t.effective) + '/h') + kpi('Scope growth you can absorb before earning less than your rate', t.breakEvenGrowth === null ? 'n/a' : PB.pct(Math.max(0, t.breakEvenGrowth)), t.breakEvenGrowth !== null && t.breakEvenGrowth < 0 ? 'bad' : ''); }
+function renderScen(){ const t = PB.totals(S.tasks, S); $('sk').innerHTML = kpi('Fixed price', money(t.price)) + kpi('Planned hours (tasks + revisions)', hrs(t.planned)) + kpi('Your hourly rate', money(PB.n(S.rate)));
+  $('st').querySelector('tbody').innerHTML = S.growth.map((g, i) => { const x = PB.scenario(S.tasks, S, g); const cls = x.delta !== null && x.delta < -0.005 ? 'bad' : 'good'; return '<tr><td><input data-g="' + i + '" type="number" min="0" step="1" value="' + esc(g) + '" style="width:84px" aria-label="Scope growth percent"></td><td class="r">' + hrs(x.actual) + '</td><td class="r ' + cls + '">' + (x.eff === null ? 'n/a' : money(x.eff)) + '</td><td class="r ' + cls + '">' + (x.delta === null ? 'n/a' : (x.delta >= 0 ? '+' : '-') + money(Math.abs(x.delta))) + '</td><td class="r">' + money(x.changeOrder) + '</td></tr>'; }).join(''); }
+function renderMs(){ const t = PB.totals(S.tasks, S), m = PB.milestones(t.price, S.ms);
+  $('mt').querySelector('tbody').innerHTML = S.ms.length ? S.ms.map((x, i) => '<tr data-i="' + i + '"><td><input data-f="name" value="' + esc(x.name) + '" style="min-width:150px"></td><td><input data-f="pct" type="number" min="0" step="1" value="' + esc(x.pct) + '" style="width:80px"></td><td class="r amt">' + money(m.rows[i].amount) + '</td><td><button class="btn alt" data-delm="' + i + '" aria-label="Delete payment">x</button></td></tr>').join('') : '<tr><td colspan="4">No payments yet.</td></tr>';
+  $('mm').innerHTML = S.ms.length ? (m.ok ? '<span class="good">Percentages add up to 100. Payments total ' + money(m.sum) + '.</span>' : '<span class="bad">Percentages add up to ' + m.pctTotal + ', not 100.</span>') : ''; }
+function prHtml(){ const t = PB.totals(S.tasks, S), m = PB.milestones(t.price, S.ms), sh = S.show === 'yes';
+  return '<h2>' + esc(S.title || 'Project proposal') + '</h2><p>Prepared for <b>' + esc(S.client) + '</b> by ' + esc(S.biz) + (PB.n(S.valid) > 0 ? ' &middot; valid for ' + esc(PB.n(S.valid)) + ' days' : '') + '</p><table><thead><tr><th>Scope</th>' + (sh ? '<th style="text-align:right">Hours</th>' : '') + '</tr></thead><tbody>' + S.tasks.map(x => '<tr><td>' + esc(x.name) + '</td>' + (sh ? '<td style="text-align:right">' + hrs(PB.n(x.hours)) + '</td>' : '') + '</tr>').join('') + (t.rev > 0 ? '<tr><td>Revisions included</td>' + (sh ? '<td style="text-align:right">' + hrs(t.rev) + '</td>' : '') + '</tr>' : '') + '</tbody></table><p><b>Fixed price: ' + money(t.price) + '</b></p>'
+   + (S.ms.length ? '<table><thead><tr><th>Payment schedule</th><th style="text-align:right">%</th><th style="text-align:right">Amount</th></tr></thead><tbody>' + m.rows.map(r => '<tr><td>' + esc(r.name) + '</td><td style="text-align:right">' + r.pct + '</td><td style="text-align:right">' + money(r.amount) + '</td></tr>').join('') + '</tbody></table>' : '')
+   + '<p>Additional work beyond this scope is billed at ' + money(PB.n(S.rate)) + ' per hour after written approval.</p><p style="white-space:pre-wrap;font-size:13px;color:#5b6476">' + esc(S.terms) + '</p>'; }
+function text(){ const t = PB.totals(S.tasks, S), m = PB.milestones(t.price, S.ms); const L = [S.title + ' - proposal for ' + S.client + ' from ' + S.biz, '', 'Scope:']; S.tasks.forEach(x => L.push('- ' + x.name + (S.show === 'yes' ? ' (' + hrs(PB.n(x.hours)) + ' h)' : ''))); if (t.rev > 0) L.push('- Revisions included' + (S.show === 'yes' ? ' (' + hrs(t.rev) + ' h)' : '')); L.push('', 'Fixed price: ' + money(t.price)); if (S.ms.length){ L.push('', 'Payments:'); m.rows.forEach(r => L.push('- ' + r.name + ' (' + r.pct + '%): ' + money(r.amount))); } L.push('', 'Additional work: ' + money(PB.n(S.rate)) + ' per hour after written approval.', '', S.terms); return L.join('\n'); }
+function renderPr(){ $('pr').innerHTML = prHtml(); $('sheet').innerHTML = prHtml(); }
+function renderAll(){ renderTasks(); renderScen(); renderMs(); renderPr(); }
+$('s-p').addEventListener('input', e => { if (e.target.closest('#tt')){ const tr = e.target.closest('tr'); S.tasks[+tr.dataset.i][e.target.dataset.f] = e.target.value; save(); renderKpi(); return; } IDS.forEach(k => { if (['biz', 'client', 'title', 'cur', 'rate', 'buf', 'rev'].indexOf(k) >= 0) S[k] = $(k).value; }); save(); renderKpi(); });
+$('s-pr').addEventListener('input', () => { S.show = $('show').value; S.valid = $('valid').value; S.terms = $('terms').value; save(); renderPr(); });
+$('tt').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b){ S.tasks.splice(+b.dataset.del, 1); save(); renderTasks(); } });
+$('addT').onclick = () => { S.tasks.push({ name: '', hours: '' }); save(); renderTasks(); }; $('clrT').onclick = () => { if (confirm('Remove all tasks?')){ S.tasks = []; save(); renderTasks(); } };
+$('st').addEventListener('input', e => { if (e.target.dataset.g === undefined) return; S.growth[+e.target.dataset.g] = e.target.value; save(); const tr = e.target.closest('tr'); const x = PB.scenario(S.tasks, S, e.target.value); const cls = x.delta !== null && x.delta < -0.005 ? 'bad' : 'good'; const tds = tr.children; tds[1].textContent = hrs(x.actual); tds[2].textContent = x.eff === null ? 'n/a' : money(x.eff); tds[2].className = 'r ' + cls; tds[3].textContent = x.delta === null ? 'n/a' : (x.delta >= 0 ? '+' : '-') + money(Math.abs(x.delta)); tds[3].className = 'r ' + cls; tds[4].textContent = money(x.changeOrder); });
+$('mt').addEventListener('input', e => { const tr = e.target.closest('tr'); if (!tr || !e.target.dataset.f) return; S.ms[+tr.dataset.i][e.target.dataset.f] = e.target.value; save(); const t = PB.totals(S.tasks, S), m = PB.milestones(t.price, S.ms); [...$('mt').querySelectorAll('tbody tr')].forEach((r, i) => { const a = r.querySelector('.amt'); if (a && m.rows[i]) a.textContent = money(m.rows[i].amount); }); $('mm').innerHTML = m.ok ? '<span class="good">Percentages add up to 100. Payments total ' + money(m.sum) + '.</span>' : '<span class="bad">Percentages add up to ' + m.pctTotal + ', not 100.</span>'; });
+$('mt').addEventListener('click', e => { const b = e.target.closest('[data-delm]'); if (b){ S.ms.splice(+b.dataset.delm, 1); save(); renderMs(); } });
+$('addM').onclick = () => { S.ms.push({ name: '', pct: 0 }); save(); renderMs(); };
+$('print').onclick = () => { renderPr(); window.print(); };
+$('copy').onclick = async () => { try{ await navigator.clipboard.writeText(text()); $('msg').textContent = 'Proposal text copied.'; }catch(e){ $('msg').textContent = 'Copy blocked by the browser; use Print instead.'; } };
+$('exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = 'project-price-backup.json'; a.click(); };
+$('imp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try{ const o = JSON.parse(r.result); if (!o || !Array.isArray(o.tasks) || !Array.isArray(o.ms)) throw 0; S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); save(); fill(); renderAll(); $('msg').textContent = 'Backup restored.'; }catch(x){ alert('That file is not a Project Price Builder backup.'); } }; r.readAsText(f); };
+$('reset').onclick = () => { if (confirm('Reset everything to the example data?')){ S = JSON.parse(JSON.stringify(DEF)); save(); fill(); renderAll(); } };
+load(); fill(); showTab('s-p');
+})();
+</script></body></html>
