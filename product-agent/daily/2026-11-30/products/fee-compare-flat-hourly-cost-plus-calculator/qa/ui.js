@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const errs = []; const res = {};
+  const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+  p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.goto('file://' + process.cwd() + '/index.html');
+  res.hrs = await p.locator('#hrs').innerText(); res.rows = (await p.locator('#cmp tr').allInnerTexts()).map(s => s.replace(/\s+/g, ' '));
+  res.best = await p.locator('#cmp tr.best td:first-child').innerText(); res.foot = (await p.locator('#foot').innerText()).slice(0, 140);
+  res.overflow = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  await p.fill('#cap', '10'); res.capped = (await p.locator('#cmp tr').nth(1).innerText()).replace(/\s+/g, ' ');
+  await p.fill('#cap', ''); await p.fill('#overrun', '0'); res.noOverrun = (await p.locator('#cmp tr').nth(0).innerText()).replace(/\s+/g, ' ');
+  await p.click('#addPhase'); res.phaseInputs = await p.locator('#phases .ph').count();
+  await p.fill('input[data-i="6"][data-f="hours"]', '10'); res.hrs2 = await p.locator('#hrs').innerText(); res.flat2 = (await p.locator('#cmp tr').nth(0).innerText()).replace(/\s+/g, ' ');
+  await p.fill('#rate', ''); res.blank = (await p.locator('#cmp').innerText()).includes('NaN');
+  await p.fill('#rate', '100'); await p.reload(); res.persist = await p.locator('#hrs').innerText(); res.phasesPersist = await p.locator('#phases .ph').count();
+  await p.emulateMedia({ media: 'print' }); res.printHidesHeaderAndButtons = !(await p.locator('header').isVisible()) && !(await p.locator('#print').isVisible()); res.printKeepsTable = await p.locator('#cmp').isVisible(); await p.emulateMedia({ media: 'screen' });
+  await p.screenshot({ path: 'shot-phone.png' });
+  const d = await b.newPage({ viewport: { width: 1200, height: 1000 } }); await d.goto('file://' + process.cwd() + '/index.html'); await d.locator('section.card').nth(2).screenshot({ path: 'shot-cmp.png' });
+  console.log(JSON.stringify(res, null, 1), 'ERRORS', JSON.stringify(errs)); await b.close();
+})();

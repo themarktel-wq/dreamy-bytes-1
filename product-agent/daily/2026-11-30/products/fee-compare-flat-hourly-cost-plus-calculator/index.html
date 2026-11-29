@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fee Compare</title>
+<style>
+:root{--bg:#f6f3f1;--card:#fff;--ink:#222a33;--mut:#6b7280;--acc:#8a5a44;--line:#e9e0db;--red:#b42318;--grn:#1f8a4c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--acc);color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{max-width:1050px;margin:0 auto;padding:10px 12px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}h2{font-size:16px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.row>label{flex:1 1 150px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+input,button{font:inherit}input{border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:#fff;color:var(--ink);width:100%}button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}button.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:right;font-size:13px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;color:var(--mut)}th:first-child,td:first-child{text-align:left}tr.best td{background:#f7ece6}tr.best td:first-child:after{content:" (highest hourly)";font-size:11px;color:var(--grn)}.neg{color:var(--red)}
+.ph{display:grid;grid-template-columns:1fr 90px;gap:6px;margin:4px 0}
+.note{font-size:12px;color:var(--mut)}.banner{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:8px 10px;font-size:13px;margin:10px 0}
+@media(max-width:640px){.row>label{flex:1 1 45%}}@media print{header,.noprint{display:none!important}body{background:#fff}.card{border:0}}
+</style></head><body>
+<header><h1>Fee Compare</h1><p>One project, four fee models: what each pays you per hour, and what happens when the hours run over. Runs in your browser; nothing is sent anywhere.</p></header>
+<main>
+<div class="banner">The starting numbers are <b>examples for one made-up project</b>. Reference ranges at the bottom come from a marketplace guide and are indicative only: they are not market standards and may be out of date.</div>
+<section class="card"><h2>1. Hours you estimate by phase</h2><div id="phases"></div><div class="row noprint" style="margin-top:6px"><button class="sec" id="addPhase">+ Add phase</button></div><p class="note"><b id="hrs"></b> estimated hours in total.</p></section>
+<section class="card"><h2>2. Your numbers</h2><div class="row"><label>Your hourly rate<input id="rate" type="number" min="0" step="5"></label><label>Flat fee you would quote<input id="flatFee" type="number" min="0" step="100"></label><label>Product spend through you<input id="spend" type="number" min="0" step="500"></label><label>Markup on products %<input id="markupPct" type="number" min="0" step="1"></label></div>
+<div class="row" style="margin-top:8px"><label>Project budget (total)<input id="budget" type="number" min="0" step="1000"></label><label>Percentage-of-budget fee %<input id="pctFee" type="number" min="0" step="0.5"></label><label>Hours overrun to test %<input id="overrun" type="number" min="0" step="5"></label><label>Hourly billing cap above estimate % (blank = none)<input id="cap" type="number" min="0" step="5"></label><label>Your target hourly rate<input id="target" type="number" min="0" step="5"></label></div>
+<p class="note">Flat, cost-plus and percentage fees are fixed once agreed, so extra hours lower what you earn per hour. Hourly fees bill the actual hours (up to your cap, if a client limits them).</p></section>
+<section class="card"><h2>3. Comparison</h2><div class="tw"><table><thead><tr><th>Fee model</th><th>Fee</th><th>Per hour at estimate</th><th>Fee if hours run over</th><th>Per hour if hours run over</th><th>Change per hour</th><th>Hours that pay your target</th></tr></thead><tbody id="cmp"></tbody></table></div><p class="note" id="foot"></p>
+<div class="row noprint" style="margin-top:6px"><button id="print">Print comparison</button></div></section>
+<section class="card"><h2>4. Reference ranges (indicative only)</h2><p class="note">From a marketplace guide (Fiverr, via a design-industry article): hourly roughly $50-450, flat roughly $450-1,500 per room, product markup roughly 17-45%, retainer roughly 10-15% of project cost; one magazine example quotes a flat fee of 15% of budget with a $30,000 minimum. These are marketplace figures, not standards for your area or level, and are not used anywhere in the calculations. Check your own market.</p></section>
+</main>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+function num(v, d) { var n = Number(v); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function totalHours(phases) { return phases.reduce(function (t, p) { return t + Math.max(0, num(p.hours)); }, 0); }
+// inp: {rate (your hourly rate), flatFee, spend, markupPct, budget, pctFee, hourlyCapPct ('' = no cap), targetRate}
+// hours: hours you really work; est: hours you estimated. Fees are computed from est (what you quoted) except hourly, which bills actual hours (up to the cap).
+function models(inp, est, hours) {
+  var rate = Math.max(0, num(inp.rate)), cap = (inp.hourlyCapPct === '' || inp.hourlyCapPct === null || inp.hourlyCapPct === undefined) ? null : Math.max(0, num(inp.hourlyCapPct)) / 100;
+  var billed = cap === null ? hours : Math.min(hours, est * (1 + cap));
+  var list = [
+    { key: 'flat', label: 'Flat fee', fee: Math.max(0, num(inp.flatFee)) },
+    { key: 'hourly', label: 'Hourly', fee: billed * rate },
+    { key: 'costplus', label: 'Cost-plus (markup on product spend)', fee: Math.max(0, num(inp.spend)) * Math.max(0, num(inp.markupPct)) / 100 },
+    { key: 'percent', label: 'Percentage of project budget', fee: Math.max(0, num(inp.budget)) * Math.max(0, num(inp.pctFee)) / 100 }
+  ];
+  list.forEach(function (m) { m.eff = hours > 0 ? m.fee / hours : null; });
+  return list;
+}
+function best(list) { var b = null; list.forEach(function (m) { if (m.eff !== null && (b === null || m.eff > b.eff + 1e-9)) b = m; }); return b ? b.key : null; }
+function compare(inp, est, overrunPct) {
+  var over = Math.max(0, num(overrunPct)) / 100, hrsRisk = est * (1 + over), base = models(inp, est, est), risk = models(inp, est, hrsRisk);
+  var rows = base.map(function (m, i) { var r = risk[i]; return { key: m.key, label: m.label, fee: m.fee, eff: m.eff, feeRisk: r.fee, effRisk: r.eff, effDrop: (m.eff !== null && r.eff !== null) ? r.eff - m.eff : null }; });
+  return { rows: rows, hours: est, hoursRisk: hrsRisk, bestBase: best(base), bestRisk: best(risk) };
+}
+// hours at which a fee just pays your target hourly rate, and the cushion vs your estimate
+function breakEvenHours(fee, targetRate) { var t = num(targetRate); return t > 0 ? fee / t : null; }
+if (false && typeof module !== 'undefined') module.exports = { num: num, totalHours: totalHours, models: models, best: best, compare: compare, breakEvenHours: breakEvenHours };
+
+(function(){
+var KEY='fc.v1',$=function(i){return document.getElementById(i)},S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||!S.phases)S={phases:[{name:'Discovery and site visit',hours:8},{name:'Concept and layouts',hours:20},{name:'Selections and specifications',hours:12},{name:'Procurement management',hours:10},{name:'Install and styling',hours:6},{name:'Admin and revisions',hours:4}],i:{rate:100,flatFee:6000,spend:20000,markupPct:25,budget:40000,pctFee:12,overrun:20,cap:'',target:90}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function m(x){return x===null||x===undefined?'n/a':(x<0?'-':'')+Math.abs(x).toFixed(2)}
+var IDS=['rate','flatFee','spend','markupPct','budget','pctFee','overrun','cap','target'];
+function render(rebuild){
+ IDS.forEach(function(k){if(document.activeElement!==$(k))$(k).value=S.i[k]});
+ if(rebuild)$('phases').innerHTML=S.phases.map(function(p,i){return '<div class="ph"><input data-i="'+i+'" data-f="name" value="'+esc(p.name)+'"><input type="number" min="0" step="1" data-i="'+i+'" data-f="hours" value="'+esc(p.hours)+'"></div>'}).join('');
+ var est=totalHours(S.phases);$('hrs').textContent=est.toFixed(1).replace(/\.0$/,'');
+ var inp={rate:S.i.rate,flatFee:S.i.flatFee,spend:S.i.spend,markupPct:S.i.markupPct,budget:S.i.budget,pctFee:S.i.pctFee,hourlyCapPct:S.i.cap,targetRate:S.i.target};
+ var c=compare(inp,est,S.i.overrun);
+ $('cmp').innerHTML=c.rows.map(function(r){var be=breakEvenHours(r.fee,S.i.target);var cls=r.key===c.bestBase?'best':'';return '<tr class="'+cls+'"><td>'+esc(r.label)+'</td><td>'+m(r.fee)+'</td><td>'+m(r.eff)+'</td><td>'+m(r.feeRisk)+'</td><td class="'+(Number(S.i.target)>0&&r.effRisk!==null&&r.effRisk<Number(S.i.target)?'neg':'')+'">'+m(r.effRisk)+'</td><td class="'+(r.effDrop<0?'neg':'')+'">'+m(r.effDrop)+'</td><td>'+(r.key==='hourly'?'any hours, if billed':(be===null?'n/a':be.toFixed(1)))+'</td></tr>'}).join('');
+ var bl=function(k){var r=c.rows.filter(function(x){return x.key===k})[0];return r?r.label:'n/a'};
+ $('foot').textContent='At '+est.toFixed(1).replace(/\.0$/,'')+' hours the highest hourly is: '+(c.bestBase?bl(c.bestBase):'n/a')+'. If hours run over by '+Number(S.i.overrun||0)+'% ('+c.hoursRisk.toFixed(1).replace(/\.0$/,'')+' hours): '+(c.bestRisk?bl(c.bestRisk):'n/a')+'. This is arithmetic on your inputs, not a recommendation: clients, scope control and your market decide what you can charge.';
+ save()}
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset&&t.dataset.f){var p=S.phases[t.dataset.i];if(p){p[t.dataset.f]=t.dataset.f==='name'?t.value:(t.value===''?'':Number(t.value));render(false)}}
+ else if(IDS.indexOf(t.id)>=0){S.i[t.id]=t.value===''?'':Number(t.value);render(false)}});
+$('addPhase').onclick=function(){S.phases.push({name:'New phase',hours:0});render(true)};$('print').onclick=function(){window.print()};
+load();render(true);
+})();
+</script></body></html>
