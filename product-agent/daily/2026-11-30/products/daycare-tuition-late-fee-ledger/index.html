@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daycare Tuition Ledger - Weekly Tuition and Late Fees</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#c2410c;--acc2:#ffedd5}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+.doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:10px 0}.doc h2{margin:0;font-size:20px}.doc td,.doc th{font-size:14px}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+@media print{.doc{border:0;padding:0;margin:0}}
+</style></head><body>
+<header class="top"><h1>Daycare Tuition Ledger</h1><p>Weekly tuition, late pick-up fees, late-payment fees and absence credits worked out from YOUR written rules, with a printable statement for each family. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs noprint" id="tabs"><button data-t="dash" class="on">Balances</button><button data-t="att">Attendance</button><button data-t="pay">Payments</button><button data-t="stmt">Statements</button><button data-t="setup">Families &amp; rules</button><button data-t="help">How it works</button></div>
+
+<section id="t-dash"><div class="card"><h2>Who owes what</h2><div class="kpi" id="kpi"></div><p class="note" id="sampleNote"></p><div class="tw"><table id="bal"></table></div></div></section>
+
+<section id="t-att" class="hidden">
+ <div class="card"><h2>Log attendance</h2><div class="grid"><div><label>Family</label><select id="a_fam"></select></div><div><label>Child</label><input id="a_child"></div><div><label>Date</label><input id="a_date" type="date"></div>
+  <div><label>Outcome</label><select id="a_out"><option value="present">Present (enter pick-up time)</option><option value="excused">Absent, excused</option><option value="unexcused">Absent, not excused</option></select></div><div id="a_pickBox"><label>Pick-up time</label><input id="a_pick" type="time"></div></div>
+  <div class="row"><button class="btn" id="addAtt">Add</button><span id="a_prev" class="mut"></span></div></div>
+ <div class="card"><h2>Attendance log</h2><div class="row"><div><label>Month</label><input id="a_filter" type="month"></div></div><div class="tw"><table id="attTbl"></table></div></div>
+</section>
+
+<section id="t-pay" class="hidden"><div class="card"><h2>Payment received</h2><div class="grid"><div><label>Family</label><select id="p_fam"></select></div><div><label>Date</label><input id="p_date" type="date"></div><div><label>Amount</label><input id="p_amt" type="number" min="0" step="0.01"></div><div><label>Method</label><select id="p_method"><option>Cash</option><option>Check</option><option>Zelle</option><option>Venmo</option><option>Bank transfer</option><option>Card</option><option>Other</option></select></div><div><label>Note</label><input id="p_note"></div></div><div class="row"><button class="btn" id="addPay">Add payment</button></div><div class="tw"><table id="payTbl"></table></div></div></section>
+
+<section id="t-stmt" class="hidden"><div class="card noprint"><h2>Family statement</h2><div class="grid"><div><label>Family</label><select id="s_fam"></select></div><div><label>Month</label><input id="s_month" type="month"></div></div><div class="row"><button class="btn" id="print">Print / save as PDF</button><button class="btn sec" id="copy">Copy statement text</button><button class="btn sec" id="expcsv">Export ledger CSV</button></div></div><div class="doc printable" id="stmt"></div></section>
+
+<section id="t-setup" class="hidden">
+ <div class="card"><h2>Families</h2><div class="grid"><div><label>Family / payer name</label><input id="f_name"></div><div><label>Children (comma separated)</label><input id="f_kids"></div><div><label>Weekly tuition</label><input id="f_rate" type="number" min="0" step="1"></div><div><label>Tuition due on</label><select id="f_due"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></div><div><label>First week of care (a date)</label><input id="f_start" type="date"></div></div>
+  <div class="row"><button class="btn" id="addFam">Add family</button><button class="btn sec" id="clearSample">Remove sample data</button></div><div class="tw"><table id="famTbl"></table></div></div>
+ <div class="card"><h2>Your written rules (all yours to set)</h2><div class="grid"><div><label>Closing time</label><input id="s_closing" type="time"></div><div><label>Grace period for pick-up (minutes after closing)</label><input id="s_grace" type="number" min="0"></div><div><label>Late pick-up fee per minute ($)</label><input id="s_perMin" type="number" min="0" step="0.25"></div><div><label>Maximum late pick-up fee per day ($, 0 = no cap)</label><input id="s_cap" type="number" min="0"></div>
+  <div><label>Late-payment fee ($ per late week)</label><input id="s_lateFee" type="number" min="0" step="0.5"></div><div><label>Days after the due date before a payment is late</label><input id="s_payGrace" type="number" min="0"></div><div><label>Credit per excused absence day ($)</label><input id="s_credit" type="number" min="0" step="0.5"></div><div><label>Currency symbol</label><input id="s_cur" maxlength="3"></div><div><label>Your program name (printed)</label><input id="s_biz"></div></div>
+  <label style="margin-top:8px">How to pay and policy text printed on statements</label><textarea id="s_how"></textarea>
+  <div class="note">Late pick-up fee = (minutes after closing - grace) x fee per minute, never below zero, capped if you set a cap. Starting numbers are examples, not recommendations. Check your licensing rules and your signed contract before charging fees: this tool contains no legal text.</div>
+  <div class="row"><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec" style="margin:0;cursor:pointer">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div>
+</section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How the ledger works</h2>
+<p><b>Tuition</b> is charged for every week from the family's first week to the current week (weeks start on Monday) and is due on the weekday you choose.</p>
+<p><b>Late pick-up fee</b> = max(0, minutes after closing - grace) x fee per minute, capped per day if you set a cap. Enter the pick-up time on the attendance log.</p>
+<p><b>Late-payment fee:</b> for each week, if by the due date plus your grace days the family has paid less than all tuition up to that week (after absence credits), that week gets one late-payment fee. A family that stays behind is charged for each week it is still behind: set the fee to 0 if you do not charge this.</p>
+<p><b>Absence credit:</b> each excused absence day gives the credit amount you set; unexcused absences get none.</p>
+<p><b>Balance</b> = tuition + late pick-up fees + late-payment fees - absence credits - payments (any method). Statements show the month's lines, the opening and closing balance.</p>
+<p><b>Honest notes.</b> No legal text is built in. Fees must match your signed contract and your licensing rules. Sample families are fictional. Data is stored in this browser only: use Backup JSON or Export ledger CSV regularly. Child names and pick-up times are personal data: protect your device.</p></div></section>
+</main>
+<script>
+//CORE
+var DEFAULT_S={closing:'17:30',grace:5,perMin:1,cap:0,lateFee:15,payGrace:2,credit:10,cur:'$',biz:'',how:'Please pay by cash, check, Zelle or Venmo. Payment details: [add yours here]'};
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function dayDiff(a,b){return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000);}
+function addDays(d,n){return new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);}
+function weekStart(d){var dow=new Date(Date.parse(d+'T00:00:00Z')).getUTCDay();return addDays(d,-((dow+6)%7));}
+function toMin(s){var m=/^(\d{1,2}):(\d{2})$/.exec(String(s||'').trim());return m?(+m[1])*60+(+m[2]):null;}
+function famById(D,id){return (D.families||[]).filter(function(f){return f.id===id;})[0];}
+function minutesLate(S,e){if(e.out!=='present')return 0;var p=toMin(e.pick),c=toMin(S.closing);if(p==null||c==null)return 0;return Math.max(0,p-c);}
+function lateFee(S,e){var m=minutesLate(S,e),fee=Math.max(0,m-num(S.grace))*num(S.perMin);if(num(S.cap)>0)fee=Math.min(fee,num(S.cap));return r2(fee);}
+function absenceCredit(S,e){return e.out==='excused'?r2(num(S.credit)):0;}
+function tuitionWeeks(F,today){var out=[];if(!F||!F.start)return out;var w=weekStart(F.start),last=weekStart(today);while(w<=last&&out.length<600){out.push({week:w,due:addDays(w,num(F.dueDay)),amount:r2(num(F.rate))});w=addDays(w,7);}return out;}
+function ledger(D,famId,today){var F=famById(D,famId),S=D.S,items=[];if(!F)return items;
+ var tw=tuitionWeeks(F,today);tw.forEach(function(t){items.push({date:t.week,type:'tuition',desc:'Tuition, week of '+t.week,charge:t.amount,credit:0,payment:0});});
+ (D.attendance||[]).forEach(function(e){if(e.fam!==famId)return;var f=lateFee(S,e),c=absenceCredit(S,e);var kid=e.child||'child';
+  if(f>0)items.push({date:e.date,type:'latepickup',desc:'Late pick-up ('+kid+', '+minutesLate(S,e)+' min after closing)',charge:f,credit:0,payment:0});
+  if(c>0)items.push({date:e.date,type:'credit',desc:'Absence credit ('+kid+', excused)',charge:0,credit:c,payment:0});});
+ (D.payments||[]).forEach(function(p){if(p.fam===famId)items.push({date:p.date,type:'payment',desc:'Payment received ('+p.method+')'+(p.note?' - '+p.note:''),charge:0,credit:0,payment:r2(num(p.amount))});});
+ var fee=num(S.lateFee);if(fee>0){var cum=0;tw.forEach(function(t){cum+=t.amount;var g=addDays(t.due,num(S.payGrace));if(g>=today)return;
+  var cr=0,paid=0;items.forEach(function(i){if(i.date<=g){if(i.type==='credit')cr+=i.credit;if(i.type==='payment')paid+=i.payment;}});
+  if(paid+0.005<cum-cr)items.push({date:addDays(g,1),type:'latepay',desc:'Late-payment fee, week of '+t.week,charge:r2(fee),credit:0,payment:0});});}
+ var o={tuition:0,latepickup:1,latepay:2,credit:3,payment:4};items.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:o[a.type]-o[b.type]);});return items;}
+function totals(items,limit){var c=0,cr=0,p=0;items.forEach(function(i){if(limit==null||i.date<limit){c+=i.charge;cr+=i.credit;p+=i.payment;}});return {charges:r2(c),credits:r2(cr),payments:r2(p),balance:r2(c-cr-p)};}
+function nextMonth(m){var y=+m.slice(0,4),mo=+m.slice(5,7)+1;if(mo>12){mo=1;y++;}return y+'-'+(mo<10?'0':'')+mo;}
+function statement(D,famId,month,today){var all=ledger(D,famId,today),start=month+'-01',end=nextMonth(month)+'-01';var items=all.filter(function(i){return i.date>=start&&i.date<end;});var open=totals(all,start),inM=totals(items,null);
+ return {family:famById(D,famId),month:month,opening:open.balance,items:items,charges:inM.charges,credits:inM.credits,payments:inM.payments,closing:r2(open.balance+inM.charges-inM.credits-inM.payments)};}
+function ledgerCSV(D,today){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[];(D.families||[]).forEach(function(f){ledger(D,f.id,today).forEach(function(i){rows.push([i.date,f.name,i.type,i.desc,i.charge,i.credit,i.payment]);});});
+ rows.sort(function(a,b){return a[0]<b[0]?-1:(a[0]>b[0]?1:0);});rows.unshift(['date','family','type','description','charge','credit','payment']);return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='daycareledger.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function sample(){var a=function(n){return addDays(TODAY,-n);},w0=weekStart(TODAY);
+ return {S:JSON.parse(JSON.stringify(DEFAULT_S)),families:[{id:'f1',sample:1,name:'Rivera family (sample)',kids:'Mia',rate:200,dueDay:0,start:addDays(w0,-28)},{id:'f2',sample:1,name:'Chen family (sample)',kids:'Leo, Ana',rate:320,dueDay:4,start:addDays(w0,-14)},{id:'f3',sample:1,name:'Okafor family (sample)',kids:'Tunde',rate:150,dueDay:0,start:addDays(w0,-7)}],
+ attendance:[{id:'a1',fam:'f1',child:'Mia',date:addDays(w0,-26),out:'present',pick:'17:52'},{id:'a2',fam:'f1',child:'Mia',date:addDays(w0,-19),out:'excused',pick:''},{id:'a3',fam:'f2',child:'Leo',date:addDays(w0,-9),out:'present',pick:'17:34'}],
+ payments:[{id:'p1',fam:'f1',date:addDays(w0,-28),amount:200,method:'Zelle',note:''},{id:'p2',fam:'f1',date:addDays(w0,-21),amount:200,method:'Zelle',note:''},{id:'p3',fam:'f2',date:addDays(w0,-14),amount:640,method:'Check',note:'prepaid 2 weeks'}]};}
+var D=ld()||sample();if(!D.S)D.S=JSON.parse(JSON.stringify(DEFAULT_S));
+function money(v){return (D.S.cur||'$')+(Math.round(v*100)/100).toFixed(2);}
+function famOpts(sel){var c=sel.value;sel.innerHTML=D.families.map(function(f){return '<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>';}).join('');if(c&&D.families.some(function(f){return f.id===c;}))sel.value=c;}
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function render(){['a_fam','p_fam','s_fam'].forEach(function(i){famOpts($(i));});
+ var tot=0,ow=0;D.families.forEach(function(f){var t=totals(ledger(D,f.id,TODAY),null);tot+=t.balance;if(t.balance>0.005)ow++;});
+ $('kpi').innerHTML='<div><span class="mut">Total owed</span><b class="'+(tot>0.005?'neg':'')+'">'+money(tot)+'</b></div><div><span class="mut">Families owing</span><b>'+ow+'</b></div><div><span class="mut">Families</span><b>'+D.families.length+'</b></div><div><span class="mut">Attendance entries</span><b>'+D.attendance.length+'</b></div>';
+ $('sampleNote').textContent=D.families.some(function(f){return f.sample;})?'Sample families (fictional) are loaded so you can see how it works. Remove them in Families & rules.':'';
+ $('bal').innerHTML='<tr><th>Family</th><th class="num">Charges</th><th class="num">Credits</th><th class="num">Paid</th><th class="num">Balance</th></tr>'+(D.families.length?D.families.map(function(f){var t=totals(ledger(D,f.id,TODAY),null);return '<tr><td>'+esc(f.name)+'</td><td class="num">'+money(t.charges)+'</td><td class="num">'+money(t.credits)+'</td><td class="num">'+money(t.payments)+'</td><td class="num '+(t.balance>0.005?'neg':(t.balance<-0.005?'pos':''))+'"><b>'+money(t.balance)+'</b></td></tr>';}).join(''):'<tr><td colspan="5" class="mut">Add a family first.</td></tr>');
+ renderAtt();renderPay();renderSetup();renderStmt();updPrev();}
+function renderAtt(){var m=$('a_filter').value;var list=D.attendance.filter(function(e){return !m||e.date.slice(0,7)===m;}).sort(function(a,b){return a.date<b.date?1:-1;});
+ $('attTbl').innerHTML='<tr><th>Date</th><th>Family</th><th>Child</th><th>Outcome</th><th>Pick-up</th><th class="num">Fee</th><th class="num">Credit</th><th></th></tr>'+(list.length?list.map(function(e){var f=famById(D,e.fam);return '<tr><td>'+esc(e.date)+'</td><td>'+esc(f?f.name:'?')+'</td><td>'+esc(e.child)+'</td><td>'+({present:'present',excused:'absent (excused)',unexcused:'absent'})[e.out]+'</td><td>'+esc(e.pick||'-')+(minutesLate(D.S,e)?' ('+minutesLate(D.S,e)+' min late)':'')+'</td><td class="num">'+(lateFee(D.S,e)?money(lateFee(D.S,e)):'-')+'</td><td class="num">'+(absenceCredit(D.S,e)?money(absenceCredit(D.S,e)):'-')+'</td><td><button class="btn del" data-da="'+esc(e.id)+'">x</button></td></tr>';}).join(''):'<tr><td colspan="8" class="mut">No entries.</td></tr>');}
+function renderPay(){$('payTbl').innerHTML='<tr><th>Date</th><th>Family</th><th>Method</th><th class="num">Amount</th><th></th></tr>'+(D.payments.length?D.payments.slice().sort(function(a,b){return a.date<b.date?1:-1;}).map(function(p){var f=famById(D,p.fam);return '<tr><td>'+esc(p.date)+'</td><td>'+esc(f?f.name:'?')+'</td><td>'+esc(p.method)+(p.note?' - '+esc(p.note):'')+'</td><td class="num">'+money(num(p.amount))+'</td><td><button class="btn del" data-dp="'+esc(p.id)+'">x</button></td></tr>';}).join(''):'<tr><td colspan="5" class="mut">No payments yet.</td></tr>');}
+function renderSetup(){if(!$('famTbl').contains(document.activeElement))$('famTbl').innerHTML='<tr><th>Family</th><th>Children</th><th>Weekly</th><th>Due</th><th>First week</th><th></th></tr>'+D.families.map(function(f){return '<tr><td>'+esc(f.name)+'</td><td>'+esc(f.kids)+'</td><td><input type="number" min="0" step="1" data-rate="'+esc(f.id)+'" value="'+num(f.rate)+'" style="width:90px"></td><td>'+DAYS[num(f.dueDay)]+'</td><td>'+esc(f.start)+'</td><td><button class="btn del" data-df="'+esc(f.id)+'">x</button></td></tr>';}).join('');
+ var S=D.S;['closing','grace','perMin','cap','lateFee','payGrace','credit','cur','biz','how'].forEach(function(k){if(document.activeElement!==$('s_'+k))$('s_'+k).value=S[k];});}
+function stmtHtml(){var fid=$('s_fam').value,m=$('s_month').value;if(!fid||!m)return '<p class="mut">Pick a family and month.</p>';var s=statement(D,fid,m,TODAY),S=D.S;
+ return '<h2>'+esc(S.biz||'Statement')+'</h2><p><b>Statement for:</b> '+esc(s.family.name)+(s.family.kids?' ('+esc(s.family.kids)+')':'')+'<br><b>Month:</b> '+m+'</p><table><tr><td>Opening balance</td><td class="num">'+money(s.opening)+'</td></tr></table><table style="margin-top:10px"><tr><th>Date</th><th>Description</th><th class="num">Charge</th><th class="num">Credit / payment</th></tr>'+(s.items.length?s.items.map(function(i){return '<tr><td>'+esc(i.date)+'</td><td>'+esc(i.desc)+'</td><td class="num">'+(i.charge?money(i.charge):'')+'</td><td class="num">'+(i.credit?money(i.credit):(i.payment?money(i.payment):''))+'</td></tr>';}).join(''):'<tr><td colspan="4" class="mut">No activity this month.</td></tr>')+'</table><p style="font-size:18px"><b>Balance due: '+money(s.closing)+'</b>'+(s.closing<-0.005?' (credit)':'')+'</p><p>'+esc(S.how)+'</p><p class="mut">Fees follow the rules in your signed agreement. This statement is a record, not legal advice.</p>';}
+function renderStmt(){$('stmt').innerHTML=stmtHtml();}
+function stmtText(){var fid=$('s_fam').value,m=$('s_month').value;if(!fid||!m)return '';var s=statement(D,fid,m,TODAY);return [(D.S.biz||'Statement'),'Statement for '+s.family.name+' - '+m,'Opening balance: '+money(s.opening)].concat(s.items.map(function(i){return i.date+' '+i.desc+': '+(i.charge?'+'+money(i.charge):'-'+money(i.credit||i.payment));})).concat(['Balance due: '+money(s.closing),D.S.how]).join('\n');}
+function updPrev(){var out=$('a_out').value;$('a_pickBox').classList.toggle('hidden',out!=='present');var e={out:out,pick:$('a_pick').value},S=D.S;var f=lateFee(S,e),c=absenceCredit(S,e);$('a_prev').textContent=out==='present'?($('a_pick').value?(minutesLate(S,e)+' min after closing: late fee '+money(f)):'Enter the pick-up time'):(c?'Credit '+money(c):'No credit');}
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset.rate){famById(D,t.dataset.rate).rate=num(t.value);sv();softBal();return;}
+ if(t.id&&t.id.indexOf('s_')===0&&['s_fam','s_month'].indexOf(t.id)<0){var k=t.id.slice(2);D.S[k]=(['cur','biz','how','closing'].indexOf(k)>=0)?t.value:num(t.value);sv();softBal();return;}
+ if(t.id==='a_filter')renderAtt();if(t.id==='s_fam'||t.id==='s_month')renderStmt();if(/^a_(pick|out)$/.test(t.id))updPrev();});
+function softBal(){render();}
+document.addEventListener('change',function(e){var id=e.target.id;if(id==='a_out'||id==='a_pick')updPrev();if(id==='s_fam'||id==='s_month')renderStmt();});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t){['dash','att','pay','stmt','setup','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});render();return;}
+ if(d.da){D.attendance=D.attendance.filter(function(x){return x.id!==d.da;});sv();render();return;}
+ if(d.dp){D.payments=D.payments.filter(function(x){return x.id!==d.dp;});sv();render();return;}
+ if(d.df){if(confirm('Delete this family and all their attendance and payments?')){var id=d.df;D.families=D.families.filter(function(x){return x.id!==id;});D.attendance=D.attendance.filter(function(x){return x.fam!==id;});D.payments=D.payments.filter(function(x){return x.fam!==id;});sv();render();}return;}
+ if(t.id==='addFam'){var n=$('f_name').value.trim();if(!n||!$('f_start').value){alert('Enter a family name and the first week of care.');return;}D.families.push({id:uid(),name:n,kids:$('f_kids').value,rate:num($('f_rate').value),dueDay:num($('f_due').value),start:$('f_start').value});['f_name','f_kids','f_rate'].forEach(function(i){$(i).value='';});sv();render();return;}
+ if(t.id==='addAtt'){if(!$('a_fam').value){alert('Add a family first.');return;}var out=$('a_out').value;if(out==='present'&&!$('a_pick').value){alert('Enter the pick-up time.');return;}D.attendance.push({id:uid(),fam:$('a_fam').value,child:$('a_child').value,date:$('a_date').value||TODAY,out:out,pick:out==='present'?$('a_pick').value:''});sv();$('a_pick').value='';render();return;}
+ if(t.id==='addPay'){if(!$('p_fam').value||!num($('p_amt').value)){alert('Pick a family and enter an amount.');return;}D.payments.push({id:uid(),fam:$('p_fam').value,date:$('p_date').value||TODAY,amount:num($('p_amt').value),method:$('p_method').value,note:$('p_note').value});$('p_amt').value='';$('p_note').value='';sv();render();return;}
+ if(t.id==='clearSample'){var ids=D.families.filter(function(f){return f.sample;}).map(function(f){return f.id;});D.families=D.families.filter(function(f){return !f.sample;});D.attendance=D.attendance.filter(function(x){return ids.indexOf(x.fam)<0;});D.payments=D.payments.filter(function(x){return ids.indexOf(x.fam)<0;});sv();render();return;}
+ if(t.id==='print')window.print();
+ if(t.id==='copy'){var tx=stmtText();if(navigator.clipboard)navigator.clipboard.writeText(tx).then(function(){t.textContent='Copied';setTimeout(function(){t.textContent='Copy statement text';},1500);},function(){prompt('Copy:',tx);});else prompt('Copy:',tx);}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?ledgerCSV(D,TODAY):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'daycare-ledger.csv':'daycare-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.families&&x.attendance&&x.payments&&x.S){D=x;sv();render();}else alert('This file is not a backup from this tool.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+(function(){$('a_date').value=TODAY;$('p_date').value=TODAY;$('s_month').value=TODAY.slice(0,7);$('a_filter').value=TODAY.slice(0,7);$('f_start').value=weekStart(TODAY);})();
+render();
+</script></body></html>
