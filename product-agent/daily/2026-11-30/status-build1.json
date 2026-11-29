@@ -1,0 +1,47 @@
+{
+ "stage": "build1",
+ "date": "2026-11-30",
+ "products": [
+  {
+   "id": "d20261130-01",
+   "name": "Tuition and Late-Fee Ledger for Home Daycares",
+   "slug": "daycare-tuition-late-fee-ledger",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "type": "html tool"
+  },
+  {
+   "id": "d20261130-03",
+   "name": "ChangeOrder Desk: Scope and Revision Tracker",
+   "slug": "changeorder-desk-scope-revision-tracker",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "type": "html tool"
+  },
+  {
+   "id": "d20261130-07",
+   "name": "Procurement Tracker for Interior Designers",
+   "slug": "procurement-tracker-interior-designers",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 35,
+   "price_pkr": 9800,
+   "type": "html tool"
+  },
+  {
+   "id": "d20261130-10",
+   "name": "Design Budget and Markup Sheet",
+   "slug": "design-budget-and-markup-sheet",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 24,
+   "price_pkr": 6720,
+   "type": "xlsx"
+  }
+ ],
+ "failed": []
+}
