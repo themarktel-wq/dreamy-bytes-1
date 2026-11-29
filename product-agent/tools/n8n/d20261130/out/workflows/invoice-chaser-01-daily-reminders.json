@@ -1,0 +1,466 @@
+{
+ "name": "01 Invoice Chaser 1: reminder ladder for unpaid invoices",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "daysInterval": 1,
+       "triggerAtHour": 8,
+       "triggerAtMinute": 30
+      }
+     ]
+    }
+   },
+   "id": "ca589b7b-742e-5871-9569-29ef18b6df24",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Studio",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "e679258b-68dd-5489-9a5e-469081fdabbb",
+       "name": "senderName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "e5d392ae-cc48-5502-bd47-a20773191c84",
+       "name": "mode",
+       "value": "draft",
+       "type": "string"
+      },
+      {
+       "id": "1d7195ff-1151-526e-8d02-88b9386f38e6",
+       "name": "offsets",
+       "value": "-3,0,7,14",
+       "type": "string"
+      },
+      {
+       "id": "4ee3666d-f08d-5047-bde5-4dd4c6c6c822",
+       "name": "currency",
+       "value": "$",
+       "type": "string"
+      },
+      {
+       "id": "6c39a0ba-42a4-5845-8a27-2aec24d3d6b7",
+       "name": "payInstructions",
+       "value": "Payment details are on the invoice.",
+       "type": "string"
+      },
+      {
+       "id": "c975cf64-7f9f-55a0-a8b6-39716acf7c6c",
+       "name": "lateFeeText",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "db144f28-cbb5-5c2e-8609-967cc60058c9",
+       "name": "paidLink",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "dae48a6b-a099-523e-85fc-b985a9a02b76",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Invoices",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "35373a3d-672a-5b72-9e8d-4b2c9e044d77",
+   "name": "Read Invoices",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json;\nconst todayD = new Date(); todayD.setUTCHours(0, 0, 0, 0); const today = todayD.toISOString().slice(0, 10);\nconst offs = String(c.offsets).split(/[,;\\s]+/).filter(x => x !== '').map(Number).filter(x => !isNaN(x));\nconst days = s => { const t = Date.parse(String(s || '').slice(0, 10) + 'T00:00:00Z'); return isNaN(t) ? null : Math.floor((todayD.getTime() - t) / 864e5); };\nconst first = s => String(s || '').trim().split(/\\s+/)[0] || 'there';\nconst out = [];\nfor (const r of $input.all().map(i => i.json)) {\n  if (!r || !r.invoice_id) continue;\n  if (String(r.status || 'unpaid').trim().toLowerCase() !== 'unpaid') continue;\n  const d = days(r.due_date); const email = String(r.email || '').trim(); if (d === null || !email) continue;\n  const stage = Number(r.reminder_stage) || 0; if (String(r.last_reminder || '') === today) continue;\n  let idx = -1; for (let i = offs.length - 1; i >= stage; i--) { if (d >= offs[i]) { idx = i; break; } }\n  if (idx < 0) continue;\n  const amt = c.currency + Number(r.amount || 0).toFixed(2); const ref = r.invoice_ref || r.invoice_id; const due = String(r.due_date).slice(0, 10);\n  const fee = c.lateFeeText ? ' ' + c.lateFeeText : ''; const sign = '\\n\\nThank you,\\n' + c.senderName + '\\n' + c.businessName;\n  const tones = [\n    { tone: 'heads-up', subject: 'Invoice ' + ref + ' is due on ' + due, text: 'Hi ' + first(r.client) + ',\\n\\nA friendly heads-up that invoice ' + ref + ' for ' + amt + ' is due on ' + due + '. ' + c.payInstructions + sign },\n    { tone: 'due-today', subject: 'Invoice ' + ref + ' is due', text: 'Hi ' + first(r.client) + ',\\n\\nInvoice ' + ref + ' for ' + amt + ' is due (' + due + '). ' + c.payInstructions + ' If you have already paid, thank you and please ignore this note.' + sign },\n    { tone: 'overdue', subject: 'Overdue: invoice ' + ref, text: 'Hi ' + first(r.client) + ',\\n\\nInvoice ' + ref + ' for ' + amt + ' was due on ' + due + ' and is now ' + d + ' days overdue. Could you let me know when I can expect payment? ' + c.payInstructions + fee + sign },\n    { tone: 'final', subject: 'Final reminder: overdue invoice ' + ref, text: 'Hi ' + first(r.client) + ',\\n\\nThis is a final reminder that invoice ' + ref + ' for ' + amt + ' (due ' + due + ') is ' + d + ' days overdue. Please arrange payment this week or reply to tell me what is holding it up. ' + c.payInstructions + fee + sign }];\n  const t = tones[Math.min(idx, tones.length - 1)];\n  out.push({ json: { invoice_id: r.invoice_id, client: r.client, to_email: email, subject: t.subject, text: t.text, tone: t.tone, days_from_due: d, reminder_stage: idx + 1, last_reminder: today, reminder_log: (r.reminder_log ? r.reminder_log + ' | ' : '') + today + ' ' + t.tone } });\n}\nreturn out;"
+   },
+   "id": "921a0c34-6947-5063-b942-9ea8b150ee1f",
+   "name": "Decide",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "1f016663-757e-5f2e-bb48-66ccc30da9f2",
+       "leftValue": "={{ !!($('Config').first().json.mode === 'send') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "a5d5aaec-a9b6-5d98-bf0c-61b1c584c39b",
+   "name": "IF Configfirstjsonmode  send",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to_email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "b983e619-6af3-5ef7-bc0b-7bf8347c8c74",
+   "name": "Send reminder",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    180
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Invoices",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "invoice_id": "={{ $('Decide').item.json.invoice_id }}",
+      "reminder_stage": "={{ $('Decide').item.json.reminder_stage }}",
+      "last_reminder": "={{ $('Decide').item.json.last_reminder }}",
+      "reminder_log": "={{ $('Decide').item.json.reminder_log }}"
+     },
+     "matchingColumns": [
+      "invoice_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "24e84d05-7044-500a-93c8-b9a2b91f485d",
+   "name": "Mark sent",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    180
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $json.subject }}",
+    "message": "={{ $json.text }}",
+    "options": {
+     "sendTo": "={{ $json.to_email }}"
+    }
+   },
+   "id": "b42e728f-4fae-5b00-90c9-246069be9da8",
+   "name": "Create Gmail draft",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    420
+   ],
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "",
+     "name": "Gmail account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Invoices",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "invoice_id": "={{ $('Decide').item.json.invoice_id }}",
+      "reminder_stage": "={{ $('Decide').item.json.reminder_stage }}",
+      "last_reminder": "={{ $('Decide').item.json.last_reminder }}",
+      "reminder_log": "={{ $('Decide').item.json.reminder_log }}"
+     },
+     "matchingColumns": [
+      "invoice_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "485ddc45-2597-5d0f-ac27-b408b3f91e2a",
+   "name": "Mark drafted",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    420
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Invoice Chaser 1: reminder ladder for unpaid invoices\nRuns every morning. For each unpaid invoice it sends (or drafts) a reminder that gets firmer as the invoice ages: heads-up before the due date, due-day note, overdue and final reminder. Paid invoices stop immediately. Every reminder is logged in the sheet.\n\n**Setup**\n1. Create a Google Sheet with a tab named Invoices using the header row in sheet-templates/Invoices.csv; paste its ID into the Config node (sheetId).\n2. In Config set your name and business, owner email, currency, payment instructions and the reminder offsets (days relative to the due date; default -3,0,7,14).\n3. mode = draft (default) creates Gmail drafts for you to review and send; mode = send emails the client straight away through SMTP. Start with draft.\n4. lateFeeText is OPTIONAL and must match your contract: leave it blank unless your agreement allows a late fee. The flow never invents fees or interest.\n5. Attach credentials on nodes with a warning icon: Google Sheets OAuth2 and Gmail OAuth2 (draft mode) or SMTP (send mode). Dates are YYYY-MM-DD (plain text). Test with your own email first, then activate.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "c852156b-5dd5-5cd3-92c8-768169f62597",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Invoices",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Invoices": {
+   "main": [
+    [
+     {
+      "node": "Decide",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Decide": {
+   "main": [
+    [
+     {
+      "node": "IF Configfirstjsonmode  send",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF Configfirstjsonmode  send": {
+   "main": [
+    [
+     {
+      "node": "Send reminder",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Create Gmail draft",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send reminder": {
+   "main": [
+    [
+     {
+      "node": "Mark sent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create Gmail draft": {
+   "main": [
+    [
+     {
+      "node": "Mark drafted",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

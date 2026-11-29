@@ -1,0 +1,612 @@
+[
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "due in 3 days: friendly heads-up drafted in Gmail (default mode)",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-12-02",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A1"
+    }
+   ]
+  },
+  "expect": [
+   "Create Gmail draft",
+   "Mark drafted"
+  ],
+  "notexpect": [
+   "Send reminder"
+  ],
+  "contains": [
+   [
+    "Create Gmail draft",
+    "is due on"
+   ],
+   [
+    "Create Gmail draft",
+    "$1250.00"
+   ],
+   [
+    "Create Gmail draft",
+    "friendly heads-up"
+   ],
+   [
+    "Mark drafted",
+    "\"reminder_stage\":1"
+   ],
+   [
+    "Mark drafted",
+    "heads-up"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "due in 4 days: too early",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A2",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-12-03",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A2"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Create Gmail draft",
+   "Send reminder"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "due today: due-today note (stage 2)",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A3",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-29",
+     "status": "unpaid",
+     "reminder_stage": 1,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A3"
+    }
+   ]
+  },
+  "expect": [
+   "Create Gmail draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Create Gmail draft",
+    "ignore this note"
+   ],
+   [
+    "Mark drafted",
+    "\"reminder_stage\":2"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "7 days overdue: firmer note (stage 3)",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A4",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-22",
+     "status": "unpaid",
+     "reminder_stage": 2,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A4"
+    }
+   ]
+  },
+  "expect": [
+   "Create Gmail draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Create Gmail draft",
+    "7 days overdue"
+   ],
+   [
+    "Create Gmail draft",
+    "Overdue: invoice INV-A4"
+   ],
+   [
+    "Mark drafted",
+    "\"reminder_stage\":3"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "14 days overdue: final reminder (stage 4)",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A5",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-15",
+     "status": "unpaid",
+     "reminder_stage": 3,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A5"
+    }
+   ]
+  },
+  "expect": [
+   "Create Gmail draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Create Gmail draft",
+    "Final reminder"
+   ],
+   [
+    "Mark drafted",
+    "\"reminder_stage\":4"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "all four stages sent: nothing more",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A6",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-10-20",
+     "status": "unpaid",
+     "reminder_stage": 4,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A6"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Create Gmail draft",
+   "Send reminder"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "catch-up: 20 days overdue with no reminders sends the final tone once, not four emails",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A7",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-09",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A7"
+    }
+   ]
+  },
+  "expect": [
+   "Create Gmail draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Create Gmail draft",
+    "Final reminder"
+   ],
+   [
+    "Mark drafted",
+    "\"reminder_stage\":4"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "between stages: 3 days overdue after the due-day note waits for +7",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A8",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-26",
+     "status": "unpaid",
+     "reminder_stage": 2,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A8"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Create Gmail draft"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "paid, disputed and unknown statuses never get reminders",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A9",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-09",
+     "status": "paid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A9"
+    },
+    {
+     "invoice_id": "A10",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-09",
+     "status": "disputed",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A10"
+    },
+    {
+     "invoice_id": "A11",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-09",
+     "status": "Paid ",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A11"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Create Gmail draft",
+   "Send reminder"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "no duplicate on the same day",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A12",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-22",
+     "status": "unpaid",
+     "reminder_stage": 2,
+     "last_reminder": "2026-11-29",
+     "reminder_log": "",
+     "invoice_ref": "INV-A12"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Create Gmail draft"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "bad due date and missing email are skipped",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A13",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "soon",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A13"
+    },
+    {
+     "invoice_id": "A14",
+     "client": "Dana Smith",
+     "email": "",
+     "amount": 1250,
+     "due_date": "2026-11-19",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A14"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Create Gmail draft"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "two invoices",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "A15",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-22",
+     "status": "unpaid",
+     "reminder_stage": 2,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A15"
+    },
+    {
+     "invoice_id": "A16",
+     "client": "Lee Park",
+     "email": "lee@example.com",
+     "amount": 300.5,
+     "due_date": "2026-11-22",
+     "status": "unpaid",
+     "reminder_stage": 2,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-A16"
+    }
+   ]
+  },
+  "expect": [
+   "Create Gmail draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Create Gmail draft",
+    "Lee"
+   ],
+   [
+    "Create Gmail draft",
+    "$300.50"
+   ],
+   [
+    "Create Gmail draft",
+    "Dana"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-01-daily-reminders.json",
+  "title": "empty sheet",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {}
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Create Gmail draft"
+  ],
+  "contains": [],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-02-weekly-summary.json",
+  "title": "summary: totals and ageing buckets, largest overdue first, paid excluded",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "W1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1000,
+     "due_date": "2026-12-09",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-W1"
+    },
+    {
+     "invoice_id": "W2",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 500,
+     "due_date": "2026-11-24",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-W2"
+    },
+    {
+     "invoice_id": "W3",
+     "client": "Lee Park",
+     "email": "dana@example.com",
+     "amount": 2000,
+     "due_date": "2026-11-09",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-W3"
+    },
+    {
+     "invoice_id": "W4",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 800,
+     "due_date": "2026-10-15",
+     "status": "unpaid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-W4"
+    },
+    {
+     "invoice_id": "W5",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 9999,
+     "due_date": "2026-10-10",
+     "status": "paid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-W5"
+    }
+   ]
+  },
+  "expect": [
+   "Email summary"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email summary",
+    "Outstanding: $4300.00 across 4 invoices"
+   ],
+   [
+    "Email summary",
+    "Not yet due: $1000.00 (1)"
+   ],
+   [
+    "Email summary",
+    "Overdue 1-14 days: $500.00 (1)"
+   ],
+   [
+    "Email summary",
+    "Overdue 15-30 days: $2000.00 (1)"
+   ],
+   [
+    "Email summary",
+    "Overdue 31+ days: $800.00 (1)"
+   ],
+   [
+    "Email summary",
+    "Lee Park INV-W3: $2000.00, 20 days overdue"
+   ]
+  ],
+  "trigger": "x"
+ },
+ {
+  "file": "invoice-chaser-02-weekly-summary.json",
+  "title": "nothing outstanding: no email",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Invoices": [
+    {
+     "invoice_id": "W6",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "amount": 1250,
+     "due_date": "2026-11-24",
+     "status": "paid",
+     "reminder_stage": 0,
+     "last_reminder": "",
+     "reminder_log": "",
+     "invoice_ref": "INV-W6"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Email summary"
+  ],
+  "contains": [],
+  "trigger": "x"
+ }
+]
