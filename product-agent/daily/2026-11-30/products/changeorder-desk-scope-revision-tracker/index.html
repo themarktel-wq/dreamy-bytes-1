@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChangeOrder Desk - Scope and Revision Tracker</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#4f46e5;--acc2:#e0e7ff}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+.doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:10px 0}.doc h2{margin:0;font-size:20px}.doc td,.doc th{font-size:14px}
+.sig{display:flex;gap:20px;margin-top:26px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:12px}
+@media print{.doc{border:0;padding:0;margin:0}}
+</style></head><body>
+<header class="top"><h1>ChangeOrder Desk</h1><p>Write down what a project includes, log every extra request, and turn the extras into a priced change order your client can approve. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs noprint" id="tabs"><button data-t="proj" class="on">Projects</button><button data-t="req">Requests</button><button data-t="co">Change orders</button><button data-t="set">My details</button><button data-t="help">How it works</button></div>
+
+<section id="t-proj">
+ <div class="card"><h2>Add a project</h2><div class="grid"><div><label>Project name</label><input id="n_name"></div><div><label>Client</label><input id="n_client"></div><div><label>Contract amount</label><input id="n_amount" type="number" min="0" step="1"></div><div><label>Your hourly rate for extras</label><input id="n_rate" type="number" min="0" step="1"></div><div><label>Revision rounds included</label><input id="n_rounds" type="number" min="0" value="2"></div></div><div class="row"><button class="btn" id="addProj">Add project</button><button class="btn sec" id="clearSample">Remove sample data</button></div></div>
+ <div class="card"><h2>Project</h2><p class="note" id="sampleNote"></p><div class="grid"><div><label>Choose project</label><select id="p_sel"></select></div></div><div id="pbox"></div></div>
+</section>
+
+<section id="t-req" class="hidden">
+ <div class="card"><h2>Log a request</h2><div class="grid"><div><label>Project</label><select id="r_proj"></select></div><div><label>Date</label><input id="r_date" type="date"></div><div><label>Requested by</label><input id="r_by"></div><div><label>Type</label><select id="r_type"><option value="revision">Revision of an included deliverable</option><option value="extra">New / extra work outside the scope</option></select></div>
+  <div><label>Estimated hours</label><input id="r_hours" type="number" min="0" step="0.25"></div><div><label>Flat price instead of hours (optional)</label><input id="r_flat" type="number" min="0" step="1"></div></div>
+  <label style="margin-top:8px">What was asked</label><textarea id="r_desc"></textarea><div class="row"><button class="btn" id="addReq">Log request</button><span id="r_prev" class="mut"></span></div></div>
+ <div class="card"><h2>Requests</h2><div class="row"><select id="r_filter" style="width:auto"></select><button class="btn" id="makeCo">Create change order from ticked requests</button><span id="r_msg" class="mut"></span></div><div class="tw"><table id="reqTbl"></table></div></div>
+</section>
+
+<section id="t-co" class="hidden"><div class="card noprint"><h2>Change orders</h2><div class="tw"><table id="coTbl"></table></div></div><div class="card noprint hidden" id="coEdit"></div><div class="doc printable hidden" id="coDoc"></div></section>
+
+<section id="t-set" class="hidden"><div class="card"><h2>Your details (printed on change orders)</h2><div class="grid"><div><label>Your name / business</label><input id="s_biz"></div><div><label>Contact line</label><input id="s_line"></div></div><label style="margin-top:8px">Terms text printed on each change order (write your own: have your contract reference change orders)</label><textarea id="s_terms"></textarea><div class="note">No legal text is built in. The default text is a placeholder. Have your contract say how change orders work and have the wording reviewed where you operate.</div>
+ <div class="row"><button class="btn sec" id="expcsv">Export requests CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec" style="margin:0;cursor:pointer">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How ChangeOrder Desk works</h2>
+<p><b>1.</b> Add the project with its contract amount, your hourly rate for extras and how many revision rounds the contract includes, and list what is in scope. <b>2.</b> Log every request when it arrives. A <i>revision</i> of an included deliverable is free while rounds remain; after that it is priced. New work outside the scope is always priced.</p>
+<p><b>Price</b> = flat price if you enter one, otherwise estimated hours x your rate. <b>3.</b> Tick the priced requests and create a change order: a document with the items, the total, the new contract total if approved, schedule impact and an approval line. <b>4.</b> Mark it sent, approved or declined, and tick "billed" once invoiced.</p>
+<p>The project summary shows contract amount, revision rounds used, extra work logged, work waiting for approval, approved changes, declined work and unbilled approved work.</p>
+<p><b>Honest notes.</b> No legal text is built in: your contract should explain change orders. Sample projects are fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+var DEFAULT_S={biz:'',line:'',terms:'[Enter your own terms here. For example how long the quote stays valid and how approval works, after having them reviewed.]'};
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function projById(D,id){return (D.projects||[]).filter(function(p){return p.id===id;})[0];}
+function projRequests(D,pid){return (D.requests||[]).filter(function(r){return r.proj===pid;}).sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:(a.seq-b.seq));});}
+function priceOf(P,r){var flat=num(r.flat);return r2(flat>0?flat:num(r.hours)*num(P.rate));}
+function classify(D,pid){var P=projById(D,pid),out={},rev=0;if(!P)return out;projRequests(D,pid).forEach(function(r){if(r.type==='revision'){rev++;var inc=rev<=num(P.rounds);out[r.id]={included:inc,round:rev,price:inc?0:priceOf(P,r)};}else{out[r.id]={included:false,round:0,price:priceOf(P,r)};}});return out;}
+function coOf(D,rid){return (D.cos||[]).filter(function(c){return (c.reqs||[]).indexOf(rid)>=0;})[0];}
+function coTotal(D,co){var cl=classify(D,co.proj),t=0;(co.reqs||[]).forEach(function(id){if(cl[id])t+=cl[id].price;});return r2(t);}
+function summary(D,pid){var P=projById(D,pid);if(!P)return null;var cl=classify(D,pid),S={contract:r2(num(P.amount)),rounds:num(P.rounds),roundsUsed:0,extraLogged:0,unquoted:0,pending:0,approved:0,declined:0,billed:0,unbilledApproved:0,freeRevisionValue:0};
+ projRequests(D,pid).forEach(function(r){var c=cl[r.id];if(r.type==='revision')S.roundsUsed++;if(c.included){S.freeRevisionValue=r2(S.freeRevisionValue+priceOf(P,r));return;}S.extraLogged=r2(S.extraLogged+c.price);var co=coOf(D,r.id);if(!co)S.unquoted=r2(S.unquoted+c.price);else if(co.status==='approved'){S.approved=r2(S.approved+c.price);if(co.billed)S.billed=r2(S.billed+c.price);else S.unbilledApproved=r2(S.unbilledApproved+c.price);}else if(co.status==='declined')S.declined=r2(S.declined+c.price);else S.pending=r2(S.pending+c.price);});
+ S.newContract=r2(S.contract+S.approved);S.pctOver=S.contract>0?S.approved/S.contract:null;S.roundsLeft=Math.max(0,S.rounds-S.roundsUsed);return S;}
+function nextCoNo(D){var m=0;(D.cos||[]).forEach(function(c){m=Math.max(m,num(c.no));});return m+1;}
+function createCo(D,pid,reqIds,date){var cl=classify(D,pid),ids=reqIds.filter(function(id){return cl[id]&&!cl[id].included&&cl[id].price>0&&!coOf(D,id);});if(!ids.length)return null;var co={id:'co'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),no:nextCoNo(D),proj:pid,date:date,reqs:ids,status:'draft',days:0,note:'',billed:false,approvedBy:'',approvedDate:''};D.cos=D.cos||[];D.cos.push(co);return co;}
+function requestsCSV(D){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['project','client','date','requested_by','type','description','hours','flat_price','round_no','included','price','change_order','change_order_status']];
+ (D.projects||[]).forEach(function(P){var cl=classify(D,P.id);projRequests(D,P.id).forEach(function(r){var c=cl[r.id],co=coOf(D,r.id);rows.push([P.name,P.client,r.date,r.by,r.type,r.desc,num(r.hours),num(r.flat)||'',c.round||'',c.included?'yes':'no',c.price,co?'CO-'+co.no:'',co?co.status:'']);});});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='changeorderdesk.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function sample(){var seq=0;var rq=function(proj,date,by,type,desc,hours,flat){return {id:uid()+(seq),seq:seq++,proj:proj,date:date,by:by,type:type,desc:desc,hours:hours,flat:flat||0};};
+ var r1=rq('p1','2026-05-04','Dana (client)','revision','Homepage: change hero image and headline',1.5),r2_=rq('p1','2026-05-11','Dana (client)','revision','Homepage: new colours after all',2),r3=rq('p1','2026-05-15','Dana (client)','revision','Third round of homepage changes',2.5),r4=rq('p1','2026-05-20','Dana (client)','extra','Add a blog section with 3 posts',6),r5=rq('p1','2026-05-28','Lee (client)','extra','Newsletter signup integration',0,180);
+ return {S:JSON.parse(JSON.stringify(DEFAULT_S)),projects:[{id:'p1',sample:1,name:'Brand website (sample)',client:'Bright Cafe (sample)',amount:4500,rate:80,rounds:2,scope:'Design and build of a 5-page website\nTwo rounds of revisions on the homepage and inner pages\nContact form and basic SEO setup'}],requests:[r1,r2_,r3,r4,r5],cos:[]};}
+var D=ld()||sample();if(!D.S)D.S=JSON.parse(JSON.stringify(DEFAULT_S));if(!D.cos)D.cos=[];var CUR=D.projects[0]?D.projects[0].id:'',OPENCO=null,TICK={};
+function money(v){return '$'+r2(v).toFixed(2);}
+function projSel(sel){var c=sel.value||CUR;sel.innerHTML=D.projects.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+' - '+esc(p.client)+'</option>';}).join('');if(c&&D.projects.some(function(p){return p.id===c;}))sel.value=c;}
+function render(){projSel($('p_sel'));projSel($('r_proj'));if($('p_sel').value)CUR=$('p_sel').value;
+ $('sampleNote').textContent=D.projects.some(function(p){return p.sample;})?'A sample project (fictional) is loaded so you can see how it works. Remove it with the button.':'';
+ $('sampleNote').style.display=$('sampleNote').textContent?'':'none';renderProj();renderReq();renderCo();var S=D.S;['biz','line','terms'].forEach(function(k){if(document.activeElement!==$('s_'+k))$('s_'+k).value=S[k]||'';});}
+function renderProj(){var P=projById(D,CUR);if(!P){$('pbox').innerHTML='<p class="mut">Add a project first.</p>';return;}
+ if(!$('pbox').contains(document.activeElement)||!$('pbox').dataset.pid||$('pbox').dataset.pid!==P.id){$('pbox').dataset.pid=P.id;$('pbox').innerHTML='<div class="grid" style="margin-top:8px"><div><label>Project name</label><input data-p="name" value="'+esc(P.name)+'"></div><div><label>Client</label><input data-p="client" value="'+esc(P.client)+'"></div><div><label>Contract amount</label><input type="number" data-p="amount" value="'+num(P.amount)+'"></div><div><label>Hourly rate for extras</label><input type="number" data-p="rate" value="'+num(P.rate)+'"></div><div><label>Revision rounds included</label><input type="number" min="0" data-p="rounds" value="'+num(P.rounds)+'"></div></div><label style="margin-top:8px">What the project includes (one deliverable per line)</label><textarea data-p="scope" style="min-height:110px">'+esc(P.scope||'')+'</textarea><div class="kpi" id="sumKpi" style="margin-top:10px"></div><div class="row"><button class="btn del" id="delProj">Delete project</button></div>';}
+ updSummary();}
+function updSummary(){var S=summary(D,CUR);if(!S||!$('sumKpi'))return;$('sumKpi').innerHTML='<div><span class="mut">Contract</span><b>'+money(S.contract)+'</b></div><div><span class="mut">Revision rounds used</span><b>'+S.roundsUsed+' of '+S.rounds+'</b></div><div><span class="mut">Extra work logged</span><b>'+money(S.extraLogged)+'</b></div><div><span class="mut">Not yet quoted</span><b style="color:var(--bad)">'+money(S.unquoted)+'</b></div><div><span class="mut">Waiting for approval</span><b>'+money(S.pending)+'</b></div><div><span class="mut">Approved changes</span><b>'+money(S.approved)+'</b></div><div><span class="mut">Approved, not billed</span><b>'+money(S.unbilledApproved)+'</b></div><div><span class="mut">Declined</span><b>'+money(S.declined)+'</b></div><div><span class="mut">Contract if approved</span><b>'+money(S.newContract)+'</b></div>';}
+function renderReq(){var sel=$('r_filter'),cur=sel.value;sel.innerHTML='<option value="">This project</option>';sel.value='';var P=projById(D,CUR);var cl=classify(D,CUR),list=projRequests(D,CUR);
+ $('reqTbl').innerHTML='<tr><th></th><th>Date</th><th>By</th><th>Type</th><th>What was asked</th><th class="num">Hours</th><th class="num">Price</th><th>Status</th></tr>'+(list.length?list.map(function(r){var c=cl[r.id],co=coOf(D,r.id);var can=!c.included&&c.price>0&&!co;return '<tr><td>'+(can?'<input type="checkbox" data-tick="'+esc(r.id)+'"'+(TICK[r.id]?' checked':'')+'>':'')+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.by)+'</td><td>'+(r.type==='revision'?'revision #'+c.round:'extra')+'</td><td>'+esc(r.desc)+'</td><td class="num">'+(num(r.hours)||'-')+'</td><td class="num">'+(c.included?'included':money(c.price))+'</td><td>'+(c.included?'<span class="pill g">in scope</span>':(co?'<span class="pill '+(co.status==='approved'?'g':(co.status==='declined'?'r':'a'))+'">CO-'+co.no+' '+co.status+'</span>':'<span class="pill r">not quoted</span>'))+' <button class="btn del" data-dr="'+esc(r.id)+'">x</button></td></tr>';}).join(''):'<tr><td colspan="8" class="mut">No requests for this project.</td></tr>');updPrev();}
+function renderCo(){var list=(D.cos||[]).slice().sort(function(a,b){return b.no-a.no;});
+ $('coTbl').innerHTML='<tr><th>No.</th><th>Project</th><th>Date</th><th class="num">Total</th><th>Status</th><th></th></tr>'+(list.length?list.map(function(c){var P=projById(D,c.proj);return '<tr><td>CO-'+c.no+'</td><td>'+esc(P?P.name:'?')+'</td><td>'+esc(c.date)+'</td><td class="num">'+money(coTotal(D,c))+'</td><td>'+esc(c.status)+(c.billed?' / billed':'')+'</td><td><button class="btn sec" data-oc="'+esc(c.id)+'">Open</button></td></tr>';}).join(''):'<tr><td colspan="6" class="mut">No change orders yet. Tick requests on the Requests tab.</td></tr>');
+ var co=OPENCO&&(D.cos||[]).filter(function(c){return c.id===OPENCO;})[0];var ed=$('coEdit'),doc=$('coDoc');if(!co){ed.classList.add('hidden');doc.classList.add('hidden');return;}ed.classList.remove('hidden');doc.classList.remove('hidden');
+ if(!ed.contains(document.activeElement)||ed.dataset.id!==co.id){ed.dataset.id=co.id;ed.innerHTML='<h2>CO-'+co.no+'</h2><div class="grid"><div><label>Status</label><select data-c="status">'+['draft','sent','approved','declined'].map(function(s){return '<option'+(co.status===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div><div><label>Schedule impact (days)</label><input type="number" min="0" data-c="days" value="'+num(co.days)+'"></div><div><label>Approved by</label><input data-c="approvedBy" value="'+esc(co.approvedBy||'')+'"></div><div><label>Approval date</label><input type="date" data-c="approvedDate" value="'+esc(co.approvedDate||'')+'"></div><div><label>Billed?</label><select data-c="billed"><option value="0">No</option><option value="1"'+(co.billed?' selected':'')+'>Yes, invoiced</option></select></div></div><label style="margin-top:8px">Note to the client</label><textarea data-c="note">'+esc(co.note||'')+'</textarea><div class="row"><button class="btn" id="printCo">Print change order</button><button class="btn del" data-dco="'+esc(co.id)+'">Delete</button><button class="btn sec" id="closeCo">Close</button></div>';}
+ renderDoc(co);}
+function renderDoc(co){var P=projById(D,co.proj),cl=classify(D,co.proj),S=summary(D,co.proj),T=coTotal(D,co);var prevApproved=S.approved-(co.status==='approved'?T:0);
+ $('coDoc').innerHTML='<h2>'+esc(D.S.biz||'Change order')+'</h2><p class="mut">'+esc(D.S.line)+'</p><h3>Change order CO-'+co.no+'</h3><table><tr><td><b>Project</b></td><td>'+esc(P.name)+'</td><td><b>Date</b></td><td>'+esc(co.date)+'</td></tr><tr><td><b>Client</b></td><td>'+esc(P.client)+'</td><td><b>Schedule impact</b></td><td>'+(num(co.days)?num(co.days)+' day(s)':'none stated')+'</td></tr></table>'
+ +'<h3>Additional work</h3><table><tr><th>Date</th><th>Request</th><th class="num">Amount</th></tr>'+co.reqs.map(function(id){var r=(D.requests||[]).filter(function(x){return x.id===id;})[0];return r?'<tr><td>'+esc(r.date)+'</td><td>'+esc(r.desc)+(num(r.flat)>0?'':' <span class="mut">('+num(r.hours)+' h x '+money(num(P.rate))+')</span>')+'</td><td class="num">'+money(cl[id]?cl[id].price:0)+'</td></tr>':'';}).join('')+'<tr><td></td><td><b>Total of this change order</b></td><td class="num"><b>'+money(T)+'</b></td></tr></table>'
+ +'<table style="margin-top:10px"><tr><td>Original contract amount</td><td class="num">'+money(S.contract)+'</td></tr><tr><td>Previously approved changes</td><td class="num">'+money(prevApproved)+'</td></tr><tr><td>This change order</td><td class="num">'+money(T)+'</td></tr><tr><td><b>New contract total if approved</b></td><td class="num"><b>'+money(S.contract+prevApproved+T)+'</b></td></tr></table>'
+ +(co.note?'<p>'+esc(co.note)+'</p>':'')+'<p class="mut" style="white-space:pre-wrap">'+esc(D.S.terms)+'</p><div class="sig"><div>Client approval: name and signature</div><div>Date</div></div>'+(co.status==='approved'&&co.approvedBy?'<p class="mut">Approved by '+esc(co.approvedBy)+(co.approvedDate?' on '+esc(co.approvedDate):'')+'</p>':'');}
+function updPrev(){var P=projById(D,$('r_proj').value),h=$('r_prev');if(!P){h.textContent='';return;}var cl=classify(D,P.id),used=projRequests(D,P.id).filter(function(r){return r.type==='revision';}).length;var t=$('r_type').value,r={hours:$('r_hours').value,flat:$('r_flat').value};
+ h.textContent=t==='revision'?(used<num(P.rounds)?'Revision round '+(used+1)+' of '+num(P.rounds)+' is included: no charge.':'Included rounds are used up: this revision would cost '+money(priceOf(P,r))+'.'):'Extra work: '+money(priceOf(P,r));}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.p){var P=projById(D,CUR);P[d.p]=['amount','rate','rounds'].indexOf(d.p)>=0?num(t.value):t.value;sv();updSummary();renderReq();return;}
+ if(d.c){var co=D.cos.filter(function(c){return c.id===OPENCO;})[0];co[d.c]=d.c==='days'?num(t.value):(d.c==='billed'?t.value==='1':t.value);sv();renderCo();renderReq();updSummary();return;}
+ if(t.id&&t.id.indexOf('s_')===0){D.S[t.id.slice(2)]=t.value;sv();if(OPENCO)renderCo();return;}
+ if(/^r_(hours|flat|desc)$/.test(t.id))updPrev();});
+document.addEventListener('change',function(e){var t=e.target,d=t.dataset;if(d.tick){TICK[d.tick]=t.checked;return;}if(t.id==='p_sel'){CUR=t.value;$('pbox').dataset.pid='';render();return;}if(t.id==='r_proj'||t.id==='r_type')updPrev();});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t){['proj','req','co','set','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});render();return;}
+ if(d.dr){D.requests=D.requests.filter(function(r){return r.id!==d.dr;});D.cos.forEach(function(c){c.reqs=c.reqs.filter(function(i){return i!==d.dr;});});D.cos=D.cos.filter(function(c){return c.reqs.length;});sv();render();return;}
+ if(d.oc){OPENCO=d.oc;renderCo();$('coEdit').scrollIntoView();return;}
+ if(d.dco){if(confirm('Delete this change order? The requests become unquoted again.')){D.cos=D.cos.filter(function(c){return c.id!==d.dco;});OPENCO=null;sv();render();}return;}
+ if(t.id==='closeCo'){OPENCO=null;renderCo();return;}
+ if(t.id==='printCo'){window.print();return;}
+ if(t.id==='delProj'){if(confirm('Delete this project with its requests and change orders?')){var id=CUR;D.projects=D.projects.filter(function(p){return p.id!==id;});D.requests=D.requests.filter(function(r){return r.proj!==id;});D.cos=D.cos.filter(function(c){return c.proj!==id;});CUR=D.projects[0]?D.projects[0].id:'';OPENCO=null;$('pbox').dataset.pid='';sv();render();}return;}
+ if(t.id==='addProj'){var n=$('n_name').value.trim();if(!n){alert('Enter a project name.');return;}var P={id:uid(),name:n,client:$('n_client').value,amount:num($('n_amount').value),rate:num($('n_rate').value),rounds:num($('n_rounds').value,2),scope:''};D.projects.push(P);CUR=P.id;['n_name','n_client','n_amount','n_rate'].forEach(function(i){$(i).value='';});$('pbox').dataset.pid='';sv();render();return;}
+ if(t.id==='addReq'){var pid=$('r_proj').value;if(!pid){alert('Add a project first.');return;}if(!$('r_desc').value.trim()){$('r_msg').textContent='Describe the request.';return;}D.requests.push({id:uid(),seq:D.requests.reduce(function(m,r){return Math.max(m,num(r.seq)+1);},0),proj:pid,date:$('r_date').value||TODAY,by:$('r_by').value,type:$('r_type').value,desc:$('r_desc').value,hours:num($('r_hours').value),flat:num($('r_flat').value)});['r_desc','r_hours','r_flat'].forEach(function(i){$(i).value='';});CUR=pid;$('p_sel').value=pid;sv();$('r_msg').textContent='';render();return;}
+ if(t.id==='makeCo'){var ids=Object.keys(TICK).filter(function(k){return TICK[k];});var co=createCo(D,CUR,ids,TODAY);if(!co){$('r_msg').textContent='Tick at least one priced request that is not already on a change order.';return;}TICK={};OPENCO=co.id;sv();$('r_msg').textContent='';document.querySelector('[data-t=co]').click();return;}
+ if(t.id==='clearSample'){var ids2=D.projects.filter(function(p){return p.sample;}).map(function(p){return p.id;});D.projects=D.projects.filter(function(p){return !p.sample;});D.requests=D.requests.filter(function(r){return ids2.indexOf(r.proj)<0;});D.cos=D.cos.filter(function(c){return ids2.indexOf(c.proj)<0;});CUR=D.projects[0]?D.projects[0].id:'';OPENCO=null;$('pbox').dataset.pid='';sv();render();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?requestsCSV(D):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'changeorder-requests.csv':'changeorder-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.projects&&x.requests&&x.S){D=x;if(!D.cos)D.cos=[];CUR=D.projects[0]?D.projects[0].id:'';OPENCO=null;$('pbox').dataset.pid='';sv();render();}else alert('This file is not a ChangeOrder Desk backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+$('r_date').value=TODAY;render();
+</script></body></html>
