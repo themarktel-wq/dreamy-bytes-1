@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garment Ticket and Unclaimed Tracker</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#0e7490;--acc2:#cffafe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:22px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.slip{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px;max-width:420px}.slip h2{margin:0 0 4px}.slip .no{font-size:30px;font-weight:700}.slip pre{white-space:pre-wrap;font:inherit;margin:4px 0}
+@media print{.slip{border:0;max-width:none;padding:0}}
+#tkTbl select{min-width:110px}#tkTbl .pill,#uncTbl .pill{white-space:nowrap}#tkTbl td:nth-child(2){min-width:110px}
+</style></head><body>
+<header class="top"><h1>Garment Ticket and Unclaimed Tracker</h1><p>A counter-top ticket log for a dry cleaner or laundry: what came in, when it is due, when it was ready, and how many days it has been waiting on the rack. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs noprint" id="tabs"><button data-t="counter" class="on">Tickets</button><button data-t="unc">Unclaimed</button><button data-t="slip">Claim slip</button><button data-t="set">Setup</button><button data-t="help">How it works</button></div>
+
+<section id="t-counter">
+ <div class="card"><div class="kpi" id="kpi"></div><p class="note" id="sampleNote"></p></div>
+ <div class="card"><h2>New ticket</h2><div id="draftForm"></div><div class="row"><button class="btn" id="addTicket">Create ticket</button><span class="mut" id="n_msg"></span></div></div>
+ <div class="card" id="editCard" style="display:none"></div>
+ <div class="card"><h2>Tickets</h2><div class="grid"><div><label>Search (ticket no., name, phone, tag)</label><input id="q"></div><div><label>Show</label><select id="f_st"><option value="active">Not picked up</option><option value="all">All tickets</option><option value="received">Received</option><option value="inprocess">In process</option><option value="ready">Ready</option><option value="pickedup">Picked up</option></select></div></div><div class="tw"><table id="tkTbl"></table></div><div class="row"><button class="btn sec" id="expcsv">Export CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div>
+</section>
+
+<section id="t-unc" class="hidden"><div class="card"><h2>Ready and waiting</h2><p class="mut" id="uncInfo"></p><div class="tw"><table id="uncTbl"></table></div></div></section>
+
+<section id="t-slip" class="hidden"><div class="card noprint"><div class="grid"><div><label>Ticket</label><select id="sl_t"></select></div></div><div class="row"><button class="btn" id="printSlip">Print claim slip</button></div></div><div class="slip printable" id="slip"></div></section>
+
+<section id="t-set" class="hidden"><div class="card"><h2>Shop settings</h2><div class="grid"><div><label>Shop name</label><input id="s_shop"></div><div><label>Contact line</label><input id="s_line"></div><div><label>Days a ready garment is held (your own rule)</label><input type="number" min="0" id="s_hold"></div><div><label>Warn when this many days or fewer remain</label><input type="number" min="0" id="s_warn"></div></div><label style="margin-top:8px">Terms printed on the claim slip (write your own)</label><textarea id="s_terms"></textarea><div class="note">No legal text is built in. Holding periods, notice requirements and what you may do with unclaimed garments vary by state and country. The starting numbers are examples only. Check your local rules and have your slip wording reviewed.</div><div class="row"><button class="btn sec" id="clearSample">Remove sample data</button></div></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How the tracker works</h2>
+<p><b>1.</b> Create a ticket when garments come in: customer, phone, drop-off date, due date, one item per line (start a line with a number for quantity, for example "2 shirts, white"), special notes and whether stains or damage were noted. Each ticket gets the next ticket number. <b>2.</b> Move it through Received, In process, Ready and Picked up with the status menu. Setting Ready records today as the ready date; you can correct it by editing the ticket.</p>
+<p><b>3.</b> <b>Unclaimed countdown:</b> days waiting = today - ready date, shown for tickets that are Ready. With the holding period you set in Setup, each ready ticket shows days left, "near the limit" once the days left are at or below your warning number, and "at or past the limit" when the days waiting reach your holding period. The Unclaimed tab lists them longest-waiting first.</p>
+<p><b>4.</b> Print a claim slip with your own terms text. <b>5.</b> Search finds a ticket by number, name, phone or tag. Export CSV or Backup JSON regularly.</p>
+<p><b>Honest notes.</b> The tool only counts days using the number you enter. It does not tell you what you are allowed to do with a garment: holding periods, notices and disposal rules vary by state and country, so check your local rules. Customer names and phone numbers are personal data stored in this browser: protect your device. Sample data is fictional.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function pd(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&new Date(pd(s)).toISOString().slice(0,10)===s;}
+function dayDiff(a,b){return Math.round((pd(b)-pd(a))/86400000);}
+function itemsParse(text){var lines=String(text||'').split('\n').map(function(l){return l.trim();}).filter(Boolean),count=0,out=lines.map(function(l){var m=l.match(/^(\d+)\s*(?:x\s+)?(.*)$/i),q=m&&m[1]?parseInt(m[1],10):1;if(m&&m[1]&&!m[2]){q=1;}count+=q;return {qty:q,desc:m&&m[1]&&m[2]?m[2]:l};});return {lines:out,count:count};}
+function unclaimed(t,today,S){if(t.status!=='ready'||!validDate(t.ready))return null;var days=dayDiff(t.ready,today),hold=num(S.hold),warn=num(S.warn);if(days<0)days=0;if(hold<=0)return {days:days,left:null,state:'ok'};var left=hold-days;return {days:days,left:left,state:days>=hold?'limit':(left<=warn?'near':'ok')};}
+function dueLate(t,today){if(t.status!=='received'&&t.status!=='inprocess')return 0;if(!validDate(t.due))return 0;var d=dayDiff(t.due,today);return d>0?d:0;}
+function setStatus(t,status,today){t.status=status;if(status==='ready'&&!validDate(t.ready))t.ready=today;if(status==='pickedup'&&!validDate(t.picked))t.picked=today;return t;}
+function unclaimedList(D,today){var out=[];(D.tickets||[]).forEach(function(t){var u=unclaimed(t,today,D.S);if(u)out.push({t:t,u:u});});out.sort(function(a,b){return b.u.days-a.u.days||a.t.no-b.t.no;});return out;}
+function stats(D,today){var s={open:0,ready:0,near:0,limit:0,late:0,readyItems:0};(D.tickets||[]).forEach(function(t){if(t.status==='received'||t.status==='inprocess'){s.open++;if(dueLate(t,today))s.late++;}if(t.status==='ready'){s.ready++;s.readyItems+=itemsParse(t.items).count;var u=unclaimed(t,today,D.S);if(u&&u.state==='near')s.near++;if(u&&u.state==='limit')s.limit++;}});return s;}
+function search(D,q){q=String(q||'').trim().toLowerCase();if(!q)return (D.tickets||[]).slice();return (D.tickets||[]).filter(function(t){return String(t.no)===q.replace(/^#/,'')||[t.customer,t.phone,t.tags,t.notes].join(' ').toLowerCase().indexOf(q)>=0;});}
+function nextNo(D){var m=0;(D.tickets||[]).forEach(function(t){m=Math.max(m,num(t.no));});return m+1;}
+function ticketsCSV(D,today){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['ticket','customer','phone','status','dropped','due','ready','picked_up','items','item_count','tags','stain_or_damage','notes','amount','days_unclaimed','days_left','past_due_days']];(D.tickets||[]).slice().sort(function(a,b){return a.no-b.no;}).forEach(function(t){var u=unclaimed(t,today,D.S),it=itemsParse(t.items);rows.push([t.no,t.customer,t.phone,t.status,t.dropped,t.due,t.ready,t.picked,it.lines.map(function(l){return l.qty+' '+l.desc;}).join('; '),it.count,t.tags,t.stain?'yes':'no',t.notes,t.amount===''||t.amount==null?'':num(t.amount),u?u.days:'',u&&u.left!==null?u.left:'',dueLate(t,today)||'']);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='garmentticket.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();function addDays(s,n){var d=new Date(pd(s));d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var DEFTERMS='[Enter your own terms here: for example how long you keep garments, how you handle claims. Check your local rules and have the wording reviewed.]';
+function blank(){return {id:uid(),no:0,customer:'',phone:'',dropped:TODAY,due:addDays(TODAY,3),items:'',notes:'',stain:false,tags:'',amount:'',status:'received',ready:'',picked:''};}
+function sample(){var T=function(no,cust,ph,items,drop,due,st,ready,picked,notes,stain,tags,amt){return {id:uid(),sample:1,no:no,customer:cust,phone:ph,dropped:addDays(TODAY,drop),due:addDays(TODAY,due),items:items,notes:notes||'',stain:!!stain,tags:tags||'',amount:amt||'',status:st,ready:ready===null?'':addDays(TODAY,ready),picked:picked===null?'':addDays(TODAY,picked)};};
+ return {S:{shop:'',line:'',hold:30,warn:7,terms:DEFTERMS},next:7,tickets:[T(1,'Pat Lee (sample)','555-0101','2 shirts, white\n1 suit jacket, navy',-40,-37,'ready',-35,null,'',false,'A12',42),T(2,'Sam Ortiz (sample)','555-0102','1 wedding dress',-32,-28,'ready',-26,null,'Handle with care',true,'A13',95),T(3,'Kim Duarte (sample)','555-0103','3 pants\n2 blouses',-8,-5,'ready',-5,null,'',false,'A14',38),T(4,'Alex Reed (sample)','555-0104','1 comforter, king',0,2,'received',null,null,'',false,'',30),T(5,'Jo Nguyen (sample)','555-0105','4 shirts',-4,-1,'inprocess',null,null,'Starch heavy',false,'A15',24),T(6,'Dee Shaw (sample)','555-0106','2 dresses',-12,-9,'pickedup',-9,-6,'',false,'A11',50)]};}
+var D=ld()||sample();if(!D.S)D.S={shop:'',line:'',hold:30,warn:7,terms:DEFTERMS};if(!D.tickets)D.tickets=[];if(!D.next)D.next=nextNo(D);
+var DRAFT=blank(),EDIT=null,SLIP=null;
+var ST={received:'Received',inprocess:'In process',ready:'Ready',pickedup:'Picked up'};
+function tById(id){return D.tickets.filter(function(t){return t.id===id;})[0];}
+function formHTML(t,w){var a='data-w="'+w+'" data-k="';return '<div class="grid"><div><label>Customer</label><input '+a+'customer" value="'+esc(t.customer)+'"></div><div><label>Phone</label><input '+a+'phone" value="'+esc(t.phone)+'"></div><div><label>Dropped off</label><input type="date" '+a+'dropped" value="'+esc(t.dropped)+'"></div><div><label>Due</label><input type="date" '+a+'due" value="'+esc(t.due)+'"></div><div><label>Tag numbers (optional)</label><input '+a+'tags" value="'+esc(t.tags)+'"></div><div><label>Total amount (optional)</label><input type="number" min="0" step="0.01" '+a+'amount" value="'+esc(t.amount)+'"></div><div><label>Status</label><select '+a+'status">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(t.status===k?' selected':'')+'>'+ST[k]+'</option>';}).join('')+'</select></div>'+(w==='edit'?'<div><label>Ready date</label><input type="date" '+a+'ready" value="'+esc(t.ready)+'"></div><div><label>Picked up date</label><input type="date" '+a+'picked" value="'+esc(t.picked)+'"></div>':'')+'</div><div class="grid" style="margin-top:8px"><div><label>Items (one per line; start with a number for quantity)</label><textarea '+a+'items">'+esc(t.items)+'</textarea></div><div><label>Special notes</label><textarea '+a+'notes">'+esc(t.notes)+'</textarea></div></div><label style="margin-top:6px"><input type="checkbox" '+a+'stain"'+(t.stain?' checked':'')+'> Stains or damage noted at drop-off</label>';}
+function pill(t){var u=unclaimed(t,TODAY,D.S);if(u){var m={ok:['g',u.left===null?u.days+' days waiting':u.days+' days waiting, '+u.left+' left'],near:['a','NEAR LIMIT: '+u.days+' days, '+u.left+' left'],limit:['r','AT/PAST LIMIT: '+u.days+' days']}[u.state];return '<span class="pill '+m[0]+'">'+esc(m[1])+'</span>';}var l=dueLate(t,TODAY);if(l)return '<span class="pill r">PAST DUE '+l+' day'+(l===1?'':'s')+'</span>';if(t.status==='pickedup')return '<span class="pill g">Picked up</span>';return '';}
+function renderKpi(){var s=stats(D,TODAY);$('kpi').innerHTML='<div><span class="mut">Open (received / in process)</span><b>'+s.open+'</b></div><div><span class="mut">Past due</span><b style="color:'+(s.late?'var(--bad)':'inherit')+'">'+s.late+'</b></div><div><span class="mut">Ready</span><b>'+s.ready+'</b></div><div><span class="mut">Near the limit</span><b style="color:'+(s.near?'var(--warn)':'inherit')+'">'+s.near+'</b></div><div><span class="mut">At / past the limit</span><b style="color:'+(s.limit?'var(--bad)':'inherit')+'">'+s.limit+'</b></div>';
+ $('sampleNote').textContent=D.tickets.some(function(t){return t.sample;})?'Fictional sample tickets are loaded so you can see how it works. Remove them on the Setup tab.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';}
+function renderList(){var f=$('f_st').value,list=search(D,$('q').value).filter(function(t){return f==='all'||(f==='active'&&t.status!=='pickedup')||t.status===f;}).sort(function(a,b){return b.no-a.no;});
+ $('tkTbl').innerHTML='<tr><th>No.</th><th>Customer</th><th>Items</th><th>Due</th><th>Status</th><th></th><th></th></tr>'+(list.length?list.map(function(t){var it=itemsParse(t.items);return '<tr><td>#'+t.no+'</td><td>'+esc(t.customer)+'<div class="mut">'+esc(t.phone)+'</div></td><td>'+it.count+' item'+(it.count===1?'':'s')+(t.stain?' <span class="pill a">stain/damage</span>':'')+'</td><td>'+esc(t.due)+'</td><td><select data-st="'+t.id+'">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(t.status===k?' selected':'')+'>'+ST[k]+'</option>';}).join('')+'</select></td><td>'+pill(t)+'</td><td><button class="btn sec" data-ed="'+t.id+'">Edit</button> <button class="btn sec" data-sl="'+t.id+'">Slip</button></td></tr>';}).join(''):'<tr><td colspan="7" class="mut">No tickets match.</td></tr>');}
+function renderUnc(){var L=unclaimedList(D,TODAY),hold=num(D.S.hold);$('uncInfo').textContent=hold>0?'Holding period set in Setup: '+hold+' days. Longest waiting first.':'No holding period set in Setup: days waiting are shown without a limit.';
+ $('uncTbl').innerHTML='<tr><th>No.</th><th>Customer</th><th>Items</th><th>Ready since</th><th class="num">Days waiting</th><th class="num">Days left</th><th></th><th></th></tr>'+(L.length?L.map(function(x){var t=x.t;return '<tr><td>#'+t.no+'</td><td>'+esc(t.customer)+'<div class="mut">'+esc(t.phone)+'</div></td><td>'+itemsParse(t.items).count+'</td><td>'+esc(t.ready)+'</td><td class="num"><b>'+x.u.days+'</b></td><td class="num">'+(x.u.left===null?'-':x.u.left)+'</td><td>'+pill(t)+'</td><td><button class="btn" data-pk="'+t.id+'">Picked up</button></td></tr>';}).join(''):'<tr><td colspan="8" class="mut">Nothing is waiting on the rack.</td></tr>');}
+function renderSlip(){var sel=$('sl_t'),c=SLIP||sel.value;sel.innerHTML=D.tickets.slice().sort(function(a,b){return b.no-a.no;}).map(function(t){return '<option value="'+t.id+'">#'+t.no+' '+esc(t.customer)+'</option>';}).join('');if(c&&tById(c))sel.value=c;var t=tById(sel.value);
+ $('slip').innerHTML=t?'<h2>'+esc(D.S.shop||'Claim slip')+'</h2><div class="mut">'+esc(D.S.line)+'</div><div class="no">Ticket #'+t.no+'</div><p><b>'+esc(t.customer)+'</b> '+esc(t.phone)+'</p><p>Dropped off: '+esc(t.dropped)+'<br>Due: '+esc(t.due)+'</p><p><b>Items ('+itemsParse(t.items).count+')</b></p><pre>'+esc(itemsParse(t.items).lines.map(function(l){return l.qty+' x '+l.desc;}).join('\n'))+'</pre>'+(t.tags?'<p>Tags: '+esc(t.tags)+'</p>':'')+(t.stain?'<p><b>Stains or damage noted at drop-off.</b></p>':'')+(t.notes?'<p>Notes: '+esc(t.notes)+'</p>':'')+(num(t.amount)>0?'<p>Total: $'+num(t.amount).toFixed(2)+'</p>':'')+'<p class="mut" style="white-space:pre-wrap">'+esc(D.S.terms)+'</p><p>Please keep this slip.</p>':'<p class="mut">No tickets yet.</p>';}
+function renderSet(){['shop','line','hold','warn','terms'].forEach(function(k){if(document.activeElement!==$('s_'+k))$('s_'+k).value=D.S[k]==null?'':D.S[k];});}
+function renderDraft(){$('draftForm').innerHTML=formHTML(DRAFT,'draft');}
+function renderEdit(){var c=$('editCard');if(!EDIT){c.style.display='none';c.innerHTML='';return;}var t=tById(EDIT);if(!t){EDIT=null;c.style.display='none';return;}c.style.display='';if(c.dataset.id!==t.id||!c.contains(document.activeElement)){c.dataset.id=t.id;c.innerHTML='<h2>Edit ticket #'+t.no+'</h2>'+formHTML(t,'edit')+'<div class="row"><button class="btn" id="closeEd">Done</button><button class="btn del" data-del="'+t.id+'">Delete ticket</button></div>';}}
+function renderAll(){renderKpi();renderList();renderUnc();renderSlip();renderSet();renderEdit();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.w){var o=d.w==='draft'?DRAFT:tById(EDIT);if(!o)return;o[d.k]=t.type==='checkbox'?t.checked:t.value;if(d.w==='edit'){sv();renderKpi();renderList();renderUnc();}return;}
+ if(t.id&&t.id.indexOf('s_')===0){var k=t.id.slice(2);D.S[k]=(k==='hold'||k==='warn')?(t.value===''?'':num(t.value)):t.value;sv();renderKpi();renderList();renderUnc();renderSlip();return;}
+ if(t.id==='q')renderList();});
+document.addEventListener('change',function(e){var t=e.target,d=t.dataset;
+ if(d.st){setStatus(tById(d.st),t.value,TODAY);sv();renderAll();return;}
+ if(d.w==='edit'&&d.k==='status'){var tk=tById(EDIT);setStatus(tk,t.value,TODAY);sv();$('editCard').dataset.id='';renderAll();return;}
+ if(t.id==='f_st')renderList();if(t.id==='sl_t'){SLIP=t.value;renderSlip();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['counter','unc','slip','set','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.ed){EDIT=d.ed;$('editCard').dataset.id='';renderEdit();$('editCard').scrollIntoView();return;}
+ if(d.sl){SLIP=d.sl;document.querySelector('#tabs [data-t=slip]').click();return;}
+ if(d.pk){setStatus(tById(d.pk),'pickedup',TODAY);sv();renderAll();return;}
+ if(d.del){if(confirm('Delete this ticket?')){D.tickets=D.tickets.filter(function(x){return x.id!==d.del;});EDIT=null;sv();renderAll();}return;}
+ if(t.id==='closeEd'){EDIT=null;renderEdit();return;}
+ if(t.id==='addTicket'){if(!DRAFT.customer.trim()){$('n_msg').textContent='Enter the customer name.';return;}if(!itemsParse(DRAFT.items).count){$('n_msg').textContent='Enter at least one item.';return;}DRAFT.no=D.next++;DRAFT.id=uid();setStatus(DRAFT,DRAFT.status,TODAY);D.tickets.push(DRAFT);SLIP=DRAFT.id;DRAFT=blank();$('n_msg').textContent='Ticket #'+(D.next-1)+' created.';sv();renderDraft();renderAll();return;}
+ if(t.id==='printSlip'){window.print();return;}
+ if(t.id==='clearSample'){D.tickets=D.tickets.filter(function(x){return !x.sample;});EDIT=null;SLIP=null;sv();renderAll();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?ticketsCSV(D,TODAY):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'garment-tickets.csv':'garment-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.tickets&&x.S){D=x;if(!D.next)D.next=nextNo(D);EDIT=null;SLIP=null;sv();renderAll();}else alert('This file is not a backup from this tool.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderDraft();renderAll();
+</script></body></html>
