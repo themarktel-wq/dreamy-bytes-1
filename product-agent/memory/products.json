@@ -878,5 +878,105 @@
   "status": "built, delivered in pack.zip, untested in market",
   "market_results": null,
   "notes": "QA: pass (simulated + 45 logic tests; not run on live n8n/Gmail/Sheets)"
+ },
+ {
+  "id": "d20261130-01",
+  "type": "html tool",
+  "niche": "home-daycare: Tuition and Late-Fee Ledger for Home Daycares",
+  "price_usd": 25,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261130-02",
+  "type": "xlsx",
+  "niche": "home-daycare: Home Daycare Rate and Income Sheet",
+  "price_usd": 19,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (119 formulas, 0 errors, 121 values match independent maths + 2 round trips; LibreOffice only)"
+ },
+ {
+  "id": "d20261130-03",
+  "type": "html tool",
+  "niche": "freelance-creatives: ChangeOrder Desk: Scope and Revision Tracker",
+  "price_usd": 29,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261130-04",
+  "type": "html tool",
+  "niche": "freelance-creatives: Project Price Builder: Fixed Fee from Hours",
+  "price_usd": 29,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (24 checks, Chromium only)"
+ },
+ {
+  "id": "d20261130-05",
+  "type": "n8n",
+  "niche": "freelance-creatives: Invoice Chaser: Late Payment Reminder n8n Flow",
+  "price_usd": 45,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (simulator only; not run on live n8n/Gmail/SMTP/Sheets)"
+ },
+ {
+  "id": "d20261130-06",
+  "type": "xlsx",
+  "niche": "freelance-creatives: Retainer Hours Tracker",
+  "price_usd": 24,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (1,584 formulas, 0 errors, values match independent maths; LibreOffice only)"
+ },
+ {
+  "id": "d20261130-07",
+  "type": "html tool",
+  "niche": "interior-designers: Procurement Tracker for Interior Designers",
+  "price_usd": 35,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261130-08",
+  "type": "html tool",
+  "niche": "interior-designers: Fee Compare: Flat vs Hourly vs Cost-Plus Calculator",
+  "price_usd": 29,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (32 unit assertions, Chromium only)"
+ },
+ {
+  "id": "d20261130-09",
+  "type": "n8n",
+  "niche": "interior-designers: Weekly Project Status n8n Flow",
+  "price_usd": 45,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (simulated + 25 logic tests; not run on live n8n/Gmail/Sheets)"
+ },
+ {
+  "id": "d20261130-10",
+  "type": "xlsx",
+  "niche": "interior-designers: Design Budget and Markup Sheet",
+  "price_usd": 24,
+  "built": "2026-11-30",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
  }
 ]
