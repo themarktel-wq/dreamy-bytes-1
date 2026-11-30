@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parts Matrix Pricer</title>
+<style>
+:root{--ink:#22282f;--mut:#5c6671;--bg:#f4f6f7;--line:#d8dee3;--acc:#c92a2a;--ok:#157347;--bad:#b42318}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+header{background:var(--acc);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.93}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;color:var(--ink);cursor:pointer}nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1050px;margin:0 auto;padding:14px 12px 40px}section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}.card h2{margin:0 0 8px;font-size:17px}
+.note{color:var(--mut);font-size:13px;margin:4px 0 10px}.warn{background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #bcc5cd;border-radius:8px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:5px 4px;font-size:13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);white-space:nowrap}td.r,th.r{text-align:right}
+#pt{min-width:760px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.kpi div{background:#fbeaea;border-radius:10px;padding:10px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+button.btn,label.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;display:inline-block;margin:0}button.btn.alt,label.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg{font-size:13px;color:var(--mut);min-height:18px}
+</style></head><body>
+<header><h1>Parts Matrix Pricer</h1><p>Build your own tiered parts pricing and compare it with a flat markup on your real parts mix. Works offline; nothing is uploaded.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<div class="warn">Every percentage here is an <b>example you can change</b>, not a benchmark or a recommendation. Published markup and margin ranges differ by source; use your own books. Not financial advice.</div>
+<section id="s-mx" class="on"><div class="card"><h2>Method and rounding</h2><div class="grid">
+ <div><label for="shop">Shop name</label><input id="shop"></div><div><label for="cur">Currency symbol</label><input id="cur" maxlength="4"></div>
+ <div><label for="mode">Matrix values are</label><select id="mode"><option value="markup">Markup % (price = cost x (1 + %))</option><option value="margin">Margin % (price = cost / (1 - %))</option></select></div>
+ <div><label for="flat">Flat comparison, same method %</label><input id="flat" type="number" min="0" step="0.5"></div>
+ <div><label for="rule">Round prices</label><select id="rule"><option value="none">None (to the cent)</option><option value="up1">Up to the next whole number</option><option value="x99">Up to the next price ending .99</option><option value="up5">Up to the next multiple of 5</option></select></div></div>
+ <p class="note">Margin % must stay below 100; values above 95 are treated as 95.</p></div>
+ <div class="card"><h2>Price matrix</h2><p class="note">Each row applies from its "cost from" value up to the next row's. Costs below the first row use the first row.</p><div class="tw"><table id="mt"><thead><tr><th>Part cost from</th><th>% for this bracket</th><th></th></tr></thead><tbody></tbody></table></div><div class="row"><button class="btn" id="addB">Add bracket</button></div><p class="msg" id="mm"></p></div></section>
+<section id="s-pt"><div class="card"><h2>Parts sold</h2><p class="note">Use your own recent parts sales (cost per unit and quantity). Paste lines as <b>description, cost, quantity</b> (quantity optional), or import a CSV.</p>
+ <label for="paste">Paste parts (one per line)</label><textarea id="paste" rows="3" placeholder="Oil filter, 8, 4&#10;Brake pads, 45, 2"></textarea><div class="row"><button class="btn" id="addP">Add pasted lines</button><button class="btn alt" id="addRow">Add one blank row</button><label class="btn alt">Import CSV<input id="impCsv" type="file" accept=".csv,text/csv" hidden></label><button class="btn alt" id="clrP">Clear parts</button></div><p class="msg" id="mp" role="status"></p>
+ <div class="tw"><table id="pt"><thead><tr><th>Part</th><th>Cost each</th><th>Qty</th><th class="r">Matrix price</th><th class="r">Flat price</th><th class="r">Matrix GP each</th><th class="r">Flat GP each</th><th></th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="s-cm"><div class="card"><h2>Matrix vs flat markup</h2><div class="kpi" id="ck"></div><div class="tw" style="margin-top:10px"><table id="ct"><thead><tr><th></th><th class="r">Revenue</th><th class="r">Cost</th><th class="r">Gross profit</th><th class="r">GP %</th></tr></thead><tbody></tbody></table></div><p class="note">Totals use quantity x unit price on the parts list. "Flat" uses one percentage for every part with the same method and rounding.</p>
+ <div class="row"><button class="btn alt" id="csv">Export parts with prices (CSV)</button><button class="btn alt" id="exp">Back up (JSON)</button><label class="btn alt">Restore backup<input id="imp" type="file" accept="application/json" hidden></label><button class="btn alt" id="reset">Reset to examples</button></div><p class="msg" id="msg" role="status"></p></div></section>
+</main>
+<script id="logic">
+const PM = (function(){
+  const n = x => { x = parseFloat(x); return isFinite(x) ? x : 0; };
+  const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+  function roundPrice(p, rule){ p = r2(p); if (p <= 0) return 0; if (rule === 'up1') return Math.ceil(p - 1e-9); if (rule === 'up5') return Math.ceil(p / 5 - 1e-9) * 5; if (rule === 'x99') return r2(Math.ceil(p + 0.01 - 1e-9) - 0.01); return p; }
+  function applyPct(cost, pct, mode){ cost = Math.max(0, n(cost)); const p = Math.max(0, n(pct)); if (mode === 'margin') { const m = Math.min(95, p) / 100; return cost / (1 - m); } return cost * (1 + p / 100); }
+  function sortedMatrix(mx){ return mx.map((b, i) => ({ from: Math.max(0, n(b.from)), pct: b.pct, i })).sort((a, b) => a.from - b.from || a.i - b.i); }
+  function bracketFor(cost, mx){ const s = sortedMatrix(mx); if (!s.length) return null; let pick = s[0]; s.forEach(b => { if (n(cost) >= b.from) pick = b; }); return pick; }
+  function priceMatrix(cost, S, mx){ const b = bracketFor(cost, mx); if (!b) return { price: 0, pct: null }; return { price: roundPrice(applyPct(cost, b.pct, S.mode), S.rule), pct: n(b.pct) }; }
+  function priceFlat(cost, S){ return roundPrice(applyPct(cost, S.flat, S.mode), S.rule); }
+  function compare(parts, S, mx){ let rm = 0, rf = 0, c = 0; const rows = parts.map(p => { const q = Math.max(0, n(p.qty)), cost = Math.max(0, n(p.cost)); const m = priceMatrix(cost, S, mx), f = priceFlat(cost, S); rm += m.price * q; rf += f * q; c += cost * q; return { price: m.price, flat: f, gpM: r2(m.price - cost), gpF: r2(f - cost), pct: m.pct, q, cost }; });
+    const gm = rm - c, gf = rf - c; return { rows, matrix: { rev: r2(rm), cost: r2(c), gp: r2(gm), pct: rm > 0 ? gm / rm : null }, flat: { rev: r2(rf), cost: r2(c), gp: r2(gf), pct: rf > 0 ? gf / rf : null }, diffRev: r2(rm - rf), diffGp: r2(gm - gf) }; }
+  function parseCsv(text){ const rows = []; let row = [], cur = '', q = false; text = String(text).replace(/^﻿/, ''); for (let i = 0; i < text.length; i++){ const ch = text[i]; if (q){ if (ch === '"'){ if (text[i + 1] === '"'){ cur += '"'; i++; } else q = false; } else cur += ch; } else if (ch === '"') q = true; else if (ch === ',' || ch === '\t'){ row.push(cur); cur = ''; } else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(x => x !== '')) rows.push(row); row = []; } else cur += ch; } row.push(cur); if (row.some(x => x !== '')) rows.push(row); return rows; }
+  const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isFinite(v) && v >= 0 ? v : null; };
+  function parseParts(text){ const rows = parseCsv(text); const added = []; let skipped = 0; rows.forEach((r, i) => { const c = r.map(x => String(x).trim()); if (i === 0 && /^(part|description|item)$/i.test(c[0]) && num(c[1]) === null) return; const cost = num(c[1]); if (!c[0] || cost === null){ skipped++; return; } const q = c.length > 2 && c[2] !== '' ? num(c[2]) : 1; added.push({ name: c[0], cost, qty: q === null ? 1 : q }); }); return { added, skipped }; }
+  const csvCell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  function toCsv(parts, S, mx){ const c = compare(parts, S, mx); return ['part,cost,qty,matrix_price,flat_price'].concat(parts.map((p, i) => [p.name, n(p.cost), n(p.qty), c.rows[i].price, c.rows[i].flat].map(csvCell).join(','))).join('\n'); }
+  const pct = x => x === null ? 'n/a' : (Math.round(x * 1000) / 10).toFixed(1) + '%';
+  return { n, r2, roundPrice, applyPct, bracketFor, priceMatrix, priceFlat, compare, parseCsv, parseParts, toCsv, pct };
+})();
+if (typeof module !== 'undefined') module.exports = PM;
+</script>
+<script id="ui">
+(function(){
+const DEF = { shop: 'Your Shop', cur: '$', mode: 'markup', flat: 50, rule: 'none', mx: [{ from: 0, pct: 100 }, { from: 10, pct: 70 }, { from: 50, pct: 50 }, { from: 150, pct: 35 }, { from: 500, pct: 25 }],
+  parts: [{ name: 'Oil filter', cost: 8, qty: 4 }, { name: 'Brake pads (set)', cost: 45, qty: 2 }, { name: 'Alternator', cost: 200, qty: 1 }, { name: 'Control arm', cost: 60, qty: 2 }] };
+let S; const KEY = 'partsmatrix-v1'; const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function load(){ try{ const t = localStorage.getItem(KEY); if (t){ const o = JSON.parse(t); S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); if (!Array.isArray(S.mx)) S.mx = []; if (!Array.isArray(S.parts)) S.parts = []; return; } }catch(e){} S = JSON.parse(JSON.stringify(DEF)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const money = x => (S.cur || '') + (Math.round(x * 100) / 100).toFixed(2); const sgn = x => (x > 0.005 ? '+' : x < -0.005 ? '-' : '') + money(Math.abs(x));
+const tabs = [['s-mx', 'Matrix'], ['s-pt', 'Parts'], ['s-cm', 'Compare']];
+function showTab(id){ tabs.forEach(t => $(t[0]).classList.toggle('on', t[0] === id)); [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); renderAll(); }
+tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t[1]; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.onclick = () => showTab(t[0]); $('tabs').appendChild(b); });
+const IDS = ['shop', 'cur', 'mode', 'flat', 'rule']; function fill(){ IDS.forEach(k => $(k).value = S[k]); }
+$('s-mx').addEventListener('input', e => { const tr = e.target.closest('#mt tr'); if (tr && e.target.dataset.f){ S.mx[+tr.dataset.i][e.target.dataset.f] = e.target.value; save(); mxNote(); return; } if (IDS.indexOf(e.target.id) >= 0){ S[e.target.id] = e.target.value; save(); mxNote(); } });
+function mxNote(){ const s = S.mx.map(b => PM.n(b.from)); const dup = s.some((v, i) => s.indexOf(v) !== i); $('mm').innerHTML = !S.mx.length ? '<span class="bad">Add at least one bracket, or every price will be 0.</span>' : dup ? '<span class="bad">Two brackets start at the same cost: the later row in the list is used.</span>' : ''; }
+function renderMx(){ $('mt').querySelector('tbody').innerHTML = S.mx.map((b, i) => '<tr data-i="' + i + '"><td><input data-f="from" type="number" min="0" step="0.01" value="' + esc(b.from) + '" style="width:110px" aria-label="Cost from"></td><td><input data-f="pct" type="number" min="0" step="0.5" value="' + esc(b.pct) + '" style="width:110px" aria-label="Percent"></td><td><button class="btn alt" data-del="' + i + '" aria-label="Delete bracket">x</button></td></tr>').join(''); mxNote(); }
+$('mt').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b){ S.mx.splice(+b.dataset.del, 1); save(); renderMx(); } });
+$('addB').onclick = () => { const last = S.mx.reduce((m, b) => Math.max(m, PM.n(b.from)), 0); S.mx.push({ from: last + 100, pct: 20 }); save(); renderMx(); };
+function renderParts(){ const c = PM.compare(S.parts, S, S.mx); $('pt').querySelector('tbody').innerHTML = S.parts.length ? S.parts.map((p, i) => '<tr data-i="' + i + '"><td><input data-f="name" value="' + esc(p.name) + '" style="min-width:150px"></td><td><input data-f="cost" type="number" min="0" step="0.01" value="' + esc(p.cost) + '" style="width:90px"></td><td><input data-f="qty" type="number" min="0" step="1" value="' + esc(p.qty) + '" style="width:70px"></td><td class="r pm">' + money(c.rows[i].price) + '</td><td class="r pf">' + money(c.rows[i].flat) + '</td><td class="r gm">' + money(c.rows[i].gpM) + '</td><td class="r gf">' + money(c.rows[i].gpF) + '</td><td><button class="btn alt" data-delp="' + i + '" aria-label="Delete part">x</button></td></tr>').join('') : '<tr><td colspan="8">No parts yet. Paste some lines or import a CSV.</td></tr>'; }
+$('pt').addEventListener('input', e => { const tr = e.target.closest('tr'); const f = e.target.dataset.f; if (!tr || !f) return; S.parts[+tr.dataset.i][f] = e.target.value; save(); const c = PM.compare(S.parts, S, S.mx), r = c.rows[+tr.dataset.i]; tr.querySelector('.pm').textContent = money(r.price); tr.querySelector('.pf').textContent = money(r.flat); tr.querySelector('.gm').textContent = money(r.gpM); tr.querySelector('.gf').textContent = money(r.gpF); });
+$('pt').addEventListener('click', e => { const b = e.target.closest('[data-delp]'); if (b){ S.parts.splice(+b.dataset.delp, 1); save(); renderParts(); } });
+$('addP').onclick = () => { const r = PM.parseParts($('paste').value); if (!r.added.length && !r.skipped){ $('mp').textContent = 'Paste at least one line.'; return; } S.parts = S.parts.concat(r.added); save(); $('paste').value = ''; $('mp').textContent = 'Added ' + r.added.length + ' part(s)' + (r.skipped ? ', skipped ' + r.skipped + ' line(s) without a name or a valid cost.' : '.'); renderParts(); };
+$('addRow').onclick = () => { S.parts.push({ name: '', cost: '', qty: 1 }); save(); renderParts(); };
+$('clrP').onclick = () => { if (confirm('Remove all parts?')){ S.parts = []; save(); renderParts(); } };
+$('impCsv').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { const res = PM.parseParts(r.result); if (!res.added.length){ alert('Import failed: no valid rows (needs a part name and a cost).'); return; } S.parts = S.parts.concat(res.added); save(); renderParts(); $('mp').textContent = 'Imported ' + res.added.length + ' part(s)' + (res.skipped ? ', skipped ' + res.skipped + '.' : '.'); }; r.readAsText(f); };
+function renderCmp(){ const c = PM.compare(S.parts, S, S.mx); $('ck').innerHTML = '<div><b>' + money(c.matrix.gp) + '</b><span>Matrix gross profit (' + PM.pct(c.matrix.pct) + ')</span></div><div><b>' + money(c.flat.gp) + '</b><span>Flat gross profit (' + PM.pct(c.flat.pct) + ')</span></div><div><b class="' + (c.diffGp > 0.005 ? 'good' : c.diffGp < -0.005 ? 'bad' : '') + '">' + sgn(c.diffGp) + '</b><span>Matrix minus flat, gross profit</span></div><div><b>' + sgn(c.diffRev) + '</b><span>Matrix minus flat, revenue</span></div>';
+  $('ct').querySelector('tbody').innerHTML = '<tr><td>Matrix</td><td class="r">' + money(c.matrix.rev) + '</td><td class="r">' + money(c.matrix.cost) + '</td><td class="r">' + money(c.matrix.gp) + '</td><td class="r">' + PM.pct(c.matrix.pct) + '</td></tr><tr><td>Flat ' + esc(S.flat) + '% ' + (S.mode === 'margin' ? 'margin' : 'markup') + '</td><td class="r">' + money(c.flat.rev) + '</td><td class="r">' + money(c.flat.cost) + '</td><td class="r">' + money(c.flat.gp) + '</td><td class="r">' + PM.pct(c.flat.pct) + '</td></tr>'; }
+function renderAll(){ renderMx(); renderParts(); renderCmp(); }
+const dl = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); };
+$('csv').onclick = () => dl('parts-with-prices.csv', PM.toCsv(S.parts, S, S.mx), 'text/csv'); $('exp').onclick = () => dl('parts-matrix-backup.json', JSON.stringify(S, null, 1), 'application/json');
+$('imp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try{ const o = JSON.parse(r.result); if (!o || !Array.isArray(o.mx) || !Array.isArray(o.parts)) throw 0; S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); save(); fill(); renderAll(); $('msg').textContent = 'Backup restored.'; }catch(x){ alert('That file is not a Parts Matrix backup.'); } }; r.readAsText(f); };
+$('reset').onclick = () => { if (confirm('Reset everything to the example data?')){ S = JSON.parse(JSON.stringify(DEF)); save(); fill(); renderAll(); } };
+load(); fill(); showTab('s-mx');
+})();
+</script></body></html>

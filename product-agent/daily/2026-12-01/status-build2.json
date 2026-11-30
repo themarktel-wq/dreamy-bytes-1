@@ -1,0 +1,10 @@
+{
+ "stage": "build2",
+ "date": "2026-12-01",
+ "products": {
+  "d20261201-02": {"slug": "parts-matrix-pricer", "name": "Parts Matrix Pricer", "status": "built", "qa": "pass (26 checks, Chromium only)", "price_usd": 29, "files": ["index.html", "README.md", "cover.png"]},
+  "d20261201-03": {"slug": "shop-gross-profit-sheet", "name": "Shop Gross Profit Sheet", "status": "built", "qa": "pass (3,686 formulas, 0 errors, values match independent maths; LibreOffice only)", "price_usd": 24, "files": ["Shop-Gross-Profit-Sheet.xlsx", "README.md", "cover.png"]},
+  "d20261201-09": {"slug": "candidate-confirm-n8n", "name": "Candidate Confirm n8n Flow", "status": "built", "qa": "pass (simulator only; not run on live n8n/email/SMS/Sheets)", "price_usd": 45, "files": ["workflows/ (3 n8n JSON files)", "sheet-templates/Interviews.csv", "SETUP.md", "README.md", "cover.png"]}
+ },
+ "summary": {"built": 3, "failed": 0}
+}
