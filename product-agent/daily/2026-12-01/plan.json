@@ -1,0 +1,361 @@
+{
+ "date": "2026-12-01",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "auto-repair-shops",
+  "dry-cleaners",
+  "recruiters"
+ ],
+ "total": 9,
+ "software_count": 7,
+ "software_share": 0.78,
+ "products": [
+  {
+   "id": "d20261201-01",
+   "niche": "auto-repair-shops",
+   "name": "Effective Labor Rate Tracker",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 35,
+   "unique_concept": "Tracks posted vs effective labor rate, hours sold vs hours worked and lost-time reasons (waiting for approval, parts) so the owner sees where the posted rate leaks.",
+   "persona": "Owner-operator 2-4 bay shop",
+   "pain_points": "Busy but not profitable; posted rate is not the earned rate",
+   "pitch_points": "See effective rate per day/tech; find leak causes; no $180+/mo shop system",
+   "features": [
+    "Daily entry: labor sales, hours worked, hours sold/billed per tech",
+    "Effective labor rate = labor sales / hours worked; efficiency = hours billed / hours worked; productivity = hours worked / hours available",
+    "Lost-time log with reasons (authorization wait, parts wait, comeback)",
+    "Weekly/monthly trend and tech comparison",
+    "Printable report, CSV export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. Definitions per A4/A3 (vendor/trade sources, labelled). Unit tests with 2 techs over 5 days (hand-computed expected values) + phone width.",
+   "evidence_refs": [
+    "A4",
+    "A3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "Tekmetric",
+     "Shop-Ware",
+     "AutoLeap"
+    ]
+   },
+   "score_out_of_40": 26,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261201-02",
+   "niche": "auto-repair-shops",
+   "name": "Parts Matrix Pricer",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 29,
+   "unique_concept": "Builds a tiered parts markup matrix from the shop's own price brackets and shows gross profit vs a flat markup on the shop's real parts mix.",
+   "persona": "Owner-operator / service writer",
+   "pain_points": "Flat markups overcharge cheap parts and undercharge expensive ones (vendor argument)",
+   "pitch_points": "Own matrix, margin impact visible, printable",
+   "features": [
+    "Matrix editor: cost brackets and markup % or margin % (user-entered)",
+    "Compare vs flat markup on a pasted/entered parts sale list",
+    "Resulting price and GP per part and total",
+    "Round-to rules",
+    "CSV import/export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. price = cost x (1+markup) or cost/(1-margin) per bracket, user-selected; no default percentages beyond editable examples (A4 ranges shown as vendor references). Unit tests.",
+   "evidence_refs": [
+    "A4"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "Tekmetric matrix feature",
+     "AutoLeap",
+     "Shopmonkey"
+    ]
+   },
+   "score_out_of_40": 25,
+   "score_note": "Matrix pricing evidence is vendor argument (Low-Med)"
+  },
+  {
+   "id": "d20261201-03",
+   "niche": "auto-repair-shops",
+   "name": "Shop Gross Profit Sheet",
+   "type": "xlsx",
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 24,
+   "unique_concept": "Spreadsheet that splits labor and parts gross profit per repair order with weekly rollups and flags orders below user-set targets.",
+   "persona": "Owner-operator",
+   "pain_points": "Margins conflict across sources; shop doesn't know its own",
+   "pitch_points": "See GP% by labor/parts/ticket",
+   "features": [
+    "Repair orders log (labor, parts, cost, hours)",
+    "GP% labor, parts, total",
+    "Target thresholds (user-set)",
+    "Weekly/monthly summary",
+    "Best/worst ticket types"
+   ],
+   "build_spec": "tools/sheets openpyxl + recalc; expected-value tests. Benchmarks shown as context only.",
+   "evidence_refs": [
+    "A4",
+    "A5"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "generic Etsy shop sheets",
+     "Tekmetric reports",
+     "Shopmonkey reports"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261201-04",
+   "niche": "auto-repair-shops",
+   "name": "Tech Pay and Productivity Calculator",
+   "type": "xlsx",
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 24,
+   "unique_concept": "Compares hourly, flat-rate and hybrid technician pay on the shop's own numbers, showing shop margin and tech earnings at different efficiency levels.",
+   "persona": "Owner/manager",
+   "pain_points": "Technician shortage and low pay perception; pay plans unclear",
+   "pitch_points": "Test pay plans before changing them",
+   "features": [
+    "Inputs: billed hours, efficiency, labor rate, pay plans",
+    "Pay plan comparison table (hourly/flat/hybrid)",
+    "Shop margin per plan",
+    "Tech earnings per plan",
+    "Scenario: raise rate or pay by %"
+   ],
+   "build_spec": "tools/sheets openpyxl + recalc; expected-value tests. No market wage claims.",
+   "evidence_refs": [
+    "A2",
+    "A3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "generic sheets",
+     "Tekmetric reporting",
+     "industry guides"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261201-05",
+   "niche": "dry-cleaners",
+   "name": "Garment Ticket and Unclaimed Tracker",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "unique_concept": "Counter-top ticket log for dry cleaners: items, due date, ready date, and an unclaimed-days countdown using the shop's own holding period (state rules vary).",
+   "persona": "Small dry cleaner / wash-and-fold owner",
+   "pain_points": "Lost-item arguments; unclaimed garments on the rack",
+   "pitch_points": "Ticket history; unclaimed list; no $49-189/mo POS",
+   "features": [
+    "Ticket (customer, items, tags, due, special notes/stain flags)",
+    "Status (received, in process, ready, picked up)",
+    "Unclaimed countdown from ready date (user-set days) and list of items near the limit",
+    "Printable ticket/claim slip with shop terms text box (user supplied)",
+    "CSV export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. days_unclaimed = today - ready_date; flag at user-set limit. README: holding periods and disposal rules vary by state; not legal advice. Unit tests + phone width.",
+   "evidence_refs": [
+    "D3",
+    "D2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "CleanCloud",
+     "Quick Dry Cleaning Software",
+     "Comca Cleaner POS"
+    ]
+   },
+   "score_out_of_40": 25,
+   "score_note": "self-scored from evidence cards; confidence Med/Low where noted"
+  },
+  {
+   "id": "d20261201-06",
+   "niche": "dry-cleaners",
+   "name": "Wash-and-Fold Pricing Model Calculator",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 25,
+   "unique_concept": "Compares per-pound, per-bag and per-item pricing on the shop's own order mix and cost, including delivery fee and minimum order, to show profit per order and per machine hour.",
+   "persona": "Wash-and-fold shop / delivery startup",
+   "pain_points": "Unsure which price model pays",
+   "pitch_points": "See margin per order under each model",
+   "features": [
+    "Order mix input (weights, bags, bulky items)",
+    "Cost inputs (labor, utilities, supplies, delivery)",
+    "Revenue and margin per model",
+    "Minimum order and delivery fee effect",
+    "Printable price sheet"
+   ],
+   "build_spec": "Single-file HTML. margin = revenue - cost per order; per-model revenue formulas. Reference prices D4 shown as examples only. Unit tests.",
+   "evidence_refs": [
+    "D4"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "CleanCloud",
+     "Quick Dry Cleaning Software",
+     "spreadsheets"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Evidence Low-Med"
+  },
+  {
+   "id": "d20261201-07",
+   "niche": "dry-cleaners",
+   "name": "Garment Claim Calculator",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 25,
+   "unique_concept": "Calculates the reimbursement under the shop's own written claim policy (per-pound multiple cap, per-order cap, depreciated value by age/life) and prints a claim decision letter.",
+   "persona": "Dry cleaner / wash-and-fold owner",
+   "pain_points": "Damage/lost-item disputes handled ad hoc",
+   "pitch_points": "Consistent, documented claim answers",
+   "features": [
+    "Policy settings (cap per order, multiple of per-pound charge, depreciation schedule - all user-set)",
+    "Claim entry (item, age, price paid, weight, service)",
+    "Reimbursement result with working shown",
+    "Printable decision letter",
+    "Claim log, CSV export"
+   ],
+   "build_spec": "Single-file HTML. reimbursement = min(depreciated_value, cap rules). Examples from Laundrify/Rinse (D3) shown as illustrations only. README: not legal advice; consumer rules differ. Unit tests.",
+   "evidence_refs": [
+    "D3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "shop policies (Laundrify, Rinse)",
+     "POS systems (no calculator seen)",
+     "spreadsheets"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Evidence Low-Med; legal-adjacent so built as calculator with disclaimers"
+  },
+  {
+   "id": "d20261201-08",
+   "niche": "recruiters",
+   "name": "Desk Pipeline with Feedback Clock",
+   "type": "html tool",
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 35,
+   "unique_concept": "Solo-recruiter pipeline (requisitions, submittals, interviews, offers) with a clock that flags every candidate waiting on client feedback longer than the 72-hour rule you set and drafts the chase message.",
+   "persona": "Solo recruiter / 2-3 person desk",
+   "pain_points": "Client feedback delays; candidates go quiet",
+   "pitch_points": "One board; overdue feedback list; chase messages; no per-seat fee",
+   "features": [
+    "Requisitions with client, fee % (user-entered), status",
+    "Candidates per requisition with stage and dates",
+    "Feedback clock: hours since interview/submittal vs user-set limit",
+    "Chase message templates (to client and candidate)",
+    "Pipeline stats, CSV export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. feedback_overdue = now - last_touch > limit_hours and stage in waiting set. Unit tests + phone width. 72-hour rule referenced as vendor training advice only.",
+   "evidence_refs": [
+    "R3",
+    "R2"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "Manatal",
+     "JazzHR",
+     "Bullhorn"
+    ]
+   },
+   "score_out_of_40": 25,
+   "score_note": "Evidence vendor-sourced (Low-Med)"
+  },
+  {
+   "id": "d20261201-09",
+   "niche": "recruiters",
+   "name": "Candidate Confirm n8n Flow",
+   "type": "n8n",
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 45,
+   "unique_concept": "n8n flow that reads an interview Sheet and sends candidates confirmation and prep messages at set times (reducing silent drop-offs), flags non-replies and updates the owner.",
+   "persona": "Solo recruiter / small desk",
+   "pain_points": "Candidate ghosting mid-process",
+   "pitch_points": "Confirmations sent automatically; non-replies flagged early",
+   "features": [
+    "Interviews sheet (candidate, contact, interview time, role)",
+    "Confirm at -48h and -4h with reply capture",
+    "No reply flag to recruiter",
+    "Post-interview check-in at +24h",
+    "Credentials placeholders"
+   ],
+   "build_spec": "tools/n8n workflow JSON validated by sim.js; QA states not run live; README notes consent/messaging rules vary by region.",
+   "evidence_refs": [
+    "R3"
+   ],
+   "novelty_check": {
+    "vs_memory": "checked against memory/products.json (98 entries) and daily 2026-11-24..30 products; no duplicate",
+    "competitors": [
+     "Manatal automations",
+     "Bullhorn",
+     "JazzHR"
+    ]
+   },
+   "score_out_of_40": 24,
+   "score_note": "Ghosting data vendor-sourced with unclear sample"
+  }
+ ],
+ "stage_counts": {
+  "build1": 3,
+  "build2": 3,
+  "build3": 3
+ },
+ "stage_software": {
+  "build1": 2,
+  "build2": 2,
+  "build3": 3
+ },
+ "dropped_below_gate": [
+  {
+   "name": "Declined Repair Follow-Up flow",
+   "score": 22,
+   "reason": "no evidence on declined-repair follow-up found"
+  },
+  {
+   "name": "Dry Cleaner Unclaimed Garment Reminder flow",
+   "score": 0,
+   "reason": "near-duplicate of Pickup Nudge (d20261129-06)"
+  },
+  {
+   "name": "Recruiter Placement Fee and Cash Planner",
+   "score": 23,
+   "reason": "no fee/guarantee/fall-off evidence found"
+  }
+ ],
+ "stage_note": "Only 9 products pass the 24/40 gate (4/3/2 per niche), below the 10-product minimum; stages hold 3/3/3 rather than padding with weak ideas.",
+ "blocked_or_missing": [
+  "Reddit/Facebook group threads not returned by WebSearch",
+  "Meta Ad Library not reachable",
+  "No direct WebFetch tool: research used search-result summaries only",
+  "Ratchet+Wrench, OEC, IBISWorld, ASA reports not read in full",
+  "No declined-repair, placement-fee, guarantee or fall-off data; no dry-cleaning route data",
+  "IBISWorld counts/revenue conflict across pages; dry cleaning and laundromat industries are shrinking"
+ ]
+}
