@@ -18,6 +18,7 @@ const copy = (rel) => {
   fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.writeFileSync(dst, buf);
 };
 PUBLIC.forEach(copy);
+fs.rmSync(path.join(OUT, 'js', 'demo.js'), { force: true }); // sample-data backend is only for the preview page; never ship it live
 const build = h.digest('hex').slice(0, 12);
 const sw = path.join(OUT, 'sw.js');
 fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const VERSION = '[^']*';/, `const VERSION = 'lm-${build}';`));
