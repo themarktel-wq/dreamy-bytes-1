@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garment Claim Calculator</title>
+<style>
+:root{--bg:#f4f4f8;--card:#fff;--ink:#222a33;--mut:#6b7280;--acc:#4a4fa0;--line:#e1e2ee;--red:#b42318;--grn:#1f8a4c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--acc);color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{max-width:1050px;margin:0 auto;padding:10px 12px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}h2{font-size:16px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.row>label{flex:1 1 140px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}label.chk{flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--ink)}label.chk input{width:auto}
+input,select,textarea,button{font:inherit}input,select,textarea{border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:#fff;color:var(--ink);width:100%}textarea{min-height:120px}button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}button.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.del{background:#fff;color:var(--red);border:1px solid var(--red);padding:4px 8px;font-size:12px}
+.result{background:#eef0fa;border-radius:8px;padding:10px 12px;margin-top:10px}.result b{font-size:24px}.result ul{margin:6px 0 0 18px;padding:0;font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;font-size:13px}th{font-size:11px;text-transform:uppercase;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.banner{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:8px 10px;font-size:13px;margin:10px 0}
+.letter{display:none;white-space:pre-wrap}@media(max-width:640px){.row>label{flex:1 1 45%}}@media print{body{background:#fff}header,main>*:not(.letter){display:none!important}.letter{display:block;font-size:14px}main{padding:0}}
+</style></head><body>
+<header><h1>Garment Claim Calculator</h1><p>Work out a claim answer under your own written claim policy, show the working, and print a decision letter. Runs in your browser; nothing is sent anywhere.</p></header>
+<main>
+<div class="banner"><b>Not legal advice.</b> Consumer and claims rules differ by country and state. The policy settings below are placeholders that you must set to match your own written policy (and what the law where you operate requires). Examples from public pages are illustrations only.</div>
+<section class="card"><h2>1. Your claim policy</h2>
+<div class="row"><label class="chk"><input type="checkbox" id="depOn"> Depreciate by age and expected life</label><label>Minimum value kept % (floor)<input id="floorPct" type="number" min="0" max="100" step="1"></label><label class="chk"><input type="checkbox" id="refundCharge"> Also refund the cleaning charge when the item is lost or ruined</label></div>
+<div class="row" style="margin-top:8px"><label>Cap per item (0 = none)<input id="perItemCap" type="number" min="0" step="10"></label><label>Cap per order (0 = none)<input id="perOrderCap" type="number" min="0" step="10"></label><label>Wash-and-fold cap: multiple of weight x per-lb price (0 = none)<input id="wfMultiple" type="number" min="0" step="1"></label></div>
+<h2 style="margin-top:12px;font-size:14px">Expected life by category (years)</h2><div class="row" id="lives"></div>
+<div class="row" style="margin-top:8px"><label style="flex:3 1 320px">Policy wording to print on letters (optional)<textarea id="policyText" style="min-height:70px"></textarea></label><label>Company name<input id="company"></label><label>Signed by<input id="signer"></label></div>
+<p class="note">Illustrations seen on public pages (not recommendations): one wash-and-fold service caps reimbursement at 10 times the item's weight times the per-pound charge; another caps wash-and-fold claims at $750 per order. Reimbursement is often based on depreciated value.</p></section>
+<section class="card"><h2>2. The claim</h2>
+<div class="row"><label>Customer<input id="customer"></label><label>Order number<input id="order"></label><label>Item<input id="item"></label><label>Category<select id="category"></select></label><label>Claim type (for your log)<select id="ctype"><option>Lost</option><option>Damaged beyond repair</option><option>Partly damaged</option></select></label></div>
+<div class="row" style="margin-top:8px"><label>Age of item (years)<input id="age" type="number" min="0" step="0.5"></label><label>Price paid<input id="price" type="number" min="0" step="1"></label><label>Damage extent % (100 = lost or ruined)<input id="extentPct" type="number" min="0" max="100" step="5"></label><label>Service<select id="service"><option value="dryclean">Dry cleaning / pressing</option><option value="washfold">Wash and fold</option></select></label><label>Cleaning charge for this item<input id="cleaningCharge" type="number" min="0" step="0.5"></label></div>
+<div class="row" style="margin-top:8px"><label>Weight of item (lb, wash-and-fold)<input id="weightLb" type="number" min="0" step="0.1"></label><label>Per-lb price charged<input id="perLbPrice" type="number" min="0" step="0.05"></label><label>Already paid on this order<input id="alreadyPaid" type="number" min="0" step="1"></label><label>Decision<select id="decision"><option value="approve">Approve under policy</option><option value="deny">Deny</option></select></label><label>Reason (if denied)<input id="denyReason"></label></div>
+<div class="result"><div>Reimbursement under your policy</div><b id="amount"></b><div id="binding" class="note"></div><ul id="steps"></ul></div></section>
+<section class="card"><h2>3. Decision letter</h2><textarea id="letter" style="min-height:260px"></textarea><div class="row" style="margin-top:8px"><button id="copy">Copy letter</button><button class="sec" id="printL">Print letter</button><button id="save">Save claim to log</button><span class="note" id="msg"></span></div></section>
+<section class="card"><h2>4. Claim log</h2><div class="row" style="margin-bottom:8px"><button class="sec" id="csv">Export CSV</button><button class="del" id="clear">Clear log</button></div><div class="tw"><table><thead><tr><th>Date</th><th>Customer</th><th>Order</th><th>Item</th><th>Decision</th><th>Reimbursement</th><th>Rule applied</th><th></th></tr></thead><tbody id="log"></tbody></table></div></section>
+<section class="card letter" id="printLetter"></section>
+</main>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+function num(v, d) { var n = Number(v); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function pos(v) { return Math.max(0, num(v)); }
+function r2(x) { return Math.round(x * 100) / 100; }
+function money(x) { return (x < 0 ? '-' : '') + Math.abs(r2(x)).toFixed(2); }
+// policy: {depOn, floorPct, lives:{category:years}, refundCharge, perItemCap, perOrderCap, wfMultiple}
+// claim: {category, priceYears (age), price, extentPct, type, service ('dryclean'|'washfold'), cleaningCharge, weightLb, perLbPrice, alreadyPaid}
+function depFactor(age, life, floorPct, on) {
+  if (!on) return 1; var l = num(life), a = pos(age), f = Math.min(1, Math.max(0, num(floorPct)) / 100);
+  if (!(l > 0)) return 1; return Math.max(f, 1 - a / l);
+}
+function calculate(pol, cl) {
+  var steps = [], amount, life = (pol.lives || {})[cl.category];
+  var factor = depFactor(cl.age, life, pol.floorPct, pol.depOn), price = pos(cl.price), ext = Math.min(100, pos(cl.extentPct === '' || cl.extentPct === undefined ? 100 : cl.extentPct)) / 100;
+  steps.push('Price paid: ' + money(price));
+  var dep = price * factor;
+  if (pol.depOn) steps.push('Age and life: ' + (num(life) > 0 ? pos(cl.age) + ' of ' + num(life) + ' years' : 'no life set for this category, no depreciation') + ' -> value kept ' + (factor * 100).toFixed(1) + '% (floor ' + num(pol.floorPct) + '%) = ' + money(dep));
+  else steps.push('Depreciation is off: value = price paid');
+  amount = dep * ext; if (ext < 1) steps.push('Damage extent ' + (ext * 100).toFixed(0) + '% -> ' + money(amount));
+  var charge = pos(cl.cleaningCharge);
+  if (pol.refundCharge && ext >= 1 && charge > 0) { amount += charge; steps.push('Plus cleaning charge refunded: ' + money(charge) + ' -> ' + money(amount)); }
+  var rules = [];
+  if (cl.service === 'washfold' && pos(pol.wfMultiple) > 0) { var cap = pos(pol.wfMultiple) * pos(cl.weightLb) * pos(cl.perLbPrice); rules.push({ name: 'Wash-and-fold cap: ' + pos(pol.wfMultiple) + ' x ' + pos(cl.weightLb) + ' lb x ' + money(pos(cl.perLbPrice)) + ' per lb', cap: cap }); }
+  if (pos(pol.perItemCap) > 0) rules.push({ name: 'Per-item cap', cap: pos(pol.perItemCap) });
+  if (pos(pol.perOrderCap) > 0) rules.push({ name: 'Per-order cap ' + money(pos(pol.perOrderCap)) + ' minus ' + money(pos(cl.alreadyPaid)) + ' already paid on this order', cap: Math.max(0, pos(pol.perOrderCap) - pos(cl.alreadyPaid)) });
+  var binding = null;
+  rules.forEach(function (r) { if (amount > r.cap + 1e-9) { amount = r.cap; binding = r.name; steps.push('Capped by: ' + r.name + ' = ' + money(r.cap) + ' -> ' + money(amount)); } });
+  amount = r2(amount);
+  steps.push('Reimbursement: ' + money(amount));
+  return { amount: amount, binding: binding, steps: steps, factor: factor, depreciated: r2(dep) };
+}
+function letter(o) { // o: {company, customer, order, item, date, decision ('approve'|'deny'), amount, steps, denyReason, policyText, signer}
+  var h = 'Date: ' + (o.date || '') + '\n\nDear ' + (o.customer || 'Customer') + ',\n\nRe: order ' + (o.order || 'n/a') + ', ' + (o.item || 'your item') + '\n\n';
+  if (o.decision === 'deny') return h + 'Thank you for contacting ' + (o.company || 'us') + ' about your claim. After reviewing it under our claim policy we are unable to approve a reimbursement for this item.' + (o.denyReason ? '\nReason: ' + o.denyReason : '') + '\n\n' + (o.policyText ? o.policyText + '\n\n' : '') + 'If you have more information, please reply and we will review it again.\n\nSincerely,\n' + (o.signer || '') + '\n' + (o.company || '');
+  return h + 'Thank you for contacting ' + (o.company || 'us') + ' about your claim. We have reviewed it under our claim policy and approved a reimbursement of ' + money(num(o.amount)) + '.\n\nHow it was calculated:\n' + (o.steps || []).map(function (s) { return '- ' + s; }).join('\n') + '\n\n' + (o.policyText ? o.policyText + '\n\n' : '') + 'If you believe any detail above is wrong, please reply and we will review it again.\n\nSincerely,\n' + (o.signer || '') + '\n' + (o.company || '');
+}
+function csvCell(v) { var s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function logCsv(log) { var head = ['Date', 'Customer', 'Order', 'Item', 'Category', 'Type', 'Service', 'Price paid', 'Decision', 'Reimbursement', 'Binding rule', 'Note']; var lines = [head.join(',')]; log.forEach(function (r) { lines.push([r.date, r.customer, r.order, r.item, r.category, r.type, r.service, r.price, r.decision, r.amount, r.binding || '', r.note || ''].map(csvCell).join(',')); }); return lines.join('\r\n'); }
+if (false && typeof module !== 'undefined') module.exports = { num: num, depFactor: depFactor, calculate: calculate, letter: letter, csvCell: csvCell, logCsv: logCsv, money: money };
+
+(function(){
+var KEY='gcc.v1',$=function(i){return document.getElementById(i)},S;
+var CATS=['Suit','Dress','Coat','Shirt','Casual','Other'];
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||!S.pol)S={pol:{depOn:true,floorPct:10,lives:{Suit:8,Dress:5,Coat:8,Shirt:4,Casual:3,Other:4},refundCharge:true,perItemCap:'',perOrderCap:750,wfMultiple:10},policyText:'',company:'',signer:'',claim:{customer:'',order:'',item:'',category:'Suit',ctype:'Lost',age:2,price:400,extentPct:100,service:'dryclean',cleaningCharge:18,weightLb:'',perLbPrice:'',alreadyPaid:0,decision:'approve',denyReason:''},letterEdited:false,log:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CF=['customer','order','item','category','ctype','age','price','extentPct','service','cleaningCharge','weightLb','perLbPrice','alreadyPaid','decision','denyReason'],NUMF={age:1,price:1,extentPct:1,cleaningCharge:1,weightLb:1,perLbPrice:1,alreadyPaid:1};
+function calc(){var cl=Object.assign({},S.claim);return {cl:cl,r:calculate(S.pol,cl)}}
+function today(){return new Date().toISOString().slice(0,10)}
+function letterText(x){return letter({company:S.company,customer:S.claim.customer,order:S.claim.order,item:S.claim.item,date:today(),decision:S.claim.decision,amount:x.r.amount,steps:x.r.steps,denyReason:S.claim.denyReason,policyText:S.policyText,signer:S.signer})}
+function render(first){
+ $('depOn').checked=!!S.pol.depOn;$('refundCharge').checked=!!S.pol.refundCharge;['floorPct','perItemCap','perOrderCap','wfMultiple'].forEach(function(k){if(document.activeElement!==$(k))$(k).value=S.pol[k]});
+ ['policyText','company','signer'].forEach(function(k){if(document.activeElement!==$(k))$(k).value=S[k]});
+ if(first){$('lives').innerHTML=CATS.map(function(c){return '<label>'+c+'<input type="number" min="0" step="0.5" data-life="'+c+'" value="'+esc(S.pol.lives[c])+'"></label>'}).join('');$('category').innerHTML=CATS.map(function(c){return '<option>'+c+'</option>'}).join('')}
+ CF.forEach(function(k){if(document.activeElement!==$(k))$(k).value=S.claim[k]});
+ var x=calc();$('amount').textContent=S.claim.decision==='deny'?'Denied (0.00)':money(x.r.amount);$('binding').textContent=x.r.binding?'Limited by: '+x.r.binding:'';
+ $('steps').innerHTML=x.r.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('');
+ if(!S.letterEdited&&document.activeElement!==$('letter'))$('letter').value=letterText(x);
+ $('log').innerHTML=S.log.map(function(r,i){return '<tr><td>'+esc(r.date)+'</td><td>'+esc(r.customer)+'</td><td>'+esc(r.order)+'</td><td>'+esc(r.item)+'</td><td>'+esc(r.decision)+'</td><td>'+money(Number(r.amount))+'</td><td>'+esc(r.binding||'')+'</td><td><button class="del" data-del="'+i+'">Delete</button></td></tr>'}).join('')||'<tr><td colspan="8" class="note">No claims logged yet.</td></tr>';
+ save()}
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset&&t.dataset.life){S.pol.lives[t.dataset.life]=t.value===''?'':Number(t.value);render(false)}
+ else if(['floorPct','perItemCap','perOrderCap','wfMultiple'].indexOf(t.id)>=0){S.pol[t.id]=t.value===''?'':Number(t.value);S.letterEdited=false;render(false)}
+ else if(t.id==='depOn'||t.id==='refundCharge'){S.pol[t.id]=t.checked;S.letterEdited=false;render(false)}
+ else if(['policyText','company','signer'].indexOf(t.id)>=0){S[t.id]=t.value;S.letterEdited=false;render(false)}
+ else if(t.id==='letter'){S.letterEdited=true;save()}
+ else if(CF.indexOf(t.id)>=0){S.claim[t.id]=NUMF[t.id]?(t.value===''?'':Number(t.value)):t.value;S.letterEdited=false;render(false)}});
+document.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.del!==undefined){S.log.splice(Number(t.dataset.del),1);render(false)}});
+$('copy').onclick=function(){var v=$('letter').value;function ok(){$('msg').textContent='Copied'}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,function(){$('letter').select();document.execCommand('copy');ok()})}else{$('letter').select();document.execCommand('copy');ok()}};
+$('printL').onclick=function(){$('printLetter').textContent=$('letter').value;window.print()};
+$('save').onclick=function(){var x=calc(),c=S.claim;S.log.unshift({date:today(),customer:c.customer,order:c.order,item:c.item,category:c.category,type:c.ctype,service:c.service,price:c.price,decision:c.decision,amount:c.decision==='deny'?0:x.r.amount,binding:c.decision==='deny'?'Denied':(x.r.binding||''),note:c.decision==='deny'?c.denyReason:''});$('msg').textContent='Saved to the log';render(false)};
+$('csv').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([logCsv(S.log)],{type:'text/csv'}));a.download='claim-log.csv';a.click()};
+$('clear').onclick=function(){if(confirm('Delete the whole claim log from this browser?')){S.log=[];render(false)}};
+load();render(true);
+})();
+</script></body></html>

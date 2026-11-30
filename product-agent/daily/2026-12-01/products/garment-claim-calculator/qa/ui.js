@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const errs = []; const res = {};
+  const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+  p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.goto('file://' + process.cwd() + '/index.html');
+  res.amount = await p.locator('#amount').innerText(); res.steps = (await p.locator('#steps li').allInnerTexts());
+  res.overflow = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  await p.fill('#customer', 'Pat Doe'); await p.fill('#order', 'A-100'); await p.fill('#item', 'Navy suit'); await p.fill('#company', 'Test Cleaners'); await p.fill('#signer', 'Sam');
+  res.letter = (await p.inputValue('#letter')).slice(0, 120).replace(/\n/g, ' | ');
+  await p.fill('#alreadyPaid', '700'); res.capped = await p.locator('#amount').innerText(); res.binding = await p.locator('#binding').innerText();
+  await p.fill('#alreadyPaid', '0'); await p.selectOption('#service', 'washfold'); await p.selectOption('#category', 'Shirt'); await p.fill('#price', '60'); await p.fill('#age', '1'); await p.fill('#cleaningCharge', '0'); await p.fill('#weightLb', '1'); await p.fill('#perLbPrice', '2.25'); res.wf = await p.locator('#amount').innerText(); res.wfBinding = await p.locator('#binding').innerText();
+  await p.selectOption('#decision', 'deny'); await p.fill('#denyReason', 'Outside the claim period'); res.denied = await p.locator('#amount').innerText(); res.denyLetter = (await p.inputValue('#letter')).includes('unable to approve');
+  await p.click('#save'); res.logRows = await p.locator('#log tr').count(); res.logText = (await p.locator('#log tr').first().innerText()).replace(/\s+/g, ' ');
+  await p.selectOption('#decision', 'approve'); await p.click('#save'); res.logRows2 = await p.locator('#log tr').count();
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#csv')]); res.csv = require('fs').readFileSync(await dl.path(), 'utf8').split('\r\n').slice(0, 2);
+  await p.fill('#price', ''); res.blank = (await p.locator('#amount').innerText()).includes('NaN');
+  await p.emulateMedia({ media: 'print' }); await p.evaluate(() => document.getElementById('printLetter').textContent = document.getElementById('letter').value); res.printLetterVisible = await p.locator('#printLetter').isVisible(); res.printHidesForm = !(await p.locator('#price').isVisible()); await p.emulateMedia({ media: 'screen' });
+  await p.reload(); res.persist = await p.inputValue('#company'); res.logPersist = await p.locator('#log tr').count();
+  await p.screenshot({ path: 'shot-phone.png' });
+  const d = await b.newPage({ viewport: { width: 1200, height: 1100 } }); await d.goto('file://' + process.cwd() + '/index.html'); await d.locator('section.card').nth(1).screenshot({ path: 'shot-claim.png' });
+  console.log(JSON.stringify(res, null, 1), 'ERRORS', JSON.stringify(errs)); await b.close();
+})();
