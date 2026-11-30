@@ -1,0 +1,2 @@
+interview_id,candidate,phone,email,role,company,date,time,status,confirm48_sent,confirm4_sent,checkin_sent,noreply_flag,reply
+SAMPLE-1,Sample Candidate,+15550000001,candidate@example.com,Account Manager,Sample Co,2030-01-15,10:00,scheduled,,,,,

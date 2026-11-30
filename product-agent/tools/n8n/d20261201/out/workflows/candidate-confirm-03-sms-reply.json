@@ -1,0 +1,655 @@
+{
+ "name": "03 Candidate Confirm 3: YES / NO reply by SMS",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "candidate-sms",
+    "options": {}
+   },
+   "id": "da75588a-d0c4-5ac1-a5af-1cbabdb4eca2",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "webhookId": "7873317c-61bb-5654-98bc-d8a2e62363bf"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Recruiting Desk",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "9a910bf7-9061-53d9-a579-9e905bc86e22",
+       "name": "recruiterName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "c01c218b-d7a7-59ef-8355-adf78c106797",
+       "name": "tzOffset",
+       "value": "+00:00",
+       "type": "string"
+      },
+      {
+       "id": "80e8b3cc-f110-5cec-8181-283d02caf7a3",
+       "name": "channel",
+       "value": "email",
+       "type": "string"
+      },
+      {
+       "id": "2919803d-779a-54f5-bb24-2a05c691d5d0",
+       "name": "replyUrl",
+       "value": "https://YOUR-N8N-HOST/webhook/candidate-reply",
+       "type": "string"
+      },
+      {
+       "id": "5f4861a9-47e8-53b9-839c-6518b3d38382",
+       "name": "noReplyHours",
+       "value": "24",
+       "type": "string"
+      },
+      {
+       "id": "1e61d14b-91ed-5baa-8134-b7758ca23551",
+       "name": "checkinAfterHours",
+       "value": "24",
+       "type": "string"
+      },
+      {
+       "id": "4d0c7a14-6592-5a34-9fee-4746ba84ee2d",
+       "name": "twilioSid",
+       "value": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+       "type": "string"
+      },
+      {
+       "id": "1d4af3ac-759e-5cb2-9c8e-b6a9c9a3fb58",
+       "name": "prepNote",
+       "value": "Please arrive or log in 5 minutes early and have your CV to hand.",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "3acaee3b-fbbb-5088-a5f1-55a4484f2757",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nconst raw=String(b.Body||b.body||'').trim().toUpperCase();const from=String(b.From||b.from||'').replace(/\\D/g,'').slice(-10);const intent=/^(Y|YES|CONFIRM|CONFIRMED|OK|OKAY)\\b/.test(raw)?'yes':(/^(N|NO|CANT|CAN'T|CANNOT|CANCEL)\\b/.test(raw)?'no':'other');return [{json:{from,raw:String(b.Body||b.body||'').trim(),intent}}];"
+   },
+   "id": "0b7d0d04-39d6-5c75-8d87-592b3dad64a4",
+   "name": "Normalize",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    680,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Interviews",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "889c7e30-1e9b-5381-9434-f2c6a0791889",
+   "name": "Read Interviews",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const n = $('Normalize').first().json; const c = $('Config').first().json; const now = Date.now();\nconst rows = $input.all().map(i => i.json).filter(r => r && r.interview_id && ['scheduled', 'confirmed'].includes(String(r.status || '').trim().toLowerCase()) && n.from && String(r.phone || '').replace(/\\D/g, '').slice(-10) === n.from)\n  .map(r => ({ r, t: new Date(String(r.date).slice(0, 10) + 'T' + String(r.time || '09:00').padStart(5, '0') + ':00' + c.tzOffset).getTime() })).filter(x => x.t > now).sort((a, b) => a.t - b.t);\nif (!rows.length) return [{ json: { found: false, from: n.from, raw: n.raw, intent: n.intent } }];\nconst r = rows[0].r; return [{ json: { found: true, id: r.interview_id, candidate: r.candidate, phone: r.phone, when: String(r.date).slice(0, 10) + ' at ' + String(r.time || '').trim(), role: r.role || '', intent: n.intent, raw: n.raw } }];"
+   },
+   "id": "90328b52-c4a8-576d-bfa5-d99b2ffb269d",
+   "name": "Find interview",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "e01a1c46-6504-502b-ab7c-a67e1b9c5b56",
+       "leftValue": "={{ !!(!$json.found) }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "a152f30c-cc69-59d6-b3cb-d78fdffedf39",
+   "name": "IF jsonfound",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1340,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ 'Unmatched SMS reply from ' + $json.from }}",
+    "emailFormat": "text",
+    "text": "={{ 'Message: ' + $json.raw + '. No upcoming interview found for this number.' }}",
+    "options": {}
+   },
+   "id": "c12f1de4-520d-58d0-8258-7dff42f6dbb0",
+   "name": "Unmatched reply",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    180
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "0013b00a-69a1-5631-9d5f-239cbdf351e5",
+       "leftValue": "={{ !!($json.intent === 'yes') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "4cd8c128-2e1e-5b8a-9af6-873caf182988",
+   "name": "IF jsonintent  yes",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1560,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Interviews",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "interview_id": "={{ $json.id }}",
+      "status": "={{ 'confirmed' }}",
+      "reply": "={{ $json.raw }}"
+     },
+     "matchingColumns": [
+      "interview_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "16fbc2e1-a885-55c5-8784-f1ffaeb043f0",
+   "name": "Mark confirmed (sms)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ 'https://api.twilio.com/2010-04-01/Accounts/' + $('Config').first().json.twilioSid + '/Messages.json' }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBasicAuth",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "To",
+       "value": "={{ $('Find interview').first().json.phone }}"
+      },
+      {
+       "name": "From",
+       "value": "={{ $('Config').first().json.twilioFrom }}"
+      },
+      {
+       "name": "Body",
+       "value": "={{ 'Thanks ' + $('Find interview').first().json.candidate + ', you are confirmed for ' + $('Find interview').first().json.when + '.' }}"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "cbc7a09d-476e-597c-bd73-e54f1abf7d73",
+   "name": "Thank you SMS",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2000,
+    300
+   ],
+   "credentials": {
+    "httpBasicAuth": {
+     "id": "",
+     "name": "Twilio (Basic Auth: Account SID / Auth Token)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "4721a9f0-e460-5fe3-9fb8-ae1fe8cb2295",
+       "leftValue": "={{ !!($json.intent === 'no') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "faaaa2d4-b943-59b1-b818-763aff1a8ef9",
+   "name": "IF jsonintent  no",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1780,
+    540
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Interviews",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "interview_id": "={{ $json.id }}",
+      "status": "={{ 'declined' }}",
+      "reply": "={{ $json.raw }}"
+     },
+     "matchingColumns": [
+      "interview_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "f800c254-daac-546e-b01f-7a2e5bdc403b",
+   "name": "Mark declined (sms)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2000,
+    420
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $('Find interview').first().json.candidate + ' cannot attend' }}",
+    "emailFormat": "text",
+    "text": "={{ $('Find interview').first().json.candidate + ' replied NO for the interview on ' + $('Find interview').first().json.when + '. Time to reschedule.' }}",
+    "options": {}
+   },
+   "id": "3fcdd730-5eb5-5e48-b9ab-14c765046f58",
+   "name": "Candidate declined by SMS",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2220,
+    420
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ 'Reply from ' + $json.candidate }}",
+    "emailFormat": "text",
+    "text": "={{ $json.candidate + ' (' + $json.phone + ') wrote: ' + $json.raw }}",
+    "options": {}
+   },
+   "id": "690fa40d-5e41-545b-a768-18fe7f4ab13f",
+   "name": "Forward reply",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2000,
+    660
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Candidate Confirm 3: YES / NO reply by SMS\nPoint your Twilio number's incoming-message webhook here. YES confirms the next interview, NO marks it declined and emails you, anything else is forwarded to you.\n\n**Setup**\n1. In Twilio, set your number's \"A message comes in\" webhook (HTTP POST) to this workflow's Production URL.\n2. Create a Google Sheet with a tab named Interviews using the header row in sheet-templates/Interviews.csv; paste its ID into the Config node (sheetId).\n3. In Config set your name and business, recruiter email (where alerts go), your time zone offset (tzOffset, for example -05:00), channel (email default or sms), the no-reply window and your prepNote.\n4. Dates are YYYY-MM-DD and times are 24-hour HH:MM (format the columns as plain text).\n5. Attach credentials on nodes with a warning icon: Google Sheets OAuth2, SMTP, and Twilio (HTTP Basic Auth) only for SMS. Candidates must have agreed to be contacted: messaging and consent rules vary by region.\n6. Set replyUrl to the Production URL of workflow 2 (the confirm / cannot-attend link). Test with your own details before activating.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "adeb3964-a595-5884-8fe5-986cbc824d89",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Normalize",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalize": {
+   "main": [
+    [
+     {
+      "node": "Read Interviews",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Interviews": {
+   "main": [
+    [
+     {
+      "node": "Find interview",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Find interview": {
+   "main": [
+    [
+     {
+      "node": "IF jsonfound",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonfound": {
+   "main": [
+    [
+     {
+      "node": "Unmatched reply",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IF jsonintent  yes",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonintent  yes": {
+   "main": [
+    [
+     {
+      "node": "Mark confirmed (sms)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IF jsonintent  no",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mark confirmed (sms)": {
+   "main": [
+    [
+     {
+      "node": "Thank you SMS",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonintent  no": {
+   "main": [
+    [
+     {
+      "node": "Mark declined (sms)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Forward reply",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mark declined (sms)": {
+   "main": [
+    [
+     {
+      "node": "Candidate declined by SMS",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

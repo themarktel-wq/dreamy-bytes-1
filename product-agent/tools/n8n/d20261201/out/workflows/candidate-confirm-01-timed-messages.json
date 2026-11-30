@@ -1,0 +1,620 @@
+{
+ "name": "01 Candidate Confirm 1: confirm, prep, no-reply alert and check-in",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "hours",
+       "hoursInterval": 1
+      }
+     ]
+    }
+   },
+   "id": "2a0a2b14-930d-5955-8d71-f9c6257da020",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Recruiting Desk",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "9a910bf7-9061-53d9-a579-9e905bc86e22",
+       "name": "recruiterName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "c01c218b-d7a7-59ef-8355-adf78c106797",
+       "name": "tzOffset",
+       "value": "+00:00",
+       "type": "string"
+      },
+      {
+       "id": "80e8b3cc-f110-5cec-8181-283d02caf7a3",
+       "name": "channel",
+       "value": "email",
+       "type": "string"
+      },
+      {
+       "id": "2919803d-779a-54f5-bb24-2a05c691d5d0",
+       "name": "replyUrl",
+       "value": "https://YOUR-N8N-HOST/webhook/candidate-reply",
+       "type": "string"
+      },
+      {
+       "id": "5f4861a9-47e8-53b9-839c-6518b3d38382",
+       "name": "noReplyHours",
+       "value": "24",
+       "type": "string"
+      },
+      {
+       "id": "1e61d14b-91ed-5baa-8134-b7758ca23551",
+       "name": "checkinAfterHours",
+       "value": "24",
+       "type": "string"
+      },
+      {
+       "id": "4d0c7a14-6592-5a34-9fee-4746ba84ee2d",
+       "name": "twilioSid",
+       "value": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+       "type": "string"
+      },
+      {
+       "id": "1d4af3ac-759e-5cb2-9c8e-b6a9c9a3fb58",
+       "name": "prepNote",
+       "value": "Please arrive or log in 5 minutes early and have your CV to hand.",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "d5ff7eb8-1ce7-5cbc-ac12-e8e2abcddf37",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Interviews",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "25619ae7-047f-54aa-97df-fc4cc625dd4e",
+   "name": "Read Interviews",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json; const now = Date.now();\nconst NR = Number(c.noReplyHours), CK = Number(c.checkinAfterHours);\nconst first = s => String(s || '').trim().split(/\\s+/)[0] || 'there';\nconst out = [];\nfor (const r of $input.all().map(i => i.json)) {\n  if (!r || !r.interview_id) continue;\n  const status = String(r.status || '').trim().toLowerCase(); if (!['scheduled', 'confirmed'].includes(status)) continue;\n  const start = new Date(String(r.date).slice(0, 10) + 'T' + String(r.time || '09:00').padStart(5, '0') + ':00' + c.tzOffset).getTime(); if (isNaN(start)) continue;\n  const h = (start - now) / 36e5;\n  const email = String(r.email || '').trim(), phone = String(r.phone || '').trim();\n  const channel = (c.channel === 'sms' && phone) ? 'sms' : (email ? 'email' : (phone ? 'sms' : 'none'));\n  const f = { confirm48_sent: String(r.confirm48_sent || ''), confirm4_sent: String(r.confirm4_sent || ''), checkin_sent: String(r.checkin_sent || ''), noreply_flag: String(r.noreply_flag || '') };\n  const base = { interview_id: r.interview_id, candidate: r.candidate, to_email: email, to_phone: phone, channel, status, ...f };\n  const when = String(r.date).slice(0, 10) + ' at ' + String(r.time || '').trim();\n  const yes = c.replyUrl + '?id=' + encodeURIComponent(r.interview_id) + '&a=yes', no = c.replyUrl + '?id=' + encodeURIComponent(r.interview_id) + '&a=no';\n  const role = (r.role || 'the role') + (r.company ? ' at ' + r.company : ''); const sign = '\\n\\n' + c.recruiterName + ', ' + c.businessName;\n  let item = null;\n  if (h <= -CK && !f.checkin_sent && channel !== 'none') item = { ...base, action: 'checkin', checkin_sent: 'yes', subject: 'How did your interview go?', text: 'Hi ' + first(r.candidate) + ', hope your interview for ' + role + ' went well. If you have a minute, reply and tell me how it felt or anything you would like me to pass on.' + sign };\n  else if (h > 0 && h <= 4 && !f.confirm4_sent && channel !== 'none') item = { ...base, action: 'confirm4', confirm4_sent: 'yes', subject: 'Interview today: ' + when, text: status === 'confirmed' ? 'Hi ' + first(r.candidate) + ', a quick reminder: your interview for ' + role + ' is today (' + when + '). ' + c.prepNote + sign : 'Hi ' + first(r.candidate) + ', your interview for ' + role + ' is today (' + when + '). Please confirm you are still on: ' + yes + ' or tell me if you cannot make it: ' + no + '. Reply YES or NO by text if you prefer. ' + c.prepNote + sign };\n  else if (status === 'scheduled' && h > 0 && h <= NR && f.confirm48_sent && !f.noreply_flag) item = { ...base, action: 'noreply', channel: 'owner', noreply_flag: 'yes', subject: 'No reply: ' + r.candidate + ' (' + when + ')', text: r.candidate + ' has not confirmed the interview for ' + role + ' on ' + when + ' (' + Math.round(h) + ' hours away). Consider a phone call. Contact: ' + (phone || email || 'n/a') + '.' };\n  else if (status === 'scheduled' && h > 4 && h <= 48 && !f.confirm48_sent && channel !== 'none') item = { ...base, action: 'confirm48', confirm48_sent: 'yes', subject: 'Please confirm your interview on ' + when, text: 'Hi ' + first(r.candidate) + ', your interview for ' + role + ' is on ' + when + '. Please confirm you can make it: ' + yes + ' or tell me if you cannot: ' + no + '. Reply YES or NO by text if you prefer. ' + c.prepNote + sign };\n  if (item) out.push({ json: item });\n}\nreturn out;"
+   },
+   "id": "25c89443-3767-58a6-81fc-31231ab8b6c4",
+   "name": "Decide",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "13a43123-f046-53d6-b2b5-27e4508cd82d",
+       "leftValue": "={{ !!($json.channel === 'owner') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "650368a2-6650-5837-a39b-5a2fde2fe204",
+   "name": "IF jsonchannel  owner",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "95cfa003-40db-57e2-985f-f2d55a217dd2",
+   "name": "Alert recruiter",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    180
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Interviews",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "interview_id": "={{ $('Decide').item.json.interview_id }}",
+      "confirm48_sent": "={{ $('Decide').item.json.confirm48_sent }}",
+      "confirm4_sent": "={{ $('Decide').item.json.confirm4_sent }}",
+      "checkin_sent": "={{ $('Decide').item.json.checkin_sent }}",
+      "noreply_flag": "={{ $('Decide').item.json.noreply_flag }}"
+     },
+     "matchingColumns": [
+      "interview_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "33ddc375-e421-58a6-92be-f3ae0c8cc0d5",
+   "name": "Mark flag (owner)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    180
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "ad49eaa0-3bf9-59ec-83c0-5c62afbe0587",
+       "leftValue": "={{ !!($json.channel === 'sms') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "d87733b1-ee6c-5321-9d31-91585b807706",
+   "name": "IF jsonchannel  sms",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1340,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ 'https://api.twilio.com/2010-04-01/Accounts/' + $('Config').first().json.twilioSid + '/Messages.json' }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBasicAuth",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "To",
+       "value": "={{ $json.to_phone }}"
+      },
+      {
+       "name": "From",
+       "value": "={{ $('Config').first().json.twilioFrom }}"
+      },
+      {
+       "name": "Body",
+       "value": "={{ $json.text }}"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "507dd229-3f6c-52eb-9dd9-7f2c851a8e0a",
+   "name": "Send SMS",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1560,
+    300
+   ],
+   "credentials": {
+    "httpBasicAuth": {
+     "id": "",
+     "name": "Twilio (Basic Auth: Account SID / Auth Token)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Interviews",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "interview_id": "={{ $('Decide').item.json.interview_id }}",
+      "confirm48_sent": "={{ $('Decide').item.json.confirm48_sent }}",
+      "confirm4_sent": "={{ $('Decide').item.json.confirm4_sent }}",
+      "checkin_sent": "={{ $('Decide').item.json.checkin_sent }}",
+      "noreply_flag": "={{ $('Decide').item.json.noreply_flag }}"
+     },
+     "matchingColumns": [
+      "interview_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "947322d0-2788-56df-9821-4f1e49f08d2a",
+   "name": "Mark sent (sms)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to_email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "b8d9e8ca-e97d-57e0-a03c-228952c9f14b",
+   "name": "Send email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    540
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Interviews",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "interview_id": "={{ $('Decide').item.json.interview_id }}",
+      "confirm48_sent": "={{ $('Decide').item.json.confirm48_sent }}",
+      "confirm4_sent": "={{ $('Decide').item.json.confirm4_sent }}",
+      "checkin_sent": "={{ $('Decide').item.json.checkin_sent }}",
+      "noreply_flag": "={{ $('Decide').item.json.noreply_flag }}"
+     },
+     "matchingColumns": [
+      "interview_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "b08a8daa-a7c4-595e-ab5e-72049509dfe8",
+   "name": "Mark sent (email)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    540
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Candidate Confirm 1: confirm, prep, no-reply alert and check-in\nRuns every hour. Sends the confirmation request 48 hours before an interview, a reminder with prep 4 hours before, alerts you when a candidate has not replied within your window, and sends a check-in 24 hours after the interview.\n\n**Setup**\n1. Create a Google Sheet with a tab named Interviews using the header row in sheet-templates/Interviews.csv; paste its ID into the Config node (sheetId).\n2. In Config set your name and business, recruiter email (where alerts go), your time zone offset (tzOffset, for example -05:00), channel (email default or sms), the no-reply window and your prepNote.\n3. Dates are YYYY-MM-DD and times are 24-hour HH:MM (format the columns as plain text).\n4. Attach credentials on nodes with a warning icon: Google Sheets OAuth2, SMTP, and Twilio (HTTP Basic Auth) only for SMS. Candidates must have agreed to be contacted: messaging and consent rules vary by region.\n5. Set replyUrl to the Production URL of workflow 2 (the confirm / cannot-attend link). Test with your own details before activating.\n6. Dates and times use the tzOffset in Config.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "4d067fcf-fb3b-566e-8dd0-26fd338c7882",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Interviews",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Interviews": {
+   "main": [
+    [
+     {
+      "node": "Decide",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Decide": {
+   "main": [
+    [
+     {
+      "node": "IF jsonchannel  owner",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonchannel  owner": {
+   "main": [
+    [
+     {
+      "node": "Alert recruiter",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IF jsonchannel  sms",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Alert recruiter": {
+   "main": [
+    [
+     {
+      "node": "Mark flag (owner)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonchannel  sms": {
+   "main": [
+    [
+     {
+      "node": "Send SMS",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send SMS": {
+   "main": [
+    [
+     {
+      "node": "Mark sent (sms)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send email": {
+   "main": [
+    [
+     {
+      "node": "Mark sent (email)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}
