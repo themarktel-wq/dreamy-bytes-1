@@ -1,30 +1,49 @@
 {
- "stage": "build3",
- "date": "2026-12-01",
- "products": {
-  "d20261201-06": {
-   "slug": "wash-and-fold-pricing-model-calculator",
-   "name": "Wash-and-Fold Pricing Model Calculator",
-   "status": "built",
-   "qa": "pass (34 unit assertions, Chromium only)",
-   "price_usd": 25,
-   "files": [
-    "index.html",
-    "README.md",
-    "cover.png"
-   ]
+  "stage": "build3",
+  "date": "2026-12-01",
+  "products": {
+    "d20261201-06": {
+      "slug": "wash-and-fold-pricing-model-calculator",
+      "name": "Wash-and-Fold Pricing Model Calculator",
+      "status": "built",
+      "qa": "pass (34 unit assertions, Chromium only)",
+      "price_usd": 25,
+      "files": [
+        "index.html",
+        "README.md",
+        "cover.png"
+      ]
+    },
+    "d20261201-07": {
+      "slug": "garment-claim-calculator",
+      "name": "Garment Claim Calculator",
+      "status": "built",
+      "qa": "pass (32 unit assertions, Chromium only)",
+      "price_usd": 25,
+      "files": [
+        "index.html",
+        "README.md",
+        "cover.png"
+      ]
+    },
+    "d20261201-08": {
+      "slug": "desk-pipeline-feedback-clock",
+      "name": "Desk Pipeline with Feedback Clock",
+      "status": "built",
+      "qa": "46 unit assertions + 14 Chromium checks pass",
+      "price_usd": 35,
+      "files": [
+        "index.html",
+        "cover.png",
+        "README.md",
+        "brief.md",
+        "qa-report.md",
+        "qa/"
+      ]
+    }
   },
-  "d20261201-07": {
-   "slug": "garment-claim-calculator",
-   "name": "Garment Claim Calculator",
-   "status": "built",
-   "qa": "pass (32 unit assertions, Chromium only)",
-   "price_usd": 25,
-   "files": [
-    "index.html",
-    "README.md",
-    "cover.png"
-   ]
+  "summary": {
+    "built": 3,
+    "failed": 0
   }
- }
 }

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk Pipeline with Feedback Clock</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--acc:#1f5fbf;--bad:#b3261e;--ok:#1b7a3d;--line:#dde2ea}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:12px;max-width:980px;margin:auto}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+button{padding:8px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer}button.sec{background:#fff;color:var(--acc)}button.del{background:#fff;color:var(--bad);border-color:var(--bad)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row>div{min-width:0}.item{overflow-wrap:anywhere}input[type=datetime-local]{min-width:0;max-width:100%}.mut{color:var(--mut);font-size:13px}.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#e8eef9}.bad{background:#fde7e5;color:var(--bad)}.ok{background:#e2f4e8;color:var(--ok)}
+.item{border-top:1px solid var(--line);padding:8px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.stat{background:#eef2f8;border-radius:8px;padding:8px;text-align:center}.stat b{display:block;font-size:18px}
+pre{white-space:pre-wrap;background:#f1f3f6;padding:8px;border-radius:6px;font:13px/1.4 inherit}
+.note{font-size:12px;color:var(--mut)}@media print{button,.noprint,input,select,textarea{display:none!important}body{background:#fff}}
+</style></head><body>
+<h1>Desk Pipeline with Feedback Clock</h1>
+<p class="mut">Track your requisitions and candidates. Anyone waiting on client feedback longer than your rule is flagged, and a chase message is drafted. Data stays in this browser only.</p>
+<div class="card"><h2>Settings</h2><div class="row"><div><label for="limC">Client feedback limit (hours)</label><input id="limC" type="number" min="1" value="72"></div><div><label for="limK">Candidate update limit (hours)</label><input id="limK" type="number" min="1" value="72"></div></div>
+<label for="me">Your name (for message sign-off)</label><input id="me">
+<label for="now">Clock "now" (leave empty to use the real current time)</label><input id="now" type="datetime-local">
+<p class="note">The 72-hour default is a common vendor-training rule of thumb, not a verified standard. Set what your clients and contracts actually allow.</p></div>
+<div class="card"><h2>Pipeline stats</h2><div class="stats" id="stats"></div><p class="note">Fees are salary × fee % that you enter. They are estimates, not invoices.</p></div>
+<div class="card" id="overdue"><h2>Needs a chase now</h2><div id="odList"></div></div>
+<div class="card"><h2>Requisitions</h2><div id="reqList"></div>
+<h2 style="margin-top:12px">Add requisition</h2><div class="row"><div><label for="rClient">Client</label><input id="rClient"></div><div><label for="rTitle">Role</label><input id="rTitle"></div><div><label for="rContact">Client contact</label><input id="rContact"></div><div><label for="rStatus">Status</label><select id="rStatus"><option>Open</option><option>On hold</option><option>Filled</option><option>Closed</option></select></div><div><label for="rSal">Salary (annual)</label><input id="rSal" type="number" min="0"></div><div><label for="rFee">Fee %</label><input id="rFee" type="number" min="0" max="100"></div></div><p><button id="addReq">Add requisition</button></p></div>
+<div class="card"><h2>Candidates</h2><div id="candList"></div>
+<h2 style="margin-top:12px">Add candidate</h2><div class="row"><div><label for="cName">Name</label><input id="cName"></div><div><label for="cReq">Requisition</label><select id="cReq"></select></div><div><label for="cStage">Stage</label><select id="cStage"></select></div><div><label for="cWait">Waiting since (client feedback)</label><input id="cWait" type="datetime-local"></div><div><label for="cUpd">You last updated candidate</label><input id="cUpd" type="datetime-local"></div><div><label for="cNotes">Notes</label><input id="cNotes"></div></div><p><button id="addCand">Add candidate</button></p></div>
+<div class="card noprint"><h2>Data</h2><button class="sec" id="csv">Export CSV</button> <button class="sec" id="prn">Print</button> <button class="sec" id="sample">Load sample data</button> <button class="del" id="clr">Clear all</button><p class="note">Sample data is made-up illustration only.</p></div>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+var STAGES = ['Sourced', 'Screened', 'Submitted', 'Interview', 'Offer', 'Placed', 'Closed'];
+var WAITING = { Submitted: 1, Interview: 1, Offer: 1 };
+function num(v, d) { var n = Number(v); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function parseDT(s) { // 'YYYY-MM-DDTHH:MM' (or with a space) -> minutes since epoch, same zone for every value; NaN if invalid
+  var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(String(s || '')); if (!m) return NaN;
+  var t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]); var d = new Date(t); if (d.getUTCMonth() !== +m[2] - 1 || +m[4] > 23 || +m[5] > 59) return NaN; return t / 60000;
+}
+function hoursSince(s, now) { var a = parseDT(s), b = parseDT(now); if (isNaN(a) || isNaN(b)) return null; return Math.max(0, (b - a) / 60); }
+function isWaiting(c) { return !!WAITING[c.stage]; }
+// feedback clock: candidate sits in a waiting stage and the client has not answered since 'waitingSince'
+function feedbackClock(c, now, limit) { if (!isWaiting(c)) return { waiting: false, overdue: false, hours: null }; var h = hoursSince(c.waitingSince, now); return { waiting: true, hours: h, overdue: h !== null && h > num(limit, 72) }; }
+// candidate-update clock: candidate in a waiting stage who has not heard from you since 'lastCandidateUpdate'
+function candidateClock(c, now, limit) { if (!isWaiting(c)) return { waiting: false, overdue: false, hours: null }; var h = hoursSince(c.lastCandidateUpdate, now); return { waiting: true, hours: h, overdue: h !== null && h > num(limit, 72) }; }
+function overdueLists(cands, reqs, now, limits) {
+  var rq = {}; reqs.forEach(function (r) { rq[r.id] = r; });
+  var fb = [], cu = [];
+  cands.forEach(function (c) { var r = rq[c.reqId]; if (!r || r.status === 'Filled' || r.status === 'Closed') return;
+    var f = feedbackClock(c, now, limits.client), u = candidateClock(c, now, limits.candidate);
+    if (f.overdue) fb.push({ cand: c, req: r, hours: f.hours }); if (u.overdue) cu.push({ cand: c, req: r, hours: u.hours }); });
+  var byH = function (a, b) { return b.hours - a.hours; }; fb.sort(byH); cu.sort(byH); return { feedback: fb, candidate: cu };
+}
+function expectedFee(r) { return Math.max(0, num(r.salary)) * Math.max(0, num(r.feePct)) / 100; }
+function pipelineStats(reqs, cands) {
+  var counts = {}; STAGES.forEach(function (s) { counts[s] = 0; }); var rq = {}; reqs.forEach(function (r) { rq[r.id] = r; });
+  var open = reqs.filter(function (r) { return r.status === 'Open'; }).length, offerReqs = {}, placedReqs = {};
+  cands.forEach(function (c) { if (!rq[c.reqId]) return; counts[c.stage] = (counts[c.stage] || 0) + 1; if (c.stage === 'Offer' && rq[c.reqId].status === 'Open') offerReqs[c.reqId] = 1; if (c.stage === 'Placed') placedReqs[c.reqId] = 1; });
+  var sum = function (o) { return Object.keys(o).reduce(function (t, k) { return t + expectedFee(rq[k]); }, 0); };
+  return { counts: counts, openReqs: open, offerFee: sum(offerReqs), placedFee: sum(placedReqs), offerReqCount: Object.keys(offerReqs).length, placedReqCount: Object.keys(placedReqs).length };
+}
+function fmtHours(h) { if (h === null) return 'n/a'; return h >= 48 ? Math.floor(h / 24) + ' days ' + Math.round(h - Math.floor(h / 24) * 24) + ' h' : Math.round(h) + ' h'; }
+function chaseClient(c, r, now, me) { var h = hoursSince(c.waitingSince, now), what = c.stage === 'Offer' ? 'the offer' : (c.stage === 'Interview' ? 'the interview' : 'the submittal');
+  return 'Hi ' + (r.contact || 'there') + ',\n\nI am following up on ' + (c.name || 'the candidate') + ' for the ' + (r.title || 'open') + ' role. I am waiting to hear back on ' + what + (c.waitingSince ? ' (since ' + String(c.waitingSince).replace('T', ' ') + (h !== null ? ', about ' + fmtHours(h) + ' ago' : '') + ')' : '') + '.\n\nCould you share your feedback or next steps today? Good candidates move quickly, and I would like to give ' + (c.name || 'them') + ' a clear update.\n\nThank you,\n' + (me || ''); }
+function chaseCandidate(c, r, now, me) { var h = hoursSince(c.lastCandidateUpdate, now);
+  return 'Hi ' + (c.name || 'there') + ',\n\nA quick update on the ' + (r.title || '') + ' role' + (r.client ? ' with ' + r.client : '') + ': I am still waiting on feedback from the client' + (h !== null ? ' and wanted to check in, since you have not heard from me for about ' + fmtHours(h) : '') + '. I will message you as soon as I have news, and no later than [DATE].\n\nPlease let me know if anything changes on your side.\n\nThanks,\n' + (me || ''); }
+function csvCell(v) { var s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function toCsv(reqs, cands) { var rq = {}; reqs.forEach(function (r) { rq[r.id] = r; }); var lines = [['Client', 'Role', 'Requisition status', 'Fee %', 'Candidate', 'Stage', 'Waiting since', 'Last candidate update', 'Notes'].join(',')];
+  cands.forEach(function (c) { var r = rq[c.reqId] || {}; lines.push([r.client, r.title, r.status, r.feePct, c.name, c.stage, c.waitingSince, c.lastCandidateUpdate, c.notes].map(csvCell).join(',')); }); return lines.join('\r\n'); }
+if (false && typeof module !== 'undefined') module.exports = { STAGES: STAGES, parseDT: parseDT, hoursSince: hoursSince, feedbackClock: feedbackClock, candidateClock: candidateClock, overdueLists: overdueLists, expectedFee: expectedFee, pipelineStats: pipelineStats, fmtHours: fmtHours, chaseClient: chaseClient, chaseCandidate: chaseCandidate, csvCell: csvCell, toCsv: toCsv };
+
+var KEY='deskpipe1',S={reqs:[],cands:[],limC:72,limK:72,me:'',now:''};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.reqs)S=o}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nowStr(){if(S.now)return S.now;var d=new Date();function p(n){return(n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function money(n){return Math.round(n).toLocaleString('en-US')}
+var shown={};
+function render(){
+ $('limC').value=S.limC;$('limK').value=S.limK;$('me').value=S.me;$('now').value=S.now;
+ var N=nowStr(),st=pipelineStats(S.reqs,S.cands);
+ $('stats').innerHTML='<div class="stat"><b>'+st.openReqs+'</b>open requisitions</div>'+['Submitted','Interview','Offer','Placed'].map(function(k){return'<div class="stat"><b>'+st.counts[k]+'</b>'+k+'</div>'}).join('')+'<div class="stat"><b>'+money(st.offerFee)+'</b>fee at offer stage (est.)</div><div class="stat"><b>'+money(st.placedFee)+'</b>fee placed (est.)</div>';
+ var L=overdueLists(S.cands,S.reqs,N,{client:S.limC,candidate:S.limK}),h='';
+ L.feedback.forEach(function(x){h+='<div class="item"><span class="badge bad">Client silent '+esc(fmtHours(x.hours))+'</span> <b>'+esc(x.cand.name)+'</b> · '+esc(x.cand.stage)+' · '+esc(x.req.client)+' / '+esc(x.req.title)+' <button class="sec" data-chase="c:'+x.cand.id+'">Draft chase to client</button></div>'});
+ L.candidate.forEach(function(x){h+='<div class="item"><span class="badge bad">Candidate not updated '+esc(fmtHours(x.hours))+'</span> <b>'+esc(x.cand.name)+'</b> · '+esc(x.cand.stage)+' · '+esc(x.req.client)+' <button class="sec" data-chase="k:'+x.cand.id+'">Draft update to candidate</button></div>'});
+ if(!h)h='<p class="mut" id="allClear">Nothing overdue. Every waiting candidate is inside your limits.</p>';
+ $('odList').innerHTML=h;
+ $('reqList').innerHTML=S.reqs.length?S.reqs.map(function(r){return'<div class="item"><b>'+esc(r.client)+'</b> · '+esc(r.title)+' <span class="badge">'+esc(r.status)+'</span><div class="mut">Fee '+esc(r.feePct)+'% of '+money(num(r.salary))+' = '+money(expectedFee(r))+' (est.)</div><button class="del" data-delreq="'+r.id+'">Delete</button></div>'}).join(''):'<p class="mut">No requisitions yet.</p>';
+ $('candList').innerHTML=S.cands.length?S.cands.map(function(c){var r=S.reqs.filter(function(x){return x.id===c.reqId})[0]||{},f=feedbackClock(c,N,S.limC);
+  var sel='<select data-stage="'+c.id+'">'+STAGES.map(function(s){return'<option'+(s===c.stage?' selected':'')+'>'+s+'</option>'}).join('')+'</select>';
+  return'<div class="item"><b>'+esc(c.name)+'</b> · '+esc(r.client)+' / '+esc(r.title)+' '+(f.waiting?'<span class="badge '+(f.overdue?'bad':'ok')+'">'+(f.hours===null?'no date':esc(fmtHours(f.hours)))+'</span>':'')+'<div class="row"><div>'+sel+'</div><div><button class="sec" data-got="'+c.id+'">Client replied (reset clock)</button></div></div><div class="mut">'+esc(c.notes||'')+'</div><button class="del" data-delc="'+c.id+'">Delete</button></div>'}).join(''):'<p class="mut">No candidates yet.</p>';
+ $('cReq').innerHTML=S.reqs.map(function(r){return'<option value="'+r.id+'">'+esc(r.client)+' / '+esc(r.title)+'</option>'}).join('');
+ $('cStage').innerHTML=STAGES.map(function(s){return'<option>'+s+'</option>'}).join('');
+ save();
+}
+function draft(code){var t=code.split(':'),c=S.cands.filter(function(x){return x.id===t[1]})[0];if(!c)return;var r=S.reqs.filter(function(x){return x.id===c.reqId})[0]||{};
+ var txt=t[0]==='c'?chaseClient(c,r,nowStr(),S.me):chaseCandidate(c,r,nowStr(),S.me);
+ var box=$('draftBox');if(!box){box=document.createElement('div');box.id='draftBox';box.className='card';$('overdue').after(box)}
+ box.innerHTML='<h2>Draft message (edit before sending; nothing is sent from here)</h2><textarea id="draftText" rows="10"></textarea><p><button id="copyDraft">Copy</button></p>';$('draftText').value=txt;$('copyDraft').onclick=function(){try{navigator.clipboard.writeText($('draftText').value)}catch(e){$('draftText').select()}}}
+document.addEventListener('click',function(e){var d=e.target.dataset||{};
+ if(d.chase)draft(d.chase);
+ if(d.delreq){S.reqs=S.reqs.filter(function(r){return r.id!==d.delreq});S.cands=S.cands.filter(function(c){return c.reqId!==d.delreq});render()}
+ if(d.delc){S.cands=S.cands.filter(function(c){return c.id!==d.delc});render()}
+ if(d.got){S.cands.forEach(function(c){if(c.id===d.got)c.waitingSince=nowStr()});render()}});
+document.addEventListener('change',function(e){var d=e.target.dataset||{};if(d.stage){S.cands.forEach(function(c){if(c.id===d.stage){c.stage=e.target.value;if(WAITINGSTAGE(c.stage)&&!c.waitingSince)c.waitingSince=nowStr()}});render()}});
+function WAITINGSTAGE(s){return s==='Submitted'||s==='Interview'||s==='Offer'}
+['limC','limK','me','now'].forEach(function(i){$(i).addEventListener('change',function(){S.limC=num($('limC').value,72)||72;S.limK=num($('limK').value,72)||72;S.me=$('me').value;S.now=$('now').value;render()})});
+$('addReq').onclick=function(){if(!$('rClient').value.trim()&&!$('rTitle').value.trim())return;S.reqs.push({id:uid(),client:$('rClient').value.trim(),title:$('rTitle').value.trim(),contact:$('rContact').value.trim(),status:$('rStatus').value,salary:$('rSal').value,feePct:$('rFee').value});['rClient','rTitle','rContact','rSal','rFee'].forEach(function(i){$(i).value=''});render()};
+$('addCand').onclick=function(){if(!$('cName').value.trim()||!$('cReq').value)return;S.cands.push({id:uid(),reqId:$('cReq').value,name:$('cName').value.trim(),stage:$('cStage').value,waitingSince:$('cWait').value,lastCandidateUpdate:$('cUpd').value,notes:$('cNotes').value});['cName','cWait','cUpd','cNotes'].forEach(function(i){$(i).value=''});render()};
+$('csv').onclick=function(){var b=new Blob([toCsv(S.reqs,S.cands)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='desk-pipeline.csv';a.click()};
+$('prn').onclick=function(){window.print()};
+$('clr').onclick=function(){if(confirm('Delete all requisitions and candidates?')){S.reqs=[];S.cands=[];render()}};
+$('sample').onclick=function(){S.now='2026-12-01T12:00';S.reqs=[{id:'s1',client:'Sample Client A',title:'Sample Engineer',contact:'Sam',status:'Open',salary:100000,feePct:20},{id:'s2',client:'Sample Client B',title:'Sample Analyst',contact:'Riley',status:'Open',salary:80000,feePct:18}];
+ S.cands=[{id:'k1',reqId:'s1',name:'Sample Candidate 1',stage:'Submitted',waitingSince:'2026-11-27T09:00',lastCandidateUpdate:'2026-11-29T10:00',notes:'sample'},{id:'k2',reqId:'s1',name:'Sample Candidate 2',stage:'Interview',waitingSince:'2026-11-30T15:00',lastCandidateUpdate:'2026-11-25T08:00',notes:'sample'},{id:'k3',reqId:'s2',name:'Sample Candidate 3',stage:'Offer',waitingSince:'2026-11-30T09:00',lastCandidateUpdate:'2026-11-30T09:00',notes:'sample'},{id:'k4',reqId:'s2',name:'Sample Candidate 4',stage:'Screened',waitingSince:'',lastCandidateUpdate:'',notes:'sample'}];render()};
+load();render();
+</script></body></html>
