@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effective Labor Rate Tracker</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#1d4ed8;--acc2:#dbeafe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:22px}.kpi small{color:var(--mut)}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.bar{background:#e5e7eb;border-radius:6px;height:10px;min-width:60px}.bar i{display:block;height:10px;border-radius:6px;background:var(--acc)}
+</style></head><body>
+<header class="top"><h1>Effective Labor Rate Tracker</h1><p>Your posted labor rate is not the rate you earn. Log each tech's day (labor sales, hours worked, hours billed) and the lost time, and see where the rate leaks. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs noprint" id="tabs"><button data-t="dash" class="on">Dashboard</button><button data-t="day">Daily entries</button><button data-t="lost">Lost time</button><button data-t="set">Setup</button><button data-t="help">How it works</button></div>
+
+<section id="t-dash">
+ <div class="card noprint"><div class="grid"><div><label>Period</label><select id="d_per"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="all">All entries</option><option value="custom">Custom dates</option></select></div><div class="cust hidden"><label>From</label><input type="date" id="d_from"></div><div class="cust hidden"><label>To</label><input type="date" id="d_to"></div></div><p class="note" id="sampleNote"></p><div class="row"><button class="btn sec" id="printRep">Print report</button><button class="btn sec" id="expcsv">Export entries CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div>
+ <div class="card printable"><h2 id="repTitle">Report</h2><div class="kpi" id="kpi"></div><p class="mut" id="leakTxt" style="margin-top:8px"></p></div>
+ <div class="card printable"><h2>By technician</h2><div class="tw"><table id="techTbl"></table></div></div>
+ <div class="card printable"><h2>By week</h2><div class="tw"><table id="weekTbl"></table></div></div>
+ <div class="card printable"><h2>Lost time by reason</h2><div class="tw"><table id="lostTbl"></table></div><p class="note">Lost-time value uses your posted rate: it is an estimate of what the hours could have earned, not money that was definitely lost.</p></div>
+</section>
+
+<section id="t-day" class="hidden">
+ <div class="card"><h2>Add a day for one technician</h2><div class="grid"><div><label>Date</label><input type="date" id="e_date"></div><div><label>Technician</label><select id="e_tech"></select></div><div><label>Labor sales ($)</label><input type="number" min="0" step="0.01" id="e_sales"></div><div><label>Hours worked (clocked on jobs)</label><input type="number" min="0" step="0.1" id="e_worked"></div><div><label>Hours billed / sold</label><input type="number" min="0" step="0.1" id="e_billed"></div><div><label>Hours available (optional)</label><input type="number" min="0" step="0.1" id="e_avail" placeholder="uses the tech's default"></div></div><div class="row"><button class="btn" id="addE">Add entry</button><span class="mut" id="e_msg"></span></div></div>
+ <div class="card"><h2>Entries</h2><div class="tw"><table id="entTbl"></table></div></div>
+</section>
+
+<section id="t-lost" class="hidden">
+ <div class="card"><h2>Log lost time</h2><div class="grid"><div><label>Date</label><input type="date" id="l_date"></div><div><label>Technician</label><select id="l_tech"></select></div><div><label>Hours lost</label><input type="number" min="0" step="0.1" id="l_hours"></div><div><label>Reason</label><select id="l_reason"></select></div><div><label>Note (optional)</label><input id="l_note"></div></div><div class="row"><button class="btn" id="addL">Add</button><span class="mut" id="l_msg"></span></div></div>
+ <div class="card"><h2>Lost-time log</h2><div class="tw"><table id="lostLog"></table></div></div>
+</section>
+
+<section id="t-set" class="hidden">
+ <div class="card"><h2>Shop numbers</h2><div class="grid"><div><label>Posted labor rate ($ per hour)</label><input type="number" min="0" step="0.01" id="s_rate"></div><div><label>Default hours available per tech per day</label><input type="number" min="0" step="0.1" id="s_hours"></div></div></div>
+ <div class="card"><h2>Technicians</h2><div class="grid"><div><label>Name</label><input id="t_name"></div><div><label>Hours available per day (optional)</label><input type="number" min="0" step="0.1" id="t_hours"></div></div><div class="row"><button class="btn" id="addT">Add technician</button><button class="btn sec" id="clearSample">Remove sample data</button></div><div class="tw"><table id="techSet"></table></div></div>
+ <div class="card"><h2>Lost-time reasons</h2><p class="mut">Edit the list to match your shop. Deleting a reason keeps the entries that used it.</p><div class="row"><input id="r_new" placeholder="New reason" style="max-width:260px"><button class="btn" id="addR">Add reason</button></div><div id="reasonList"></div></div>
+</section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How the tracker works</h2>
+<p><b>Daily entry</b> (one line per technician per day): labor sales in dollars, hours worked (clocked on repair orders), hours billed or sold (the book / flat-rate hours you charged), and optionally hours available (otherwise the technician's default).</p>
+<p><b>Definitions used</b> (common shop terms: check them against how your own shop system defines them):<br>
+Effective labor rate = labor sales / hours worked.<br>
+Efficiency = hours billed / hours worked.<br>
+Productivity = hours worked / hours available.<br>
+Realized rate per billed hour = labor sales / hours billed (compare it to your posted rate to see discounts and unbilled time).<br>
+Rate leak per worked hour = posted rate - effective rate. Revenue gap = posted rate x hours worked - labor sales.</p>
+<p><b>Lost time</b>: log hours with a reason (authorization wait, parts wait, comeback, other) to see which causes cost the most. Lost hours are priced at your posted rate as an estimate.</p>
+<p><b>Honest notes.</b> The tool only knows what you enter. Hours lost to a reason are not subtracted from anything else automatically: they are a separate log so you can compare. Sample data is fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function pd(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function iso(d){return d.toISOString().slice(0,10);}
+function addDays(s,n){var d=pd(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);}
+function weekStart(s){var d=pd(s),w=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-w);return iso(d);}
+function techOf(D,id){return (D.techs||[]).filter(function(t){return t.id===id;})[0];}
+function availOf(D,e){if(e.avail!==''&&e.avail!=null&&isFinite(parseFloat(e.avail)))return num(e.avail);var t=techOf(D,e.tech);if(t&&t.hours!==''&&t.hours!=null&&isFinite(parseFloat(t.hours)))return num(t.hours);return num(D.S.hours);}
+function inRange(d,from,to){return (!from||d>=from)&&(!to||d<=to);}
+function ratios(a){return {sales:r2(a.sales),worked:r2(a.worked*100)/100,billed:r2(a.billed*100)/100,avail:r2(a.avail*100)/100,eff:a.worked>0?a.sales/a.worked:null,efficiency:a.worked>0?a.billed/a.worked:null,productivity:a.avail>0?a.worked/a.avail:null,realized:a.billed>0?a.sales/a.billed:null};}
+function agg(D,list){var a={sales:0,worked:0,billed:0,avail:0};list.forEach(function(e){a.sales+=num(e.sales);a.worked+=num(e.worked);a.billed+=num(e.billed);a.avail+=availOf(D,e);});return ratios(a);}
+function pick(D,from,to){return (D.entries||[]).filter(function(e){return inRange(e.date,from,to);});}
+function summary(D,from,to){var S=agg(D,pick(D,from,to)),post=num(D.S.rate);S.posted=post;S.leakPerHour=(S.eff!==null&&post>0)?post-S.eff:null;S.gap=post>0?r2(post*S.worked-S.sales):null;S.days=Object.keys(pick(D,from,to).reduce(function(m,e){m[e.date]=1;return m;},{})).length;return S;}
+function byTech(D,from,to){var m={};pick(D,from,to).forEach(function(e){(m[e.tech]=m[e.tech]||[]).push(e);});return Object.keys(m).map(function(id){var t=techOf(D,id),S=agg(D,m[id]);S.id=id;S.name=t?t.name:'(removed technician)';S.days=Object.keys(m[id].reduce(function(x,e){x[e.date]=1;return x;},{})).length;return S;}).sort(function(a,b){return a.name<b.name?-1:1;});}
+function byWeek(D,from,to){var m={};pick(D,from,to).forEach(function(e){var w=weekStart(e.date);(m[w]=m[w]||[]).push(e);});return Object.keys(m).sort().map(function(w){var S=agg(D,m[w]);S.week=w;return S;});}
+function lostBy(D,from,to){var m={},tot=0;(D.lost||[]).forEach(function(l){if(!inRange(l.date,from,to))return;m[l.reason]=(m[l.reason]||0)+num(l.hours);tot+=num(l.hours);});var post=num(D.S.rate);var rows=Object.keys(m).map(function(k){return {reason:k,hours:r2(m[k]*100)/100,value:r2(m[k]*post),share:tot>0?m[k]/tot:null};}).sort(function(a,b){return b.hours-a.hours||(a.reason<b.reason?-1:1);});return {rows:rows,hours:r2(tot*100)/100,value:r2(tot*post)};}
+function entriesCSV(D){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['date','technician','labor_sales','hours_worked','hours_billed','hours_available','effective_rate','efficiency','productivity']];(D.entries||[]).slice().sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);}).forEach(function(e){var t=techOf(D,e.tech),S=agg(D,[e]);rows.push([e.date,t?t.name:'',num(e.sales),num(e.worked),num(e.billed),availOf(D,e),S.eff===null?'':r2(S.eff),S.efficiency===null?'':Math.round(S.efficiency*1000)/10+'%',S.productivity===null?'':Math.round(S.productivity*1000)/10+'%']);});rows.push([]);rows.push(['lost_time_date','technician','hours','reason','note']);(D.lost||[]).forEach(function(l){var t=techOf(D,l.tech);rows.push([l.date,t?t.name:'',num(l.hours),l.reason,l.note]);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='effectivelaborrate.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();
+var REASONS=['Waiting for customer authorization','Waiting for parts','Comeback / rework','Equipment or tool problem','Other'];
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function sample(){var t1='ta',t2='tb',E=function(off,t,sales,worked,billed){return {id:uid(),sample:1,date:addDays(TODAY,off),tech:t,sales:sales,worked:worked,billed:billed,avail:''};};
+ var L=function(off,t,h,r,n){return {id:uid(),sample:1,date:addDays(TODAY,off),tech:t,hours:h,reason:r,note:n};};
+ return {S:{rate:150,hours:8,reasons:REASONS.slice()},techs:[{id:t1,name:'Alex (sample)',hours:'',sample:1},{id:t2,name:'Jordan (sample)',hours:'',sample:1}],
+  entries:[E(-4,t1,900,7.5,9),E(-3,t1,810,8,8),E(-2,t1,660,7,6.5),E(-1,t1,975,8,9.5),E(0,t1,720,6.5,7),E(-4,t2,540,8,5),E(-3,t2,600,8,5.5),E(-2,t2,420,6,4),E(-1,t2,690,8,6),E(0,t2,510,7,4.5)],
+  lost:[L(-4,t2,0.5,REASONS[1],'Brake pads late'),L(-2,t2,1.5,REASONS[0],'Waited on estimate approval'),L(-2,t1,1,REASONS[1],''),L(0,t2,1,REASONS[2],'Redo alignment')]};}
+var D=ld()||sample();if(!D.S)D.S={rate:0,hours:8,reasons:REASONS.slice()};if(!D.S.reasons)D.S.reasons=REASONS.slice();['entries','lost','techs'].forEach(function(k){if(!D[k])D[k]=[];});
+function money(v){return v===null||v===undefined?'-':'$'+r2(v).toFixed(2);}
+function pct(v){return v===null||v===undefined?'-':(Math.round(v*1000)/10).toFixed(1)+'%';}
+function hrs(v){return (Math.round(v*100)/100).toString();}
+function range(){var p=$('d_per').value;if(p==='all')return ['',''];if(p==='custom')return [$('d_from').value,$('d_to').value];if(p==='month')return [TODAY.slice(0,8)+'01',TODAY];return [addDays(TODAY,-(+p-1)),TODAY];}
+function techOpts(sel){var c=sel.value;sel.innerHTML=D.techs.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>';}).join('');if(c&&D.techs.some(function(t){return t.id===c;}))sel.value=c;}
+function renderDash(){var r=range(),S=summary(D,r[0],r[1]),from=r[0],to=r[1];Array.prototype.forEach.call(document.querySelectorAll('.cust'),function(e){e.classList.toggle('hidden',$('d_per').value!=='custom');});
+ $('sampleNote').textContent=(D.entries.some(function(e){return e.sample;})||D.techs.some(function(t){return t.sample;}))?'Fictional sample data is loaded so you can see how it works. Remove it on the Setup tab.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ $('repTitle').textContent='Report: '+(from||'all entries')+(from||to?' to '+(to||'latest'):'')+' ('+S.days+' day'+(S.days===1?'':'s')+' with entries)';
+ $('kpi').innerHTML='<div><small>Posted labor rate</small><b>'+money(S.posted||null)+'</b></div><div><small>Effective labor rate</small><b>'+money(S.eff)+'</b></div><div><small>Rate leak per worked hour</small><b>'+money(S.leakPerHour)+'</b></div><div><small>Revenue gap vs posted rate</small><b>'+money(S.gap)+'</b></div><div><small>Efficiency (billed / worked)</small><b>'+pct(S.efficiency)+'</b></div><div><small>Productivity (worked / available)</small><b>'+pct(S.productivity)+'</b></div><div><small>Realized rate per billed hour</small><b>'+money(S.realized)+'</b></div><div><small>Labor sales</small><b>'+money(S.sales)+'</b></div>';
+ $('leakTxt').textContent=S.worked>0?'Hours worked '+hrs(S.worked)+', hours billed '+hrs(S.billed)+', hours available '+hrs(S.avail)+', labor sales '+money(S.sales)+'.':'No entries in this period.';
+ var T=byTech(D,from,to);$('techTbl').innerHTML='<tr><th>Technician</th><th class="num">Days</th><th class="num">Sales</th><th class="num">Worked</th><th class="num">Billed</th><th class="num">Effective rate</th><th class="num">Efficiency</th><th class="num">Productivity</th></tr>'+(T.length?T.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td class="num">'+x.days+'</td><td class="num">'+money(x.sales)+'</td><td class="num">'+hrs(x.worked)+'</td><td class="num">'+hrs(x.billed)+'</td><td class="num"><b>'+money(x.eff)+'</b></td><td class="num">'+pct(x.efficiency)+'</td><td class="num">'+pct(x.productivity)+'</td></tr>';}).join(''):'<tr><td colspan="8" class="mut">No entries in this period.</td></tr>');
+ var W=byWeek(D,from,to);$('weekTbl').innerHTML='<tr><th>Week starting (Mon)</th><th class="num">Sales</th><th class="num">Worked</th><th class="num">Billed</th><th class="num">Effective rate</th><th class="num">Efficiency</th><th>Effective vs posted</th></tr>'+(W.length?W.map(function(x){var w=D.S.rate>0&&x.eff!==null?Math.max(0,Math.min(100,x.eff/D.S.rate*100)):0;return '<tr><td>'+x.week+'</td><td class="num">'+money(x.sales)+'</td><td class="num">'+hrs(x.worked)+'</td><td class="num">'+hrs(x.billed)+'</td><td class="num"><b>'+money(x.eff)+'</b></td><td class="num">'+pct(x.efficiency)+'</td><td><div class="bar"><i style="width:'+w+'%"></i></div></td></tr>';}).join(''):'<tr><td colspan="7" class="mut">No entries in this period.</td></tr>');
+ var L=lostBy(D,from,to);$('lostTbl').innerHTML='<tr><th>Reason</th><th class="num">Hours</th><th class="num">Share</th><th class="num">At posted rate</th></tr>'+(L.rows.length?L.rows.map(function(x){return '<tr><td>'+esc(x.reason)+'</td><td class="num">'+hrs(x.hours)+'</td><td class="num">'+pct(x.share)+'</td><td class="num">'+money(x.value)+'</td></tr>';}).join('')+'<tr><td><b>Total</b></td><td class="num"><b>'+hrs(L.hours)+'</b></td><td></td><td class="num"><b>'+money(L.value)+'</b></td></tr>':'<tr><td colspan="4" class="mut">No lost time logged in this period.</td></tr>');}
+function entRow(e){return '<tr id="er_'+e.id+'"><td><input type="date" data-e="'+e.id+'" data-f="date" value="'+esc(e.date)+'"></td><td><select data-e="'+e.id+'" data-f="tech">'+D.techs.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===e.tech?' selected':'')+'>'+esc(t.name)+'</option>';}).join('')+'</select></td><td><input type="number" step="0.01" data-e="'+e.id+'" data-f="sales" value="'+esc(e.sales)+'"></td><td><input type="number" step="0.1" data-e="'+e.id+'" data-f="worked" value="'+esc(e.worked)+'"></td><td><input type="number" step="0.1" data-e="'+e.id+'" data-f="billed" value="'+esc(e.billed)+'"></td><td><input type="number" step="0.1" data-e="'+e.id+'" data-f="avail" value="'+esc(e.avail)+'" placeholder="default"></td><td class="num" id="ec_'+e.id+'"></td><td><button class="btn del" data-de="'+e.id+'">x</button></td></tr>';}
+function updEC(e){var el=$('ec_'+e.id);if(!el)return;var S=agg(D,[e]);el.textContent=money(S.eff)+' / '+pct(S.efficiency);}
+function renderEnt(){var list=D.entries.slice().sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0);});$('entTbl').innerHTML='<tr><th>Date</th><th>Technician</th><th>Sales $</th><th>Worked h</th><th>Billed h</th><th>Available h</th><th>Eff. rate / efficiency</th><th></th></tr>'+(list.length?list.map(entRow).join(''):'<tr><td colspan="8" class="mut">No entries yet.</td></tr>');list.forEach(updEC);}
+function renderLost(){var list=D.lost.slice().sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0);});$('lostLog').innerHTML='<tr><th>Date</th><th>Technician</th><th class="num">Hours</th><th>Reason</th><th>Note</th><th></th></tr>'+(list.length?list.map(function(l){var t=techOf(D,l.tech);return '<tr><td>'+esc(l.date)+'</td><td>'+esc(t?t.name:'')+'</td><td class="num">'+esc(l.hours)+'</td><td>'+esc(l.reason)+'</td><td>'+esc(l.note)+'</td><td><button class="btn del" data-dl="'+l.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="6" class="mut">Nothing logged yet.</td></tr>');}
+function renderSet(){if(document.activeElement!==$('s_rate'))$('s_rate').value=D.S.rate;if(document.activeElement!==$('s_hours'))$('s_hours').value=D.S.hours;
+ $('techSet').innerHTML='<tr><th>Name</th><th>Hours available per day</th><th></th></tr>'+(D.techs.length?D.techs.map(function(t){return '<tr><td><input data-t="'+t.id+'" data-f="name" value="'+esc(t.name)+'"></td><td><input type="number" step="0.1" data-t="'+t.id+'" data-f="hours" value="'+esc(t.hours)+'" placeholder="default"></td><td><button class="btn del" data-dt="'+t.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="3" class="mut">Add your technicians.</td></tr>');
+ $('reasonList').innerHTML=D.S.reasons.map(function(r,i){return '<div class="row"><span>'+esc(r)+'</span><button class="btn del" data-dr="'+i+'">x</button></div>';}).join('');}
+function render(){['e_tech','l_tech'].forEach(function(i){techOpts($(i));});var rs=$('l_reason'),c=rs.value;rs.innerHTML=D.S.reasons.map(function(r){return '<option>'+esc(r)+'</option>';}).join('');if(c&&D.S.reasons.indexOf(c)>=0)rs.value=c;renderDash();renderEnt();renderLost();renderSet();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.e){var en=D.entries.filter(function(x){return x.id===d.e;})[0];en[d.f]=t.value;sv();updEC(en);renderDash();return;}
+ if(d.t){var te=techOf(D,d.t);te[d.f]=t.value;sv();renderDash();return;}
+ if(t.id==='s_rate'){D.S.rate=num(t.value);sv();renderDash();return;}if(t.id==='s_hours'){D.S.hours=num(t.value);sv();renderDash();return;}
+ if(t.id==='d_from'||t.id==='d_to')renderDash();});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='d_per')renderDash();if(t.dataset.e&&t.dataset.f==='tech'){renderEnt();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['dash','day','lost','set','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});render();return;}
+ if(d.de){D.entries=D.entries.filter(function(x){return x.id!==d.de;});sv();renderEnt();renderDash();return;}
+ if(d.dl){D.lost=D.lost.filter(function(x){return x.id!==d.dl;});sv();renderLost();renderDash();return;}
+ if(d.dt){if(confirm('Remove this technician? Their entries stay but show without a name.')){D.techs=D.techs.filter(function(x){return x.id!==d.dt;});sv();render();}return;}
+ if(d.dr){D.S.reasons.splice(+d.dr,1);sv();render();return;}
+ if(t.id==='addR'){var v=$('r_new').value.trim();if(v&&D.S.reasons.indexOf(v)<0){D.S.reasons.push(v);$('r_new').value='';sv();render();}return;}
+ if(t.id==='addT'){var n=$('t_name').value.trim();if(!n)return;D.techs.push({id:uid(),name:n,hours:$('t_hours').value});$('t_name').value='';$('t_hours').value='';sv();render();return;}
+ if(t.id==='addE'){if(!D.techs.length){$('e_msg').textContent='Add a technician on the Setup tab first.';return;}if($('e_worked').value===''&&$('e_sales').value===''){$('e_msg').textContent='Enter at least the sales and hours worked.';return;}D.entries.push({id:uid(),date:$('e_date').value||TODAY,tech:$('e_tech').value,sales:$('e_sales').value,worked:$('e_worked').value,billed:$('e_billed').value,avail:$('e_avail').value});['e_sales','e_worked','e_billed','e_avail'].forEach(function(i){$(i).value='';});$('e_msg').textContent='';sv();renderEnt();renderDash();return;}
+ if(t.id==='addL'){if(!D.techs.length||num($('l_hours').value)<=0){$('l_msg').textContent='Choose a technician and enter hours above 0.';return;}D.lost.push({id:uid(),date:$('l_date').value||TODAY,tech:$('l_tech').value,hours:$('l_hours').value,reason:$('l_reason').value,note:$('l_note').value});['l_hours','l_note'].forEach(function(i){$(i).value='';});$('l_msg').textContent='';sv();renderLost();renderDash();return;}
+ if(t.id==='clearSample'){D.entries=D.entries.filter(function(x){return !x.sample;});D.lost=D.lost.filter(function(x){return !x.sample;});D.techs=D.techs.filter(function(x){return !x.sample;});sv();render();return;}
+ if(t.id==='printRep'){window.print();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?entriesCSV(D):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'labor-rate-entries.csv':'labor-rate-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.entries&&x.techs&&x.S){D=x;if(!D.lost)D.lost=[];if(!D.S.reasons)D.S.reasons=REASONS.slice();sv();render();}else alert('This file is not a backup from this tool.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+$('e_date').value=TODAY;$('l_date').value=TODAY;render();
+</script></body></html>
