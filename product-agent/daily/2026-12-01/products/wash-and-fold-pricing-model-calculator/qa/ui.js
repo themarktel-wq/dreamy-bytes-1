@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const errs = []; const res = {};
+  const p = await b.newPage({ viewport: { width: 390, height: 800 } });
+  p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.goto('file://' + process.cwd() + '/index.html');
+  res.res = (await p.locator('#res tr').allInnerTexts()).map(s => s.replace(/\s+/g, ' ')); res.best = await p.locator('#res tr.best td:first-child').innerText();
+  res.pt = (await p.locator('#pt tr').allInnerTexts()).map(s => s.replace(/\s+/g, ' ')); res.overflow = await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  res.foot = (await p.locator('#foot').innerText()).slice(0, 110);
+  await p.fill('[data-p="perLb.rate"]', '1.5'); res.cheapLb = (await p.locator('#res tr').first().innerText()).replace(/\s+/g, ' ');
+  await p.fill('[data-c="lbsPerMachineHour"]', '0'); res.noCap = (await p.locator('#res tr').first().innerText()).replace(/\s+/g, ' ');
+  await p.fill('input[data-i="3"][data-f="name"]', 'Extra'); await p.fill('input[data-i="3"][data-f="perWeek"]', '5'); await p.fill('input[data-i="3"][data-f="lbs"]', '12'); res.rowsAfterAdd = await p.locator('#pt tr').count();
+  await p.fill('[data-c="wage"]', ''); res.blank = (await p.locator('#res').innerText()).includes('NaN');
+  await p.fill('[data-c="wage"]', '18'); await p.fill('#company', 'Test Laundry'); await p.selectOption('#sheetModel', 'perBag'); res.sheet = (await p.locator('#sheet').innerText()).replace(/\s+/g, ' ');
+  await p.emulateMedia({ media: 'print' }); res.printSheet = await p.locator('#sheet').isVisible(); res.printHidesCosts = !(await p.locator('#res').isVisible()); res.sheetHasCostWords = /profit|margin|cost/i.test(await p.locator('#sheet').innerText()); await p.emulateMedia({ media: 'screen' });
+  await p.reload(); res.persist = await p.inputValue('#company');
+  await p.screenshot({ path: 'shot-phone.png' });
+  const d = await b.newPage({ viewport: { width: 1200, height: 1000 } }); await d.goto('file://' + process.cwd() + '/index.html'); await d.locator('section.card').nth(3).screenshot({ path: 'shot-res.png' });
+  console.log(JSON.stringify(res, null, 1), 'ERRORS', JSON.stringify(errs)); await b.close();
+})();

@@ -1,0 +1,18 @@
+{
+ "stage": "build3",
+ "date": "2026-12-01",
+ "products": {
+  "d20261201-06": {
+   "slug": "wash-and-fold-pricing-model-calculator",
+   "name": "Wash-and-Fold Pricing Model Calculator",
+   "status": "built",
+   "qa": "pass (34 unit assertions, Chromium only)",
+   "price_usd": 25,
+   "files": [
+    "index.html",
+    "README.md",
+    "cover.png"
+   ]
+  }
+ }
+}

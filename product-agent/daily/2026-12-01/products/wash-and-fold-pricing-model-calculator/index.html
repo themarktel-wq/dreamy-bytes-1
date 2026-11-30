@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wash-and-Fold Pricing Model Calculator</title>
+<style>
+:root{--bg:#f1f6f8;--card:#fff;--ink:#222a33;--mut:#6b7280;--acc:#1f6f8b;--line:#dce6ea;--red:#b42318;--grn:#1f8a4c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--acc);color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+main{max-width:1100px;margin:0 auto;padding:10px 12px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:12px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.row>label{flex:1 1 135px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+input,select,button{font:inherit}input,select{border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:#fff;color:var(--ink);width:100%}button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}button.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:700px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:right;font-size:13px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;color:var(--mut)}th:first-child,td:first-child{text-align:left}td input{padding:5px 6px;font-size:13px;text-align:right}td:first-child input{text-align:left}
+tr.best td{background:#e8f3f7}tr.best td:first-child:after{content:" (highest weekly profit)";font-size:11px;color:var(--grn)}.neg{color:var(--red)}
+.note{font-size:12px;color:var(--mut)}.banner{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:8px 10px;font-size:13px;margin:10px 0}
+.sheet{display:none}.sheet table{min-width:0}.sheet h2{font-size:20px}
+@media(max-width:640px){.row>label{flex:1 1 45%}}@media print{body{background:#fff}header,main>*:not(.sheet){display:none!important}.sheet{display:block}main{padding:0}}
+</style></head><body>
+<header><h1>Wash-and-Fold Pricing Model Calculator</h1><p>Per pound, per bag or per item? See the profit per order and per machine hour of each model on your own order mix and costs. Runs in your browser; nothing is sent anywhere.</p></header>
+<main>
+<div class="banner">The starting numbers are <b>examples</b>. Reference prices at the bottom are indicative figures from public web pages and are not used in any calculation. Use your own prices, costs and order mix.</div>
+<section class="card"><h2>1. Your typical orders</h2><div class="tw"><table><thead><tr><th>Order type</th><th>Orders per week</th><th>Pounds</th><th>Bags</th><th>Garments (not bulky)</th><th>Bulky items</th><th>Delivered %</th></tr></thead><tbody id="orders"></tbody></table></div><div class="row" style="margin-top:6px"><button class="sec" id="addOrder">+ Add order type</button></div></section>
+<section class="card"><h2>2. Your prices under each model</h2>
+<div class="row"><label>Per pound: price per lb<input data-p="perLb.rate" type="number" min="0" step="0.05"></label><label>minimum order<input data-p="perLb.minOrder" type="number" min="0" step="1"></label><label>delivery fee<input data-p="perLb.deliveryFee" type="number" min="0" step="0.5"></label><label>bulky item fee<input data-p="perLb.bulkyFee" type="number" min="0" step="0.5"></label></div>
+<div class="row" style="margin-top:8px"><label>Per bag: price per bag<input data-p="perBag.bagPrice" type="number" min="0" step="1"></label><label>bag holds (lb)<input data-p="perBag.bagLimit" type="number" min="0" step="1"></label><label>overweight per lb<input data-p="perBag.overPerLb" type="number" min="0" step="0.05"></label><label>minimum order<input data-p="perBag.minOrder" type="number" min="0" step="1"></label><label>delivery fee<input data-p="perBag.deliveryFee" type="number" min="0" step="0.5"></label><label>bulky item fee<input data-p="perBag.bulkyFee" type="number" min="0" step="0.5"></label></div>
+<div class="row" style="margin-top:8px"><label>Per item: price per garment<input data-p="perItem.itemPrice" type="number" min="0" step="0.25"></label><label>minimum order<input data-p="perItem.minOrder" type="number" min="0" step="1"></label><label>delivery fee<input data-p="perItem.deliveryFee" type="number" min="0" step="0.5"></label><label>bulky item fee<input data-p="perItem.bulkyFee" type="number" min="0" step="0.5"></label></div>
+<p class="note">Revenue per order = the larger of the base price and the minimum order, plus bulky fees, plus the delivery fee for the share of orders delivered.</p></section>
+<section class="card"><h2>3. Your costs</h2><div class="row"><label>Labor cost per hour<input data-c="wage" type="number" min="0" step="0.5"></label><label>Labor minutes per pound<input data-c="minPerLb" type="number" min="0" step="0.25"></label><label>Labor minutes per order (tag, sort, bag)<input data-c="minPerOrder" type="number" min="0" step="1"></label><label>Utilities and detergent per pound<input data-c="utilPerLb" type="number" min="0" step="0.05"></label></div>
+<div class="row" style="margin-top:8px"><label>Supplies per order<input data-c="suppliesPerOrder" type="number" min="0" step="0.25"></label><label>Extra cost per bulky item<input data-c="bulkyCost" type="number" min="0" step="0.5"></label><label>Delivery cost per delivered order<input data-c="deliveryCost" type="number" min="0" step="0.5"></label><label>Card fee %<input data-c="feePct" type="number" min="0" step="0.1"></label><label>Pounds one machine-hour handles<input data-c="lbsPerMachineHour" type="number" min="0" step="1"></label></div></section>
+<section class="card"><h2>4. Result by model (per week)</h2><div class="tw"><table><thead><tr><th>Model</th><th>Revenue</th><th>Cost</th><th>Profit</th><th>Margin</th><th>Profit per order</th><th>Profit per machine hour</th></tr></thead><tbody id="res"></tbody></table></div>
+<h3>Profit per order, by order type</h3><div class="tw"><table><thead id="ptHead"></thead><tbody id="pt"></tbody></table></div><p class="note" id="foot"></p></section>
+<section class="card"><h2>5. Price sheet</h2><div class="row"><label>Company name<input id="company" type="text"></label><label>Model to print<select id="sheetModel"><option value="perLb">Per pound</option><option value="perBag">Per bag</option><option value="perItem">Per item</option></select></label><button id="print">Print price sheet</button></div></section>
+<section class="card"><h2>Reference prices (indicative only)</h2><p class="note">Examples seen on public web pages: wash-and-fold per pound roughly $1.90 to $2.65 in one set of examples; one national service moved to per-bag pricing; dry-cleaned suits roughly $10 to $20 in one guide; a pickup and delivery fee of $14.95 on one site. Prices differ by market and change often. They are not used in any calculation.</p></section>
+<section class="card sheet" id="sheet"></section>
+</main>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+function num(v, d) { var n = Number(v); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function pos(v) { return Math.max(0, num(v)); }
+// order: {name, perWeek, lbs, bags, garments, bulky, deliveredPct}
+// prices: {perLb:{rate,minOrder,deliveryFee,bulkyFee}, perBag:{bagPrice,bagLimit,overPerLb,minOrder,deliveryFee,bulkyFee}, perItem:{itemPrice,minOrder,deliveryFee,bulkyFee}}
+function revenue(model, o, p) {
+  var lbs = pos(o.lbs), base, q = p[model] || {};
+  if (model === 'perLb') base = lbs * pos(q.rate);
+  else if (model === 'perBag') base = pos(o.bags) * pos(q.bagPrice) + Math.max(0, lbs - pos(o.bags) * pos(q.bagLimit)) * pos(q.overPerLb);
+  else base = pos(o.garments) * pos(q.itemPrice);
+  base = Math.max(pos(q.minOrder), base);
+  var del = Math.min(100, pos(o.deliveredPct)) / 100;
+  return base + pos(o.bulky) * pos(q.bulkyFee) + del * pos(q.deliveryFee);
+}
+// costs: {wage, minPerLb, minPerOrder, utilPerLb, suppliesPerOrder, bulkyCost, deliveryCost, feePct, lbsPerMachineHour}
+function orderCost(o, rev, c) {
+  var lbs = pos(o.lbs), del = Math.min(100, pos(o.deliveredPct)) / 100;
+  var labor = (pos(c.minPerLb) * lbs + pos(c.minPerOrder)) / 60 * pos(c.wage);
+  return { labor: labor, util: pos(c.utilPerLb) * lbs, supplies: pos(c.suppliesPerOrder), bulky: pos(o.bulky) * pos(c.bulkyCost), delivery: del * pos(c.deliveryCost), fees: pos(c.feePct) / 100 * rev };
+}
+function totalCost(parts) { return parts.labor + parts.util + parts.supplies + parts.bulky + parts.delivery + parts.fees; }
+function machineHours(o, c) { var cap = pos(c.lbsPerMachineHour); return cap > 0 ? pos(o.lbs) / cap : 0; }
+var MODELS = [['perLb', 'Per pound'], ['perBag', 'Per bag'], ['perItem', 'Per item']];
+function analyze(orders, p, c) {
+  var out = MODELS.map(function (m) {
+    var rows = orders.map(function (o) { var rev = revenue(m[0], o, p), cost = totalCost(orderCost(o, rev, c)), n = pos(o.perWeek); return { name: o.name, perWeek: n, revenue: rev, cost: cost, profit: rev - cost, margin: rev > 0 ? (rev - cost) / rev : null, machineHours: machineHours(o, c) }; });
+    var orders_ = rows.reduce(function (t, r) { return t + r.perWeek; }, 0), rev = rows.reduce(function (t, r) { return t + r.revenue * r.perWeek; }, 0), cost = rows.reduce(function (t, r) { return t + r.cost * r.perWeek; }, 0), mh = rows.reduce(function (t, r) { return t + r.machineHours * r.perWeek; }, 0);
+    return { key: m[0], label: m[1], rows: rows, weekly: { orders: orders_, revenue: rev, cost: cost, profit: rev - cost, margin: rev > 0 ? (rev - cost) / rev : null, profitPerOrder: orders_ > 0 ? (rev - cost) / orders_ : null, profitPerMachineHour: mh > 0 ? (rev - cost) / mh : null, machineHours: mh } };
+  });
+  var best = null; out.forEach(function (m) { if (m.weekly.orders > 0 && (best === null || m.weekly.profit > best.weekly.profit + 1e-9)) best = m; });
+  return { models: out, best: best ? best.key : null };
+}
+if (false && typeof module !== 'undefined') module.exports = { num: num, revenue: revenue, orderCost: orderCost, totalCost: totalCost, machineHours: machineHours, analyze: analyze };
+
+(function(){
+var KEY='wfp.v1',$=function(i){return document.getElementById(i)},S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||!S.orders)S={orders:[{name:'Small bag',perWeek:20,lbs:10,bags:1,garments:14,bulky:0,deliveredPct:40},{name:'Standard',perWeek:30,lbs:18,bags:1,garments:25,bulky:1,deliveredPct:50},{name:'Large family',perWeek:10,lbs:35,bags:2,garments:48,bulky:1,deliveredPct:80},{name:'',perWeek:'',lbs:'',bags:'',garments:'',bulky:'',deliveredPct:''}],
+ p:{perLb:{rate:2.25,minOrder:25,deliveryFee:6,bulkyFee:10},perBag:{bagPrice:32,bagLimit:20,overPerLb:1.5,minOrder:25,deliveryFee:6,bulkyFee:10},perItem:{itemPrice:1.5,minOrder:25,deliveryFee:6,bulkyFee:10}},
+ c:{wage:18,minPerLb:2,minPerOrder:6,utilPerLb:0.3,suppliesPerOrder:0.75,bulkyCost:2,deliveryCost:6,feePct:3,lbsPerMachineHour:25},company:'',sheetModel:'perLb'}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function m(x){return x===null||x===undefined?'n/a':(x<0?'-':'')+Math.abs(x).toFixed(2)}function pc(x){return x===null||x===undefined?'n/a':(x*100).toFixed(1)+'%'}
+var OF=['perWeek','lbs','bags','garments','bulky','deliveredPct'];
+function render(rebuild){
+ document.querySelectorAll('[data-p]').forEach(function(el){var k=el.dataset.p.split('.');if(document.activeElement!==el)el.value=S.p[k[0]][k[1]]});document.querySelectorAll('[data-c]').forEach(function(el){if(document.activeElement!==el)el.value=S.c[el.dataset.c]});
+ if(document.activeElement!==$('company'))$('company').value=S.company;$('sheetModel').value=S.sheetModel;
+ if(rebuild)$('orders').innerHTML=S.orders.map(function(o,i){return '<tr><td><input data-i="'+i+'" data-f="name" value="'+esc(o.name)+'"></td>'+OF.map(function(f){return '<td><input type="number" min="0" step="any" data-i="'+i+'" data-f="'+f+'" value="'+esc(o[f])+'" style="width:78px"></td>'}).join('')+'</tr>'}).join('');
+ var list=S.orders.filter(function(o){return o.name!==''&&Number(o.perWeek)>0}),a=analyze(list,S.p,S.c);
+ $('res').innerHTML=a.models.map(function(mm){var w=mm.weekly;return '<tr class="'+(mm.key===a.best?'best':'')+'"><td>'+esc(mm.label)+'</td><td>'+m(w.revenue)+'</td><td>'+m(w.cost)+'</td><td class="'+(w.profit<0?'neg':'')+'">'+m(w.profit)+'</td><td>'+pc(w.margin)+'</td><td>'+m(w.profitPerOrder)+'</td><td>'+m(w.profitPerMachineHour)+'</td></tr>'}).join('');
+ $('ptHead').innerHTML='<tr><th>Order type</th>'+a.models.map(function(mm){return '<th>'+esc(mm.label)+' (profit / margin)</th>'}).join('')+'</tr>';
+ $('pt').innerHTML=list.map(function(o,i){return '<tr><td>'+esc(o.name)+'</td>'+a.models.map(function(mm){var r=mm.rows[i];return '<td class="'+(r.profit<0?'neg':'')+'">'+m(r.profit)+' / '+pc(r.margin)+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="4" class="note">Add an order type with orders per week above 0.</td></tr>';
+ var b=a.models.filter(function(x){return x.key===a.best})[0];$('foot').textContent=(b?'At your order mix the highest weekly profit is '+b.label.toLowerCase()+' pricing ('+m(b.weekly.profit)+' per week). ':'')+'This is arithmetic on your inputs: customers react to price models differently, and a model that wins here may lose orders.';
+ var mk=S.sheetModel,q=S.p[mk],rows='';
+ if(mk==='perLb')rows='<tr><td>Wash and fold</td><td>'+m(Number(q.rate))+' per lb</td></tr>';else if(mk==='perBag')rows='<tr><td>Wash and fold, per bag (up to '+esc(q.bagLimit)+' lb)</td><td>'+m(Number(q.bagPrice))+' per bag</td></tr>'+(Number(q.overPerLb)>0?'<tr><td>Over '+esc(q.bagLimit)+' lb per bag</td><td>'+m(Number(q.overPerLb))+' per lb</td></tr>':'');else rows='<tr><td>Wash and fold, per garment</td><td>'+m(Number(q.itemPrice))+' per item</td></tr>';
+ rows+=(Number(q.minOrder)>0?'<tr><td>Minimum order</td><td>'+m(Number(q.minOrder))+'</td></tr>':'')+(Number(q.bulkyFee)>0?'<tr><td>Bulky items (comforters, etc.)</td><td>'+m(Number(q.bulkyFee))+' each</td></tr>':'')+(Number(q.deliveryFee)>0?'<tr><td>Pickup and delivery</td><td>'+m(Number(q.deliveryFee))+' per order</td></tr>':'');
+ $('sheet').innerHTML='<h2>'+esc(S.company||'Laundry price list')+'</h2><table><tbody>'+rows+'</tbody></table><p style="font-size:12px">Prices may change. Ask us about special items.</p>';
+ save()}
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset&&t.dataset.f){var o=S.orders[t.dataset.i];if(o){o[t.dataset.f]=t.dataset.f==='name'?t.value:(t.value===''?'':Number(t.value));render(false)}}
+ else if(t.dataset&&t.dataset.p){var k=t.dataset.p.split('.');S.p[k[0]][k[1]]=t.value===''?'':Number(t.value);render(false)}
+ else if(t.dataset&&t.dataset.c){S.c[t.dataset.c]=t.value===''?'':Number(t.value);render(false)}
+ else if(t.id==='company'){S.company=t.value;render(false)}else if(t.id==='sheetModel'){S.sheetModel=t.value;render(false)}});
+$('addOrder').onclick=function(){S.orders.push({name:'New order type',perWeek:0,lbs:0,bags:0,garments:0,bulky:0,deliveredPct:0});render(true)};$('print').onclick=function(){window.print()};
+load();render(true);
+})();
+</script></body></html>
