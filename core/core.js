@@ -19,9 +19,10 @@
     { id: 'audio', name: 'Earbuds & Handsfree', unit: 'pc' },
     { id: 'powerbank', name: 'Power Banks', unit: 'pc' },
     { id: 'battery', name: 'Batteries', unit: 'pc' },
+    { id: 'parts', name: 'Mobile Parts', unit: 'pc' },
     { id: 'other', name: 'Other Accessories', unit: 'pc' },
   ];
-  const CAT_IMG = { panel: 'assets/img/cat-phone.jpg', protector: 'assets/img/cat-protector.jpg', case: 'assets/img/cat-case.jpg', charger: 'assets/img/cat-charger.jpg', cable: 'assets/img/cat-cable.jpg', audio: 'assets/img/cat-audio.jpg', powerbank: 'assets/img/cat-powerbank.jpg', other: 'assets/img/cat-watch.jpg' };
+  const CAT_IMG = { panel: 'assets/img/cat-phone.jpg', protector: 'assets/img/cat-protector.jpg', case: 'assets/img/cat-case.jpg', charger: 'assets/img/cat-charger.jpg', cable: 'assets/img/cat-cable.jpg', audio: 'assets/img/cat-audio.jpg', powerbank: 'assets/img/cat-powerbank.jpg', parts: 'assets/img/cat-parts.jpg', battery: 'assets/img/cat-parts.jpg', other: 'assets/img/cat-watch.jpg' };
   const SITE_ICONS = ['tag', 'box', 'truck', 'shield', 'clock', 'cash', 'phone', 'store', 'star', 'bolt', 'check', 'chat', 'heart', 'repeat'];
   const SECTIONS = { deals: 'Flash deals', feature: 'Featured category', best: 'Best sellers', steps: 'How to register (guests only)', updates: 'Updates from the shop', fresh: 'New stock', brands: 'Brands we stock', visit: 'Visit the shop' };
   const DEFAULT_SITE = {
@@ -75,7 +76,14 @@
     const id = (p) => p + deps.rid(6);
     const settings = () => S.get('settings', 'main');
     const site = () => ({ ...DEFAULT_SITE, ...((settings() || {}).site || {}), sections: { ...DEFAULT_SITE.sections, ...(((settings() || {}).site || {}).sections || {}) } });
-    const cats = () => { const s = settings(); return (s && s.categories) || CATEGORIES.map((c) => ({ ...c, img: CAT_IMG[c.id] || '', hidden: false })); };
+    const cats = () => {
+      const s = settings();
+      if (!s || !s.categories) return CATEGORIES.map((c) => ({ ...c, img: CAT_IMG[c.id] || '', hidden: false }));
+      /* shops that edited their categories before "Mobile Parts" existed still get it, unless the owner removed it on purpose */
+      const out = s.categories.slice(), pi = out.findIndex((c) => c.id === 'other');
+      if (!s.partsDeclined && !out.some((c) => c.id === 'parts')) out.splice(pi < 0 ? out.length : pi, 0, { id: 'parts', name: 'Mobile Parts', unit: 'pc', img: CAT_IMG.parts, hidden: false });
+      return out;
+    };
     const imgUrl = (v) => { v = String(v || '').trim(); if (!v) return ''; if (/^(assets\/img\/[\w.-]+|\/uploads\/[\w.-]+|https:\/\/[^\s"'<>]+|data:image\/(jpeg|png|webp);base64,[\w+/=]+)$/.test(v) && v.length < 900000) return v; bad('Image must be an uploaded photo'); };
     const linkUrl = (v) => { v = String(v || '').trim(); if (!v) return '#/catalog'; if (/^#\/[\w/?=&%.-]*$/.test(v) || /^https:\/\/[^\s"'<>]+$/.test(v)) return v.slice(0, 300); bad('Button link must start with #/ (a page in the app) or https://'); };
     const loginFails = new Map();
@@ -704,7 +712,7 @@
         const used = new Set(S.all('products').filter((x) => x.active !== false).map((x) => x.cat));
         for (const o of old) if (!seen.has(o.id) && used.has(o.id)) bad(`"${o.name}" still has products. Move them or hide the category instead.`);
         if (!list.some((c) => c.id === 'other')) list.push({ id: 'other', name: 'Other Accessories', unit: 'pc', img: '', hidden: true });
-        s.categories = list;
+        s.categories = list; s.partsDeclined = !list.some((c) => c.id === 'parts');
       }
       s.site = next; S.put('settings', s);
       return { status: 200, body: { site: site(), categories: cats() }, events: [{ to: 'all', type: 'site' }, { to: 'admin', type: 'site' }] };

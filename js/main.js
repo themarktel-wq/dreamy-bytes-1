@@ -35,7 +35,6 @@ const Shell = {
       : u
         ? tab('#/', 'home', 'Home', 'home') + tab('#/catalog', 'grid', 'Catalogue', 'catalog') + tab('#/cart', 'cart', 'Cart', 'cart', 'cart-count') + tab('#/orders', 'truck', 'Orders', 'orders') + tab('#/messages', 'chat', 'Messages', 'messages', 'msg-count')
         : tab('#/', 'home', 'Home', 'home') + tab('#/catalog', 'grid', 'Catalogue', 'catalog') + tab('#/login', 'user', 'Sign in', 'login') + (signupOpen() ? tab('#/register', 'plus', 'Register', 'register') : tab('#/messages', 'chat', 'Contact', 'contact').replace('href="#/messages"', `href="${bizWa('Assalam o Alaikum, I want to open a wholesale account.')}" target="_blank" rel="noopener"`));
-    $('#demoBar').classList.toggle('hidden', API.mode !== 'demo');
     this.badges();
   },
   async ticker() {
@@ -94,7 +93,7 @@ API.on(async (ev) => {
     }
   }, 120);
 });
-// Fallback refresh of unread counts (demo mode, or when live events are unavailable)
+// Fallback refresh of unread counts (used when live events are unavailable)
 setInterval(() => { if (API.user && document.visibilityState === 'visible') API.refreshMe().then(() => Shell.badges()).catch(() => {}); }, 60000);
 
 /* ---------- PWA install ---------- */
@@ -156,9 +155,15 @@ const Updater = {
 
 /* ---------- Boot ---------- */
 async function boot() {
+  try { localStorage.removeItem('lm_wholesale_demo_v4'); } catch {} // leftovers from the old demo mode
   try { await API.init(); } catch (e) {
-    $('#demoBar').classList.add('hidden');
-    $('#view').innerHTML = `<div class="wrap"><div class="auth"><div class="box"><h1>Store is not ready yet</h1><p class="muted">${esc(e.message)}</p><p class="muted" style="font-size:14px">If you are the owner: open Netlify, check the environment variables, then redeploy. If you are a customer, please try again in a little while.</p></div></div></div>`;
+    if (e && e.offline) {
+      $('#view').innerHTML = `<div class="wrap"><div class="auth"><div class="box"><h1>Could not connect</h1><p class="muted">${esc(e.message)}</p><button class="btn btn-primary btn-block" onclick="location.reload()">Try again</button><p class="muted" style="font-size:13px;margin-top:14px">Your data is safe on the store server. Nothing was changed.</p></div></div></div>`;
+      setTimeout(() => { if (navigator.onLine) location.reload(); }, 12000);
+      addEventListener('online', () => location.reload());
+    } else {
+      $('#view').innerHTML = `<div class="wrap"><div class="auth"><div class="box"><h1>Store is not ready yet</h1><p class="muted">${esc(e.message)}</p><p class="muted" style="font-size:14px">If you are the owner: open Netlify, check the environment variables, then redeploy. If you are a customer, please try again in a little while.</p></div></div></div>`;
+    }
     return;
   }
   Shell.brand(); Shell.render();

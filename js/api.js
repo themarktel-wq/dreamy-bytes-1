@@ -1,7 +1,6 @@
 /* Lahore Mobile — API client.
    'server' mode: talks to server/server.js over HTTP (cookies) with live updates over SSE.
-   'demo' mode:   runs the same business core (core/core.js) inside the browser, saved to localStorage.
-                  Used when no server is reachable (static hosting, artifact preview). */
+   There is no demo mode in the live app. (A sample-data backend exists only for the claude.ai preview page: see js/demo.js.) */
 const API = {
   mode: 'server',
   me: null,          // { user, balance, unread, ... }
@@ -10,26 +9,25 @@ const API = {
   es: null,
 
   async init() {
-    if (!window.LM_DEMO) {
+    /* The live app always talks to the real server. It never switches to sample data by itself.
+       If the server cannot be reached, it keeps retrying and shows a 'could not connect' screen (see main.js). */
+    this.mode = 'server';
+    let last;
+    for (let i = 0; i < 4; i++) {
       try {
-        const r = await fetch('api/info', { credentials: 'same-origin' });
+        const r = await fetch('api/info', { credentials: 'same-origin', cache: 'no-store' });
         const isJson = (r.headers.get('content-type') || '').includes('json');
-        if (r.ok && isJson) { this.mode = 'server'; this.info = await r.json(); }
-        else if (isJson && r.status >= 500) {
-          /* A real server answered but is not ready (for example the owner login is not set up yet).
-             Never fall back to the sample-data demo here: tell the owner what to fix. */
-          const d = await r.json().catch(() => ({}));
-          throw Object.assign(new Error(d.error || 'The store is not ready yet.'), { setup: true });
-        }
-        else this.mode = 'demo';
-      } catch (e) { if (e && e.setup) throw e; this.mode = 'demo'; }
-    } else this.mode = 'demo';
-    if (this.mode === 'demo') { Demo.start(); this.info = await this.get('/api/info'); }
-    await this.refreshMe();
+        if (r.ok && isJson) { this.info = await r.json(); await this.refreshMe(); return; }
+        const d = isJson ? await r.json().catch(() => ({})) : {};
+        if (isJson && r.status === 503 && d.error && /Setup needed/i.test(d.error)) throw Object.assign(new Error(d.error), { setup: true });
+        last = new Error(d.error || 'The store did not answer (' + r.status + ').');
+      } catch (e) { if (e && e.setup) throw e; last = e; }
+      await new Promise((res) => setTimeout(res, 700 * (i + 1)));
+    }
+    throw Object.assign(new Error('Could not connect to the store. Please check your internet and try again.'), { offline: true, cause: last });
   },
 
   async call(method, path, body) {
-    if (this.mode === 'demo') return Demo.call(method, path, body);
     let r;
     try {
       r = await fetch(path.replace(/^\//, ''), { method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
@@ -49,7 +47,12 @@ const API = {
   del(p) { return this.call('DELETE', p); },
 
   async refreshMe() {
-    this.me = await this.get('/api/me').catch(() => ({ user: null }));
+    try { this.me = await this.get('/api/me'); }
+    catch (e) {
+      /* Only a real 401 means 'signed out'. A network hiccup must not log the owner out or change anything. */
+      if (e && e.status === 401) this.me = { user: null };
+      else if (!this.me) { try { this.me = await this.get('/api/me'); } catch (e2) { this.me = { user: null }; } }
+    }
     this.connectLive();
     return this.me;
   },
@@ -59,9 +62,9 @@ const API = {
   get isShop() { return !!(this.user && this.user.role === 'shop'); },
   get isActiveShop() { return this.isShop && this.user.status === 'active'; },
 
-  async login(phone, password) { const r = await this.post('/api/auth/login', { phone, password }); if (r.token && this.mode === 'demo') Demo.setToken(r.token); await this.refreshMe(); this.emit({ type: 'auth' }); return r; },
-  async register(data) { const r = await this.post('/api/auth/register', data); if (r.token && this.mode === 'demo') Demo.setToken(r.token); await this.refreshMe(); this.emit({ type: 'auth' }); return r; },
-  async logout() { await this.post('/api/auth/logout').catch(() => {}); if (this.mode === 'demo') Demo.setToken(''); this.me = { user: null }; this.connectLive(); this.emit({ type: 'auth' }); },
+  async login(phone, password) { const r = await this.post('/api/auth/login', { phone, password }); await this.refreshMe(); this.emit({ type: 'auth' }); return r; },
+  async register(data) { const r = await this.post('/api/auth/register', data); await this.refreshMe(); this.emit({ type: 'auth' }); return r; },
+  async logout() { await this.post('/api/auth/logout').catch(() => {}); this.me = { user: null }; this.connectLive(); this.emit({ type: 'auth' }); },
 
   on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); },
   emit(ev) { this.listeners.forEach((fn) => { try { fn(ev); } catch (e) { console.error(e); } }); },
@@ -84,39 +87,5 @@ const API = {
     if (!('EventSource' in window)) return;
     this.es = new EventSource('api/events');
     this.es.addEventListener('change', (e) => { try { this.emit(JSON.parse(e.data)); } catch {} });
-  },
-};
-
-/* ---------- In-browser demo backend ---------- */
-const Demo = {
-  core: null, store: null, token: '',
-  KEY: 'lm_wholesale_demo_v4',
-  start() {
-    let initial = {};
-    try { initial = JSON.parse(localStorage.getItem(this.KEY) || '{}'); } catch {}
-    try { this.token = localStorage.getItem(this.KEY + '_tok') || ''; } catch {}
-    let saveTimer;
-    this.store = LMMemStore.createMemStore(initial, { onCommit: () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => this.save(), 150); } });
-    const rnd = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
-    this.core = LMCore.createCore({
-      store: this.store,
-      deps: {
-        hashPassword: (p) => 'demo$' + p, verifyPassword: (p, h) => h === 'demo$' + p, sha: (s) => 'k' + s, rid: rnd, now: () => Date.now(),
-        saveImage: (dataUrl) => dataUrl,
-      },
-    });
-    if (this.core.seed({ demo: true, images: window.LMSeedImages || {} })) this.save();
-  },
-  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.store.dump())); } catch { toast('Browser storage is full. The demo will reset when you reload.', 'info'); } },
-  setToken(t) { this.token = t; try { t ? localStorage.setItem(this.KEY + '_tok', t) : localStorage.removeItem(this.KEY + '_tok'); } catch {} },
-  reset() { try { localStorage.removeItem(this.KEY); localStorage.removeItem(this.KEY + '_tok'); } catch {} this.token = ''; this.start(); },
-  async call(method, path, body) {
-    const [p, qs] = path.split('?');
-    const r = this.core.handle({ method, path: p, query: Object.fromEntries(new URLSearchParams(qs || '')), body: body ? JSON.parse(JSON.stringify(body)) : {}, token: this.token });
-    if (r.crash) console.error(r.crash);
-    if (r.clearToken) this.setToken('');
-    if (r.status >= 400) throw Object.assign(new Error(r.body.error), { status: r.status });
-    if (r.events && r.events.length) setTimeout(() => r.events.forEach((e) => API.emit({ type: e.type })), 0);
-    return r.token ? { ...r.body, token: r.token } : r.body;
   },
 };

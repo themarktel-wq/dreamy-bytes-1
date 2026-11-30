@@ -207,7 +207,7 @@ t('push subscriptions are stored per user and targeted', () => {
 });
 t('owner edits app content; shops get it live and bad input is refused', () => {
   const info0 = call('GET', '/api/info').body;
-  assert.equal(info0.site.slides.length, 4); assert.equal(info0.categories.length, 9);
+  assert.equal(info0.site.slides.length, 4); assert.equal(info0.categories.length, 10);
   const cats = info0.categories.map((c) => (c.id === 'battery' ? { ...c, hidden: true } : c.id === 'panel' ? { ...c, name: 'Panels' } : c));
   cats.push({ name: 'Smart Watches', img: '' });
   const r = call('PUT', '/api/admin/site', { slides: [{ title: 'Eid stock is in', img: 'assets/img/store.jpg', link: '#/catalog?cat=audio', cta: 'See' }], categories: cats, notice: 'Closed Friday till 3 pm', sections: { brands: false }, ticker: ['Line one', ''] }, admin);
@@ -279,5 +279,20 @@ t('sample products can be cleared before going live', () => {
   const left = store.all('products').filter((p) => p.active !== false);
   assert.ok(left.some((p) => p.id === mine.id)); assert.ok(left.every((p) => !/^p_/.test(p.id)));
   assert.equal(call('POST', '/api/admin/products/clear-samples', {}, shopTok).status, 403);
+});
+t('Mobile Parts category exists, takes products with models, and is added for shops that edited categories earlier', () => {
+  const info = ok(call('GET', '/api/info')).body;
+  assert.ok(info.categories.some((c) => c.id === 'parts' && c.name === 'Mobile Parts' && /cat-parts/.test(c.img)));
+  const p = ok(call('POST', '/api/admin/products', { name: 'Galaxy A15 LCD', price: 2500, cat: 'parts', models: ['Galaxy A15', 'Galaxy A15 5G'] }, admin)).body;
+  assert.equal(p.cat, 'parts'); assert.deepEqual(p.models, ['Galaxy A15', 'Galaxy A15 5G']);
+  assert.ok(ok(call('GET', '/api/products', null, null, { model: 'a15' })).body.some((x) => x.id === p.id));
+  // an older shop whose saved category list has no "parts": it appears automatically
+  const s = store.get('settings', 'main'); const keep = s.categories; s.categories = (keep || info.categories).filter((c) => c.id !== 'parts'); store.put('settings', s);
+  assert.ok(ok(call('GET', '/api/info')).body.categories.some((c) => c.id === 'parts'));
+  // owner removes it on purpose (after moving the product): it stays removed
+  ok(call('PUT', '/api/admin/products/' + p.id, { name: 'Galaxy A15 LCD', price: 2500, cat: 'other' }, admin));
+  const cur = ok(call('GET', '/api/info')).body.categories.filter((c) => c.id !== 'parts');
+  ok(call('PUT', '/api/admin/site', { categories: cur }, admin));
+  assert.ok(!ok(call('GET', '/api/info')).body.categories.some((c) => c.id === 'parts'));
 });
 console.log(`\n${passed} tests passed`);

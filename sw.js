@@ -2,7 +2,7 @@
    The server stamps VERSION with a hash of the app files, so every deploy installs a new worker by itself.
    App code is network-first (always fresh when online, cached copy when offline). The API is never cached. */
 const VERSION = 'lm-dev';
-const SHELL = ['./', 'index.html', 'css/style.css', 'core/memstore.js', 'core/core.js', 'core/seed-images.js', 'js/ui.js', 'js/api.js', 'js/router.js', 'js/shop.js', 'js/admin.js', 'js/extras.js', 'js/site-editor.js', 'js/main.js',
+const SHELL = ['./', 'index.html', 'css/style.css', 'js/ui.js', 'js/models.js', 'js/api.js', 'js/router.js', 'js/shop.js', 'js/admin.js', 'js/extras.js', 'js/site-editor.js', 'js/main.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

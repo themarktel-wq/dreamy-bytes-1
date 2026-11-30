@@ -102,7 +102,7 @@ async function seImg(input, list, i) {
   const file = input.files[0]; if (!file) return;
   try {
     toast('Uploading photo…');
-    const data = await compressImg(file, API.mode === 'demo' ? 700 : list === 'slides' ? 1800 : 900);
+    const data = await compressImg(file, list === 'slides' ? 1800 : 900);
     const r = await API.post('/api/admin/upload', { dataUrl: data });
     seCollect()[list][i].img = r.url; seDraw(); $('#seState').textContent = 'Unsaved changes';
   } catch (e) { errBox(e); }

@@ -21,7 +21,7 @@ const Push = {
     return (await reg.pushManager.getSubscription()) ? 'on' : 'off';
   },
   async enable() {
-    if (!this.supported()) throw new Error(API.mode !== 'server' ? 'Notifications work on the live app, not in this demo.' : /iphone|ipad/i.test(navigator.userAgent) ? 'On iPhone, first add the app to your Home Screen (Share → Add to Home Screen), open it from there, then turn on notifications.' : 'This browser does not support notifications. Use Chrome on Android or a desktop browser.');
+    if (!this.supported()) throw new Error(/iphone|ipad/i.test(navigator.userAgent) ? 'On iPhone, first add the app to your Home Screen (Share → Add to Home Screen), open it from there, then turn on notifications.' : 'This browser does not support notifications. Use Chrome on Android or a desktop browser.');
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') throw new Error('Notifications are blocked. Allow them in your browser settings for this site.');
     const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
@@ -36,7 +36,7 @@ const Push = {
   },
   async box() {
     const st = await this.state().catch(() => 'unsupported');
-    const text = { on: 'On. You get alerts for orders, messages and deals, even when the app is closed.', off: 'Get alerts for new orders, messages and deals, even when the app is closed.', denied: 'Blocked in browser settings. Allow notifications for this site, then come back.', unsupported: API.mode !== 'server' ? 'Available on the live app (not in this demo).' : 'Not supported in this browser. On iPhone, add the app to the Home Screen first.' }[st];
+    const text = { on: 'On. You get alerts for orders, messages and deals, even when the app is closed.', off: 'Get alerts for new orders, messages and deals, even when the app is closed.', denied: 'Blocked in browser settings. Allow notifications for this site, then come back.', unsupported: 'Not supported in this browser. On iPhone, add the app to the Home Screen first.' }[st];
     return `<div class="box" style="padding:22px;margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="service" style="padding:0;border:0"><span class="ic">${icon('bell')}</span></span><div style="flex:1;min-width:200px"><b style="color:var(--ink)">Phone notifications</b><div class="muted" style="font-size:13.5px">${text}</div></div>
       ${st === 'on' ? `<button class="btn btn-ghost btn-sm" onclick="Push.disable().then(()=>{toast('Notifications off');render({quiet:true})})">Turn off</button>` : st === 'off' ? `<button class="btn btn-primary btn-sm" onclick="pushOn(this)">Turn on</button>` : ''}</div>`;
   },

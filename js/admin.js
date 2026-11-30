@@ -239,7 +239,8 @@ route('admin/product', async (r) => {
         <div><label class="f" for="pfBrand">Brand</label><input class="input" id="pfBrand" name="brand" value="${esc(p.brand || '')}" ${ro}></div>
         <div><label class="f" for="pfSku">SKU / code</label><input class="input" id="pfSku" name="sku" value="${esc(p.sku || '')}" placeholder="Automatic if empty" ${ro}></div>
         <div class="full"><label class="f" for="pfBarcode">Barcode (optional)</label><div style="display:flex;gap:8px"><input class="input" id="pfBarcode" name="barcode" value="${esc(p.barcode || '')}" placeholder="Scan the box barcode, or leave empty to use the SKU" ${ro}>${API.isOwner ? `<button type="button" class="btn btn-ghost" onclick="scanBarcode().then((c)=>{if(c)$('#pfBarcode').value=c})" aria-label="Scan">${icon('search')}</button>` : ''}</div></div>
-        <div class="full"><label class="f" for="pfModels">Compatible models (comma separated)</label><input class="input" id="pfModels" name="models" value="${esc((p.models || []).join(', '))}" placeholder="e.g. iPhone 11, iPhone XR" ${ro}></div>
+        <div class="full"><label class="f" for="pfModels">Compatible models (comma separated)</label><input class="input" id="pfModels" name="models" value="${esc((p.models || []).join(', '))}" placeholder="e.g. iPhone 11, Galaxy A15" ${ro}>
+          ${API.isOwner ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><select class="select" id="pfMBrand" style="width:auto" aria-label="Phone brand"><option value="">Pick a brand…</option>${Object.keys(window.PHONE_MODELS || {}).map((b) => `<option>${esc(b)}</option>`).join('')}</select><input class="input" id="pfMPick" list="pfMList" placeholder="Search a model, then Add" style="flex:1;min-width:160px"><datalist id="pfMList"></datalist><button type="button" class="btn btn-ghost" id="pfMAdd">Add</button></div>` : ''}</div>
         <div><label class="f" for="pfPrice">Wholesale list price (Rs)</label><input class="input" id="pfPrice" name="price" inputmode="numeric" value="${p.price}" required ${ro}></div>
         <div><label class="f" for="pfRetail">Suggested retail (Rs)</label><input class="input" id="pfRetail" name="retail" inputmode="numeric" value="${p.retail || ''}" ${ro}></div>
         ${API.isOwner ? `<div><label class="f" for="pfCost">Cost price (Rs)</label><input class="input" id="pfCost" name="cost" inputmode="numeric" value="${p.cost ?? ''}"></div>` : ''}
@@ -260,10 +261,23 @@ route('admin/product', async (r) => {
     </form>`);
 });
 after('admin/product', () => {
+  const mAdd = $('#pfMAdd');
+  if (mAdd) {
+    const fill = () => { const b = $('#pfMBrand').value; $('#pfMList').innerHTML = (b ? window.PHONE_MODELS[b] : window.ALL_PHONE_MODELS).map((m) => `<option value="${esc(m)}">`).join(''); };
+    fill(); $('#pfMBrand').addEventListener('change', fill);
+    const add = () => {
+      const v = $('#pfMPick').value.trim(); if (!v) return;
+      const box = $('#pfModels'), cur = box.value.split(',').map((x) => x.trim()).filter(Boolean);
+      if (!cur.some((x) => x.toLowerCase() === v.toLowerCase())) cur.push(v);
+      box.value = cur.join(', '); $('#pfMPick').value = ''; $('#pfMPick').focus();
+    };
+    mAdd.addEventListener('click', add);
+    $('#pfMPick').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  }
   const f = $('#pfFile'); if (!f) return;
   f.addEventListener('change', async () => {
     const file = f.files[0]; if (!file) return;
-    try { const data = await compressImg(file, API.mode === 'demo' ? 500 : 900); const r = await API.post('/api/admin/upload', { dataUrl: data }); $('#pForm').img.value = r.url; $('#pfPrev').innerHTML = `<img src="${esc(r.url)}" alt="" style="width:100%;height:100%;object-fit:cover">`; toast('Photo ready — save the product to keep it'); } catch (e) { errBox(e); }
+    try { const data = await compressImg(file, 900); const r = await API.post('/api/admin/upload', { dataUrl: data }); $('#pForm').img.value = r.url; $('#pfPrev').innerHTML = `<img src="${esc(r.url)}" alt="" style="width:100%;height:100%;object-fit:cover">`; toast('Photo ready — save the product to keep it'); } catch (e) { errBox(e); }
   });
 });
 function compressImg(file, max = 900) {

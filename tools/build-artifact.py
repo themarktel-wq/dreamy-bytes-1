@@ -7,10 +7,13 @@ The page uses an in-memory router because artifact hosts only allow plain #names
 import re, sys, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 html = (root / 'index.html').read_text()
+core_js = '\n'.join((root / s).read_text() for s in ['core/memstore.js', 'core/core.js', 'core/seed-images.js'])
+demo_js = (root / 'js/demo.js').read_text()
 css = (root / 'css/style.css').read_text()
 body = html.split('<body>', 1)[1].split('<script src=', 1)[0]
 scripts = re.findall(r'<script src="([^"]+)"></script>', html)
-js = '\n'.join((root / s).read_text() for s in scripts)
+js = '\n'.join((root / s).read_text() for s in scripts if s != 'js/main.js')
+main_js = (root / 'js/main.js').read_text()
 out = f'''<title>Lahore Mobile</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Wholesale mobile accessories for Lahore shops: panels, glass, covers, chargers and earbuds.">
@@ -23,7 +26,12 @@ out = f'''<title>Lahore Mobile</title>
 {body}
 <script>window.LM_MEMORY_ROUTER = true; window.LM_DEMO = true;</script>
 <script>
+{core_js}
+</script>
+<script>
 {js}
+{demo_js}
+{main_js}
 </script>
 '''
 pathlib.Path(sys.argv[1]).write_text(out)

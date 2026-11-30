@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'dist');
-const PUBLIC = ['index.html', 'manifest.webmanifest', 'sw.js', 'css', 'js', 'core', 'assets', 'icons'];
+const PUBLIC = ['index.html', 'manifest.webmanifest', 'sw.js', 'css', 'js', 'assets', 'icons'];
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const h = crypto.createHash('sha1');

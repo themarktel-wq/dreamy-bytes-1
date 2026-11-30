@@ -6,7 +6,6 @@ const pById = (id) => (PRODUCTS || []).find((p) => p.id === id);
 
 /* ================= AUTH ================= */
 function loginView(note) {
-  const demo = API.mode === 'demo';
   return `<div class="wrap"><div class="auth">
     <div class="box">
       <div style="width:48px;margin-bottom:16px">${logoSVG()}</div>
@@ -18,12 +17,7 @@ function loginView(note) {
       </form>
       <p style="font-size:14px;margin:14px 0 0;text-align:right"><a class="link" href="#" onclick="event.preventDefault();forgotPassword()">Forgot password?</a></p>
       <p class="muted" style="font-size:14px;margin:14px 0 0;text-align:center">${signupOpen() ? 'New shop? <a class="link" href="#/register">Create a shop account</a>' : `New shop? <a class="link" href="${bizWa('Assalam o Alaikum, I want to open a wholesale account.')}" target="_blank" rel="noopener">Message us on WhatsApp</a> and we will open your account.`}</p>
-      ${demo ? `<div style="border-top:1px solid var(--line);margin-top:22px;padding-top:18px"><b style="color:var(--ink);font-size:14px">Try the demo</b>
-        <div class="demo-pick">
-          <button onclick="demoLogin('03000000000','admin123')">${icon('lock')}<span><b>Owner / admin</b><small>Dashboard, orders, inventory, reports</small></span></button>
-          <button onclick="demoLogin('03011111111','shop123')">${icon('store')}<span><b>Raza Mobiles (shop)</b><small>Hall Road</small></span></button>
-          <button onclick="demoLogin('03033333333','shop123')">${icon('store')}<span><b>Tariq Mobile Zone (shop)</b><small>Johar Town</small></span></button>
-        </div></div>` : ''}
+
     </div></div></div>`;
 }
 route('login', () => (API.user ? (go(API.isAdmin ? '#/admin' : '#/'), '') : loginView()));
@@ -34,7 +28,6 @@ async function doLogin(e) {
   toast(`Welcome, ${esc(API.user.name)}`);
   go(API.isAdmin ? '#/admin' : '#/');
 }
-async function demoLogin(phone, pw) { await API.login(phone, pw).catch(errBox); go(API.isAdmin ? '#/admin' : '#/'); }
 
 async function forgotPassword() {
   const v = await uiDialog({ title: 'Forgot password', text: 'Enter your registered mobile number. The store gets your request and sends you a new password on WhatsApp or by call.', ok: 'Send request', fields: [{ label: 'Mobile number', inputmode: 'tel', value: ($('#lgPhone') || {}).value || '' }] });
@@ -229,10 +222,10 @@ async function notifyMe(pid) {
 }
 
 /* ================= CATALOGUE ================= */
-const CF = { q: '', cat: '', grade: '', brand: '', stock: false, sort: 'featured' };
+const CF = { q: '', cat: '', grade: '', brand: '', phone: '', stock: false, sort: 'featured' };
 route('catalog', async (r) => {
   await loadProducts(true);
-  CF.q = r.q.get('q') || ''; CF.cat = r.q.get('cat') || ''; CF.grade = ''; CF.brand = '';
+  CF.q = r.q.get('q') || ''; CF.cat = r.q.get('cat') || ''; CF.grade = ''; CF.brand = ''; CF.phone = '';
   const cats = visibleCats();
   return `<div class="wrap">${crumb('Catalogue')}
     <div class="page-head" style="padding-top:12px"><h1 id="catTitle">Catalogue</h1><p>${API.isActiveShop ? 'Wholesale prices, live stock, and the margin you make at the suggested retail price.' : API.user ? 'Prices unlock after your shop is approved.' : 'Sign in with your shop account to see trade prices.'}</p></div>
@@ -244,6 +237,7 @@ route('catalog', async (r) => {
       <div class="pill-group" id="cfCat"><button class="pill" data-v="">All</button>${cats.map((c) => `<button class="pill" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <select class="select" id="cfGrade" style="width:auto"><option value="">All grades</option>${API.info.grades.map((g) => `<option>${esc(g)}</option>`).join('')}</select>
+        <select class="select" id="cfPhone" style="width:auto" aria-label="Phone brand"><option value="">All phone brands</option>${Object.keys(window.PHONE_MODELS || {}).map((b) => `<option>${esc(b)}</option>`).join('')}</select>
         <select class="select" id="cfBrand" style="width:auto"><option value="">All brands</option>${[...new Set(PRODUCTS.map((p) => p.brand).filter(Boolean))].sort().map((b) => `<option>${esc(b)}</option>`).join('')}</select>
         <label class="switch" style="padding:0;gap:8px">In stock only <input type="checkbox" id="cfStock"></label>
         <span class="muted" id="cfCount" style="margin-left:auto;font-size:14px"></span>
@@ -260,6 +254,7 @@ after('catalog', () => {
     if (CF.cat) list = list.filter((p) => p.cat === CF.cat);
     if (CF.grade) list = list.filter((p) => p.grade === CF.grade);
     if (CF.brand) list = list.filter((p) => p.brand === CF.brand);
+    if (CF.phone) list = list.filter((p) => (p.models || []).some((m) => phoneBrandOf(m) === CF.phone));
     if (CF.stock) list = list.filter((p) => p.inStock);
     const sorts = { new: (a, b) => b.updatedAt - a.updatedAt, low: (a, b) => (a.price || 0) - (b.price || 0), high: (a, b) => (b.price || 0) - (a.price || 0), stock: (a, b) => b.stock - a.stock, featured: (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.inStock ? 1 : 0) - (a.inStock ? 1 : 0) };
     list.sort(sorts[CF.sort]);
@@ -272,6 +267,7 @@ after('catalog', () => {
   $('#cfSort').addEventListener('change', (e) => { CF.sort = e.target.value; upd(); });
   $('#cfCat').addEventListener('click', (e) => { const b = e.target.closest('.pill'); if (b) { CF.cat = b.dataset.v; upd(); } });
   $('#cfGrade').addEventListener('change', (e) => { CF.grade = e.target.value; upd(); });
+  $('#cfPhone').addEventListener('change', (e) => { CF.phone = e.target.value; upd(); });
   $('#cfBrand').addEventListener('change', (e) => { CF.brand = e.target.value; upd(); });
   $('#cfStock').addEventListener('change', (e) => { CF.stock = e.target.checked; upd(); });
   $('#cfSort').value = CF.sort;
@@ -499,11 +495,9 @@ route('account', async () => {
       <button onclick="installApp()" style="display:flex;gap:12px;align-items:center;padding:16px 0;width:100%;text-align:left;border-bottom:1px solid var(--line)">${icon('install', 'width="20" height="20"')}<span style="flex:1">Install the app</span>${icon('chevron', 'width="18" height="18"')}</button>
       <button onclick="signOut()" style="display:flex;gap:12px;align-items:center;padding:16px 0;width:100%;text-align:left;color:var(--danger)">${icon('logout', 'width="20" height="20"')}<span style="flex:1">Sign out</span></button>
     </div>
-    ${API.mode === 'demo' ? `<p class="muted" style="font-size:13px;margin-top:16px">Demo mode: data is stored in this browser. <button class="link" onclick="resetDemo()">Reset demo data</button></p>` : ''}
   </div>`;
 });
 async function saveProfile(e) { e.preventDefault(); const r = await busy(e.submitter, () => API.post('/api/me/profile', formData(e.target))); API.me.user = r.user; toast('Saved'); }
 async function changePassword(e) { e.preventDefault(); await busy(e.submitter, () => API.post('/api/me/password', formData(e.target))); e.target.reset(); toast('Password updated'); }
 async function signOut() { await API.logout(); PRODUCTS = null; go('#/'); }
-async function resetDemo() { if (!(await uiConfirm('Reset the demo?', 'All demo changes in this browser will be cleared.', 'Reset'))) return; Demo.reset(); await API.refreshMe(); PRODUCTS = null; go('#/login'); }
 async function switchAccount() { await API.logout(); PRODUCTS = null; go('#/login'); }
