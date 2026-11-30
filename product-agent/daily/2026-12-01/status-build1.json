@@ -1,0 +1,37 @@
+{
+ "stage": "build1",
+ "date": "2026-12-01",
+ "products": [
+  {
+   "id": "d20261201-01",
+   "name": "Effective Labor Rate Tracker",
+   "slug": "effective-labor-rate-tracker",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 35,
+   "price_pkr": 9800,
+   "type": "html tool"
+  },
+  {
+   "id": "d20261201-04",
+   "name": "Tech Pay and Productivity Calculator",
+   "slug": "tech-pay-productivity-calculator",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 24,
+   "price_pkr": 6720,
+   "type": "xlsx"
+  },
+  {
+   "id": "d20261201-05",
+   "name": "Garment Ticket and Unclaimed Tracker",
+   "slug": "garment-ticket-unclaimed-tracker",
+   "status": "built",
+   "qa": "PASS (see qa-report.md)",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "type": "html tool"
+  }
+ ],
+ "failed": []
+}
