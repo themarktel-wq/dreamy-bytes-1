@@ -1,0 +1,1 @@
+Lane C S3 (build 2) blocked 2026-12-02 03:20 PKT: lane-C/plan.json does not exist (S1 research/plan for lane C never pushed; no lane-C-S1 output for today). No products built, none invented. Backfill (S4b) / S5 top-up must cover the 5 build2 slots.
