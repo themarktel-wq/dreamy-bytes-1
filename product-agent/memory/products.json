@@ -978,5 +978,95 @@
   "status": "built, delivered in pack.zip, untested in market",
   "market_results": null,
   "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261201-01",
+  "type": "html tool",
+  "niche": "auto-repair-shops: Effective Labor Rate Tracker",
+  "price_usd": 35,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261201-02",
+  "type": "html tool",
+  "niche": "auto-repair-shops: Parts Matrix Pricer",
+  "price_usd": 29,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (26 checks, Chromium only)"
+ },
+ {
+  "id": "d20261201-03",
+  "type": "xlsx",
+  "niche": "auto-repair-shops: Shop Gross Profit Sheet",
+  "price_usd": 24,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (3,686 formulas, 0 errors, values match independent maths; LibreOffice only)"
+ },
+ {
+  "id": "d20261201-04",
+  "type": "xlsx",
+  "niche": "auto-repair-shops: Tech Pay and Productivity Calculator",
+  "price_usd": 24,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261201-05",
+  "type": "html tool",
+  "niche": "dry-cleaners: Garment Ticket and Unclaimed Tracker",
+  "price_usd": 29,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: PASS (see qa-report.md)"
+ },
+ {
+  "id": "d20261201-06",
+  "type": "html tool",
+  "niche": "dry-cleaners: Wash-and-Fold Pricing Model Calculator",
+  "price_usd": 25,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (34 unit assertions, Chromium only)"
+ },
+ {
+  "id": "d20261201-07",
+  "type": "html tool",
+  "niche": "dry-cleaners: Garment Claim Calculator",
+  "price_usd": 25,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (32 unit assertions, Chromium only)"
+ },
+ {
+  "id": "d20261201-08",
+  "type": "html tool",
+  "niche": "recruiters: Desk Pipeline with Feedback Clock",
+  "price_usd": 35,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: 46 unit assertions + 14 Chromium checks pass"
+ },
+ {
+  "id": "d20261201-09",
+  "type": "n8n",
+  "niche": "recruiters: Candidate Confirm n8n Flow",
+  "price_usd": 45,
+  "built": "2026-12-01",
+  "status": "built, delivered in pack.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: pass (simulator only; not run on live n8n/email/SMS/Sheets)"
  }
 ]
