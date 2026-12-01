@@ -1,0 +1,1 @@
+S4 (04:21 PKT 2026-12-02): BLOCKED, no lane-B/plan.json on origin (S1 never pushed; S3 also blocked). Nothing built. Needs S1 plan, then S4b backfill can build.
