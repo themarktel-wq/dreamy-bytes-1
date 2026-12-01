@@ -8,3 +8,5 @@ client-preview/*.mp4
 handover/
 .local-store/
 node_modules/
+flowcrate/build/
+flowcrate/dist/
