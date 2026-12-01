@@ -13,11 +13,12 @@ A digital-products brand for the international market: **25 ready-to-run AI work
 | Folder | What it is |
 |---|---|
 | `01-Products-AI-Workflows` | **The products.** 25 importable n8n workflow files (.json), a Google Sheets template with every tab, a website chat widget, a bonus PDF-invoice Apps Script and the customer setup guide |
-| `02-Website` | The storefront: one-page site with all 25 products, filters, search, product pop-ups, bundle and FAQ. Open `index.html` to preview |
+| `02-Website` | The storefront: one-page site with all 25 products (with cover images), filters, search, product pop-ups, subtle text animations, bundle and FAQ. Open `index.html` to preview |
 | `03-Logo-and-Banners` | Logo (SVG + PNG, dark & light), app icon, profile picture, X/Twitter header, LinkedIn banner, YouTube banner, website preview image, store cover |
 | `04-Product-Covers` | 25 product covers (1280×720) for Gumroad / Lemon Squeezy / Payhip / Etsy listings |
 | `05-Social-Posts` | 9 launch posts (1080×1350) + captions and a 30-day posting plan |
 | `06-Ad-Creatives` | 9 ad creatives (1080×1350) + ad copy for each |
+| `07-Website-Videos` | Website walkthrough videos (full preview, desktop, mobile) to share with clients and on socials |
 
 ## The brand
 - **Name:** Flowcrate. A crate of ready workflows. Short, easy to say, and works in any language. Before launch, check the domain (`flowcrate.io` / `.com` / `.co`), social handles and a trademark search (e.g. USPTO / EUIPO).

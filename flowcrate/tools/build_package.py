@@ -117,6 +117,8 @@ def main():
     shutil.copytree(os.path.join(B, "brand", "covers"), d("04-Product-Covers"))
     shutil.copytree(os.path.join(B, "brand", "posts"), d("05-Social-Posts"))
     shutil.copytree(os.path.join(B, "brand", "ads"), d("06-Ad-Creatives"))
+    if os.path.isdir(os.path.join(B, "video")):
+        shutil.copytree(os.path.join(B, "video"), d("07-Website-Videos"))
     from docs_text import START, SETUP, POSTS, ADS
     md_to_pdf(START, d("00-START-HERE.pdf"), "Flowcrate — Start here")
     md_to_pdf(SETUP, d("01-Products-AI-Workflows", "00-SETUP-GUIDE.pdf"), "Flowcrate — Setup guide")
