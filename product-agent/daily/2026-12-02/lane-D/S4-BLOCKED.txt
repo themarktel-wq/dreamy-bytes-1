@@ -1,0 +1,1 @@
+S4 (04:20 PKT 2026-12-02): BLOCKED, no lane-D/plan.json on origin (checked after git pull and fetch). Lane D S1 never pushed its plan. Nothing built; no plan invented. Backfill (S4b) needs a plan too.
