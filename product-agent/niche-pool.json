@@ -1,0 +1,23 @@
+{
+ "note": "Ordered pool for the daily lanes. Each day uses 12 consecutive entries (see PLAYBOOK, MULTI-LANE). Skip an entry only if memory/products.json already holds 10 or more products for that niche, then take the next unused entry. Safe, ordinary businesses and professions only: no medical, legal or financial ADVICE products (templates and trackers are fine).",
+ "niches": [
+  "home cleaning services", "plumbers", "electricians", "HVAC technicians", "landscapers and lawn care", "roofers", "painters and decorators", "carpenters and furniture makers", "handyman services", "pool maintenance",
+  "real-estate agents", "property managers", "short-term rental hosts", "mortgage-free home inspectors", "interior stylists", "self-storage operators", "co-working space managers", "coworking and hot-desk hosts", "estate sale organizers", "moving companies",
+  "hair salons", "barbershops", "nail studios", "spa and massage studios", "tattoo studios", "makeup artists", "lash and brow studios", "mobile beauty services", "wedding dress boutiques", "tailors and alteration shops",
+  "gyms", "personal trainers", "yoga and pilates studios", "martial arts schools", "dance studios", "running clubs", "sports coaches", "swim schools", "climbing gyms", "outdoor adventure guides",
+  "photographers", "videographers", "podcast producers", "music teachers", "recording studios", "DJs and event audio", "graphic designers", "illustrators", "animators", "voice-over artists",
+  "wedding planners", "event planners", "caterers", "florists", "party rental companies", "photo booth businesses", "venue managers", "event staffing agencies", "ticketing for small events", "festival stall holders",
+  "tutors", "language teachers", "exam-prep coaches", "homeschool parents and co-ops", "driving instructors", "career coaches", "life skills coaches", "after-school clubs", "nurseries and daycare", "nannies and babysitters",
+  "bookkeepers", "tax preparers (templates only)", "payroll helpers", "virtual assistants", "freelance writers", "translators", "transcription services", "customer support freelancers", "project managers for hire", "operations consultants",
+  "recruiters", "HR consultants", "staffing agencies", "training companies", "corporate event teams", "office managers", "executive assistants", "small-business consultants", "startup founders (pre-seed)", "nonprofit fundraisers",
+  "restaurants", "cafes and coffee shops", "bakeries", "food trucks", "home bakers", "meal-prep businesses", "juice bars", "catering kitchens", "ghost kitchens", "farmers-market sellers",
+  "auto repair shops", "car detailers", "tyre shops", "car rental small fleets", "bike repair shops", "driving school fleets", "mobile mechanics", "taxi and ride fleet owners", "courier and delivery riders", "logistics dispatchers",
+  "pet groomers", "dog walkers and sitters", "dog trainers", "kennels and boarding", "aquarium and pet shops", "horse stables", "farm shops", "poultry and small farms", "nurseries and plant shops", "beekeepers",
+  "etsy-style craft sellers", "print-on-demand sellers", "dropshipping stores", "cash-on-delivery stores", "mobile accessory shops", "boutique clothing stores", "thrift and resale sellers", "subscription box makers", "handmade soap and candle makers", "jewellery makers",
+  "Youtubers", "newsletter writers", "course creators", "community managers", "social media managers", "SEO freelancers", "paid-ads freelancers", "web designers", "no-code builders", "indie game developers",
+  "dentists (admin only)", "physiotherapy clinics (admin only)", "optical shops", "pharmacy front-desk admin", "veterinary clinic admin", "elderly-care agencies (admin only)", "fitness nutrition coaches (no medical advice)", "wellness retreat hosts", "counselling practice admin (no advice)", "dental lab admin",
+  "travel agents", "tour guides", "hostel and guesthouse owners", "bed-and-breakfast hosts", "camping site owners", "visa-help desks (admin only)", "car-hire desks", "boat and kayak rentals", "ski and surf schools", "airport transfer services",
+  "security guard companies", "cleaning contractors", "waste and recycling collectors", "laundromats and dry cleaners", "printing shops", "sign makers", "locksmiths", "glass and window installers", "solar installers (admin only)", "pest control",
+  "libraries and book clubs", "bookshops", "mosques and community halls (admin only)", "schools (admin only)", "student societies", "sports leagues", "church and charity admin", "neighbourhood associations", "volunteer organisers", "alumni groups"
+ ]
+}

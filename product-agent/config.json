@@ -1,6 +1,6 @@
 {
  "timezone": "Asia/Karachi",
- "run_time_local": "01:20 research, 02:20 / 03:20 / 04:20 build, 05:20 package",
+ "run_time_local": "LANES A-D in parallel: 01:20 research, 02:20 / 03:20 / 04:20 build, 05:20 backfill, 06:20 package (all Asia/Karachi)",
  "us_every_day": true,
  "rotate_regions": [
   "UK",
@@ -45,7 +45,7 @@
    59
   ]
  },
- "max_new_products_per_day": 15,
+ "max_new_products_per_day": 56,
  "min_total_score": 24,
  "banned": [
   "trademarked characters/brands",
@@ -66,17 +66,18 @@
    "sample files if any"
   ],
   "currency_note": "vault shows PKR (Rs); give price in both PKR and USD",
-  "max_zip_mb": 150,
+  "max_zip_mb": 8,
   "draft_only": true,
-  "upload": "manual drag-drop into Products > Import a product pack until the owner gives API access"
+  "upload": "manual drag-drop of every pack-NN.zip into Products > Import a product pack (the vault accepts at most 40 products per import; Failed to fetch means the zip was too big)",
+  "max_products_per_zip": 40
  },
  "daily_target_products": {
-  "min": 10,
-  "target": 12,
-  "max": 15
+  "min": 40,
+  "target": 48,
+  "max": 56
  },
- "niches_per_day": 3,
- "products_per_niche": "4-5",
+ "niches_per_day": 12,
+ "products_per_niche": "4-5 (a lane plans 14, delivers at least 12)",
  "min_software_share": 0.4,
  "focus": "SaaS/software, unique concepts, and everyday SERVICE BUSINESSES converted into sellable products (productized services)",
  "service_business_universe": [
@@ -120,5 +121,19 @@
   "audit/checklist scorer",
   "lead-magnet quiz/estimator",
   "website/landing builder for that trade"
- ]
+ ],
+ "lanes": {
+  "names": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "niches_per_lane": 3,
+  "planned_per_lane": 14,
+  "min_delivered_per_lane": 12,
+  "min_total_delivered": 40,
+  "niche_pool_file": "niche-pool.json",
+  "niche_rule": "day_index = whole days since 2026-11-24 (Asia/Karachi date); lane index A=0 B=1 C=2 D=3; niche j (0..2) = pool[(day_index*12 + lane_index*3 + j) mod len(pool)]; skip an entry only when memory/products.json already has 10+ products for it, then take the next unused entry"
+ }
 }
