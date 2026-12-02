@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COD Settlement Desk</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--acc:#0f7a5c;--bad:#b3261e;--line:#dde2ea}
+*{box-sizing:border-box}body{margin:0 auto;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:12px;max-width:980px}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+button{padding:8px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer}button.sec{background:#fff;color:var(--acc)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:4px 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row>div{min-width:0}.mut{color:var(--mut);font-size:13px}.note{font-size:12px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stat{background:#eef5f2;border-radius:8px;padding:8px;text-align:center}.stat b{display:block;font-size:18px}.stat.bad{background:#fde7e5}.stat.bad b{color:var(--bad)}
+.item{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:4px;text-align:left;border-bottom:1px solid var(--line)}
+#slip{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#fff;border:1px dashed #999;padding:10px}.sig{display:flex;gap:20px;margin-top:30px}.sig div{flex:1;border-top:1px solid #000;padding-top:4px;font-size:12px}
+.tabs button{margin:0 4px 4px 0}
+@media print{body{background:#fff}.noprint{display:none!important}#slipcard{border:0;margin:0}}
+</style></head><body>
+<h1>COD Settlement Desk</h1>
+<p class="mut noprint">One screen per rider per day: orders out, delivered, failed, cash due and cash handed in, shortage carried forward, and a slip both sides sign. Data stays in this browser only. Not payroll or legal advice.</p>
+<div class="card noprint"><div class="row"><div><label for="date">Day</label><input type="date" id="date"></div><div><label for="rider">Rider</label><select id="rider"></select></div></div>
+<div class="tabs" style="margin-top:8px"><button class="sec" data-tab="day">Rider day</button><button class="sec" data-tab="merch">Merchants</button><button class="sec" data-tab="riders">Riders</button><button class="sec" data-tab="data">Data</button></div></div>
+
+<div id="t-day">
+<div class="card noprint"><h2>Settlement</h2><div class="stats" id="stats"></div><p class="note" id="statNote"></p></div>
+<div class="card noprint"><h2>Orders</h2><div id="orders"></div>
+<h2 style="margin-top:12px">Add order</h2><div class="row"><div><label for="oRef">Order ref</label><input id="oRef"></div><div><label for="oAmt">COD amount</label><input id="oAmt" type="number" min="0"></div><div><label for="oMer">Merchant</label><input id="oMer"></div><div><label for="oCus">Customer ref</label><input id="oCus"></div></div><p><button id="addOrder">Add order</button></p>
+<h2>Paste many orders</h2><label for="bulk">One per line: ref,amount</label><textarea id="bulk" rows="4"></textarea><label for="bulkMer">Merchant for these</label><input id="bulkMer"><p><button id="addBulk" class="sec">Add pasted orders</button> <span class="note" id="bulkMsg"></span></p></div>
+<div class="card noprint"><h2>Cash handed in</h2><div id="pays"></div><div class="row"><div><label for="pAmt">Amount</label><input id="pAmt" type="number" min="0"></div><div><label for="pMeth">Method / reference</label><input id="pMeth" placeholder="cash, bank, Raast ref..."></div></div><p><button id="addPay">Add payment</button></p>
+<h2>Agreed deductions (optional)</h2><div id="deds"></div><div class="row"><div><label for="dAmt">Amount</label><input id="dAmt" type="number" min="0"></div><div><label for="dWhy">Reason</label><input id="dWhy"></div></div><p><button id="addDed" class="sec">Add deduction</button></p><p class="note">Deductions are only what you and the rider agreed. Check your local employment rules.</p></div>
+<div class="card" id="slipcard"><h2>Settlement slip</h2><pre id="slip"></pre><div class="sig"><div>Rider signature</div><div>Dispatcher signature</div></div><p class="noprint"><button id="prn">Print slip</button></p></div>
+</div>
+
+<div id="t-merch" hidden><div class="card"><h2>Merchant totals for the day</h2><div id="merch"></div><p class="note">Collected = cash due from delivered and partial orders. Use it for merchant remittance after your own fee.</p></div></div>
+<div id="t-riders" hidden><div class="card"><h2>Riders</h2><div id="riderList"></div><h2 style="margin-top:12px">Add rider</h2><div class="row"><div><label for="rName">Name</label><input id="rName"></div><div><label for="rPhone">Phone</label><input id="rPhone"></div><div><label for="rMode">Base pay is</label><select id="rMode"><option value="day">per day</option><option value="delivery">per delivery</option></select></div><div><label for="rBase">Base pay amount</label><input id="rBase" type="number" min="0"></div><div><label for="rBonus">Bonus per delivery</label><input id="rBonus" type="number" min="0"></div></div><p><button id="addRider">Add rider</button></p></div></div>
+<div id="t-data" hidden><div class="card"><h2>Data</h2><label for="cur">Currency label</label><input id="cur" value="PKR"><p><button class="sec" id="csv">Export CSV</button> <button class="sec" id="sample">Load sample data</button> <button class="del" id="clr">Clear all</button></p><p class="note">Sample data is made-up illustration only.</p></div></div>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+var STATUSES = ['out', 'delivered', 'failed', 'returned', 'partial'];
+function num(v, d) { var n = Number(String(v === null || v === undefined ? '' : v).replace(/,/g, '')); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+// cash the rider should hold for one order
+function cashDue(o) { if (o.status === 'delivered') return Math.max(0, num(o.amount)); if (o.status === 'partial') return Math.min(Math.max(0, num(o.collected)), Math.max(0, num(o.amount))); return 0; }
+function sameDay(a, b) { return String(a) === String(b); }
+function dayOrders(S, riderId, date) { return S.orders.filter(function (o) { return o.riderId === riderId && sameDay(o.date, date); }); }
+function dayPayments(S, riderId, date) { return S.payments.filter(function (p) { return p.riderId === riderId && sameDay(p.date, date); }); }
+function dayDeductions(S, riderId, date) { return (S.deductions || []).filter(function (p) { return p.riderId === riderId && sameDay(p.date, date); }); }
+function sum(arr, f) { return arr.reduce(function (t, x) { return t + f(x); }, 0); }
+function dueOn(S, riderId, date) { return r2(sum(dayOrders(S, riderId, date), cashDue)); }
+function handedOn(S, riderId, date) { return r2(sum(dayPayments(S, riderId, date), function (p) { return num(p.amount); })); }
+// positive = rider owes the firm; negative = firm owes rider (excess handed in)
+function balanceBefore(S, riderId, date) {
+  var dates = {}; S.orders.concat(S.payments).forEach(function (x) { if (x.riderId === riderId && String(x.date) < String(date)) dates[x.date] = 1; });
+  return r2(Object.keys(dates).reduce(function (t, d) { return t + dueOn(S, riderId, d) - handedOn(S, riderId, d); }, 0));
+}
+function riderPay(rider, delivered, deductionsTotal) {
+  var base = rider.payMode === 'delivery' ? num(rider.base) * delivered : num(rider.base);
+  var bonus = num(rider.bonus) * delivered;
+  var gross = base + bonus, ded = Math.max(0, num(deductionsTotal));
+  return { base: r2(base), bonus: r2(bonus), deductions: r2(ded), net: r2(gross - ded) };
+}
+function dayStats(S, riderId, date) {
+  var os = dayOrders(S, riderId, date), rider = S.riders.filter(function (r) { return r.id === riderId; })[0] || {};
+  var c = { out: 0, delivered: 0, failed: 0, returned: 0, partial: 0 };
+  os.forEach(function (o) { if (c[o.status] !== undefined) c[o.status]++; });
+  var due = dueOn(S, riderId, date), handed = handedOn(S, riderId, date), carryIn = balanceBefore(S, riderId, date);
+  var shortage = r2(due - handed), balance = r2(carryIn + shortage);
+  var ded = r2(sum(dayDeductions(S, riderId, date), function (d) { return num(d.amount); }));
+  var pay = riderPay(rider, c.delivered + c.partial, ded);
+  var fees = r2(sum(os.filter(function (o) { return o.status === 'delivered' || o.status === 'partial'; }), function (o) { return num(o.fee); }));
+  return { orders: os.length, counts: c, due: due, handed: handed, shortage: shortage, carryIn: carryIn, balance: balance, pay: pay, fees: fees,
+    openOrders: c.out, unmarked: c.out };
+}
+function merchantTotals(S, date) {
+  var m = {}; S.orders.filter(function (o) { return !date || sameDay(o.date, date); }).forEach(function (o) {
+    var k = o.merchant || '(no merchant)'; m[k] = m[k] || { merchant: k, orders: 0, delivered: 0, failed: 0, returned: 0, out: 0, collected: 0 };
+    m[k].orders++; if (o.status === 'delivered' || o.status === 'partial') m[k].delivered++; else if (o.status === 'failed') m[k].failed++; else if (o.status === 'returned') m[k].returned++; else m[k].out++;
+    m[k].collected = r2(m[k].collected + cashDue(o));
+  }); return Object.keys(m).sort().map(function (k) { return m[k]; });
+}
+// lines like "ORD-1,1500" or "ORD-2 2,500" or "ORD-3;Rs 900"; returns {rows, errors}
+function parseBulk(text) {
+  var rows = [], errors = [];
+  String(text || '').split(/\r?\n/).forEach(function (line, i) {
+    var t = line.trim(); if (!t) return;
+    var m = /^([^\s,;]+)\s*[,;\t]\s*(?:rs\.?|pkr)?\s*([\d][\d,]*(?:\.\d+)?)\s*$/i.exec(t) || /^(\S+)\s+(?:rs\.?|pkr)?\s*([\d][\d,]*(?:\.\d+)?)\s*$/i.exec(t);
+    if (!m) { errors.push({ line: i + 1, text: t }); return; }
+    rows.push({ ref: m[1].trim(), amount: num(m[2]) });
+  }); return { rows: rows, errors: errors };
+}
+function money(n, cur) { var neg = n < 0; var s = Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 }); return (neg ? '-' : '') + (cur ? cur + ' ' : '') + s; }
+function slipText(S, riderId, date, cur) {
+  var rider = S.riders.filter(function (r) { return r.id === riderId; })[0] || {}, d = dayStats(S, riderId, date);
+  var L = ['SETTLEMENT SLIP  ' + date, 'Rider: ' + (rider.name || ''), '',
+    'Orders: ' + d.orders + ' (delivered ' + d.counts.delivered + ', partial ' + d.counts.partial + ', failed ' + d.counts.failed + ', returned ' + d.counts.returned + ', still out ' + d.counts.out + ')',
+    'Cash due today: ' + money(d.due, cur), 'Cash handed in: ' + money(d.handed, cur),
+    (d.shortage >= 0 ? 'Shortage today: ' : 'Excess today: ') + money(Math.abs(d.shortage), cur),
+    'Brought forward: ' + money(d.carryIn, cur),
+    (d.balance >= 0 ? 'Balance owed by rider: ' : 'Balance owed to rider: ') + money(Math.abs(d.balance), cur), '',
+    'Rider pay: base ' + money(d.pay.base, cur) + ' + bonus ' + money(d.pay.bonus, cur) + ' - agreed deductions ' + money(d.pay.deductions, cur) + ' = ' + money(d.pay.net, cur)];
+  return L.join('\n');
+}
+function csvCell(v) { var s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function toCsv(S) { var rn = {}; S.riders.forEach(function (r) { rn[r.id] = r.name; });
+  var L = [['Date', 'Rider', 'Merchant', 'Order ref', 'Customer ref', 'COD amount', 'Status', 'Collected (partial)', 'Cash due', 'Note'].join(',')];
+  S.orders.forEach(function (o) { L.push([o.date, rn[o.riderId], o.merchant, o.ref, o.customer, o.amount, o.status, o.collected, cashDue(o), o.note].map(csvCell).join(',')); });
+  L.push(''); L.push(['Date', 'Rider', 'Cash handed in', 'Method / reference'].join(','));
+  S.payments.forEach(function (p) { L.push([p.date, rn[p.riderId], p.amount, p.method].map(csvCell).join(',')); });
+  return L.join('\r\n'); }
+if (false && typeof module !== 'undefined') module.exports = { STATUSES: STATUSES, cashDue: cashDue, dayStats: dayStats, balanceBefore: balanceBefore, riderPay: riderPay, merchantTotals: merchantTotals, parseBulk: parseBulk, slipText: slipText, csvCell: csvCell, toCsv: toCsv, money: money, num: num };
+
+var KEY='codsettle1',S={riders:[],orders:[],payments:[],deductions:[],cur:'PKR'},cur_rider='',tab='day';
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.riders)S=o}}catch(e){}S.deductions=S.deductions||[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){var d=new Date();function p(n){return(n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function M(n){return money(n,S.cur)}
+function render(){
+ var date=$('date').value||today();$('date').value=date;
+ $('rider').innerHTML=S.riders.map(function(r){return'<option value="'+r.id+'"'+(r.id===cur_rider?' selected':'')+'>'+esc(r.name)+'</option>'}).join('')||'<option value="">(add a rider first)</option>';
+ if(!cur_rider||!S.riders.some(function(r){return r.id===cur_rider}))cur_rider=S.riders.length?S.riders[0].id:'';$('rider').value=cur_rider;
+ ['day','merch','riders','data'].forEach(function(t){$('t-'+t).hidden=(t!==tab)});$('cur').value=S.cur;
+ if(cur_rider){var d=dayStats(S,cur_rider,date);
+  $('stats').innerHTML='<div class="stat"><b>'+d.orders+'</b>orders</div><div class="stat"><b>'+d.counts.delivered+'</b>delivered</div><div class="stat"><b>'+d.counts.failed+'</b>failed</div><div class="stat"><b>'+d.counts.returned+'</b>returned</div><div class="stat"><b>'+M(d.due)+'</b>cash due</div><div class="stat"><b>'+M(d.handed)+'</b>handed in</div><div class="stat'+(d.shortage>0?' bad':'')+'"><b>'+M(d.shortage)+'</b>'+(d.shortage>=0?'shortage today':'excess today')+'</div><div class="stat"><b>'+M(d.carryIn)+'</b>brought forward</div><div class="stat'+(d.balance>0?' bad':'')+'" id="balStat"><b>'+M(d.balance)+'</b>'+(d.balance>=0?'owed by rider':'owed to rider')+'</div><div class="stat"><b>'+M(d.pay.net)+'</b>rider pay</div>';
+  $('statNote').textContent=d.unmarked?d.unmarked+' order(s) still marked "out": mark them delivered, failed or returned before settling.':'';
+  $('orders').innerHTML=dayOrders(S,cur_rider,date).map(function(o){var sel='<select data-st="'+o.id+'">'+STATUSES.map(function(s){return'<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select>';
+   return'<div class="item"><b>'+esc(o.ref)+'</b> · '+M(num(o.amount))+(o.merchant?' · '+esc(o.merchant):'')+(o.customer?' · '+esc(o.customer):'')+'<div class="row"><div>'+sel+'</div><div>'+(o.status==='partial'?'<input type="number" data-col="'+o.id+'" value="'+esc(o.collected||'')+'" placeholder="collected">':'')+'</div></div><button class="del" data-delo="'+o.id+'">Delete</button></div>'}).join('')||'<p class="mut">No orders for this rider on this day.</p>';
+  $('pays').innerHTML=dayPayments(S,cur_rider,date).map(function(p){return'<div class="item">'+M(num(p.amount))+' · '+esc(p.method)+' <button class="del" data-delp="'+p.id+'">Delete</button></div>'}).join('');
+  $('deds').innerHTML=dayDeductions(S,cur_rider,date).map(function(p){return'<div class="item">'+M(num(p.amount))+' · '+esc(p.method)+' <button class="del" data-deld="'+p.id+'">Delete</button></div>'}).join('');
+  $('slip').textContent=slipText(S,cur_rider,date,S.cur);
+ }else{$('stats').innerHTML='';$('orders').innerHTML='<p class="mut">Add a rider on the Riders tab.</p>';$('slip').textContent=''}
+ var mt=merchantTotals(S,date);$('merch').innerHTML=mt.length?'<table><tr><th>Merchant</th><th>Orders</th><th>Deliv.</th><th>Failed</th><th>Ret.</th><th>Collected</th></tr>'+mt.map(function(m){return'<tr><td>'+esc(m.merchant)+'</td><td>'+m.orders+'</td><td>'+m.delivered+'</td><td>'+m.failed+'</td><td>'+m.returned+'</td><td>'+M(m.collected)+'</td></tr>'}).join('')+'</table>':'<p class="mut">No orders on this day.</p>';
+ $('riderList').innerHTML=S.riders.map(function(r){return'<div class="item"><b>'+esc(r.name)+'</b> '+esc(r.phone||'')+'<div class="mut">Base '+M(num(r.base))+(r.payMode==='delivery'?' per delivery':' per day')+', bonus '+M(num(r.bonus))+' per delivery</div><button class="del" data-delr="'+r.id+'">Delete rider and their records</button></div>'}).join('')||'<p class="mut">No riders yet.</p>';
+ save();
+}
+document.addEventListener('click',function(e){var d=e.target.dataset||{};
+ if(d.tab){tab=d.tab;render()}
+ if(d.delo){S.orders=S.orders.filter(function(o){return o.id!==d.delo});render()}
+ if(d.delp){S.payments=S.payments.filter(function(o){return o.id!==d.delp});render()}
+ if(d.deld){S.deductions=S.deductions.filter(function(o){return o.id!==d.deld});render()}
+ if(d.delr&&confirm('Delete this rider and all their orders and payments?')){var id=d.delr;['riders','orders','payments','deductions'].forEach(function(k){S[k]=S[k].filter(function(o){return(k==='riders'?o.id:o.riderId)!==id})});render()}});
+document.addEventListener('change',function(e){var d=e.target.dataset||{};
+ if(d.st){S.orders.forEach(function(o){if(o.id===d.st)o.status=e.target.value});render()}
+ if(d.col){S.orders.forEach(function(o){if(o.id===d.col)o.collected=e.target.value});render()}});
+$('date').onchange=render;$('rider').onchange=function(){cur_rider=$('rider').value;render()};$('cur').onchange=function(){S.cur=$('cur').value;render()};
+$('addOrder').onclick=function(){if(!cur_rider||!$('oRef').value.trim())return;S.orders.push({id:uid(),riderId:cur_rider,date:$('date').value,ref:$('oRef').value.trim(),amount:$('oAmt').value,merchant:$('oMer').value.trim(),customer:$('oCus').value.trim(),status:'out'});['oRef','oAmt','oCus'].forEach(function(i){$(i).value=''});render()};
+$('addBulk').onclick=function(){if(!cur_rider)return;var p=parseBulk($('bulk').value);p.rows.forEach(function(r){S.orders.push({id:uid(),riderId:cur_rider,date:$('date').value,ref:r.ref,amount:r.amount,merchant:$('bulkMer').value.trim(),status:'out'})});$('bulk').value=p.errors.length?p.errors.map(function(x){return x.text}).join('\n'):'';render();$('bulkMsg').textContent=p.rows.length+' added'+(p.errors.length?', '+p.errors.length+' line(s) not understood (left in the box, line numbers: '+p.errors.map(function(x){return x.line}).join(', ')+')':'')};
+$('addPay').onclick=function(){if(!cur_rider||!num($('pAmt').value))return;S.payments.push({id:uid(),riderId:cur_rider,date:$('date').value,amount:$('pAmt').value,method:$('pMeth').value.trim()});$('pAmt').value='';$('pMeth').value='';render()};
+$('addDed').onclick=function(){if(!cur_rider||!num($('dAmt').value))return;S.deductions.push({id:uid(),riderId:cur_rider,date:$('date').value,amount:$('dAmt').value,method:$('dWhy').value.trim()});$('dAmt').value='';$('dWhy').value='';render()};
+$('addRider').onclick=function(){if(!$('rName').value.trim())return;var r={id:uid(),name:$('rName').value.trim(),phone:$('rPhone').value.trim(),payMode:$('rMode').value,base:$('rBase').value,bonus:$('rBonus').value};S.riders.push(r);cur_rider=r.id;['rName','rPhone','rBase','rBonus'].forEach(function(i){$(i).value=''});tab='day';render()};
+$('prn').onclick=function(){window.print()};
+$('csv').onclick=function(){var b=new Blob([toCsv(S)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cod-settlement.csv';a.click()};
+$('clr').onclick=function(){if(confirm('Delete everything?')){S={riders:[],orders:[],payments:[],deductions:[],cur:S.cur};cur_rider='';render()}};
+$('sample').onclick=function(){var D='2026-12-03';S.riders=[{id:'sr1',name:'Sample Rider Ali',phone:'',payMode:'day',base:1000,bonus:20}];cur_rider='sr1';S.orders=[];S.payments=[];S.deductions=[];
+ [1000,1500,2000,2500,3000,3500,4000].forEach(function(a,i){S.orders.push({id:'so'+i,riderId:'sr1',date:D,ref:'SMP-'+(i+1),amount:a,merchant:i<4?'Sample Shop A':'Sample Shop B',status:'delivered'})});
+ S.orders.push({id:'sf1',riderId:'sr1',date:D,ref:'SMP-8',amount:900,merchant:'Sample Shop A',status:'failed'},{id:'sf2',riderId:'sr1',date:D,ref:'SMP-9',amount:800,merchant:'Sample Shop B',status:'failed'},{id:'sf3',riderId:'sr1',date:D,ref:'SMP-10',amount:700,merchant:'Sample Shop A',status:'returned'});
+ S.payments.push({id:'sp1',riderId:'sr1',date:D,amount:17000,method:'cash (sample)'});$('date').value=D;tab='day';render()};
+load();render();
+</script></body></html>
