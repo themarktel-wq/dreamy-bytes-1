@@ -36,7 +36,7 @@ Reuse and adapt tooling from `flowcrate/tools/` (site, brand, covers, packaging,
 
 ## Naming & niche rules (owner feedback 2 Dec — IMPORTANT)
 Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notion templates, MDCAT, home business, property dealers).
-- **Names:** premium English compound names in the style of Skillstack / Flowcrate (two real English words, 8–11 letters, easy to say). No Urdu-mix, no cute misspellings. Quick web check for an obvious conflict in the same niche.
+- **Names:** web-check every name first (Reelhouse and Agentdesk were taken and replaced). Premium English compound names in the style of Skillstack / Flowcrate (two real English words, 8–11 letters, easy to say). No Urdu-mix, no cute misspellings. Quick web check for an obvious conflict in the same niche.
 - **Niches:** only hot, high-ticket-feeling offers that sell on Meta now: AI tools/automation, AI-SaaS-style kits, and courses (course workbook + scripts + templates). Local setups are also English-branded (copy can mix Roman Urdu).
 
 ## Status
@@ -48,7 +48,7 @@ Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notio
 | 04 | International | AI assistants pack for small businesses (Custom GPT / Claude Project configs, system prompts, knowledge files — AI-SaaS style) | Officemind (Agentdesk taken) | done | `setups/dist/Officemind-Setup.zip` (5.8 MB) |
 | 05 | Local (PK) | E-commerce store launch course: Shopify + Daraz + Meta ads + COD ops | Storeline | todo | |
 | 06 | International | Faceless YouTube with AI course kit (niche research, scripts, voice, editing, SEO, monetisation) | Tubeforge | todo | |
-| 07 | Local (PK) | Meta Ads mastery course (Urdu) for freelancers & agency starters | Scalemint | todo | |
+| 07 | Local (PK) | Meta Ads mastery course (Urdu) for freelancers & agency starters | Scalepoint (was Scalemint — avoid reusing "mint" after Clipmint) | todo | |
 | 08 | International | AI automation agency starter kit (offers, proposals, pricing, client onboarding, demo workflows) | Clientflow | todo | |
 | 09 | Local (PK) | AI WhatsApp chatbot & automation kit for Pakistani businesses (AI-SaaS style) | Replybase | todo | |
 | 10 | International | AI marketing prompt system for marketers & creators (prompt OS + templates) | Promptworks | todo | |
