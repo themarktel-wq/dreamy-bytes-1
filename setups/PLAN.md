@@ -2,7 +2,7 @@
 
 Owner request (2026-12-01): starting **2 Dec 2026**, run **5 work sessions every morning between 07:00 and 12:00 Pakistan time**, and build **10 complete digital-product setups — 5 for Pakistan (local) and 5 international**. Deliver **everything together in this chat** at the end (not piece by piece).
 
-Schedule: sessions at 07:07, 08:07, 09:07, 10:07 and 11:07 PKT on 2 Dec and 3 Dec (10 build sessions = 1 setup per session), then a **final delivery session on 3 Dec at 11:55 PKT** that packages and sends everything.
+Schedule (updated 2 Dec): the 2 Dec morning slots were missed, so work started on 2 Dec ~11:40 PKT (niche list + setup 01). Scheduled sessions: 07:07, 08:07, 09:07, 10:07, 11:07 PKT on **3 Dec and 4 Dec** (trigger `trig_01VATuU6hz5xSxNhqe1uGXr7`) for setups 02–10 (+1 buffer session), then **final delivery on 4 Dec at 11:55 PKT** (trigger `trig_0197ftmWftpdNs9QzYKz6EVw`).
 
 ## Niche rules (owner's words: "niches aise hone chahiye jo worldwide ya Pak mein Meta ke through achhe sale ho rahe hon — jaise AI automations, AI SaaS, courses etc.")
 - Pick niches with evidence they sell **through Meta (Facebook/Instagram) ads** right now: e.g. Meta Ad Library activity (many long-running ads), creator/course launches, marketplace bestsellers. Cite sources in each setup's research doc.
@@ -11,6 +11,8 @@ Schedule: sessions at 07:07, 08:07, 09:07, 10:07 and 11:07 PKT on 2 Dec and 3 De
 - Local (Pakistan): PKR pricing, JazzCash/Easypaisa, WhatsApp ordering, Roman Urdu + English copy, Pakistani examples.
 - International: USD pricing, Gumroad/Lemon Squeezy/Payhip, English copy, global examples.
 - Session 1 finalises the list of 10 niches in the table below (with one-line evidence each), then builds setup 01.
+
+Sources for niche choice: Gumroad trends 2026 (conversionproplus.com), Digital Applied AI products guide, Outfy Etsy bestsellers, Udemy Urdu course enrolments (see research chat 2 Dec). Seller blogs = directional, not sales data.
 
 ## What every setup must contain (folder `setups/NN-slug/`)
 1. `research.md` — niche, target buyer, why it sells on Meta (evidence + links), competitors & price points, positioning.
@@ -33,16 +35,16 @@ Reuse and adapt tooling from `flowcrate/tools/` (site, brand, covers, packaging,
 ## Status
 | # | Market | Niche (finalised in session 1) | Brand | Status | Zip |
 |---|---|---|---|---|---|
-| 01 | Local (PK) | | | todo | |
-| 02 | International | | | todo | |
-| 03 | Local (PK) | | | todo | |
-| 04 | International | | | todo | |
-| 05 | Local (PK) | | | todo | |
-| 06 | International | | | todo | |
-| 07 | Local (PK) | | | todo | |
-| 08 | International | | | todo | |
-| 09 | Local (PK) | | | todo | |
-| 10 | International | | | todo | |
+| 01 | Local (PK) | Clothing/fashion brand launch & growth kit (Meta ads, COD, photoshoot) — Pakistani fashion brands are among the biggest local Meta advertisers | | todo | |
+| 02 | International | Notion productivity templates — consistently top Gumroad category | | todo | |
+| 03 | Local (PK) | AI Reels & video editing course kit (Urdu) — Urdu skill courses reach thousands on Udemy/Meta | | todo | |
+| 04 | International | Custom GPT / AI assistant pack for small businesses (AI-SaaS style) | | todo | |
+| 05 | Local (PK) | MDCAT / ECAT AI study packs — huge student/parent audience on Meta | | todo | |
+| 06 | International | Personal finance & budget spreadsheets — evergreen Etsy/Gumroad bestseller | | todo | |
+| 07 | Local (PK) | Home business kit for women (boutique, home bakery, tutoring) — women's digital earning growing | | todo | |
+| 08 | International | Faceless YouTube/TikTok course kit (micro-course: scripts, slides, workbook) | | todo | |
+| 09 | Local (PK) | Property dealers' AI marketing kit (listings, WhatsApp, Meta lead ads) | | todo | |
+| 10 | International | AI marketing prompt vault for coaches & creators | | todo | |
 
-## Final delivery session (3 Dec, 11:55 PKT)
+## Final delivery session (4 Dec, 11:55 PKT)
 Verify all 10 zips exist and open; build one summary PDF (`setups/ALL-SETUPS-SUMMARY.pdf`: niche, brand, products & prices, folder contents for each); then send in this chat: the summary PDF, the 10 zips, and the 10 website videos — all together in one message — with a short Roman Urdu summary of what was built and anything left open.
