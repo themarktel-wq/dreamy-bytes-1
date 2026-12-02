@@ -1,0 +1,17 @@
+# Research: kennels and boarding (2026-12-03, lane B)
+- Kennel software starts roughly $79-114/mo (Gingr $95-114, Kennel Connection $89, DaySmart Pet from $29); PetExec reportedly part of Gingr | https://www.capterra.com/p/136469/Gingr/pricing/ ; https://www.getapp.com/industries-software/a/kennel-connection/alternatives | 2026 | quant | medium
+- Scout boarding & daycare tier $99.99/mo | https://www.softwareadvice.com/pet-sitting/small-business/ | 2026 | quant | low-medium
+- Boarding median $45/night (June 2026 study), Wag July 2026 about $53/night (most $39-76); NYC median $90 | https://www.kennelbooker.com/blog/how-to-price-kennel-boarding-rates.html ; https://wagwalking.com/dog-boarding/cost | 2026 | quant | medium
+- Typical occupancy 60-75% (rule of thumb, unsourced survey) | https://www.kennelbooker.com/blog/how-to-price-kennel-boarding-rates.html | 2026-07 | quant | low. My own arithmetic: $45 x 365 x 60-75% = $9.9-12.3k per run per year before costs (estimate).
+- Holiday stays: 50% deposit common; flat $50-100 per dog; refundable only up to ~2 weeks before; minimum 3-5 night stays | https://www.campbowwow.com/eden-prairie/services-pricing/reservation-policies/ ; https://www.petsmart.com/learning-center/dog-care/pet-boarding-over-the-holidays | 2026 | quant | medium
+- Vaccines: rabies, DHPP, Bordetella, often canine influenza; some must be given 2 weeks before; outside vet records 72 h ahead; incomplete boosters do not count | https://CAMPBOWWOW.COM/lawrenceville-nj/services-pricing/reservation-policies/ | 2026 | qual+quant | medium
+- No-show fee $50 or full price; late pickup $20 after noon or extra day $25; early pickup no refund | https://form.jotform.com/251255203285855 ; https://www.campbowwow.com/westminster/services-pricing/reservation-policies/ | 2026 | quant | low-medium (individual facilities)
+- Feeding/medication errors are process gaps (handoffs, instructions by call/text/in person) | https://www.moego.pet/blog/why-pet-care-mistakes-keep-happening-not-staff-problem | 2026 | qual | low-medium (vendor)
+- NC rules: incident file for injury, illness needing vet care, death, escape; medication record needs name, strength, dose, regimen; escapes cited in enforcement actions | https://www.oah.nc.gov/veterinary-original-rules-0/open ; https://www.ncagr.gov/veterinary/tail-waggin-ranch-0/open | n/d | qual | medium for NC only; state rules vary
+- Labor: measure fully loaded labor incl. owner time; boarding needs weekend/holiday staff; one operator reports turnover cost over $500k (anecdote) | https://pocketsuite.io/post/pet-boarding-labor-efficiency/ ; https://www.aaha.org/trends-magazine/publications/traditional-boarding-services-run-into-changing-times/ | 2025-26 | qual | low
+- Add-ons: 72% of $1M+ pet businesses see add-ons on 4+ of 10 bookings vs 18% of under $150k | https://pocketsuite.io/post/pet-boarding-add-on-revenue/ | 2026 | quant | low (vendor benchmark)
+- Daycare temperament tests: staged, ATTS-style scales; no validated daycare rubric found | https://www.petexec.net/resources/business-operations/dog-temperament-test | n/d | qual | medium -> not planned (no rubric = risky claim)
+- Blocked/thin: overbooking policy not found.
+
+## Gap and reading
+Small kennels pay $79-114/mo for software or use paper. Gaps: vaccine-vs-stay gate, daily round/medication board, holiday peak and deposit planner, profit by run and add-on mix.

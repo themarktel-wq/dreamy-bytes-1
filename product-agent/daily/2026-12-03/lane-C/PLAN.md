@@ -1,5 +1,5 @@
 # Lane C plan 2026-12-03 (PKT)
-Niches (pool rule day_index 9, lane C): aquarium and pet shops, horse stables, farm shops. No niche has 10+ products in memory. Research: 20 searches this run (target 24 not reached; stated honestly), all via web search snippets, no pages opened.
+Niches (pool rule day_index 9, lane C): aquarium and pet shops, horse stables, farm shops. No niche has 10+ products in memory. Research: 18 searches this run (target 24 not reached), all via web search snippets, no pages opened.
 14 products, 7 software (50%). Stages: build1 C01-C05, build2 C06-C10, build3 C11-C14.
 Weakest: C10 (confidence low, legal-adjacent template pack, scores 24), C05, C14. Medical/legal/financial advice avoided; C10 is templates only.
 Novelty: checked against memory/products.json (no aquarium/horse/farm-shop entries); other lanes had not pushed plans at planning time.
