@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuc and Queen Preorder Waitlist Manager</title>
+<style>
+:root{--a:#a16207;--bg:#fffdf3;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:var(--ok)}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.stop:last-child{border:0}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0}main{max-width:none}.printonly{display:block!important}}
+.printonly{display:none}
+
+.pl{display:none}@media print{.scr{display:none!important}}
+</style></head><body>
+<header><h1>Nuc and Queen Preorder Waitlist Manager</h1><small>Order caps, waitlist, deposits and pickup windows for spring nucs, queens and packages. Stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='nucWaitlist.v1';
+var S={products:[],orders:[],windows:[],tpl:'Hi {name}, your {qty} x {product} is ready for pickup on {date}. Balance due: {balance}. Reply to confirm or reschedule.',lastId:0,seq:0,settings:{today:null}};
+var tab='orders';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(o&&o.products)S=o}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+function prod(id){return S.products.filter(function(p){return p.id===id})[0]}
+function ord(id){return S.orders.filter(function(o){return o.id===id})[0]}
+function win(id){return S.windows.filter(function(w){return w.id===id})[0]}
+var HOLD={confirmed:1,ready:1,picked:1};
+function held(pid){var n=0;S.orders.forEach(function(o){if(o.pid===pid&&HOLD[o.status])n+=o.qty});return n}
+function free(pid){var p=prod(pid);return Math.max(0,p.cap-held(pid))}
+function total(o){return r2(o.qty*prod(o.pid).price-(+o.discount||0))}
+function balance(o){return o.status==='cancelled'?0:r2(total(o)-(+o.paid||0))}
+function depositDue(o){return r2(o.qty*prod(o.pid).deposit)}
+// first-come order; an order that does not fit is skipped and never blocks smaller ones behind it
+function promote(pid){
+  var out=[];
+  S.orders.filter(function(o){return o.pid===pid&&o.status==='waitlist'}).sort(function(a,b){return a.seq-b.seq}).forEach(function(o){
+    if(o.qty<=free(pid)){o.status='confirmed';out.push(o.id)}});
+  return out;
+}
+function addProduct(o){S.lastId++;var p={id:S.lastId,name:o.name,price:+o.price||0,cap:+o.cap||0,deposit:+o.deposit||0};S.products.push(p);save();return p}
+function addWindow(label,date){S.lastId++;var w={id:S.lastId,label:label||'',date:date};S.windows.push(w);save();return w}
+function addOrder(o){
+  S.lastId++;S.seq++;
+  var r={id:S.lastId,seq:S.seq,name:o.name||'',phone:o.phone||'',pid:o.pid,qty:+o.qty||1,paid:+o.paid||0,discount:+o.discount||0,wid:o.wid||null,status:'waitlist'};
+  S.orders.push(r);promote(r.pid);save();return r;
+}
+function setPaid(id,amt){var o=ord(id);o.paid=r2(amt);save()}
+function depositReceived(id){var o=ord(id);o.paid=Math.max(+o.paid||0,depositDue(o));save()}
+function cancel(id){var o=ord(id);var was=HOLD[o.status];o.status='cancelled';var pr=was?promote(o.pid):[];save();return pr}
+function setStatus(id,st){var o=ord(id);o.status=st;if(st==='picked')o.paid=total(o);save()}
+function setCap(pid,cap){prod(pid).cap=+cap;var pr=promote(pid);save();return pr}
+function shiftWindows(days){S.windows.forEach(function(w){w.date=addDays(w.date,days)});save()}
+function message(o){var w=o.wid?win(o.wid):null;return S.tpl.replace(/\{name\}/g,o.name).replace(/\{product\}/g,prod(o.pid).name).replace(/\{qty\}/g,o.qty).replace(/\{date\}/g,w?w.date:'(date to be set)').replace(/\{balance\}/g,money(balance(o)))}
+function report(){
+  return S.products.map(function(p){
+    var picked=0,rev=0,disc=0,conf=0,wl=0;
+    S.orders.forEach(function(o){if(o.pid!==p.id)return;if(o.status==='picked'){picked+=o.qty;rev+=total(o);disc+=+o.discount||0}if(HOLD[o.status])conf+=o.qty;if(o.status==='waitlist')wl+=o.qty});
+    return {name:p.name,list:p.price,cap:p.cap,confirmed:conf,waitlisted:wl,pickedUnits:picked,revenue:r2(rev),avgRealized:picked?r2(rev/picked):null,discounts:r2(disc),unsold:Math.max(0,p.cap-conf)};
+  });
+}
+function csvq(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(){var L=['id,customer,phone,product,qty,status,pickup_date,total,deposit_paid,balance'];S.orders.forEach(function(o){var w=o.wid?win(o.wid):null;L.push([o.id,o.name,o.phone,prod(o.pid).name,o.qty,o.status,w?w.date:'',total(o),o.paid,balance(o)].map(csvq).join(','))});return L.join('\n')}
+/* ---------- UI ---------- */
+function nav(){var t=[['orders','Orders'],['prod','Products and caps'],['win','Pickup windows'],['sheet','Pickup sheet'],['rep','Realized price']];
+  document.getElementById('nav').innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function val(id){return document.getElementById(id).value}
+function render(){nav();var m=document.getElementById('main');m.innerHTML=tab==='orders'?vOrders():tab==='prod'?vProd():tab==='win'?vWin():tab==='sheet'?vSheet():vRep()}
+function popts(sel){return S.products.map(function(p){return '<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')}
+function wopts(){return '<option value="">no window</option>'+S.windows.map(function(w){return '<option value="'+w.id+'">'+esc(w.label)+' '+w.date+'</option>'}).join('')}
+function vOrders(){
+  if(!S.products.length)return '<div class="card"><h2>Start here</h2><p>Add your products and caps first.</p><p><button class="b" onclick="uiSample()">Load sample data (fictional)</button> <button class="b g" onclick="go(\'prod\')">Add products</button></p></div>';
+  var h='<div class="card scr"><h2>Take an order</h2><div class="row"><div><label>Customer</label><input id="on"></div><div><label>Phone</label><input id="op"></div><div><label>Product</label><select id="opr">'+popts()+'</select></div><div><label>Qty</label><input id="oq" type="number" min="1" value="1"></div><div><label>Deposit received $</label><input id="od" type="number" step="0.01" value="0"></div><div><label>Discount $</label><input id="odi" type="number" step="0.01" value="0"></div><div><label>Pickup window</label><select id="ow">'+wopts()+'</select></div></div><p><button class="b" onclick="uiOrder()">Add order</button> <span class="mut">If the cap is full the order goes on the waitlist automatically.</span></p></div>';
+  if(!S.orders.length)return h+'<div class="card mut">No orders yet.</div>';
+  h+='<div class="card wrap"><table><tr><th>#</th><th>Customer</th><th>Item</th><th class="n">Qty</th><th>Status</th><th class="n">Deposit</th><th class="n">Balance</th><th class="scr"></th></tr>';
+  S.orders.slice().sort(function(a,b){return a.seq-b.seq}).forEach(function(o){var cls={confirmed:'ok',ready:'ok',picked:'',waitlist:'warn',cancelled:'bad'}[o.status];
+    var w=o.wid?win(o.wid):null;
+    h+='<tr><td>'+o.id+'</td><td>'+esc(o.name)+'<br><span class="mut">'+esc(o.phone)+(w?' | '+w.date:'')+'</span></td><td>'+esc(prod(o.pid).name)+'</td><td class="n">'+o.qty+'</td><td><span class="pill '+cls+'">'+o.status+'</span></td><td class="n">'+money(o.paid)+'<br><span class="mut">due '+money(depositDue(o))+'</span></td><td class="n">'+money(balance(o))+'</td><td class="scr">'+(o.status!=='cancelled'&&o.status!=='picked'?'<button class="b g" onclick="uiDep('+o.id+')">Deposit in</button> '+(o.status!=='waitlist'?'<button class="b g" onclick="uiSt('+o.id+',\'ready\')">Ready</button> <button class="b g" onclick="uiSt('+o.id+',\'picked\')">Picked up</button> ':'')+'<button class="b g" onclick="uiMsg('+o.id+')">Message</button> <button class="b d" onclick="uiCancel('+o.id+')">Cancel</button>':'')+'</td></tr>'});
+  return h+'</table></div><p class="scr"><button class="b" onclick="uiCsv()">Download CSV</button></p>'}
+function vProd(){
+  var h='<div class="card scr"><h2>Add a product</h2><div class="row"><div><label>Name</label><input id="pn" placeholder="e.g. 5-frame nuc"></div><div><label>Price $</label><input id="pp" type="number" step="0.01"></div><div><label>Order cap (units)</label><input id="pc" type="number"></div><div><label>Deposit per unit $</label><input id="pdp" type="number" step="0.01"></div></div><p><button class="b" onclick="uiProd()">Add product</button></p></div>';
+  h+='<div class="card wrap"><table><tr><th>Product</th><th class="n">Price</th><th class="n">Deposit</th><th class="n">Cap</th><th class="n">Held</th><th class="n">Free</th><th class="scr">Change cap</th></tr>';
+  S.products.forEach(function(p){h+='<tr><td>'+esc(p.name)+'</td><td class="n">'+money(p.price)+'</td><td class="n">'+money(p.deposit)+'</td><td class="n">'+p.cap+'</td><td class="n">'+held(p.id)+'</td><td class="n">'+free(p.id)+'</td><td class="scr"><input id="cap'+p.id+'" type="number" value="'+p.cap+'" style="width:70px"> <button class="b g" onclick="uiCap('+p.id+')">Set</button></td></tr>'});
+  return h+'</table></div><p class="mut">Raising a cap promotes waitlisted orders automatically, oldest first.</p>'}
+function vWin(){
+  var h='<div class="card scr"><h2>Pickup windows</h2><div class="row"><div><label>Label</label><input id="wl" placeholder="e.g. Saturday morning"></div><div><label>Date</label><input id="wd" type="date"></div></div><p><button class="b" onclick="uiWin()">Add window</button></p></div><div class="card"><table><tr><th>Window</th><th>Date</th></tr>';
+  S.windows.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(w){h+='<tr><td>'+esc(w.label)+'</td><td>'+w.date+'</td></tr>'});
+  return h+'</table></div><div class="card scr"><h2>Weather shift</h2><div class="row"><div><label>Move all windows by (days, negative = earlier)</label><input id="sh" type="number" value="7"></div></div><p><button class="b" onclick="uiShift()">Shift all windows</button> <span class="mut">Then use Message on each order to send the new date.</span></p><label>Message template</label><textarea id="tpl" rows="3" onchange="S.tpl=this.value;save()">'+esc(S.tpl)+'</textarea><p class="mut">Placeholders: {name} {product} {qty} {date} {balance}</p></div>'}
+function vSheet(){
+  var h='<div class="card"><h2>Pickup sheet</h2>';var any=false;
+  var groups=S.windows.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(w){return {t:w.label+' - '+w.date,id:w.id}});groups.push({t:'No window set',id:null});
+  groups.forEach(function(g){var rows=S.orders.filter(function(o){return (o.wid||null)===g.id&&(o.status==='confirmed'||o.status==='ready')});if(!rows.length)return;any=true;
+    h+='<h2>'+esc(g.t)+'</h2><table><tr><th>Customer</th><th>Item</th><th class="n">Qty</th><th class="n">Balance due</th><th>Done</th></tr>';
+    rows.forEach(function(o){h+='<tr><td>'+esc(o.name)+'<br><span class="mut">'+esc(o.phone)+'</span></td><td>'+esc(prod(o.pid).name)+'</td><td class="n">'+o.qty+'</td><td class="n">'+money(balance(o))+'</td><td>[ ]</td></tr>'});h+='</table>'});
+  if(!any)h+='<p>No confirmed orders to hand over.</p>';
+  return h+'</div><p class="scr"><button class="b" onclick="window.print()">Print</button></p>'}
+function vRep(){
+  var h='<div class="card wrap"><h2>Realized price (picked-up orders only)</h2><table><tr><th>Product</th><th class="n">List</th><th class="n">Cap</th><th class="n">Held</th><th class="n">Waitlist</th><th class="n">Picked up</th><th class="n">Revenue</th><th class="n">Avg / unit</th><th class="n">Discounts</th><th class="n">Unsold cap</th></tr>';
+  report().forEach(function(r){h+='<tr><td>'+esc(r.name)+'</td><td class="n">'+money(r.list)+'</td><td class="n">'+r.cap+'</td><td class="n">'+r.confirmed+'</td><td class="n">'+r.waitlisted+'</td><td class="n">'+r.pickedUnits+'</td><td class="n">'+money(r.revenue)+'</td><td class="n">'+(r.avgRealized==null?'-':money(r.avgRealized))+'</td><td class="n">'+money(r.discounts)+'</td><td class="n">'+r.unsold+'</td></tr>'});
+  return h+'</table><p class="mut">Avg per unit is what you really received after discounts. Unsold cap = capacity not yet held by an order.</p></div>'}
+function uiSample(){var a=addProduct({name:'5-frame nuc (fictional)',price:150,cap:10,deposit:50}),b=addProduct({name:'Mated queen (fictional)',price:40,cap:20,deposit:10});addWindow('Pickup A','2027-04-24');addWindow('Pickup B','2027-05-08');render()}
+function uiOrder(){if(!val('on')){toast('Enter a customer name');return}var o=addOrder({name:val('on'),phone:val('op'),pid:+val('opr'),qty:val('oq'),paid:val('od'),discount:val('odi'),wid:val('ow')?+val('ow'):null});toast(o.status==='waitlist'?'Cap full: added to waitlist':'Order confirmed');render()}
+function uiDep(id){depositReceived(id);render()}
+function uiSt(id,s){setStatus(id,s);render()}
+function uiCancel(id){var pr=cancel(id);toast(pr.length?pr.length+' waitlist order(s) promoted':'Cancelled');render()}
+function uiMsg(id){var m=message(ord(id));try{navigator.clipboard.writeText(m)}catch(e){}prompt('Message (copied if allowed):',m)}
+function uiProd(){if(!val('pn'))return;addProduct({name:val('pn'),price:val('pp'),cap:val('pc'),deposit:val('pdp')});render()}
+function uiCap(pid){var pr=setCap(pid,val('cap'+pid));toast(pr.length?pr.length+' promoted from waitlist':'Cap updated');render()}
+function uiWin(){if(!val('wd'))return;addWindow(val('wl'),val('wd'));render()}
+function uiShift(){shiftWindows(+val('sh')||0);toast('Windows shifted');render()}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
+function uiCsv(){dl('preorders.csv',csv(),'text/csv')}
+window.NucApp={S:function(){return S},reset:function(){S={products:[],orders:[],windows:[],tpl:S.tpl,lastId:0,seq:0,settings:{today:null}};save()},addProduct:addProduct,addWindow:addWindow,addOrder:addOrder,cancel:cancel,setStatus:setStatus,setCap:setCap,shiftWindows:shiftWindows,message:message,report:report,balance:balance,total:total,csv:csv,depositReceived:depositReceived,render:render};
+load();render();
+</script></body></html>

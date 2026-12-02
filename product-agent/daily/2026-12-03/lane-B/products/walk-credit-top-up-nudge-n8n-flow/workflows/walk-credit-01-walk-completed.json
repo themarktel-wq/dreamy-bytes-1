@@ -1,0 +1,1076 @@
+{
+ "name": "01 Walk Credit 1: count a finished walk and nudge when credits run low",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "walk-completed",
+    "options": {}
+   },
+   "id": "64c38047-e8b2-52b9-8441-0238aaac0969",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "webhookId": "dc9954a4-6039-5e17-866c-f066fb9a7324"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Dog Walking Co",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "6f124deb-0095-59fe-9eb2-76da5c87b4a2",
+       "name": "walkerName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "92931a16-1c11-596d-ad1e-2d03bea64b46",
+       "name": "nudgeAt",
+       "value": "2",
+       "type": "string"
+      },
+      {
+       "id": "709fc29a-38dc-505e-b0a3-0bed9373893d",
+       "name": "repeatDays",
+       "value": "7",
+       "type": "string"
+      },
+      {
+       "id": "6a2467b3-4a42-5708-bd57-e1f871a6ef38",
+       "name": "nudgeTemplate",
+       "value": "Hi {name}, {dog} has {credits} walk(s) left in the current pack. To keep walks going without a gap, you can top up here: {link}",
+       "type": "string"
+      },
+      {
+       "id": "31cb7885-14bd-5de7-baf9-833ca44bafe7",
+       "name": "finalTemplate",
+       "value": "Hi {name}, {dog}'s walk pack is now used up. When you are ready for more walks, you can top up here: {link} . Thank you!",
+       "type": "string"
+      },
+      {
+       "id": "4d0c7a14-6592-5a34-9fee-4746ba84ee2d",
+       "name": "twilioSid",
+       "value": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "db75649e-71d1-579c-8ef1-d6b9951b0336",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nconst id = String(b.client_id || '').trim(), em = String(b.email || '').trim().toLowerCase();\nreturn [{ json: { client_id: id, email: em } }];"
+   },
+   "id": "7fb992c9-b3a9-5416-80cc-51fd80cd84b4",
+   "name": "Normalize",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    680,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Credits",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "36285465-4e1a-59e4-b1cd-9f99b1e838e6",
+   "name": "Read Credits",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json;\nconst today = new Date().toISOString().slice(0, 10);\nconst days = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);\nconst first = s => String(s || '').trim().split(/\\s+/)[0] || 'there';\nconst sign = '\\n\\n' + c.walkerName + ', ' + c.businessName;\nconst fill = (t, r, credits) => String(t).replace(/\\{name\\}/g, first(r.client)).replace(/\\{dog\\}/g, String(r.dog || 'your dog')).replace(/\\{credits\\}/g, String(credits)).replace(/\\{link\\}/g, String(r.payment_link || '')) + sign;\nconst num = v => { const n = parseInt(String(v).trim(), 10); return isNaN(n) ? null : n; };\nconst decide = (r, credits, justWalked) => {\n  const email = String(r.email || '').trim(), phone = String(r.phone || '').trim();\n  const base = { client_id: String(r.client_id), client: r.client, dog: r.dog, to_email: email, to_phone: phone, credits_left: credits, last_nudged: String(r.last_nudged || ''), final_sent: String(r.final_sent || ''), last_walk: justWalked ? today : String(r.last_walk || '') };\n  const hasPayLink = /^https?:\\/\\//.test(String(r.payment_link || '').trim());\n  if (credits === 0 && !base.final_sent) return { ...base, action: 'final', channel: email ? 'email' : 'owner', final_sent: 'yes', last_nudged: today, subject: 'Your walk pack is used up', text: fill(c.finalTemplate, r, 0), owner_subject: 'Pack used up: ' + r.client, owner_text: r.client + ' (' + (r.dog || 'dog') + ') has 0 walks left. ' + (email ? 'A final note was sent.' : 'No email on file, please contact them: ' + (phone || 'no phone either') + '.') + (hasPayLink ? '' : ' Note: no valid payment_link in the sheet row.') };\n  if (credits > 0 && credits <= Number(c.nudgeAt) && (!base.last_nudged || days(today, base.last_nudged) >= Number(c.repeatDays))) return { ...base, action: 'nudge', channel: email ? 'email' : 'owner', last_nudged: today, subject: credits + ' walk(s) left in your pack', text: fill(c.nudgeTemplate, r, credits), owner_subject: 'Low credits, no email: ' + r.client, owner_text: r.client + ' (' + (r.dog || 'dog') + ') is down to ' + credits + ' walk(s) and has no email on file. Contact: ' + (phone || 'no phone either') + '.' + (hasPayLink ? ' Payment link: ' + r.payment_link : ' No valid payment_link in the sheet row.') };\n  return { ...base, action: 'none' };\n};\n\nconst n = $('Normalize').first().json;\nconst rows = $input.all().map(i => i.json).filter(r => r && r.client_id !== undefined && String(r.client_id) !== '');\nconst r = rows.find(x => (n.client_id && String(x.client_id) === n.client_id) || (!n.client_id && n.email && String(x.email || '').trim().toLowerCase() === n.email));\nif (!r) return [{ json: { found: false, who: n.client_id || n.email || '(nothing sent)' } }];\nconst cur = num(r.credits_left);\nif (cur === null) return [{ json: { found: true, action: 'badcredits', client_id: String(r.client_id), client: r.client, owner_subject: 'Check sheet: ' + r.client, owner_text: 'The credits_left value for ' + r.client + ' is not a number, so the walk was not counted. Please fix the sheet.' } }];\nif (cur <= 0) return [{ json: { found: true, action: 'unpaid', client_id: String(r.client_id), client: r.client, credits_left: 0, owner_subject: 'Unpaid walk: ' + r.client, owner_text: 'A walk was completed for ' + r.client + ' (' + (r.dog || 'dog') + ') but they have 0 credits left. Please invoice or ask for a top-up.' + (String(r.payment_link || '').startsWith('http') ? ' Payment link: ' + r.payment_link : '') } }];\nconst d = decide(r, cur - 1, true);\nreturn [{ json: { found: true, ...d } }];"
+   },
+   "id": "9c9ccb6c-506b-5b74-bf89-e82f7230512f",
+   "name": "Apply walk",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "d81be4e9-dcc0-569e-a924-7f7dfc333f22",
+       "leftValue": "={{ !!(!$json.found) }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "a389132d-6c21-57c4-9c57-7397f56cc309",
+   "name": "IF jsonfound",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1340,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ 'Walk for unknown client: ' + $json.who }}",
+    "emailFormat": "text",
+    "text": "={{ 'A walk-completed message arrived for ' + $json.who + ' but no matching client_id or email is in the Credits sheet.' }}",
+    "options": {}
+   },
+   "id": "bd6afd8f-f461-59b8-b2d3-49bb90a78d0a",
+   "name": "Alert owner: unknown client",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    180
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "59ead32f-acc8-585f-af7f-132a166daec1",
+       "leftValue": "={{ !!($json.action === 'badcredits' || $json.action === 'unpaid') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "b01b48f0-55c3-5085-a79c-cefdd051e002",
+   "name": "IF jsonaction  badcredits  jsonaction",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1560,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $('Apply walk').item.json.owner_subject }}",
+    "emailFormat": "text",
+    "text": "={{ $('Apply walk').item.json.owner_text }}",
+    "options": {}
+   },
+   "id": "a733fc30-26e2-59c5-a989-c86672aefbc4",
+   "name": "Alert owner: check credits",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "d85fba4b-7509-5d6a-acad-1a88a3f6b50e",
+       "leftValue": "={{ !!($json.action === 'nudge') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "a8af43b8-1d71-5c4a-9d79-71db9f6522b3",
+   "name": "IF jsonaction  nudge",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1780,
+    540
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "34ab4917-8263-5c77-be60-8de9361f67f6",
+       "leftValue": "={{ !!($('Apply walk').item.json.channel === 'owner') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "bda2a901-b2c9-55ff-809b-d17649607345",
+   "name": "IF Apply walkitemjsonchannel  owner",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2000,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $('Apply walk').item.json.owner_subject }}",
+    "emailFormat": "text",
+    "text": "={{ $('Apply walk').item.json.owner_text }}",
+    "options": {}
+   },
+   "id": "180c2ecf-d679-5cf7-9639-cc35239a22a4",
+   "name": "Alert owner (no email) 1",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2220,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Credits",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "client_id": "={{ $('Apply walk').item.json.client_id }}",
+      "credits_left": "={{ $('Apply walk').item.json.credits_left }}",
+      "last_nudged": "={{ $('Apply walk').item.json.last_nudged }}",
+      "final_sent": "={{ $('Apply walk').item.json.final_sent }}",
+      "last_walk": "={{ $('Apply walk').item.json.last_walk }}"
+     },
+     "matchingColumns": [
+      "client_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "361491a0-085a-56e8-a81f-3cafc9a0e0a6",
+   "name": "Mark nudged (owner) 1",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2440,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Apply walk').item.json.to_email }}",
+    "subject": "={{ $('Apply walk').item.json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $('Apply walk').item.json.text }}",
+    "options": {}
+   },
+   "id": "810087d8-ca45-510f-9f28-c57c5df02df5",
+   "name": "Email nudge 1",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2220,
+    540
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ 'https://api.twilio.com/2010-04-01/Accounts/' + $('Config').first().json.twilioSid + '/Messages.json' }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBasicAuth",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "To",
+       "value": "={{ $('Apply walk').item.json.to_phone }}"
+      },
+      {
+       "name": "From",
+       "value": "={{ $('Config').first().json.twilioFrom }}"
+      },
+      {
+       "name": "Body",
+       "value": "={{ $('Apply walk').item.json.text }}"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "294ac8fc-4ce8-518f-9450-cee62b91dd8d",
+   "name": "SMS nudge (disabled by default) 1",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2440,
+    540
+   ],
+   "credentials": {
+    "httpBasicAuth": {
+     "id": "",
+     "name": "Twilio (Basic Auth: Account SID / Auth Token)"
+    }
+   },
+   "disabled": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Credits",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "client_id": "={{ $('Apply walk').item.json.client_id }}",
+      "credits_left": "={{ $('Apply walk').item.json.credits_left }}",
+      "last_nudged": "={{ $('Apply walk').item.json.last_nudged }}",
+      "final_sent": "={{ $('Apply walk').item.json.final_sent }}",
+      "last_walk": "={{ $('Apply walk').item.json.last_walk }}"
+     },
+     "matchingColumns": [
+      "client_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "72e875cb-a892-59b2-9dcb-12a46bd7d7cf",
+   "name": "Mark nudged 1",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2660,
+    540
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "821e127e-9aef-502e-b2c9-dc31d1cdd4b8",
+       "leftValue": "={{ !!($json.action === 'final') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "349ef5b7-9d11-5de3-92ad-e4212886c629",
+   "name": "IF jsonaction  final",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2000,
+    660
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "fa273c6b-2377-5391-a0f5-13cd13d78be4",
+       "leftValue": "={{ !!($('Apply walk').item.json.channel === 'email') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "28028226-3f60-55a1-848c-54a3ae5a4cce",
+   "name": "IF Apply walkitemjsonchannel  email",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2220,
+    540
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Apply walk').item.json.to_email }}",
+    "subject": "={{ $('Apply walk').item.json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $('Apply walk').item.json.text }}",
+    "options": {}
+   },
+   "id": "569fa412-4558-5695-8398-84533cab16cc",
+   "name": "Email final note 1",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2440,
+    420
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $('Apply walk').item.json.owner_subject }}",
+    "emailFormat": "text",
+    "text": "={{ $('Apply walk').item.json.owner_text }}",
+    "options": {}
+   },
+   "id": "d0f84141-0efd-5ab1-935b-c8e0ebcd8c06",
+   "name": "Alert owner: pack used up 1",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2660,
+    420
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Credits",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "client_id": "={{ $('Apply walk').item.json.client_id }}",
+      "credits_left": "={{ $('Apply walk').item.json.credits_left }}",
+      "last_nudged": "={{ $('Apply walk').item.json.last_nudged }}",
+      "final_sent": "={{ $('Apply walk').item.json.final_sent }}",
+      "last_walk": "={{ $('Apply walk').item.json.last_walk }}"
+     },
+     "matchingColumns": [
+      "client_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "8d8fc0a2-c82b-5e9a-9593-1ba95c588300",
+   "name": "Mark final 1",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2880,
+    420
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $('Apply walk').item.json.owner_subject }}",
+    "emailFormat": "text",
+    "text": "={{ $('Apply walk').item.json.owner_text }}",
+    "options": {}
+   },
+   "id": "2516e087-df7b-5fed-bb55-fc69159c53ab",
+   "name": "Alert owner: pack used up (no email) 1",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2440,
+    660
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Credits",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "client_id": "={{ $('Apply walk').item.json.client_id }}",
+      "credits_left": "={{ $('Apply walk').item.json.credits_left }}",
+      "last_nudged": "={{ $('Apply walk').item.json.last_nudged }}",
+      "final_sent": "={{ $('Apply walk').item.json.final_sent }}",
+      "last_walk": "={{ $('Apply walk').item.json.last_walk }}"
+     },
+     "matchingColumns": [
+      "client_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "ccebbda5-bdec-56a1-9129-4e2b77c5a34a",
+   "name": "Mark final (owner) 1",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2660,
+    660
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Credits",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "client_id": "={{ $('Apply walk').item.json.client_id }}",
+      "credits_left": "={{ $('Apply walk').item.json.credits_left }}",
+      "last_nudged": "={{ $('Apply walk').item.json.last_nudged }}",
+      "final_sent": "={{ $('Apply walk').item.json.final_sent }}",
+      "last_walk": "={{ $('Apply walk').item.json.last_walk }}"
+     },
+     "matchingColumns": [
+      "client_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "220aa722-848a-5f92-ace8-49c6eda460b3",
+   "name": "Update credits",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2220,
+    780
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Walk Credit 1: count a finished walk and nudge when credits run low\nPOST {\"client_id\":\"C001\"} (or {\"email\":\"...\"}) after each walk. The flow subtracts one credit, and when credits reach your threshold it emails the client a payment link (at most once per repeat period). At zero it sends a final note and alerts you; a walk with no credits left alerts you as unpaid.\n\n**Setup**\n1. Create a Google Sheet with a tab named Credits using the header row in Credits-sample.xlsx (client_id, client, dog, email, phone, credits_left, pack_size, payment_link, last_nudged, final_sent, last_walk). Paste the sheet ID into the Config node (sheetId).\n2. In Config set your name and business, your own email (ownerEmail), the nudge threshold (nudgeAt, default 2 walks left) and how many days to wait before nudging again (repeatDays, default 7). Edit the two message templates; {name}, {dog}, {credits} and {link} are filled in automatically.\n3. Attach credentials on nodes with a warning icon: Google Sheets OAuth2 and SMTP. The SMS node is disabled by default; enable it and add Twilio (HTTP Basic Auth) only if clients have agreed to text messages. Messaging consent rules vary by region.\n4. Put a payment link (Stripe, PayPal, Square or any URL starting with https://) in the payment_link column for each client.\n5. Test with your own email as the client before activating. Dates are written to the sheet as YYYY-MM-DD in UTC.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "94f81647-29ed-5f32-83af-4f6d3be94d1d",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Normalize",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalize": {
+   "main": [
+    [
+     {
+      "node": "Read Credits",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Credits": {
+   "main": [
+    [
+     {
+      "node": "Apply walk",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Apply walk": {
+   "main": [
+    [
+     {
+      "node": "IF jsonfound",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonfound": {
+   "main": [
+    [
+     {
+      "node": "Alert owner: unknown client",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IF jsonaction  badcredits  jsonaction",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonaction  badcredits  jsonaction": {
+   "main": [
+    [
+     {
+      "node": "Alert owner: check credits",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IF jsonaction  nudge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonaction  nudge": {
+   "main": [
+    [
+     {
+      "node": "IF Apply walkitemjsonchannel  owner",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IF jsonaction  final",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF Apply walkitemjsonchannel  owner": {
+   "main": [
+    [
+     {
+      "node": "Alert owner (no email) 1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Email nudge 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Alert owner (no email) 1": {
+   "main": [
+    [
+     {
+      "node": "Mark nudged (owner) 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Email nudge 1": {
+   "main": [
+    [
+     {
+      "node": "SMS nudge (disabled by default) 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "SMS nudge (disabled by default) 1": {
+   "main": [
+    [
+     {
+      "node": "Mark nudged 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonaction  final": {
+   "main": [
+    [
+     {
+      "node": "IF Apply walkitemjsonchannel  email",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Update credits",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF Apply walkitemjsonchannel  email": {
+   "main": [
+    [
+     {
+      "node": "Email final note 1",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Alert owner: pack used up (no email) 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Email final note 1": {
+   "main": [
+    [
+     {
+      "node": "Alert owner: pack used up 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Alert owner: pack used up 1": {
+   "main": [
+    [
+     {
+      "node": "Mark final 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Alert owner: pack used up (no email) 1": {
+   "main": [
+    [
+     {
+      "node": "Mark final (owner) 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}
