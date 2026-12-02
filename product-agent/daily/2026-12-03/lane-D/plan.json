@@ -1,0 +1,452 @@
+{
+ "date": "2026-12-03",
+ "lane": "D",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "poultry and small farms",
+  "nurseries and plant shops",
+  "beekeepers"
+ ],
+ "niche_pool_index": [
+  117,
+  118,
+  119
+ ],
+ "total": 14,
+ "software_count": 7,
+ "software_share": 0.5,
+ "stage_counts": {
+  "build1": 5,
+  "build2": 5,
+  "build3": 4
+ },
+ "products": [
+  {
+   "id": "d20261203-D01",
+   "niche": "poultry and small farms",
+   "name": "Egg Route and Prepay Ledger",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Single-file egg-customer ledger where each customer has a prepaid dozen balance, standing weekly order and pickup/delivery stop, so the seller sees who owes eggs, who owes money and the day's route in one screen.",
+   "persona": "Backyard or small-farm egg seller with 10-60 regular customers, 15-30 dozen/week",
+   "pain_points": "Customers pay on pickup, prepay or pay later; spreadsheets go stale; apps track hens not customers",
+   "pitch_points": "Prepaid balance per customer; standing orders; today's route and pick list; unpaid list; one-time price, works offline",
+   "features": [
+    "Customers: name, phone, stop/area, standing dozens per week, price per dozen, notes",
+    "Payments: prepaid dozens or cash credit; balance auto-updates on each delivery",
+    "Weekly sheet: expected dozens vs eggs available (user enters weekly supply), shortfall warning",
+    "Today view: pick list and route order, mark delivered/paid",
+    "Reports: owed eggs, unpaid, revenue by week; CSV export/import; localStorage; print pick list"
+   ],
+   "build_spec": "Single-file HTML, vanilla JS, no libraries. Data in localStorage with JSON export/import. Entities customer/delivery/payment. Balance = prepaid_dozens - delivered_dozens, money_balance = payments - delivered*price. Unit tests (Node or Playwright): 3 customers, 4 weeks, hand-computed balances; skip-week and price-change cases; 390px phone width; sample data button. No legal claims.",
+   "evidence_refs": [
+    "P4",
+    "P6",
+    "P1"
+   ],
+   "score": 27,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D02",
+   "niche": "poultry and small farms",
+   "name": "True Cost per Dozen and Egg Price Calculator",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 12,
+   "price_pkr": 3360,
+   "unique_concept": "Spreadsheet that turns your own feed bills, flock size, laying rate, cartons and market fees into true cost per dozen and a profit-per-dozen price table, with the extension $3.37 benchmark shown as a labelled reference only.",
+   "persona": "Hobby flock owner starting to sell eggs",
+   "pain_points": "Sells at $4-5/dozen without knowing real cost; feed is the biggest cost; labor ignored",
+   "pitch_points": "Know cost per dozen in 10 minutes; price table for 3 channels (neighbors, market, store); break-even hens",
+   "features": [
+    "Inputs sheet: hens, avg lay rate %, feed bags/price, bedding, cartons, labels, vet/other, labor hours and rate",
+    "Cost per dozen with and without labor; feed pounds per dozen check vs 4.5 lb reference (editable)",
+    "Price table for channels with market fee % and wholesale discount; margin per dozen and per month",
+    "Break-even hens and sensitivity (feed price +10/20%)",
+    "Sample data and a short how-to sheet"
+   ],
+   "build_spec": "openpyxl via tools/sheets pipeline. Sheets: README, Inputs, Costs, Pricing, Sensitivity. All formulas live (no hardcoded results), data validation, protected formula cells, named input styles. Test: recalculate in LibreOffice, compare to hand-computed example (e.g. 12 hens, 70% lay, feed $24/50 lb). Add 'reference only' note citing extension sheet; no advice.",
+   "evidence_refs": [
+    "P2",
+    "P3",
+    "P9"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D03",
+   "niche": "poultry and small farms",
+   "name": "Flock Age and Replacement Planner",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Enter each hatch cohort and the tool projects egg output by age with editable decline rates, flags when a cohort stops paying for its feed and shows when to add chicks so weekly dozens stay on target.",
+   "persona": "Flock owner or small egg seller with 2-4 age groups",
+   "pain_points": "Production drops with age (peak years 1-2, sporadic by 3-4 per extension) but timing is unclear; sources disagree",
+   "pitch_points": "See next 24 months of dozens per week; know when to order chicks; cohort break-even vs feed",
+   "features": [
+    "Cohorts: breed label, hatch date, count, current lay rate, mortality",
+    "Decline curve editable (default year-1/2/3/4 rates labelled 'example, set your own')",
+    "Monthly projection chart (canvas) and weekly dozens target gap",
+    "Feed cost per cohort and net per hen; 'review this cohort' flag when net below user threshold",
+    "Chick order date suggestion: hatch lead time + point-of-lay age (user inputs)",
+    "Export CSV, localStorage"
+   ],
+   "build_spec": "Single-file HTML. Projection math: dozens_week = hens*lay_rate*7/12 with age-based rate lookup interpolated by months. No hardcoded biology claims: defaults editable and labelled. Tests: 2 cohorts, hand-computed month 1/6/12 values; chart renders; 390px width.",
+   "evidence_refs": [
+    "P7",
+    "P2",
+    "P1"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D04",
+   "niche": "poultry and small farms",
+   "name": "Egg Carton Label and Compliance Checklist Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Fill-in carton label sheets (Avery-style grids) with safe-handling statement, name/address, pack date, dozen count and 'keep refrigerated' fields, plus a state-rule worksheet where the seller records what their own department of agriculture requires.",
+   "persona": "Egg seller moving from friends to farmers market or co-op",
+   "pain_points": "Rules differ by state; CSA does not exempt sellers; labels done last minute",
+   "pitch_points": "Print-ready labels; checklist to ask the state; pack-date and cleaning log",
+   "features": [
+    "Label sheets for 12-dozen sizes (30/sheet and 6/sheet grids), editable fields",
+    "State-rule worksheet: where to call, what to ask, what to write, date checked",
+    "Egg handling log: collect, wash/dry, candle (if required), store temp, pack date",
+    "Customer handout: safe handling and storage",
+    "Disclaimer page: not legal advice, verify with state"
+   ],
+   "build_spec": "python-docx with tools/builders: tables for label grids, content controls not required. Render to PDF via LibreOffice and check 1-page-per-sheet and text overflow. Test by opening in docx2pdf render and viewing images. Do not quote regulation text: only list what to ask. Safe-handling statement shown as editable placeholder with note to check 21 CFR 101.17(h).",
+   "evidence_refs": [
+    "P5",
+    "P6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D05",
+   "niche": "poultry and small farms",
+   "name": "Broiler Batch Profit Planner",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "One batch sheet (25-200 birds) that takes chick price, feed conversion, processing fee and sale price per pound to show cost per pound, profit per batch and the price that hits a target margin, with feed-price sensitivity from extension rules of thumb.",
+   "persona": "Small farm raising pastured broilers or meat birds in batches",
+   "pain_points": "Processing fees $3-$5/bird and feed cost swing; price set by guess",
+   "pitch_points": "Know cost per lb before the first batch; compare 3 processor quotes",
+   "features": [
+    "Inputs: chicks, mortality %, feed conversion (3:1 default editable), feed price per ton, bedding, processing per bird, labor",
+    "Outputs: cost per bird, per lb dressed, profit per batch, price for target margin",
+    "Feed price sensitivity table (+$100/ton adds about $0.20/lb reference, formula-driven)",
+    "Processor comparison (3 quotes)",
+    "Multi-batch season summary"
+   ],
+   "build_spec": "openpyxl, live formulas, validation. Sheets: README, Batch, Compare, Season. LibreOffice recalc test against hand-calculated 100-bird example. Reference-only notes naming extension sources, no advice.",
+   "evidence_refs": [
+    "P8",
+    "P9"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D06",
+   "niche": "nurseries and plant shops",
+   "name": "Plant Guarantee Policy and Claims Log",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Pick your guarantee rules (window per plant category, repotting voids, one replacement only, store credit vs refund), print the policy sign, then log each claim and see the outstanding store-credit liability and which plants fail most.",
+   "persona": "Owner of a plant shop or small garden center",
+   "pain_points": "Policies vary widely, staff improvise, claims eat margin and nobody tracks them",
+   "pitch_points": "Written policy in 10 minutes; claim log with decisions; credit liability and failure report",
+   "features": [
+    "Policy builder: categories (houseplants, annuals, perennials, trees), window days, exclusions (clearance, repotted, replacement), remedy",
+    "Printable counter sign and receipt wording",
+    "Claim log: date, plant, purchase date, receipt Y/N, repotted Y/N, auto eligibility check, remedy, value",
+    "Store-credit ledger with outstanding balance and expiry (user-set)",
+    "Report: claims by plant/supplier, cost of guarantee as % of sales (user enters sales)"
+   ],
+   "build_spec": "Single-file HTML, localStorage, JSON/CSV export. Eligibility = rule engine over policy JSON. Tests: 6 claims across categories, boundary day (window day N and N+1), repot-voids rule, replacement-once rule, liability sum. Not legal advice note for consumer-law differences by region.",
+   "evidence_refs": [
+    "N4",
+    "N3",
+    "N1"
+   ],
+   "score": 27,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D07",
+   "niche": "nurseries and plant shops",
+   "name": "Sell-Through and Markdown Planner",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Enter plant lots with cost, retail, qty and delivery date and the tool shows sell-through vs days on shelf, then proposes a markdown ladder that never drops below your margin floor and shows the cash freed.",
+   "persona": "Independent garden center or plant shop owner-buyer",
+   "pain_points": "Markdown timing is guesswork; hype fades; no sell-through benchmark exists so it must use your own numbers",
+   "pitch_points": "Stop discounting by gut; see which lots are stuck; cash recovered from each markdown step",
+   "features": [
+    "Lot table: plant, supplier, cost, price, qty received, qty sold, received date",
+    "Sell-through %, days on shelf, weekly sell rate and projected sell-out date",
+    "Markdown ladder: step % and days (user set); margin floor check; suggested next action flag",
+    "Cash tied up in slow lots and recovery estimate",
+    "Print markdown list for the floor; CSV in/out; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Projection = qty_remaining / weekly_rate. Ladder applies from price, floor from cost*(1+min margin). Tests: 5 lots hand-computed, floor clamp, zero-sales lot, phone width. No external benchmark values; say so on screen.",
+   "evidence_refs": [
+    "N2",
+    "N8",
+    "N1"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D08",
+   "niche": "nurseries and plant shops",
+   "name": "Crop Back-Planner Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Choose the sale week for each crop and the sheet works backwards to sowing/sticking and potting dates, shows bench space needed per week and flags weeks where you run out of space.",
+   "persona": "Small grower-retailer or nursery propagating its own stock",
+   "pain_points": "Timing is worked out by hand; space crunch discovered late",
+   "pitch_points": "Back-plan by sale week; weekly bench-space chart; propagation calendar print",
+   "features": [
+    "Crop table: crop, sale week, weeks propagation, weeks finishing, losses %, qty to sell",
+    "Auto dates: stick/sow week, pot-up week, space per stage",
+    "Weekly bench-space usage vs capacity with conditional formatting",
+    "Calendar view by month; sample crops (user edits, no horticultural claims)",
+    "README on how to use"
+   ],
+   "build_spec": "openpyxl live formulas using WEEKNUM/DATE; capacity chart (openpyxl BarChart). Test via LibreOffice recalc with 4 sample crops; boundary year-wrap weeks. Editable durations only; sample values labelled illustrative.",
+   "evidence_refs": [
+    "N6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D09",
+   "niche": "nurseries and plant shops",
+   "name": "Trade Availability List and Order Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "One workbook where the nursery edits the weekly availability list, trade customers get a clean order sheet, and the order sheet turns into a delivery note and invoice with deferred-payment terms and open-balance tracking.",
+   "persona": "Small wholesale nursery supplying landscapers and garden centers",
+   "pain_points": "Weekly lists emailed by hand, stock changes, no light invoicing for trade accounts",
+   "pitch_points": "Availability to order to invoice in one file; accounts balance; fewer stock mismatches",
+   "features": [
+    "Stock sheet: plant, size, price tiers, qty available, minimum order",
+    "Order sheet: customer picks plant/qty, price tier auto, availability check warns on oversell",
+    "Delivery note and invoice print layout; invoice number counter",
+    "Accounts: invoices, payments, due dates, ageing buckets",
+    "Weekly availability print/export page"
+   ],
+   "build_spec": "openpyxl, data validation lists, XLOOKUP-free (use INDEX/MATCH for compatibility), protected layout sheets. LibreOffice recalc test with 3 customers/6 orders; ageing buckets hand-checked.",
+   "evidence_refs": [
+    "N7",
+    "N1"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D10",
+   "niche": "nurseries and plant shops",
+   "name": "Back-In-Stock Waitlist n8n Flow",
+   "type": "n8n",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 35,
+   "price_pkr": 9800,
+   "unique_concept": "n8n flow that watches a Sheet of customer plant requests and, when the owner updates stock for a plant, emails or messages only the people waiting for that plant, capped so one customer gets one note per restock.",
+   "persona": "Plant shop that gets 'tell me when you have X' requests",
+   "pain_points": "Requests live in notebooks and DMs; customers forgotten when rare plants arrive",
+   "pitch_points": "Turn waitlist into sales; set up once with Google Sheets + Gmail/SMTP",
+   "features": [
+    "Sheet schema: customer, contact, plant, requested date, notified flag",
+    "Trigger when stock sheet row qty goes from 0 to >0 (polling schedule)",
+    "Match waitlist rows, send templated email, mark notified, log",
+    "Opt-out column honored; daily send cap",
+    "Setup guide and test payloads"
+   ],
+   "build_spec": "Use tools/n8n pipeline and sim.js simulator for tests (no live credentials). Nodes: Schedule, Google Sheets x2, Code (match), IF, Gmail/Send Email, Sheets update. State clearly: simulator-only test, not run on a live n8n.",
+   "evidence_refs": [
+    "N3",
+    "N1"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D11",
+   "niche": "beekeepers",
+   "name": "Apiary Inspection and Varroa Log",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Phone-first one-time-purchase inspection log with a two-tap inspection form, queen/brood/stores fields, varroa counts converted to mites per 100 bees, and your own treatment thresholds with alerts and a treatment-efficacy check.",
+   "persona": "Hobby and sideline beekeeper with 2-40 colonies",
+   "pain_points": "Subscription apps cost $35-$70/yr, too many taps, photos fail; records needed to judge treatments",
+   "pitch_points": "Pay once; works offline; varroa threshold alerts you set; per-colony history and printable record",
+   "features": [
+    "Apiary/yard and hive list with order of visit",
+    "Fast inspection form: queen seen, eggs, brood pattern, stores, temperament, notes, tasks",
+    "Varroa log: alcohol wash or sugar roll count, bees sampled, % computed",
+    "Thresholds editable (defaults 1% spring, 2% otherwise labelled 'example from public extension guidance')",
+    "Treatment log with before/after check; colony timeline; CSV export; print record; localStorage"
+   ],
+   "build_spec": "Single-file HTML, vanilla JS. Mites/100 bees = mites/sample_bees*100. Tests: 3 hives with hand-computed percentages, threshold flag boundaries, treatment efficacy % = (before-after)/before, 390px width, offline. Not veterinary advice note.",
+   "evidence_refs": [
+    "B1",
+    "B2",
+    "B4",
+    "B3"
+   ],
+   "score": 28,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D12",
+   "niche": "beekeepers",
+   "name": "Honey Jar True Cost and Price Calculator",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 12,
+   "price_pkr": 3360,
+   "unique_concept": "Spreadsheet that adds jar, lid, label, bottling time, driving, booth fee and a share of equipment to give cost per jar for each size and the market, retail and wholesale price that reaches a target margin.",
+   "persona": "Sideline beekeeper selling at farmers markets or to shops",
+   "pain_points": "Sideliners undercount costs; price at $1/oz by habit; wholesale discount ignored",
+   "pitch_points": "True cost per jar; wholesale vs retail margin; booth break-even jars",
+   "features": [
+    "Inputs: harvest lb, container sizes, jar/lid/label costs, extracting and bottling hours, labor rate, equipment cost spread over years",
+    "Cost per jar by size; price table retail, market and wholesale (discount % editable)",
+    "Market day break-even: booth fee, travel, hours -> jars needed",
+    "Margin check against 40-60% rule of thumb (labelled blog reference)",
+    "Sample data"
+   ],
+   "build_spec": "openpyxl live formulas, validation, protected formulas. LibreOffice recalc test with hand-computed example (e.g. 100 lb, 12 oz jars). Sheets README, Inputs, Jar Cost, Prices, Market Day.",
+   "evidence_refs": [
+    "B5",
+    "B6",
+    "B9"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D13",
+   "niche": "beekeepers",
+   "name": "Nuc and Queen Preorder Waitlist Manager",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Seller-side manager for spring nucs, queens and packages: set an order cap per product, take deposits and waitlist overflow, assign pickup windows, and print a pickup sheet with balance due.",
+   "persona": "Small producer selling 10-100 nucs/queens a season",
+   "pain_points": "Pre-orders Dec-Feb with caps and shifting dates handled in notes and texts; realized price differs from list",
+   "pitch_points": "Cap and waitlist automatic; deposits and balances clear; weather-shift reschedule in one click",
+   "features": [
+    "Products: nuc, queen, package with price, cap, deposit",
+    "Orders: customer, qty, deposit paid, status (confirmed/waitlist/ready/picked up)",
+    "Auto waitlist when cap reached; promote when a cancellation frees a slot",
+    "Pickup windows with shift-all-by-N-days and message template",
+    "Realized price report after discounts and unsold; CSV; print pickup sheet"
+   ],
+   "build_spec": "Single-file HTML + localStorage. Tests: cap 10 with 12 orders -> 2 waitlisted, cancel promotes first waitlist, shift windows, balance due math, 390px width.",
+   "evidence_refs": [
+    "B8"
+   ],
+   "score": 25,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261203-D14",
+   "niche": "beekeepers",
+   "name": "Honey Label and Lot Record Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Fill-in honey label templates showing net weight in ounces and grams in the lower part of the label, lot code and producer block, plus a harvest-to-jar lot log and a state-rule checklist the seller fills in themselves.",
+   "persona": "Beekeeper bottling honey for markets or shops",
+   "pain_points": "Label rules vary by state; net weight placement and metric conversion are easy to get wrong",
+   "pitch_points": "Print-ready labels; lot traceability; rule checklist for their own state",
+   "features": [
+    "Label grids for 8/12/16 oz jars with editable producer, address, net weight oz and g, lot, best-by",
+    "Net weight conversion table oz to g (rounded after conversion)",
+    "Harvest and lot log: apiary, extraction date, moisture reading, jars filled",
+    "State checklist: who to ask, what to confirm, date checked",
+    "Disclaimer: not legal advice; check state department"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF with LibreOffice and view PNGs to check no overflow. Conversion values computed by script (1 oz = 28.3495 g) and verified in tests. No quoted regulation text.",
+   "evidence_refs": [
+    "B7",
+    "B5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no poultry, nursery or bee products exist; closest are generic inventory tracker and restaurant/landlord tools). Other lanes' plans for today not pushed at planning time."
+  }
+ ]
+}
