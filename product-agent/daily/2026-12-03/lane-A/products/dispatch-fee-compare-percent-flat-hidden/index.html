@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatch Fee Compare</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--acc:#c2541a;--bad:#b3261e;--ok:#1b7a3d;--line:#dde2ea}
+*{box-sizing:border-box}body{margin:0 auto;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:12px;max-width:980px}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+button{padding:8px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer;margin:2px 4px 2px 0}button.sec{background:#fff;color:var(--acc)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row>div,.row3>div{min-width:0}.mut{color:var(--mut);font-size:13px}.note{font-size:12px;color:var(--mut)}
+.plan{border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}.plan h3{margin:0 0 4px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;text-align:left;border-bottom:1px solid var(--line)}tr.best td{background:#e7f5ec;font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#fff;border:1px dashed #999;padding:10px;overflow-wrap:anywhere}
+@media print{body{background:#fff}.noprint{display:none!important}.card{border:0}}
+</style></head><body>
+<h1>Dispatch Fee Compare</h1>
+<p class="mut noprint">See what the same truck pays under a percentage, a flat weekly fee, or a percentage plus weekly tech and setup fees, and where the plans cross over. Dispatchers: find the percent you need. Everything is computed from the numbers you type. Not legal or financial advice.</p>
+<div class="card noprint"><h2>The truck</h2><div class="row"><div><label for="gross">Average weekly gross</label><input id="gross" type="number" min="0" value="6000"></div><div><label for="loads">Loads per week (optional)</label><input id="loads" type="number" min="0" value="4"></div><div><label for="low">Low-week gross (optional)</label><input id="low" type="number" min="0" value="3000"></div><div><label for="high">High-week gross (optional)</label><input id="high" type="number" min="0" value="9000"></div><div><label for="weeks">Weeks to compare</label><input id="weeks" type="number" min="1" value="12"></div><div><label for="cur">Currency label</label><input id="cur" value="USD"></div></div></div>
+<div class="card noprint"><h2>Plans (up to 4)</h2><div id="plans"></div><p><button id="addPlan" class="sec">Add plan</button> <button id="example" class="sec">Load an editable example</button> <button id="clr" class="sec">Clear plans</button></p><p class="note">Weekly cost = the larger of (percent of gross + flat fee) and the minimum fee, plus the weekly tech fee. A one-time setup fee is added once and spread over the weeks you compare. The example uses figures from public dispatcher pages (about 5 to 10 percent, about $350 a week for flat plans, $25 to $75 tech fees); they are illustrations that vary by company, not quotes.</p></div>
+<div class="card"><h2>Comparison</h2><div id="result"></div></div>
+<div class="card"><h2>Where the plans cross</h2><div id="cross"></div></div>
+<div class="card"><h2>Cheapest plan by week type</h2><div id="scen"></div></div>
+<div class="card noprint"><h2>Dispatcher side: what do I need to charge?</h2><div class="row"><div><label for="trucks">Trucks you dispatch</label><input id="trucks" type="number" min="0" value="5"></div><div><label for="dgross">Average weekly gross per truck</label><input id="dgross" type="number" min="0" value="6000"></div><div><label for="target">Monthly income you want</label><input id="target" type="number" min="0" value="3000"></div><div><label for="costs">Monthly costs to cover (software, phone...)</label><input id="costs" type="number" min="0" value="0"></div></div><div id="need"></div></div>
+<div class="card"><h2>Printable summary</h2><pre id="sum"></pre><p class="noprint"><button id="prn">Print</button> <button id="csv" class="sec">Export CSV</button></p></div>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+var WEEKS_PER_MONTH = 52 / 12;
+function num(v, d) { var n = Number(String(v === null || v === undefined ? '' : v).replace(/,/g, '')); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+// weekly cost of a plan at a weekly gross: base = max(percent part + flat, minimum), then the weekly tech fee is added
+function weeklyCost(p, gross) { var g = Math.max(0, num(gross)); var base = g * Math.max(0, num(p.pct)) / 100 + Math.max(0, num(p.flat)); base = Math.max(base, Math.max(0, num(p.minFee))); return base + Math.max(0, num(p.tech)); }
+function totalCost(p, gross, weeks) { var w = Math.max(1, Math.round(num(weeks, 12))); return weeklyCost(p, gross) * w + Math.max(0, num(p.setup)); }
+function effectivePct(p, gross, weeks) { var w = Math.max(1, Math.round(num(weeks, 12))), g = num(gross) * w; return g > 0 ? totalCost(p, gross, w) / g * 100 : 0; }
+// cost per week with setup spread over the horizon (used for crossover so one-time fees are counted)
+function weeklyEquivalent(p, gross, weeks) { var w = Math.max(1, Math.round(num(weeks, 12))); return weeklyCost(p, gross) + Math.max(0, num(p.setup)) / w; }
+// crossover weekly gross where plan a and plan b cost the same (piecewise linear because of minimum fees); null if they never cross
+function crossover(a, b, weeks, maxGross) {
+  var hi = Math.max(1, num(maxGross, 100000)), pts = [0, hi];
+  [a, b].forEach(function (p) { var pc = Math.max(0, num(p.pct)) / 100; if (pc > 0 && num(p.minFee) > 0) { var k = (num(p.minFee) - Math.max(0, num(p.flat))) / pc; if (k > 0 && k < hi) pts.push(k); } });
+  pts.sort(function (x, y) { return x - y; });
+  var d = function (g) { return weeklyEquivalent(a, g, weeks) - weeklyEquivalent(b, g, weeks); };
+  for (var i = 0; i < pts.length - 1; i++) {
+    var lo = pts[i], up = pts[i + 1], dl = d(lo), du = d(up);
+    if (Math.abs(dl) < 1e-9 && Math.abs(du) < 1e-9) continue; // identical across this stretch
+    if (Math.abs(dl) < 1e-9) return r2(lo);
+    if (dl * du < 0 || Math.abs(du) < 1e-9) return r2(lo + (up - lo) * (dl / (dl - du)));
+  }
+  return null;
+}
+function bestPlan(plans, gross, weeks) { var best = null; plans.forEach(function (p, i) { var c = weeklyEquivalent(p, gross, weeks); if (best === null || c < best.cost - 1e-9) best = { index: i, name: p.name, cost: c }; }); return best; }
+function compare(plans, o) {
+  var weeks = Math.max(1, Math.round(num(o.weeks, 12))), g = num(o.gross);
+  var rows = plans.map(function (p) { return { name: p.name, weekly: r2(weeklyCost(p, g)), total: r2(totalCost(p, g, weeks)), effPct: r2(effectivePct(p, g, weeks)), headlinePct: num(p.pct) }; });
+  var cross = []; for (var i = 0; i < plans.length; i++) for (var j = i + 1; j < plans.length; j++) { var x = crossover(plans[i], plans[j], weeks, o.maxGross); if (x !== null) cross.push({ a: plans[i].name, b: plans[j].name, gross: x }); }
+  var scen = [['low', o.low], ['average', o.gross], ['high', o.high]].filter(function (s) { return num(s[1]) > 0; }).map(function (s) { var bp = bestPlan(plans, num(s[1]), weeks); return { label: s[0], gross: num(s[1]), best: bp ? bp.name : '', cost: bp ? r2(bp.cost) : 0 }; });
+  return { weeks: weeks, rows: rows, cross: cross, scenarios: scen };
+}
+// dispatcher side: percent needed to reach a monthly target, and the flat weekly fee that would do the same
+function dispatcherNeeds(o) {
+  var trucks = Math.max(0, num(o.trucks)), gross = Math.max(0, num(o.gross)), target = Math.max(0, num(o.target)) + Math.max(0, num(o.costs));
+  var monthlyGross = trucks * gross * WEEKS_PER_MONTH;
+  return { monthlyGross: r2(monthlyGross), neededMonthly: r2(target), pct: monthlyGross > 0 ? r2(target / monthlyGross * 100) : null, flatWeekly: trucks > 0 ? r2(target / (trucks * WEEKS_PER_MONTH)) : null };
+}
+function summaryText(plans, o, cur) { var c = compare(plans, o), L = ['DISPATCH FEE COMPARISON', 'Average weekly gross: ' + cur + ' ' + num(o.gross).toFixed(2) + ' | Horizon: ' + c.weeks + ' weeks', ''];
+  c.rows.forEach(function (r) { L.push(r.name + ': ' + cur + ' ' + r.weekly.toFixed(2) + '/week, ' + cur + ' ' + r.total.toFixed(2) + ' over ' + c.weeks + ' weeks, real cost ' + r.effPct.toFixed(2) + '% of gross (headline ' + r.headlinePct + '%)'); });
+  L.push(''); c.cross.forEach(function (x) { L.push(x.a + ' and ' + x.b + ' cost the same at about ' + cur + ' ' + x.gross.toFixed(2) + ' weekly gross'); });
+  if (!c.cross.length) L.push('No crossover: one plan is always cheaper in the range checked.'); L.push(''); c.scenarios.forEach(function (s) { L.push('At ' + s.label + ' gross ' + cur + ' ' + s.gross.toFixed(2) + ': cheapest is ' + s.best); });
+  L.push('', 'Numbers come from the plans you entered. Not legal or financial advice.'); return L.join('\n'); }
+function csvCell(v) { var s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function toCsv(plans, o) { var c = compare(plans, o), L = [['Plan', 'Weekly cost', 'Total cost', 'Weeks', 'Real % of gross', 'Headline %'].join(',')]; c.rows.forEach(function (r) { L.push([r.name, r.weekly, r.total, c.weeks, r.effPct, r.headlinePct].map(csvCell).join(',')); }); return L.join('\r\n'); }
+if (false && typeof module !== 'undefined') module.exports = { weeklyCost: weeklyCost, totalCost: totalCost, effectivePct: effectivePct, crossover: crossover, bestPlan: bestPlan, compare: compare, dispatcherNeeds: dispatcherNeeds, summaryText: summaryText, csvCell: csvCell, toCsv: toCsv, WEEKS_PER_MONTH: WEEKS_PER_MONTH };
+
+var KEY='dispatchfee1',S={plans:[]};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.plans)S=o}}catch(e){}}
+function save(){try{S.in={};['gross','loads','low','high','weeks','cur','trucks','dgross','target','costs'].forEach(function(i){S.in[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function opt(){return{gross:$('gross').value,low:$('low').value,high:$('high').value,weeks:$('weeks').value,maxGross:Math.max(20000,num($('high').value)*3,num($('gross').value)*3)}}
+function F(n){return $('cur').value+' '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function renderPlans(){var f=[['pct','Percent of gross'],['flat','Flat weekly fee'],['tech','Weekly tech fee'],['setup','One-time setup fee'],['minFee','Minimum weekly fee']];
+ $('plans').innerHTML=S.plans.map(function(p,i){return'<div class="plan"><label for="pn'+i+'">Plan name</label><input id="pn'+i+'" data-i="'+i+'" data-f="name" value="'+esc(p.name)+'"><div class="row3">'+f.map(function(x){return'<div><label for="p'+x[0]+i+'">'+x[1]+'</label><input id="p'+x[0]+i+'" type="number" min="0" step="any" data-i="'+i+'" data-f="'+x[0]+'" value="'+esc(p[x[0]]||'')+'"></div>'}).join('')+'</div><button class="sec" data-del="'+i+'">Remove plan</button></div>'}).join('')||'<p class="mut">No plans yet. Add one or load the example.</p>';$('addPlan').disabled=S.plans.length>=4}
+function render(){
+ var o=opt(),c=compare(S.plans,o),best=S.plans.length?bestPlan(S.plans,num(o.gross),o.weeks):null,loads=num($('loads').value);
+ $('result').innerHTML=S.plans.length?'<table><tr><th>Plan</th><th>Per week</th><th>'+c.weeks+' weeks</th><th>Real % of gross</th><th>Headline %</th>'+(loads>0?'<th>Per load</th>':'')+'</tr>'+c.rows.map(function(r,i){var hid=r.effPct-r.headlinePct>0.005&&r.headlinePct>0;return'<tr'+(best&&best.index===i?' class="best"':'')+'><td>'+esc(r.name)+'</td><td>'+F(r.weekly)+'</td><td>'+F(r.total)+'</td><td'+(hid?' class="bad"':'')+'>'+r.effPct.toFixed(2)+'%</td><td>'+r.headlinePct+'%</td>'+(loads>0?'<td>'+F(r.weekly/loads)+'</td>':'')+'</tr>'}).join('')+'</table><p class="note">Green row = cheapest at your average weekly gross. Red real % = fees on top of the headline percent.</p>':'<p class="mut">Add plans to compare.</p>';
+ $('cross').innerHTML=c.cross.length?'<ul>'+c.cross.map(function(x){return'<li>'+esc(x.a)+' vs '+esc(x.b)+': equal at about <b>'+F(x.gross)+'</b> weekly gross</li>'}).join('')+'</ul>':'<p class="mut">'+(S.plans.length>1?'No crossover in the range checked: one plan is cheaper throughout.':'Add at least two plans.')+'</p>';
+ $('scen').innerHTML=c.scenarios.length&&S.plans.length?'<table><tr><th>Week type</th><th>Gross</th><th>Cheapest plan</th><th>Cost</th></tr>'+c.scenarios.map(function(s){return'<tr><td>'+s.label+'</td><td>'+F(s.gross)+'</td><td>'+esc(s.best)+'</td><td>'+F(s.cost)+'</td></tr>'}).join('')+'</table>':'<p class="mut">Enter gross amounts above.</p>';
+ var d=dispatcherNeeds({trucks:$('trucks').value,gross:$('dgross').value,target:$('target').value,costs:$('costs').value});
+ $('need').innerHTML=d.pct===null?'<p class="mut">Enter trucks and gross.</p>':'<p>Gross under management: <b>'+F(d.monthlyGross)+'</b> a month. To earn <b>'+F(d.neededMonthly)+'</b> a month you need about <b>'+d.pct.toFixed(2)+'%</b> of gross, or a flat <b>'+F(d.flatWeekly)+'</b> per truck per week (using '+(52/12).toFixed(2)+' weeks a month). Carrier-side tech or setup fees would come on top of what you collect.</p>';
+ $('sum').textContent=S.plans.length?summaryText(S.plans,o,$('cur').value):'';save()}
+document.addEventListener('input',function(e){var d=e.target.dataset||{};if(d.f!==undefined){S.plans[+d.i][d.f]=e.target.value;render()}});
+document.addEventListener('click',function(e){var d=e.target.dataset||{};if(d.del!==undefined){S.plans.splice(+d.del,1);renderPlans();render()}});
+['gross','loads','low','high','weeks','cur','trucks','dgross','target','costs'].forEach(function(i){$(i).addEventListener('input',render)});
+$('addPlan').onclick=function(){if(S.plans.length<4){S.plans.push({name:'Plan '+(S.plans.length+1)});renderPlans();render()}};
+$('clr').onclick=function(){S.plans=[];renderPlans();render()};
+$('example').onclick=function(){S.plans=[{name:'Example: 8% of gross',pct:8},{name:'Example: flat weekly',flat:350,tech:50},{name:'Example: 7% plus tech fee',pct:7,tech:50},{name:'Example: 6% plus setup',pct:6,setup:300}];renderPlans();render()};
+$('prn').onclick=function(){window.print()};
+$('csv').onclick=function(){var b=new Blob([toCsv(S.plans,opt())],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dispatch-fee-compare.csv';a.click()};
+load();if(S.in)Object.keys(S.in).forEach(function(k){if($(k))$(k).value=S.in[k]});renderPlans();render();
+</script></body></html>

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "d20261203-B11",
+  "name": "VaccineGate: Boarding Vaccine and Stay Checker",
+  "slug": "vaccinegate-boarding-vaccine-and-stay-checker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261203-B12",
+  "name": "RoundBoard: Daily Feeding, Medication and Incident Board",
+  "slug": "roundboard-daily-feeding-medication-and-incident-board",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261203-B13",
+  "name": "Holiday Peak Booking and Deposit Planner",
+  "slug": "holiday-peak-booking-and-deposit-planner",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261203-B14",
+  "name": "Kennel Run Profit and Add-On Mix Sheet",
+  "slug": "kennel-run-profit-and-add-on-mix-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ }
+]

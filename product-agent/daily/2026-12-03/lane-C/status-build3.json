@@ -1,0 +1,38 @@
+[
+ {
+  "id": "d20261203-C11",
+  "name": "Consignment Settlement Ledger for Farm Shops",
+  "slug": "consignment-settlement-ledger-farm-shops",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261203/lanec3.py). Recalculated with LibreOffice headless: 2,499 formulas, zero errors, 45 value checks computed independen"
+ },
+ {
+  "id": "d20261203-C12",
+  "name": "WasteWatch: Farm Shop Markdown and Wastage Logger",
+  "slug": "wastewatch-farm-shop-markdown-wastage-logger",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261203_wastewatch.test.js: 38 checks pass (calculation edge cases incl. over-allocation, zero quantity, no item, no s"
+ },
+ {
+  "id": "d20261203-C13",
+  "name": "HonestyBox: Farm Gate and Egg Sales Cash Reconciler",
+  "slug": "honestybox-farm-gate-cash-reconciler",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261203_honestybox.test.js: 39 checks pass (calculation cases: over, short, float, rounding, nothing sold, stock-left-"
+ },
+ {
+  "id": "d20261203-C14",
+  "name": "Seasonal Range and Margin Planner for Farm Shops",
+  "slug": "seasonal-range-margin-planner-farm-shops",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261203/lanec3.py). Recalculated with LibreOffice headless: 578 formulas, zero errors, 40 value checks computed independentl"
+ }
+]

@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoundBoard: Daily Feeding, Medication and Incident Board</title><style>:root{--a:#8a4b12;--bg:#faf6f1;--card:#fff;--ink:#27221c;--mut:#6b6258;--line:#e2d9cd;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1150px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 6px;color:var(--a)}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}th{font-size:12px;color:var(--mut)}
+.task{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}.task.over{background:#fbdcda;border-color:var(--bad)}.task.done{background:#e8f5ec;color:var(--mut)}.task input{width:20px;height:20px}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.note{font-size:12px;color:var(--mut)}textarea{width:100%;min-height:70px}.pr{display:none}
+@media print{.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}body[data-print=shift] #shiftSheet,body[data-print=meds] #medRecord{display:block!important}}</style></head><body>
+<header><h1>RoundBoard: Daily Feeding, Medication and Incident Board</h1><p>One board every shift reads: who eats what, who gets which medication, and what happened.</p></header>
+<main>
+<section class="card noprint"><b>Check your own rules.</b> Medication and incident record requirements vary by state and local authority (some states require specific fields, such as drug name, strength, dose and time). This board has those fields, but you must check what applies to you. It is a record-keeping aid, not veterinary or legal advice. Data stays in this browser: use Export JSON as a backup.</section>
+<section class="card"><div class="row noprint"><div><label>Date shown</label><input type="date" id="day"></div><div><label>Your initials (needed to check off)</label><input id="who" maxlength="4" style="width:90px"></div></div><div class="kpi" id="counts" style="margin-top:10px"></div></section>
+<section class="card"><h2>Today's tasks</h2><div id="tasks"></div></section>
+<section class="card"><h2>Shift handoff note</h2><textarea id="hand" placeholder="What does the next shift need to know?"></textarea></section>
+<section class="card noprint"><h2>Dogs in residence</h2><div class="tw"><table id="dogs"><thead><tr><th>Run</th><th>Dog</th><th>Arrives</th><th>Leaves</th><th>Food and amount</th><th>Feed times</th><th>Medications</th><th>Notes / emergency contact</th><th></th></tr></thead><tbody></tbody></table></div>
+<h3>Add dog</h3><form id="df" class="grid"><div><label>Run no</label><input id="run" required></div><div><label>Dog</label><input id="dn" required></div><div><label>Arrives</label><input type="date" id="da" required></div><div><label>Leaves</label><input type="date" id="dl" required></div><div><label>Food and amount</label><input id="food" placeholder="Kibble 1 cup"></div>
+<div><label>Feed times</label><select id="slots" multiple size="2"><option value="AM" selected>AM feed</option><option value="PM" selected>PM feed</option></select></div><div style="grid-column:1/-1"><label>Notes / emergency contact</label><input id="dnotes" style="width:100%"></div><div><button type="submit" id="dsave">Save dog</button></div></form>
+<h3>Add medication</h3><form id="mf" class="grid"><div><label>Dog</label><select id="mdog"></select></div><div><label>Medication</label><input id="mn" required></div><div><label>Strength / concentration</label><input id="ms" required></div><div><label>Dose</label><input id="md" required></div><div><label>Route</label><select id="mr"><option>by mouth</option><option>topical</option><option>eye</option><option>ear</option><option>injection</option></select></div>
+<div><label>Time slots</label><select id="mt" multiple size="4"><option value="AM" selected>AM</option><option value="MID">Midday</option><option value="PM">PM</option><option value="BED">Bedtime</option></select></div><div><label>Start</label><input type="date" id="m1" required></div><div><label>End</label><input type="date" id="m2" required></div><div><button type="submit" id="msave">Save medication</button></div></form></section>
+<section class="card noprint"><h2>Incident log</h2><form id="if" class="grid"><div><label>Date and time</label><input type="datetime-local" id="idt" required></div><div><label>Dog</label><select id="idog"></select></div><div><label>Type</label><select id="itype"><option>escape</option><option>injury needing vet</option><option>illness</option><option>death</option><option>other</option></select></div><div><label>Vet seen</label><input id="ivet"></div><div><label>Owner informed?</label><select id="iown"><option>Y</option><option>N</option></select></div><div><label>Reported to authority?</label><select id="iauth"><option>N</option><option>Y</option></select></div>
+<div style="grid-column:1/-1"><label>What happened</label><input id="iwhat" style="width:100%" required></div><div style="grid-column:1/-1"><label>Action taken</label><input id="iact" style="width:100%"></div><div><button type="submit" id="isave">Add incident</button></div></form>
+<div class="tw"><table id="inc"><thead><tr><th>When</th><th>Dog</th><th>Type</th><th>What happened</th><th>Action</th><th>Vet</th><th>Owner</th><th>Authority</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card noprint"><h2>Settings, print and backup</h2><div class="row"><div><label>AM due</label><input type="time" id="t_AM"></div><div><label>Midday due</label><input type="time" id="t_MID"></div><div><label>PM due</label><input type="time" id="t_PM"></div><div><label>Bedtime due</label><input type="time" id="t_BED"></div><div><label>Overdue after (minutes late)</label><input type="number" id="grace" style="width:90px"></div></div>
+<div class="row" style="margin-top:10px"><button class="sec" id="pshift" type="button">Print shift sheet</button><button class="sec" id="pmeds" type="button">Print medication record</button><button class="sec" id="exp" type="button">Export JSON</button><label class="note" style="margin:0">Import JSON <input type="file" id="imp" accept=".json"></label><button class="sec" id="reset" type="button">Reset to sample data</button></div></section>
+<section class="card pr" id="shiftSheet"><h2>Shift sheet <span class="note" id="ps_date"></span></h2><table id="ps_t"><thead><tr><th>Slot</th><th>Run</th><th>Dog</th><th>Task</th><th>Done</th><th>Initials</th></tr></thead><tbody></tbody></table><p>Handoff: <span id="ps_hand"></span></p><p>Shift lead signature: ______________________</p></section>
+<section class="card pr" id="medRecord"><h2>Medication record</h2><table id="mr_t"><thead><tr><th>Dog</th><th>Medication</th><th>Strength</th><th>Dose</th><th>Route</th><th>Slots</th><th>Start</th><th>End</th><th>Administered (date/slot/initials)</th></tr></thead><tbody></tbody></table></section>
+</main>
+<script>
+const KEY='roundboard_v1',SL={AM:'AM feed',MID:'Midday',PM:'PM feed',BED:'Bedtime'},ORDER=['AM','MID','PM','BED'];
+const today=()=>window.__TODAY||new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const nowHM=()=>window.__NOW||new Date().toTimeString().slice(0,5);
+const mins=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+function sample(){const T=today();return{day:T,due:{AM:'08:00',MID:'12:00',PM:'17:00',BED:'21:00'},grace:60,nid:100,hand:{},checks:{},
+ dogs:[{id:1,run:'A1',name:'Rex',a:addDays(T,-2),l:addDays(T,3),food:'Kibble 2 cups',slots:['AM','PM'],notes:'Owner Smith 555-0101',meds:[{n:'Carprofen',s:'75 mg tablet',d:'1 tablet',r:'by mouth',slots:['AM','PM'],from:addDays(T,-2),to:addDays(T,3)}]},
+ {id:2,run:'A2',name:'Luna',a:addDays(T,-1),l:addDays(T,2),food:'Grain-free 1 cup',slots:['AM','PM'],notes:'Allergic to chicken. Owner Patel 555-0102',meds:[]},
+ {id:3,run:'B1',name:'Milo',a:T,l:addDays(T,4),food:'Wet food 1 can',slots:['AM','PM'],notes:'Owner Garcia 555-0103',meds:[{n:'Eye drops',s:'0.3% solution',d:'1 drop',r:'eye',slots:['MID','BED'],from:T,to:addDays(T,4)}]},
+ {id:4,run:'B2',name:'Daisy',a:addDays(T,-3),l:addDays(T,1),food:'Senior kibble 1.5 cups',slots:['AM','PM'],notes:'Owner Chen 555-0104',meds:[{n:'Gabapentin',s:'100 mg capsule',d:'1 capsule',r:'by mouth',slots:['PM','BED'],from:addDays(T,-3),to:addDays(T,1)}]},
+ {id:5,run:'C1',name:'Bruno',a:addDays(T,-5),l:addDays(T,6),food:'Kibble 3 cups',slots:['AM','PM'],notes:'Fast eater, feed alone. Owner Okafor 555-0105',meds:[]},
+ {id:6,run:'C2',name:'Pepper',a:addDays(T,2),l:addDays(T,5),food:'Kibble 1 cup',slots:['AM','PM'],notes:'Arrives later this week',meds:[]}],
+ inc:[{id:1,dt:addDays(T,-1)+'T14:20',dog:'Bruno',type:'escape',what:'Slipped through yard gate while latch was open',act:'Caught within 5 minutes, latch fixed',vet:'',own:'Y',auth:'N'}]}}
+let S=load();function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.dogs&&x.due)return x}catch(e){}return sample()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function tasksFor(day){const out=[];for(const d of S.dogs){if(day<d.a||day>d.l)continue;
+ for(const sl of d.slots)out.push({key:day+'|'+d.id+'|F|'+sl,slot:sl,dog:d,label:'Feed: '+(d.food||'(no food entered)'),kind:'feed'});
+ d.meds.forEach((m,i)=>{if(day<m.from||day>m.to)return;for(const sl of m.slots)out.push({key:day+'|'+d.id+'|M'+i+'|'+sl,slot:sl,dog:d,label:'Med: '+m.n+' '+m.s+', '+m.d+', '+m.r,kind:'med'})})}
+ return out.sort((a,b)=>ORDER.indexOf(a.slot)-ORDER.indexOf(b.slot)||String(a.dog.run).localeCompare(String(b.dog.run)))}
+const isOver=(t,day)=>{if(S.checks[t.key])return false;if(day<today())return true;if(day>today())return false;return mins(nowHM())>mins(S.due[t.slot])+S.grace};
+function render(){const day=S.day,ts=tasksFor(day);document.getElementById('day').value=day;
+ const done=ts.filter(t=>S.checks[t.key]).length,over=ts.filter(t=>isOver(t,day)).length;
+ document.getElementById('counts').innerHTML=[['Dogs in residence',S.dogs.filter(d=>day>=d.a&&day<=d.l).length,'c_dogs'],['Tasks today',ts.length,'c_tasks'],['Done',done,'c_done'],['Overdue',over,'c_over'],['Open incidents logged',S.inc.length,'c_inc']].map(x=>`<div><b id="${x[2]}">${x[1]}</b>${x[0]}</div>`).join('');
+ let h='';for(const sl of ORDER){const g=ts.filter(t=>t.slot===sl);if(!g.length)continue;h+=`<h3>${SL[sl]} (due ${S.due[sl]})</h3>`+g.map(t=>{const c=S.checks[t.key];return `<div class="task ${c?'done':isOver(t,day)?'over':''}" data-k="${esc(t.key)}"><input type="checkbox" data-chk="${esc(t.key)}" ${c?'checked':''}><b>${esc(t.dog.run)} ${esc(t.dog.name)}</b> ${esc(t.label)}${t.dog.notes&&t.kind==='feed'?` <span class="note">(${esc(t.dog.notes)})</span>`:''}${c?` <span class="note">done ${esc(c.i)} ${esc(c.at)}</span>`:isOver(t,day)?' <b style="color:var(--bad)">OVERDUE</b>':''}</div>`}).join('')}
+ document.getElementById('tasks').innerHTML=h||'<p class="note">No dogs or tasks for this date.</p>';
+ document.getElementById('hand').value=S.hand[day]||'';
+ document.querySelector('#dogs tbody').innerHTML=S.dogs.map(d=>`<tr><td>${esc(d.run)}</td><td>${esc(d.name)}</td><td>${d.a}</td><td>${d.l}</td><td>${esc(d.food)}</td><td>${d.slots.map(s=>SL[s]).join(', ')}</td><td>${d.meds.map((m,i)=>esc(m.n)+' '+esc(m.s)+' '+esc(m.d)+' ('+m.slots.join('/')+') <button class="del" data-delmed="${d.id}:${i}">x</button>').join('<br>')}</td><td>${esc(d.notes)}</td><td><button class="del" data-deldog="${d.id}">x</button></td></tr>`).join('');
+ const o=S.dogs.map(d=>`<option value="${d.id}">${esc(d.run)} ${esc(d.name)}</option>`).join('');document.getElementById('mdog').innerHTML=o;document.getElementById('idog').innerHTML=o;
+ document.querySelector('#inc tbody').innerHTML=S.inc.map(i=>`<tr><td>${esc(i.dt.replace('T',' '))}</td><td>${esc(i.dog)}</td><td>${esc(i.type)}</td><td>${esc(i.what)}</td><td>${esc(i.act)}</td><td>${esc(i.vet)}</td><td>${i.own}</td><td>${i.auth}</td></tr>`).join('');
+ for(const s of ORDER)document.getElementById('t_'+s).value=S.due[s];document.getElementById('grace').value=S.grace;
+ document.querySelector('#ps_t tbody').innerHTML=ts.map(t=>{const c=S.checks[t.key];return `<tr><td>${SL[t.slot]}</td><td>${esc(t.dog.run)}</td><td>${esc(t.dog.name)}</td><td>${esc(t.label)}</td><td>${c?'Yes':'[  ]'}</td><td>${c?esc(c.i):'____'}</td></tr>`}).join('');
+ document.getElementById('ps_date').textContent=day;document.getElementById('ps_hand').textContent=S.hand[day]||'(none)';
+ const mr=[];S.dogs.forEach(d=>d.meds.forEach((m,i)=>{const adm=Object.keys(S.checks).filter(k=>k.split('|')[1]==d.id&&k.split('|')[2]==='M'+i).sort().map(k=>k.split('|')[0]+' '+k.split('|')[3]+' '+S.checks[k].i).join('; ');mr.push(`<tr><td>${esc(d.name)}</td><td>${esc(m.n)}</td><td>${esc(m.s)}</td><td>${esc(m.d)}</td><td>${esc(m.r)}</td><td>${m.slots.join('/')}</td><td>${m.from}</td><td>${m.to}</td><td>${esc(adm)}</td></tr>`)}));document.querySelector('#mr_t tbody').innerHTML=mr.join('')}
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.chk){const k=t.dataset.chk;const who=document.getElementById('who').value.trim();if(t.checked){if(!who){alert('Type your initials first.');t.checked=false;return}S.checks[k]={i:who.toUpperCase(),at:nowHM()}}else delete S.checks[k];save();render()}
+ else if(t.id==='day'){S.day=t.value||today();save();render()}
+ else if(t.id==='grace'){S.grace=Math.max(0,+t.value||0);save();render()}
+ else if(t.id.startsWith('t_')){S.due[t.id.slice(2)]=t.value;save();render()}
+ else if(t.id==='imp'){const fr=new FileReader();fr.onload=()=>{try{const x=JSON.parse(fr.result);if(!x.dogs||!x.due)throw 0;S=x;save();render()}catch(err){alert('That file is not a RoundBoard export.')}};fr.readAsText(t.files[0])}});
+document.getElementById('hand').addEventListener('input',e=>{S.hand[S.day]=e.target.value;save()});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.deldog){const id=+t.dataset.deldog;S.dogs=S.dogs.filter(d=>d.id!==id);save();render()}
+ if(t.dataset.delmed){const [id,i]=t.dataset.delmed.split(':').map(Number);const d=S.dogs.find(x=>x.id===id);d.meds.splice(i,1);save();render()}});
+const sel=id=>[...document.getElementById(id).selectedOptions].map(o=>o.value);
+document.getElementById('df').onsubmit=e=>{e.preventDefault();const a=da.value,l=dl.value;if(l<a){alert('Leaves is before arrives.');return}S.dogs.push({id:S.nid++,run:run.value.trim(),name:dn.value.trim(),a,l,food:food.value.trim(),slots:sel('slots'),notes:dnotes.value.trim(),meds:[]});e.target.reset();save();render()};
+document.getElementById('mf').onsubmit=e=>{e.preventDefault();const d=S.dogs.find(x=>x.id==mdog.value);if(!d)return;if(m2.value<m1.value){alert('End is before start.');return}d.meds.push({n:mn.value.trim(),s:ms.value.trim(),d:md.value.trim(),r:mr.value,slots:sel('mt'),from:m1.value,to:m2.value});e.target.reset();save();render()};
+document.getElementById('if').onsubmit=e=>{e.preventDefault();const d=S.dogs.find(x=>x.id==idog.value);S.inc.unshift({id:S.nid++,dt:idt.value,dog:d?d.name:'?',type:itype.value,what:iwhat.value.trim(),act:iact.value.trim(),vet:ivet.value.trim(),own:iown.value,auth:iauth.value});e.target.reset();save();render()};
+document.getElementById('reset').onclick=()=>{if(confirm('Replace everything with the sample data?')){S=sample();save();render()}};
+function pr(k){document.body.dataset.print=k;window.print();setTimeout(()=>{if(!window.__KEEPPRINT)delete document.body.dataset.print},500)}
+document.getElementById('pshift').onclick=()=>pr('shift');document.getElementById('pmeds').onclick=()=>pr('meds');
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='roundboard.json';a.click()};
+render();
+</script></body></html>
