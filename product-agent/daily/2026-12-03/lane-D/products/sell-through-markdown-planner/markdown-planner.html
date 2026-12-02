@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell-Through and Markdown Planner</title>
+<style>
+:root{--a:#166534;--bg:#f7fdf9;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:var(--ok)}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.stop:last-child{border:0}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0}main{max-width:none}.printonly{display:block!important}}
+.printonly{display:none}
+
+.pl{display:none}@media print{.pl{display:block!important}.scr{display:none!important}}
+</style></head><body>
+<header><h1>Sell-Through and Markdown Planner</h1><small>See which plant lots are stuck and mark them down without going under your margin floor. Stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='markdownPlanner.v1';
+var DEF={today:null,minMargin:20,stuckDays:21,stuckPct:40,ladder:[{days:30,pct:10},{days:45,pct:20},{days:60,pct:30}]};
+var S={lots:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};
+var tab='lots';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function todayStr(){return S.settings.today||iso(new Date())}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function daysBetween(a,b){return Math.round((pd(b)-pd(a))/86400000)}
+function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(o&&o.lots){S=o;S.settings=Object.assign(JSON.parse(JSON.stringify(DEF)),o.settings||{})}}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+function ladderSorted(){return S.settings.ladder.map(function(s){return {days:+s.days,pct:+s.pct}}).filter(function(s){return s.days>=0&&s.pct>0}).sort(function(a,b){return a.days-b.days})}
+function stepFor(days){var cur=null;ladderSorted().forEach(function(s){if(days>=s.days)cur=s});return cur}
+function nextStep(days){var nx=null;ladderSorted().forEach(function(s){if(!nx&&s.days>days)nx=s});return nx}
+function floorPrice(l){return Math.min(+l.price,r2(+l.cost*(1+S.settings.minMargin/100)))}
+function ladderPrice(l,days){
+  var st=stepFor(days),raw=st?+l.price*(1-st.pct/100):+l.price,fl=floorPrice(l);
+  return {price:r2(Math.max(raw,fl)),raw:r2(raw),clamped:raw<fl-1e-9,pct:st?st.pct:0};
+}
+function metrics(l){
+  var t=todayStr(),days=Math.max(0,daysBetween(l.received,t)),qty=+l.qty,sold=+l.sold,rem=Math.max(0,qty-sold);
+  var st=qty>0?sold/qty:0,rate=days>0?sold/(days/7):null;
+  var sellout=null,state='ok';
+  if(rem===0)state='soldout';
+  else if(rate!=null&&rate>0)sellout=addDays(t,Math.round(rem/rate*7));
+  var shelf=l.shelf===''||l.shelf==null?+l.price:+l.shelf;
+  var lp=ladderPrice(l,days),stuck=rem>0&&days>=S.settings.stuckDays&&st*100<S.settings.stuckPct;
+  var action='Hold';
+  if(rem===0)action='Sold out';
+  else if(lp.price<shelf-0.005)action='Mark down to '+money(lp.price);
+  else if(lp.clamped&&stuck)action='At margin floor: bundle, move or stop reordering';
+  var nx=nextStep(days);
+  return {days:days,rem:rem,st:st,rate:rate,sellout:sellout,shelf:shelf,target:lp.price,clamped:lp.clamped,floor:floorPrice(l),stuck:stuck,action:action,state:state,
+    cash:r2(rem*(+l.cost)),recover:r2(rem*lp.price),marginAt:lp.price>0?(lp.price-l.cost)/lp.price:0,nextStep:nx?nx.days-days:null,nextPct:nx?nx.pct:null};
+}
+function totals(){var c=0,rc=0,stuck=0,md=0;S.lots.forEach(function(l){var m=metrics(l);c+=m.cash;rc+=m.recover;if(m.stuck)stuck++;if(/^Mark down/.test(m.action))md++});return {cash:r2(c),recover:r2(rc),stuck:stuck,markdowns:md}}
+function addLot(o){S.lastId++;var l={id:S.lastId,plant:o.plant||'',supplier:o.supplier||'',cost:+o.cost||0,price:+o.price||0,qty:+o.qty||0,sold:+o.sold||0,received:o.received||todayStr(),shelf:o.shelf==null?'':o.shelf};S.lots.push(l);save();return l}
+function csvq(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(){var h='plant,supplier,cost,price,qty_received,qty_sold,received,shelf_price';var L=[h];S.lots.forEach(function(l){L.push([l.plant,l.supplier,l.cost,l.price,l.qty,l.sold,l.received,l.shelf].map(csvq).join(','))});return L.join('\n')}
+function parseCsv(t){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);f='';rows.push(row);row=[]}else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(function(r){return r.join('')!==''})}
+function importCsv(t){var r=parseCsv(t);if(r.length<2)return 0;var n=0;for(var i=1;i<r.length;i++){var x=r[i];if(!x[0])continue;addLot({plant:x[0],supplier:x[1],cost:x[2],price:x[3],qty:x[4],sold:x[5],received:x[6],shelf:x[7]===undefined?'':x[7]});n++}save();return n}
+/* ---------- UI ---------- */
+function nav(){var t=[['lots','Lots'],['stuck','Markdown list'],['set','Settings']];
+  document.getElementById('nav').innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function val(id){return document.getElementById(id).value}
+function render(){nav();var m=document.getElementById('main');m.innerHTML=tab==='lots'?vLots():tab==='stuck'?vList():vSet()}
+function vLots(){
+  var tt=totals();
+  var h='<div class="card scr"><h2>Add a lot</h2><div class="row"><div><label>Plant</label><input id="lp" placeholder="e.g. Hydrangea 3 gal"></div><div><label>Supplier</label><input id="ls"></div><div><label>Unit cost $</label><input id="lc" type="number" step="0.01"></div><div><label>Price $</label><input id="lpr" type="number" step="0.01"></div><div><label>Qty received</label><input id="lq" type="number"></div><div><label>Qty sold</label><input id="lso" type="number" value="0"></div><div><label>Received</label><input id="lr" type="date" value="'+todayStr()+'"></div></div><p><button class="b" onclick="uiAdd()">Add lot</button> <button class="b g" onclick="uiSample()">Load sample data</button> <label style="display:inline">CSV import <input type="file" accept=".csv" id="imp" style="width:auto" onchange="uiImport(this)"></label></p></div>';
+  h+='<div class="card"><h2>Today ('+todayStr()+')</h2><div class="row"><div><b>'+money(tt.cash)+'</b><br><span class="mut">cash tied up (cost of unsold)</span></div><div><b>'+money(tt.recover)+'</b><br><span class="mut">if remaining sells at ladder price</span></div><div><b>'+tt.stuck+'</b><br><span class="mut">stuck lots</span></div><div><b>'+tt.markdowns+'</b><br><span class="mut">markdowns due</span></div></div></div>';
+  if(!S.lots.length)return h+'<div class="card mut">No lots yet. Add one or load sample data (fictional).</div>';
+  h+='<div class="card wrap"><table><tr><th>Lot</th><th class="n">Sold</th><th class="n">Sell-thru</th><th class="n">Days</th><th class="n">/wk</th><th>Sell-out</th><th class="n">Shelf</th><th class="n">Target</th><th>Action</th><th class="scr"></th></tr>';
+  S.lots.forEach(function(l){var m=metrics(l);
+    h+='<tr><td>'+esc(l.plant)+'<br><span class="mut">'+esc(l.supplier)+' | cost '+money(l.cost)+'</span></td><td class="n">'+l.sold+'/'+l.qty+'</td><td class="n">'+(m.st*100).toFixed(0)+'%</td><td class="n">'+m.days+'</td><td class="n">'+(m.rate==null?'-':m.rate.toFixed(2))+'</td><td>'+(m.state==='soldout'?'sold out':m.sellout||(m.rate===0?'<span class="pill bad">no sales</span>':'-'))+'</td><td class="n">'+money(m.shelf)+'</td><td class="n">'+money(m.target)+(m.clamped?'<br><span class="pill warn">floor</span>':'')+'</td><td>'+(m.stuck?'<span class="pill bad">stuck</span> ':'')+esc(m.action)+'</td><td class="scr"><button class="b g" onclick="uiSold('+l.id+')">+1 sold</button> <button class="b g" onclick="uiApply('+l.id+')">Apply price</button> <button class="b g" onclick="uiDel('+l.id+')">Remove</button></td></tr>'});
+  return h+'</table></div><p class="scr"><button class="b" onclick="uiCsv()">Download CSV</button></p><p class="mut">No outside sell-through benchmarks are used: every figure comes from the lots you enter.</p>'}
+function vList(){
+  var rows=S.lots.filter(function(l){return /^Mark down/.test(metrics(l).action)});
+  var h='<div class="card"><h2>Floor markdown list ('+todayStr()+')</h2>';
+  if(!rows.length)h+='<p>No markdowns due today.</p>';
+  else{h+='<table><tr><th>Plant</th><th class="n">Now</th><th class="n">New price</th><th class="n">Units</th><th class="n">Margin</th></tr>';rows.forEach(function(l){var m=metrics(l);h+='<tr><td>'+esc(l.plant)+'</td><td class="n">'+money(m.shelf)+'</td><td class="n"><b>'+money(m.target)+'</b></td><td class="n">'+m.rem+'</td><td class="n">'+(m.marginAt*100).toFixed(0)+'%</td></tr>'});h+='</table>'}
+  return h+'</div><p class="noprint"><button class="b" onclick="window.print()">Print list</button></p>'}
+function vSet(){var s=S.settings;
+  var lad=s.ladder.map(function(x,i){return '<div><label>Step '+(i+1)+': after days on shelf</label><input id="ld'+i+'" type="number" value="'+x.days+'"></div><div><label>Step '+(i+1)+': discount %</label><input id="lp'+i+'" type="number" value="'+x.pct+'"></div>'}).join('');
+  return '<div class="card"><h2>Margin floor and stuck rule</h2><div class="row"><div><label>Minimum margin on cost (%) = floor</label><input id="s_m" type="number" value="'+s.minMargin+'"></div><div><label>Stuck after days</label><input id="s_d" type="number" value="'+s.stuckDays+'"></div><div><label>and sell-through below %</label><input id="s_p" type="number" value="'+s.stuckPct+'"></div></div></div><div class="card"><h2>Markdown ladder</h2><p class="mut">Example steps: set your own. Discount is off the list price and never goes below cost x (1 + floor %).</p><div class="row">'+lad+'</div><p>Today override (testing): <input id="s_today" type="date" value="'+(s.today||'')+'" style="width:auto"></p><p><button class="b" onclick="uiSet()">Save settings</button></p></div>'}
+function uiAdd(){if(!val('lp')||!(+val('lq')>0)){toast('Add plant and quantity');return}addLot({plant:val('lp'),supplier:val('ls'),cost:val('lc'),price:val('lpr'),qty:val('lq'),sold:val('lso'),received:val('lr')});render()}
+function uiDel(id){S.lots=S.lots.filter(function(l){return l.id!==id});save();render()}
+function uiSold(id){S.lots.forEach(function(l){if(l.id===id&&+l.sold<+l.qty)l.sold=+l.sold+1});save();render()}
+function uiApply(id){S.lots.forEach(function(l){if(l.id===id)l.shelf=metrics(l).target});save();render()}
+function uiSample(){var t=todayStr();addLot({plant:'Sample shrub (fictional)',supplier:'Supplier A',cost:4,price:10,qty:20,sold:10,received:addDays(t,-30)});addLot({plant:'Sample perennial (fictional)',supplier:'Supplier B',cost:3,price:6,qty:40,sold:4,received:addDays(t,-45)});addLot({plant:'Sample herb (fictional)',supplier:'Supplier A',cost:5,price:12,qty:6,sold:0,received:addDays(t,-10)});render()}
+function uiSet(){var s=S.settings;s.minMargin=+val('s_m');s.stuckDays=+val('s_d');s.stuckPct=+val('s_p');s.ladder=s.ladder.map(function(x,i){return {days:+val('ld'+i),pct:+val('lp'+i)}});s.today=val('s_today')||null;save();toast('Saved')}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
+function uiCsv(){dl('plant-lots.csv',csv(),'text/csv')}
+function uiImport(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){toast(importCsv(r.result)+' lots imported');render()};r.readAsText(f)}
+window.MarkApp={S:function(){return S},reset:function(){S={lots:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};save()},setToday:function(d){S.settings.today=d},addLot:addLot,metrics:metrics,ladderPrice:ladderPrice,totals:totals,csv:csv,importCsv:importCsv,render:render};
+load();render();
+</script></body></html>
