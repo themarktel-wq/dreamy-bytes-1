@@ -1,0 +1,339 @@
+[
+ {
+  "id": "d20261203-C01",
+  "niche": "aquarium and pet shops",
+  "type": "excel-google-sheets-template",
+  "name": "TankLedger: Livestock Batch Survival and True-Cost Tracker",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Tracks every fish/coral/small-animal batch from invoice to sale and shows cost per SURVIVING animal, so mortality is priced in instead of hidden.",
+  "persona": "Owner of an independent fish/pet store buying livestock weekly from wholesalers.",
+  "pain_points": [
+   "Losses (DOA, quarantine deaths) are not tied to the batch that caused them",
+   "Retail price set on invoice cost per head, ignoring survival rate",
+   "Wholesaler credit claims missed"
+  ],
+  "pitch_points": [
+   "See true cost per survivor",
+   "Spot bad suppliers/batches",
+   "Shows credit-claim list"
+  ],
+  "spec": "Sheets: Batches (batch id, date, supplier, species, qty received, unit cost, freight share), Events (batch id, date, type: died-quarantine/died-display/DOA/sold/credit, qty), Dashboard. Formulas: survivors=received-deaths; true cost per survivor=(qty*unit+freight)/survivors; margin at current price; supplier scorecard (SUMIFS, loss % per supplier); credit-claim list where deaths within claim window (input days, default 3). Data validation lists, conditional formatting >15% loss red (threshold editable). 20 sample rows, 3 suppliers. Instructions sheet. No hidden macros.",
+  "score_40": 31,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C02",
+  "niche": "aquarium and pet shops",
+  "type": "single-file-html-app-or-builder",
+  "name": "QuarantineBoard: Livestock Quarantine Bay Board",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Visual bay board for incoming livestock quarantine: days left, daily checks, release-to-floor sign-off, printable bay cards.",
+  "persona": "Fish store owner/staff with 4-20 quarantine tanks.",
+  "pain_points": [
+   "Quarantine tracked on memory/whiteboards",
+   "New fish reach display too early or stay too long",
+   "No record of who checked what"
+  ],
+  "pitch_points": [
+   "Whiteboard replacement that works offline",
+   "Release checklist",
+   "Printable bay cards"
+  ],
+  "spec": "Single HTML file, vanilla JS, localStorage plus export/import JSON. Config: number of bays, quarantine days (default 14, editable). Card per bay: species, qty, arrival date, supplier, daily check button (ok/concern + note), countdown, status colours. Release modal with checklist (feeding, no spots, tested water) editable. Print view of bay cards via CSS @media print. Seed demo data button. Test with Playwright: add bay, check-in, release, export/import round-trip.",
+  "score_40": 31,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C03",
+  "niche": "aquarium and pet shops",
+  "type": "single-file-html-app-or-builder",
+  "name": "LiveGuarantee Desk: Livestock Guarantee Claim Calculator and Policy Builder",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Clerk enters sale date, item, price and claim reason; tool applies the shop's own guarantee rules (window, replacement vs credit, exclusions) and outputs a fair decision note plus a printable policy sign.",
+  "persona": "Independent pet/fish shop staff handling livestock complaints.",
+  "pain_points": [
+   "Inconsistent replacement/refund decisions between staff",
+   "Policy vague, arguments at the till",
+   "Online sellers use DOA photo windows; shops have no standard"
+  ],
+  "pitch_points": [
+   "Consistent decisions",
+   "Policy sign and receipt line generated",
+   "Logs claims for supplier credit"
+  ],
+  "spec": "Single HTML file. Policy editor: window days per category (fish, coral, small animal), remedy (replace/credit/refund), exclusions list, proof required toggle. Claim form -> decision (eligible/not, remedy, value) and a copyable customer note; claims log table with CSV export; monthly claim cost total. Policy printable (A4/Letter). Not legal advice notice. localStorage. Test eligible/ineligible/boundary day cases in Playwright.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C04",
+  "niche": "aquarium and pet shops",
+  "type": "n8n-workflows",
+  "name": "FoodRunOut: Pet Food Reorder Reminder n8n Flow",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Daily n8n flow reading a Google Sheet of customers, bag size and daily feed rate, predicts run-out date and sends a store-branded reminder (email/WhatsApp-ready text) for loyalty-style repeat sales.",
+  "persona": "Independent pet shop competing with autoship from chains.",
+  "pain_points": [
+   "Chains lock repeat buyers via autoship (Chewy ~80% subscription sales per source)",
+   "Shop has no reminder system"
+  ],
+  "pitch_points": [
+   "Prevents lost repeat sales",
+   "No subscription fee, own customer data",
+   "Setup guide plus sheet template"
+  ],
+  "spec": "n8n JSON: Schedule trigger -> Google Sheets read (name, contact, product, bag kg, kg/day, last purchase date) -> Function computes run-out date -> IF within N days (config) -> Email send node + disabled WhatsApp/Telegram placeholder -> update 'last reminded'. Include sample sheet xlsx/csv, README, sim test with tools/n8n/sim.js (simulator only; state this).",
+  "score_40": 29,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C05",
+  "niche": "aquarium and pet shops",
+  "type": "excel-google-sheets-template",
+  "name": "Tank Route Pricer: Aquarium Service Visit Quote and Route-Hour Sheet",
+  "price_usd": 22,
+  "price_pkr": 6160,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Prices recurring aquarium maintenance visits by tank size, travel and consumables and checks revenue per route hour against a floor the owner sets.",
+  "persona": "Shop owner or solo tech adding tank maintenance routes.",
+  "pain_points": [
+   "Flat per-visit pricing ignores travel and time",
+   "No view of revenue per route hour"
+  ],
+  "pitch_points": [
+   "Quote in a minute",
+   "Route profitability",
+   "Monthly recurring revenue view"
+  ],
+  "spec": "Sheets: Rates (size bands, base time, consumables), Quote (size, visits/month, distance, extras -> per-visit and monthly price), Route (clients, drive time, service time, revenue per route hour, flag below floor, default floor editable, labelled 'adjust to your market'), Sample data. Price ranges in README cite sources as examples only.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C06",
+  "niche": "horse stables",
+  "type": "single-file-html-app-or-builder",
+  "name": "BoardBill: Boarder Ledger, Statements and Late-Fee Tracker",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Offline barn ledger that generates monthly board statements and applies the barn's own tiered late fee schedule after a grace period.",
+  "persona": "Owner of a 8-40 stall boarding barn.",
+  "pain_points": [
+   "Late board is the most common reason owners consider evicting boarders (source)",
+   "Paper or text reminders, uneven enforcement"
+  ],
+  "pitch_points": [
+   "Same rules for everyone",
+   "Statements in a click",
+   "Cheaper than $75+/mo software"
+  ],
+  "spec": "Single HTML file. Boarders table (name, horse, stall, monthly board, extras items). Monthly run creates charges; payments entry; late-fee tiers editable (grace days, % or flat steps); aged balance; printable statement per boarder; CSV export. localStorage plus JSON backup. Tests: grace boundary, tier step, partial payment, statement print.",
+  "score_40": 32,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C07",
+  "niche": "horse stables",
+  "type": "excel-google-sheets-template",
+  "name": "Stall Break-Even and Occupancy Planner",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Break-even based on contribution margin per occupied stall (not simple expenses divided by board), with occupancy and board price scenarios.",
+  "persona": "Barn owner or someone planning a boarding barn.",
+  "pain_points": [
+   "Vacant stalls raise cost per horse",
+   "Owners price board by guess"
+  ],
+  "pitch_points": [
+   "See break-even occupancy",
+   "What a price change does",
+   "Ancillary revenue view"
+  ],
+  "spec": "Sheets: Inputs (stalls, fixed costs monthly, variable cost per horse: feed, bedding, labor share), Revenue (board by type, lessons, training), Break-even (stalls, %), Scenarios table (occupancy x price grid via formulas), Chart. Defaults illustrative; README says replace with your numbers.",
+  "score_40": 29,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C08",
+  "niche": "horse stables",
+  "type": "single-file-html-app-or-builder",
+  "name": "FeedBoard: Barn Feed Chart and Daily Care Sheet Generator",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Enter each horse's rations, supplements and turnout once; get a large-print feed board and AM/PM checklist ready to print.",
+  "persona": "Barn manager with multiple horses and staff rotation.",
+  "pain_points": [
+   "Generic charts lack farrier/feed fields (source)",
+   "Feed mistakes when staff change"
+  ],
+  "pitch_points": [
+   "Print in a click",
+   "Reusable per barn",
+   "Works offline"
+  ],
+  "spec": "Single HTML file. Horse list (name, stall, hay, grain amount/unit, supplements, meds note, turnout), edit table, print layouts: wall chart (landscape, large font) and daily checklist. localStorage, import/export JSON, sample barn of 6 horses. Tests: add/edit/delete, print CSS check by screenshot.",
+  "score_40": 29,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C09",
+  "niche": "horse stables",
+  "type": "excel-google-sheets-template",
+  "name": "Hoof, Vet and Dental Recall Tracker",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "One sheet for all horses: next-due dates for farrier, vet, dental, worming, vaccines, with a 12-month cost smoothing view and per-owner recall list.",
+  "persona": "Barn managers and owners with several horses.",
+  "pain_points": [
+   "Farrier every 4-8 weeks, irregular bills (sources)",
+   "Missed recalls"
+  ],
+  "pitch_points": [
+   "Never miss a due date",
+   "Smooth annual cost per horse",
+   "Owner recall messages list"
+  ],
+  "spec": "Sheets: Horses, Services (interval days editable), Log (date, horse, service, cost), Due (formulas: next due, days left, overdue flag), Cost (12-month per horse, per month average), Recall (overdue per owner). Conditional formats. Sample 6 horses.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C10",
+  "niche": "horse stables",
+  "type": "docx-pdf-doc-template",
+  "name": "Board Rate Increase Pack: Notice, Rate Sheet and Policy Addendum Templates",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Fill-in templates (docx) for announcing a board increase with justification table, rate sheet and late-payment addendum. Templates only, no legal advice.",
+  "persona": "Barn owners raising board after feed and labor increases.",
+  "pain_points": [
+   "Fear of losing boarders; owners estimate tolerance around 14% (source)",
+   "No standard wording"
+  ],
+  "pitch_points": [
+   "Calm, clear notices",
+   "Justification table",
+   "Addendum sample clauses to review with counsel"
+  ],
+  "spec": "python-docx build: 1) increase notice letter, 2) cost justification table with filled example, 3) new rate sheet, 4) late-fee addendum template, 5) boarder FAQ. Prominent 'template, not legal advice, check local law' line. Placeholders in [brackets].",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261203-C11",
+  "niche": "farm shops",
+  "type": "excel-google-sheets-template",
+  "name": "Consignment Settlement Ledger for Farm Shops",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Tracks local producers' consignment goods, shop commission and produces supplier payout statements.",
+  "persona": "Farm shop buying/selling local jam, eggs, meat, crafts on consignment.",
+  "pain_points": [
+   "Separate contacts, invoices per supplier create admin cost (source)",
+   "Payout errors"
+  ],
+  "pitch_points": [
+   "Accurate payouts",
+   "Statement per supplier",
+   "Margin by supplier"
+  ],
+  "spec": "Sheets: Suppliers (commission %), Deliveries, Sales (item, qty), Settlement (per supplier period: sales, commission, payout, unsold returns), Statement printable sheet with supplier dropdown. Sample 4 suppliers.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C12",
+  "niche": "farm shops",
+  "type": "single-file-html-app-or-builder",
+  "name": "WasteWatch: Farm Shop Markdown and Wastage Logger",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Logs bargain-bin and waste by item and reason, computes shrink %, and suggests markdown timing from remaining shelf life.",
+  "persona": "Farm shop manager with fresh produce.",
+  "pain_points": [
+   "Produce price volatility and loss (USDA source)",
+   "No record of bargain bin vs binned"
+  ],
+  "pitch_points": [
+   "Shrink % by category",
+   "Markdown prompts",
+   "Weekly summary"
+  ],
+  "spec": "Single HTML file, mobile friendly. Items catalog (cost, price, shelf days). Log: received qty/date, sold, marked down, binned with reason. Dashboard: shrink %, cost lost, best markdown day. CSV export. localStorage. Tests with Playwright.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C13",
+  "niche": "farm shops",
+  "type": "single-file-html-app-or-builder",
+  "name": "HonestyBox: Farm Gate and Egg Sales Cash Reconciler",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Phone-friendly tool to log stock put out and stock left, and compare expected takings with cash counted in the box.",
+  "persona": "Farm gate, egg and produce stand sellers using honesty boxes.",
+  "pain_points": [
+   "Cash shortfalls unnoticed",
+   "Generic farm sheets do not reconcile (sources)"
+  ],
+  "pitch_points": [
+   "See shortfall % over time",
+   "Works offline at the gate"
+  ],
+  "spec": "Single HTML file. Products with price and unit; each visit: stock out, stock left, cash counted -> expected vs actual, variance, running average variance, weekly total, CSV export. localStorage. Tests: variance calc cases.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-C14",
+  "niche": "farm shops",
+  "type": "excel-google-sheets-template",
+  "name": "Seasonal Range and Margin Planner for Farm Shops",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Calendar of supplier seasons with value-added product gap view and margin per item, to fill the winter gap.",
+  "persona": "Farm shop owners facing seasonal supply.",
+  "pain_points": [
+   "Seasonality is the core problem; winter relies on value-added goods (source)"
+  ],
+  "pitch_points": [
+   "Plan the range",
+   "See margin by item",
+   "Supplier coverage by month"
+  ],
+  "spec": "Sheets: Items (cost, price, margin %), Calendar (12-month availability by supplier), Gaps (months with fewer than N items per category), Plan. Sample data.",
+  "score_40": 26,
+  "confidence": "medium"
+ }
+]
