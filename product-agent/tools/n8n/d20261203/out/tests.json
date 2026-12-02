@@ -1,0 +1,622 @@
+[
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "3 days left: reminder sent and sheet updated",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C1",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [
+   "Send email",
+   "Mark reminded"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "in about 3 days"
+   ],
+   [
+    "Send email",
+    "Biscuit"
+   ],
+   [
+    "Mark reminded",
+    "C1"
+   ],
+   [
+    "Mark reminded",
+    "2026-12-02"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "exactly 5 days left (default window): reminded",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C2",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-08",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "6 days left: too early",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C3",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-09",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "runs out today",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C4",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-03",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "today"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "1 day left says tomorrow",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C5",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-04",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "tomorrow"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "already ran out 5 days ago: still reminded",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C6",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-09-28",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "already"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "lapsed 30 days ago: not reminded",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C7",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-09-03",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "already reminded for this purchase",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C8",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "2026-12-01",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "reminded for an older purchase more than cooldown ago: reminded again",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C9",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "2026-08-24",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "inactive and paused customers skipped",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C10",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "paused"
+    },
+    {
+     "customer_id": "C11",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "inactive"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "bad numbers or dates skipped",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C12",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "active"
+    },
+    {
+     "customer_id": "C13",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": "abc",
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "active"
+    },
+    {
+     "customer_id": "C14",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "last tuesday",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "no email and no phone skipped",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C15",
+     "customer": "Dana Smith",
+     "email": "",
+     "phone": "",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "email channel: phone-only customer skipped (no empty email send)",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C16",
+     "customer": "Dana Smith",
+     "email": "",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Mark reminded",
+   "WhatsApp send (only if channel = whatsapp)"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "whatsapp channel: phone-only customer gets WhatsApp item, not email",
+  "sample": {},
+  "query": {},
+  "cfg": "whatsapp",
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C16",
+     "customer": "Dana Smith",
+     "email": "",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [
+   "WhatsApp send (only if channel = whatsapp)",
+   "Mark reminded (WhatsApp)"
+  ],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [
+   [
+    "WhatsApp send (only if channel = whatsapp)",
+    "15551230001"
+   ],
+   [
+    "Mark reminded (WhatsApp)",
+    "C16"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "whatsapp channel: customer without phone skipped",
+  "sample": {},
+  "query": {},
+  "cfg": "whatsapp",
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C20",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-06",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "WhatsApp send (only if channel = whatsapp)",
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "several customers: only those due are processed",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {
+     "customer_id": "C17",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-05",
+     "last_reminded": "",
+     "status": "active"
+    },
+    {
+     "customer_id": "C18",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-23",
+     "last_reminded": "",
+     "status": "active"
+    },
+    {
+     "customer_id": "C19",
+     "customer": "Lee Wong",
+     "email": "lee@example.com",
+     "phone": "+1 555 123 0001",
+     "pet": "Biscuit",
+     "product": "Adult dog food 15kg",
+     "bag_kg": 15,
+     "kg_per_day": 0.25,
+     "last_purchase": "2026-10-07",
+     "last_reminded": "",
+     "status": "active"
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "lee@example.com"
+   ],
+   [
+    "Send email",
+    "dana@example.com"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "foodrunout-reminder.json",
+  "title": "empty sheet",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Customers": [
+    {}
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ }
+]
