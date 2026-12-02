@@ -1,0 +1,451 @@
+{
+ "name": "01 FoodRunOut: pet food run-out reminders",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "daysInterval": 1,
+       "triggerAtHour": 8,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "id": "7c10c088-9ef9-579f-bc49-7b3a322132f3",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "shop@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Pet Shop",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "7a824575-3259-53f5-b46f-e6ad47163ed7",
+       "name": "shopPhone",
+       "value": "555-0100",
+       "type": "string"
+      },
+      {
+       "id": "f0939be9-a35c-5677-8c98-884949f2db16",
+       "name": "shopUrl",
+       "value": "https://yourshop.example",
+       "type": "string"
+      },
+      {
+       "id": "eaedd3f5-5892-553f-8ab5-158299bdd2b3",
+       "name": "remindDaysBefore",
+       "value": "5",
+       "type": "string"
+      },
+      {
+       "id": "0b08687c-9170-5c3c-8b1b-736dc9c87593",
+       "name": "lapseDays",
+       "value": "21",
+       "type": "string"
+      },
+      {
+       "id": "2ed1bca7-7eec-5f47-9f83-0e490fd07973",
+       "name": "cooldownDays",
+       "value": "10",
+       "type": "string"
+      },
+      {
+       "id": "80e8b3cc-f110-5cec-8181-283d02caf7a3",
+       "name": "channel",
+       "value": "email",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "4e4da9f6-019d-56d2-bb25-8a555217f83d",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Customers",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "b0f20815-6062-5eda-840e-1be080080842",
+   "name": "Read Customers",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json;\nconst N = Number(c.remindDaysBefore), LAPSE = Number(c.lapseDays), COOL = Number(c.cooldownDays);\nconst DAY = 864e5;\nconst parse = s => { const m = String(s || '').trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})/); if (!m) return null; const t = Date.UTC(+m[1], +m[2] - 1, +m[3]); return isNaN(t) ? null : t; };\nconst now = new Date(); const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());\nconst todayStr = new Date(today).toISOString().slice(0, 10);\nconst first = s => String(s || '').trim().split(/\\s+/)[0] || 'there';\nconst out = [];\nfor (const r of $input.all().map(i => i.json)) {\n  if (!r || !r.customer_id) continue;\n  if (String(r.status || 'active').trim().toLowerCase() !== 'active') continue;\n  const bag = Number(r.bag_kg), rate = Number(r.kg_per_day);\n  const last = parse(r.last_purchase);\n  if (!(bag > 0) || !(rate > 0) || last === null) continue;\n  const email = String(r.email || '').trim(), phone = String(r.phone || '').replace(/[^\\d]/g, '');\n  const ch = String(c.channel || 'email').toLowerCase() === 'whatsapp' ? 'whatsapp' : 'email';\n  if (ch === 'email' && !email) continue;\n  if (ch === 'whatsapp' && !phone) continue;\n  const daysSupply = Math.floor(bag / rate);\n  const runOut = last + daysSupply * DAY;\n  const daysLeft = Math.round((runOut - today) / DAY);\n  if (daysLeft > N || daysLeft < -LAPSE) continue;\n  const lastRem = parse(r.last_reminded);\n  if (lastRem !== null && lastRem >= last) continue;\n  if (lastRem !== null && (today - lastRem) / DAY < COOL) continue;\n  const when = daysLeft > 1 ? 'in about ' + daysLeft + ' days' : (daysLeft === 1 ? 'tomorrow' : (daysLeft === 0 ? 'today' : 'already'));\n  const runOutStr = new Date(runOut).toISOString().slice(0, 10);\n  const prod = String(r.product || 'food').trim();\n  const text = 'Hi ' + first(r.customer) + ', based on your last purchase, your ' + prod + (r.pet ? ' for ' + String(r.pet).trim() : '') + ' will run out ' + when + ' (around ' + runOutStr + '). Pop in or call us on ' + c.shopPhone + ' and we will have it ready. ' + c.businessName + ' ' + c.shopUrl;\n  out.push({ json: { customer_id: String(r.customer_id), customer: r.customer, to_email: email, to_phone: phone, product: prod, days_left: daysLeft, run_out: runOutStr, channel: ch, subject: 'Your ' + prod + ' runs out ' + when, text, wa_link: phone ? 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text) : '', today: todayStr } });\n}\nreturn out;"
+   },
+   "id": "c09974ce-902a-5fdc-89b9-181a837d2645",
+   "name": "Predict run-out",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "bb70a5a7-6573-5039-9d0a-e5c84b1d0cb9",
+       "leftValue": "={{ !!($json.channel === 'whatsapp') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "4e1e1170-6a1c-5ae2-988c-507571f41c2e",
+   "name": "IF jsonchannel  whatsapp",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://graph.facebook.com/v19.0/YOUR_PHONE_NUMBER_ID/messages",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({messaging_product: 'whatsapp', to: $json.to_phone, type: 'text', text: {body: $json.text}}) }}",
+    "options": {}
+   },
+   "id": "cb718efe-a40a-547d-bf93-53f52cdb88e6",
+   "name": "WhatsApp send (only if channel = whatsapp)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1340,
+    180
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "WhatsApp Cloud API token (Header Auth: Authorization = Bearer ...)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Customers",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "customer_id": "={{ $('Predict run-out').item.json.customer_id }}",
+      "last_reminded": "={{ $('Predict run-out').item.json.today }}"
+     },
+     "matchingColumns": [
+      "customer_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "5b1f538d-a125-5fc1-96cc-5ab794d27741",
+   "name": "Mark reminded (WhatsApp)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    180
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to_email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "fc206146-7629-59dc-a523-3a777d37b41b",
+   "name": "Send email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    420
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Customers",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "customer_id": "={{ $('Predict run-out').item.json.customer_id }}",
+      "last_reminded": "={{ $('Predict run-out').item.json.today }}"
+     },
+     "matchingColumns": [
+      "customer_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "be2c3beb-6b76-5a4c-809d-7708b370e8c2",
+   "name": "Mark reminded",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    420
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## FoodRunOut: pet food run-out reminders\nRuns once a day at 08:00. Reads your Customers sheet, works out when each customer runs out of food (bag size / daily feed rate), and emails a store-branded reminder when they are within your reminder window. Writes last_reminded back so nobody is nagged twice.\n\n**Setup**\n1. Create a Google Sheet with a tab named Customers using the header row in sample/customers-sample.csv (or import customers-sample.xlsx). Copy the sheet ID from its URL into the Config node (sheetId).\n2. In Config set your shop name, phone, website, the number of days before run-out to remind (remindDaysBefore, default 5), the days after run-out to stop reminding (lapseDays, default 21) and the minimum days between reminders (cooldownDays, default 10).\n3. Dates must be YYYY-MM-DD (format the date columns as plain text). bag_kg and kg_per_day are numbers. Leave last_reminded empty for new customers.\n4. Attach credentials on nodes with a warning icon: Google Sheets OAuth2 and your SMTP account. Only add customers who agreed to be contacted: consent and messaging rules vary by country.\n5. Email is the default channel. To use WhatsApp instead, set channel to whatsapp in Config, set up the WhatsApp Business Cloud API (or swap that node for your own provider), add the token to the WhatsApp node and replace YOUR_PHONE_NUMBER_ID. Never set channel to whatsapp before the node is configured: the run stops with an error and nothing is marked as reminded. Run once with Execute workflow and check one reminder before activating.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "41bc68a6-5db1-5e75-b64f-a29eb1d44a80",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Customers",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Customers": {
+   "main": [
+    [
+     {
+      "node": "Predict run-out",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Predict run-out": {
+   "main": [
+    [
+     {
+      "node": "IF jsonchannel  whatsapp",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonchannel  whatsapp": {
+   "main": [
+    [
+     {
+      "node": "WhatsApp send (only if channel = whatsapp)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "WhatsApp send (only if channel = whatsapp)": {
+   "main": [
+    [
+     {
+      "node": "Mark reminded (WhatsApp)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send email": {
+   "main": [
+    [
+     {
+      "node": "Mark reminded",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}
