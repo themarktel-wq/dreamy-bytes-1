@@ -1,0 +1,38 @@
+[
+  {
+    "id": "d20261203-D05",
+    "name": "Broiler Batch Profit Planner",
+    "slug": "broiler-batch-profit-planner",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "QA passed (LibreOffice recalc, 26 hand-computed checks); see qa-report.md"
+  },
+  {
+    "id": "d20261203-D09",
+    "name": "Trade Availability List and Order Sheet",
+    "slug": "trade-availability-order-sheet",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "QA passed (LibreOffice recalc, 40 hand-computed checks, oversell variant test); evidence low-medium; see qa-report.md"
+  },
+  {
+    "id": "d20261203-D10",
+    "name": "Back-In-Stock Waitlist n8n Flow",
+    "slug": "back-in-stock-waitlist-n8n-flow",
+    "state": "delivered",
+    "type": "n8n",
+    "software": true,
+    "note": "QA passed in simulator only (20 cases); not run in real n8n; see qa-report.md"
+  },
+  {
+    "id": "d20261203-D14",
+    "name": "Honey Label and Lot Record Pack",
+    "slug": "honey-label-lot-record-pack",
+    "state": "delivered",
+    "type": "docx",
+    "software": false,
+    "note": "QA passed (8-page PDF render checked, conversions re-computed); not printed; see qa-report.md"
+  }
+]
