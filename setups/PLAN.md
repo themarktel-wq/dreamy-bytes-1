@@ -34,19 +34,25 @@ Reuse and adapt tooling from `flowcrate/tools/` (site, brand, covers, packaging,
 - **Do not send files to the owner during build sessions** — only the final delivery session sends everything, together.
 - Keep total work honest: if something couldn't be done or tested, note it in the setup's `research.md` under "Open items".
 
+## Naming & niche rules (owner feedback 2 Dec — IMPORTANT)
+Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notion templates, MDCAT, home business, property dealers).
+- **Names:** premium English compound names in the style of Skillstack / Flowcrate (two real English words, 8–11 letters, easy to say). No Urdu-mix, no cute misspellings. Quick web check for an obvious conflict in the same niche.
+- **Niches:** only hot, high-ticket-feeling offers that sell on Meta now: AI tools/automation, AI-SaaS-style kits, and courses (course workbook + scripts + templates). Local setups are also English-branded (copy can mix Roman Urdu).
+
 ## Status
-| # | Market | Niche (finalised in session 1) | Brand | Status | Zip |
+| # | Market | Niche | Brand | Status | Zip |
 |---|---|---|---|---|---|
-| 01 | Local (PK) | Clothing/fashion brand launch & growth kit (Meta ads, COD, photoshoot) — Pakistani fashion brands are among the biggest local Meta advertisers | Rangkit | done | `setups/dist/Rangkit-Setup.zip` (7.0 MB) |
-| 02 | International | Notion productivity templates — consistently top Gumroad category | | todo | |
-| 03 | Local (PK) | AI Reels & video editing course kit (Urdu) — Urdu skill courses reach thousands on Udemy/Meta | | todo | |
-| 04 | International | Custom GPT / AI assistant pack for small businesses (AI-SaaS style) | | todo | |
-| 05 | Local (PK) | MDCAT / ECAT AI study packs — huge student/parent audience on Meta | | todo | |
-| 06 | International | Personal finance & budget spreadsheets — evergreen Etsy/Gumroad bestseller | | todo | |
-| 07 | Local (PK) | Home business kit for women (boutique, home bakery, tutoring) — women's digital earning growing | | todo | |
-| 08 | International | Faceless YouTube/TikTok course kit (micro-course: scripts, slides, workbook) | | todo | |
-| 09 | Local (PK) | Property dealers' AI marketing kit (listings, WhatsApp, Meta lead ads) | | todo | |
-| 10 | International | AI marketing prompt vault for coaches & creators | | todo | |
+| 01 | Local (PK) | Clothing-brand launch kit (owner disliked — redo in buffer slot if time) | Rangkit | done | `setups/dist/Rangkit-Setup.zip` (7.0 MB) |
+| 02 | International | AI UGC video ads course + kit (make UGC-style ads with AI actors/video tools; for brands, freelancers, agencies) | Castframe | in-progress | |
+| 03 | Local (PK) | AI content creator course (Urdu/English): AI reels, AI voice-over, faceless pages, CapCut + AI | Reelhouse | todo | |
+| 04 | International | AI assistants pack for small businesses (Custom GPT / Claude Project configs, system prompts, knowledge files — AI-SaaS style) | Agentdesk | todo | |
+| 05 | Local (PK) | E-commerce store launch course: Shopify + Daraz + Meta ads + COD ops | Storeline | todo | |
+| 06 | International | Faceless YouTube with AI course kit (niche research, scripts, voice, editing, SEO, monetisation) | Tubeforge | todo | |
+| 07 | Local (PK) | Meta Ads mastery course (Urdu) for freelancers & agency starters | Scalemint | todo | |
+| 08 | International | AI automation agency starter kit (offers, proposals, pricing, client onboarding, demo workflows) | Clientflow | todo | |
+| 09 | Local (PK) | AI WhatsApp chatbot & automation kit for Pakistani businesses (AI-SaaS style) | Replybase | todo | |
+| 10 | International | AI marketing prompt system for marketers & creators (prompt OS + templates) | Promptworks | todo | |
+| — | Buffer | If time: rebrand/replace 01 with a stronger local niche + English name | | todo | |
 
 ## Final delivery session (4 Dec, 11:55 PKT)
 Verify all 10 zips exist and open; build one summary PDF (`setups/ALL-SETUPS-SUMMARY.pdf`: niche, brand, products & prices, folder contents for each); then send in this chat: the summary PDF, the 10 zips, and the 10 website videos — all together in one message — with a short Roman Urdu summary of what was built and anything left open.
