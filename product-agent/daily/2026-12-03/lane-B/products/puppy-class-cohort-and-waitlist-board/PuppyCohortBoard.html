@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puppy Class Cohort and Waitlist Board</title><style>:root{--a:#8a5a1c;--bg:#faf7f2;--card:#fff;--ink:#2a2118;--mut:#6b5f52;--line:#e3d9cb;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.92;font-size:13px}
+main{max-width:1150px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input,td select{width:130px}td input[type=date]{width:140px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;margin-right:3px}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#ece6dc;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:120px}.kpi b{display:block;font-size:20px}
+#msg{min-height:20px;font-weight:600}#roster{display:none}
+@media print{header,.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}#roster{display:block}}</style></head><body>
+<header><h1>Puppy Class Cohort and Waitlist Board</h1><p>Six-week cohorts with a cap, an age window and a vaccination check. Offer freed spots to the waitlist in order and see who will age out.</p></header>
+<main>
+<section class="card noprint"><h2>Class setup</h2><div class="grid" id="setup"></div>
+<p class="note">Age is counted in whole weeks on the first and last class day. Vaccination must be on or before (start date minus lead days). These are your own rules: follow your vet and insurer requirements. This tool is a scheduling aid, not veterinary advice.</p></section>
+<section class="card noprint"><h2>Cohort status</h2><div class="kpi" id="kpi"></div><p id="msg" role="status"></p>
+<div class="row"><button id="offer">Offer next spot</button><button class="sec" id="add">Add puppy</button><button class="sec" id="csv">Export CSV</button><button class="sec" id="print">Print roster</button><button class="sec" id="reset">Reset to sample</button></div></section>
+<section class="card noprint"><h2>Puppies</h2><div class="tw"><table id="tbl"><thead><tr><th>#</th><th>Owner</th><th>Puppy</th><th>Birth date</th><th>Vaccine date</th><th>Status</th><th>Deposit</th><th>Age at start / last class</th><th>Flags</th><th></th></tr></thead><tbody></tbody></table></div></section>
+<section class="card" id="roster"></section>
+</main>
+<script>
+var KEY='puppyCohortBoard.v1';
+function sample(){return{cls:{name:'Puppy Foundations',start:'2026-08-01',weeks:6,day:'Saturday',time:'10:00',cap:6,minW:8,maxW:20,lead:14},
+en:[{id:1,owner:'Ana Ruiz',puppy:'Mochi',birth:'2026-05-20',vacc:'2026-07-10',status:'enrolled',dep:true},
+{id:2,owner:'Ben Cole',puppy:'Pepper',birth:'2026-06-06',vacc:'2026-07-01',status:'enrolled',dep:true},
+{id:3,owner:'Cara Singh',puppy:'Biscuit',birth:'2026-05-02',vacc:'2026-06-20',status:'enrolled',dep:false},
+{id:4,owner:'Dev Patel',puppy:'Ziggy',birth:'2026-05-28',vacc:'2026-07-05',status:'enrolled',dep:true},
+{id:5,owner:'Eli Park',puppy:'Waffles',birth:'2026-05-15',vacc:'2026-07-12',status:'enrolled',dep:true},
+{id:6,owner:'Fay Okoro',puppy:'Tango',birth:'2026-06-01',vacc:'2026-07-08',status:'enrolled',dep:true},
+{id:7,owner:'Gus Lind',puppy:'Olive',birth:'2026-04-11',vacc:'2026-06-30',status:'waitlist',dep:false},
+{id:8,owner:'Hana Mori',puppy:'Pickle',birth:'2026-06-10',vacc:'2026-07-09',status:'waitlist',dep:false},
+{id:9,owner:'Ivo Bell',puppy:'Juno',birth:'2026-05-25',vacc:'2026-07-25',status:'waitlist',dep:true},
+{id:10,owner:'Jo Wren',puppy:'Fudge',birth:'2026-05-30',vacc:'2026-07-02',status:'waitlist',dep:true}]}}
+function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return sample()}
+var S=load();function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dt(s){var p=String(s||'').split('-');return p.length==3?Date.UTC(+p[0],+p[1]-1,+p[2]):NaN}
+function iso(ms){return new Date(ms).toISOString().slice(0,10)}
+function ageWeeks(birth,date){var b=dt(birth),d=dt(date);return isNaN(b)||isNaN(d)?NaN:Math.floor((d-b)/(7*864e5))}
+function lastClass(c){return iso(dt(c.start)+(c.weeks-1)*7*864e5)}
+function vaccDeadline(c){return iso(dt(c.start)-c.lead*864e5)}
+function flags(e,c){c=c||S.cls;var f=[],a0=ageWeeks(e.birth,c.start),a1=ageWeeks(e.birth,lastClass(c));
+ if(isNaN(a0))f.push('noBirth');else{if(a0<c.minW)f.push('tooYoung');if(a1>c.maxW)f.push('ageOut')}
+ if(!e.vacc||isNaN(dt(e.vacc))||dt(e.vacc)>dt(vaccDeadline(c)))f.push('vacc');return f}
+function eligible(e){return flags(e).length===0}
+function counts(){var en=S.en.filter(function(e){return e.status==='enrolled'}).length;return{en:en,wl:S.en.filter(function(e){return e.status==='waitlist'}).length,left:S.cls.cap-en}}
+function waitlistOrder(){return S.en.filter(function(e){return e.status==='waitlist'}).sort(function(a,b){return a.id-b.id})}
+function offerNext(){var c=counts();if(c.left<=0)return{ok:false,msg:'Class is full ('+S.cls.cap+' of '+S.cls.cap+'). Withdraw a puppy to free a spot.'};
+ var w=waitlistOrder();if(!w.length)return{ok:false,msg:'Waitlist is empty.'};
+ for(var i=0;i<w.length;i++){if(eligible(w[i])){w[i].status='enrolled';save();return{ok:true,msg:'Offered spot to '+w[i].puppy+' ('+w[i].owner+'), waitlist position '+(i+1)+'. Skipped '+i+' ineligible before them. Mark deposit when paid.',e:w[i]}}}
+ return{ok:false,msg:'No one on the waitlist is eligible (too young, will age out, or vaccination too late).'}}
+var FL={tooYoung:['Too young','t-bad'],ageOut:['Will age out','t-warn'],vacc:['Vaccine late/missing','t-bad'],noBirth:['Birth date missing','t-bad']};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SF=[['name','Class name','text'],['start','Start date','date'],['weeks','Weeks','number'],['day','Day','text'],['time','Time','text'],['cap','Capacity','number'],['minW','Min age (weeks)','number'],['maxW','Max age (weeks)','number'],['lead','Vaccine lead (days)','number']];
+function drawSetup(){var h='';SF.forEach(function(f){h+='<div><label>'+f[1]+'</label><input data-k="'+f[0]+'" type="'+f[2]+'" value="'+esc(S.cls[f[0]])+'"></div>'});document.getElementById('setup').innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('#setup input'),function(i){i.oninput=function(){var k=i.dataset.k;S.cls[k]=i.type==='number'?(+i.value||0):i.value;save();draw()}})}
+function draw(){var c=counts(),wl=waitlistOrder(),pos={};wl.forEach(function(e,i){pos[e.id]=i+1});
+ var ageOutWl=wl.filter(function(e){return flags(e).indexOf('ageOut')>=0}).length;
+ document.getElementById('kpi').innerHTML='<div><b id="k_en">'+c.en+' / '+S.cls.cap+'</b>enrolled</div><div><b id="k_left">'+Math.max(c.left,0)+'</b>spots left</div><div><b id="k_wl">'+c.wl+'</b>on waitlist</div><div><b id="k_age">'+ageOutWl+'</b>waitlisted who will age out</div><div><b>'+esc(S.cls.start)+'</b>last class '+lastClass(S.cls)+'</div><div><b>'+esc(vaccDeadline(S.cls))+'</b>vaccine due by</div>';
+ var tb='';S.en.forEach(function(e,i){var a0=ageWeeks(e.birth,S.cls.start),a1=ageWeeks(e.birth,lastClass(S.cls)),f=flags(e);
+  var tags=f.map(function(x){return'<span class="tag '+FL[x][1]+'">'+FL[x][0]+'</span>'}).join('')||'<span class="tag t-ok">OK</span>';
+  var st=e.status==='waitlist'?'waitlist #'+pos[e.id]:e.status;
+  tb+='<tr data-id="'+e.id+'"><td>'+e.id+'</td><td><input data-f="owner" value="'+esc(e.owner)+'"></td><td><input data-f="puppy" value="'+esc(e.puppy)+'"></td><td><input data-f="birth" type="date" value="'+esc(e.birth)+'"></td><td><input data-f="vacc" type="date" value="'+esc(e.vacc)+'"></td><td><select data-f="status">'+['enrolled','waitlist','withdrawn'].map(function(s){return'<option'+(s===e.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select> <span class="note">'+st+'</span></td><td><input type="checkbox" data-f="dep"'+(e.dep?' checked':'')+'></td><td class="age">'+(isNaN(a0)?'?':a0)+' / '+(isNaN(a1)?'?':a1)+' wks</td><td class="fl">'+tags+'</td><td><button class="del" data-del="'+e.id+'">x</button></td></tr>'});
+ document.querySelector('#tbl tbody').innerHTML=tb;
+ Array.prototype.forEach.call(document.querySelectorAll('#tbl [data-f]'),function(i){i.onchange=function(){var id=+i.closest('tr').dataset.id,e=S.en.filter(function(x){return x.id===id})[0],k=i.dataset.f;e[k]=i.type==='checkbox'?i.checked:i.value;save();draw()}});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){if(!confirm('Delete this puppy?'))return;S.en=S.en.filter(function(x){return x.id!==+b.dataset.del});save();draw()}});
+ var r='<h2>'+esc(S.cls.name)+' roster: '+esc(S.cls.day)+' '+esc(S.cls.time)+', '+esc(S.cls.start)+' to '+lastClass(S.cls)+'</h2><table><thead><tr><th>#</th><th>Puppy</th><th>Owner</th><th>Age at start</th><th>Vaccine date</th><th>Deposit</th></tr></thead><tbody>';
+ S.en.filter(function(e){return e.status==='enrolled'}).forEach(function(e,i){r+='<tr><td>'+(i+1)+'</td><td>'+esc(e.puppy)+'</td><td>'+esc(e.owner)+'</td><td>'+ageWeeks(e.birth,S.cls.start)+' wks</td><td>'+esc(e.vacc)+'</td><td>'+(e.dep?'paid':'due')+'</td></tr>'});
+ r+='</tbody></table><p class="note">Waitlist: '+(wl.map(function(e,i){return(i+1)+'. '+esc(e.puppy)}).join(', ')||'none')+'</p>';document.getElementById('roster').innerHTML=r}
+function csvText(){var rows=[['id','owner','puppy','birth','vaccine','status','waitlist_position','deposit','age_at_start_wks','age_at_last_wks','flags']],wl=waitlistOrder(),pos={};wl.forEach(function(e,i){pos[e.id]=i+1});
+ S.en.forEach(function(e){rows.push([e.id,e.owner,e.puppy,e.birth,e.vacc,e.status,pos[e.id]||'',e.dep?'yes':'no',ageWeeks(e.birth,S.cls.start),ageWeeks(e.birth,lastClass(S.cls)),flags(e).join(' ')])});
+ return rows.map(function(r){return r.map(function(v){v=String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n')}
+document.getElementById('offer').onclick=function(){var r=offerNext();document.getElementById('msg').textContent=r.msg;draw()};
+document.getElementById('add').onclick=function(){var id=S.en.reduce(function(m,e){return Math.max(m,e.id)},0)+1;S.en.push({id:id,owner:'New owner',puppy:'New puppy',birth:'',vacc:'',status:'waitlist',dep:false});save();draw()};
+document.getElementById('csv').onclick=function(){var b=new Blob([csvText()],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='puppy-cohort.csv';document.body.appendChild(a);a.click();a.remove()};
+document.getElementById('print').onclick=function(){window.print()};
+document.getElementById('reset').onclick=function(){if(!confirm('Reset to the sample cohort? Your data will be replaced.'))return;S=sample();save();drawSetup();draw();document.getElementById('msg').textContent=''};
+drawSetup();draw();
+</script></body></html>
