@@ -1,0 +1,205 @@
+[
+ {
+  "id": "d20261203-D02",
+  "file": "out/d20261203-D02.xlsx",
+  "checks": [
+   [
+    "Costs",
+    "C7",
+    21.28,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Costs",
+    "C9",
+    43.776,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Costs",
+    "C14",
+    77.288,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Costs",
+    "C16",
+    233.288,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Costs",
+    "C17",
+    3.631955,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Costs",
+    "C18",
+    10.962782,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Costs",
+    "C20",
+    4.285714,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Pricing",
+    "F7",
+    5.52,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Pricing",
+    "G6",
+    -5.962782,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Pricing",
+    "C12",
+    4.936,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Pricing",
+    "C14",
+    -128.24992,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Pricing",
+    "C20",
+    42,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Pricing",
+    "K6",
+    15.661117,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Sensitivity",
+    "E9",
+    11.374211,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ],
+   [
+    "Sensitivity",
+    "F11",
+    -141.38272,
+    0.001,
+    "hand-computed in Python from the sample flock"
+   ]
+  ],
+  "na_ok": []
+ },
+ {
+  "id": "d20261203-D12",
+  "file": "out/d20261203-D12.xlsx",
+  "checks": [
+   [
+    "Jar Cost",
+    "D7",
+    66,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Jar Cost",
+    "C12",
+    1590,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Jar Cost",
+    "J7",
+    3.826132,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Jar Cost",
+    "J9",
+    9.133019,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Jar Cost",
+    "C16",
+    517.8925,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Prices",
+    "D12",
+    7.75,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Prices",
+    "E12",
+    8.25,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Prices",
+    "F12",
+    6.0,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Prices",
+    "I12",
+    0.574874,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Market Day",
+    "C18",
+    119.0,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Market Day",
+    "C23",
+    23,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ],
+   [
+    "Market Day",
+    "C24",
+    8.32,
+    0.001,
+    "hand-computed in Python from the sample harvest"
+   ]
+  ],
+  "na_ok": []
+ }
+]
