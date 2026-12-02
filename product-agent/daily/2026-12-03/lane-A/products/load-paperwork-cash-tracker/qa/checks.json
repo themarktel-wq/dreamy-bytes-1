@@ -1,0 +1,1335 @@
+{
+ "file": "/home/user/dreamy-bytes-1/product-agent/daily/2026-12-03/lane-A/products/load-paperwork-cash-tracker/Load-Paperwork-and-Cash-Tracker.xlsx",
+ "checks": [
+  [
+   "Loads",
+   "O6",
+   "Paid",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P6",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T6",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U6",
+   1800,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q6",
+   46151,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "V6",
+   28,
+   0,
+   "days to pay"
+  ],
+  [
+   "Loads",
+   "O7",
+   "Paid",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P7",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T7",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U7",
+   2400,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q7",
+   46155,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "V7",
+   37,
+   0,
+   "days to pay"
+  ],
+  [
+   "Loads",
+   "O8",
+   "Invoiced",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P8",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T8",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U8",
+   1500,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q8",
+   46165,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "R8",
+   68,
+   0,
+   "days out"
+  ],
+  [
+   "Loads",
+   "S8",
+   38,
+   0,
+   "past due"
+  ],
+  [
+   "Loads",
+   "W8",
+   46160,
+   0,
+   "week"
+  ],
+  [
+   "Loads",
+   "O9",
+   "Paid",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P9",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T9",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U9",
+   2100,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q9",
+   46177,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "V9",
+   28,
+   0,
+   "days to pay"
+  ],
+  [
+   "Loads",
+   "O10",
+   "Invoiced",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P10",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T10",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U10",
+   1950,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q10",
+   46198,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "R10",
+   50,
+   0,
+   "days out"
+  ],
+  [
+   "Loads",
+   "S10",
+   5,
+   0,
+   "past due"
+  ],
+  [
+   "Loads",
+   "W10",
+   46195,
+   0,
+   "week"
+  ],
+  [
+   "Loads",
+   "O11",
+   "Invoiced",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P11",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T11",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U11",
+   2750,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q11",
+   46187,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "R11",
+   46,
+   0,
+   "days out"
+  ],
+  [
+   "Loads",
+   "S11",
+   16,
+   0,
+   "past due"
+  ],
+  [
+   "Loads",
+   "W11",
+   46181,
+   0,
+   "week"
+  ],
+  [
+   "Loads",
+   "O12",
+   "Paid",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P12",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T12",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U12",
+   1600,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q12",
+   46193,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "V12",
+   35,
+   0,
+   "days to pay"
+  ],
+  [
+   "Loads",
+   "O13",
+   "Invoiced",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P13",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T13",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U13",
+   2300,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q13",
+   46201,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "R13",
+   32,
+   0,
+   "days out"
+  ],
+  [
+   "Loads",
+   "S13",
+   2,
+   0,
+   "past due"
+  ],
+  [
+   "Loads",
+   "W13",
+   46195,
+   0,
+   "week"
+  ],
+  [
+   "Loads",
+   "O14",
+   "Invoiced",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P14",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T14",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U14",
+   1850,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q14",
+   46208,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "R14",
+   25,
+   0,
+   "days out"
+  ],
+  [
+   "Loads",
+   "S14",
+   0,
+   0,
+   "past due"
+  ],
+  [
+   "Loads",
+   "W14",
+   46202,
+   0,
+   "week"
+  ],
+  [
+   "Loads",
+   "O15",
+   "Invoiced",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P15",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T15",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U15",
+   2000,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "Q15",
+   46214,
+   0,
+   "due"
+  ],
+  [
+   "Loads",
+   "R15",
+   19,
+   0,
+   "days out"
+  ],
+  [
+   "Loads",
+   "S15",
+   0,
+   0,
+   "past due"
+  ],
+  [
+   "Loads",
+   "W15",
+   46209,
+   0,
+   "week"
+  ],
+  [
+   "Loads",
+   "O16",
+   "Missing POD",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P16",
+   "Missing: POD",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T16",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U16",
+   1700,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "O17",
+   "Ready to invoice",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P17",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T17",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U17",
+   2200,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "O18",
+   "Ready to invoice",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P18",
+   "Complete",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T18",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U18",
+   1400,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "O19",
+   "Missing POD",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P19",
+   "Missing: BOL POD",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T19",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U19",
+   2600,
+   0,
+   "net cash"
+  ],
+  [
+   "Loads",
+   "O20",
+   "In transit",
+   0,
+   "status"
+  ],
+  [
+   "Loads",
+   "P20",
+   "Missing: BOL POD",
+   0,
+   "paperwork"
+  ],
+  [
+   "Loads",
+   "T20",
+   0,
+   0,
+   "fee blank=0"
+  ],
+  [
+   "Loads",
+   "U20",
+   1900,
+   0,
+   "net cash"
+  ],
+  [
+   "Dashboard",
+   "B5",
+   4,
+   0,
+   "unbilled"
+  ],
+  [
+   "Dashboard",
+   "C5",
+   7900,
+   0,
+   "unbilled $"
+  ],
+  [
+   "Dashboard",
+   "B6",
+   2,
+   0,
+   "missing POD"
+  ],
+  [
+   "Dashboard",
+   "C6",
+   4300,
+   0,
+   "missing POD $"
+  ],
+  [
+   "Dashboard",
+   "B7",
+   2,
+   0,
+   "ready"
+  ],
+  [
+   "Dashboard",
+   "C7",
+   3600,
+   0,
+   "ready $"
+  ],
+  [
+   "Dashboard",
+   "B8",
+   6,
+   0,
+   "open inv"
+  ],
+  [
+   "Dashboard",
+   "C8",
+   12350,
+   0,
+   "open $"
+  ],
+  [
+   "Dashboard",
+   "C9",
+   12350,
+   0,
+   "open net"
+  ],
+  [
+   "Dashboard",
+   "B10",
+   4,
+   0,
+   "past terms"
+  ],
+  [
+   "Dashboard",
+   "C10",
+   8500,
+   0,
+   "past terms $"
+  ],
+  [
+   "Dashboard",
+   "B14",
+   4,
+   0,
+   "paid n"
+  ],
+  [
+   "Dashboard",
+   "C14",
+   7900,
+   0,
+   "paid $"
+  ],
+  [
+   "Dashboard",
+   "B15",
+   3,
+   0,
+   "factored n"
+  ],
+  [
+   "Dashboard",
+   "C15",
+   0,
+   0,
+   "fees"
+  ],
+  [
+   "Dashboard",
+   "B11",
+   4,
+   0,
+   "aging n"
+  ],
+  [
+   "Dashboard",
+   "C11",
+   8500,
+   0,
+   "aging $"
+  ],
+  [
+   "Dashboard",
+   "B12",
+   3,
+   0,
+   "aging n"
+  ],
+  [
+   "Dashboard",
+   "C12",
+   6200,
+   0,
+   "aging $"
+  ],
+  [
+   "Dashboard",
+   "B13",
+   1,
+   0,
+   "aging n"
+  ],
+  [
+   "Dashboard",
+   "C13",
+   1500,
+   0,
+   "aging $"
+  ],
+  [
+   "Dashboard",
+   "A22",
+   46202,
+   0,
+   "first week"
+  ],
+  [
+   "Dashboard",
+   "B21",
+   4,
+   0,
+   "before n"
+  ],
+  [
+   "Dashboard",
+   "C21",
+   8500,
+   0,
+   "before $"
+  ],
+  [
+   "Dashboard",
+   "B22",
+   1,
+   0,
+   "wk n"
+  ],
+  [
+   "Dashboard",
+   "C22",
+   1850,
+   0,
+   "wk $"
+  ],
+  [
+   "Dashboard",
+   "B23",
+   1,
+   0,
+   "wk n"
+  ],
+  [
+   "Dashboard",
+   "C23",
+   2000,
+   0,
+   "wk $"
+  ],
+  [
+   "Dashboard",
+   "B24",
+   0,
+   0,
+   "wk n"
+  ],
+  [
+   "Dashboard",
+   "C24",
+   0,
+   0,
+   "wk $"
+  ],
+  [
+   "Dashboard",
+   "B25",
+   0,
+   0,
+   "wk n"
+  ],
+  [
+   "Dashboard",
+   "C25",
+   0,
+   0,
+   "wk $"
+  ],
+  [
+   "Dashboard",
+   "B26",
+   0,
+   0,
+   "wk n"
+  ],
+  [
+   "Dashboard",
+   "C26",
+   0,
+   0,
+   "wk $"
+  ],
+  [
+   "Dashboard",
+   "B27",
+   0,
+   0,
+   "wk n"
+  ],
+  [
+   "Dashboard",
+   "C27",
+   0,
+   0,
+   "wk $"
+  ],
+  [
+   "Dashboard",
+   "B28",
+   0,
+   0,
+   "wk n"
+  ],
+  [
+   "Dashboard",
+   "C28",
+   0,
+   0,
+   "wk $"
+  ],
+  [
+   "Dashboard",
+   "B29",
+   0,
+   0,
+   "wk n"
+  ],
+  [
+   "Dashboard",
+   "C29",
+   0,
+   0,
+   "wk $"
+  ],
+  [
+   "Dashboard",
+   "B30",
+   0,
+   0,
+   "later n"
+  ],
+  [
+   "Dashboard",
+   "C30",
+   0,
+   0,
+   "later $"
+  ],
+  [
+   "Dashboard",
+   "B31",
+   6,
+   0,
+   "total n"
+  ],
+  [
+   "Dashboard",
+   "C31",
+   12350,
+   0,
+   "total $"
+  ],
+  [
+   "Brokers",
+   "B6",
+   4,
+   0,
+   "loads"
+  ],
+  [
+   "Brokers",
+   "C6",
+   7900,
+   0,
+   "gross"
+  ],
+  [
+   "Brokers",
+   "D6",
+   2,
+   0,
+   "paid"
+  ],
+  [
+   "Brokers",
+   "F6",
+   1,
+   0,
+   "open n"
+  ],
+  [
+   "Brokers",
+   "G6",
+   2300,
+   0,
+   "open $"
+  ],
+  [
+   "Brokers",
+   "H6",
+   1,
+   0,
+   "past terms"
+  ],
+  [
+   "Brokers",
+   "E6",
+   28.0,
+   1e-12,
+   "avg days"
+  ],
+  [
+   "Brokers",
+   "B7",
+   4,
+   0,
+   "loads"
+  ],
+  [
+   "Brokers",
+   "C7",
+   8950,
+   0,
+   "gross"
+  ],
+  [
+   "Brokers",
+   "D7",
+   1,
+   0,
+   "paid"
+  ],
+  [
+   "Brokers",
+   "F7",
+   2,
+   0,
+   "open n"
+  ],
+  [
+   "Brokers",
+   "G7",
+   3950,
+   0,
+   "open $"
+  ],
+  [
+   "Brokers",
+   "H7",
+   1,
+   0,
+   "past terms"
+  ],
+  [
+   "Brokers",
+   "E7",
+   37.0,
+   1e-12,
+   "avg days"
+  ],
+  [
+   "Brokers",
+   "B8",
+   4,
+   0,
+   "loads"
+  ],
+  [
+   "Brokers",
+   "C8",
+   7200,
+   0,
+   "gross"
+  ],
+  [
+   "Brokers",
+   "D8",
+   1,
+   0,
+   "paid"
+  ],
+  [
+   "Brokers",
+   "F8",
+   1,
+   0,
+   "open n"
+  ],
+  [
+   "Brokers",
+   "G8",
+   1500,
+   0,
+   "open $"
+  ],
+  [
+   "Brokers",
+   "H8",
+   1,
+   0,
+   "past terms"
+  ],
+  [
+   "Brokers",
+   "E8",
+   35.0,
+   1e-12,
+   "avg days"
+  ],
+  [
+   "Brokers",
+   "B9",
+   3,
+   0,
+   "loads"
+  ],
+  [
+   "Brokers",
+   "C9",
+   6000,
+   0,
+   "gross"
+  ],
+  [
+   "Brokers",
+   "D9",
+   0,
+   0,
+   "paid"
+  ],
+  [
+   "Brokers",
+   "F9",
+   2,
+   0,
+   "open n"
+  ],
+  [
+   "Brokers",
+   "G9",
+   4600,
+   0,
+   "open $"
+  ],
+  [
+   "Brokers",
+   "H9",
+   1,
+   0,
+   "past terms"
+  ],
+  [
+   "Brokers",
+   "E9",
+   "",
+   1e-12,
+   "avg days"
+  ]
+ ],
+ "rows": [
+  {
+   "br": "Broker A (SAMPLE)",
+   "g": 1800,
+   "st": "Paid",
+   "due": "2026-05-09",
+   "out": null,
+   "pastd": null,
+   "dtp": 28,
+   "wk": null,
+   "fac": "N",
+   "pamt": 1800
+  },
+  {
+   "br": "Broker B (SAMPLE)",
+   "g": 2400,
+   "st": "Paid",
+   "due": "2026-05-13",
+   "out": null,
+   "pastd": null,
+   "dtp": 37,
+   "wk": null,
+   "fac": "Y",
+   "pamt": 2400
+  },
+  {
+   "br": "Broker C (SAMPLE)",
+   "g": 1500,
+   "st": "Invoiced",
+   "due": "2026-05-23",
+   "out": 68,
+   "pastd": 38,
+   "dtp": null,
+   "wk": "2026-05-18",
+   "fac": "N",
+   "pamt": null
+  },
+  {
+   "br": "Broker A (SAMPLE)",
+   "g": 2100,
+   "st": "Paid",
+   "due": "2026-06-04",
+   "out": null,
+   "pastd": null,
+   "dtp": 28,
+   "wk": null,
+   "fac": "N",
+   "pamt": 2100
+  },
+  {
+   "br": "Broker B (SAMPLE)",
+   "g": 1950,
+   "st": "Invoiced",
+   "due": "2026-06-25",
+   "out": 50,
+   "pastd": 5,
+   "dtp": null,
+   "wk": "2026-06-22",
+   "fac": "Y",
+   "pamt": null
+  },
+  {
+   "br": "Broker D (SAMPLE)",
+   "g": 2750,
+   "st": "Invoiced",
+   "due": "2026-06-14",
+   "out": 46,
+   "pastd": 16,
+   "dtp": null,
+   "wk": "2026-06-08",
+   "fac": "N",
+   "pamt": null
+  },
+  {
+   "br": "Broker C (SAMPLE)",
+   "g": 1600,
+   "st": "Paid",
+   "due": "2026-06-20",
+   "out": null,
+   "pastd": null,
+   "dtp": 35,
+   "wk": null,
+   "fac": "N",
+   "pamt": 1600
+  },
+  {
+   "br": "Broker A (SAMPLE)",
+   "g": 2300,
+   "st": "Invoiced",
+   "due": "2026-06-28",
+   "out": 32,
+   "pastd": 2,
+   "dtp": null,
+   "wk": "2026-06-22",
+   "fac": "N",
+   "pamt": null
+  },
+  {
+   "br": "Broker D (SAMPLE)",
+   "g": 1850,
+   "st": "Invoiced",
+   "due": "2026-07-05",
+   "out": 25,
+   "pastd": 0,
+   "dtp": null,
+   "wk": "2026-06-29",
+   "fac": "Y",
+   "pamt": null
+  },
+  {
+   "br": "Broker B (SAMPLE)",
+   "g": 2000,
+   "st": "Invoiced",
+   "due": "2026-07-11",
+   "out": 19,
+   "pastd": 0,
+   "dtp": null,
+   "wk": "2026-07-06",
+   "fac": "N",
+   "pamt": null
+  },
+  {
+   "br": "Broker A (SAMPLE)",
+   "g": 1700,
+   "st": "Missing POD",
+   "due": null,
+   "out": null,
+   "pastd": null,
+   "dtp": null,
+   "wk": null,
+   "fac": "N",
+   "pamt": null
+  },
+  {
+   "br": "Broker C (SAMPLE)",
+   "g": 2200,
+   "st": "Ready to invoice",
+   "due": null,
+   "out": null,
+   "pastd": null,
+   "dtp": null,
+   "wk": null,
+   "fac": "N",
+   "pamt": null
+  },
+  {
+   "br": "Broker D (SAMPLE)",
+   "g": 1400,
+   "st": "Ready to invoice",
+   "due": null,
+   "out": null,
+   "pastd": null,
+   "dtp": null,
+   "wk": null,
+   "fac": "N",
+   "pamt": null
+  },
+  {
+   "br": "Broker B (SAMPLE)",
+   "g": 2600,
+   "st": "Missing POD",
+   "due": null,
+   "out": null,
+   "pastd": null,
+   "dtp": null,
+   "wk": null,
+   "fac": "N",
+   "pamt": null
+  },
+  {
+   "br": "Broker C (SAMPLE)",
+   "g": 1900,
+   "st": "In transit",
+   "due": null,
+   "out": null,
+   "pastd": null,
+   "dtp": null,
+   "wk": null,
+   "fac": "N",
+   "pamt": null
+  }
+ ]
+}

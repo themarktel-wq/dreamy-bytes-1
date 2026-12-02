@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egg Route and Prepay Ledger</title>
+<style>
+:root{--a:#b45309;--bg:#fffbf5;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:var(--ok)}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.stop:last-child{border:0}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0}main{max-width:none}.printonly{display:block!important}}
+.printonly{display:none}
+</style></head><body>
+<header><h1>Egg Route and Prepay Ledger</h1><small>Who owes eggs, who owes money, and today's route. Stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='eggRouteLedger.v1';
+var S={customers:[],deliveries:[],payments:[],skips:[],supply:{},settings:{today:null,lastId:0}};
+var tab='today';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function todayStr(){return S.settings.today||iso(new Date())}
+function weekStart(s){var d=pd(s);var k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d)}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function nid(){return ++S.settings.lastId}
+function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+function cust(id){return S.customers.filter(function(c){return c.id===id})[0]}
+function balances(cid){
+  var prepaid=0,paid=0,deliv=0,cost=0;
+  S.payments.forEach(function(p){if(p.cid===cid){prepaid+=+p.dozens||0;paid+=+p.amount||0}});
+  S.deliveries.forEach(function(d){if(d.cid===cid){deliv+=+d.dozens;cost+=d.dozens*d.price}});
+  return {prepaid:prepaid,delivered:deliv,eggsOwed:prepaid-deliv,paid:paid,billed:r2(cost),money:r2(paid-cost),hasPrepaid:prepaid>0};
+}
+function isSkipped(cid,wk){return S.skips.some(function(s){return s.cid===cid&&s.week===wk})}
+function delivInWeek(cid,wk){return S.deliveries.filter(function(d){return d.cid===cid&&weekStart(d.date)===wk})}
+function weekPlan(wk){
+  var rows=S.customers.filter(function(c){return c.active!==false}).sort(function(a,b){return (a.order-b.order)||a.name.localeCompare(b.name)}).map(function(c){
+    var skip=isSkipped(c.id,wk);var done=delivInWeek(c.id,wk);
+    return {c:c,skip:skip,done:done.length>0,deliv:done,dozens:skip?0:+c.dozens};
+  });
+  var expected=rows.reduce(function(a,r){return a+r.dozens},0);
+  var avail=S.supply[wk]==null||S.supply[wk]===''?null:+S.supply[wk];
+  return {rows:rows,expected:expected,avail:avail,short:avail==null?null:Math.max(0,expected-avail),spare:avail==null?null:Math.max(0,avail-expected)};
+}
+function revenueByWeek(){var m={};S.deliveries.forEach(function(d){var w=weekStart(d.date);m[w]=r2((m[w]||0)+d.dozens*d.price)});return Object.keys(m).sort().map(function(w){return {week:w,revenue:m[w]}})}
+function deliver(cid,date,dozens,paidNow){
+  var c=cust(cid);if(!c)return;dozens=dozens==null?+c.dozens:+dozens;
+  S.deliveries.push({id:nid(),cid:cid,date:date,dozens:dozens,price:+c.price});
+  if(paidNow)S.payments.push({id:nid(),cid:cid,date:date,amount:r2(dozens*c.price),dozens:0,note:'Paid at delivery'});
+}
+function addPayment(cid,date,amount,dozens,note){S.payments.push({id:nid(),cid:cid,date:date,amount:+amount||0,dozens:+dozens||0,note:note||''})}
+function addCustomer(o){var c={id:nid(),name:o.name,phone:o.phone||'',stop:o.stop||'',order:+o.order||S.customers.length+1,dozens:+o.dozens||0,price:+o.price||0,notes:o.notes||'',active:true};S.customers.push(c);return c}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function toCsv(rows){return rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function parseCsv(t){var rows=[],row=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);rows.push(row);row=[];c=''}else c+=ch}
+  if(c!==''||row.length){row.push(c);rows.push(row)}return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})})}
+function customersCsv(){return toCsv([['name','phone','stop','route_order','dozens_per_week','price_per_dozen','notes','active']].concat(S.customers.map(function(c){return [c.name,c.phone,c.stop,c.order,c.dozens,c.price,c.notes,c.active===false?'no':'yes']})))}
+function importCustomers(t){var rows=parseCsv(t);if(!rows.length)return 0;var h=rows[0].map(function(x){return x.trim().toLowerCase()});var n=0;
+  function ix(k){return h.indexOf(k)}
+  rows.slice(1).forEach(function(r){var nm=r[ix('name')];if(!nm)return;addCustomer({name:nm.trim(),phone:r[ix('phone')],stop:r[ix('stop')],order:r[ix('route_order')],dozens:r[ix('dozens_per_week')],price:r[ix('price_per_dozen')],notes:r[ix('notes')]});n++});return n}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- sample ---------- */
+function sample(){
+  S.customers=[];S.deliveries=[];S.payments=[];S.skips=[];S.supply={};
+  var a=addCustomer({name:'Maria (Oak St)',phone:'555-0101',stop:'Oak St',order:1,dozens:2,price:5});
+  var b=addCustomer({name:'Tom (Mill Rd)',phone:'555-0102',stop:'Mill Rd',order:2,dozens:1,price:5});
+  var c=addCustomer({name:'Dana (Church Lane)',phone:'555-0103',stop:'Church Lane',order:3,dozens:3,price:4.5,notes:'Leave in cooler'});
+  var w0=weekStart(todayStr());
+  addPayment(a.id,addDays(w0,-21),40,8,'Prepaid 8 dozen');
+  [-21,-14,-7].forEach(function(k){deliver(a.id,addDays(w0,k+1),2,false)});
+  [-21,-14].forEach(function(k){deliver(b.id,addDays(w0,k+2),1,true)});
+  deliver(b.id,addDays(w0,-7+2),1,false);
+  [-21,-14,-7].forEach(function(k){deliver(c.id,addDays(w0,k+3),3,k!==-7)});
+  S.supply[w0]=5;S.supply[addDays(w0,-7)]=6;
+}
+/* ---------- ui ---------- */
+var TABS=[['today','Today'],['cust','Customers'],['pay','Payments'],['week','Week'],['rep','Reports'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function balPill(cid){var b=balances(cid),h='';if(b.hasPrepaid)h+='<span class="pill '+(b.eggsOwed>0?'warn':'')+'">'+(b.eggsOwed>0?'we owe '+b.eggsOwed+' doz':'prepaid used')+'</span> ';if(b.money<0)h+='<span class="pill bad">owes '+money(-b.money)+'</span>';else if(b.money>0)h+='<span class="pill ok">credit '+money(b.money)+'</span>';return h}
+function vToday(){
+  var t=todayStr(),wk=weekStart(t),P=weekPlan(wk),h='';
+  h+='<div class="card"><div class="row"><div><label>Today is</label><input type="date" id="todayDate" value="'+t+'"></div><div class="mut">Week of '+wk+'<br>Expected: <b>'+P.expected+' doz</b>'+(P.avail!=null?' &middot; Available: <b>'+P.avail+'</b>':' &middot; <a href="#" data-tab="week">enter supply</a>')+'</div></div></div>';
+  if(P.short>0)h+='<div class="warn"><b>Shortfall:</b> you promised '+P.expected+' dozen but have '+P.avail+'. Short by '+P.short+' dozen.</div>';
+  var todo=P.rows.filter(function(r){return !r.skip&&!r.done}),done=P.rows.filter(function(r){return r.done});
+  h+='<div class="card"><h2>Stops to deliver ('+todo.length+') &middot; pick list '+todo.reduce(function(a,r){return a+r.dozens},0)+' dozen</h2>';
+  if(!todo.length)h+='<p class="mut">Nothing left this week.</p>';
+  todo.forEach(function(r){var c=r.c;h+='<div class="stop"><div><b>'+(c.order)+'. '+esc(c.name)+'</b> <span class="mut">'+esc(c.stop)+'</span><br><span class="mut">'+r.dozens+' doz at '+money(c.price)+' = '+money(r.dozens*c.price)+(c.notes?' &middot; '+esc(c.notes):'')+'</span><br>'+balPill(c.id)+'</div><div class="acts noprint"><button class="b" data-act="deliver" data-id="'+c.id+'">Delivered</button><button class="b g" data-act="deliverpaid" data-id="'+c.id+'">Delivered + paid</button><button class="b g" data-act="skip" data-id="'+c.id+'">Skip week</button></div></div>'});
+  h+='<div class="noprint" style="margin-top:8px"><button class="b g" data-act="print">Print pick list</button></div></div>';
+  if(done.length){h+='<div class="card noprint"><h2>Delivered this week</h2>';done.forEach(function(r){h+='<div class="stop"><div>'+esc(r.c.name)+' <span class="mut">'+r.deliv.map(function(d){return d.dozens+' doz '+d.date}).join(', ')+'</span></div><div class="acts"><button class="b g" data-act="undo" data-id="'+r.c.id+'">Undo</button></div></div>'});h+='</div>'}
+  var sk=P.rows.filter(function(r){return r.skip});
+  if(sk.length){h+='<div class="card noprint"><h2>Skipping this week</h2>';sk.forEach(function(r){h+='<div class="stop"><div>'+esc(r.c.name)+'</div><div class="acts"><button class="b g" data-act="unskip" data-id="'+r.c.id+'">Undo skip</button></div></div>'});h+='</div>'}
+  return h}
+function vCust(){
+  var h='<div class="card"><h2>Add customer</h2><div class="row"><div><label>Name</label><input id="cn"></div><div><label>Phone</label><input id="cp"></div><div><label>Stop / area</label><input id="cs"></div></div><div class="row" style="margin-top:6px"><div><label>Route order</label><input id="co" type="number" min="1" value="'+(S.customers.length+1)+'"></div><div><label>Dozens per week</label><input id="cd" type="number" min="0" step="0.5" value="1"></div><div><label>Price per dozen ($)</label><input id="cr" type="number" min="0" step="0.25" value="5"></div></div><div style="margin-top:6px"><label>Notes</label><input id="cx"></div><p><button class="b" data-act="addcust">Add customer</button></p></div>';
+  h+='<div class="card wrap"><h2>Customers ('+S.customers.length+')</h2><table><tr><th>#</th><th>Name</th><th class="n">Doz/wk</th><th class="n">Price</th><th>Balance</th><th></th></tr>';
+  S.customers.slice().sort(function(a,b){return a.order-b.order}).forEach(function(c){h+='<tr><td>'+c.order+'</td><td>'+esc(c.name)+(c.active===false?' <span class="pill">paused</span>':'')+'<br><span class="mut">'+esc(c.stop)+' '+esc(c.phone)+'</span></td><td class="n"><input style="width:64px" type="number" step="0.5" min="0" data-edit="dozens" data-id="'+c.id+'" value="'+c.dozens+'"></td><td class="n"><input style="width:72px" type="number" step="0.25" min="0" data-edit="price" data-id="'+c.id+'" value="'+c.price+'"></td><td>'+balPill(c.id)+'</td><td><button class="b g" data-act="toggle" data-id="'+c.id+'">'+(c.active===false?'Resume':'Pause')+'</button></td></tr>'});
+  return h+'</table><p class="mut">Changing a price only affects future deliveries. Past deliveries keep the price they were delivered at.</p></div>'}
+function vPay(){
+  var opts=S.customers.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>'}).join('');
+  var h='<div class="card"><h2>Record a payment</h2><div class="row"><div><label>Customer</label><select id="pc">'+opts+'</select></div><div><label>Date</label><input type="date" id="pdt" value="'+todayStr()+'"></div></div><div class="row" style="margin-top:6px"><div><label>Amount paid ($)</label><input id="pa" type="number" min="0" step="0.5"></div><div><label>Prepaid dozens bought (optional)</label><input id="pz" type="number" min="0" step="1" value="0"></div><div><label>Note</label><input id="pn"></div></div><p><button class="b" data-act="addpay">Save payment</button></p><p class="mut">Prepaying: enter the cash and how many dozens it buys. Paying a bill later: enter only the amount.</p></div>';
+  h+='<div class="card wrap"><h2>Payments</h2><table><tr><th>Date</th><th>Customer</th><th class="n">Amount</th><th class="n">Prepaid doz</th><th>Note</th><th></th></tr>';
+  S.payments.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,60).forEach(function(p){var c=cust(p.cid);h+='<tr><td>'+p.date+'</td><td>'+esc(c?c.name:'?')+'</td><td class="n">'+money(p.amount)+'</td><td class="n">'+(p.dozens||'')+'</td><td>'+esc(p.note)+'</td><td><button class="b g" data-act="delpay" data-id="'+p.id+'">x</button></td></tr>'});
+  return h+'</table></div>'}
+function vWeek(){
+  var wk=weekStart(todayStr()),P=weekPlan(wk),h='<div class="card"><h2>Week of '+wk+'</h2><div class="row"><div><label>Dozen eggs available this week</label><input id="sup" type="number" min="0" step="1" value="'+(P.avail==null?'':P.avail)+'"></div><div><button class="b" data-act="savesup">Save</button></div></div>';
+  h+='<p>Expected (standing orders, minus skips): <b>'+P.expected+' dozen</b>';
+  if(P.avail!=null)h+=P.short>0?' &middot; <span class="pill bad">short '+P.short+' dozen</span>':' &middot; <span class="pill ok">enough, '+P.spare+' dozen spare</span>';
+  h+='</p><table><tr><th>Customer</th><th class="n">Dozens</th><th></th></tr>';
+  P.rows.forEach(function(r){h+='<tr><td>'+esc(r.c.name)+'</td><td class="n">'+r.dozens+'</td><td>'+(r.skip?'<span class="pill">skip</span>':r.done?'<span class="pill ok">delivered</span>':'')+'</td></tr>'});
+  return h+'</table></div>'}
+function vRep(){
+  var h='<div class="card wrap"><h2>Eggs owed (prepaid, not yet delivered)</h2><table><tr><th>Customer</th><th class="n">Dozens owed</th></tr>',any=false;
+  S.customers.forEach(function(c){var b=balances(c.id);if(b.hasPrepaid&&b.eggsOwed>0){any=true;h+='<tr><td>'+esc(c.name)+'</td><td class="n">'+b.eggsOwed+'</td></tr>'}});
+  h+=(any?'':'<tr><td colspan=2 class="mut">None</td></tr>')+'</table></div>';
+  h+='<div class="card wrap"><h2>Unpaid (customers who owe money)</h2><table><tr><th>Customer</th><th class="n">Owes</th></tr>';any=false;var tot=0;
+  S.customers.forEach(function(c){var b=balances(c.id);if(b.money<0){any=true;tot+=-b.money;h+='<tr><td>'+esc(c.name)+'</td><td class="n">'+money(-b.money)+'</td></tr>'}});
+  h+=(any?'<tr><th>Total</th><th class="n">'+money(tot)+'</th></tr>':'<tr><td colspan=2 class="mut">Nobody owes money</td></tr>')+'</table></div>';
+  h+='<div class="card wrap"><h2>Revenue by week (delivered x price)</h2><table><tr><th>Week of</th><th class="n">Revenue</th></tr>';var rv=revenueByWeek();
+  rv.slice(-12).forEach(function(r){h+='<tr><td>'+r.week+'</td><td class="n">'+money(r.revenue)+'</td></tr>'});
+  return h+'<tr><th>All time</th><th class="n">'+money(rv.reduce(function(a,r){return a+r.revenue},0))+'</th></tr></table></div>'}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Everything is stored in this browser on this device. Export a backup regularly: clearing browser data erases it.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcust">Customers CSV</button> <button class="b g" data-act="expdel">Deliveries CSV</button> <button class="b g" data-act="exppay">Payments CSV</button></p><div class="row"><div><label>Restore backup (JSON file)</label><input type="file" id="fj" accept=".json"></div><div><label>Import customers (CSV: name, phone, stop, route_order, dozens_per_week, price_per_dozen, notes)</label><input type="file" id="fc" accept=".csv"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">This tool tracks eggs and money only. It gives no legal advice: rules for selling eggs (cartons, labels, refrigeration, licences) differ by place, so check your own state or country.</p></div>'}
+function render(){nav();var v={today:vToday,cust:vCust,pay:vPay,week:vWeek,rep:vRep,data:vData}[tab];document.getElementById('main').innerHTML=v()}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-tab]');if(t){e.preventDefault();tab=t.getAttribute('data-tab');render();return}
+  var b=e.target.closest('[data-act]');if(!b)return;var act=b.getAttribute('data-act'),id=+b.getAttribute('data-id'),t0=todayStr(),wk=weekStart(t0);
+  if(act==='deliver'){deliver(id,t0);}
+  else if(act==='deliverpaid'){deliver(id,t0,null,true);}
+  else if(act==='skip'){S.skips.push({cid:id,week:wk})}
+  else if(act==='unskip'){S.skips=S.skips.filter(function(s){return !(s.cid===id&&s.week===wk)})}
+  else if(act==='undo'){var d=delivInWeek(id,wk).pop();if(d){S.deliveries=S.deliveries.filter(function(x){return x.id!==d.id});S.payments=S.payments.filter(function(p){return !(p.cid===id&&p.note==='Paid at delivery'&&p.date===d.date&&p.amount===r2(d.dozens*d.price))})}}
+  else if(act==='print'){window.print();return}
+  else if(act==='addcust'){var n=document.getElementById('cn').value.trim();if(!n){toast('Enter a name');return}addCustomer({name:n,phone:val('cp'),stop:val('cs'),order:val('co'),dozens:val('cd'),price:val('cr'),notes:val('cx')});toast('Customer added')}
+  else if(act==='toggle'){var c=cust(id);c.active=c.active===false}
+  else if(act==='addpay'){var cid=+val('pc');if(!cid||!(+val('pa')>0||+val('pz')>0)){toast('Choose a customer and enter an amount');return}addPayment(cid,val('pdt')||t0,val('pa'),val('pz'),val('pn'));toast('Payment saved')}
+  else if(act==='delpay'){S.payments=S.payments.filter(function(p){return p.id!==id})}
+  else if(act==='savesup'){S.supply[wk]=val('sup');toast('Saved')}
+  else if(act==='sample'){if(!S.customers.length||confirm('Replace current data with sample data?'))sample()}
+  else if(act==='expjson'){download('egg-ledger-backup.json',JSON.stringify(S),'application/json');return}
+  else if(act==='expcust'){download('customers.csv',customersCsv(),'text/csv');return}
+  else if(act==='expdel'){download('deliveries.csv',toCsv([['date','customer','dozens','price','total']].concat(S.deliveries.map(function(d){var c=cust(d.cid);return [d.date,c?c.name:'',d.dozens,d.price,r2(d.dozens*d.price)]}))),'text/csv');return}
+  else if(act==='exppay'){download('payments.csv',toCsv([['date','customer','amount','prepaid_dozens','note']].concat(S.payments.map(function(p){var c=cust(p.cid);return [p.date,c?c.name:'',p.amount,p.dozens,p.note]}))),'text/csv');return}
+  else if(act==='wipe'){if(confirm('Erase all customers, deliveries and payments?')){S={customers:[],deliveries:[],payments:[],skips:[],supply:{},settings:{today:null,lastId:0}}}}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.id==='todayDate'){S.settings.today=t.value||null;save();render();return}
+  if(t.getAttribute('data-edit')){var c=cust(+t.getAttribute('data-id'));c[t.getAttribute('data-edit')]=+t.value;save();render();return}
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.customers)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}
+  if(t.id==='fc'&&t.files[0]){var r2_=new FileReader();r2_.onload=function(){var n=importCustomers(r2_.result);save();render();toast(n+' customers imported')};r2_.readAsText(t.files[0])}});
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+window.EggApp={S:function(){return S},reset:function(){S={customers:[],deliveries:[],payments:[],skips:[],supply:{},settings:{today:null,lastId:0}}},weekStart:weekStart,balances:balances,weekPlan:weekPlan,deliver:deliver,addPayment:addPayment,addCustomer:addCustomer,revenueByWeek:revenueByWeek,parseCsv:parseCsv,importCustomers:importCustomers,customersCsv:customersCsv,sample:sample,render:render,setToday:function(d){S.settings.today=d},skip:function(cid,wk){S.skips.push({cid:cid,week:wk})}};
+load();render();
+</script></body></html>
