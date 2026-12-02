@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuarantineBoard: Livestock Quarantine Bay Board</title>
+<style>
+:root{--ink:#1b2a33;--mut:#5b6b75;--bg:#eef3f6;--card:#fff;--line:#d3dde3;--acc:#0b7285;--ok:#2f9e44;--warn:#e8890c;--bad:#c92a2a;--ready:#2f9e44;--wip:#1971c2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:20px;margin:0;flex:1 1 auto}
+header .shop{opacity:.9;font-size:13px}
+button,select,input,textarea{font:inherit}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+button:hover{background:#f1f6f8}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)}
+header button:hover{background:rgba(255,255,255,.28)}
+main{padding:16px;max-width:1300px;margin:0 auto}
+.summary{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.bay{background:var(--card);border:2px solid var(--line);border-left-width:8px;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:190px}
+.bay h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.bay .meta{color:var(--mut);font-size:13px}
+.bay.empty{border-left-color:#adb5bd;background:#f8fafb;justify-content:center;align-items:center;color:var(--mut)}
+.bay.wip{border-left-color:var(--wip)}
+.bay.ready{border-left-color:var(--ready);background:#f3fbf5}
+.bay.concern{border-left-color:var(--warn);background:#fff8ec}
+.bay.overdue{border-left-color:var(--bad);background:#fff3f3}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;color:#fff;background:var(--wip)}
+.tag.ready{background:var(--ready)}.tag.concern{background:var(--warn)}.tag.overdue{background:var(--bad)}.tag.due{background:#868e96}
+.bar{height:8px;background:#e3eaee;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--wip)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.dim{color:var(--mut);font-size:12px}
+dialog{border:1px solid var(--line);border-radius:12px;padding:18px;max-width:520px;width:calc(100% - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+label{display:block;margin:8px 0 3px;font-weight:600;font-size:13px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-weight:400}
+.chk input{width:auto}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;font-size:13px}
+th{background:#e9f1f4}
+h2{font-size:16px;margin:22px 0 8px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.note{background:#fff;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;color:var(--mut);font-size:13px;margin-top:18px}
+#print-area{display:none}
+@media print{
+  body{background:#fff}
+  header,main,dialog{display:none!important}
+  #print-area{display:block}
+  .pcard{border:2px solid #000;border-radius:8px;padding:10px;margin:0 0 10px;page-break-inside:avoid;break-inside:avoid}
+  .pcard h3{margin:0 0 4px;font-size:16px}
+  .pgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
+  .pgrid span{border:1px solid #000;height:34px;font-size:10px;padding:1px 3px;position:relative}
+  .pgrid span.done{background:#ddd}
+  .pgrid span.conc{background:#fbb}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="title">QuarantineBoard</h1><div class="shop" id="shopname"></div></div>
+  <button id="btn-demo" type="button">Load demo data</button>
+  <button id="btn-print" type="button">Print bay cards</button>
+  <button id="btn-export" type="button">Export JSON</button>
+  <button id="btn-import" type="button">Import JSON</button>
+  <button id="btn-settings" type="button">Settings</button>
+  <input id="file-import" type="file" accept="application/json,.json" hidden>
+</header>
+<main>
+  <div class="summary" id="summary"></div>
+  <div class="grid" id="grid"></div>
+  <h2>Released from quarantine (history)</h2>
+  <div style="overflow-x:auto"><table id="history"><thead><tr><th>Species</th><th>Qty</th><th>Bay</th><th>Arrived</th><th>Released</th><th>Days in quarantine</th><th>By</th><th>Checks logged</th><th>Concerns</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+  <div class="note">Everything is saved in this browser only (localStorage). Use Export JSON to back up or move to another computer. This is a record-keeping aid: it does not replace your own judgement about animal health, and it gives no veterinary advice.</div>
+</main>
+
+<dialog id="dlg-add"><form method="dialog" id="f-add">
+  <h3 id="add-title">Add livestock to bay</h3>
+  <label>Species / item<input type="text" id="a-species" required></label>
+  <div class="row"><div><label>Quantity<input type="number" id="a-qty" min="1" value="1" required></label></div><div><label>Arrival date<input type="date" id="a-date" required></label></div></div>
+  <label>Supplier<input type="text" id="a-supplier"></label>
+  <div class="err" id="a-err"></div>
+  <div class="dlg-actions"><button type="button" id="a-cancel">Cancel</button><button type="submit" class="pri" id="a-save">Add to bay</button></div>
+</form></dialog>
+
+<dialog id="dlg-check"><form method="dialog" id="f-check">
+  <h3 id="c-title">Daily check</h3>
+  <div class="chk"><label class="chk"><input type="radio" name="cstat" value="ok" checked> All OK (eating, no spots, normal breathing)</label></div>
+  <div class="chk"><label class="chk"><input type="radio" name="cstat" value="concern"> Concern</label></div>
+  <label>Note<textarea id="c-note" rows="3"></textarea></label>
+  <label>Checked by (initials)<input type="text" id="c-by" maxlength="12"></label>
+  <div class="err" id="c-err"></div>
+  <div class="dlg-actions"><button type="button" id="c-cancel">Cancel</button><button type="submit" class="pri" id="c-save">Save check</button></div>
+</form></dialog>
+
+<dialog id="dlg-release"><form method="dialog" id="f-release">
+  <h3 id="r-title">Release to the sales floor</h3>
+  <div id="r-info" class="dim"></div>
+  <div id="r-list"></div>
+  <div class="chk" id="r-early-wrap" hidden><label class="chk"><input type="checkbox" id="r-early"> Release early (before the quarantine period is over). Reason required below.</label></div>
+  <label>Note / reason<textarea id="r-note" rows="2"></textarea></label>
+  <label>Signed off by (initials)<input type="text" id="r-by" maxlength="12"></label>
+  <div class="err" id="r-err"></div>
+  <div class="dlg-actions"><button type="button" id="r-cancel">Cancel</button><button type="submit" class="pri" id="r-save">Sign off and release</button></div>
+</form></dialog>
+
+<dialog id="dlg-settings"><form method="dialog" id="f-settings">
+  <h3>Settings</h3>
+  <label>Shop name<input type="text" id="s-shop"></label>
+  <div class="row"><div><label>Number of quarantine bays (1 to 40)<input type="number" id="s-bays" min="1" max="40"></label></div><div><label>Quarantine days<input type="number" id="s-days" min="1" max="120"></label></div></div>
+  <label>Release checklist (one item per line)<textarea id="s-list" rows="6"></textarea></label>
+  <div class="dim">Reducing the number of bays is blocked while an animal is still in a bay that would be removed.</div>
+  <div class="err" id="s-err"></div>
+  <div class="dlg-actions"><button type="button" id="s-cancel">Cancel</button><button type="submit" class="pri" id="s-save">Save settings</button></div>
+</form></dialog>
+
+<div id="print-area"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='quarantineboard.v1';
+var DEFAULT_LIST=['Eating well for the last 3 days','No white spots, fin damage, lesions or unusual behaviour','Water tested and within your safe range','No deaths in the last 3 days','Treatments completed (if any were started)'];
+function todayStr(){var m=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);if(m)return m[1];var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dnum(s){var p=s.split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5);}
+function addDays(s,n){var t=new Date((dnum(s)+n)*864e5);return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fresh(){return {v:1,config:{shop:'',bays:8,days:14,checklist:DEFAULT_LIST.slice(),initials:''},bays:{},history:[]};}
+var S=load();
+function load(){try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&o.config)return norm(o);}}catch(e){}return fresh();}
+function norm(o){var f=fresh();o.config=Object.assign(f.config,o.config||{});o.bays=o.bays||{};o.history=o.history||[];if(!Array.isArray(o.config.checklist)||!o.config.checklist.length)o.config.checklist=DEFAULT_LIST.slice();return o;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function dayInfo(b){var t=todayStr();var day=dnum(t)-dnum(b.arrival)+1;var N=S.config.days;var left=N-day+1;var last=b.checks.length?b.checks[b.checks.length-1]:null;var checkedToday=b.checks.some(function(c){return c.date===t;});
+  var anyConcernRecent=last&&last.status==='concern';var cls='wip',label=left+' day'+(left===1?'':'s')+' left';
+  if(day<1){cls='wip';label='arrives '+b.arrival;}
+  else if(day>N+3){cls='overdue';label='OVERDUE: day '+day+' of '+N;}
+  else if(day>=N){cls='ready';label=day===N?'Ready for release review (day '+day+')':'Ready (day '+day+')';}
+  if(anyConcernRecent&&cls!=='overdue')cls='concern';
+  return {day:day,left:left,cls:cls,label:label,checkedToday:checkedToday,last:last};}
+function render(){
+  $('title').textContent='QuarantineBoard';$('shopname').textContent=S.config.shop?S.config.shop+' | '+S.config.bays+' bays, '+S.config.days+'-day quarantine':S.config.bays+' bays, '+S.config.days+'-day quarantine';
+  var g=$('grid');g.innerHTML='';var occ=0,due=0,ready=0,conc=0;
+  for(var i=1;i<=S.config.bays;i++){var b=S.bays[i];var el=document.createElement('div');el.setAttribute('data-bay',i);
+    if(!b){el.className='bay empty';el.innerHTML='<h3>Bay '+i+'</h3><div class="meta">Empty</div><button type="button" data-act="add" data-bay="'+i+'" class="pri">Add livestock</button>';}
+    else{occ++;var d=dayInfo(b);if(!d.checkedToday&&d.day>=1)due++;if(d.cls==='ready'||d.cls==='overdue')ready++;if(d.cls==='concern')conc++;
+      el.className='bay '+d.cls;var pct=Math.max(0,Math.min(100,Math.round(d.day/S.config.days*100)));
+      el.innerHTML='<h3><span>Bay '+i+': '+esc(b.species)+'</span><span class="tag '+d.cls+'">'+esc(d.label)+'</span></h3>'+
+        '<div class="meta">Qty '+esc(b.qty)+(b.supplier?' | '+esc(b.supplier):'')+'</div>'+
+        '<div class="meta">Arrived '+esc(b.arrival)+' | day '+Math.max(d.day,0)+' of '+S.config.days+'</div>'+
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+        '<div class="meta">'+(d.last?'Last check '+esc(d.last.date)+': '+(d.last.status==='ok'?'OK':'CONCERN')+(d.last.by?' ('+esc(d.last.by)+')':'')+(d.last.note?' - '+esc(d.last.note):''):'No checks logged yet')+'</div>'+
+        '<div class="actions">'+(d.checkedToday?'<span class="tag" style="background:#2f9e44">Checked today</span>':'<span class="tag due">Check due</span>')+
+        '<button type="button" data-act="check" data-bay="'+i+'">Daily check</button><button type="button" data-act="release" data-bay="'+i+'">Release</button><button type="button" data-act="remove" data-bay="'+i+'" title="Remove without release (e.g. entered by mistake)">Remove</button></div>';}
+    g.appendChild(el);}
+  $('summary').innerHTML='<span class="pill" id="sum-occ">'+occ+' of '+S.config.bays+' bays in use</span><span class="pill" id="sum-due">'+due+' check'+(due===1?'':'s')+' due today</span><span class="pill" id="sum-ready">'+ready+' ready for release review</span><span class="pill" id="sum-conc">'+conc+' with a concern</span>';
+  var tb=$('history').querySelector('tbody');tb.innerHTML=S.history.slice().reverse().map(function(h){return '<tr><td>'+esc(h.species)+'</td><td>'+esc(h.qty)+'</td><td>'+esc(h.bay)+'</td><td>'+esc(h.arrival)+'</td><td>'+esc(h.released)+'</td><td>'+esc(h.daysIn)+'</td><td>'+esc(h.by)+'</td><td>'+esc(h.checks)+'</td><td>'+esc(h.concerns)+'</td><td>'+esc(h.note)+'</td></tr>';}).join('')||'<tr><td colspan="10" class="dim">Nothing released yet.</td></tr>';
+  save();}
+var cur=null;
+function openAdd(n){cur=n;$('add-title').textContent='Add livestock to bay '+n;$('a-species').value='';$('a-qty').value=1;$('a-date').value=todayStr();$('a-supplier').value='';$('a-err').textContent='';$('dlg-add').showModal();}
+function openCheck(n){cur=n;var b=S.bays[n];$('c-title').textContent='Daily check: bay '+n+' ('+b.species+')';document.querySelector('input[name=cstat][value=ok]').checked=true;$('c-note').value='';$('c-by').value=S.config.initials||'';$('c-err').textContent='';$('dlg-check').showModal();}
+function openRelease(n){cur=n;var b=S.bays[n];var d=dayInfo(b);$('r-title').textContent='Release bay '+n+' ('+b.species+') to the sales floor';
+  $('r-info').textContent='Day '+d.day+' of '+S.config.days+'. '+(d.day>=S.config.days?'Quarantine period complete.':'Quarantine period not finished yet.');
+  $('r-list').innerHTML=S.config.checklist.map(function(t,i){return '<label class="chk"><input type="checkbox" class="rchk" data-i="'+i+'"> '+esc(t)+'</label>';}).join('');
+  $('r-early-wrap').hidden=d.day>=S.config.days;$('r-early').checked=false;$('r-note').value='';$('r-by').value=S.config.initials||'';$('r-err').textContent='';$('dlg-release').showModal();}
+function openSettings(){$('s-shop').value=S.config.shop;$('s-bays').value=S.config.bays;$('s-days').value=S.config.days;$('s-list').value=S.config.checklist.join('\n');$('s-err').textContent='';$('dlg-settings').showModal();}
+$('grid').addEventListener('click',function(e){var t=e.target.closest('button[data-act]');if(!t)return;var n=+t.getAttribute('data-bay');var a=t.getAttribute('data-act');
+  if(a==='add')openAdd(n);else if(a==='check')openCheck(n);else if(a==='release')openRelease(n);
+  else if(a==='remove'){if(confirm('Remove bay '+n+' without recording a release? Use this only for entries made by mistake.')){delete S.bays[n];render();}}});
+$('a-cancel').onclick=function(){$('dlg-add').close();};$('c-cancel').onclick=function(){$('dlg-check').close();};$('r-cancel').onclick=function(){$('dlg-release').close();};$('s-cancel').onclick=function(){$('dlg-settings').close();};
+$('f-add').addEventListener('submit',function(e){e.preventDefault();var sp=$('a-species').value.trim(),q=parseInt($('a-qty').value,10),dt=$('a-date').value;
+  if(!sp){$('a-err').textContent='Enter the species or item.';return;}if(!(q>0)){$('a-err').textContent='Quantity must be at least 1.';return;}if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)){$('a-err').textContent='Enter the arrival date.';return;}
+  S.bays[cur]={species:sp,qty:q,arrival:dt,supplier:$('a-supplier').value.trim(),checks:[]};$('dlg-add').close();render();});
+$('f-check').addEventListener('submit',function(e){e.preventDefault();var st=document.querySelector('input[name=cstat]:checked').value,note=$('c-note').value.trim(),by=$('c-by').value.trim();
+  if(st==='concern'&&!note){$('c-err').textContent='Describe the concern in the note.';return;}
+  var b=S.bays[cur];var t=todayStr();b.checks=b.checks.filter(function(c){return c.date!==t;});b.checks.push({date:t,status:st,note:note,by:by});b.checks.sort(function(x,y){return x.date<y.date?-1:1;});
+  if(by)S.config.initials=by;$('dlg-check').close();render();});
+$('f-release').addEventListener('submit',function(e){e.preventDefault();var b=S.bays[cur];var d=dayInfo(b);var boxes=document.querySelectorAll('.rchk');var all=true;boxes.forEach(function(x){if(!x.checked)all=false;});
+  var early=d.day<S.config.days;var note=$('r-note').value.trim(),by=$('r-by').value.trim();
+  if(!all){$('r-err').textContent='Tick every checklist item before release.';return;}
+  if(early&&!$('r-early').checked){$('r-err').textContent='The quarantine period is not over. Tick "Release early" and give a reason, or wait.';return;}
+  if(early&&!note){$('r-err').textContent='A reason is required for an early release.';return;}
+  if(!by){$('r-err').textContent='Enter the initials of the person signing off.';return;}
+  S.history.push({species:b.species,qty:b.qty,bay:cur,arrival:b.arrival,released:todayStr(),daysIn:Math.max(d.day,0),by:by,checks:b.checks.length,concerns:b.checks.filter(function(c){return c.status==='concern';}).length,note:(early?'EARLY: ':'')+note});
+  S.config.initials=by;delete S.bays[cur];$('dlg-release').close();render();});
+$('f-settings').addEventListener('submit',function(e){e.preventDefault();var n=parseInt($('s-bays').value,10),d=parseInt($('s-days').value,10);var list=$('s-list').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+  if(!(n>=1&&n<=40)){$('s-err').textContent='Bays must be between 1 and 40.';return;}if(!(d>=1&&d<=120)){$('s-err').textContent='Quarantine days must be between 1 and 120.';return;}if(!list.length){$('s-err').textContent='Keep at least one checklist item.';return;}
+  for(var k in S.bays){if(+k>n){$('s-err').textContent='Bay '+k+' still holds livestock. Release or remove it before reducing the bays.';return;}}
+  S.config.shop=$('s-shop').value.trim();S.config.bays=n;S.config.days=d;S.config.checklist=list;$('dlg-settings').close();render();});
+$('btn-settings').onclick=openSettings;
+$('btn-demo').onclick=function(){if(Object.keys(S.bays).length&&!confirm('Demo data replaces the bays on screen. Continue?'))return;var t=todayStr();var N=S.config.days;
+  var demo=[['Neon tetra',60,N-1,'Reef & Fin Wholesale',['ok','ok','ok']],['Betta',12,5,'Blue Current Aquatics',['ok','concern']],['Clownfish',8,N,'Pet Ark Supply',['ok','ok']],['Cherry shrimp',40,2,'Blue Current Aquatics',['ok']],['Zoanthid frag',15,N+5,'Reef & Fin Wholesale',['ok']]];
+  S.bays={};if(S.config.bays<demo.length)S.config.bays=demo.length;demo.forEach(function(d,i){var arr=addDays(t,-d[2]+1);var ch=d[4].map(function(s,j){return {date:addDays(arr,j),status:s,note:s==='concern'?'Clamped fins, watching':'',by:'DEMO'};});S.bays[i+1]={species:d[0],qty:d[1],arrival:arr,supplier:d[3],checks:ch};});render();};
+$('btn-export').onclick=function(){var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quarantineboard-backup-'+todayStr()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);};
+$('btn-import').onclick=function(){$('file-import').click();};
+$('file-import').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||typeof o!=='object'||!o.config||!o.bays)throw new Error('bad');
+  if(!confirm('Import replaces everything currently on this board. Continue?'))return;S=norm(o);render();}catch(e){alert('That file is not a QuarantineBoard backup.');}};r.readAsText(f);this.value='';});
+$('btn-print').onclick=function(){var t=todayStr();var h='';for(var i=1;i<=S.config.bays;i++){var b=S.bays[i];if(!b){h+='<div class="pcard"><h3>Bay '+i+' (empty)</h3></div>';continue;}
+  var grid='';for(var d=1;d<=S.config.days;d++){var date=addDays(b.arrival,d-1);var c=b.checks.filter(function(x){return x.date===date;})[0];grid+='<span class="'+(c?(c.status==='ok'?'done':'conc'):'')+'">'+d+(c?' '+(c.status==='ok'?'OK':'!')+(c.by?' '+esc(c.by):''):'')+'</span>';}
+  h+='<div class="pcard"><h3>Bay '+i+': '+esc(b.species)+' x '+esc(b.qty)+'</h3><div>Supplier: '+esc(b.supplier||'-')+' | Arrived: '+esc(b.arrival)+' | Release review: '+esc(addDays(b.arrival,S.config.days-1))+'</div><div class="pgrid">'+grid+'</div><div style="margin-top:8px">Release sign-off: ____________  Date: ________</div></div>';}
+  $('print-area').innerHTML=h;window.print();};
+render();
+window.__qb={state:function(){return S;},render:render};
+})();
+</script>
+</body>
+</html>

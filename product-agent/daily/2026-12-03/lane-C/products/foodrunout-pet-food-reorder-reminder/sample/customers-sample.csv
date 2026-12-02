@@ -1,0 +1,5 @@
+customer_id,customer,email,phone,pet,product,bag_kg,kg_per_day,last_purchase,last_reminded,status
+C001,Dana Smith,dana@example.com,+15551230001,Biscuit,Adult dog food 15 kg,15,0.25,2026-11-10,,active
+C002,Lee Wong,lee@example.com,+15551230002,Mochi,Cat kibble 7 kg,7,0.1,2026-10-12,,active
+C003,Sam Ortiz,sam@example.com,,Rex,Large breed puppy food 12 kg,12,0.4,2026-11-20,2026-11-25,active
+C004,Ana Silva,,+15551230004,Tweety,Seed mix 2 kg,2,0.04,2026-11-01,,paused
