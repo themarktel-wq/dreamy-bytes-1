@@ -1,0 +1,5 @@
+# Brief: BoardBill: Boarder Ledger, Statements and Late-Fee Tracker
+Niche: horse stables (lane C, S3 build 2, 2026-12-03)
+Concept: Boarding-barn ledger that applies the barn's own tiered late-fee schedule and prints statements, offline and without a subscription.
+Research (from lane-C/research-horse-stables.md): Boarding software exists but is subscription-priced: Stables from $75/month, StableMaster from $29/month | https://www.softwareadvice.com/product/540484-Stables/ , https://sourceforge.net/software/product/StableMaster | 2026-12-03 | quant | medium (aggregator prices may be stale). Overdue board is the most common reason an owner considered eviction; tiered late fees after a 5-day grace period are used | https://stablemanagement.com/articles/so-you-bought-a-boarding-facility-confront-late-paying-clients/ | 2026-12-03 | qual | medium.
+Confidence: medium. Mostly vendor, extension and aggregator pages; no evidence yet of buyer demand for this specific product. Price: $35 / Rs 9,800.

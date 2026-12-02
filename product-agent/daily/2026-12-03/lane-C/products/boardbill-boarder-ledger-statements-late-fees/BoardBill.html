@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoardBill: Boarder Ledger, Statements and Late-Fee Tracker</title>
+<style>
+:root{--ink:#2b2118;--mut:#6b5e52;--bg:#f6f1ea;--card:#fff;--line:#ddd2c4;--acc:#8a4b08;--ok:#2f7d32;--bad:#b3261e;--warn:#c77700}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:20px;margin:0;flex:1 1 auto}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;max-width:1200px;margin:0 auto}
+nav button{border-radius:8px 8px 0 0}nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button,select,input,textarea{font:inherit}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+button:hover{background:#faf5ee}button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+main{padding:14px 16px 40px;max-width:1200px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.wrap,#st-view{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;font-size:13px;vertical-align:top}th{background:#f3eadf}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.neg{color:var(--bad);font-weight:600}.pos{color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>div{flex:1 1 130px}
+label{display:block;margin:6px 0 3px;font-weight:600;font-size:13px}
+input[type=text],input[type=number],input[type=date],input[type=month],select,textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+dialog{border:1px solid var(--line);border-radius:12px;padding:16px;max-width:520px;width:calc(100% - 24px)}dialog::backdrop{background:rgba(0,0,0,.4)}
+.err{color:var(--bad);font-size:13px;min-height:18px}.dim{color:var(--mut);font-size:12px}.msg{background:#eef6ee;border:1px solid #bcd9bd;border-radius:8px;padding:8px 12px;margin:8px 0}
+h2{font-size:17px;margin:0 0 8px}.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;color:#fff;background:var(--ok)}.tag.late{background:var(--bad)}.tag.soon{background:var(--warn)}
+#print-area{display:none}
+@media print{body{background:#fff}header,nav,main,dialog{display:none!important}#print-area{display:block}
+#print-area{font-size:12pt;color:#000}#print-area h1{font-size:20pt;margin:0}#print-area table{width:100%}#print-area th,#print-area td{border:1px solid #444;padding:4px 6px;font-size:11pt}}
+</style>
+</head>
+<body>
+<header><h1 id="barnname">BoardBill</h1><span class="dim" style="color:#fff" id="todayline"></span></header>
+<nav id="tabs"><button data-tab="boarders" class="on">Boarders</button><button data-tab="run">Monthly run</button><button data-tab="aging">Aged balances</button><button data-tab="statement">Statement</button><button data-tab="settings">Settings</button></nav>
+<main>
+<section id="t-boarders"><div class="card"><div class="row"><div><h2 style="margin:0">Boarders</h2></div><div style="flex:0 1 auto;max-width:100%"><button class="pri" id="btn-addb">+ Add boarder</button> <button id="btn-demo">Load sample barn</button></div></div>
+<div class="wrap"><table id="tb-boarders"><thead><tr><th>Boarder</th><th>Horse</th><th>Stall</th><th class="n">Monthly board</th><th>Recurring extras</th><th class="n">Balance</th><th class="n">Late fee now</th><th></th></tr></thead><tbody></tbody></table></div><p class="dim" id="b-empty">No boarders yet. Add one, or load the sample barn to see how it works.</p></div></section>
+<section id="t-run" hidden><div class="card"><h2>Monthly run</h2><p class="dim">Creates one board charge (plus each recurring extra) for every active boarder. Running the same month twice never duplicates a charge.</p>
+<div class="row"><div><label for="run-month">Month</label><input type="month" id="run-month"></div><div style="flex:0 1 auto;max-width:100%"><button class="pri" id="btn-run">Create charges for this month</button></div></div><div id="run-msg"></div></div>
+<div class="card"><h2>Late fees</h2><p class="dim">Fees are calculated live from your tiers on what is still unpaid. Post them to make them real charges on the ledger. Posting twice does not charge twice.</p><div class="wrap"><table id="tb-fees"><thead><tr><th>Boarder</th><th>Charge</th><th>Due</th><th class="n">Unpaid</th><th class="n">Days past due</th><th class="n">Fee now</th><th class="n">Already posted</th></tr></thead><tbody></tbody></table></div>
+<p><button class="pri" id="btn-post">Post new late fees to the ledger</button> <span id="post-msg"></span></p></div></section>
+<section id="t-aging" hidden><div class="card"><div class="row"><div><h2 style="margin:0">Aged balances</h2><p class="dim">Unpaid amounts by days past the due date, payments applied to the oldest charge first.</p></div><div style="flex:0 1 auto;max-width:100%"><button id="btn-csv-aging">Export aged balances CSV</button> <button id="btn-csv-ledger">Export ledger CSV</button></div></div>
+<div class="wrap"><table id="tb-aging"><thead><tr><th>Boarder</th><th class="n">Not yet due</th><th class="n">1 to 30 days</th><th class="n">31 to 60 days</th><th class="n">61+ days</th><th class="n">Total owed</th><th class="n">Late fee pending</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div></div></section>
+<section id="t-statement" hidden><div class="card"><h2>Statement</h2><div class="row"><div><label for="st-b">Boarder</label><select id="st-b"></select></div><div><label for="st-from">From</label><input type="date" id="st-from"></div><div style="flex:0 1 auto;max-width:100%"><button class="pri" id="btn-print">Print statement</button> <button id="btn-copy">Copy as text</button></div></div><div id="st-view" style="margin-top:12px"></div></div></section>
+<section id="t-settings" hidden><div class="card"><h2>Settings</h2><div class="row"><div><label for="s-barn">Barn name</label><input type="text" id="s-barn"></div><div><label for="s-cur">Currency symbol</label><input type="text" id="s-cur" maxlength="3"></div><div><label for="s-due">Due day of month (1 to 28)</label><input type="number" id="s-due" min="1" max="28"></div><div><label for="s-grace">Grace days after due date</label><input type="number" id="s-grace" min="0" max="60"></div></div>
+<label for="s-note">Statement footer note</label><textarea id="s-note" rows="2"></textarea>
+<h2 style="margin-top:14px">Late fee tiers</h2><p class="dim">Each tier adds its fee once the charge is at least this many days past due AND past the grace period. Percent tiers are a percent of the unpaid amount of that charge. Tiers stack.</p>
+<div class="wrap"><table id="tb-tiers"><thead><tr><th>Days past due</th><th>Type</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div><p><button id="btn-addtier">+ Add tier</button></p><div class="err" id="s-err"></div>
+<button class="pri" id="s-save">Save settings</button></div>
+<div class="card"><h2>Backup</h2><button id="btn-export">Export JSON backup</button> <label class="dim" style="display:inline"> Restore: <input type="file" id="f-import" accept=".json,application/json"></label> <button class="bad" id="btn-reset">Erase all data</button><div class="err" id="imp-err"></div><p class="dim">Data is stored in this browser only. Export a backup regularly: clearing browser data erases it.</p></div></section>
+</main>
+<dialog id="dlg-b"><h2 id="b-title">Boarder</h2><div class="row"><div><label for="b-name">Boarder name</label><input type="text" id="b-name"></div><div><label for="b-horse">Horse</label><input type="text" id="b-horse"></div></div>
+<div class="row"><div><label for="b-stall">Stall</label><input type="text" id="b-stall"></div><div><label for="b-board">Monthly board</label><input type="number" id="b-board" min="0" step="0.01"></div></div>
+<label>Recurring monthly extras</label><div id="b-extras"></div><button id="b-addx">+ Add extra</button><label class="chk" style="margin-top:10px"><input type="checkbox" id="b-active"> Active (included in monthly run)</label><div class="err" id="b-err"></div>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button id="b-del" class="bad">Delete</button><button id="b-cancel">Cancel</button><button id="b-save" class="pri">Save</button></div></dialog>
+<dialog id="dlg-p"><h2 id="p-title">Record payment</h2><div class="row"><div><label for="p-date">Date</label><input type="date" id="p-date"></div><div><label for="p-amt">Amount</label><input type="number" id="p-amt" min="0" step="0.01"></div></div><label for="p-note">Note (check number, method)</label><input type="text" id="p-note"><div class="err" id="p-err"></div>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button id="p-cancel">Cancel</button><button id="p-save" class="pri">Save payment</button></div></dialog>
+<div id="print-area"></div>
+<script>
+(function(){
+'use strict';
+var KEY='boardbill_v1';
+var qs=new URLSearchParams(location.search);
+function pad(n){return (n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){var t=qs.get('today');if(t&&/^\d{4}-\d{2}-\d{2}$/.test(t))return t;return iso(new Date())}
+function dnum(s){var p=s.split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/86400000)}
+function r2(x){return Math.round((x+Number.EPSILON)*100)/100}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function defaults(){return {v:1,settings:{barn:'My Barn',cur:'$',dueDay:1,grace:5,note:'Board is due on the 1st. Thank you!',tiers:[{days:6,type:'pct',value:5},{days:15,type:'flat',value:25},{days:30,type:'pct',value:5}]},boarders:[],charges:[],payments:[],posted:{},seq:1}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function valid(o){return o&&typeof o==='object'&&o.settings&&Array.isArray(o.boarders)&&Array.isArray(o.charges)&&Array.isArray(o.payments)&&Array.isArray(o.settings.tiers)&&o.posted&&typeof o.posted==='object'}
+function uid(p){return p+(S.seq++)}
+function money(x){var c=S.settings.cur||'$';var n=r2(Math.abs(x)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (x<0?'-':'')+c+n}
+function bname(id){var b=S.boarders.filter(function(x){return x.id===id})[0];return b?b.name:'(deleted)'}
+// ---------- core calculations
+function feeFor(rem,dpd){ // fee on unpaid remainder rem that is dpd days past due
+  var g=+S.settings.grace||0;if(rem<=0||dpd<=g)return 0;var f=0;
+  S.settings.tiers.forEach(function(t){if(dpd>=+t.days){f+= t.type==='pct'?rem*(+t.value)/100:(+t.value)}});return r2(f)}
+function boarderState(bid,asof){ // FIFO allocation of payments to charges by due date
+  var ch=S.charges.filter(function(c){return c.bid===bid}).sort(function(a,b){return a.due<b.due?-1:a.due>b.due?1:(a.id<b.id?-1:1)});
+  var paid=S.payments.filter(function(p){return p.bid===bid}).reduce(function(s,p){return s+(+p.amount)},0);var left=paid;var items=[];
+  ch.forEach(function(c){var take=Math.min(left,c.amount>0?c.amount:0);if(c.amount<0){take=c.amount}else{left-=take}
+    var rem=r2(c.amount-take);var dpd=dnum(asof)-dnum(c.due);
+    items.push({c:c,rem:rem,dpd:dpd,fee:0,posted:+(S.posted[c.id]||0)})});
+  var grp={}; // one late fee per boarder and due date, on the total still unpaid for that due date
+  items.forEach(function(i){if(i.c.kind==='late'||i.rem<=0)return;var g=grp[i.c.due]=grp[i.c.due]||{first:i,rem:0};g.rem=r2(g.rem+i.rem)});
+  Object.keys(grp).forEach(function(k){var g=grp[k];g.first.fee=feeFor(g.rem,g.first.dpd);g.first.grem=g.rem});
+  var charged=ch.reduce(function(s,c){return s+(+c.amount)},0);
+  return {items:items,balance:r2(charged-paid),paid:paid,charged:charged,credit:r2(Math.max(0,left))}}
+function feeNow(st){return r2(st.items.reduce(function(s,i){return s+Math.max(0,i.fee-i.posted)},0))}
+// ---------- UI
+var cur='boarders',editId=null,payId=null;
+function show(t){cur=t;['boarders','run','aging','statement','settings'].forEach(function(k){$('t-'+k).hidden=k!==t});[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.dataset.tab===t)});render()}
+function render(){$('barnname').textContent=S.settings.barn||'BoardBill';$('todayline').textContent='Today: '+today();
+  if(cur==='boarders')rBoarders();if(cur==='run')rRun();if(cur==='aging')rAging();if(cur==='statement')rStatement();if(cur==='settings')rSettings()}
+function rBoarders(){var tb=$('tb-boarders').querySelector('tbody');tb.innerHTML='';var a=today();
+  S.boarders.forEach(function(b){var st=boarderState(b.id,a);var fe=feeNow(st);var tr=document.createElement('tr');tr.dataset.id=b.id;
+    var ex=(b.extras||[]).map(function(x){return esc(x.label)+' '+money(x.amount)}).join(', ');
+    tr.innerHTML='<td><b>'+esc(b.name)+'</b>'+(b.active?'':' <span class="dim">(inactive)</span>')+'</td><td>'+esc(b.horse)+'</td><td>'+esc(b.stall)+'</td><td class="n">'+money(b.board)+'</td><td>'+(ex||'<span class="dim">none</span>')+'</td><td class="n '+(st.balance>0?'neg':'')+'">'+money(st.balance)+'</td><td class="n">'+(fe?money(fe):'')+'</td><td><button data-act="pay">Payment</button> <button data-act="edit">Edit</button> <button data-act="stmt">Statement</button></td>';tb.appendChild(tr)});
+  $('b-empty').hidden=S.boarders.length>0}
+function rRun(){if(!$('run-month').value)$('run-month').value=today().slice(0,7);var tb=$('tb-fees').querySelector('tbody');tb.innerHTML='';var a=today();var n=0;
+  S.boarders.forEach(function(b){boarderState(b.id,a).items.forEach(function(i){if(i.fee>0||i.posted>0){n++;var tr=document.createElement('tr');tr.innerHTML='<td>'+esc(b.name)+'</td><td>'+esc(i.c.desc)+'</td><td>'+i.c.due+'</td><td class="n">'+money(i.grem!=null?i.grem:i.rem)+'</td><td class="n">'+i.dpd+'</td><td class="n">'+money(i.fee)+'</td><td class="n">'+money(i.posted)+'</td>';tb.appendChild(tr)}})});
+  if(!n)tb.innerHTML='<tr><td colspan="7" class="dim">No late fees right now.</td></tr>'}
+function rAging(){var tb=$('tb-aging').querySelector('tbody'),tf=$('tb-aging').querySelector('tfoot');tb.innerHTML='';var a=today();var T=[0,0,0,0,0,0];
+  S.boarders.forEach(function(b){var st=boarderState(b.id,a);var k=[0,0,0,0];st.items.forEach(function(i){if(i.rem<=0)return;var d=i.dpd;k[d<=0?0:d<=30?1:d<=60?2:3]+=i.rem});var fe=feeNow(st);var tot=r2(k[0]+k[1]+k[2]+k[3]);
+    [k[0],k[1],k[2],k[3],tot,fe].forEach(function(v,j){T[j]+=v});
+    var tr=document.createElement('tr');tr.innerHTML='<td>'+esc(b.name)+'</td>'+[k[0],k[1],k[2],k[3],tot,fe].map(function(v){return '<td class="n">'+(v?money(v):'')+'</td>'}).join('');tb.appendChild(tr)});
+  tf.innerHTML='<tr><th>Total</th>'+T.map(function(v){return '<th class="n">'+money(r2(v))+'</th>'}).join('')+'</tr>'}
+function stmtData(bid,from){var b=S.boarders.filter(function(x){return x.id===bid})[0];if(!b)return null;var a=today();var st=boarderState(bid,a);
+  var ev=[];S.charges.filter(function(c){return c.bid===bid}).forEach(function(c){ev.push({d:c.due,t:c.desc,ch:+c.amount,pa:0,k:1})});S.payments.filter(function(p){return p.bid===bid}).forEach(function(p){ev.push({d:p.date,t:'Payment'+(p.note?' ('+p.note+')':''),ch:0,pa:+p.amount,k:2})});
+  ev.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:x.k-y.k});var bal=0,rows=[],open=0;ev.forEach(function(e){bal=r2(bal+e.ch-e.pa);e.bal=bal;if(!from||e.d>=from)rows.push(e)});
+  var hasPre=false;if(from){var pre=ev.filter(function(e){return e.d<from});hasPre=pre.length>0;open=pre.length?pre[pre.length-1].bal:0}
+  return {b:b,rows:rows,open:open,hasPre:hasPre,balance:st.balance,fee:feeNow(st),asof:a}}
+function stmtHTML(d){var h='<h1>'+esc(S.settings.barn)+'</h1><p><b>Board statement</b> for <b>'+esc(d.b.name)+'</b>'+(d.b.horse?' ('+esc(d.b.horse)+(d.b.stall?', stall '+esc(d.b.stall):'')+')':'')+'<br>As of '+d.asof+'</p><table><thead><tr><th>Date</th><th>Description</th><th class="n">Charges</th><th class="n">Payments</th><th class="n">Balance</th></tr></thead><tbody>';
+  if(d.hasPre)h+='<tr><td></td><td>Balance brought forward</td><td></td><td></td><td class="n">'+money(d.open)+'</td></tr>';
+  d.rows.forEach(function(r){h+='<tr><td>'+r.d+'</td><td>'+esc(r.t)+'</td><td class="n">'+(r.ch?money(r.ch):'')+'</td><td class="n">'+(r.pa?money(r.pa):'')+'</td><td class="n">'+money(r.bal)+'</td></tr>'});
+  h+='</tbody></table><p><b>Balance due: '+money(d.balance)+'</b></p>';
+  if(d.fee>0)h+='<p>Late fees accrued but not yet posted: '+money(d.fee)+' (total with fees: '+money(r2(d.balance+d.fee))+')</p>';
+  if(S.settings.note)h+='<p>'+esc(S.settings.note)+'</p>';return h}
+function rStatement(){var sel=$('st-b'),v=sel.value;sel.innerHTML=S.boarders.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.name)+'</option>'}).join('');if(v&&S.boarders.some(function(b){return b.id===v}))sel.value=v;
+  var d=stmtData(sel.value,$('st-from').value);$('st-view').innerHTML=d?stmtHTML(d):'<p class="dim">Add a boarder first.</p>'}
+function rSettings(){var s=S.settings;$('s-barn').value=s.barn;$('s-cur').value=s.cur;$('s-due').value=s.dueDay;$('s-grace').value=s.grace;$('s-note').value=s.note||'';var tb=$('tb-tiers').querySelector('tbody');tb.innerHTML='';
+  s.tiers.forEach(function(t,i){var tr=document.createElement('tr');tr.innerHTML='<td><input type="number" class="t-days" min="1" value="'+esc(t.days)+'"></td><td><select class="t-type"><option value="pct"'+(t.type==='pct'?' selected':'')+'>percent of unpaid</option><option value="flat"'+(t.type==='flat'?' selected':'')+'>flat amount</option></select></td><td><input type="number" class="t-val" min="0" step="0.01" value="'+esc(t.value)+'"></td><td><button data-del="'+i+'">Remove</button></td>';tb.appendChild(tr)})}
+// ---------- actions
+function addExtraRow(l,a){var d=document.createElement('div');d.className='row xr';d.innerHTML='<div><input type="text" class="x-l" placeholder="Label (blanket, turnout...)" value="'+esc(l||'')+'"></div><div><input type="number" class="x-a" min="0" step="0.01" value="'+esc(a==null?'':a)+'"></div><div style="flex:0 1 auto;max-width:100%"><button class="x-d">x</button></div>';$('b-extras').appendChild(d)}
+function openB(id){editId=id||null;var b=id?S.boarders.filter(function(x){return x.id===id})[0]:{name:'',horse:'',stall:'',board:'',extras:[],active:true};$('b-title').textContent=id?'Edit boarder':'Add boarder';$('b-name').value=b.name;$('b-horse').value=b.horse;$('b-stall').value=b.stall;$('b-board').value=b.board;$('b-active').checked=b.active!==false;$('b-extras').innerHTML='';(b.extras||[]).forEach(function(x){addExtraRow(x.label,x.amount)});$('b-del').hidden=!id;$('b-err').textContent='';$('dlg-b').showModal()}
+function saveB(){var name=$('b-name').value.trim(),board=parseFloat($('b-board').value);if(!name){$('b-err').textContent='Enter the boarder name.';return}if(!(board>=0)){$('b-err').textContent='Enter the monthly board (0 or more).';return}
+  var ex=[];var bad=false;[].forEach.call(document.querySelectorAll('#b-extras .xr'),function(r){var l=r.querySelector('.x-l').value.trim(),a=parseFloat(r.querySelector('.x-a').value);if(!l&&isNaN(a))return;if(!l||!(a>=0)){bad=true}else ex.push({label:l,amount:a})});if(bad){$('b-err').textContent='Each extra needs a label and an amount.';return}
+  var o={name:name,horse:$('b-horse').value.trim(),stall:$('b-stall').value.trim(),board:board,extras:ex,active:$('b-active').checked};
+  if(editId){var b=S.boarders.filter(function(x){return x.id===editId})[0];Object.assign(b,o)}else{o.id=uid('b');S.boarders.push(o)}save();$('dlg-b').close();render()}
+function delB(){if(!editId)return;var n=S.charges.filter(function(c){return c.bid===editId}).length+S.payments.filter(function(p){return p.bid===editId}).length;if(!confirm('Delete this boarder'+(n?' and their '+n+' ledger entries':'')+'?'))return;
+  var ids=S.charges.filter(function(c){return c.bid===editId}).map(function(c){return c.id});S.boarders=S.boarders.filter(function(b){return b.id!==editId});S.charges=S.charges.filter(function(c){return c.bid!==editId});S.payments=S.payments.filter(function(p){return p.bid!==editId});ids.forEach(function(i){delete S.posted[i]});save();$('dlg-b').close();render()}
+function openP(id){payId=id;$('p-title').textContent='Payment from '+bname(id);$('p-date').value=today();$('p-amt').value='';$('p-note').value='';$('p-err').textContent='';$('dlg-p').showModal()}
+function saveP(){var a=parseFloat($('p-amt').value),d=$('p-date').value;if(!(a>0)){$('p-err').textContent='Enter an amount above 0.';return}if(!d){$('p-err').textContent='Pick a date.';return}
+  S.payments.push({id:uid('p'),bid:payId,date:d,amount:r2(a),note:$('p-note').value.trim()});save();$('dlg-p').close();render()}
+function runMonth(){var m=$('run-month').value;if(!/^\d{4}-\d{2}$/.test(m)){$('run-msg').innerHTML='<div class="err">Pick a month.</div>';return}
+  var due=m+'-'+pad(Math.min(28,Math.max(1,+S.settings.dueDay||1)));var made=0,skipped=0,desc='Board '+m;
+  S.boarders.forEach(function(b){if(b.active===false)return;var ex=S.charges.some(function(c){return c.bid===b.id&&c.month===m&&c.kind==='board'});if(ex){skipped++;return}
+    S.charges.push({id:uid('c'),bid:b.id,month:m,due:due,desc:desc,amount:r2(+b.board),kind:'board'});made++;(b.extras||[]).forEach(function(x){S.charges.push({id:uid('c'),bid:b.id,month:m,due:due,desc:x.label+' '+m,amount:r2(+x.amount),kind:'extra'})})});
+  save();$('run-msg').innerHTML='<div class="msg">'+made+' boarder(s) charged for '+esc(m)+' (due '+due+'). '+skipped+' already had this month and were skipped.</div>';rRun()}
+function postFees(){var a=today(),n=0,tot=0;S.boarders.forEach(function(b){boarderState(b.id,a).items.forEach(function(i){var d=r2(i.fee-i.posted);if(d>0){S.charges.push({id:uid('c'),bid:b.id,month:i.c.month||'',due:a,desc:'Late fee on '+i.c.desc,amount:d,kind:'late'});S.posted[i.c.id]=r2(i.posted+d);n++;tot+=d}})});
+  save();$('post-msg').textContent=n?('Posted '+n+' late fee(s), total '+money(r2(tot))+'.'):'Nothing new to post.';rRun()}
+function csvCell(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function download(name,text,type){var b=new Blob([text],{type:type||'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function ledgerCSV(){var rows=[['Date','Boarder','Type','Description','Charge','Payment']];S.charges.forEach(function(c){rows.push([c.due,bname(c.bid),c.kind,c.desc,c.amount,''])});S.payments.forEach(function(p){rows.push([p.date,bname(p.bid),'payment',p.note,'',p.amount])});rows=[rows[0]].concat(rows.slice(1).sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0}));return rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function agingCSV(){var a=today();var rows=[['Boarder','Not yet due','1-30','31-60','61+','Total owed','Late fee pending']];S.boarders.forEach(function(b){var st=boarderState(b.id,a);var k=[0,0,0,0];st.items.forEach(function(i){if(i.rem>0)k[i.dpd<=0?0:i.dpd<=30?1:i.dpd<=60?2:3]+=i.rem});rows.push([b.name,r2(k[0]),r2(k[1]),r2(k[2]),r2(k[3]),r2(k[0]+k[1]+k[2]+k[3]),feeNow(st)])});return rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function saveSettings(){var g=parseInt($('s-grace').value,10),d=parseInt($('s-due').value,10);var tiers=[],bad='';
+  [].forEach.call(document.querySelectorAll('#tb-tiers tbody tr'),function(r){var dd=parseInt(r.querySelector('.t-days').value,10),v=parseFloat(r.querySelector('.t-val').value);if(!(dd>=1)||!(v>=0)){bad='Each tier needs days (1 or more) and a value (0 or more).'}else tiers.push({days:dd,type:r.querySelector('.t-type').value,value:v})});
+  if(!(g>=0)||!(d>=1&&d<=28))bad=bad||'Grace days must be 0 or more and the due day 1 to 28.';if(bad){$('s-err').textContent=bad;return}
+  tiers.sort(function(a,b){return a.days-b.days});var w=tiers.filter(function(t){return t.days<=g}).length;
+  Object.assign(S.settings,{barn:$('s-barn').value.trim()||'My Barn',cur:$('s-cur').value||'$',dueDay:d,grace:g,note:$('s-note').value,tiers:tiers});save();$('s-err').textContent=w?'Saved. Note: '+w+' tier(s) start inside the grace period and will not charge before the grace ends.':'Saved.';rSettings();$('barnname').textContent=S.settings.barn}
+function demo(){var t=today();var y=+t.slice(0,4),m=+t.slice(5,7);function mo(k){var d=new Date(Date.UTC(y,m-1+k,1));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)}
+  S=defaults();S.settings.barn='Willow Creek Stables (sample)';
+  S.boarders=[{id:'b1',name:'Dana Reyes',horse:'Biscuit',stall:'1',board:650,extras:[{label:'Blanketing',amount:30}],active:true},{id:'b2',name:'Sam Patel',horse:'Juniper',stall:'2',board:520,extras:[],active:true},{id:'b3',name:'Lee Ortiz',horse:'Moose',stall:'3',board:700,extras:[{label:'Turnout fee',amount:40}],active:true}];S.seq=10;
+  [mo(-1),mo(0)].forEach(function(mm){S.boarders.forEach(function(b){S.charges.push({id:uid('c'),bid:b.id,month:mm,due:mm+'-01',desc:'Board '+mm,amount:b.board,kind:'board'});b.extras.forEach(function(x){S.charges.push({id:uid('c'),bid:b.id,month:mm,due:mm+'-01',desc:x.label+' '+mm,amount:x.amount,kind:'extra'})})})});
+  S.payments.push({id:uid('p'),bid:'b1',date:mo(-1)+'-02',amount:680,note:'check 1042'},{id:uid('p'),bid:'b1',date:mo(0)+'-01',amount:680,note:'check 1051'},{id:uid('p'),bid:'b3',date:mo(-1)+'-12',amount:740,note:'card'},{id:uid('p'),bid:'b2',date:mo(-1)+'-03',amount:520,note:'cash'});save()}
+// ---------- events
+document.addEventListener('click',function(e){var t=e.target;if(!(t instanceof Element))return;var b=t.closest('button');if(!b)return;
+  if(b.parentNode&&b.parentNode.id==='tabs'){show(b.dataset.tab);return}
+  var tr=b.closest('#tb-boarders tr');if(tr&&b.dataset.act){var id=tr.dataset.id;if(b.dataset.act==='edit')openB(id);if(b.dataset.act==='pay')openP(id);if(b.dataset.act==='stmt'){show('statement');$('st-b').value=id;rStatement()}return}
+  if(b.dataset.del!==undefined){S.settings.tiers.splice(+b.dataset.del,1);rSettings();return}
+  if(b.classList.contains('x-d')){b.closest('.xr').remove();return}});
+$('btn-addb').onclick=function(){openB()};$('b-addx').onclick=function(){addExtraRow()};$('b-save').onclick=saveB;$('b-cancel').onclick=function(){$('dlg-b').close()};$('b-del').onclick=delB;
+$('p-save').onclick=saveP;$('p-cancel').onclick=function(){$('dlg-p').close()};$('btn-run').onclick=runMonth;$('btn-post').onclick=postFees;
+$('btn-csv-ledger').onclick=function(){download('boardbill-ledger.csv',ledgerCSV())};$('btn-csv-aging').onclick=function(){download('boardbill-aged-balances.csv',agingCSV())};
+$('st-b').onchange=rStatement;$('st-from').onchange=rStatement;
+$('btn-print').onclick=function(){var d=stmtData($('st-b').value,$('st-from').value);if(!d)return;$('print-area').innerHTML=stmtHTML(d);window.print()};
+$('btn-copy').onclick=function(){var d=stmtData($('st-b').value,$('st-from').value);if(!d)return;var t=S.settings.barn+' - statement for '+d.b.name+' as of '+d.asof+'\n'+d.rows.map(function(r){return r.d+'  '+r.t+'  '+(r.ch?'+'+money(r.ch):'-'+money(r.pa))+'  bal '+money(r.bal)}).join('\n')+'\nBalance due: '+money(d.balance);
+  try{navigator.clipboard.writeText(t)}catch(x){}window.__bbLast=t};
+$('s-save').onclick=saveSettings;$('btn-addtier').onclick=function(){S.settings.tiers.push({days:(+S.settings.grace||0)+1,type:'pct',value:5});rSettings()};
+$('btn-export').onclick=function(){download('boardbill-backup.json',JSON.stringify(S,null,1),'application/json')};
+$('f-import').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!valid(o))throw 0;S=o;if(!S.seq)S.seq=1000;save();$('imp-err').textContent='Backup restored.';render()}catch(x){$('imp-err').textContent='That file is not a BoardBill backup. Nothing was changed.'}};r.readAsText(f);ev.target.value=''};
+$('btn-reset').onclick=function(){if(confirm('Erase all boarders, charges and payments in this browser?')){S=defaults();save();render()}};
+$('btn-demo').onclick=function(){if(S.boarders.length&&!confirm('Replace your data with the sample barn?'))return;demo();render()};
+window.__bb={state:function(){return JSON.parse(JSON.stringify(S))},feeFor:feeFor,today:today};
+render();
+})();
+</script>
+</body>
+</html>
