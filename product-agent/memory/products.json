@@ -1068,5 +1068,105 @@
   "status": "built, delivered in pack.zip, untested in market",
   "market_results": null,
   "notes": "QA: pass (simulator only; not run on live n8n/email/SMS/Sheets)"
+ },
+ {
+  "id": "d20261202-B01",
+  "type": "xlsx",
+  "niche": "farmers-market sellers: Market Day Cash-Up and Profit Log",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B02",
+  "type": "xlsx",
+  "niche": "farmers-market sellers: Market Product Price and Margin Calculator",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B03",
+  "type": "xlsx",
+  "niche": "farmers-market sellers: Which Market Pays: Booth Scorecard",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B04",
+  "type": "xlsx",
+  "niche": "farmers-market sellers: Stall Sell-Through and Leftover Planner",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B05",
+  "type": "xlsx",
+  "niche": "farmers-market sellers: Market Application and Deadline Tracker",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B08",
+  "type": "xlsx",
+  "niche": "car detailers: Recurring Detail Plan and Rebook Tracker",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B09",
+  "type": "xlsx",
+  "niche": "car detailers: Detailing Supplies Cost-per-Job Tracker",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B10",
+  "type": "xlsx",
+  "niche": "car detailers: Detail Quote Follow-Up Tracker",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B11",
+  "type": "xlsx",
+  "niche": "car detailers: Coating Warranty and Annual Check Tracker",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
+ },
+ {
+  "id": "d20261202-B12",
+  "type": "xlsx",
+  "niche": "auto repair shops: Comeback and Warranty Cost Log",
+  "price_usd": null,
+  "built": "2026-12-02",
+  "status": "built, delivered in pack-01.zip, untested in market",
+  "market_results": null,
+  "notes": "QA: LibreOffice recalc pass; built without market research (lane B backfill); lane S1 research never ran"
  }
 ]
