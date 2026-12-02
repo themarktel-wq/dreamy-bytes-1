@@ -1,0 +1,21 @@
+const assert=require('assert');const C=require('./corejs.js')(require('path').resolve(__dirname,'../index.html'));const SAMPLE=require('./sample.js');
+let n=0;const t=(name,f)=>{f();n++;console.log('ok',name)};const near=(a,b,m)=>assert(Math.abs(a-b)<1e-9,(m||'')+' got '+a+' expected '+b);
+const S={cur:'$',unit:'km',fuel:3.5,eco:15,extra:0.1};
+t('spec example: 4 h, gross 52, fees 6, 60 km at 15 km/l and 3.5 per litre',()=>{const c=C.calc(S,{start:'18:00',end:'22:00',gross:52,fees:6,dist:60,del:9});near(c.hours,4);near(c.fuel,14);near(c.veh,6);near(c.net,26);near(c.perHour,6.5);near(c.perDist,26/60);near(c.perDel,26/9)});
+t('hoursBetween: normal, overnight, zero and bad input',()=>{near(C.hoursBetween('11:30','14:30'),3);near(C.hoursBetween('19:00','01:00'),6);near(C.hoursBetween('22:00','22:00'),0);near(C.hoursBetween('','10:00'),0);near(C.hoursBetween('08:15','09:00'),0.75)});
+t('zero hours, zero distance, zero deliveries give null ratios, not NaN',()=>{const c=C.calc(S,{start:'10:00',end:'10:00',gross:20,fees:0,dist:0,del:0});assert.strictEqual(c.perHour,null);assert.strictEqual(c.perDist,null);assert.strictEqual(c.perDel,null);near(c.net,20)});
+t('blank settings: no fuel economy means no fuel cost (no Infinity)',()=>{const c=C.calc({fuel:3.5,eco:'',extra:''},{start:'10:00',end:'12:00',gross:30,fees:5,dist:40,del:4});near(c.fuel,0);near(c.net,25)});
+t('miles and gallons use the same formula',()=>{near(C.fuelCost(60,{eco:30,fuel:4}),8)});
+t('a losing shift has a negative net and negative per-hour',()=>{const c=C.calc(S,{start:'10:00',end:'12:00',gross:10,fees:4,dist:60,del:2});near(c.net,10-4-14-6);assert(c.perHour<0)});
+const shifts=SAMPLE.map((x,i)=>({id:'s'+i,date:'2026-06-'+String(17+i).padStart(2,'0'),platform:x[1],start:x[2],end:x[3],gross:x[4],fees:x[5],dist:x[6],del:x[7]}));
+// independent expected totals
+let H=0,G=0,F=0,K=0,D=0;SAMPLE.forEach(x=>{const m=s=>+s.split(':')[0]*60+ +s.split(':')[1];let d=m(x[3])-m(x[2]);if(d<0)d+=1440;H+=d/60;G+=x[4];F+=x[5];K+=x[6];D+=x[7]});
+t('totals use sums: 12 sample shifts',()=>{const T=C.total(S,shifts);near(T.hours,H);near(T.gross,G);near(T.fees,F);near(T.dist,K);near(T.del,D);const fuel=K/15*3.5,veh=K*0.1;near(T.fuel,fuel);near(T.net,G-F-fuel-veh);near(T.perHour,(G-F-fuel-veh)/H);near(T.perDist,(G-F-fuel-veh)/K);near(T.perDel,(G-F-fuel-veh)/D);assert.strictEqual(T.n,12)});
+t('hand totals: hours 48.5, gross 578, fees 71, km 660, deliveries 101',()=>{const T=C.total(S,shifts);near(T.gross,578);near(T.fees,71);near(T.dist,660);near(T.del,101);near(T.hours,48.5)});
+t('group by platform sums to the total',()=>{const g=C.groupBy(S,shifts,s=>s.platform);assert.strictEqual(g.map(x=>x.key).join(),'A,B,C');near(g.reduce((a,x)=>a+x.net,0),C.total(S,shifts).net);assert.strictEqual(g.map(x=>x.n).join(),'5,4,3');near(g[0].gross,52+38+66+27+78)});
+t('weekday and weekStart',()=>{assert.strictEqual(C.weekday('2026-06-29'),1);assert.strictEqual(C.weekday('2026-06-28'),0);assert.strictEqual(C.weekStart('2026-06-28'),'2026-06-22');assert.strictEqual(C.weekStart('2026-06-29'),'2026-06-29');assert.strictEqual(C.weekStart('2026-01-01'),'2025-12-29')});
+t('worst five are sorted by net per hour, lowest first',()=>{const w=C.worst(S,shifts,5);assert.strictEqual(w.length,5);for(let i=1;i<5;i++)assert(w[i-1].c.perHour<=w[i].c.perHour);const all=shifts.map(s=>C.calc(S,s).perHour).sort((a,b)=>a-b);near(w[0].c.perHour,all[0]);near(w[4].c.perHour,all[4])});
+t('break-even fuel price makes the net zero',()=>{const be=C.breakEvenFuel(S,shifts);const T=C.total(Object.assign({},S,{fuel:be}),shifts);near(T.net,0);assert(be>S.fuel);assert.strictEqual(C.breakEvenFuel({eco:'',fuel:1,extra:0},shifts),null);assert.strictEqual(C.breakEvenFuel(S,[]),null)});
+t('higher fuel price lowers net by exactly litres x increase',()=>{const a=C.total(S,shifts),b=C.total(Object.assign({},S,{fuel:4.5}),shifts);near(a.net-b.net,K/15)});
+t('csv',()=>{const l=shifts.slice(0,2);l[0].notes='say "hi", ok';const csv=C.shiftsCSV(S,l).split('\n');assert.strictEqual(csv.length,3);assert(/^date,platform,start,end,hours,gross/.test(csv[0]));assert(/^2026-06-17,A,18:00,22:00,4,52,6,60,9,14,6,26,6.5,0.433,2.89,"say ""hi"", ok"$/.test(csv[1]),csv[1])});
+console.log(n,'core tests passed');
