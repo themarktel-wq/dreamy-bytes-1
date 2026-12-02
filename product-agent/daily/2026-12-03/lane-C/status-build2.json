@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261203-C06",
+  "name": "BoardBill: Boarder Ledger, Statements and Late-Fee Tracker",
+  "slug": "boardbill-boarder-ledger-statements-late-fees",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261203_boardbill.test.js: 50 checks pass (sample barn, balances and fees, grace boundary day 5 vs 6, tier step at day"
+ },
+ {
+  "id": "d20261203-C07",
+  "name": "Stall Break-Even and Occupancy Planner",
+  "slug": "stall-break-even-occupancy-planner",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261203/lanec2.py). Recalculated with LibreOffice headless: 143 formulas, zero errors, 17 value checks (weighted price and c"
+ },
+ {
+  "id": "d20261203-C08",
+  "name": "FeedBoard: Barn Feed Chart and Daily Care Sheet Generator",
+  "slug": "feedboard-barn-feed-chart-daily-care-sheet",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261203_feedboard.test.js: 26 checks pass (sample barn, add, edit, delete, persistence after reload, unnamed rows left"
+ },
+ {
+  "id": "d20261203-C09",
+  "name": "Hoof, Vet and Dental Recall Tracker",
+  "slug": "hoof-vet-dental-recall-tracker",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261203/lanec2.py). A twin build with a fixed as-of date (2026-12-03) was recalculated with LibreOffice headless: 6,463 form"
+ },
+ {
+  "id": "d20261203-C10",
+  "name": "Board Rate Increase Pack: Notice, Rate Sheet and Policy Addendum Templates",
+  "slug": "board-rate-increase-pack-notice-rate-sheet-addendum",
+  "state": "delivered",
+  "type": "docx-pdf-doc-template",
+  "software": false,
+  "note": "Built with python-docx (tools/docs/d20261203_board_rate_pack.py). All five files converted to PDF with LibreOffice without errors (2, 2, 2, 2 and 1 pages) and t"
+ }
+]
