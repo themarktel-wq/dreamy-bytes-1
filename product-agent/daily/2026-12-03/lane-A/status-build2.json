@@ -1,0 +1,47 @@
+[
+ {
+  "id": "A02",
+  "name": "RateCard Pro",
+  "slug": "ratecard-pro-courier-quote-builder",
+  "state": "delivered",
+  "type": "HTML tool",
+  "software": true,
+  "note": "21 checks pass (node + Chromium 390px). Chromium only."
+ },
+ {
+  "id": "A08",
+  "name": "DetentionLog",
+  "slug": "detentionlog-wait-time-claim-builder",
+  "state": "delivered",
+  "type": "HTML tool",
+  "software": true,
+  "note": "21 checks pass (node + Chromium 390px). Chromium only. No legal entitlement claimed."
+ },
+ {
+  "id": "A10",
+  "name": "Dispatcher Weekly Settlement Sheet",
+  "slug": "dispatcher-weekly-settlement-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "480 formulas, 0 errors, LibreOffice recalc vs Python model. Not opened in real Excel."
+ },
+ {
+  "id": "A12",
+  "name": "VanDay Planner",
+  "slug": "vanday-planner-mobile-grooming-route-profit",
+  "state": "delivered",
+  "type": "HTML tool",
+  "software": true,
+  "note": "21 checks pass (node + Chromium 390px). Plan confidence low; route model simplified."
+ },
+ {
+  "id": "A13",
+  "name": "Grooming Table-Hour Margin Sheet",
+  "slug": "grooming-table-hour-margin-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "3091 formulas, 0 errors, LibreOffice recalc vs Python model. Not opened in real Excel."
+ }
+]

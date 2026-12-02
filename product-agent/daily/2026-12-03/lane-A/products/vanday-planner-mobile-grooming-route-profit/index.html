@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VanDay Planner: Mobile Grooming Route and Profit</title>
+<style>
+:root{--ink:#1f2a33;--mut:#5a6772;--bg:#f2f7f7;--line:#d5e0e1;--acc:#0f766e;--bad:#b42318;--ok:#157347}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+header{background:var(--acc);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.93}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;color:var(--ink);cursor:pointer}nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1000px;margin:0 auto;padding:14px 12px 40px}section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}.card h2{margin:0 0 8px;font-size:17px}
+.note{color:var(--mut);font-size:13px;margin:4px 0 10px}.warn{background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #b9c7c8;border-radius:8px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:5px 4px;font-size:13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);white-space:nowrap}td.r,th.r{text-align:right}
+#st{min-width:760px}#st td input{padding:6px;font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:6px}.kpi div{background:#e3f3f1;border-radius:10px;padding:10px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.cap{border-radius:8px;padding:8px 10px;font-size:14px;margin:10px 0}.cap.ok{background:#e6f4ec;color:var(--ok)}.cap.bad{background:#fdecea;color:var(--bad);font-weight:600}
+button.btn,label.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;display:inline-block;margin:0}button.btn.alt,label.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.sm{padding:4px 9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg{font-size:13px;color:var(--mut);min-height:18px}
+#sheet{display:none}#sheet h1{margin:0 0 6px}#sheet table{margin:8px 0}#sheet th,#sheet td{border:1px solid #cdd2dc;padding:6px 8px}
+@media print{header,nav,.noprint,main>section{display:none!important}main{padding:0}body{background:#fff}#sheet{display:block!important}}
+</style></head><body>
+<header><h1>VanDay Planner</h1><p>Plan a mobile grooming day: timeline, capacity check, profit per van-hour and travel fee. Works offline; nothing is uploaded.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<div class="warn">All starting numbers are <b>examples</b> you should replace with your own. Profit here is a simple estimate: your prices minus the fuel, supplies and van costs you enter. It is not tax or accounting advice.</div>
+<section id="s-van" class="on"><div class="card"><h2>Van and day settings</h2><div class="grid">
+<div><label for="start">Day start</label><input id="start" type="time"></div><div><label for="hours">Work hours in the day</label><input id="hours" type="number" min="0" step="0.25"></div><div><label for="fuel">Fuel cost per driving minute</label><input id="fuel" type="number" min="0" step="0.01"></div><div><label for="sup">Supplies cost per stop</label><input id="sup" type="number" min="0" step="0.5"></div><div><label for="fix">Van fixed cost per day</label><input id="fix" type="number" min="0" step="1"></div><div><label for="tgt">Profit target per van-hour</label><input id="tgt" type="number" min="0" step="1"></div><div><label for="cur">Currency symbol</label><input id="cur" maxlength="4"></div><div><label for="biz">Business name (for print)</label><input id="biz"></div></div></div>
+<div class="card"><h2>Reference box (editable examples)</h2><p class="note">Typical-looking ranges to start from. They are examples, not a standard. Overwrite with your own times and prices.</p><textarea id="ref" rows="6"></textarea></div></section>
+<section id="s-day"><div class="card"><h2>Stops</h2><p class="note">Minutes from depot = one-way drive from your base to that stop. Drive between stops is the difference, and the van returns to the base at the end.</p><div class="tw"><table id="st"><thead><tr><th>#</th><th>Client / pet</th><th>Min from depot</th><th>Setup min</th><th>Groom min</th><th>Price</th><th>Add-ons</th><th>Order</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row noprint"><button class="btn" id="addS">Add stop</button></div><p class="msg" id="mv" role="status"></p></div>
+<div class="card"><h2>Day summary</h2><div id="cap"></div><div class="kpi" id="kp"></div><div class="tw" style="margin-top:10px"><table id="tl"><thead><tr><th>Stop</th><th>Leave</th><th>Arrive</th><th>Done</th><th class="r">Drive min</th></tr></thead><tbody></tbody></table></div><div class="row noprint"><button class="btn alt" id="print">Print day sheet</button></div></div></section>
+<section id="s-fee"><div class="card"><h2>Travel fee helper</h2><p class="note">Fee = extra driving minutes x (profit target per van-hour / 60), rounded up to the next whole currency unit.</p><div class="grid"><div><label for="xm">Extra driving minutes for a new client</label><input id="xm" type="number" min="0" step="1" value="12"></div></div><div class="kpi"><div><b id="fee"></b><span>suggested travel fee</span></div><div><b id="perm"></b><span>per extra minute</span></div></div></div>
+<div class="card"><h2>Backup</h2><div class="row"><button class="btn alt" id="exp">Back up (JSON)</button><label class="btn alt">Restore backup<input id="imp" type="file" accept="application/json" hidden></label><button class="btn alt" id="reset">Reset to examples</button></div><p class="msg" id="msg" role="status"></p></div></section>
+</main>
+<div id="sheet"></div>
+<script id="logic">
+const VD = (function(){
+  const n = x => { x = parseFloat(x); return isFinite(x) ? x : 0; };
+  const nn = x => Math.max(0, n(x));
+  const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+  function tmin(s){ const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? (+m[1]) * 60 + (+m[2]) : 480; }
+  function tstr(m){ m = Math.round(m); const d = Math.floor(m / 1440); m = ((m % 1440) + 1440) % 1440; const p = x => String(x).padStart(2, '0'); return p(Math.floor(m / 60)) + ':' + p(m % 60) + (d > 0 ? ' (+' + d + 'd)' : ''); }
+  function driveMin(stops){ let prev = 0, t = 0; const legs = stops.map(s => { const p = nn(s.pos); const d = Math.abs(p - prev); prev = p; t += d; return d; }); const back = stops.length ? prev : 0; return { legs, back, total: t + back }; }
+  function day(S, stops){ const dr = driveMin(stops); const st = tmin(S.start); let clock = st; const tl = stops.map((s, i) => { const leave = clock; const arr = leave + dr.legs[i]; const done = arr + nn(s.setup) + nn(s.groom); clock = done; return { name: s.name, leave, arrive: arr, done, drive: dr.legs[i] }; });
+    const work = stops.reduce((a, s) => a + nn(s.setup) + nn(s.groom), 0); const total = work + dr.total; const cap = nn(S.hours) * 60; const over = Math.max(0, total - cap);
+    const revenue = r2(stops.reduce((a, s) => a + nn(s.price) + nn(s.addons), 0)); const fuel = r2(dr.total * nn(S.fuel)); const supplies = r2(stops.length * nn(S.sup)); const fixed = r2(nn(S.fix)); const profit = r2(revenue - fuel - supplies - fixed);
+    const hrs = total / 60; return { tl, back: dr.back, driveTotal: dr.total, work, total, cap, over, warn: total > cap, revenue, fuel, supplies, fixed, profit, perHour: hrs > 0 ? r2(profit / hrs) : null, end: clock + dr.back, vsTarget: hrs > 0 ? r2(profit / hrs - nn(S.tgt)) : null }; }
+  function travelFee(extraMin, target){ const x = nn(extraMin), t = nn(target); return { perMin: t / 60, fee: Math.max(0, Math.ceil(x * t / 60 - 1e-9)) + 0 }; }
+  function move(stops, i, dir){ const j = i + dir; if (i < 0 || j < 0 || i >= stops.length || j >= stops.length) return { stops, saved: 0 }; const a = driveMin(stops).total; const c = stops.slice(); const t = c[i]; c[i] = c[j]; c[j] = t; return { stops: c, saved: a - driveMin(c).total }; }
+  return { n, nn, r2, tmin, tstr, driveMin, day, travelFee, move };
+})();
+if (typeof module !== 'undefined') module.exports = VD;
+</script>
+<script id="ui">
+(function(){
+const DEF = { start: '08:00', hours: 8, fuel: 0.35, sup: 4, fix: 45, tgt: 40, cur: '$', biz: 'Your Mobile Grooming',
+  ref: 'EXAMPLES ONLY - replace with your own:\nSmall dog, bath and tidy: 60-75 min, price 55\nMedium dog, full groom: 90-120 min, price 85\nLarge dog, full groom: 120-150 min, price 120\nCat bath: 45-60 min, price 70\nSetup and clean-down per stop: 10-15 min\nAdd-ons: nails 10, teeth 12, de-shed 25',
+  stops: [{ name: 'Client 1 (small dog)', pos: 10, setup: 10, groom: 65, price: 55, addons: 10 }, { name: 'Client 2 (medium dog)', pos: 18, setup: 10, groom: 100, price: 85, addons: 12 }, { name: 'Client 3 (large dog)', pos: 12, setup: 10, groom: 130, price: 120, addons: 0 }, { name: 'Client 4 (cat)', pos: 25, setup: 10, groom: 55, price: 70, addons: 0 }] };
+let S; const KEY = 'vanday-v1'; const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function load(){ try{ const t = localStorage.getItem(KEY); if (t){ const o = JSON.parse(t); S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); if (!Array.isArray(S.stops)) S.stops = []; return; } }catch(e){} S = JSON.parse(JSON.stringify(DEF)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const money = x => { const v = Math.round(x * 100) / 100; return (v < 0 ? '-' : '') + (S.cur || '') + Math.abs(v).toFixed(2); };
+const tabs = [['s-van', 'Van and settings'], ['s-day', 'Day plan'], ['s-fee', 'Travel fee']];
+function showTab(id){ tabs.forEach(t => $(t[0]).classList.toggle('on', t[0] === id)); [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); render(); }
+tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t[1]; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.onclick = () => showTab(t[0]); $('tabs').appendChild(b); });
+const SET = ['start', 'hours', 'fuel', 'sup', 'fix', 'tgt', 'cur', 'biz', 'ref']; function fill(){ SET.forEach(k => $(k).value = S[k]); }
+$('s-van').addEventListener('input', e => { if (SET.indexOf(e.target.id) >= 0){ S[e.target.id] = e.target.value; save(); } });
+function renderStops(){ $('st').querySelector('tbody').innerHTML = S.stops.length ? S.stops.map((s, i) => '<tr data-i="' + i + '"><td>' + (i + 1) + '</td><td><input data-f="name" value="' + esc(s.name) + '" style="width:150px"></td>' + ['pos', 'setup', 'groom', 'price', 'addons'].map(f => '<td><input data-f="' + f + '" type="number" min="0" step="1" value="' + esc(s[f]) + '" style="width:76px"></td>').join('') + '<td><button class="btn alt sm" data-up="' + i + '" aria-label="Move up">Up</button> <button class="btn alt sm" data-dn="' + i + '" aria-label="Move down">Down</button></td><td><button class="btn alt sm" data-del="' + i + '" aria-label="Delete stop">x</button></td></tr>').join('') : '<tr><td colspan="9">No stops yet. Add one.</td></tr>'; }
+function renderSum(){ const d = VD.day(S, S.stops); const h = m => (Math.round(m / 6) / 10).toFixed(1) + ' h';
+  $('cap').innerHTML = S.stops.length ? '<div class="cap ' + (d.warn ? 'bad' : 'ok') + '" id="capmsg">' + (d.warn ? 'Over capacity by ' + Math.round(d.over) + ' min: ' + Math.round(d.total) + ' min of driving and work against ' + Math.round(d.cap) + ' min available.' : 'Fits the day: ' + Math.round(d.total) + ' of ' + Math.round(d.cap) + ' min used.') + '</div>' : '';
+  $('kp').innerHTML = [[money(d.revenue), 'income (prices + add-ons)'], [money(d.fuel + d.supplies + d.fixed), 'fuel + supplies + van'], ['<span id="pf" class="' + (d.profit < 0 ? 'bad' : '') + '" style="font-size:20px;color:inherit">' + money(d.profit) + '</span>', 'day profit'], [d.perHour === null ? 'n/a' : money(d.perHour), 'profit per van-hour' + (d.vsTarget === null ? '' : ' (' + (d.vsTarget >= 0 ? '+' : '') + money(d.vsTarget) + ' vs target)')], [h(d.driveTotal), 'driving'], [h(d.work), 'setup + grooming']].map(x => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('');
+  $('tl').querySelector('tbody').innerHTML = S.stops.map(t => '').join('') + d.tl.map(t => '<tr><td>' + esc(t.name) + '</td><td>' + VD.tstr(t.leave) + '</td><td>' + VD.tstr(t.arrive) + '</td><td>' + VD.tstr(t.done) + '</td><td class="r">' + Math.round(t.drive) + '</td></tr>').join('') + (S.stops.length ? '<tr><td>Back at base</td><td></td><td>' + VD.tstr(d.end) + '</td><td></td><td class="r">' + Math.round(d.back) + '</td></tr>' : ''); }
+function renderFee(){ const f = VD.travelFee($('xm').value, S.tgt); $('fee').textContent = money(f.fee); $('perm').textContent = money(f.perMin); }
+function render(){ renderStops(); renderSum(); renderFee(); }
+$('xm').oninput = renderFee;
+$('st').addEventListener('input', e => { const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return; S.stops[+tr.dataset.i][f] = e.target.value; save(); renderSum(); });
+$('st').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.del !== undefined){ if (confirm('Delete this stop?')){ S.stops.splice(+b.dataset.del, 1); save(); render(); } return; } const up = b.dataset.up !== undefined; const i = +(up ? b.dataset.up : b.dataset.dn); const r = VD.move(S.stops, i, up ? -1 : 1); const name = S.stops[i].name; S.stops = r.stops; save(); render(); const m = Math.round(r.saved); $('mv').textContent = r.stops === undefined ? '' : (m > 0 ? 'Moving "' + name + '" saves ' + m + ' min of driving.' : m < 0 ? 'Moving "' + name + '" adds ' + (-m) + ' min of driving.' : 'Moving "' + name + '" does not change driving time.'); });
+$('addS').onclick = () => { S.stops.push({ name: 'Client ' + (S.stops.length + 1), pos: 10, setup: 10, groom: 60, price: 0, addons: 0 }); save(); render(); };
+$('print').onclick = () => { const d = VD.day(S, S.stops); $('sheet').innerHTML = '<h1>' + esc(S.biz) + ': day plan</h1><p>Start ' + esc(S.start) + '. ' + (d.warn ? 'Over capacity by ' + Math.round(d.over) + ' min.' : 'Fits the day.') + '</p><table><thead><tr><th>#</th><th>Client</th><th>Arrive</th><th>Done</th><th>Price + add-ons</th></tr></thead><tbody>' + d.tl.map((t, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(t.name) + '</td><td>' + VD.tstr(t.arrive) + '</td><td>' + VD.tstr(t.done) + '</td><td>' + money(VD.nn(S.stops[i].price) + VD.nn(S.stops[i].addons)) + '</td></tr>').join('') + '</tbody></table><p>Back at base about ' + VD.tstr(d.end) + '. Income ' + money(d.revenue) + '; estimated profit ' + money(d.profit) + '.</p>'; window.print(); };
+const dl = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); };
+$('exp').onclick = () => dl('vanday-backup.json', JSON.stringify(S, null, 1), 'application/json');
+$('imp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try{ const o = JSON.parse(r.result); if (!o || !Array.isArray(o.stops) || o.start === undefined) throw 0; S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); save(); fill(); render(); $('msg').textContent = 'Backup restored.'; }catch(x){ alert('That file is not a VanDay Planner backup.'); } }; r.readAsText(f); };
+$('reset').onclick = () => { if (confirm('Reset everything to the example data?')){ S = JSON.parse(JSON.stringify(DEF)); save(); fill(); render(); } };
+load(); fill(); showTab('s-van');
+})();
+</script></body></html>
