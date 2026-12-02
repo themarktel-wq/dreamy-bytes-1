@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoadCheck - Per-Load Profit with Deadhead</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#1e40af;--acc2:#dbeafe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.verdict{border-radius:12px;padding:14px;margin-bottom:10px;font-size:18px;font-weight:700}.verdict.g{background:var(--okbg);color:var(--ok)}.verdict.a{background:var(--warnbg);color:var(--warn)}.verdict.r{background:var(--badbg);color:var(--bad)}.verdict small{display:block;font-weight:400;font-size:14px;margin-top:4px}
+#histTbl td:nth-child(1){min-width:150px}
+</style></head><body>
+<header class="top"><h1>LoadCheck</h1><p>Is this load worth taking? Counts empty (deadhead) miles, tolls, your fixed costs and the dispatch fee, and tells you the break-even rate and a counter-offer. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="check" class="on">Check a load</button><button data-t="hist">Load history</button><button data-t="prof">Truck profile</button><button data-t="help">How it works</button></div>
+
+<section id="t-check">
+ <div class="card"><p class="mut" id="profLine"></p><p class="note" id="sampleNote"></p>
+  <h2 id="formTitle">Load details</h2><div id="loadForm"></div><div class="row"><button class="btn" id="saveLoad">Save to history</button><button class="btn sec" id="newLoad">New load</button><span class="mut" id="l_msg"></span></div></div>
+ <div class="card"><h2>Result</h2><div id="result"></div></div>
+</section>
+
+<section id="t-hist" class="hidden"><div class="card"><h2>Saved loads</h2><p class="mut">Results are recalculated with the current truck profile.</p><div class="tw"><table id="histTbl"></table></div><div class="row"><button class="btn sec" id="expcsv">Export CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label><button class="btn sec" id="clearSample">Remove sample loads</button></div></div></section>
+
+<section id="t-prof" class="hidden"><div class="card"><h2>Truck profile</h2><p class="mut">Saved in this browser. The starting numbers are examples only: enter your own.</p><div id="profForm"></div></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How LoadCheck works</h2>
+<p><b>1. Truck profile:</b> weekly fixed costs (truck payment, insurance, permits, other), the miles you plan to drive in a week (loaded plus empty), and your variable cost per mile (enter it directly, or build it from miles per gallon, fuel price, maintenance and tires). Choose how the driver is paid: nobody (owner-operator), per mile driven, or a percent of the gross. Enter the dispatch fee percent and the margin you want.</p>
+<p><b>2. Load:</b> loaded miles, deadhead miles to the pickup, optional deadhead after delivery, the offered line-haul (a flat amount or a rate per loaded mile), fuel surcharge, tolls, other costs (lumper, etc.) and detention.</p>
+<p><b>3. Result:</b> Total miles = loaded + all deadhead. Fixed cost per mile = weekly fixed / planned weekly miles. <b>Break-even rate per total mile = fixed per mile + variable cost per mile</b> (plus a per-mile driver rate if you chose that). Load cost = total miles x that rate + tolls + other + a percent-of-gross driver pay. Dispatch fee = dispatch % x gross. <b>Net = gross - load cost - dispatch fee.</b> Rate per total mile = gross / total miles, so empty miles count against the load.</p>
+<p><b>Counter-offer:</b> the gross at which the load just reaches your target margin (net / gross), shown as a line-haul total and per loaded mile. Green = at or above your target margin, amber = profit but below the target, red = a loss.</p>
+<p><b>Reference cost per mile:</b> an editable box. It starts with the industry average from a published trucking-cost study for 2025 data ($2.336 per mile): check the source and replace it with your own number. It is only a comparison.</p>
+<p><b>Honest notes.</b> The tool is only as good as your cost numbers. It does not know broker credit, deadhead you cannot avoid, time value or taxes, and it gives no regulatory advice. Sample loads are fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function fixedWeekly(P){return num(P.fPay)+num(P.fIns)+num(P.fPermit)+num(P.fOther);}
+function fixedPerMile(P){var m=num(P.weeklyMiles);return m>0?fixedWeekly(P)/m:null;}
+function varCpm(P){var v=P.varMode==='built'?(num(P.mpg)>0?num(P.fuelPrice)/num(P.mpg):0)+num(P.maint)+num(P.tires):num(P.varDirect);if(P.driverMode==='permile')v+=num(P.driverRate);return v;}
+function breakEvenRpm(P){var f=fixedPerMile(P);return f===null?null:f+varCpm(P);}
+function loadCalc(P,L){var loaded=num(L.loaded),dh1=num(L.dh1),dh2=num(L.dh2),total=loaded+dh1+dh2,rpm=breakEvenRpm(P),fsc=num(L.fsc),tolls=num(L.tolls),other=num(L.other),detH=num(L.detH),detR=num(L.detR);
+ var linehaul=L.rateMode==='permile'?num(L.rate)*loaded:num(L.rate),detention=detH*detR,gross=linehaul+fsc+detention;
+ var drvPct=P.driverMode==='percent'?num(P.driverRate)/100:0,disp=num(P.dispPct)/100,tgt=num(P.targetMargin)/100;
+ var R={loaded:loaded,deadhead:dh1+dh2,total:total,linehaul:linehaul,detention:detention,gross:gross,tolls:tolls,other:other,breakEvenRpm:rpm,deadheadPct:total>0?(dh1+dh2)/total:null};
+ if(rpm===null){R.ok=false;return R;}R.ok=true;
+ R.milesCost=total*rpm;R.driverPct=drvPct>0?drvPct*gross:0;R.cost=R.milesCost+tolls+other+R.driverPct;R.dispatch=disp*gross;R.net=gross-R.cost-R.dispatch;
+ R.ratePerTotal=total>0?gross/total:null;R.ratePerLoaded=loaded>0?gross/loaded:null;R.margin=gross>0?R.net/gross:null;R.netPerTotal=total>0?R.net/total:null;
+ var fixedCosts=R.milesCost+tolls+other,den=1-drvPct-disp;R.breakEvenGross=den>0?fixedCosts/den:null;R.counterGross=(den-tgt)>0?fixedCosts/(den-tgt):null;
+ var sub=fsc+detention;R.breakEvenLinehaul=R.breakEvenGross===null?null:R.breakEvenGross-sub;R.counterLinehaul=R.counterGross===null?null:R.counterGross-sub;
+ R.breakEvenPerLoaded=(R.breakEvenLinehaul!==null&&loaded>0)?R.breakEvenLinehaul/loaded:null;R.counterPerLoaded=(R.counterLinehaul!==null&&loaded>0)?R.counterLinehaul/loaded:null;
+ R.status=gross<=0&&total<=0?'none':(R.net<0?'red':(R.net>=0&&(R.margin!==null&&R.margin>=tgt-1e-12)?'green':'amber'));
+ var ref=num(P.refCpm);R.refDiff=(ref>0&&R.ratePerTotal!==null)?R.ratePerTotal-ref:null;return R;}
+function loadsCSV(P,loads){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['label','date','loaded_miles','deadhead_miles','total_miles','deadhead_percent','gross','load_cost','dispatch_fee','net','margin_percent','rate_per_total_mile','break_even_rate_per_total_mile','status']];loads.forEach(function(L){var R=loadCalc(P,L);rows.push([L.label,L.date,R.loaded,R.deadhead,R.total,R.deadheadPct===null?'':Math.round(R.deadheadPct*1000)/10,r2(R.gross),R.ok?r2(R.cost):'',R.ok?r2(R.dispatch):'',R.ok?r2(R.net):'',R.margin===null||!R.ok?'':Math.round(R.margin*1000)/10,R.ratePerTotal===null?'':r2(R.ratePerTotal),R.breakEvenRpm===null?'':Math.round(R.breakEvenRpm*1000)/1000,R.ok?R.status:'']);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='loadcheck.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function sample(){var L=function(label,loaded,dh1,dh2,mode,rate,fsc,tolls,other,detH,detR){return {id:uid(),sample:1,label:label,date:TODAY,loaded:loaded,dh1:dh1,dh2:dh2,rateMode:mode,rate:rate,fsc:fsc,tolls:tolls,other:other,detH:detH,detR:detR};};
+ return {P:{fPay:800,fIns:500,fPermit:100,fOther:100,weeklyMiles:3000,varMode:'direct',varDirect:1.2,mpg:7,fuelPrice:3.8,maint:0.15,tires:0.04,driverMode:'none',driverRate:'',dispPct:8,targetMargin:10,refCpm:2.336},
+  loads:[L('Dallas TX to Atlanta GA (sample)',800,100,0,'flat',2000,0,0,0,0,0),L('Atlanta GA to Charlotte NC (sample)',250,60,0,'flat',600,0,0,0,0,0),L('Memphis TN to Chicago IL (sample)',530,130,0,'permile',2.4,0,40,0,0,0),L('Houston TX to Phoenix AZ (sample)',1000,200,0,'permile',1.75,0,60,0,0,0),L('Nashville TN to Louisville KY (sample)',175,25,0,'flat',800,0,0,0,0,0)]};}
+var D=ld()||sample();if(!D.loads)D.loads=[];
+function blank(){return {id:uid(),label:'',date:TODAY,loaded:'',dh1:'',dh2:'',rateMode:'flat',rate:'',fsc:'',tolls:'',other:'',detH:'',detR:''};}
+var DRAFT=blank(),EDIT=null;
+function money(v){return v===null||v===undefined?'-':(v<0?'-':'')+'$'+Math.abs(r2(v)).toFixed(2);}
+function m3(v){return v===null||v===undefined?'-':(v<0?'-':'')+'$'+Math.abs(Math.round(v*1000)/1000).toFixed(3);}
+function pct(v){return v===null||v===undefined?'-':(Math.round(v*1000)/10).toFixed(1)+'%';}
+function loadForm(t){var a='data-k="';return '<div class="grid"><div><label>Label (origin to destination)</label><input '+a+'label" value="'+esc(t.label)+'"></div><div><label>Loaded miles</label><input type="number" min="0" '+a+'loaded" value="'+esc(t.loaded)+'"></div><div><label>Deadhead miles to pickup</label><input type="number" min="0" '+a+'dh1" value="'+esc(t.dh1)+'"></div><div><label>Deadhead miles after delivery (optional)</label><input type="number" min="0" '+a+'dh2" value="'+esc(t.dh2)+'"></div><div><label>Rate type</label><select '+a+'rateMode"><option value="flat"'+(t.rateMode==='flat'?' selected':'')+'>Flat line-haul total</option><option value="permile"'+(t.rateMode==='permile'?' selected':'')+'>Rate per loaded mile</option></select></div><div><label>Offered line-haul rate</label><input type="number" min="0" step="0.01" '+a+'rate" value="'+esc(t.rate)+'"></div><div><label>Fuel surcharge (total)</label><input type="number" min="0" step="0.01" '+a+'fsc" value="'+esc(t.fsc)+'"></div><div><label>Tolls</label><input type="number" min="0" step="0.01" '+a+'tolls" value="'+esc(t.tolls)+'"></div><div><label>Lumper / other costs</label><input type="number" min="0" step="0.01" '+a+'other" value="'+esc(t.other)+'"></div><div><label>Detention: expected hours (optional)</label><input type="number" min="0" step="0.25" '+a+'detH" value="'+esc(t.detH)+'"></div><div><label>Detention pay per hour (optional)</label><input type="number" min="0" step="0.01" '+a+'detR" value="'+esc(t.detR)+'"></div></div>';}
+function profForm(P){var a='data-p="';var n=function(k,l,step){return '<div><label>'+l+'</label><input type="number" min="0" step="'+(step||'any')+'" '+a+k+'" value="'+esc(P[k])+'"></div>';};
+ return '<h3>Weekly fixed costs</h3><div class="grid">'+n('fPay','Truck payment per week')+n('fIns','Insurance per week')+n('fPermit','Permits and fees per week')+n('fOther','Other fixed per week')+n('weeklyMiles','Planned total miles per week (loaded + empty)')+'</div><h3>Variable cost per mile</h3><div class="grid"><div><label>How to enter it</label><select '+a+'varMode"><option value="direct"'+(P.varMode==='direct'?' selected':'')+'>Enter the number directly</option><option value="built"'+(P.varMode==='built'?' selected':'')+'>Build it: fuel + maintenance + tires</option></select></div>'+n('varDirect','Variable cost per mile (direct)')+n('mpg','Miles per gallon')+n('fuelPrice','Fuel price per gallon')+n('maint','Maintenance per mile')+n('tires','Tires per mile')+'</div><h3>Driver, dispatch and targets</h3><div class="grid"><div><label>Driver pay</label><select '+a+'driverMode"><option value="none"'+(P.driverMode==='none'?' selected':'')+'>None (owner-operator)</option><option value="permile"'+(P.driverMode==='permile'?' selected':'')+'>Per mile driven (all miles)</option><option value="percent"'+(P.driverMode==='percent'?' selected':'')+'>Percent of gross</option></select></div>'+n('driverRate','Driver pay: $ per mile, or percent')+n('dispPct','Dispatch fee (% of gross)')+n('targetMargin','Target margin (% of gross)')+n('refCpm','Reference cost per mile ($)')+'</div><p class="note">Reference cost per mile starts at an industry average from a published trucking-cost study (2025 data). Check the source and replace it with your own number.</p>';}
+function renderForms(){$('loadForm').innerHTML=loadForm(DRAFT);$('formTitle').textContent=EDIT?'Edit saved load':'Load details';$('saveLoad').textContent=EDIT?'Save changes':'Save to history';}
+function renderProf(){var c=$('profForm');if(!c.contains(document.activeElement)||!c.innerHTML)c.innerHTML=profForm(D.P);}
+function renderProfLine(){var P=D.P,f=fixedPerMile(P),b=breakEvenRpm(P);$('profLine').innerHTML=b===null?'Set your planned weekly miles on the Truck profile tab.':'Your break-even: <b>'+m3(b)+' per total mile</b> ('+m3(f)+' fixed + '+m3(varCpm(P))+' variable). Dispatch fee '+num(P.dispPct)+'%.';
+ $('sampleNote').textContent=D.loads.some(function(l){return l.sample;})?'Fictional sample loads and example costs are loaded. Enter your own truck profile first, then remove the samples on the Load history tab.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';}
+function renderResult(){var P=D.P,R=loadCalc(P,DRAFT),el=$('result');if(!R.ok){el.innerHTML='<p class="mut">Enter your planned weekly miles on the Truck profile tab first.</p>';return;}
+ if(R.status==='none'){el.innerHTML='<p class="mut">Enter the miles and the offered rate to see the result.</p>';return;}
+ var cls={green:'g',amber:'a',red:'r'}[R.status],txt={green:'TAKE IT: meets your target margin',amber:'THIN: profit, but below your target margin',red:'PASS: you lose money at this rate'}[R.status];
+ var cmp=R.refDiff===null?'':' Compared with your reference cost per mile ('+m3(num(P.refCpm))+'), this load pays '+m3(Math.abs(R.refDiff))+' per total mile '+(R.refDiff>=0?'more':'less')+'.';
+ el.innerHTML='<div class="verdict '+cls+'">'+txt+'<small>Net '+money(R.net)+' on a gross of '+money(R.gross)+(R.margin===null?'':' ('+pct(R.margin)+' margin)')+'. Rate per total mile '+m3(R.ratePerTotal)+' vs break-even '+m3(R.breakEvenRpm)+'.'+cmp+'</small></div><div class="kpi"><div><span class="mut">Total miles</span><b>'+R.total+'</b></div><div><span class="mut">Deadhead</span><b>'+R.deadhead+' mi ('+pct(R.deadheadPct)+')</b></div><div><span class="mut">Gross</span><b>'+money(R.gross)+'</b></div><div><span class="mut">Cost of the load</span><b>'+money(R.cost)+'</b></div><div><span class="mut">Dispatch fee</span><b>'+money(R.dispatch)+'</b></div><div><span class="mut">Net</span><b>'+money(R.net)+'</b></div><div><span class="mut">Rate per loaded mile</span><b>'+m3(R.ratePerLoaded)+'</b></div><div><span class="mut">Rate per total mile</span><b>'+m3(R.ratePerTotal)+'</b></div><div><span class="mut">Net per total mile</span><b>'+m3(R.netPerTotal)+'</b></div></div>'
+ +'<h3>What rate do I ask for?</h3><div class="kpi"><div><span class="mut">Break-even line-haul</span><b>'+(R.breakEvenLinehaul===null?'-':money(R.breakEvenLinehaul))+'</b><span class="mut">'+(R.breakEvenPerLoaded===null?'':m3(R.breakEvenPerLoaded)+' per loaded mile')+'</span></div><div><span class="mut">Counter-offer line-haul (target margin '+num(P.targetMargin)+'%)</span><b>'+(R.counterLinehaul===null?'not possible':money(R.counterLinehaul))+'</b><span class="mut">'+(R.counterPerLoaded===null?'':m3(R.counterPerLoaded)+' per loaded mile')+'</span></div></div>';}
+function renderHist(){$('histTbl').innerHTML='<tr><th>Load</th><th class="num">Total mi</th><th class="num">Deadhead</th><th class="num">Gross</th><th class="num">Net</th><th class="num">Rate / total mi</th><th>Result</th><th></th></tr>'+(D.loads.length?D.loads.map(function(L){var R=loadCalc(D.P,L);var cls={green:'g',amber:'a',red:'r'}[R.status]||'a',txt={green:'Take it',amber:'Thin',red:'Pass'}[R.status]||'-';return '<tr><td>'+esc(L.label||'(no label)')+'</td><td class="num">'+R.total+'</td><td class="num">'+pct(R.deadheadPct)+'</td><td class="num">'+money(R.gross)+'</td><td class="num"><b>'+(R.ok?money(R.net):'-')+'</b></td><td class="num">'+m3(R.ratePerTotal)+'</td><td><span class="pill '+cls+'">'+txt+'</span></td><td><button class="btn sec" data-ed="'+L.id+'">Open</button> <button class="btn del" data-del="'+L.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="8" class="mut">No saved loads yet.</td></tr>');}
+function renderAll(){renderProfLine();renderResult();renderHist();renderProf();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.k){DRAFT[d.k]=t.value;renderResult();return;}
+ if(d.p){D.P[d.p]=(d.p==='varMode'||d.p==='driverMode')?t.value:(t.value===''?'':num(t.value));sv();renderProfLine();renderResult();renderHist();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['check','hist','prof','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.ed){var L=D.loads.filter(function(x){return x.id===d.ed;})[0];EDIT=L.id;DRAFT=JSON.parse(JSON.stringify(L));renderForms();renderResult();document.querySelector('#tabs [data-t=check]').click();return;}
+ if(d.del){if(confirm('Delete this saved load?')){D.loads=D.loads.filter(function(x){return x.id!==d.del;});if(EDIT===d.del){EDIT=null;}sv();renderHist();}return;}
+ if(t.id==='newLoad'){EDIT=null;DRAFT=blank();$('l_msg').textContent='';renderForms();renderResult();return;}
+ if(t.id==='saveLoad'){if(!(num(DRAFT.loaded)>0)){$('l_msg').textContent='Enter the loaded miles.';return;}if(EDIT){D.loads=D.loads.map(function(x){return x.id===EDIT?DRAFT:x;});}else{DRAFT.id=uid();D.loads.push(DRAFT);}EDIT=null;DRAFT=blank();$('l_msg').textContent='Saved to history.';sv();renderForms();renderAll();return;}
+ if(t.id==='clearSample'){D.loads=D.loads.filter(function(x){return !x.sample;});sv();renderAll();renderProfLine();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?loadsCSV(D.P,D.loads):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'loadcheck-loads.csv':'loadcheck-backup.json';a.click();}});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset.p&&(t.dataset.p==='varMode'||t.dataset.p==='driverMode')){renderResult();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.P&&x.loads){D=x;sv();$('profForm').innerHTML='';renderForms();renderAll();}else alert('This file is not a LoadCheck backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderForms();renderAll();
+</script></body></html>

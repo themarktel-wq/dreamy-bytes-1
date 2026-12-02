@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plant Guarantee Policy and Claims Log</title>
+<style>
+:root{--a:#15803d;--bg:#f7fbf7;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:960px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}input[type=checkbox]{width:auto}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin:4px 0}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.sign{border:3px solid var(--a);padding:18px;border-radius:12px;background:#fff}.sign h3{margin:0 0 8px;font-size:24px;color:var(--a)}.sign li{margin:4px 0}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}.sign{font-size:20px}}
+</style></head><body>
+<header><h1>Plant Guarantee Policy and Claims Log</h1><small>Write the rules once, check every claim the same way, see what the guarantee really costs.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='plantGuarantee.v1';
+function defPolicy(){return {shop:'Green Corner Plants',creditDays:180,rules:{clearance:true,repotted:true,noReceipt:true,replacementOnce:true},cats:[{name:'Houseplants',days:30,remedy:'replace'},{name:'Annuals',days:14,remedy:'credit'},{name:'Perennials',days:60,remedy:'replace'},{name:'Trees and shrubs',days:365,remedy:'credit'}],extra:'Keep your receipt. Bring the plant and tag to the counter.'}}
+var S={policy:defPolicy(),claims:[],credits:[],sales:0,asOf:null,lastId:0};var tab='claims';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function addDays(s,n){var d=new Date(utc(s)+n*86400000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function today(){return S.asOf||iso(new Date())}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- rule engine ---------- */
+function catOf(name){return S.policy.cats.filter(function(c){return c.name===name})[0]}
+function evaluate(policy,c){
+  var cat=policy.cats.filter(function(x){return x.name===c.category})[0],reasons=[];
+  if(!cat)return {eligible:false,reasons:['Unknown plant category'],days:null,remedy:null};
+  var days=daysBetween(c.purchaseDate,c.date);
+  if(days<0)reasons.push('Claim date is before purchase date');
+  else if(days>cat.days)reasons.push('Outside the '+cat.days+'-day window (day '+days+')');
+  if(policy.rules.clearance&&c.clearance)reasons.push('Clearance item excluded');
+  if(policy.rules.repotted&&c.repotted)reasons.push('Plant was repotted');
+  if(policy.rules.noReceipt&&!c.receipt)reasons.push('No receipt');
+  if(policy.rules.replacementOnce&&c.isReplacement)reasons.push('Replacement plant: one replacement only');
+  return {eligible:reasons.length===0,reasons:reasons,days:days,remedy:cat.remedy,window:cat.days};
+}
+function finalDecision(c){return c.override==='approve'?true:c.override==='deny'?false:c.auto.eligible}
+function addClaim(o){
+  var c={id:nid(),date:o.date,customer:o.customer||'',plant:o.plant||'',category:o.category,supplier:o.supplier||'',purchaseDate:o.purchaseDate,receipt:!!o.receipt,repotted:!!o.repotted,clearance:!!o.clearance,isReplacement:!!o.isReplacement,value:+o.value||0,override:o.override||'',notes:o.notes||''};
+  c.auto=evaluate(S.policy,c);S.claims.push(c);applyRemedy(c);return c}
+function applyRemedy(c){
+  var old=S.credits.filter(function(x){return x.claimId===c.id})[0];
+  S.credits=S.credits.filter(function(x){return x.claimId!==c.id});
+  if(finalDecision(c)&&c.auto.remedy==='credit'){S.credits.push({id:old?old.id:nid(),claimId:c.id,customer:c.customer,amount:c.value,redeemed:old?Math.min(old.redeemed,c.value):0,issued:c.date,expires:S.policy.creditDays>0?addDays(c.date,S.policy.creditDays):''})}
+}
+function creditStatus(cr,asOf){var exp=cr.expires&&cr.expires<asOf;var left=r2(cr.amount-cr.redeemed);return {expired:!!exp,left:left,outstanding:exp?0:left,lapsed:exp?left:0}}
+function liability(asOf){var o=0,l=0;S.credits.forEach(function(cr){var s=creditStatus(cr,asOf);o+=s.outstanding;l+=s.lapsed});return {outstanding:r2(o),lapsed:r2(l)}}
+function summary(){
+  var by={cat:{},plant:{},supplier:{}},cost=0,appr=0,den=0;
+  S.claims.forEach(function(c){var ok=finalDecision(c);ok?appr++:den++;if(ok)cost+=c.value;
+    [['cat',c.category],['plant',c.plant||'(unnamed)'],['supplier',c.supplier||'(unknown)']].forEach(function(p){var m=by[p[0]];var e=m[p[1]]||(m[p[1]]={claims:0,approved:0,cost:0});e.claims++;if(ok){e.approved++;e.cost=r2(e.cost+c.value)}})});
+  return {by:by,cost:r2(cost),approved:appr,denied:den,pctOfSales:S.sales>0?r2(cost/S.sales*100):null}}
+function sample(){
+  S.policy=defPolicy();S.claims=[];S.credits=[];S.sales=4000;S.asOf='2026-12-02';S.lastId=0;
+  var rows=[['2026-10-31','Pat','Monstera','Houseplants','Leafy Wholesale','2026-10-01',1,0,0,0,24],['2026-11-01','Sam','Pothos','Houseplants','Leafy Wholesale','2026-10-01',1,0,0,0,12],['2026-06-10','Kim','Petunia flat','Annuals','Sunny Seedlings','2026-06-01',1,1,0,0,12],['2026-06-15','Lou','Marigold flat','Annuals','Sunny Seedlings','2026-06-01',1,0,0,0,12],['2026-10-01','Jo','Coneflower','Perennials','Hill Nursery','2026-09-01',0,0,0,1,15],['2026-12-01','Al','Japanese maple','Trees and shrubs','Hill Nursery','2026-03-01',1,0,0,0,80]];
+  rows.forEach(function(r){addClaim({date:r[0],customer:r[1],plant:r[2],category:r[3],supplier:r[4],purchaseDate:r[5],receipt:r[6],repotted:r[7],clearance:r[8],isReplacement:r[9],value:r[10]})});
+  S.credits.filter(function(c){return c.customer==='Lou'})[0].redeemed=5}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function claimsCsv(){var h=['date','customer','plant','category','supplier','purchase_date','receipt','repotted','clearance','is_replacement','value','auto_result','reasons','final_decision','remedy','notes'];
+  return [h].concat(S.claims.map(function(c){return [c.date,c.customer,c.plant,c.category,c.supplier,c.purchaseDate,c.receipt?'Y':'N',c.repotted?'Y':'N',c.clearance?'Y':'N',c.isReplacement?'Y':'N',c.value,c.auto.eligible?'eligible':'not eligible',c.auto.reasons.join('; '),finalDecision(c)?'approved':'denied',c.auto.remedy,c.notes]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['claims','Claims'],['policy','Policy'],['sign','Counter sign'],['credits','Store credit'],['rep','Reports'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function catOpts(sel){return S.policy.cats.map(function(c){return '<option'+(c.name===sel?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')}
+function vClaims(){
+  var h='<div class="card"><h2>New claim</h2><div class="row"><div><label>Claim date</label><input type="date" id="f_date" value="'+today()+'"></div><div><label>Purchase date</label><input type="date" id="f_pd" value="'+today()+'"></div><div><label>Category</label><select id="f_cat">'+catOpts()+'</select></div></div>'+
+  '<div class="row" style="margin-top:6px"><div><label>Plant</label><input id="f_plant"></div><div><label>Customer</label><input id="f_cust"></div><div><label>Supplier</label><input id="f_sup"></div><div><label>Value ($)</label><input id="f_val" type="number" min="0" step="0.5" value="0"></div></div>'+
+  '<div class="row" style="margin-top:6px"><label class="ck"><input type="checkbox" id="f_rc" checked> Receipt shown</label><label class="ck"><input type="checkbox" id="f_rp"> Repotted</label><label class="ck"><input type="checkbox" id="f_cl"> Clearance</label><label class="ck"><input type="checkbox" id="f_rep"> This is a replacement plant</label></div>'+
+  '<p><button class="b" data-act="addclaim">Check and log claim</button></p></div>';
+  h+='<div class="card wrap"><h2>Claims ('+S.claims.length+')</h2><table><tr><th>Date</th><th>Plant</th><th>Auto check</th><th class="n">Value</th><th>Decision</th><th></th></tr>';
+  S.claims.slice().reverse().forEach(function(c){var ok=finalDecision(c);h+='<tr><td>'+c.date+'<br><span class="mut">day '+c.auto.days+'</span></td><td>'+esc(c.plant)+'<br><span class="mut">'+esc(c.category)+(c.supplier?' &middot; '+esc(c.supplier):'')+(c.customer?' &middot; '+esc(c.customer):'')+'</span></td><td>'+(c.auto.eligible?'<span class="pill ok">eligible</span> '+esc(c.auto.remedy):'<span class="pill bad">not eligible</span><br><span class="mut">'+esc(c.auto.reasons.join('; '))+'</span>')+'</td><td class="n">'+money(c.value)+'</td><td><select data-ov="'+c.id+'"><option value=""'+(!c.override?' selected':'')+'>'+(c.auto.eligible?'Approve (auto)':'Deny (auto)')+'</option><option value="approve"'+(c.override==='approve'?' selected':'')+'>Approve anyway</option><option value="deny"'+(c.override==='deny'?' selected':'')+'>Deny anyway</option></select><span class="pill '+(ok?'ok':'bad')+'">'+(ok?'approved':'denied')+'</span></td><td><button class="b g" data-act="delclaim" data-id="'+c.id+'">x</button></td></tr>'});
+  return h+'</table></div>'}
+function vPolicy(){
+  var P=S.policy,h='<div class="card"><h2>Your guarantee rules</h2><div class="row"><div><label>Shop name</label><input data-p="shop" value="'+esc(P.shop)+'"></div><div><label>Store credit expires after (days, 0 = never)</label><input data-p="creditDays" type="number" min="0" value="'+P.creditDays+'"></div></div>';
+  h+='<div class="wrap"><table><tr><th>Category</th><th>Window (days)</th><th>Remedy</th><th></th></tr>';
+  P.cats.forEach(function(c,i){h+='<tr><td><input data-cn="'+i+'" value="'+esc(c.name)+'"></td><td><input type="number" min="0" data-cd="'+i+'" value="'+c.days+'"></td><td><select data-cr="'+i+'">'+['replace','credit','refund'].map(function(r){return '<option'+(c.remedy===r?' selected':'')+'>'+r+'</option>'}).join('')+'</select></td><td><button class="b g" data-act="delcat" data-id="'+i+'">x</button></td></tr>'});
+  h+='</table></div><p><button class="b g" data-act="addcat">Add category</button></p>';
+  [['clearance','Clearance items are not covered'],['repotted','Repotted plants void the guarantee'],['noReceipt','Receipt required'],['replacementOnce','One replacement only (a replacement plant is not covered again)']].forEach(function(r){h+='<label class="ck"><input type="checkbox" data-rule="'+r[0]+'"'+(P.rules[r[0]]?' checked':'')+'> '+r[1]+'</label>'});
+  h+='<div style="margin-top:8px"><label>Extra line for the sign</label><input data-p="extra" value="'+esc(P.extra)+'"></div><p class="mut">Changing the policy re-checks every logged claim.</p></div>';
+  return h}
+function signHtml(){var P=S.policy;var li=P.cats.map(function(c){return '<li><b>'+esc(c.name)+':</b> '+c.days+' days from purchase. We will '+({replace:'replace the plant',credit:'give you store credit for the value',refund:'refund your payment'}[c.remedy])+'.</li>'}).join('');
+  var ex=[];if(P.rules.noReceipt)ex.push('no receipt');if(P.rules.repotted)ex.push('plants that have been repotted');if(P.rules.clearance)ex.push('clearance plants');if(P.rules.replacementOnce)ex.push('a second claim on a replacement plant');
+  return '<div class="sign"><h3>'+esc(P.shop)+' Plant Guarantee</h3><ul>'+li+'</ul>'+(ex.length?'<p><b>Not covered:</b> '+ex.join(', ')+'.</p>':'')+(P.creditDays>0?'<p>Store credit is valid for '+P.creditDays+' days.</p>':'')+(P.extra?'<p>'+esc(P.extra)+'</p>':'')+'<p style="font-size:12px;color:#6b7280">Our guarantee does not limit rights you may have under consumer law where you live.</p></div>'}
+function vSign(){return '<div class="card noprint"><h2>Counter sign and receipt wording</h2><p class="mut">Print this sign for the counter. Receipt line below.</p><p><button class="b" data-act="print">Print sign</button></p></div>'+signHtml()+'<div class="card" style="margin-top:10px"><h2>Receipt line</h2><p id="receiptline">'+esc(receiptLine())+'</p><p class="mut noprint">This tool writes the wording you choose. It is not legal advice; consumer-law rules differ by region, so have the policy checked locally if you are unsure.</p></div>'}
+function receiptLine(){var P=S.policy;return P.shop+' guarantee: '+P.cats.map(function(c){return c.name+' '+c.days+' days ('+c.remedy+')'}).join(', ')+'. Keep this receipt.'}
+function vCredits(){var asOf=today(),L=liability(asOf);
+  var h='<div class="card"><div class="row"><div><label>As of date</label><input type="date" id="asof" value="'+asOf+'"></div><div><h2 style="margin:0">Outstanding credit: '+money(L.outstanding)+'</h2><span class="mut">Expired and unspent: '+money(L.lapsed)+'</span></div></div></div>';
+  h+='<div class="card wrap"><h2>Store credits</h2><table><tr><th>Issued</th><th>Customer</th><th class="n">Amount</th><th class="n">Used</th><th>Expires</th><th>Status</th><th>Use</th></tr>';
+  S.credits.forEach(function(cr){var s=creditStatus(cr,asOf);h+='<tr><td>'+cr.issued+'</td><td>'+esc(cr.customer)+'</td><td class="n">'+money(cr.amount)+'</td><td class="n">'+money(cr.redeemed)+'</td><td>'+(cr.expires||'never')+'</td><td>'+(s.expired?'<span class="pill">expired</span>':s.left<=0?'<span class="pill ok">used</span>':'<span class="pill warn">'+money(s.left)+' left</span>')+'</td><td>'+(!s.expired&&s.left>0?'<input style="width:70px" type="number" min="0" step="0.5" id="use'+cr.id+'"> <button class="b g" data-act="use" data-id="'+cr.id+'">Use</button>':'')+'</td></tr>'});
+  return h+'</table></div>'}
+function repTable(title,m){var h='<div class="card wrap"><h2>'+title+'</h2><table><tr><th>Name</th><th class="n">Claims</th><th class="n">Approved</th><th class="n">Cost</th></tr>';var ks=Object.keys(m).sort(function(a,b){return m[b].claims-m[a].claims||m[b].cost-m[a].cost});ks.forEach(function(k){h+='<tr><td>'+esc(k)+'</td><td class="n">'+m[k].claims+'</td><td class="n">'+m[k].approved+'</td><td class="n">'+money(m[k].cost)+'</td></tr>'});return h+(ks.length?'':'<tr><td colspan=4 class="mut">No claims yet</td></tr>')+'</table></div>'}
+function vRep(){var s=summary();
+  return '<div class="card"><div class="row"><div><label>Sales for the same period ($) - you enter this</label><input id="sales" type="number" min="0" step="1" value="'+(S.sales||'')+'"></div><div><b>Guarantee cost: '+money(s.cost)+'</b><br>'+(s.pctOfSales==null?'<span class="mut">Enter sales to see % of sales</span>':'<b>'+s.pctOfSales+'% of sales</b>')+'<br><span class="mut">'+s.approved+' approved, '+s.denied+' denied</span></div></div></div>'+repTable('By category',s.by.cat)+repTable('By plant (most claims first)',s.by.plant)+repTable('By supplier',s.by.supplier)}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored in this browser only. Back up regularly.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Claims CSV</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">Wording and rules are yours. This tool gives no legal advice; consumer-protection law on guarantees and store credit differs by country and state.</p></div>'}
+function recheck(){S.claims.forEach(function(c){c.auto=evaluate(S.policy,c);applyRemedy(c)})}
+function render(){nav();document.getElementById('main').innerHTML={claims:vClaims,policy:vPolicy,sign:vSign,credits:vCredits,rep:vRep,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}function chk(i){var e=document.getElementById(i);return e&&e.checked}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='addclaim'){if(!val('f_date')||!val('f_pd')){toast('Enter both dates');return}addClaim({date:val('f_date'),purchaseDate:val('f_pd'),category:val('f_cat'),plant:val('f_plant'),customer:val('f_cust'),supplier:val('f_sup'),value:val('f_val'),receipt:chk('f_rc'),repotted:chk('f_rp'),clearance:chk('f_cl'),isReplacement:chk('f_rep')});toast('Claim logged')}
+  else if(a==='delclaim'){S.claims=S.claims.filter(function(c){return c.id!==id});S.credits=S.credits.filter(function(c){return c.claimId!==id})}
+  else if(a==='addcat'){S.policy.cats.push({name:'New category',days:30,remedy:'replace'});recheck()}
+  else if(a==='delcat'){S.policy.cats.splice(id,1)}
+  else if(a==='print'){window.print();return}
+  else if(a==='use'){var c=S.credits.filter(function(x){return x.id===id})[0],v=+val('use'+id);if(c&&v>0){c.redeemed=r2(Math.min(c.amount,c.redeemed+v))}}
+  else if(a==='sample'){if(!S.claims.length||confirm('Replace your claims with sample data?'))sample()}
+  else if(a==='expjson'){download('plant-guarantee-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='expcsv'){download('claims.csv',claimsCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?')){S={policy:defPolicy(),claims:[],credits:[],sales:0,asOf:null,lastId:0}}}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target,P=S.policy;
+  if(t.getAttribute('data-ov')!==null){var c=S.claims.filter(function(x){return x.id===+t.getAttribute('data-ov')})[0];c.override=t.value;applyRemedy(c)}
+  else if(t.getAttribute('data-p')){var k=t.getAttribute('data-p');P[k]=k==='creditDays'?Math.max(0,+t.value||0):t.value;recheck()}
+  else if(t.getAttribute('data-cn')!==null){var old=P.cats[+t.getAttribute('data-cn')].name;P.cats[+t.getAttribute('data-cn')].name=t.value;S.claims.forEach(function(c){if(c.category===old)c.category=t.value});recheck()}
+  else if(t.getAttribute('data-cd')!==null){P.cats[+t.getAttribute('data-cd')].days=Math.max(0,+t.value||0);recheck()}
+  else if(t.getAttribute('data-cr')!==null){P.cats[+t.getAttribute('data-cr')].remedy=t.value;recheck()}
+  else if(t.getAttribute('data-rule')){P.rules[t.getAttribute('data-rule')]=t.checked;recheck()}
+  else if(t.id==='asof'){S.asOf=t.value||null}
+  else if(t.id==='sales'){S.sales=+t.value||0}
+  else if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.policy)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0]);return}
+  else return;
+  save();render()});
+window.PlantApp={S:function(){return S},reset:function(){S={policy:defPolicy(),claims:[],credits:[],sales:0,asOf:null,lastId:0}},evaluate:evaluate,addClaim:addClaim,finalDecision:finalDecision,liability:liability,summary:summary,sample:sample,signHtml:signHtml,claimsCsv:claimsCsv,daysBetween:daysBetween,recheck:recheck,applyRemedy:applyRemedy,render:render};
+load();render();
+</script></body></html>

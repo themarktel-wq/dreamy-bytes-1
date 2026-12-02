@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RideNet - Delivery Shift Profit Tracker</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#ea580c;--acc2:#ffedd5}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:22px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+#shTbl td:nth-child(2){min-width:90px}
+</style></head><body>
+<header class="top"><h1>RideNet</h1><p>What a delivery shift really pays after fuel, vehicle cost and app fees: profit per hour, per distance and per delivery, by app, weekday and week. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="shifts" class="on">Shifts</button><button data-t="sum">Summary</button><button data-t="set">Settings</button><button data-t="help">How it works</button></div>
+
+<section id="t-shifts">
+ <div class="card"><div class="kpi" id="kpi"></div><p class="note" id="sampleNote"></p></div>
+ <div class="card"><h2 id="formTitle">Add a shift</h2><div id="shForm"></div><div class="row"><button class="btn" id="saveShift">Add shift</button><button class="btn sec hidden" id="cancelEdit">Cancel edit</button><span class="mut" id="f_msg"></span></div><div class="mut" id="f_prev"></div></div>
+ <div class="card"><h2>Shifts</h2><div class="tw"><table id="shTbl"></table></div><div class="row"><button class="btn sec" id="expcsv">Export CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div>
+</section>
+
+<section id="t-sum" class="hidden">
+ <div class="card"><h2>All shifts</h2><div class="kpi" id="kpi2"></div><p id="beTxt" style="margin-top:8px"></p></div>
+ <div class="card"><h2>By app / client</h2><div class="tw"><table id="byPlat"></table></div></div>
+ <div class="card"><h2>By weekday</h2><div class="tw"><table id="byDay"></table></div></div>
+ <div class="card"><h2>By week (starting Monday)</h2><div class="tw"><table id="byWeek"></table></div></div>
+ <div class="card"><h2>Five lowest-paying shifts (net per hour)</h2><div class="tw"><table id="worst"></table></div></div>
+</section>
+
+<section id="t-set" class="hidden"><div class="card"><h2>Your numbers</h2><div class="grid"><div><label>Currency symbol</label><input id="s_cur"></div><div><label>Distance unit</label><select id="s_unit"><option value="km">Kilometres (fuel per litre, km per litre)</option><option value="mi">Miles (fuel per gallon, miles per gallon)</option></select></div><div><label id="l_fuel">Fuel price per litre</label><input type="number" min="0" step="0.01" id="s_fuel"></div><div><label id="l_eco">Fuel economy (km per litre)</label><input type="number" min="0" step="0.1" id="s_eco"></div><div><label id="l_extra">Other vehicle cost per km (wear, tyres, insurance share)</label><input type="number" min="0" step="0.001" id="s_extra"></div></div>
+ <label style="margin-top:8px">Reference rate box (optional: for example a published mileage rate you want to compare against; check it at the official source)</label><div class="grid"><div><input type="number" min="0" step="0.001" id="s_ref"></div></div>
+ <div class="note">The reference rate is only shown next to your own cost per distance unit. This tool gives no tax advice: what you may deduct depends on where you live and how you are registered.</div>
+ <div class="row"><button class="btn sec" id="clearSample">Remove sample data</button></div></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How RideNet works</h2>
+<p><b>Add a shift:</b> date, app or client, start and end time (an end earlier than the start means the shift ran past midnight), gross pay including tips, fees the app took, distance ridden and number of deliveries.</p>
+<p><b>Calculations:</b> hours = end - start. Fuel cost = distance / fuel economy x fuel price. Vehicle cost = distance x your other cost per distance unit. <b>Net = gross - fees - fuel cost - vehicle cost.</b> Net per hour = net / hours. Net per distance = net / distance. Net per delivery = net / deliveries. Totals use sums, not averages of averages.</p>
+<p><b>Break-even fuel price:</b> the fuel price at which the net of your recorded shifts would be exactly zero, keeping everything else the same.</p>
+<p><b>Settings:</b> the starting values are examples only. Enter your own fuel price, economy and extra cost per distance unit. Leave the extra cost at 0 if you do not want to count wear.</p>
+<p><b>Honest notes.</b> Time spent waiting between shifts, taxes and your own income needs are not counted. Sample shifts are fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function hoursBetween(a,b){var m=function(s){var p=String(s||'').split(':');if(p.length<2||p[0]===''||p[1]==='')return null;return +p[0]*60+ +p[1];},x=m(a),y=m(b);if(x===null||y===null||isNaN(x)||isNaN(y))return 0;var d=y-x;if(d<0)d+=1440;return d/60;}
+function fuelCost(dist,S){var e=num(S.eco);return e>0?num(dist)/e*num(S.fuel):0;}
+function calc(S,s){var hours=hoursBetween(s.start,s.end),dist=num(s.dist),gross=num(s.gross),fees=num(s.fees),del=num(s.del),fuel=fuelCost(dist,S),veh=dist*num(S.extra),net=gross-fees-fuel-veh;return {hours:hours,dist:dist,gross:gross,fees:fees,del:del,fuel:fuel,veh:veh,net:net,perHour:hours>0?net/hours:null,perDist:dist>0?net/dist:null,perDel:del>0?net/del:null};}
+function total(S,list){var t={n:list.length,hours:0,dist:0,gross:0,fees:0,del:0,fuel:0,veh:0,net:0};list.forEach(function(s){var c=calc(S,s);['hours','dist','gross','fees','del','fuel','veh','net'].forEach(function(k){t[k]+=c[k];});});t.perHour=t.hours>0?t.net/t.hours:null;t.perDist=t.dist>0?t.net/t.dist:null;t.perDel=t.del>0?t.net/t.del:null;return t;}
+function weekday(d){return new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))).getUTCDay();}
+function weekStart(d){var x=new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)));x.setUTCDate(x.getUTCDate()-((x.getUTCDay()+6)%7));return x.toISOString().slice(0,10);}
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function groupBy(S,list,keyFn,order){var m={};list.forEach(function(s){var k=keyFn(s);(m[k]=m[k]||[]).push(s);});var keys=Object.keys(m);keys.sort(order||function(a,b){return a<b?-1:(a>b?1:0);});return keys.map(function(k){var t=total(S,m[k]);t.key=k;return t;});}
+function worst(S,list,n){return list.map(function(s){return {s:s,c:calc(S,s)};}).filter(function(x){return x.c.perHour!==null;}).sort(function(a,b){return a.c.perHour-b.c.perHour;}).slice(0,n||5);}
+function breakEvenFuel(S,list){var t=total(S,list),e=num(S.eco);if(!(t.dist>0)||!(e>0))return null;return (t.gross-t.fees-t.veh)/(t.dist/e);}
+function shiftsCSV(S,list){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['date','platform','start','end','hours','gross','fees','distance','deliveries','fuel_cost','vehicle_cost','net','net_per_hour','net_per_distance','net_per_delivery','notes']];list.slice().sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);}).forEach(function(s){var c=calc(S,s);rows.push([s.date,s.platform,s.start,s.end,r2(c.hours),c.gross,c.fees,c.dist,c.del,r2(c.fuel),r2(c.veh),r2(c.net),c.perHour===null?'':r2(c.perHour),c.perDist===null?'':Math.round(c.perDist*1000)/1000,c.perDel===null?'':r2(c.perDel),s.notes]);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='ridenet.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();function addDays(s,n){var d=new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)+n));return d.toISOString().slice(0,10);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function sample(){var A='App Alpha (sample)',B='App Beta (sample)',C='Direct client (sample)';var X=function(off,p,st,en,g,f,km,dl){return {id:uid(),sample:1,date:addDays(TODAY,off),platform:p,start:st,end:en,gross:g,fees:f,dist:km,del:dl,notes:''};};
+ return {S:{cur:'$',unit:'km',fuel:3.5,eco:15,extra:0.1,ref:''},shifts:[X(-13,A,'18:00','22:00',52,6,60,9),X(-12,A,'11:30','14:30',38,4,35,7),X(-11,B,'17:00','23:00',70,14,85,12),X(-10,C,'12:00','15:00',30,0,22,5),X(-9,B,'18:00','21:30',41,8,48,8),X(-8,A,'17:30','22:30',66,8,70,11),X(-6,C,'11:00','14:00',33,0,25,6),X(-5,B,'19:00','01:00',80,16,110,14),X(-4,A,'18:00','21:00',27,3,40,5),X(-3,C,'17:00','21:00',48,0,40,8),X(-2,B,'12:00','14:00',15,3,30,3),X(-1,A,'17:00','23:00',78,9,95,13)]};}
+var D=ld()||sample();if(!D.S)D.S={cur:'$',unit:'km',fuel:'',eco:'',extra:'',ref:''};if(!D.shifts)D.shifts=[];
+function blank(){return {id:uid(),date:TODAY,platform:'',start:'',end:'',gross:'',fees:'',dist:'',del:'',notes:''};}
+var DRAFT=blank(),EDIT=null;
+function money(v){if(v===null||v===undefined)return '-';var s=(D.S.cur||'');return (v<0?'-':'')+s+Math.abs(r2(v)).toFixed(2);}
+function dst(v){return v===null||v===undefined?'-':s3(v);}function s3(v){return (Math.round(v*1000)/1000).toString();}
+function moneyD(v){if(v===null||v===undefined)return '-';return (v<0?'-':'')+(D.S.cur||'')+Math.abs(Math.round(v*1000)/1000).toFixed(3);}
+function ud(){return D.S.unit==='mi'?'mi':'km';}
+function hrs(v){return (Math.round(v*100)/100).toString();}
+function formHTML(t){var a='data-k="';return '<div class="grid"><div><label>Date</label><input type="date" '+a+'date" value="'+esc(t.date)+'"></div><div><label>App / client</label><input '+a+'platform" value="'+esc(t.platform)+'" list="platList"></div><div><label>Start</label><input type="time" '+a+'start" value="'+esc(t.start)+'"></div><div><label>End</label><input type="time" '+a+'end" value="'+esc(t.end)+'"></div><div><label>Gross pay incl. tips</label><input type="number" min="0" step="0.01" '+a+'gross" value="'+esc(t.gross)+'"></div><div><label>Fees taken by the app</label><input type="number" min="0" step="0.01" '+a+'fees" value="'+esc(t.fees)+'"></div><div><label id="l_dist">Distance ('+ud()+')</label><input type="number" min="0" step="0.1" '+a+'dist" value="'+esc(t.dist)+'"></div><div><label>Deliveries</label><input type="number" min="0" step="1" '+a+'del" value="'+esc(t.del)+'"></div></div><label style="margin-top:6px">Notes (optional)</label><input '+a+'notes" value="'+esc(t.notes)+'"><datalist id="platList">'+plats().map(function(p){return '<option value="'+esc(p)+'">';}).join('')+'</datalist>';}
+function plats(){var m={};D.shifts.forEach(function(s){if(s.platform)m[s.platform]=1;});return Object.keys(m).sort();}
+function renderForm(){$('shForm').innerHTML=formHTML(DRAFT);$('formTitle').textContent=EDIT?'Edit shift':'Add a shift';$('saveShift').textContent=EDIT?'Save changes':'Add shift';$('cancelEdit').classList.toggle('hidden',!EDIT);updPrev();}
+function updPrev(){var c=calc(D.S,DRAFT);$('f_prev').textContent=(DRAFT.gross!==''||DRAFT.dist!=='')?'Preview: '+hrs(c.hours)+' h, fuel '+money(c.fuel)+', vehicle '+money(c.veh)+', net '+money(c.net)+(c.perHour!==null?', '+money(c.perHour)+' per hour':''):'';}
+function kpiHTML(t){return '<div><span class="mut">Shifts</span><b>'+t.n+'</b></div><div><span class="mut">Hours</span><b>'+hrs(t.hours)+'</b></div><div><span class="mut">Gross</span><b>'+money(t.gross)+'</b></div><div><span class="mut">Net after costs</span><b>'+money(t.net)+'</b></div><div><span class="mut">Net per hour</span><b>'+money(t.perHour)+'</b></div><div><span class="mut">Net per '+ud()+'</span><b>'+moneyD(t.perDist)+'</b></div><div><span class="mut">Net per delivery</span><b>'+money(t.perDel)+'</b></div>';}
+function renderShifts(){var t=total(D.S,D.shifts);$('kpi').innerHTML=kpiHTML(t);$('sampleNote').textContent=D.shifts.some(function(s){return s.sample;})?'Fictional sample shifts and example settings are loaded so you can see how it works. Replace the numbers on the Settings tab and remove the sample shifts there.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ var list=D.shifts.slice().sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:(a.start<b.start?1:-1));});
+ $('shTbl').innerHTML='<tr><th>Date</th><th>App / client</th><th class="num">Hours</th><th class="num">Gross</th><th class="num">Fees</th><th class="num">Fuel</th><th class="num">Vehicle</th><th class="num">Net</th><th class="num">Net / hour</th><th class="num">Net / '+ud()+'</th><th></th></tr>'+(list.length?list.map(function(s){var c=calc(D.S,s);return '<tr><td>'+esc(s.date)+'</td><td>'+esc(s.platform)+'</td><td class="num">'+hrs(c.hours)+'</td><td class="num">'+money(c.gross)+'</td><td class="num">'+money(c.fees)+'</td><td class="num">'+money(c.fuel)+'</td><td class="num">'+money(c.veh)+'</td><td class="num"><b>'+money(c.net)+'</b></td><td class="num" style="color:'+(c.perHour!==null&&c.perHour<0?'var(--bad)':'inherit')+'">'+money(c.perHour)+'</td><td class="num">'+moneyD(c.perDist)+'</td><td><button class="btn sec" data-ed="'+s.id+'">Edit</button> <button class="btn del" data-del="'+s.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="11" class="mut">No shifts yet.</td></tr>');}
+function groupTbl(id,rows,label){$(id).innerHTML='<tr><th>'+label+'</th><th class="num">Shifts</th><th class="num">Hours</th><th class="num">Gross</th><th class="num">Net</th><th class="num">Net / hour</th><th class="num">Net / '+ud()+'</th><th class="num">Net / delivery</th></tr>'+(rows.length?rows.map(function(t){return '<tr><td>'+esc(t.label)+'</td><td class="num">'+t.n+'</td><td class="num">'+hrs(t.hours)+'</td><td class="num">'+money(t.gross)+'</td><td class="num">'+money(t.net)+'</td><td class="num"><b>'+money(t.perHour)+'</b></td><td class="num">'+moneyD(t.perDist)+'</td><td class="num">'+money(t.perDel)+'</td></tr>';}).join(''):'<tr><td colspan="8" class="mut">No shifts yet.</td></tr>');}
+function renderSum(){var t=total(D.S,D.shifts);$('kpi2').innerHTML=kpiHTML(t);
+ var be=breakEvenFuel(D.S,D.shifts),per=D.S.unit==='mi'?'gallon':'litre';$('beTxt').innerHTML=be===null?'<span class="mut">Break-even fuel price needs distance and a fuel economy in Settings.</span>':'<b>Break-even fuel price:</b> with everything else unchanged, your recorded shifts would net zero at a fuel price of <b>'+money(be)+' per '+per+'</b> (current setting: '+money(num(D.S.fuel))+').'+(num(D.S.ref)>0&&t.dist>0?' <span class="mut">Your all-in cost per '+ud()+' (fuel + other) is '+moneyD((t.fuel+t.veh)/t.dist)+'; your reference rate is '+moneyD(num(D.S.ref))+'.</span>':'');
+ var p=groupBy(D.S,D.shifts,function(s){return s.platform||'(none)';});p.forEach(function(x){x.label=x.key;});groupTbl('byPlat',p,'App / client');
+ var d=groupBy(D.S,D.shifts,function(s){return String((weekday(s.date)+6)%7);},function(a,b){return a-b;});d.forEach(function(x){x.label=DAYS[(+x.key+1)%7];});groupTbl('byDay',d,'Weekday');
+ var w=groupBy(D.S,D.shifts,function(s){return weekStart(s.date);});w.forEach(function(x){x.label=x.key;});groupTbl('byWeek',w,'Week starting');
+ var W=worst(D.S,D.shifts,5);$('worst').innerHTML='<tr><th>Date</th><th>App / client</th><th class="num">Hours</th><th class="num">Net</th><th class="num">Net / hour</th></tr>'+(W.length?W.map(function(x){return '<tr><td>'+esc(x.s.date)+'</td><td>'+esc(x.s.platform)+'</td><td class="num">'+hrs(x.c.hours)+'</td><td class="num">'+money(x.c.net)+'</td><td class="num"><b>'+money(x.c.perHour)+'</b></td></tr>';}).join(''):'<tr><td colspan="5" class="mut">No shifts with hours yet.</td></tr>');}
+function renderSet(){var u=D.S.unit==='mi';$('l_fuel').textContent='Fuel price per '+(u?'gallon':'litre');$('l_eco').textContent='Fuel economy ('+(u?'miles per gallon':'km per litre')+')';$('l_extra').textContent='Other vehicle cost per '+ud()+' (wear, tyres, insurance share)';
+ ['cur','unit','fuel','eco','extra','ref'].forEach(function(k){var e=$('s_'+k);if(document.activeElement!==e)e.value=D.S[k]==null?'':D.S[k];});}
+function renderAll(){renderShifts();renderSum();renderSet();}
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset.k){DRAFT[t.dataset.k]=t.value;updPrev();return;}
+ if(t.id&&t.id.indexOf('s_')===0){var k=t.id.slice(2);D.S[k]=(k==='cur'||k==='unit')?t.value:(t.value===''?'':num(t.value));sv();renderAll();renderForm0();}});
+function renderForm0(){var l=$('l_dist');if(l)l.textContent='Distance ('+ud()+')';updPrev();}
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['shifts','sum','set','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.ed){var s=D.shifts.filter(function(x){return x.id===d.ed;})[0];EDIT=s.id;DRAFT=JSON.parse(JSON.stringify(s));renderForm();$('shForm').scrollIntoView();return;}
+ if(d.del){if(confirm('Delete this shift?')){D.shifts=D.shifts.filter(function(x){return x.id!==d.del;});if(EDIT===d.del){EDIT=null;DRAFT=blank();renderForm();}sv();renderAll();}return;}
+ if(t.id==='cancelEdit'){EDIT=null;DRAFT=blank();renderForm();return;}
+ if(t.id==='saveShift'){if(!DRAFT.date){$('f_msg').textContent='Choose a date.';return;}if(DRAFT.gross===''&&DRAFT.dist===''){$('f_msg').textContent='Enter at least the gross pay or the distance.';return;}if(EDIT){D.shifts=D.shifts.map(function(x){return x.id===EDIT?DRAFT:x;});}else{DRAFT.id=uid();D.shifts.push(DRAFT);}EDIT=null;DRAFT=blank();$('f_msg').textContent='Saved.';sv();renderForm();renderAll();return;}
+ if(t.id==='clearSample'){D.shifts=D.shifts.filter(function(x){return !x.sample;});sv();renderAll();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?shiftsCSV(D.S,D.shifts):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'ridenet-shifts.csv':'ridenet-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.shifts&&x.S){D=x;sv();renderForm();renderAll();}else alert('This file is not a RideNet backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderForm();renderAll();
+</script></body></html>

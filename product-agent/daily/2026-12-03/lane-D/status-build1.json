@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261203-D01",
+  "name": "Egg Route and Prepay Ledger",
+  "slug": "egg-route-prepay-ledger",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261203-D02",
+  "name": "True Cost per Dozen and Egg Price Calculator",
+  "slug": "true-cost-per-dozen-egg-price-calculator",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261203-D06",
+  "name": "Plant Guarantee Policy and Claims Log",
+  "slug": "plant-guarantee-policy-claims-log",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261203-D11",
+  "name": "Apiary Inspection and Varroa Log",
+  "slug": "apiary-inspection-varroa-log",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261203-D12",
+  "name": "Honey Jar True Cost and Price Calculator",
+  "slug": "honey-jar-true-cost-price-calculator",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ }
+]
