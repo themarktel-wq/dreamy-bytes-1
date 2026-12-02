@@ -116,7 +116,7 @@ class Book:
     def check(self, sheet, cell, expected, tol=0.01, note=''): self.checks.append((sheet, cell, expected, tol, note))
     def save(self, outdir='out'):
         for ws in self.wb.worksheets:
-            ws.page_setup.orientation = 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
+            ws.page_setup.orientation = 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 1 if getattr(ws, 'fit_one', False) else 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
         self.wb.active = 1 if len(self.wb.worksheets) > 1 else 0
         p = '%s/%s.xlsx' % (outdir, self.id); self.wb.save(p); return p
 def d(y, m, dd): return dt.date(y, m, dd)
