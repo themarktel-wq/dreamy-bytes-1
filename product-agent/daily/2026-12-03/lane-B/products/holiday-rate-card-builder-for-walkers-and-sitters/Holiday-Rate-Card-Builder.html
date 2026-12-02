@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Holiday Rate Card Builder for Walkers and Sitters</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+#card{border:2px solid var(--a);border-radius:10px;padding:18px;background:#fff}#card h3{margin:0 0 4px;color:var(--a)}#card table td,#card table th{white-space:normal}</style></head><body>
+<header><h1>Holiday Rate Card Builder</h1><p>A client-ready holiday rate card and a booking calculator that shows the surcharge as its own line.</p></header>
+<main>
+<section class="card"><h2>1. Your business and base prices</h2><div class="grid" id="base"></div></section>
+<section class="card"><h2>2. Holiday rules</h2><p class="note">Surcharge amounts below are examples (flat $5 to $7 per visit or 25 to 50 percent is common). Set your own. Dates are for 2026 to 2027: check and edit them. Industry survey (vendor, not independent): 57 percent of surveyed sitters charge a holiday fee.</p>
+<div class="tw"><table id="ht"><thead><tr><th>Holiday</th><th>Date</th><th>Type</th><th>Amount</th><th>Book by</th><th>Cancellation note</th><th>Expected visits</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button id="addh">Add custom date</button><button class="sec" id="reset">Reset presets</button><button class="sec" id="exp">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"></div></section>
+<section class="card"><h2>3. Client rate card</h2><div id="card"></div><div class="row noprint" style="margin-top:8px"><button id="print">Print / Save as PDF</button><button class="sec" id="copy">Copy as text</button><span class="note" id="copied"></span></div><textarea id="txt" class="hide" style="width:100%;height:160px"></textarea></section>
+<section class="card"><h2>4. Booking calculator</h2><div class="row"><div><label>Service</label><select id="bsvc"></select></div><div><label>Date</label><input type="date" id="bdate"></div><div><label>Visits that day</label><input type="number" id="bq" value="1" min="1" style="width:70px"></div><button id="badd" style="align-self:flex-end">Add to booking</button><button class="sec" id="bclear" style="align-self:flex-end">Clear</button></div>
+<div class="tw"><table id="bt"><thead><tr><th>Line</th><th>Date</th><th>Qty</th><th>Base</th><th>Holiday surcharge</th><th>Total</th></tr></thead><tbody></tbody></table></div><div class="kpi" style="margin-top:8px"><div>Base total<b id="bbase">$0.00</b></div><div>Surcharges<b id="bsur">$0.00</b></div><div>Booking total<b id="btot">$0.00</b></div></div></section>
+<section class="card"><h2>5. Revenue impact</h2><p class="note">Uses the expected visits you entered for each holiday and the 30 min walk price as the base for percent surcharges.</p><div class="kpi" id="imp2"></div></section>
+</main>
+<script>
+const KEY='holidayrate.v1';
+const SAMPLE=()=>({biz:'Happy Tails Dog Walking',prices:{'30 min walk':25,'60 min walk':40,'Drop-in visit':22,'Overnight stay':95},
+hol:[
+{n:'New Year\'s Eve',d:'2026-12-31',t:'flat',a:5,by:'2026-12-10',c:'Cancel 48h ahead or the surcharge still applies.',v:10},
+{n:'New Year\'s Day',d:'2027-01-01',t:'flat',a:7,by:'2026-12-10',c:'Cancel 48h ahead or the surcharge still applies.',v:10},
+{n:'Easter Sunday',d:'2027-03-28',t:'flat',a:5,by:'2027-03-10',c:'Cancel 48h ahead.',v:6},
+{n:'Memorial Day',d:'2027-05-31',t:'flat',a:5,by:'2027-05-10',c:'Cancel 48h ahead.',v:6},
+{n:'Independence Day',d:'2027-07-04',t:'percent',a:25,by:'2027-06-10',c:'Cancel 72h ahead.',v:8},
+{n:'Labor Day',d:'2027-09-06',t:'flat',a:5,by:'2027-08-15',c:'Cancel 48h ahead.',v:6},
+{n:'Thanksgiving',d:'2027-11-25',t:'percent',a:50,by:'2027-11-01',c:'Cancel 72h ahead.',v:12},
+{n:'Christmas Eve',d:'2027-12-24',t:'percent',a:50,by:'2027-11-15',c:'Cancel 72h ahead.',v:12},
+{n:'Christmas Day',d:'2027-12-25',t:'percent',a:50,by:'2027-11-15',c:'Cancel 72h ahead.',v:12}]});
+let D=load(),B=[];
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.prices&&j.hol)return j}catch(e){}return SAMPLE()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+const num=v=>{v=parseFloat(v);return isFinite(v)?v:0},m=x=>'$'+num(x).toFixed(2),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function surcharge(price,h){return h.t==='percent'?price*num(h.a)/100:num(h.a)}
+function holFor(date){return D.hol.find(h=>h.d&&h.d===date)}
+function bookingLine(svc,date,q){const base=num(D.prices[svc])*q;const h=holFor(date);const s=h?surcharge(num(D.prices[svc]),h)*q:0;return {svc,date,q,base,s,h:h&&h.n,total:base+s}}
+window.bookingLine=bookingLine;
+function drawBase(){const g=document.getElementById('base');g.innerHTML='<div><label>Business name</label><input id="biz" style="width:100%"></div>';
+ const bz=g.querySelector('#biz');bz.value=D.biz;bz.oninput=()=>{D.biz=bz.value;upd()};
+ for(const k of Object.keys(D.prices)){const d=document.createElement('div');d.innerHTML='<label>'+k+' ($)</label>';const i=document.createElement('input');i.type='number';i.step='any';i.value=D.prices[k];i.setAttribute('data-svc',k);i.oninput=()=>{D.prices[k]=num(i.value);upd()};d.appendChild(i);g.appendChild(d)}
+ const sel=document.getElementById('bsvc');sel.innerHTML=Object.keys(D.prices).map(k=>'<option>'+k+'</option>').join('')}
+function drawHol(){const tb=document.querySelector('#ht tbody');tb.innerHTML='';D.hol.forEach((h,i)=>{const tr=document.createElement('tr');
+ const mk=(k,type,w)=>{const td=document.createElement('td');const inp=document.createElement('input');inp.type=type||'text';inp.value=h[k];if(w)inp.style.width=w;inp.setAttribute('data-h',i);inp.setAttribute('data-k',k);inp.oninput=()=>{h[k]=(type==='number')?num(inp.value):inp.value;upd()};td.appendChild(inp);return td};
+ tr.appendChild(mk('n','text','130px'));tr.appendChild(mk('d','date'));
+ const td=document.createElement('td');const s=document.createElement('select');s.innerHTML='<option value="flat">flat per visit</option><option value="percent">percent</option>';s.value=h.t;s.onchange=()=>{h.t=s.value;upd()};td.appendChild(s);tr.appendChild(td);
+ tr.appendChild(mk('a','number','80px'));tr.appendChild(mk('by','date'));tr.appendChild(mk('c','text','220px'));tr.appendChild(mk('v','number','70px'));
+ const t2=document.createElement('td');const b=document.createElement('button');b.className='del';b.textContent='Remove';b.onclick=()=>{D.hol.splice(i,1);drawHol();upd()};t2.appendChild(b);tr.appendChild(t2);tb.appendChild(tr)})}
+function cardText(){const L=[D.biz+' - Holiday Rates','','Base rates: '+Object.entries(D.prices).map(([k,v])=>k+' '+m(v)).join(', '),'','Holiday surcharge (shown as its own line on your invoice):'];
+ D.hol.forEach(h=>L.push('- '+h.n+(h.d?' ('+h.d+')':'')+': '+(h.t==='percent'?num(h.a)+'% of the visit price':m(h.a)+' per visit')+(h.by?'. Book by '+h.by:'')+(h.c?'. '+h.c:'')));
+ L.push('','Thank you for booking early. It helps us keep every dog on a good schedule.');return L.join('\n')}
+function drawCard(){const c=document.getElementById('card');c.innerHTML='<h3>'+esc(D.biz)+' - Holiday Rates</h3><p>Base rates: '+Object.entries(D.prices).map(([k,v])=>esc(k)+' <b>'+m(v)+'</b>').join(' &middot; ')+'</p><div class="tw"><table><thead><tr><th>Holiday</th><th>Date</th><th>Surcharge</th><th>Book by</th><th>Note</th></tr></thead><tbody>'+D.hol.map(h=>'<tr><td>'+esc(h.n)+'</td><td>'+esc(h.d)+'</td><td>'+(h.t==='percent'?num(h.a)+'% per visit':m(h.a)+' per visit')+'</td><td>'+esc(h.by)+'</td><td>'+esc(h.c)+'</td></tr>').join('')+'</tbody></table></div><p class="note">The holiday surcharge appears as its own line on your invoice. Thank you for booking early.</p>';
+ document.getElementById('txt').value=cardText()}
+function drawBooking(){const tb=document.querySelector('#bt tbody');tb.innerHTML='';let b=0,s=0;B.forEach(l=>{b+=l.base;s+=l.s;const tr=document.createElement('tr');tr.innerHTML='<td>'+esc(l.svc)+'</td><td>'+esc(l.date)+(l.h?' <span class="tag t-warn">'+esc(l.h)+'</span>':'')+'</td><td>'+l.q+'</td><td>'+m(l.base)+'</td><td>'+m(l.s)+'</td><td>'+m(l.total)+'</td>';tb.appendChild(tr)});
+ document.getElementById('bbase').textContent=m(b);document.getElementById('bsur').textContent=m(s);document.getElementById('btot').textContent=m(b+s)}
+function drawImpact(){const p=num(D.prices['30 min walk']);let extra=0,vis=0;D.hol.forEach(h=>{extra+=surcharge(p,h)*num(h.v);vis+=num(h.v)});
+ document.getElementById('imp2').innerHTML='<div>Holiday visits expected<b>'+vis+'</b></div><div>Extra income with surcharges<b id="extra">'+m(extra)+'</b></div><div>Extra income without (normal rates)<b>$0.00</b></div>'}
+function upd(){save();drawCard();drawImpact()}
+document.getElementById('badd').onclick=()=>{const d=document.getElementById('bdate').value;if(!d){alert('Pick a date.');return}B.push(bookingLine(document.getElementById('bsvc').value,d,Math.max(1,parseInt(document.getElementById('bq').value)||1)));drawBooking()};
+document.getElementById('bclear').onclick=()=>{B=[];drawBooking()};
+document.getElementById('addh').onclick=()=>{D.hol.push({n:'Custom date',d:'',t:'flat',a:5,by:'',c:'',v:0});drawHol();upd()};
+document.getElementById('reset').onclick=()=>{D=SAMPLE();drawBase();drawHol();upd()};
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('copy').onclick=()=>{const t=cardText();const done=()=>document.getElementById('copied').textContent='Copied.';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{const x=document.getElementById('txt');x.classList.remove('hide');x.select();document.getElementById('copied').textContent='Select the text and copy it.'});else{const x=document.getElementById('txt');x.classList.remove('hide');x.select();document.getElementById('copied').textContent='Select the text and copy it.'}};
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='holiday-rates.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.prices||!Array.isArray(j.hol))throw 0;D=j;drawBase();drawHol();upd()}catch(x){alert('That file is not a rate card export.')}};r.readAsText(f)};
+drawBase();drawHol();upd();drawBooking();
+</script></body></html>

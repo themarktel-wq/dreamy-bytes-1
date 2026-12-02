@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apiary Inspection and Varroa Log</title>
+<style>
+:root{--a:#a16207;--bg:#fffdf6;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}h3{font-size:14px;margin:10px 0 4px;color:var(--mut)}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #cbd5e1;background:#fff;border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer}.chip.on{background:var(--a);color:#fff;border-color:var(--a)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.hive{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.hive:last-child{border:0}
+.tl{border-left:3px solid var(--a);padding-left:10px;margin:0 0 8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Apiary Inspection and Varroa Log</h1><small>Pay once. Works offline. Your data stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='apiaryVarroaLog.v1';
+function defS(){return {yards:[],hives:[],insp:[],varroa:[],treat:[],thr:{spring:1,other:2,springMonths:[3,4,5]},lastId:0,asOf:null,sel:null,cur:null,draft:null}}
+var S=defS();var tab='visit';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function today(){return S.asOf||iso(new Date())}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+function pct(mites,bees){mites=+mites;bees=+bees;if(!(bees>0)||mites<0||isNaN(mites))return null;return mites/bees*100}   /* mites per 100 bees */
+function threshold(date){var m=+date.slice(5,7);return S.thr.springMonths.indexOf(m)>=0?+S.thr.spring:+S.thr.other}
+function level(p,date){if(p==null)return 'none';return p>=threshold(date)?'treat':'ok'}   /* at or above the threshold = treat */
+function hive(id){return S.hives.filter(function(h){return h.id===id})[0]}
+function yard(id){return S.yards.filter(function(y){return y.id===id})[0]}
+function varroaFor(hid){return S.varroa.filter(function(v){return v.hid===hid}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id})}
+function latestVarroa(hid){var v=varroaFor(hid);return v.length?v[v.length-1]:null}
+function efficacy(before,after){return before>0?(before-after)/before*100:null}
+function treatmentEfficacy(t){
+  var vs=varroaFor(t.hid),b=null,a=null;
+  vs.forEach(function(v){if(v.date<=t.date)b=v});vs.forEach(function(v){if(v.date>t.date&&!a)a=v});
+  if(!b||!a)return {before:b?b.pct:null,after:a?a.pct:null,eff:null};
+  return {before:b.pct,after:a.pct,eff:efficacy(b.pct,a.pct)}}
+function hiveStatus(hid){var v=latestVarroa(hid);if(!v)return {level:'none',pct:null,date:null};return {level:level(v.pct,v.date),pct:v.pct,date:v.date,thr:threshold(v.date)}}
+function needTreatment(){return S.hives.filter(function(h){return hiveStatus(h.id).level==='treat'})}
+function visitOrder(){return S.hives.slice().sort(function(a,b){var ya=yard(a.yard),yb=yard(b.yard);return ((ya?ya.order:0)-(yb?yb.order:0))||(a.order-b.order)})}
+function addYard(name){var y={id:nid(),name:name,order:S.yards.length+1};S.yards.push(y);return y}
+function addHive(yid,name){var h={id:nid(),yard:yid,name:name,order:S.hives.filter(function(x){return x.yard===yid}).length+1};S.hives.push(h);return h}
+function addVarroa(hid,date,method,mites,bees){var p=pct(mites,bees);if(p==null)return null;var v={id:nid(),hid:hid,date:date,method:method,mites:+mites,bees:+bees,pct:p};S.varroa.push(v);return v}
+function addTreatment(hid,date,product,note){var t={id:nid(),hid:hid,date:date,product:product,note:note||''};S.treat.push(t);return t}
+function lastInsp(hid){var l=S.insp.filter(function(i){return i.hid===hid}).sort(function(a,b){return a.date<b.date?-1:1});return l.length?l[l.length-1]:null}
+function addInsp(o){var i={id:nid(),hid:o.hid,date:o.date,queen:o.queen,brood:o.brood,stores:o.stores,temper:o.temper,notes:o.notes||'',tasks:o.tasks||''};S.insp.push(i);return i}
+function timeline(hid){var t=[];S.insp.forEach(function(i){if(i.hid===hid)t.push({date:i.date,kind:'Inspection',text:'Queen: '+i.queen+', brood: '+i.brood+', stores: '+i.stores+', temper: '+i.temper+(i.notes?'. '+i.notes:'')+(i.tasks?' TODO: '+i.tasks:'')})});
+  S.varroa.forEach(function(v){if(v.hid===hid)t.push({date:v.date,kind:'Varroa',text:v.mites+' mites / '+v.bees+' bees ('+v.method+') = '+r2(v.pct)+' per 100 bees'})});
+  S.treat.forEach(function(x){if(x.hid===hid){var e=treatmentEfficacy(x);t.push({date:x.date,kind:'Treatment',text:x.product+(x.note?' ('+x.note+')':'')+(e.eff!=null?'. Before '+r2(e.before)+' to after '+r2(e.after)+': '+r2(e.eff)+'% fewer mites':'')})}});
+  return t.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+function sample(){
+  S=defS();S.asOf='2026-12-02';
+  var y1=addYard('Home yard'),y2=addYard('Orchard');var a=addHive(y1.id,'Hive 1'),b=addHive(y1.id,'Hive 2'),c=addHive(y2.id,'Hive 3');
+  addInsp({hid:a.id,date:'2026-04-05',queen:'Seen',brood:'Good',stores:'OK',temper:'Calm',notes:'Added super'});addInsp({hid:b.id,date:'2026-04-05',queen:'Eggs only',brood:'Spotty',stores:'Low',temper:'Normal',tasks:'Feed 1:1'});addInsp({hid:c.id,date:'2026-04-06',queen:'Seen',brood:'Good',stores:'Full',temper:'Calm'});
+  addVarroa(a.id,'2026-04-05','Alcohol wash',3,300);addVarroa(b.id,'2026-07-10','Alcohol wash',5,250);addVarroa(c.id,'2026-04-06','Alcohol wash',2,300);
+  addVarroa(a.id,'2026-07-10','Alcohol wash',9,300);addTreatment(a.id,'2026-07-15','Oxalic acid vaporisation','example entry only');addVarroa(a.id,'2026-08-15','Alcohol wash',1,200);
+}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function toCsv(rows){return rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function hn(id){var h=hive(id);return h?h.name:'?'}
+function inspCsv(){return toCsv([['date','hive','queen','brood','stores','temper','notes','tasks']].concat(S.insp.map(function(i){return [i.date,hn(i.hid),i.queen,i.brood,i.stores,i.temper,i.notes,i.tasks]})))}
+function varroaCsv(){return toCsv([['date','hive','method','mites','bees','mites_per_100_bees']].concat(S.varroa.map(function(v){return [v.date,hn(v.hid),v.method,v.mites,v.bees,r2(v.pct)]})))}
+function treatCsv(){return toCsv([['date','hive','product','note','before_pct','after_pct','efficacy_pct']].concat(S.treat.map(function(t){var e=treatmentEfficacy(t);return [t.date,hn(t.hid),t.product,t.note,e.before==null?'':r2(e.before),e.after==null?'':r2(e.after),e.eff==null?'':r2(e.eff)]})))}
+/* ---------- ui ---------- */
+var TABS=[['visit','Visit'],['varroa','Varroa'],['treat','Treatments'],['hives','Hives'],['history','History'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function statusPill(hid){var s=hiveStatus(hid);if(s.level==='none')return '<span class="pill">no varroa count</span>';return '<span class="pill '+(s.level==='treat'?'bad':'ok')+'">'+r2(s.pct)+' / 100 bees &middot; '+(s.level==='treat'?'at or above '+s.thr+' (treat?)':'below '+s.thr)+'</span>'}
+function chips(name,opts,cur){return '<div class="chips">'+opts.map(function(o){return '<button type="button" class="chip'+(cur===o?' on':'')+'" data-chip="'+name+'" data-v="'+o+'">'+o+'</button>'}).join('')+'</div>'}
+function hiveOpts(sel){return visitOrder().map(function(h){var y=yard(h.yard);return '<option value="'+h.id+'"'+(h.id===sel?' selected':'')+'>'+esc((y?y.name+' - ':'')+h.name)+'</option>'}).join('')}
+function vVisit(){
+  if(!S.hives.length)return '<div class="card"><h2>Welcome</h2><p>Add a yard and your hives on the Hives tab, or load sample data on the Data tab.</p></div>';
+  if(S.cur){var h=hive(S.cur),d=S.draft;
+    return '<div class="card"><h2>Inspect '+esc(h.name)+'</h2><div class="row"><div><label>Date</label><input type="date" id="i_date" value="'+d.date+'"></div></div>'+
+    '<h3>Queen</h3>'+chips('queen',['Seen','Eggs only','Not found'],d.queen)+'<h3>Brood pattern</h3>'+chips('brood',['Good','Spotty','None'],d.brood)+'<h3>Stores</h3>'+chips('stores',['Low','OK','Full'],d.stores)+'<h3>Temper</h3>'+chips('temper',['Calm','Normal','Defensive'],d.temper)+
+    '<div class="row" style="margin-top:10px"><div><label>Notes</label><input id="i_notes" value="'+esc(d.notes)+'"></div><div><label>Task for next visit</label><input id="i_tasks" value="'+esc(d.tasks)+'"></div></div><p><button class="b" data-act="saveinsp">Save inspection</button> <button class="b g" data-act="cancelinsp">Cancel</button></p></div>'}
+  var h2='',lastY=null;
+  visitOrder().forEach(function(x){var y=yard(x.yard);if(y&&y.id!==lastY){h2+='<h3>'+esc(y.name)+'</h3>';lastY=y.id}var li=lastInsp(x.id);
+    h2+='<div class="hive"><div><b>'+esc(x.name)+'</b><br><span class="mut">'+(li?'Last: '+li.date+' queen '+li.queen+', stores '+li.stores:'Never inspected')+(li&&li.tasks?' &middot; TODO: '+esc(li.tasks):'')+'</span><br>'+statusPill(x.id)+'</div><div><button class="b" data-act="inspect" data-id="'+x.id+'">Inspect</button></div></div>'});
+  var nt=needTreatment();
+  return (nt.length?'<div class="card" style="background:#fef2f2"><b>At or above your threshold:</b> '+nt.map(function(x){return esc(x.name)}).join(', ')+'<br><span class="mut">Your own limits, set on the Varroa tab. Decide with your local guidance.</span></div>':'')+'<div class="card"><h2>Visit order</h2>'+h2+'</div>'}
+function vVarroa(){
+  var h='<div class="card"><h2>Log a varroa count</h2><div class="row"><div><label>Hive</label><select id="v_h">'+hiveOpts(S.sel)+'</select></div><div><label>Date</label><input type="date" id="v_d" value="'+today()+'"></div><div><label>Method</label><select id="v_m"><option>Alcohol wash</option><option>Sugar roll</option></select></div></div><div class="row" style="margin-top:6px"><div><label>Mites counted</label><input id="v_mi" type="number" min="0" step="1" inputmode="numeric"></div><div><label>Bees in sample (about 300 = 1/2 cup)</label><input id="v_b" type="number" min="1" step="1" value="300" inputmode="numeric"></div></div><p><button class="b" data-act="addvarroa">Save count</button></p><p class="mut">Result = mites divided by bees times 100.</p></div>';
+  h+='<div class="card"><h2>Your thresholds (mites per 100 bees)</h2><div class="row"><div><label>Spring months</label><input data-thr="months" value="'+S.thr.springMonths.join(',')+'"></div><div><label>Spring threshold</label><input data-thr="spring" type="number" min="0" step="0.5" value="'+S.thr.spring+'"></div><div><label>Other months threshold</label><input data-thr="other" type="number" min="0" step="0.5" value="'+S.thr.other+'"></div></div><p class="mut">Defaults (1% in spring, 2% otherwise) are examples from public extension guidance. Change them to match your own region and advice. An alert shows when a count is at or above the threshold. This is a record-keeping tool, not veterinary or treatment advice.</p></div>';
+  h+='<div class="card wrap"><h2>Counts</h2><table><tr><th>Date</th><th>Hive</th><th class="n">Mites</th><th class="n">Bees</th><th class="n">Per 100</th><th></th></tr>';
+  S.varroa.slice().sort(function(a,b){return a.date<b.date?1:-1}).forEach(function(v){var lv=level(v.pct,v.date);h+='<tr><td>'+v.date+'</td><td>'+esc(hn(v.hid))+'</td><td class="n">'+v.mites+'</td><td class="n">'+v.bees+'</td><td class="n">'+r2(v.pct)+' <span class="pill '+(lv==='treat'?'bad':'ok')+'">'+(lv==='treat'?'at/above':'ok')+'</span></td><td><button class="b g" data-act="delv" data-id="'+v.id+'">x</button></td></tr>'});
+  return h+'</table></div>'}
+function vTreat(){
+  var h='<div class="card"><h2>Log a treatment</h2><div class="row"><div><label>Hive</label><select id="t_h">'+hiveOpts(S.sel)+'</select></div><div><label>Date</label><input type="date" id="t_d" value="'+today()+'"></div></div><div class="row" style="margin-top:6px"><div><label>Product or method (your own words)</label><input id="t_p"></div><div><label>Note</label><input id="t_n"></div></div><p><button class="b" data-act="addtreat">Save treatment</button></p><p class="mut">Efficacy = (count before - count after) / count before. It uses the latest count on or before the treatment date and the first count after it.</p></div>';
+  h+='<div class="card wrap"><h2>Treatments and check</h2><table><tr><th>Date</th><th>Hive</th><th>Product</th><th class="n">Before</th><th class="n">After</th><th class="n">Effect</th><th></th></tr>';
+  S.treat.slice().sort(function(a,b){return a.date<b.date?1:-1}).forEach(function(t){var e=treatmentEfficacy(t);h+='<tr><td>'+t.date+'</td><td>'+esc(hn(t.hid))+'</td><td>'+esc(t.product)+'</td><td class="n">'+(e.before==null?'-':r2(e.before))+'</td><td class="n">'+(e.after==null?'<span class="mut">count again</span>':r2(e.after))+'</td><td class="n">'+(e.eff==null?'-':r2(e.eff)+'%')+'</td><td><button class="b g" data-act="delt" data-id="'+t.id+'">x</button></td></tr>'});
+  return h+'</table></div>'}
+function vHives(){
+  var h='<div class="card"><h2>Add yard</h2><div class="row"><div><input id="y_n" placeholder="Yard name"></div><div><button class="b" data-act="addyard">Add yard</button></div></div></div>';
+  if(S.yards.length)h+='<div class="card"><h2>Add hive</h2><div class="row"><div><select id="h_y">'+S.yards.map(function(y){return '<option value="'+y.id+'">'+esc(y.name)+'</option>'}).join('')+'</select></div><div><input id="h_n" placeholder="Hive name or number"></div><div><button class="b" data-act="addhive">Add hive</button></div></div></div>';
+  h+='<div class="card"><h2>Hives ('+S.hives.length+') in visit order</h2>';visitOrder().forEach(function(x){var y=yard(x.yard);h+='<div class="hive"><div>'+esc(x.name)+' <span class="mut">'+esc(y?y.name:'')+'</span></div><div><button class="b g" data-act="delhive" data-id="'+x.id+'">Remove</button></div></div>'});
+  return h+'</div>'}
+function vHistory(){
+  var h='<div class="card noprint"><div class="row"><div><label>Hive</label><select id="hs">'+hiveOpts(S.sel)+'</select></div><div><button class="b" data-act="print">Print record</button></div></div></div>';
+  if(!S.hives.length)return h;var id=S.sel||S.hives[0].id,hv=hive(id);if(!hv)return h;
+  h+='<div class="card"><h2>'+esc(hv.name)+' - record</h2><p>'+statusPill(id)+'</p>';
+  var tl=timeline(id);if(!tl.length)h+='<p class="mut">No records yet.</p>';
+  tl.forEach(function(t){h+='<div class="tl"><b>'+t.date+'</b> <span class="pill">'+t.kind+'</span><br>'+esc(t.text)+'</div>'});
+  return h+'</div>'}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data or changing phones.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button></p><p><button class="b g" data-act="expi">Inspections CSV</button> <button class="b g" data-act="expv">Varroa CSV</button> <button class="b g" data-act="expt">Treatments CSV</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">This log records what you observe and the thresholds you choose. It is not veterinary advice; follow your local bee inspector or extension guidance on diagnosis and treatment.</p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={visit:vVisit,varroa:vVarroa,treat:vTreat,hives:vHives,history:vHistory,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-chip]');if(c){S.draft[c.getAttribute('data-chip')]=c.getAttribute('data-v');S.draft.notes=val('i_notes');S.draft.tasks=val('i_tasks');S.draft.date=val('i_date')||S.draft.date;render();return}
+  var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='inspect'){var li=lastInsp(id);S.cur=id;S.sel=id;S.draft={date:today(),queen:li?li.queen:'Seen',brood:li?li.brood:'Good',stores:li?li.stores:'OK',temper:li?li.temper:'Calm',notes:'',tasks:''}}
+  else if(a==='saveinsp'){addInsp({hid:S.cur,date:val('i_date')||today(),queen:S.draft.queen,brood:S.draft.brood,stores:S.draft.stores,temper:S.draft.temper,notes:val('i_notes'),tasks:val('i_tasks')});S.cur=null;S.draft=null;toast('Inspection saved')}
+  else if(a==='cancelinsp'){S.cur=null;S.draft=null}
+  else if(a==='addvarroa'){var v=addVarroa(+val('v_h'),val('v_d')||today(),val('v_m'),val('v_mi'),val('v_b'));if(!v){toast('Enter mites and a bee count above 0');return}S.sel=v.hid;toast('Saved: '+r2(v.pct)+' mites per 100 bees')}
+  else if(a==='delv'){S.varroa=S.varroa.filter(function(v){return v.id!==id})}
+  else if(a==='addtreat'){if(!val('t_p').trim()||!val('t_h')){toast('Enter a product or method');return}addTreatment(+val('t_h'),val('t_d')||today(),val('t_p'),val('t_n'));toast('Treatment saved')}
+  else if(a==='delt'){S.treat=S.treat.filter(function(t){return t.id!==id})}
+  else if(a==='addyard'){if(!val('y_n').trim())return;addYard(val('y_n').trim())}
+  else if(a==='addhive'){if(!val('h_n').trim())return;addHive(+val('h_y'),val('h_n').trim())}
+  else if(a==='delhive'){if(confirm('Remove this hive and all its records?')){S.hives=S.hives.filter(function(h){return h.id!==id});S.insp=S.insp.filter(function(x){return x.hid!==id});S.varroa=S.varroa.filter(function(x){return x.hid!==id});S.treat=S.treat.filter(function(x){return x.hid!==id})}}
+  else if(a==='print'){window.print();return}
+  else if(a==='sample'){if(!S.hives.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('apiary-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='expi'){download('inspections.csv',inspCsv(),'text/csv');return}else if(a==='expv'){download('varroa.csv',varroaCsv(),'text/csv');return}else if(a==='expt'){download('treatments.csv',treatCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.id==='hs'){S.sel=+t.value;save();render();return}
+  if(t.id==='v_h'||t.id==='t_h'){S.sel=+t.value;return}
+  var k=t.getAttribute('data-thr');if(k){if(k==='months')S.thr.springMonths=t.value.split(',').map(function(x){return +x.trim()}).filter(function(x){return x>=1&&x<=12});else S.thr[k]=Math.max(0,+t.value||0);save();render();return}
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.hives)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.ApiaryApp={S:function(){return S},reset:function(){S=defS()},pct:pct,level:level,threshold:threshold,addYard:addYard,addHive:addHive,addVarroa:addVarroa,addTreatment:addTreatment,addInsp:addInsp,treatmentEfficacy:treatmentEfficacy,efficacy:efficacy,hiveStatus:hiveStatus,needTreatment:needTreatment,timeline:timeline,sample:sample,visitOrder:visitOrder,varroaCsv:varroaCsv,treatCsv:treatCsv,render:render};
+load();render();
+</script></body></html>

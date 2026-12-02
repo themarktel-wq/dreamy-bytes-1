@@ -1,0 +1,40 @@
+const {run,ok}=require('./lib');const path=require('path');const fs=require('fs');
+const f=path.resolve(__dirname,'../products/routerank-walk-route-profit-ranker/RouteRank.html');
+const near=(a,b,t=0.02)=>Math.abs(a-b)<t;
+run(f,async(p)=>{
+ // hand values with only two routes (21 walks/wk): overhead/wk = 120*12/52 = 27.6923
+ const c=await p.evaluate(()=>window.calc({rate:.7,target_h:25,fee:0,overhead:120,margin:30},[{n:'Maple Heights',w:15,p:22,m:30,d:20,mi:10,v:5},{n:'Lakeside Estates',w:6,p:28,m:45,d:50,mi:30,v:2}]));
+ const mp=c.rows.find(r=>r.name==='Maple Heights'),lk=c.rows.find(r=>r.name==='Lakeside Estates');
+ ok(near(mp.rev,330),'Maple revenue 330');
+ ok(near(mp.cost,21+27.6923077*15/21),'Maple cost = mileage 21 + overhead share');
+ ok(near(mp.hours,8.5),'Maple hours 8.5');
+ ok(near(lk.rev,168)&&near(lk.hours,7)&&near(lk.cost,63+27.6923077*6/21),'Lakeside hand values');
+ const rows=await p.$$('#rank tbody tr');ok(rows.length===5,'5 sample routes ranked');
+ const txt=await p.innerText('#rank tbody');ok(!/NaN|undefined|Infinity/.test(txt),'no NaN/undefined in table');
+ const first=await p.innerText('#rank tbody tr:first-child td:nth-child(2)');ok(first==='Oak Park Cluster','best profit/hour route is first');
+ // full sample (57 walks/wk) hand values: Maple profit/h 35.50, margin after pay 27.0%, needed price 22.93
+ const mrow=await p.innerText('#rank tbody tr:nth-child(3)');
+ ok(/Maple Heights/.test(mrow)&&/35\.49|35\.50/.test(mrow)&&/RAISE/.test(mrow)&&/22\.93/.test(mrow),'Maple: 35.50/h, RAISE, price needed 22.93 :: '+mrow.replace(/\s+/g,' '));
+ const lrow=await p.innerText('#rank tbody tr:nth-child(4)');
+ ok(/Lakeside/.test(lrow)&&/14\.58/.test(lrow)&&/DROP-CANDIDATE/.test(lrow),'Lakeside 14.58/h DROP-CANDIDATE');
+ const before=await p.innerText('#k_tot');
+ await p.fill('input[data-r="0"][data-k="p"]','30');
+ const after=await p.innerText('#k_tot');ok(before!==after,'editing a cell updates totals '+before+' -> '+after);
+ await p.selectOption('#s_fee','20');
+ ok((await p.innerText('#k_tot'))!==after,'platform fee change updates totals');
+ await p.click('#reset');ok((await p.innerText('#k_tot'))===before,'reset restores sample');
+ ok(near(parseFloat((await p.innerText('#k_after')).replace('$','')),1138.89,0.05),'effect of raising RAISE routes = 1138.89 (hand/script check)');
+ await p.click('#add');ok((await p.$$('#rt tbody tr')).length===6,'add route');
+ await p.reload();ok((await p.$$('#rt tbody tr')).length===6,'localStorage persists after reload');
+ const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#exp')]);
+ const fp='/tmp/rr-export.json';await dl.saveAs(fp);const j=JSON.parse(fs.readFileSync(fp));
+ ok(j.routes.length===6&&j.s,'export JSON valid');
+ await p.click('#reset');ok((await p.$$('#rt tbody tr')).length===5,'reset to 5');
+ await p.setInputFiles('#imp',fp);await p.waitForTimeout(300);
+ ok((await p.$$('#rt tbody tr')).length===6,'import roundtrip restores 6 routes');
+ await p.emulateMedia({media:'print'});
+ ok(!(await p.isVisible('#add')),'print CSS hides buttons (section controls)' ) ;
+ await p.emulateMedia({media:'screen'});
+ await p.setViewportSize({width:390,height:800});
+ ok(await p.evaluate(()=>document.documentElement.scrollWidth<=400),'no page-level horizontal overflow at phone width');
+});

@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HomeworkStreak: Client Practice Tracker for Dog Trainers</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.cell{width:34px;height:30px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--a);padding:0}.cell.on{background:var(--a);color:#fff}
+.sheet td,.sheet th{white-space:normal}.box{display:inline-block;width:20px;height:20px;border:1.5px solid #000;margin:2px}.printonly{display:none}@media print{.printonly{display:block}.pscreen{display:none!important}}</style></head><body>
+<header><h1>HomeworkStreak</h1><p>See who is practising between sessions, and who needs a friendly nudge before the next lesson.</p></header>
+<main>
+<section class="card pscreen"><h2>Dashboard (last 7 days)</h2><div class="kpi" id="kpi"></div>
+<div class="row" style="margin:8px 0"><label style="margin:0">Green at or above</label><input type="number" id="g" style="width:70px"><label style="margin:0">Amber at or above</label><input type="number" id="a" style="width:70px"><span class="note">percent; below amber is red</span></div>
+<div class="tw"><table id="dash"><thead><tr><th>Client</th><th>Dog</th><th>Last 7 days</th><th>Status</th><th>4-week trend</th><th>Sessions left</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:14px">Reach out before the next session</h2><div id="call"></div></section>
+<section class="card pscreen"><h2>Clients</h2><div class="row"><select id="sel"></select><button id="addc">Add client</button><button class="sec" id="delc">Delete client</button><button class="sec" id="reset">Reset to sample data</button><button class="sec" id="exp">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"></div>
+<div id="ed" style="margin-top:10px"></div></section>
+<section class="card pscreen"><h2>Practice grid (tap a box when the owner reports the drill done)</h2><div class="tw"><table id="grid"></table></div><div class="row" style="margin-top:8px"><button id="print">Print owner practice sheet</button></div></section>
+<section class="card printonly" id="sheet"></section>
+</main>
+<script>
+const KEY='homeworkstreak.v1';
+const today=()=>{const t=window.__TODAY||new URLSearchParams(location.search).get('today');if(t)return t;const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mk(id,owner,dog,sessions,drills,weeks){ // weeks: fraction of target done for [this week, -1, -2, -3]
+ const t=today(),done={};
+ weeks.forEach((fr,w)=>{drills.forEach((dr,di)=>{const n=Math.round(dr.days*fr);for(let k=0;k<n;k++){const day=addDays(t,-(w*7+k));(done[day]=done[day]||[]).push(di)}})});
+ return {id,owner,dog,start:addDays(t,-28),sessions,drills,done}}
+function sample(){return {g:70,a:40,cl:[
+ mk(1,'Dana R.','Pepper',6,[{n:'Loose-leash walking',reps:10,days:5},{n:'Sit-stay',reps:5,days:5},{n:'Recall in yard',reps:5,days:3}],[1,.9,.8,.8]),
+ mk(2,'Chris T.','Bruno',6,[{n:'Place cue',reps:5,days:5},{n:'Leave it',reps:10,days:4}],[.6,.7,.6,.5]),
+ mk(3,'Maya S.','Willow',4,[{n:'Name game',reps:10,days:7},{n:'Settle on mat',reps:1,days:5}],[.5,.6,.8,.8]),
+ mk(4,'Omar K.','Scout',8,[{n:'Engage-disengage',reps:10,days:5},{n:'Sit-stay',reps:5,days:5}],[.3,.5,.7,.9]),
+ mk(5,'Lena P.','Biscuit',6,[{n:'Crate calm',reps:1,days:5},{n:'Recall',reps:5,days:4}],[0,.2,.5,.6]),
+ mk(6,'Jon F.','Tilly',4,[{n:'Door manners',reps:5,days:5},{n:'Down-stay',reps:5,days:4}],[.7,.8,.7,.9])]}}
+let S=load(),cur=0;
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.cl))return j}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function compliance(c,end){let tgt=0,got=0;c.drills.forEach((d,di)=>{tgt+=d.days;let n=0;for(let k=0;k<7;k++){const arr=c.done[addDays(end,-k)];if(arr&&arr.includes(di))n++}got+=Math.min(n,d.days)});return tgt?Math.round(100*got/tgt):0}
+window.compliance=compliance;
+const light=p=>p>=S.g?['t-ok','Green']:p>=S.a?['t-warn','Amber']:['t-bad','Red'];
+function spark(c){const t=today();const v=[3,2,1,0].map(w=>compliance(c,addDays(t,-7*w)));const W=90,H=26;const pts=v.map((y,i)=>(4+i*(W-8)/3).toFixed(1)+','+(H-3-y/100*(H-6)).toFixed(1)).join(' ');
+ return '<svg width="'+W+'" height="'+H+'" role="img" aria-label="trend '+v.join(', ')+'"><polyline points="'+pts+'" fill="none" stroke="#1f6f5c" stroke-width="2"/></svg> <span class="note">'+v.join(' > ')+'</span>'}
+function drawDash(){const t=today(),tb=document.querySelector('#dash tbody');tb.innerHTML='';
+ const rows=S.cl.map(c=>({c,p:compliance(c,t)})).sort((a,b)=>a.p-b.p);
+ rows.forEach(({c,p})=>{const [cl,l]=light(p);const tr=document.createElement('tr');tr.innerHTML='<td>'+esc(c.owner)+'</td><td>'+esc(c.dog)+'</td><td><b>'+p+'%</b></td><td><span class="tag '+cl+'">'+l+'</span></td><td>'+spark(c)+'</td><td>'+c.sessions+'</td>';tb.appendChild(tr)});
+ const cnt=x=>rows.filter(r=>light(r.p)[1]===x).length;const avg=rows.length?Math.round(rows.reduce((a,r)=>a+r.p,0)/rows.length):0;
+ document.getElementById('kpi').innerHTML='<div>Clients<b>'+rows.length+'</b></div><div>Average<b>'+avg+'%</b></div><div>Green<b id="n_g">'+cnt('Green')+'</b></div><div>Amber<b id="n_a">'+cnt('Amber')+'</b></div><div>Red<b id="n_r">'+cnt('Red')+'</b></div>';
+ const low=rows.filter(r=>r.p<50);document.getElementById('call').innerHTML=low.length?low.map(r=>'<p><b>'+esc(r.c.owner)+' &amp; '+esc(r.c.dog)+'</b> - '+r.p+'% this week. Suggested note: "Hi '+esc(r.c.owner.split(' ')[0])+', how is practice going with '+esc(r.c.dog)+'? Happy to make the drills shorter or easier so they fit your week."</p>').join(''):'<p class="note">Everyone is at 50% or above.</p>'}
+function drawSel(){const s=document.getElementById('sel');s.innerHTML=S.cl.map((c,i)=>'<option value="'+i+'">'+esc(c.owner)+' - '+esc(c.dog)+'</option>').join('');if(cur>=S.cl.length)cur=Math.max(0,S.cl.length-1);s.value=cur}
+function drawEd(){const c=S.cl[cur],ed=document.getElementById('ed');if(!c){ed.innerHTML='<p class="note">No clients yet.</p>';return}
+ ed.innerHTML='<div class="grid"><div><label>Owner</label><input data-f="owner" value="'+esc(c.owner)+'"></div><div><label>Dog</label><input data-f="dog" value="'+esc(c.dog)+'"></div><div><label>Program start</label><input type="date" data-f="start" value="'+esc(c.start)+'"></div><div><label>Sessions left</label><input type="number" data-f="sessions" value="'+c.sessions+'" style="width:80px"></div></div><h2 style="margin-top:10px">Weekly drills (up to 5)</h2><div class="tw"><table><thead><tr><th>Drill</th><th>Reps per day</th><th>Days per week</th><th></th></tr></thead><tbody>'+c.drills.map((d,i)=>'<tr><td><input data-d="'+i+'" data-k="n" value="'+esc(d.n)+'" style="width:200px"></td><td><input type="number" data-d="'+i+'" data-k="reps" value="'+d.reps+'"></td><td><input type="number" min="1" max="7" data-d="'+i+'" data-k="days" value="'+d.days+'"></td><td><button class="del" data-rm="'+i+'">Remove</button></td></tr>').join('')+'</tbody></table></div>'+(c.drills.length<5?'<button class="sec" id="addd" style="margin-top:6px">Add drill</button>':'');
+ ed.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{c[i.dataset.f]=i.type==='number'?(parseInt(i.value)||0):i.value;saveRender(false)});
+ ed.querySelectorAll('[data-d]').forEach(i=>i.oninput=()=>{const d=c.drills[+i.dataset.d],k=i.dataset.k;d[k]=k==='n'?i.value:Math.max(k==='days'?1:0,Math.min(k==='days'?7:999,parseInt(i.value)||0));saveRender(false)});
+ ed.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rm;c.drills.splice(i,1);for(const k in c.done)c.done[k]=c.done[k].filter(x=>x!==i).map(x=>x>i?x-1:x);saveRender(true)});
+ const ad=document.getElementById('addd');if(ad)ad.onclick=()=>{c.drills.push({n:'New drill',reps:5,days:5});saveRender(true)}}
+function drawGrid(){const c=S.cl[cur],g=document.getElementById('grid');if(!c){g.innerHTML='';return}const t=today();const days=[];for(let k=6;k>=0;k--)days.push(addDays(t,-k));
+ g.innerHTML='<thead><tr><th>Drill</th>'+days.map(d=>'<th>'+new Date(d+'T00:00:00Z').toUTCString().slice(0,3)+'<br>'+d.slice(5)+'</th>').join('')+'<th>Done / target</th></tr></thead><tbody>'+c.drills.map((d,di)=>{let n=0;const cells=days.map(day=>{const on=(c.done[day]||[]).includes(di);if(on)n++;return '<td><button class="cell'+(on?' on':'')+'" data-day="'+day+'" data-di="'+di+'" aria-pressed="'+on+'">'+(on?'&#10003;':'')+'</button></td>'}).join('');return '<tr><td>'+esc(d.n)+'<div class="note">'+d.reps+' reps/day, '+d.days+' days/wk</div></td>'+cells+'<td>'+Math.min(n,d.days)+' / '+d.days+'</td></tr>'}).join('')+'</tbody>';
+ g.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{const day=b.dataset.day,di=+b.dataset.di;const a=c.done[day]=c.done[day]||[];const ix=a.indexOf(di);if(ix>=0)a.splice(ix,1);else a.push(di);saveRender(false)})}
+function drawSheet(){const c=S.cl[cur];if(!c){return}const t=today();const days=[];for(let k=0;k<7;k++)days.push(addDays(t,k+1));
+ document.getElementById('sheet').innerHTML='<h2>Practice sheet: '+esc(c.dog)+' &amp; '+esc(c.owner)+'</h2><p>Short, happy practice beats long, tired practice. Tick a box each time you finish a drill. Bring this sheet to your next session.</p><table class="sheet"><thead><tr><th>Drill</th><th>Reps</th>'+days.map(d=>'<th>'+new Date(d+'T00:00:00Z').toUTCString().slice(0,3)+'<br>'+d.slice(5)+'</th>').join('')+'</tr></thead><tbody>'+c.drills.map(d=>'<tr><td>'+esc(d.n)+'<br><small>'+d.days+' days this week</small></td><td>'+d.reps+'</td>'+days.map(()=>'<td><span class="box"></span></td>').join('')+'</tr>').join('')+'</tbody></table><p>Trainer note: ______________________________________________</p>'}
+function saveRender(redrawEd){save();drawDash();drawGrid();drawSheet();drawSel();if(redrawEd)drawEd()}
+function all(){document.getElementById('g').value=S.g;document.getElementById('a').value=S.a;drawSel();drawEd();saveRender(false)}
+document.getElementById('g').oninput=e=>{S.g=parseInt(e.target.value)||0;saveRender(false)};document.getElementById('a').oninput=e=>{S.a=parseInt(e.target.value)||0;saveRender(false)};
+document.getElementById('sel').onchange=e=>{cur=+e.target.value;drawEd();saveRender(false)};
+document.getElementById('addc').onclick=()=>{S.cl.push({id:Date.now(),owner:'New owner',dog:'Dog',start:today(),sessions:6,drills:[{n:'First drill',reps:5,days:5}],done:{}});cur=S.cl.length-1;all()};
+document.getElementById('delc').onclick=()=>{if(!S.cl.length||!confirm('Delete this client?'))return;S.cl.splice(cur,1);cur=0;all()};
+document.getElementById('reset').onclick=()=>{S=sample();cur=0;all()};
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='homeworkstreak-data.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.cl))throw 0;S=j;cur=0;all()}catch(x){alert('That file is not a HomeworkStreak export.')}};r.readAsText(f)};
+all();
+</script></body></html>

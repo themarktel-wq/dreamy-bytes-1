@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261203-B01",
+  "name": "RouteRank: Walk Route Profit Ranker",
+  "slug": "routerank-walk-route-profit-ranker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261203-B02",
+  "name": "KeyKeeper: Client Key and Access Log",
+  "slug": "keykeeper-client-key-and-access-log",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261203-B03",
+  "name": "Holiday Rate Card Builder for Walkers and Sitters",
+  "slug": "holiday-rate-card-builder-for-walkers-and-sitters",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261203-B04",
+  "name": "HomeworkStreak: Client Practice Tracker for Dog Trainers",
+  "slug": "homeworkstreak-client-practice-tracker-for-dog-trainers",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261203-B05",
+  "name": "Trainer Capacity and Package Price Sheet",
+  "slug": "trainer-capacity-and-package-price-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ }
+]
