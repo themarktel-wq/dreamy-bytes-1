@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RateCard Pro: Courier Quote and Surcharge Builder</title>
+<style>
+:root{--ink:#1f2a33;--mut:#5a6772;--bg:#f3f6f8;--line:#d6dee4;--acc:#0b7285;--ok:#157347;--bad:#b42318}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+header{background:var(--acc);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.93}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;color:var(--ink);cursor:pointer}nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:980px;margin:0 auto;padding:14px 12px 40px}section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}.card h2{margin:0 0 8px;font-size:17px}
+.note{color:var(--mut);font-size:13px;margin:4px 0 10px}.warn{background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;padding:8px;border:1px solid #b9c4cc;border-radius:8px;font:inherit;background:#fff;color:var(--ink);min-width:0}input[type=checkbox]{width:auto}
+.chk{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px;margin:0;color:var(--ink);font-size:14px;cursor:pointer}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:6px 5px;font-size:13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut)}td.r,th.r{text-align:right}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.kpi div{background:#e5f3f6;border-radius:10px;padding:10px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+button.btn,label.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;display:inline-block;margin:0}button.btn.alt,label.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg{font-size:13px;color:var(--mut);min-height:18px}
+.ref{background:#f7f9fa;border:1px dashed #b9c4cc;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mut);margin-top:10px}
+#sheet{display:none}#sheet h1,#sheet h2{margin:0 0 6px}#sheet table{margin:8px 0}#sheet th,#sheet td{border:1px solid #cdd5db;padding:6px 8px}
+@media print{header,nav,.noprint,main>section{display:none!important}main{padding:0}body{background:#fff}#sheet{display:block!important}}
+</style></head><body>
+<header><h1>RateCard Pro</h1><p>Build a courier rate card from your own costs and print a quote that shows the working. Works offline; nothing is uploaded.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<div class="warn">Starting numbers are <b>examples you can change</b>, not market rates or advice. Prices come only from the figures you enter.</div>
+<section id="s-set" class="on">
+ <div class="card"><h2>Your business and costs</h2><div class="grid">
+  <div><label for="biz">Business name</label><input id="biz"></div><div><label for="cur">Currency symbol</label><input id="cur" maxlength="4"></div><div><label for="unit">Distance unit</label><select id="unit"><option>mile</option><option>km</option></select></div>
+  <div><label for="cpm">Your cost per distance unit (fuel, wear, insurance)</label><input id="cpm" type="number" min="0" step="0.01"></div><div><label for="tgt">Target income per hour</label><input id="tgt" type="number" min="0" step="0.5"></div><div><label for="spd">Average speed (distance units per hour)</label><input id="spd" type="number" min="1" step="1"></div></div></div>
+ <div class="card"><h2>Rate card</h2><div class="grid">
+  <div><label for="base">Base fee</label><input id="base" type="number" min="0" step="0.5"></div><div><label for="inc">Distance included in base</label><input id="inc" type="number" min="0" step="0.5"></div><div><label for="beyond">Rate per distance unit beyond included</label><input id="beyond" type="number" min="0" step="0.05"></div>
+  <div><label for="grace">Wait grace (minutes)</label><input id="grace" type="number" min="0" step="1"></div><div><label for="wait">Wait rate per minute after grace</label><input id="wait" type="number" min="0" step="0.05"><small id="sugg" class="note"></small></div></div>
+  <h2 style="margin-top:14px">Surcharges</h2><div class="grid">
+  <div><label for="ah">After-hours (flat)</label><input id="ah" type="number" min="0" step="0.5"></div><div><label for="we">Weekend (% of core)</label><input id="we" type="number" min="0" step="1"></div><div><label for="ho">Holiday (flat)</label><input id="ho" type="number" min="0" step="0.5"></div><div><label for="ur">Urgent (% of core)</label><input id="ur" type="number" min="0" step="1"></div><div><label for="xs">Extra stop (flat each)</label><input id="xs" type="number" min="0" step="0.5"></div><div><label for="rt">Return trip (% of core)</label><input id="rt" type="number" min="0" step="1"></div><div><label for="fs">Fuel surcharge (% of core)</label><input id="fs" type="number" min="0" step="0.5"></div></div>
+  <p class="note">"Core" = base fee + extra distance + waiting time. Percent surcharges are added together and applied to the core.</p>
+  <div class="ref"><b>Reference only, not advice:</b> one public medical-courier rate card shows a $35 base covering 10 miles, $2.50 per mile beyond, a 15-minute wait grace then $1.00 per minute, $35 after-hours and $75 holiday. Another courier service shows a $4.95 base with $0.95 per mile. FreshBooks suggests a wait rate of hourly rate / 60. Use your own costs.</div></div>
+ <div class="card"><h2>Presets and backup</h2><div class="grid"><div><label for="pname">Preset name</label><input id="pname" placeholder="e.g. Medical runs"></div><div><label for="plist">Saved presets</label><select id="plist"></select></div></div>
+  <div class="row"><button class="btn" id="pSave">Save current as preset</button><button class="btn alt" id="pLoad">Load preset</button><button class="btn alt" id="pDel">Delete preset</button><button class="btn alt" id="exp">Back up (JSON)</button><label class="btn alt">Restore backup<input id="imp" type="file" accept="application/json" hidden></label><button class="btn alt" id="reset">Reset to examples</button></div><p class="msg" id="msg" role="status"></p></div>
+</section>
+<section id="s-q"><div class="card"><h2>New quote</h2><div class="grid">
+ <div><label for="qc">Customer</label><input id="qc"></div><div><label for="qp">Pickup</label><input id="qp"></div><div><label for="qd">Drop-off</label><input id="qd"></div>
+ <div><label for="qdist">Distance (one way)</label><input id="qdist" type="number" min="0" step="0.1"></div><div><label for="qw">Expected wait (minutes)</label><input id="qw" type="number" min="0" step="1"></div><div><label for="qx">Extra stops</label><input id="qx" type="number" min="0" step="1"></div></div>
+ <div class="grid" style="margin-top:10px"><label class="chk"><input type="checkbox" id="oah"> After-hours</label><label class="chk"><input type="checkbox" id="owe"> Weekend</label><label class="chk"><input type="checkbox" id="oho"> Holiday</label><label class="chk"><input type="checkbox" id="our"> Urgent</label><label class="chk"><input type="checkbox" id="ort"> Return trip</label></div></div>
+ <div class="card"><h2>Quote</h2><div class="tw"><table id="qt"><thead><tr><th>Item</th><th>How it is worked out</th><th class="r">Amount</th></tr></thead><tbody></tbody></table></div><div class="kpi" id="qk"></div><p class="msg" id="qm"></p><div class="row noprint"><button class="btn" id="qPrint">Print quote</button><button class="btn alt" id="qCopy">Copy quote text</button></div></div></section>
+<section id="s-rc"><div class="card"><h2>Rate card</h2><div id="rc"></div><div class="row noprint"><button class="btn" id="rPrint">Print rate card</button></div></div></section>
+</main>
+<div id="sheet"></div>
+<script id="logic">
+const RC = (function(){
+  const n = x => { x = parseFloat(x); return isFinite(x) ? x : 0; };
+  const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+  const nn = x => Math.max(0, n(x));
+  function quote(S, q){ const u = S.unit || 'mile'; const dist = nn(q.dist), wt = nn(q.wait), stops = Math.max(0, Math.round(n(q.stops)));
+    const lines = []; const add = (label, detail, amount) => lines.push({ label, detail, amount: r2(amount) });
+    const base = nn(S.base), inc = nn(S.inc), beyond = nn(S.beyond), grace = nn(S.grace), wrate = nn(S.wait);
+    add('Base fee', 'covers the first ' + inc + ' ' + u + 's', base);
+    const extraD = Math.max(0, dist - inc); if (extraD > 0) add('Extra distance', r2(extraD) + ' ' + u + 's beyond ' + inc + ' x ' + beyond.toFixed(2), extraD * beyond);
+    const extraW = Math.max(0, wt - grace); if (extraW > 0) add('Waiting time', extraW + ' min beyond the ' + grace + ' min grace x ' + wrate.toFixed(2), extraW * wrate);
+    const core = lines.reduce((s, l) => s + l.amount, 0);
+    if (q.weekend) add('Weekend surcharge', nn(S.we) + '% of ' + r2(core).toFixed(2), core * nn(S.we) / 100);
+    if (q.urgent) add('Urgent surcharge', nn(S.ur) + '% of ' + r2(core).toFixed(2), core * nn(S.ur) / 100);
+    if (q.ret) add('Return trip', nn(S.rt) + '% of ' + r2(core).toFixed(2), core * nn(S.rt) / 100);
+    if (nn(S.fs) > 0) add('Fuel surcharge', nn(S.fs) + '% of ' + r2(core).toFixed(2), core * nn(S.fs) / 100);
+    if (q.afterHours) add('After-hours', 'flat', nn(S.ah)); if (q.holiday) add('Holiday', 'flat', nn(S.ho)); if (stops > 0) add('Extra stops', stops + ' x ' + nn(S.xs).toFixed(2), stops * nn(S.xs));
+    const total = r2(lines.reduce((s, l) => s + l.amount, 0));
+    const legs = q.ret ? 2 : 1; const drive = nn(S.spd) > 0 ? dist * legs / nn(S.spd) * 60 : 0; const costDist = dist * legs * nn(S.cpm); const costTime = (drive + wt) / 60 * nn(S.tgt); const cost = r2(costDist + costTime);
+    const margin = total > 0 ? (total - cost) / total : null;
+    return { lines, core: r2(core), total, cost, driveMin: Math.round(drive * 10) / 10, margin, status: total <= 0 ? 'No price' : total < cost ? 'Below your cost' : 'Covers your cost' };
+  }
+  const pct = x => x === null ? 'n/a' : (Math.round(x * 1000) / 10).toFixed(1) + '%';
+  return { n, r2, quote, pct };
+})();
+if (typeof module !== 'undefined') module.exports = RC;
+</script>
+<script id="ui">
+(function(){
+const DEF = { biz: 'Your Courier Co.', cur: '$', unit: 'mile', cpm: 0.65, tgt: 30, spd: 25, base: 35, inc: 10, beyond: 2.5, grace: 15, wait: 1, ah: 35, we: 10, ho: 75, ur: 25, xs: 8, rt: 50, fs: 5, presets: {}, q: { cust: '', pickup: '', drop: '', dist: 14, wait: 20, stops: 0, ah: false, we: false, ho: false, ur: false, rt: false } };
+let S; const KEY = 'ratecardpro-v1'; const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function load(){ try{ const t = localStorage.getItem(KEY); if (t){ const o = JSON.parse(t); S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); S.q = Object.assign({}, DEF.q, o.q); if (!S.presets || typeof S.presets !== 'object') S.presets = {}; return; } }catch(e){} S = JSON.parse(JSON.stringify(DEF)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const money = x => (S.cur || '') + (Math.round(x * 100) / 100).toFixed(2);
+const FIELDS = ['biz', 'cur', 'unit', 'cpm', 'tgt', 'spd', 'base', 'inc', 'beyond', 'grace', 'wait', 'ah', 'we', 'ho', 'ur', 'xs', 'rt', 'fs'];
+const tabs = [['s-set', 'Rates'], ['s-q', 'Quote'], ['s-rc', 'Rate card']];
+function showTab(id){ tabs.forEach(t => $(t[0]).classList.toggle('on', t[0] === id)); [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); renderAll(); }
+tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t[1]; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.onclick = () => showTab(t[0]); $('tabs').appendChild(b); });
+function fill(){ FIELDS.forEach(k => $(k).value = S[k]); const q = S.q; $('qc').value = q.cust; $('qp').value = q.pickup; $('qd').value = q.drop; $('qdist').value = q.dist; $('qw').value = q.wait; $('qx').value = q.stops; $('oah').checked = q.ah; $('owe').checked = q.we; $('oho').checked = q.ho; $('our').checked = q.ur; $('ort').checked = q.rt; sugg(); fillPresets(); }
+function sugg(){ const t = RC.n(S.tgt); $('sugg').textContent = t > 0 ? 'Suggestion: target hourly / 60 = ' + (t / 60).toFixed(2) + ' per minute.' : ''; }
+function fillPresets(){ const names = Object.keys(S.presets); $('plist').innerHTML = names.length ? names.map(n => '<option>' + esc(n) + '</option>').join('') : '<option value="">(none saved)</option>'; }
+function qobj(){ const q = S.q; return { dist: q.dist, wait: q.wait, stops: q.stops, afterHours: q.ah, weekend: q.we, holiday: q.ho, urgent: q.ur, ret: q.rt }; }
+$('s-set').addEventListener('input', e => { if (FIELDS.indexOf(e.target.id) >= 0){ S[e.target.id] = e.target.value; save(); sugg(); } });
+$('s-q').addEventListener('input', () => { const q = S.q; q.cust = $('qc').value; q.pickup = $('qp').value; q.drop = $('qd').value; q.dist = $('qdist').value; q.wait = $('qw').value; q.stops = $('qx').value; q.ah = $('oah').checked; q.we = $('owe').checked; q.ho = $('oho').checked; q.ur = $('our').checked; q.rt = $('ort').checked; save(); renderQuote(); });
+function renderQuote(){ const r = RC.quote(S, qobj()); $('qt').querySelector('tbody').innerHTML = r.lines.map(l => '<tr><td>' + esc(l.label) + '</td><td>' + esc(l.detail) + '</td><td class="r">' + money(l.amount) + '</td></tr>').join('') + '<tr><td colspan="2"><b>Total</b></td><td class="r"><b>' + money(r.total) + '</b></td></tr>';
+  $('qk').innerHTML = '<div><b>' + money(r.total) + '</b><span>Quote total</span></div><div><b>' + money(r.cost) + '</b><span>Your estimated cost (' + (S.q.rt ? 'both legs, ' : '') + r.driveMin + ' min driving + ' + RC.n(S.q.wait) + ' min waiting at your hourly target)</span></div><div><b class="' + (r.margin !== null && r.margin < 0 ? 'bad' : 'good') + '">' + RC.pct(r.margin) + '</b><span>Margin on this job</span></div>';
+  $('qm').innerHTML = r.status === 'Below your cost' ? '<span class="bad">Warning: this quote is below your estimated cost. Raise the rate, add a surcharge or decline.</span>' : r.status === 'No price' ? '<span class="bad">Enter a base fee.</span>' : ''; }
+function quoteText(){ const r = RC.quote(S, qobj()); const L = [S.biz + ' - quote' + (S.q.cust ? ' for ' + S.q.cust : '')]; if (S.q.pickup || S.q.drop) L.push((S.q.pickup || '?') + ' to ' + (S.q.drop || '?') + ', ' + RC.n(S.q.dist) + ' ' + S.unit + 's'); L.push(''); r.lines.forEach(l => L.push(l.label + ' (' + l.detail + '): ' + money(l.amount))); L.push('', 'TOTAL: ' + money(r.total)); return L.join('\n'); }
+function rcHtml(){ const u = S.unit; const li = []; li.push(['Base fee', money(RC.n(S.base)) + ', includes the first ' + RC.n(S.inc) + ' ' + u + 's']); li.push(['Beyond included distance', money(RC.n(S.beyond)) + ' per ' + u]); li.push(['Waiting time', RC.n(S.grace) + ' minutes free, then ' + money(RC.n(S.wait)) + ' per minute']);
+  const sur = [['After-hours', money(RC.n(S.ah)) + ' flat'], ['Weekend', RC.n(S.we) + '% of core'], ['Holiday', money(RC.n(S.ho)) + ' flat'], ['Urgent', RC.n(S.ur) + '% of core'], ['Extra stop', money(RC.n(S.xs)) + ' each'], ['Return trip', RC.n(S.rt) + '% of core'], ['Fuel surcharge', RC.n(S.fs) + '% of core']];
+  return '<h1>' + esc(S.biz) + '</h1><h2>Rate card</h2><table><thead><tr><th>Charge</th><th>Rate</th></tr></thead><tbody>' + li.map(x => '<tr><td>' + x[0] + '</td><td>' + esc(x[1]) + '</td></tr>').join('') + '</tbody></table><h2>Surcharges</h2><table><tbody>' + sur.map(x => '<tr><td>' + x[0] + '</td><td>' + esc(x[1]) + '</td></tr>').join('') + '</tbody></table><p style="font-size:12px;color:#5a6772">Core = base fee + extra distance + waiting time. Surcharges that are percentages apply to the core and are added together.</p>'; }
+function quoteHtml(){ const r = RC.quote(S, qobj()); return '<h1>' + esc(S.biz) + '</h1><h2>Quote' + (S.q.cust ? ' for ' + esc(S.q.cust) : '') + '</h2>' + ((S.q.pickup || S.q.drop) ? '<p>' + esc(S.q.pickup) + ' to ' + esc(S.q.drop) + ' &middot; ' + esc(RC.n(S.q.dist)) + ' ' + esc(S.unit) + 's</p>' : '') + '<table><thead><tr><th>Item</th><th>How it is worked out</th><th style="text-align:right">Amount</th></tr></thead><tbody>' + r.lines.map(l => '<tr><td>' + esc(l.label) + '</td><td>' + esc(l.detail) + '</td><td style="text-align:right">' + money(l.amount) + '</td></tr>').join('') + '<tr><td colspan="2"><b>Total</b></td><td style="text-align:right"><b>' + money(r.total) + '</b></td></tr></tbody></table>'; }
+function renderAll(){ renderQuote(); $('rc').innerHTML = rcHtml(); }
+$('qPrint').onclick = () => { $('sheet').innerHTML = quoteHtml(); window.print(); }; $('rPrint').onclick = () => { $('sheet').innerHTML = rcHtml(); window.print(); };
+$('qCopy').onclick = async () => { try{ await navigator.clipboard.writeText(quoteText()); $('qm').textContent = 'Quote text copied.'; }catch(e){ $('qm').textContent = 'Copy blocked by the browser; use Print instead.'; } };
+$('pSave').onclick = () => { const nm = $('pname').value.trim(); if (!nm){ $('msg').textContent = 'Enter a preset name.'; return; } const o = {}; FIELDS.forEach(k => o[k] = S[k]); S.presets[nm] = o; save(); fillPresets(); $('plist').value = nm; $('msg').textContent = 'Preset saved.'; };
+$('pLoad').onclick = () => { const nm = $('plist').value; if (!nm || !S.presets[nm]){ $('msg').textContent = 'Pick a preset first.'; return; } Object.assign(S, S.presets[nm]); save(); fill(); renderAll(); $('msg').textContent = 'Preset loaded.'; };
+$('pDel').onclick = () => { const nm = $('plist').value; if (!nm || !S.presets[nm]){ $('msg').textContent = 'Pick a preset first.'; return; } delete S.presets[nm]; save(); fillPresets(); $('msg').textContent = 'Preset deleted.'; };
+$('exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = 'ratecard-backup.json'; a.click(); };
+$('imp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try{ const o = JSON.parse(r.result); if (!o || typeof o !== 'object' || o.base === undefined || o.cpm === undefined) throw 0; S = Object.assign(JSON.parse(JSON.stringify(DEF)), o); S.q = Object.assign({}, DEF.q, o.q); if (!S.presets || typeof S.presets !== 'object') S.presets = {}; save(); fill(); renderAll(); $('msg').textContent = 'Backup restored.'; }catch(x){ alert('That file is not a RateCard Pro backup.'); } }; r.readAsText(f); };
+$('reset').onclick = () => { if (confirm('Reset everything to the example numbers?')){ S = JSON.parse(JSON.stringify(DEF)); save(); fill(); renderAll(); } };
+load(); fill(); showTab('s-set');
+})();
+</script></body></html>
