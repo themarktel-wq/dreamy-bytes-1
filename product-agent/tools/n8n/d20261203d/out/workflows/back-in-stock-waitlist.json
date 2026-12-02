@@ -1,0 +1,458 @@
+{
+ "name": "10 Back-In-Stock Waitlist: tell waiting customers when a plant is back",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "hours",
+       "hoursInterval": 1
+      }
+     ]
+    }
+   },
+   "id": "75ebb6b3-fd91-5748-ba5d-e793c6ba8d52",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "shop@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Plant Shop",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "7c749f01-f25f-53d7-89ec-52038bc63e03",
+       "name": "contactLine",
+       "value": "Reply to this email or call 555-0100 to reserve yours.",
+       "type": "string"
+      },
+      {
+       "id": "c5e3869c-214a-59d4-a9ef-1374acb63bc8",
+       "name": "optOutText",
+       "value": "If you do not want these notes any more, reply STOP and we will remove you from the list.",
+       "type": "string"
+      },
+      {
+       "id": "258c366a-5c16-51da-8ec0-89e73f62ba3f",
+       "name": "dailyCap",
+       "value": "25",
+       "type": "string"
+      },
+      {
+       "id": "cfebbf2e-8ff3-5f81-a9a1-f08fa5da80bd",
+       "name": "notifyMinQty",
+       "value": "1",
+       "type": "string"
+      },
+      {
+       "id": "4ee3666d-f08d-5047-bde5-4dd4c6c6c822",
+       "name": "currency",
+       "value": "$",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "8c62fd8c-6342-5c49-a56e-5c41d48c9883",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Stock",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "f85ab417-69a9-5d33-8d47-a8b19836b202",
+   "name": "Read Stock",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{ json: { stock: $input.all().map(i => i.json) } }];"
+   },
+   "id": "949a3116-76e5-5884-9e2f-ef36d235bca8",
+   "name": "Pack stock",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Waitlist",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "efa28810-de3a-535e-bbfc-d46747fd3588",
+   "name": "Read Waitlist",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1120,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json;\nconst norm = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\\s+/g, ' ');\nconst yes = v => ['yes', 'y', 'true', '1', 'x', 'stop', 'unsubscribe'].includes(norm(v));\nconst EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nconst CAPN = Number(c.dailyCap), CAP = Number.isFinite(CAPN) && CAPN >= 0 ? Math.floor(CAPN) : 25;\nconst MINQ = Number.isFinite(Number(c.notifyMinQty)) && Number(c.notifyMinQty) > 0 ? Number(c.notifyMinQty) : 1;\nconst today = new Date().toISOString().slice(0, 10);\nconst first = n => String(n || '').trim().split(/\\s+/)[0] || 'there';\nconst stock = {};\nfor (const s of ($('Pack stock').first().json.stock || [])) {\n  const k = norm(s.plant), q = Number(s.qty);\n  if (!k || String(s.qty == null ? '' : s.qty).trim() === '' || !Number.isFinite(q)) continue;\n  stock[k] = { plant: String(s.plant).trim(), qty: q, price: String(s.price == null ? '' : s.price).trim(), link: String(s.link == null ? '' : s.link).trim() };\n}\nconst rows = $input.all().map(i => i.json).filter(r => r && r.request_id && r.email && r.plant);\nconst optedOut = new Set(rows.filter(r => yes(r.opt_out)).map(r => norm(r.email)));\nconst sentToday = new Set(rows.filter(r => yes(r.notified) && String(r.notified_date || '').slice(0, 10) === today).map(r => norm(r.email)));\nconst remaining = Math.max(0, CAP - sentToday.size);\nconst groups = {};\nfor (const r of rows) {\n  const em = norm(r.email);\n  if (yes(r.notified) || optedOut.has(em) || !EMAIL.test(em)) continue;\n  const s = stock[norm(r.plant)];\n  if (!s || s.qty < MINQ) continue;\n  const g = groups[em] = groups[em] || { email: String(r.email).trim(), customer: '', rows: [], plants: [], firstDate: '9999' };\n  if (!g.customer && String(r.customer || '').trim()) g.customer = String(r.customer).trim();\n  g.rows.push({ request_id: String(r.request_id), plant: s.plant });\n  if (!g.plants.some(p => norm(p.plant) === norm(s.plant))) g.plants.push(s);\n  const d = String(r.requested_date || '').slice(0, 10); if (d && d < g.firstDate) g.firstDate = d;\n}\nconst list = Object.values(groups).sort((a, b) => (a.firstDate < b.firstDate ? -1 : a.firstDate > b.firstDate ? 1 : (a.email < b.email ? -1 : 1))).slice(0, remaining);\nreturn list.map(g => {\n  const n = g.plants.length;\n  const lines = g.plants.map(p => '- ' + p.plant + (p.price ? ' (' + c.currency + p.price + ')' : '') + (p.link ? ': ' + p.link : ''));\n  const subject = n === 1 ? g.plants[0].plant + ' is back in stock at ' + c.businessName : n + ' plants you asked about are back in stock at ' + c.businessName;\n  const text = 'Hi ' + first(g.customer) + ',\\n\\nGood news: ' + (n === 1 ? 'a plant you asked about is back in stock' : 'plants you asked about are back in stock') + ' at ' + c.businessName + ':\\n\\n' + lines.join('\\n') + '\\n\\nStock is limited and sold first come, first served. ' + c.contactLine + '\\n\\nYou are getting this one note because you asked us to tell you when these plants arrive. ' + c.optOutText + '\\n\\n' + c.businessName;\n  return { json: { email: g.email, customer: g.customer, subject, text, rows: g.rows, count: n, today } };\n});"
+   },
+   "id": "cae4f2fd-d915-57f5-9119-03543772a090",
+   "name": "Build notifications",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1340,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "3da7cffb-9047-5847-997b-e269963b8750",
+   "name": "Send email",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const out = [];\nfor (const it of $('Build notifications').all()) {\n  for (const r of it.json.rows) out.push({ json: { request_id: r.request_id, plant: r.plant, notified: 'yes', notified_date: it.json.today, notified_to: it.json.email } });\n}\nreturn out;"
+   },
+   "id": "f70f75f2-f843-553f-ae45-4f4b74d19bb6",
+   "name": "Expand rows",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1780,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Waitlist",
+     "mode": "name"
+    },
+    "options": {},
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "request_id": "={{ $json.request_id }}",
+      "notified": "={{ $json.notified }}",
+      "notified_date": "={{ $json.notified_date }}"
+     },
+     "matchingColumns": [
+      "request_id"
+     ],
+     "schema": []
+    }
+   },
+   "id": "52fa3e2c-a1e1-5f25-8f53-9a2ce945897c",
+   "name": "Mark notified",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2000,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Log",
+     "mode": "name"
+    },
+    "options": {},
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "date": "={{ $('Expand rows').item.json.notified_date }}",
+      "request_id": "={{ $('Expand rows').item.json.request_id }}",
+      "email": "={{ $('Expand rows').item.json.notified_to }}",
+      "plant": "={{ $('Expand rows').item.json.plant }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    }
+   },
+   "id": "d8f895ac-7648-519e-98af-ef8a8a4e803e",
+   "name": "Log notification",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2220,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Back-In-Stock Waitlist: tell waiting customers when a plant is back\nChecks your Stock and Waitlist sheets every hour. When a plant someone is waiting for has stock again, it emails only the people waiting for that plant, one note per customer (several plants are listed in one email), respects the opt-out column and a daily send cap, then marks the requests as notified and logs them.\n\n**Setup**\n1. Create a Google Sheet with three tabs: Stock, Waitlist and Log. Use the header rows in the sample files (sample/ folder). Copy the sheet ID from its URL into the Config node (sheetId).\n2. Stock tab: one row per plant with plant, qty (number you update when stock arrives or sells), price (optional) and link (optional product page). Waitlist tab: request_id (any unique value), customer, email, plant (spelled as in Stock), requested_date (YYYY-MM-DD), notified, notified_date, opt_out. Leave notified, notified_date and opt_out empty for new requests. Log tab: date, request_id, email, plant.\n3. In Config set your shop name, contact line, opt-out text, dailyCap (maximum customers emailed per day) and notifyMinQty (minimum qty that counts as in stock).\n4. Attach credentials on nodes with a warning icon: Google Sheets OAuth2 (three sheet nodes plus update and append) and your SMTP account. Only email people who asked to be told: consent and email rules vary by country. Add an opt_out value (yes) for anyone who asks to stop.\n5. Run once with Execute workflow using one test row with your own email address, check the email and that notified and notified_date were filled in, then activate. The flow checks the sheet every hour: it emails each waiting customer once per plant (the notified column is the memory) and groups several plants for one customer into one email.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "ad05b8c0-3834-5d3b-9380-cb7c60dc029c",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Stock",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Stock": {
+   "main": [
+    [
+     {
+      "node": "Pack stock",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pack stock": {
+   "main": [
+    [
+     {
+      "node": "Read Waitlist",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Waitlist": {
+   "main": [
+    [
+     {
+      "node": "Build notifications",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build notifications": {
+   "main": [
+    [
+     {
+      "node": "Send email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send email": {
+   "main": [
+    [
+     {
+      "node": "Expand rows",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Expand rows": {
+   "main": [
+    [
+     {
+      "node": "Mark notified",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mark notified": {
+   "main": [
+    [
+     {
+      "node": "Log notification",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}
