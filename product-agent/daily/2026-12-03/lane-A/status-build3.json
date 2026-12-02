@@ -1,0 +1,38 @@
+[
+ {
+  "id": "d20261203-A03",
+  "name": "COD Settlement Desk: Rider Cash Collection and Shortage Ledger",
+  "slug": "cod-settlement-desk-rider-cash-ledger",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "28 unit + 18 Chromium 390px checks pass. Chromium only; print and CSV download click not tested."
+ },
+ {
+  "id": "d20261203-A05",
+  "name": "DropDesk: Courier Job Sheet, Driver Assignment and Payout Tracker",
+  "slug": "dropdesk-courier-job-board-payout",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "30 unit + 20 Chromium 390px checks pass. Chromium only; print and downloads not tested."
+ },
+ {
+  "id": "d20261203-A07",
+  "name": "Dispatch Fee Compare: Percent vs Flat Weekly vs Hidden Fees",
+  "slug": "dispatch-fee-compare-percent-flat-hidden",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "34 unit + 17 Chromium 390px checks pass. Example fee figures are low-confidence public-page illustrations."
+ },
+ {
+  "id": "d20261203-A14",
+  "name": "Coat-Interval Rebooking Sheet for Groomers",
+  "slug": "coat-interval-rebooking-sheet-groomers",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "4,565 formulas, 0 errors, 456 checks vs Python model after LibreOffice recalc, plus edge cases. Not opened in real Excel or Google Sheets. Evidence low."
+ }
+]
