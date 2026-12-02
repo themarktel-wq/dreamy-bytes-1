@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FeedBoard: Barn Feed Chart and Daily Care Sheet Generator</title>
+<style>
+:root{--ink:#22301f;--mut:#5f6b5c;--bg:#f2f5ee;--card:#fff;--line:#d3dccb;--acc:#3f6b2a;--bad:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:20px;margin:0;flex:1 1 auto}
+button,input,select,textarea{font:inherit}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}button:hover{background:#f5f9f1}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.45)}
+main{padding:14px 16px 40px;max-width:1500px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid var(--line);padding:3px 4px;text-align:left;font-size:13px;vertical-align:top}th{background:#e9f0e2;white-space:nowrap}
+td input,td textarea,td select{width:100%;min-width:60px;padding:4px 6px;border:1px solid transparent;border-radius:6px;background:#fbfdf9}td input:focus,td textarea:focus,td select:focus{border-color:var(--acc);background:#fff;outline:none}
+td input.sm{min-width:48px}td textarea{resize:vertical;min-height:30px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1 1 160px}
+label{display:block;margin:6px 0 3px;font-weight:600;font-size:13px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.dim{color:var(--mut);font-size:12px}.err{color:var(--bad);font-size:13px;min-height:18px}
+#print-area{display:none}
+@page{margin:10mm}
+@media print{body{background:#fff;color:#000}header,main{display:none!important}#print-area{display:block}
+#print-area h1{margin:0 0 4px;font-size:26pt}#print-area .sub{font-size:13pt;margin-bottom:8px}
+#print-area table{width:100%;border-collapse:collapse}#print-area th,#print-area td{border:2px solid #000;padding:6px 8px;font-size:15pt;vertical-align:top}#print-area th{background:#ddd}
+#print-area.checklist th,#print-area.checklist td{font-size:12pt;padding:4px 6px}#print-area .box{display:inline-block;width:16px;height:16px;border:2px solid #000;margin-right:6px;vertical-align:middle}
+#print-area .big{font-weight:700}#print-area tr{page-break-inside:avoid;break-inside:avoid}#print-area .foot{margin-top:10px;font-size:12pt}}
+</style>
+</head>
+<body>
+<header><h1 id="title">FeedBoard</h1><button id="btn-board">Print feed board</button><button id="btn-check">Print daily checklist</button></header>
+<main>
+<div class="card"><div class="row"><div><label for="s-barn">Barn name</label><input type="text" id="s-barn"></div><div><label for="s-paper">Paper</label><select id="s-paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></div><div><label for="s-font">Wall chart text size</label><select id="s-font"><option value="15">Large (15 pt)</option><option value="18">Extra large (18 pt)</option><option value="12">Medium (12 pt)</option></select></div><div><label for="s-date">Date on printouts</label><select id="s-date"><option value="today">Print today's date</option><option value="blank">Leave blank to write in</option></select></div></div></div>
+<div class="card"><div class="bar"><button class="pri" id="btn-add">+ Add horse</button><button id="btn-demo">Load sample barn</button><button id="btn-sort">Sort by stall</button><button id="btn-export">Export JSON</button><label class="dim" style="display:inline;margin:0">Import: <input type="file" id="f-import" accept=".json,application/json"></label><button class="bad" id="btn-clear">Clear all</button><span class="dim" id="count"></span></div>
+<div class="wrap"><table id="tb"><thead><tr><th>Horse</th><th>Stall</th><th>AM hay</th><th>AM grain</th><th>PM hay</th><th>PM grain</th><th>Supplements</th><th>Meds / vet note</th><th>Turnout</th><th>Blanket</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="dim">Type amounts the way your barn says them (for example "2 flakes", "1.5 scoops", "1 lb"). Changes save in this browser as you type. Leave a cell empty if it does not apply: empty cells print as a dash.</p><div class="err" id="msg"></div></div>
+<div class="card"><h2 style="margin:0 0 6px;font-size:16px">Preview</h2><div class="dim">The two buttons in the header print the wall chart (landscape, large text) and the AM/PM checklist (portrait). Use your browser's print dialog and choose "Save as PDF" if you want a file.</div></div>
+</main>
+<div id="print-area"></div>
+<style id="pg"></style>
+<script>
+(function(){
+'use strict';
+var KEY='feedboard_v1',qs=new URLSearchParams(location.search);
+function $(id){return document.getElementById(id)}
+function pad(n){return (n<10?'0':'')+n}
+function today(){var t=qs.get('today');if(t&&/^\d{4}-\d{2}-\d{2}$/.test(t))return t;var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var COLS=['name','stall','amhay','amgrain','pmhay','pmgrain','supp','meds','turnout','blanket','notes'];
+function defaults(){return {v:1,settings:{barn:'My Barn',paper:'A4',font:'15',date:'today'},horses:[]}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function valid(o){return o&&typeof o==='object'&&o.settings&&typeof o.settings==='object'&&Array.isArray(o.horses)&&o.horses.every(function(h){return h&&typeof h==='object'&&typeof h.name==='string'})}
+function blank(){var h={};COLS.forEach(function(c){h[c]=''});return h}
+function render(){$('title').textContent=(S.settings.barn||'My Barn')+' - FeedBoard';$('s-barn').value=S.settings.barn;$('s-paper').value=S.settings.paper;$('s-font').value=S.settings.font;$('s-date').value=S.settings.date;
+  var tb=$('tb').querySelector('tbody');tb.innerHTML='';
+  S.horses.forEach(function(h,i){var tr=document.createElement('tr');tr.dataset.i=i;
+    tr.innerHTML=COLS.map(function(c){var big=(c==='supp'||c==='meds'||c==='notes');return '<td>'+(big?'<textarea rows="1" data-c="'+c+'">'+esc(h[c])+'</textarea>':'<input type="text" class="'+(c==='stall'?'sm':'')+'" data-c="'+c+'" value="'+esc(h[c])+'">')+'</td>'}).join('')+'<td><button data-del="'+i+'" title="Delete this horse">Delete</button></td>';tb.appendChild(tr)});
+  $('count').textContent=S.horses.length+' horse'+(S.horses.length===1?'':'s')}
+function sortKey(s){var m=String(s||'').match(/^(\d+)(.*)$/);return m?[0,+m[1],m[2]]:[1,0,String(s||'')]}
+function cmpStall(a,b){var x=sortKey(a.stall),y=sortKey(b.stall);for(var k=0;k<3;k++){if(x[k]<y[k])return -1;if(x[k]>y[k])return 1}return 0}
+function dash(v){v=String(v||'').trim();return v?esc(v):'&ndash;'}
+function dateStr(){return S.settings.date==='today'?today():'_______________'}
+function pageCss(land){var sz=(S.settings.paper==='Letter'?'letter':'A4')+(land?' landscape':' portrait');$('pg').textContent='@media print{@page{size:'+sz+';margin:10mm}}'}
+function named(){var hs=S.horses.filter(function(h){return h.name.trim()});if(hs.length<S.horses.length)$('msg').textContent=(S.horses.length-hs.length)+' row(s) without a horse name were left off the printout.';else $('msg').textContent='';return hs}
+function boardHTML(){var hs=named().slice().sort(cmpStall),fs=+S.settings.font;
+  var h='<h1>'+esc(S.settings.barn)+' - Feed Board</h1><div class="sub">'+esc(dateStr())+'</div><table style="font-size:'+fs+'pt"><thead><tr><th>Stall</th><th>Horse</th><th>AM</th><th>PM</th><th>Supplements</th><th>Meds / vet</th><th>Turnout</th><th>Blanket</th></tr></thead><tbody>';
+  hs.forEach(function(x){var am=[x.amhay&&'Hay: '+x.amhay,x.amgrain&&'Grain: '+x.amgrain].filter(Boolean),pm=[x.pmhay&&'Hay: '+x.pmhay,x.pmgrain&&'Grain: '+x.pmgrain].filter(Boolean);
+    h+='<tr><td class="big">'+dash(x.stall)+'</td><td class="big">'+esc(x.name)+(x.notes?'<div style="font-size:.6em;font-weight:400">'+esc(x.notes)+'</div>':'')+'</td><td>'+(am.length?am.map(esc).join('<br>'):'&ndash;')+'</td><td>'+(pm.length?pm.map(esc).join('<br>'):'&ndash;')+'</td><td>'+dash(x.supp)+'</td><td>'+dash(x.meds)+'</td><td>'+dash(x.turnout)+'</td><td>'+dash(x.blanket)+'</td></tr>'});
+  return h+'</tbody></table>'+(hs.length?'':'<p>No horses yet.</p>')}
+function checkHTML(){var hs=named().slice().sort(cmpStall);var box='<span class="box"></span>';
+  var h='<h1>'+esc(S.settings.barn)+' - Daily Care Sheet</h1><div class="sub">Date: '+esc(dateStr())+' &nbsp; AM staff: ____________ &nbsp; PM staff: ____________</div><table><thead><tr><th>Stall / horse</th><th>AM feed</th><th>AM checks</th><th>PM feed</th><th>PM checks</th></tr></thead><tbody>';
+  hs.forEach(function(x){var am=[x.amhay&&'Hay: '+x.amhay,x.amgrain&&'Grain: '+x.amgrain,x.supp&&'Supp: '+x.supp].filter(Boolean),pm=[x.pmhay&&'Hay: '+x.pmhay,x.pmgrain&&'Grain: '+x.pmgrain,x.supp&&'Supp: '+x.supp].filter(Boolean);
+    var amc=box+'Water checked<br>'+box+(x.turnout?'Turnout out: '+esc(x.turnout):'Turnout (if any)')+(x.meds?'<br>'+box+'Meds: '+esc(x.meds):'')+(x.blanket?'<br>'+box+'Blanket: '+esc(x.blanket):''),pmc=box+'Water checked<br>'+box+'Brought in / checked<br>'+(x.meds?box+'Meds: '+esc(x.meds)+'<br>':'')+box+'Blanket / fly gear';
+    h+='<tr><td class="big">'+esc(x.stall?x.stall+' - ':'')+esc(x.name)+(x.notes?'<div style="font-weight:400;font-size:10pt">'+esc(x.notes)+'</div>':'')+'</td><td>'+box+(am.length?am.map(esc).join('<br>'+box):'fed')+'</td><td>'+amc+'</td><td>'+box+(pm.length?pm.map(esc).join('<br>'+box):'fed')+'</td><td>'+pmc+'</td></tr>'});
+  return h+'</tbody></table><div class="foot">Concerns (colic signs, lameness, not eating, wounds): ____________________________________________</div>'}
+function doPrint(kind){var pa=$('print-area');pa.className=kind==='check'?'checklist':'';pa.innerHTML=kind==='check'?checkHTML():boardHTML();pageCss(kind!=='check');window.__fbLast=kind;try{window.print()}catch(e){}}
+function download(name,text){var b=new Blob([text],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function demo(){S=defaults();S.settings.barn='Maple Ridge Barn (sample)';
+  S.horses=[['Biscuit','1','2 flakes','1 scoop senior','2 flakes','1 scoop senior','Joint supplement 1 scoop','','Out 8-4, dry lot','Rug if below 40F','Cribs: watch the stall door'],['Atlas','2','3 flakes','2 scoops ration balancer','3 flakes','2 scoops ration balancer','Electrolytes in summer','Bute 1 g AM (vet, until Fri)','Out 7-5 with Moose','',''],['Juniper','3','1.5 flakes','0.5 scoop','1.5 flakes','0.5 scoop','Hoof supplement','','Out 8-4','Rug if below 30F','Easy keeper, no extra treats'],['Moose','4','4 flakes','3 scoops beet pulp mash','4 flakes','3 scoops beet pulp mash','Weight gain oil 60 ml','','Out 7-5 with Atlas','Heavy rug below 20F','Soak pulp 30 min'],['Willow','5','2 flakes','1 scoop','2 flakes','1 scoop','','Eye ointment AM and PM','In until 10, then out','','Fly mask when out'],['Duke','6','2 flakes','none','2 flakes','none','Gastric support 1 dose','','Out 9-3','Rug if wet','School horse, no grain']].map(function(a){var h=blank();COLS.forEach(function(c,i){h[c]=a[i]});return h});save()}
+// ---- events
+document.addEventListener('input',function(e){var t=e.target;if(!(t instanceof Element))return;var tr=t.closest('#tb tbody tr');if(tr&&t.dataset.c){S.horses[+tr.dataset.i][t.dataset.c]=t.value;save();$('msg').textContent=''}
+  if(t.id==='s-barn'){S.settings.barn=t.value;save();$('title').textContent=(t.value||'My Barn')+' - FeedBoard'}});
+['s-paper','s-font','s-date'].forEach(function(id){$(id).onchange=function(){S.settings[id.slice(2)]=$(id).value;save()}});
+document.addEventListener('click',function(e){var b=e.target instanceof Element&&e.target.closest('button');if(!b)return;if(b.dataset.del!==undefined){var h=S.horses[+b.dataset.del];if(h&&confirm('Delete '+(h.name||'this row')+'?')){S.horses.splice(+b.dataset.del,1);save();render()}}});
+$('btn-add').onclick=function(){S.horses.push(blank());save();render();var r=$('tb').querySelectorAll('tbody tr');var l=r[r.length-1];if(l)l.querySelector('input').focus()};
+$('btn-demo').onclick=function(){if(S.horses.length&&!confirm('Replace the current list with the sample barn?'))return;demo();render()};
+$('btn-sort').onclick=function(){S.horses.sort(cmpStall);save();render()};
+$('btn-clear').onclick=function(){if(confirm('Delete every horse from the list?')){S.horses=[];save();render()}};
+$('btn-board').onclick=function(){doPrint('board')};$('btn-check').onclick=function(){doPrint('check')};
+$('btn-export').onclick=function(){download('feedboard-backup.json',JSON.stringify(S,null,1))};
+$('f-import').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!valid(o))throw 0;o.horses=o.horses.map(function(h){var n=blank();COLS.forEach(function(c){n[c]=String(h[c]==null?'':h[c])});return n});o.settings=Object.assign(defaults().settings,o.settings);S=o;save();$('msg').textContent='';render()}catch(x){$('msg').textContent='That file is not a FeedBoard backup. Nothing was changed.'}};r.readAsText(f);ev.target.value=''};
+window.__fb={state:function(){return JSON.parse(JSON.stringify(S))}};
+render();
+})();
+</script>
+</body>
+</html>
