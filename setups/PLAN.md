@@ -42,10 +42,10 @@ Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notio
 ## Status
 | # | Market | Niche | Brand | Status | Zip |
 |---|---|---|---|---|---|
-| 01 | Local (PK) | Clothing-brand launch kit (owner disliked — redo in buffer slot if time) | Rangkit | done | `setups/dist/Rangkit-Setup.zip` (6.8 MB) |
+| 01 | Local (PK) | Clothing-brand launch kit (owner disliked — redo in buffer slot if time) | Rangkit | done | `setups/dist/Rangkit-Setup.zip` (6.7 MB) |
 | 02 | International | AI UGC video ads course + kit (make UGC-style ads with AI actors/video tools; for brands, freelancers, agencies) | Castframe | done | `setups/dist/Castframe-Setup.zip` (6.3 MB) |
-| 03 | Local (PK) | AI content creator course (Urdu/English): AI reels, AI voice-over, faceless pages, CapCut + AI | Reelhouse | todo | |
-| 04 | International | AI assistants pack for small businesses (Custom GPT / Claude Project configs, system prompts, knowledge files — AI-SaaS style) | Agentdesk | todo | |
+| 03 | Local (PK) | AI content creator course (Urdu/English): AI reels, AI voice-over, faceless pages, CapCut + AI | Clipmint (Reelhouse taken) | done | `setups/dist/Clipmint-Setup.zip` (6.1 MB) |
+| 04 | International | AI assistants pack for small businesses (Custom GPT / Claude Project configs, system prompts, knowledge files — AI-SaaS style) | Officemind (Agentdesk taken) | done | `setups/dist/Officemind-Setup.zip` (5.8 MB) |
 | 05 | Local (PK) | E-commerce store launch course: Shopify + Daraz + Meta ads + COD ops | Storeline | todo | |
 | 06 | International | Faceless YouTube with AI course kit (niche research, scripts, voice, editing, SEO, monetisation) | Tubeforge | todo | |
 | 07 | Local (PK) | Meta Ads mastery course (Urdu) for freelancers & agency starters | Scalemint | todo | |

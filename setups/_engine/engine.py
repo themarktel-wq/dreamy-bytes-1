@@ -133,7 +133,7 @@ def build_visuals(cfg, out, tmp):
             f'<div style="padding:60px 70px;display:flex;flex-direction:column;height:100%;box-sizing:border-box;justify-content:space-between;position:relative">'
             f'<div style="display:flex;justify-content:space-between;align-items:center">{brand_html(cfg, 50, 40, fg, bg)}'
             f'<span class="pill" style="font-size:22px;padding:10px 20px;background:{ac};color:{bg}">{escape(cfg.CATEGORIES[p["cat"]])}</span></div>'
-            f'<div><div style="font-weight:700;font-size:28px;color:{fg};opacity:.75">No. {p["id"]:02d} · {escape(FMT.get(p["fmt"], p["fmt"]))}</div>'
+            f'<div><div style="font-weight:700;font-size:28px;color:{fg};opacity:.75">No. {p["id"]:02d} · {escape((p.get("fmt_label") or FMT.get(p["fmt"], p["fmt"])))}</div>'
             f'<div class="d" style="font-size:{80 if len(p["name"]) < 26 else 64}px;color:{fg};margin:12px 0 14px;max-width:880px">{escape(p["name"])}</div>'
             f'<div style="font-size:27px;color:{fg};opacity:.85;max-width:860px">{escape(p["tagline"])}</div></div>'
             f'<div style="height:10px;width:140px;border-radius:6px;background:{ac}"></div></div>', 1280, 720, bg)
@@ -341,7 +341,7 @@ def build_site(cfg, out, covers_dir):
         Image.open(src).convert("RGB").resize((640, 360), Image.LANCZOS).save(os.path.join(out, "assets", "covers", f"{p['id']:02d}-{p['slug']}.webp"), "WEBP", quality=82)
     img = lambda p: f"assets/covers/{p['id']:02d}-{p['slug']}.webp"
     data = {"local": local, "whatsapp": b.get("whatsapp", ""), "waText": S.get("wa_text", ""), "labels": S["labels"],
-            "products": [dict(id=p["id"], slug=p["slug"], name=p["name"], catName=cfg.CATEGORIES[p["cat"]], fmt=FMT.get(p["fmt"], p["fmt"]), desc=p["desc"],
+            "products": [dict(id=p["id"], slug=p["slug"], name=p["name"], catName=cfg.CATEGORIES[p["cat"]], fmt=(p.get("fmt_label") or FMT.get(p["fmt"], p["fmt"])), desc=p["desc"],
                               outcomes=p["outcomes"], includes=p["includes"], priceLabel=money(cfg, p["price"]), mrpLabel=money(cfg, p["mrp"]), img=img(p)) for p in cfg.PRODUCTS]}
     chips = f'<button class="chip on" data-cat="all">{escape(S["labels"]["all"])}</button>' + "".join(f'<button class="chip" data-cat="{k}">{escape(v)}</button>' for k, v in cfg.CATEGORIES.items())
     cards = "".join(f'''<article class="card reveal" data-cat="{p["cat"]}" data-slug="{p["slug"]}" tabindex="0"><div class="thumb"><img src="{img(p)}" alt="{escape(p["name"])}" loading="lazy" width="640" height="360"></div>
@@ -404,7 +404,7 @@ await p.pdf({path:process.argv[3],format:'A4',printBackground:true,margin:{top:'
 
 def start_md(cfg):
     b = cfg.BRAND
-    rows = "\n".join(f"| {p['id']:02d} | {p['name']} | {cfg.CATEGORIES[p['cat']]} | {FMT.get(p['fmt'], p['fmt'])} | {money(cfg, p['price'])} |" for p in cfg.PRODUCTS)
+    rows = "\n".join(f"| {p['id']:02d} | {p['name']} | {cfg.CATEGORIES[p['cat']]} | {p.get('fmt_label') or FMT.get(p['fmt'], p['fmt'])} | {money(cfg, p['price'])} |" for p in cfg.PRODUCTS)
     launch = cfg.LAUNCH_LOCAL if b["market"] == "local" else cfg.LAUNCH_INTL
     return f"""# {b['name']} — Start here
 
