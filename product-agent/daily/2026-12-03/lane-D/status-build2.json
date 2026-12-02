@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261203-D03",
+  "name": "Flock Age and Replacement Planner",
+  "slug": "flock-age-replacement-planner",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261203-D04",
+  "name": "Egg Carton Label and Compliance Checklist Pack",
+  "slug": "egg-carton-label-compliance-pack",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261203-D07",
+  "name": "Sell-Through and Markdown Planner",
+  "slug": "sell-through-markdown-planner",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261203-D08",
+  "name": "Crop Back-Planner Sheet",
+  "slug": "crop-back-planner-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261203-D13",
+  "name": "Nuc and Queen Preorder Waitlist Manager",
+  "slug": "nuc-queen-preorder-waitlist-manager",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ }
+]
