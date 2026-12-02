@@ -1,0 +1,352 @@
+[
+ {
+  "id": "d20261203-A01",
+  "niche": "courier and delivery riders",
+  "type": "single-file-html-app-or-builder",
+  "name": "RideNet: Delivery Shift Profit per Hour and per Mile Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Shift log that nets fuel, a per-mile vehicle cost you choose and app fees out of gross pay and shows the true profit per hour and per mile for each platform, day and zone, so a rider can see which shifts are not worth riding.",
+  "persona": "Solo courier or food/parcel delivery rider working one or more apps or direct clients (US, UK, Pakistan).",
+  "pain_points": [
+   "Advertised pay hides fuel, wear and fees",
+   "Rising fuel prices make some shifts unprofitable",
+   "Mileage logged in notes or not at all"
+  ],
+  "pitch_points": [
+   "See real profit per hour",
+   "Compare apps, days and zones",
+   "Works in USD, GBP or PKR; no subscription"
+  ],
+  "spec": "Single-file HTML (vanilla JS, localStorage, no network). Settings: currency symbol, distance unit (mi/km), fuel price per litre/gallon, vehicle fuel economy (km/l or mpg), extra cost per distance unit (wear, tyres, insurance share; user-entered, blank by default), optional reference rate box ('IRS standard mileage rate, verify at irs.gov' pre-filled blank, editable; NO tax advice text). Shift entry: date, platform/client, start, end, gross pay incl tips, platform fees, distance, deliveries count, notes. Calculations: hours=(end-start); fuel_cost=distance/economy*fuel_price; vehicle_cost=distance*cost_per_unit; net=gross-fees-fuel_cost-vehicle_cost; net_per_hour=net/hours; net_per_distance=net/distance; net_per_delivery. Views: shift table, summary by platform/weekday/week, 'worst 5 shifts' list, break-even fuel price (fuel price at which net=0 for the average shift), CSV export, JSON backup. Sample data: 12 labelled sample shifts across 3 platforms (clearly marked SAMPLE with Clear sample button). Tests (node, formula functions): shift 4h, gross 52, fees 6, 60 km at 15 km/l and fuel 3.5/l = 14 fuel, other cost 0.1/km=6 -> net 26, net/hour 6.5, net/km 0.433; zero hours handled. Phone-width browser check. Evidence: K2, K3, K4, K5.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A02",
+  "niche": "courier and delivery riders",
+  "type": "single-file-html-app-or-builder",
+  "name": "RateCard Pro: Courier Quote and Surcharge Builder",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Builds a courier rate card from the operator's own cost per mile and hourly target (base fee covering included miles, per-mile rate beyond, wait-time grace and per-minute rate, after-hours, holiday and multi-stop surcharges) and prints a customer quote that shows the working.",
+  "persona": "Small courier firm or independent same-day courier quoting local business customers.",
+  "pain_points": [
+   "Quotes made by feel or copied from apps",
+   "Waiting time and after-hours work go unpaid",
+   "Customers argue about surcharges"
+  ],
+  "pitch_points": [
+   "Price from your costs",
+   "Surcharges explained on the quote",
+   "Printable rate card and per-job quote"
+  ],
+  "spec": "Single-file HTML. Inputs: cost per distance unit, target hourly income, average speed, included distance in base fee, base fee, per-distance rate beyond included, wait grace minutes, per-minute wait rate (default = hourly target/60 shown as suggestion), surcharges (after-hours flat, weekend %, holiday flat, urgent %, extra stop flat, return trip %), fuel surcharge % (editable). Quote screen: pickup, drop-off, distance, expected wait, options -> line items and total with margin check (price - est cost)/price where est cost = distance*cost per unit + (drive time + wait)*hourly target. Rate-card print view (A4) and quote print view. localStorage presets, JSON export. Reference box 'examples seen in public rate cards' lists K7 numbers as illustration only. Tests: base 35 incl 10 miles, 14 miles, 2.5/mile beyond -> 45; wait 20 min with grace 15 at 1.0/min -> 5; surcharge combos; margin warnings when below 0. Phone-width check. Evidence K7, K8.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A03",
+  "niche": "courier and delivery riders",
+  "type": "single-file-html-app-or-builder",
+  "name": "COD Settlement Desk: Rider Cash Collection and Shortage Ledger",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Daily desk for COD courier firms: per rider, orders out, delivered, failed/returned, cash due versus cash handed in, shortage or excess carried forward, with a printable settlement slip both sides sign, replacing WhatsApp tallies.",
+  "persona": "Owner or dispatcher of a small COD/e-commerce delivery team (Pakistan and similar markets).",
+  "pain_points": [
+   "Riders hand cash in late or short",
+   "Failed deliveries not marked, so totals do not match",
+   "Disputes at end of day with no record"
+  ],
+  "pitch_points": [
+   "One screen per rider per day",
+   "Shortage carry-forward",
+   "Signed settlement slip"
+  ],
+  "spec": "Single-file HTML (localStorage). Entities: riders (name, phone, base pay per day or per delivery, optional per-delivery bonus), days, orders (order no, customer ref, COD amount, status: out/delivered/failed/returned/partial, note, delivery fee). Day view per rider: cash_due = sum(COD amount where delivered) + partial amounts; cash_handed (user enters, can be multiple entries with time/method e.g. cash/bank/Raast reference text); shortage = cash_due - cash_handed (positive = owed by rider); carry-forward balance across days; rider pay = base + per-delivery*delivered - agreed deductions (user-set, no penalties preset). Printable slip with signature lines. Bulk add orders by pasting lines 'ref,amount'. Merchant view: totals per merchant for remittance. CSV export. Currency PKR default, editable. Tests: rider with 10 orders (7 delivered amounts 1000..., 2 failed, 1 returned), handed in = due minus 500 -> shortage 500 and carry-forward; partial payments over two days. Phone-width check. Not payroll or legal advice. Evidence K6.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A04",
+  "niche": "courier and delivery riders",
+  "type": "excel-google-sheets-template",
+  "name": "Fuel Shock Break-Even Sheet for Delivery Riders (PKR/USD)",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Spreadsheet where the rider types today's petrol price and sees how many deliveries a day are needed to break even, what per-order payout is needed, and what happens if petrol rises by a further 10, 20 or 30 percent, built for markets with sudden fuel price changes.",
+  "persona": "Motorbike delivery riders and rider-fleet owners in Pakistan and similar markets.",
+  "pain_points": [
+   "Fuel price jumps cut take-home pay",
+   "Platform payouts do not follow fuel prices",
+   "Riders cannot see break-even"
+  ],
+  "pitch_points": [
+   "Break-even in one number",
+   "What-if on petrol price",
+   "Works in PKR or any currency"
+  ],
+  "spec": "Sheets: Inputs (petrol price per litre, bike km per litre, km per delivery incl return, deliveries target per day, payout per delivery, bonus per day, maintenance per km, phone data per day, days worked per month, other daily costs), Calc, Scenarios, Instructions. Formulas: fuel per delivery = km_per_delivery/km_per_litre*petrol; cost per delivery = fuel + maintenance*km + (data+other)/deliveries; net per delivery = payout - cost; daily net = deliveries*net + bonus; break-even deliveries per day = fixed daily costs/(payout - variable per delivery); required payout for target daily net; scenario table petrol +0/10/20/30 percent and deliveries 10-40 (2D grid, conditional colours). Sample data uses ILLUSTRATIVE inputs labelled as such (not market data; K5 anecdotes cited in instructions only). verify via LibreOffice recalc, zero formula errors, 3 independent expected-value checks in Python. Evidence K5, K2.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A05",
+  "niche": "courier and delivery riders",
+  "type": "single-file-html-app-or-builder",
+  "name": "DropDesk: Courier Job Sheet, Driver Assignment and Payout Tracker",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Lightweight job board for 2-15 drivers: log each job, assign a driver, track status and proof-of-delivery notes, and generate each driver's payout for the day or week from their own pay rule, no per-driver software subscription.",
+  "persona": "Small courier firm owner/dispatcher running a handful of drivers on phone and WhatsApp.",
+  "pain_points": [
+   "Jobs lost in chat threads",
+   "Drivers' pay calculated by hand",
+   "No proof-of-delivery record when clients dispute"
+  ],
+  "pitch_points": [
+   "One board for jobs",
+   "Automatic driver pay",
+   "Client statement per period"
+  ],
+  "spec": "Single-file HTML (localStorage, JSON/CSV import-export). Entities: clients (name, contact, rate-card note), drivers (name, pay rule: percent of fee or flat per job or per distance), jobs (id, date/time, client, pickup, drop-off, distance optional, fee, driver, status: new/assigned/picked up/delivered/failed, POD note (name received/time), waiting minutes). Views: today board by status columns (tap to advance), driver day sheet, weekly payout table = sum by pay rule, client statement (jobs and totals, printable), unpaid invoices list (client paid yes/no). No maps/GPS. Tests: pay rules (30% of 40 fee = 12, flat 8, per-km 0.5*14=7), statement totals, status transitions. Phone-width check. Evidence K8 (competitors $99-619 per month).",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A06",
+  "niche": "logistics dispatchers",
+  "type": "single-file-html-app-or-builder",
+  "name": "LoadCheck: Per-Load Profit with Deadhead and Break-Even Rate",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Load check that counts empty (deadhead) miles in the denominator, adds tolls, fuel and the dispatch fee, and tells a carrier or dispatcher at once whether an offered rate is above or below break-even on TOTAL miles, with a counter-offer rate for a target margin.",
+  "persona": "Independent dispatcher or owner-operator/small carrier deciding whether to accept a load.",
+  "pain_points": [
+   "A rate that looks fine on loaded miles loses money after deadhead",
+   "Cost per mile unknown or guessed",
+   "Dispatch percentage and tolls forgotten"
+  ],
+  "pitch_points": [
+   "Yes/no in 10 seconds",
+   "Break-even on total miles",
+   "Counter-offer rate"
+  ],
+  "spec": "Single-file HTML. Truck profile (saved): weekly fixed costs (truck payment, insurance, permits, other), planned weekly total miles, variable cost per mile (fuel via mpg x price, maintenance, tires; or direct entry), driver pay per mile or percent, dispatch fee percent. Load entry: origin/destination labels, loaded miles, deadhead miles to pickup, deadhead after delivery (optional), offered line-haul rate (flat or per loaded mile), fuel surcharge, tolls, lumper/other, detention expected hours. Formulas: break_even_rpm_total = weekly_fixed/weekly_total_miles + variable_cpm; load_cost = (loaded+deadhead)*(fixed_per_mile + variable_cpm) + tolls + other; dispatch_fee = pct*gross; net = gross - load_cost - dispatch_fee; effective rate per total mile = gross/(loaded+deadhead); counter-offer = (load_cost + target_margin_pct handling)/ (1 - dispatch_pct). Output green/amber/red; compare against a user-entered reference cost per mile (ATRI 2025 average $2.336 shown as an editable reference, K2/L2). Load history list with CSV export. Tests: loaded 800, deadhead 100, offer 2000 flat, fixed 1500/week over 3000 miles = 0.5/mile + variable 1.2 -> cost 900*1.7=1530; dispatch 8% = 160 -> net 310; rate per total mile 2.22 vs break-even 1.7; plus a losing example under 25% deadhead. Phone-width check. Evidence L2, L3, L4. No regulatory advice.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A07",
+  "niche": "logistics dispatchers",
+  "type": "single-file-html-app-or-builder",
+  "name": "Dispatch Fee Compare: Percent vs Flat Weekly vs Hidden Fees",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Two-sided calculator that shows, for the same truck and weeks of loads, what a dispatch service costs under a percentage, a flat weekly fee, or a percentage plus weekly tech and setup fees, and where the plans cross over, from the carrier's or the dispatcher's side.",
+  "persona": "Owner-operator choosing a dispatcher, or a new dispatcher setting prices.",
+  "pain_points": [
+   "Hidden weekly tech/setup fees change the real percentage",
+   "Hard to compare percent and flat fees",
+   "Dispatchers unsure how to price for small trucks"
+  ],
+  "pitch_points": [
+   "Real fee as a percent of gross",
+   "Crossover weekly gross",
+   "Printable comparison"
+  ],
+  "spec": "Single-file HTML. Inputs: average weekly gross, loads per week, plans (up to 4): name, percent of gross, flat weekly fee, weekly tech fee, one-time setup fee, minimum weekly fee, notes. Outputs: weekly and 12-week cost per plan, effective percent of gross, crossover weekly gross between plans (solve linear equations), best plan per scenario (gross low/average/high user-entered). Dispatcher mode: required percent to earn a target monthly income from N trucks at given gross. Presets from L4 (5-10 percent, ~$350 weekly, $25-75 tech) shown only as clearly editable examples. Chart-free table output + print view. Tests: 8% of 6000 = 480 vs flat 350 + tech 50 = 400 crossover at gross 5000 (350+50)/0.08. Phone-width check. Evidence L4. Not legal advice.",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261203-A08",
+  "niche": "logistics dispatchers",
+  "type": "single-file-html-app-or-builder",
+  "name": "DetentionLog: Wait-Time Proof and Claim Builder",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Timestamp log for pickups and deliveries that computes billable detention after your free-time hours, builds a claim message and invoice line for the broker, and tracks which claims were paid, partly paid or ignored.",
+  "persona": "Owner-operator, small carrier and dispatcher handling broker relations.",
+  "pain_points": [
+   "Detention often unpaid or disputed",
+   "No clean record of arrival/departure times",
+   "Claims forgotten after the load is paid"
+  ],
+  "pitch_points": [
+   "Evidence in one place",
+   "Claim text ready to send",
+   "See broker pay-rate history"
+  ],
+  "spec": "Single-file HTML. Entities: brokers (name, contact, detention terms note), loads (ref, broker, date, facility, type pickup/delivery, appointment time, arrival time, check-in time, departure time, free hours default 2 (editable), hourly detention rate (default blank/editable), notes, photo reference note). Calc: wait_hours = departure - arrival (or check-in per setting), billable = max(0, wait - free), claim = billable * rate rounded to quarter hours (option). Claim status: not sent/sent/paid/partial/denied with paid amount and dates. Outputs: claim message template (copyable), PDF/print claim sheet, per-broker summary: claims sent, paid %, average days to pay, total unpaid. No claim of legal entitlement: README says rate confirmation terms decide. Tests: arrival 08:00, depart 12:30, free 2h, rate 40 -> 2.5 billable -> 100; quarter-hour rounding; broker summary percentages. Phone-width check. Evidence L5.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A09",
+  "niche": "logistics dispatchers",
+  "type": "excel-google-sheets-template",
+  "name": "Load Paperwork and Cash Tracker (Rate Con, POD, Invoice, Factoring)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "One sheet per carrier showing each load's paperwork status (rate confirmation, bill of lading, proof of delivery, invoice sent, paid), days since invoice, expected cash with an optional factoring fee, and an overdue list, so nothing sits unbilled.",
+  "persona": "Small carrier or dispatcher who handles paperwork for 1-10 trucks.",
+  "pain_points": [
+   "Invoices delayed because POD is missing",
+   "Late-paying brokers not chased",
+   "Factoring cost not visible per load"
+  ],
+  "pitch_points": [
+   "Never miss an invoice",
+   "See cash due this week",
+   "Factoring fee per load"
+  ],
+  "spec": "Sheets: Loads (load ref, truck, broker, pickup date, delivery date, gross, rate con received Y/N, BOL Y/N, POD Y/N, invoice date, payment terms days, factored Y/N, paid date, paid amount), Brokers (name, avg days to pay formula), Dashboard (unbilled loads, invoiced not paid, overdue by 30/45/60 days via COUNTIFS, expected cash by week via SUMIFS), Settings (factoring fee percent default blank, advance percent). Formulas: due date = invoice + terms; days outstanding = TODAY()-invoice when unpaid; factoring fee = gross*pct if factored; net cash = gross - fee; broker average days to pay = AVERAGEIFS. Data validation lists, conditional formatting (red overdue). 15 sample loads, 4 brokers labelled SAMPLE. Verify by recalc + expected-value checks. Evidence L6. Not financial advice.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A10",
+  "niche": "logistics dispatchers",
+  "type": "excel-google-sheets-template",
+  "name": "Dispatcher Weekly Settlement Sheet (per truck, per load, net to carrier)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Weekly settlement per truck that lists loads, gross, dispatch fee, fuel, tolls and other deductions, shows net to the carrier and compares the week's cost per mile with the ATRI reference, ready to send to the owner-operator.",
+  "persona": "Independent dispatcher serving several owner-operators.",
+  "pain_points": [
+   "Weekly settlement done in messages",
+   "Disputes about fees and deductions",
+   "Carriers unaware of true cost per mile"
+  ],
+  "pitch_points": [
+   "Clean weekly statement",
+   "Fee and deductions transparent",
+   "Cost-per-mile check"
+  ],
+  "spec": "Sheets: Trucks (truck id, carrier name, fee percent or flat weekly, tech fee), Loads (week, truck, load ref, loaded miles, deadhead miles, gross), Expenses (week, truck, type fuel/tolls/repairs/other, amount), Settlement (select truck+week via data validation; table of loads, gross total, dispatch fee, deductions, net; miles total, cost per mile, net per mile; reference cell for ATRI 2025 average $2.336 editable), Instructions. Print-ready layout. 2 trucks x 2 weeks sample labelled SAMPLE. Verify recalc and expected values (fee 8% of 6,000=480). Evidence L2, L4.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A11",
+  "niche": "pet groomers",
+  "type": "single-file-html-app-or-builder",
+  "name": "PayPlan Compare: Groomer Hourly vs Commission vs Greater-Of",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Runs a groomer's or salon's real week of tickets through hourly, commission, greater-of (hourly floor versus commission) and hourly-plus-production-bonus pay plans and shows pay and salon margin under each, so an owner can see what a plan change would do before announcing it.",
+  "persona": "Owner of a grooming salon with 1-5 employee groomers.",
+  "pain_points": [
+   "Commission shifts scheduling risk onto groomers",
+   "Pay-plan changes cause resignations",
+   "Owners cannot see margin per plan"
+  ],
+  "pitch_points": [
+   "Side-by-side pay plans",
+   "Per-groomer and salon margin",
+   "Print summary to discuss with staff"
+  ],
+  "spec": "Single-file HTML. Groomer profiles (name, hours paid per week, hourly floor, commission percent, bonus rule: bonus per dog over N or points). Week data: tickets table per groomer (date, dog/service label, price, minutes, tip optional excluded from pay unless set). Plans: A hourly = hours*rate; B commission = pct*sum(price); C greater-of = max(A,B) per week (and per day option); D hourly + bonus = A + bonus*(dogs over threshold). Outputs: pay per plan per groomer, salon revenue less pay (before other costs) and pay as percent of revenue, dogs/hour, revenue per hour; highlight plans where a groomer earns less than current. Benchmarks box: 'commission 40-60 percent (vendor), Payscale self-reported average ~$17.33/hour' as editable references only. Sample data 2 groomers, 25 tickets labelled SAMPLE. Tests: groomer 30h at 17.5 = 525; commission 50% of 1,000 = 500; greater-of 525; bonus 5 dogs over threshold x 4 = 20. Phone-width check. Not employment-law advice. Evidence G3.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A12",
+  "niche": "pet groomers",
+  "type": "single-file-html-app-or-builder",
+  "name": "VanDay Planner: Mobile Grooming Day Profit and Stop Order",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Plans a mobile groomer's day: stops with drive, setup and groom minutes, how many dogs fit, fuel and water cost per day, and profit per van-hour, with a far-stop travel fee suggestion so a distant client does not eat the day.",
+  "persona": "Mobile pet groomer running a van or trailer.",
+  "pain_points": [
+   "Dogs per day limited by drive and setup",
+   "Far stops not priced for travel",
+   "Profit per day unclear after van costs"
+  ],
+  "pitch_points": [
+   "See how many dogs fit",
+   "Travel fee for far stops",
+   "Profit per van-hour"
+  ],
+  "spec": "Single-file HTML. Van settings: work hours per day, fuel economy, fuel price, water/supplies cost per dog (user entry), van fixed cost per day (loan, insurance share), groomer pay if any. Stop entry: client, address label, drive minutes from previous stop, setup minutes (default 15), groom minutes, price, add-ons. Day timeline computed from start time; capacity warning when total > work hours; profit = sum(price) - fuel(distance or drive-time based per setting) - supplies - van fixed; profit per van-hour. Travel fee helper: extra_drive_minutes * (profit target per van-hour/60) rounded up. Compare ordering A vs B (drag/up-down buttons) showing minutes saved. Reference box from G5 (4-6 dogs/day, 15-30 minutes drive+setup, $65/dog example) as editable examples only. Tests: 5 stops with given minutes totalling 520 minutes in an 8h day -> warning; travel fee 12 extra minutes at 30/h = 6. Phone-width check. Evidence G5 (Low).",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261203-A13",
+  "niche": "pet groomers",
+  "type": "excel-google-sheets-template",
+  "name": "Grooming Table-Hour Margin Sheet (revenue per table-hour, no-show cost)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Spreadsheet that turns tickets into revenue and profit per grooming table-hour, shows utilisation and the cost of empty slots and discounts, and finds which services and breeds earn the most per table-hour.",
+  "persona": "Salon owner or solo groomer with 1-4 tables.",
+  "pain_points": [
+   "Busy days but low profit",
+   "Long, low-priced grooms block tables",
+   "Empty slots and no-shows not costed"
+  ],
+  "pitch_points": [
+   "Profit per table-hour",
+   "Which services pay",
+   "Cost of empty slots"
+  ],
+  "spec": "Sheets: Settings (tables, open hours per week, groomer pay model hourly or percent, supplies % of price default blank, rent and overhead per week), Tickets (date, groomer, service, breed/size label, price, discount, minutes booked, minutes actual, no-show Y/N, deposit kept), Summary (revenue, table-hours used / available = utilisation, revenue and margin per table-hour, empty-slot cost = unused hours * average revenue per used hour, no-show cost), By service (AVERAGEIFS price, minutes, revenue per hour). Conditional formatting; 30 sample tickets labelled SAMPLE. Verify recalc + expected-value checks (price 90, 90 min -> 60 per hour). Evidence G3, G4 context. No benchmarks asserted.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261203-A14",
+  "niche": "pet groomers",
+  "type": "excel-google-sheets-template",
+  "name": "Coat-Interval Rebooking Sheet for Groomers",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Spreadsheet listing every client dog with its coat-based visit interval, next-due date, overdue weeks and the rebooking rate at checkout, with editable interval defaults by coat type, so the owner knows who to message this week.",
+  "persona": "Salon owner or solo groomer with 50-300 regular clients.",
+  "pain_points": [
+   "Clients drift after week 6-8",
+   "Rebooking asked inconsistently",
+   "No overdue list"
+  ],
+  "pitch_points": [
+   "Weekly who-to-contact list",
+   "Checkout rebook rate",
+   "Intervals by coat type"
+  ],
+  "spec": "Sheets: Settings (coat types table with interval weeks: defaults shown as example 4-6 for continuously growing coats, 6-8 for typical coats, user-editable; grace weeks), Clients (client, dog, breed, coat type, phone, last visit, next booked date or blank), Due list (formulas: next due = last visit + 7*interval; overdue weeks = (TODAY()-next due)/7; status booked/due this week/overdue; FILTER/sorted via helper columns for compatibility), Rebooking (visit log: date, rebooked at checkout Y/N, month summary rebook percent; target cell user-set, vendor reference 60-70 percent noted as unverified). 40 sample dogs labelled SAMPLE. Compatible with Excel and Google Sheets (avoid dynamic arrays; use helper columns/sorted rank). Verify by recalc. Evidence G4 (Low). Different from salon Rebook Radar (d20261127-06): coat-type intervals and pet-specific fields.",
+  "score_40": 24,
+  "confidence": "low"
+ }
+]
