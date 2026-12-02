@@ -1,0 +1,11 @@
+# Research: farm shops (searched 2026-12-03, 5 searches)
+- Barn2Door tiers $159-$199/month plus $499 setup; Local Line Core $79/month; CSAware ~$200/month at $10k/month CSA; Farm::Local 9% per subscription; Copia from $29 (Shopify) | https://barn2door.com/pricing , https://www.localline.co/subscriptions , https://www.capterra.com/p/10048844/Copia/ , https://farmlocal-life.pages.dev/pricing | 2026-12-03 | quant | medium
+- Many farm retailers undercharge; margin improved by staffed counters | https://www.fwi.co.uk/business/farm-retailing-tips-and-advice | 2026-12-03 | qual | low-medium
+- Produce loss: USDA ERS report on farm-level food loss; only 1.7% of surplus donated in 2019 | https://ageconsearch.umn.edu/record/301139/files/eib-216.pdf , https://refed.org/articles/food-loss-on-farms-how-the-drive-for-efficiency-builds-waste-into-the-system/ | 2026-12-03 | quant | medium-high
+- Shop kept records of bargain bin vs binned to improve stock control | https://www.sustainweb.org/foodwaste/carshalton_patch/ | 2026-12-03 | qual | low-medium
+- Seasonality is core problem; winter relies on value-added; separate contacts/invoices per supplier cost admin | https://extension.usu.edu/apec/research/farm-shops-a-direct-to-consumer-extended-season-opportunity.php , https://collectivecrop.com/guides/how-small-businesses-can-buy-better-food-locally | 2026-12-03 | qual | medium
+- Consignment used by one farm stop model; no tracking detail found | https://www.uaex.uada.edu/business-communities/local-foods/farm%20stop%20business%20structure.pdf | 2026-12-03 | qual | low
+- Extension record templates exist (market load list, sales records); egg log printable about $4 | https://farms.extension.wisc.edu/articles/recordkeeping-instructions-and-templates-for-small-scale-fruit-and-vegetable-growers , https://104homestead.com/product/egg-sales-customer-log/ | 2026-12-03 | quant | medium
+- Square for Retail pricing as above | https://www.nerdwallet.com/business/software/learn/square-fees | 2026-12-03 | quant | medium
+
+Gate: 3+ sources yes; quant yes (pricing, USDA); gap: no consignment settlement, waste/markdown or honesty-box reconciliation tool found at under $30 (not proof none exist). Caveat: farm shop POS software search returned little; results are UK/US mixed.
