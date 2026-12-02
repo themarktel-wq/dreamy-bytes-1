@@ -149,8 +149,8 @@ def build_visuals(cfg, out, tmp):
     jobs = []
     for key, (w, h) in b["banners"].items():
         wide = w > h * 1.4
-        u = min(h, w * 0.42) if wide else w * 0.62
-        cw = int(w * 0.34) if wide else int(w * 0.5)
+        u = min(h, w * 0.36) if wide else w * 0.46
+        cw = int(w * 0.27) if wide else int(w * 0.5)
         fan = "".join(f'<img class="cov" src="{src}" style="position:absolute;width:{cw}px;left:{[0, 0.42, 0.18][i] * cw:.0f}px;top:{[0, 0.22, 0.48][i] * cw:.0f}px;transform:rotate({[-7, 6, -2][i]}deg)">' for i, src in enumerate(fan_src))
         fanbox = (f'<div style="position:absolute;right:{int(w*0.05)}px;top:{int(h*0.5 - cw*0.4)}px;width:{int(cw*1.45)}px;height:{int(cw*0.95)}px">{fan}</div>' if wide else
                   f'<div style="position:absolute;left:{int(w*0.12)}px;bottom:{int(h*0.06)}px;width:{int(cw*1.45)}px;height:{int(cw*0.9)}px">{fan}</div>')
@@ -226,7 +226,7 @@ def creative(cfg, it, cov):
         p = next(x for x in cfg.PRODUCTS if x["slug"] == it["product"])
         bl = "".join(f'<div>✓ {escape(x)}</div>' for x in it.get("bullets", p["outcomes"][:3]))
         body = (f'<div style="display:flex;justify-content:space-between;align-items:center">{brand_html(cfg, 54, 44, fg)}{tag.replace("align-self:flex-start", "")}</div>' + head +
-                f'<img class="cov" src="{cov(p["slug"])}" style="width:100%;border-radius:22px">'
+                f'<img class="cov" src="{cov(p["slug"])}" style="width:auto;max-width:100%;max-height:{380 if len(it["head"]) > 26 else 520}px;align-self:center;border-radius:22px">'
                 f'<div style="display:grid;gap:12px;font-size:32px;color:{fg}">{bl}</div>'
                 f'<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center"><div><s style="color:#8a8794;font-size:32px">{money(cfg, p["mrp"])}</s>'
                 f'<div class="d" style="font-size:92px;color:{fg}">{money(cfg, p["price"])}</div></div>'
@@ -235,8 +235,10 @@ def creative(cfg, it, cov):
     else:
         raise ValueError(k)
     if it.get("covers") and k != "covers":
-        fan = "".join(f'<img class="cov" src="{cov(sl)}" style="position:absolute;width:560px;left:{[0, 330, 150][i]}px;top:{[0, 60, 190][i]}px;transform:rotate({[-7, 6, -2][i]}deg)">' for i, sl in enumerate(it["covers"][:3]))
-        body += f'<div style="position:relative;flex:1">{fan}</div>'
+        big = k == "hero"
+        cw, lefts, tops = (560, [0, 330, 150], [0, 60, 190]) if big else (430, [40, 400, 220], [0, 30, 110])
+        fan = "".join(f'<img class="cov" src="{cov(sl)}" style="position:absolute;width:{cw}px;left:{lefts[i]}px;top:{tops[i]}px;transform:rotate({[-7, 6, -2][i]}deg)">' for i, sl in enumerate(it["covers"][:3]))
+        body += f'<div style="position:relative;flex:1;min-height:{380 if big else 300}px">{fan}</div>'
     return pad + body + foot + "</div>", bg
 
 

@@ -259,7 +259,7 @@ def parse(markup):
             story.append(Spacer(1, 6)); nums = []
         if checks:
             story.append(ListFlowable([ListItem(Paragraph(_inline(b), S["li"]), leftIndent=14) for b in checks],
-                                      bulletType="bullet", start="☐", bulletFontName="Body", leftIndent=16))
+                                      bulletType="bullet", start="☐", bulletFontName="Sym", leftIndent=16))
             story.append(Spacer(1, 6)); checks = []
         if rows:
             story.extend(_table(rows)); rows = []
