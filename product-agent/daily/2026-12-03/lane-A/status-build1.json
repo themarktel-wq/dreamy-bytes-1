@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261203-A01",
+  "name": "RideNet: Delivery Shift Profit per Hour and per Mile Tracker",
+  "slug": "ridenet-delivery-shift-profit-tracker",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261203-A04",
+  "name": "Fuel Shock Break-Even Sheet for Delivery Riders (PKR/USD)",
+  "slug": "fuel-shock-break-even-sheet-delivery-riders",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261203-A06",
+  "name": "LoadCheck: Per-Load Profit with Deadhead and Break-Even Rate",
+  "slug": "loadcheck-per-load-profit-deadhead",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261203-A09",
+  "name": "Load Paperwork and Cash Tracker (Rate Con, POD, Invoice, Factoring)",
+  "slug": "load-paperwork-cash-tracker",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261203-A11",
+  "name": "PayPlan Compare: Groomer Hourly vs Commission vs Greater-Of",
+  "slug": "payplan-compare-groomer-pay",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ }
+]
