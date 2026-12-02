@@ -1,0 +1,23 @@
+const {chromium}=require('playwright');const path=require('path');let bad=0,n=0;
+function ok(c,m){n++;if(!c){bad++;console.log('FAIL',m)}}
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+path.resolve('index.html'));
+ok((await p.textContent('#result')).includes('Add plans'),'empty state');
+await p.click('#addPlan');await p.fill('#pn0','Percent');await p.fill('#ppct0','8');
+await p.click('#addPlan');await p.fill('#pn1','Flat');await p.fill('#pflat1','350');await p.fill('#ptech1','50');
+let r=(await p.textContent('#result')).replace(/\s/g,'');ok(r.includes('USD480.00')&&r.includes('USD400.00'),'weekly 480 and 400 at gross 6000');
+ok((await p.textContent('#cross')).replace(/\s/g,'').includes('USD5,000.00'),'crossover 5,000');
+ok((await p.textContent('#scen')).includes('Flat')&&(await p.textContent('#scen')).includes('Percent'),'scenarios: low favours percent, high favours flat');
+ok((await p.innerHTML('#result')).includes('class="best"'),'cheapest row highlighted');
+await p.click('#example');r=await p.textContent('#result');ok(r.includes('Example: 7% plus tech fee'),'example loads 4 plans');ok(await p.isDisabled('#addPlan'),'max 4 plans');
+ok((await p.innerHTML('#result')).includes('class="bad"'),'hidden fees raise the real percent (flagged red)');
+await p.fill('#gross','5000');r=(await p.textContent('#result')).replace(/\s/g,'');ok(r.includes('USD400.00'),'at 5000 both 8% and flat cost 400');
+const need=(await p.textContent('#need'));ok(need.includes('2.31%'),'dispatcher needs 2.31% for 3000/month on 5 trucks at 6000 ('+need.slice(0,120)+')');
+await p.fill('#trucks','0');ok((await p.textContent('#need')).includes('Enter trucks'),'zero trucks handled');
+await p.click('[data-del="3"]');ok(!(await p.textContent('#plans')).includes('6% plus setup'),'remove plan');
+await p.reload();ok((await p.inputValue('#gross'))==='5000'&&(await p.inputValue('#pn0')).includes('Example: 8%'),'persists after reload');
+await p.fill('#pn0','<img src=x>');ok(!(await p.innerHTML('#result')).includes('<img'),'html escaped in results');
+const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=392,'no horizontal scroll ('+sw+')');
+await p.fill('#pn0','Example: 8% of gross');await p.fill('#gross','6000');await p.fill('#trucks','5');await p.evaluate(()=>window.scrollTo(0,640));await p.screenshot({path:'shot-phone.png'});
+ok((await p.textContent('#sum')).includes('DISPATCH FEE COMPARISON'),'print summary');
+ok(errs.length===0,'no page errors '+errs.join('|'));console.log(n+' UI checks, '+bad+' failed');await b.close();process.exit(bad?1:0)})();
