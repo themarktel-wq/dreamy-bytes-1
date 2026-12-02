@@ -10,3 +10,4 @@ handover/
 node_modules/
 flowcrate/build/
 flowcrate/dist/
+setups/*/build/

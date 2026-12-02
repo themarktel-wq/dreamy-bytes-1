@@ -311,7 +311,9 @@ def parse(markup):
             flush(); story.extend(_tip(line[2:]))
         elif line.startswith("|"):
             if bullets or nums or checks: flush()
-            rows.append([x.strip() for x in line.strip("|").split("|")])
+            cells = [x.strip() for x in line.strip().strip("|").split("|")]
+            if not all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
+                rows.append(cells)
         else:
             flush(); story.append(Paragraph(_inline(line), S["p"]))
     flush()

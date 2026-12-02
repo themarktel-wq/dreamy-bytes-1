@@ -40,11 +40,12 @@ def money(cfg, n):
     return f"Rs {n:,}" if cfg.BRAND["market"] == "local" else f"${n:,}"
 
 
-def mark_svg(b, size=None):
+def mark_svg(b, size=None, fill=None):
     s = f' width="{size}" height="{size}"' if size else ""
-    return (f'<svg viewBox="0 0 64 64"{s} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="17" fill="{b["primary"]}"/>'
+    fill = fill or b["primary"]
+    return (f'<svg viewBox="0 0 64 64"{s} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="17" fill="{fill}"/>'
             f'<text x="30" y="46" text-anchor="middle" font-family="{b["display_font"]}, Arial, sans-serif" font-weight="800" font-size="40" fill="#fff">{escape(b["name"][0].upper())}</text>'
-            f'<circle cx="50" cy="14" r="6.5" fill="{b["highlight"]}" stroke="{b["primary"]}" stroke-width="2.5"/></svg>')
+            f'<circle cx="50" cy="14" r="6.5" fill="{b["highlight"]}" stroke="{fill}" stroke-width="2.5"/></svg>')
 
 
 def fonts_link(b):
@@ -102,8 +103,9 @@ def html_page(cfg, body, w, h, bg):
             f'<div class="art" style="width:{w}px;height:{h}px;background:{bg}">{body}</div></body></html>')
 
 
-def brand_html(cfg, size, fs, color):
-    return f'<div class="brand" style="font-size:{fs}px;color:{color}">{mark_svg(cfg.BRAND, size)}<span>{escape(cfg.BRAND["wordmark"])}</span></div>'
+def brand_html(cfg, size, fs, color, bg=None):
+    fill = cfg.BRAND["ink"] if bg and bg.lower() == cfg.BRAND["primary"].lower() else None
+    return f'<div class="brand" style="font-size:{fs}px;color:{color}">{mark_svg(cfg.BRAND, size, fill)}<span>{escape(cfg.BRAND["wordmark"])}</span></div>'
 
 
 def render(jobs, tmp):
@@ -129,25 +131,36 @@ def build_visuals(cfg, out, tmp):
             f'<div style="position:absolute;right:-90px;bottom:-140px;font-family:{b["display_font"]};font-weight:800;font-size:620px;line-height:1;color:{fg};opacity:.08">{escape(p["name"][0])}</div>'
             f'<div style="position:absolute;right:70px;top:150px;width:240px;height:240px;border-radius:50%;background:{ac};opacity:.95"></div>'
             f'<div style="padding:60px 70px;display:flex;flex-direction:column;height:100%;box-sizing:border-box;justify-content:space-between;position:relative">'
-            f'<div style="display:flex;justify-content:space-between;align-items:center">{brand_html(cfg, 50, 40, fg)}'
+            f'<div style="display:flex;justify-content:space-between;align-items:center">{brand_html(cfg, 50, 40, fg, bg)}'
             f'<span class="pill" style="font-size:22px;padding:10px 20px;background:{ac};color:{bg}">{escape(cfg.CATEGORIES[p["cat"]])}</span></div>'
             f'<div><div style="font-weight:700;font-size:28px;color:{fg};opacity:.75">No. {p["id"]:02d} · {escape(FMT.get(p["fmt"], p["fmt"]))}</div>'
             f'<div class="d" style="font-size:{80 if len(p["name"]) < 26 else 64}px;color:{fg};margin:12px 0 14px;max-width:880px">{escape(p["name"])}</div>'
             f'<div style="font-size:27px;color:{fg};opacity:.85;max-width:860px">{escape(p["tagline"])}</div></div>'
             f'<div style="height:10px;width:140px;border-radius:6px;background:{ac}"></div></div>', 1280, 720, bg)
-    # banners
-    for key, (w, h) in b["banners"].items():
-        tall = h > w * 0.45
-        A[f"banners/{key}"] = (
-            f'<div style="padding:{int(h*0.12)}px {int(w*0.06)}px;display:flex;flex-direction:column;height:100%;box-sizing:border-box;justify-content:center;gap:{int(h*0.05)}px;max-width:{int(w*0.62)}px">'
-            f'{brand_html(cfg, int(h*0.11), int(h*0.09), "#fff")}<div class="d" style="font-size:{int(h*(0.13 if tall else 0.16))}px;color:#fff">{hl(b["banner_line"])}</div>'
-            f'<div style="font-size:{int(h*0.055)}px;color:#cfcfd6">{escape(b["banner_sub"])}</div></div>', w, h, dark)
     jobs = []
     for name, (body, w, h, bg) in A.items():
         src = os.path.join(tmp, name.replace("/", "__") + ".html")
         open(src, "w", encoding="utf-8").write(html_page(cfg, body, w, h, bg))
         o = os.path.join(out, name + ".png"); os.makedirs(os.path.dirname(o), exist_ok=True)
         jobs.append({"src": src, "out": o, "w": w, "h": h, "transparent": name.endswith("icon-1024")})
+    render(jobs, tmp)
+    covers_dir = os.path.join(out, "covers")
+    fan_src = ["file://" + os.path.join(covers_dir, f"{p['id']:02d}-{p['slug']}.png") for p in [next(x for x in cfg.PRODUCTS if x["slug"] == sl) for sl in cfg.SITE["hero_covers"]]]
+    jobs = []
+    for key, (w, h) in b["banners"].items():
+        wide = w > h * 1.4
+        u = min(h, w * 0.42) if wide else w * 0.62
+        cw = int(w * 0.34) if wide else int(w * 0.5)
+        fan = "".join(f'<img class="cov" src="{src}" style="position:absolute;width:{cw}px;left:{[0, 0.42, 0.18][i] * cw:.0f}px;top:{[0, 0.22, 0.48][i] * cw:.0f}px;transform:rotate({[-7, 6, -2][i]}deg)">' for i, src in enumerate(fan_src))
+        fanbox = (f'<div style="position:absolute;right:{int(w*0.05)}px;top:{int(h*0.5 - cw*0.4)}px;width:{int(cw*1.45)}px;height:{int(cw*0.95)}px">{fan}</div>' if wide else
+                  f'<div style="position:absolute;left:{int(w*0.12)}px;bottom:{int(h*0.06)}px;width:{int(cw*1.45)}px;height:{int(cw*0.9)}px">{fan}</div>')
+        body = (f'<div style="padding:{int(h*0.1)}px {int(w*0.06)}px;display:flex;flex-direction:column;box-sizing:border-box;justify-content:{"center" if wide else "flex-start"};height:{"100%" if wide else "auto"};gap:{int(u*0.05)}px;max-width:{int(w*0.52) if wide else w}px">'
+                f'{brand_html(cfg, int(u*0.1), int(u*0.085), "#fff")}<div class="d" style="font-size:{int(u*0.15)}px;color:#fff">{hl(b["banner_line"])}</div>'
+                f'<div style="font-size:{int(u*0.05)}px;color:#cfcfd6">{escape(b["banner_sub"])}</div></div>{fanbox}')
+        src = os.path.join(tmp, f"banner__{key}.html")
+        open(src, "w", encoding="utf-8").write(html_page(cfg, body, w, h, dark))
+        o = os.path.join(out, "banners", key + ".png"); os.makedirs(os.path.dirname(o), exist_ok=True)
+        jobs.append({"src": src, "out": o, "w": w, "h": h})
     render(jobs, tmp)
     # posts + ads (they can reference the rendered covers)
     cov = lambda slug: "file://" + os.path.join(out, "covers", next(f for f in os.listdir(os.path.join(out, "covers")) if slug in f))
@@ -197,7 +210,7 @@ def creative(cfg, it, cov):
                              f'<div style="font-size:44px;font-weight:700;margin-top:10px;color:{b["ink"]}">{escape(it["fact"])}</div></div>')
     elif k == "quote":
         body = tag + head + (f'<div style="background:{"#1b1a22" if darkbg else "#fff"};border:2px solid {"#2c2a35" if darkbg else "#E5E0D8"};border-radius:24px;padding:40px;'
-                             f'font-family:ui-monospace,Menlo,monospace;font-size:30px;line-height:1.5;color:{fg}">{escape(it["quote"])}</div>'
+                             f'font-family:ui-monospace,Menlo,monospace;font-size:30px;line-height:1.5;white-space:pre-wrap;color:{fg}">{escape(it["quote"])}</div>'
                              f'<div style="font-size:30px;color:{sub}">{hl(it.get("sub", ""))}</div>')
     elif k == "covers":
         imgs = it["covers"][:3]
@@ -221,6 +234,9 @@ def creative(cfg, it, cov):
         return pad + body + "</div>", bg
     else:
         raise ValueError(k)
+    if it.get("covers") and k != "covers":
+        fan = "".join(f'<img class="cov" src="{cov(sl)}" style="position:absolute;width:560px;left:{[0, 330, 150][i]}px;top:{[0, 60, 190][i]}px;transform:rotate({[-7, 6, -2][i]}deg)">' for i, sl in enumerate(it["covers"][:3]))
+        body += f'<div style="position:relative;flex:1">{fan}</div>'
     return pad + body + foot + "</div>", bg
 
 
@@ -259,6 +275,7 @@ h1,h2,h3{font-family:'%(display)s',Inter,sans-serif;letter-spacing:-.035em;line-
 .chip.on,.chip:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.card[hidden]{display:none}
 .card:hover{box-shadow:0 24px 50px -28px rgba(0,0,0,.45)}.thumb{aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
 .thumb img{width:100%%;height:100%%;object-fit:cover;display:block;transition:transform .5s}.card:hover .thumb img{transform:scale(1.04)}
 .cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}.ct{display:flex;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted)}.ct .badge{background:var(--hi);color:var(--ink);border-radius:99px;padding:1px 9px}

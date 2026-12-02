@@ -24,6 +24,8 @@ Sources for niche choice: Gumroad trends 2026 (conversionproplus.com), Digital A
 7. `00-START-HERE.pdf` — what's inside, products & prices, how to launch.
 8. One zip `dist/<Brand>-Setup.zip` (target ≤ 15 MB).
 
+**Engine:** each setup is `setups/NN-slug/config.py`; build with `python3 setups/_engine/engine.py setups/NN-slug` (→ `build/`, then copy zip + video to `setups/dist/`). See `setups/01-rangkit/config.py` as the reference config (products as markup strings for PDFs, callables using `filegen.xlsx/docx` for sheets/Word). Check: recalc xlsx with `soffice --headless --convert-to xlsx`, screenshot site, look at visuals.
+
 Reuse and adapt tooling from `flowcrate/tools/` (site, brand, covers, packaging, video recorder) and `tools/` (PDF engine, spreadsheet/doc builders). Check every product file opens/renders, every site has no console errors, and every image is looked at before delivery.
 
 ## Rules for each session
@@ -35,7 +37,7 @@ Reuse and adapt tooling from `flowcrate/tools/` (site, brand, covers, packaging,
 ## Status
 | # | Market | Niche (finalised in session 1) | Brand | Status | Zip |
 |---|---|---|---|---|---|
-| 01 | Local (PK) | Clothing/fashion brand launch & growth kit (Meta ads, COD, photoshoot) — Pakistani fashion brands are among the biggest local Meta advertisers | | todo | |
+| 01 | Local (PK) | Clothing/fashion brand launch & growth kit (Meta ads, COD, photoshoot) — Pakistani fashion brands are among the biggest local Meta advertisers | Rangkit | done | `setups/dist/Rangkit-Setup.zip` (7.0 MB) |
 | 02 | International | Notion productivity templates — consistently top Gumroad category | | todo | |
 | 03 | Local (PK) | AI Reels & video editing course kit (Urdu) — Urdu skill courses reach thousands on Udemy/Meta | | todo | |
 | 04 | International | Custom GPT / AI assistant pack for small businesses (AI-SaaS style) | | todo | |
