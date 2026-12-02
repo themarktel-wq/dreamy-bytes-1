@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261203-B06",
+  "name": "Walker Incident and Emergency Pack",
+  "slug": "walker-incident-and-emergency-pack",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "QA pass: opens, PDF renders, no placeholder text; no legal/vet review"
+ },
+ {
+  "id": "d20261203-B07",
+  "name": "Walk Credit Top-Up Nudge n8n Flow",
+  "slug": "walk-credit-top-up-nudge-n8n-flow",
+  "state": "delivered",
+  "type": "n8n workflow",
+  "software": true,
+  "note": "QA pass (simulator only, 26 scenarios); not run on live n8n/Sheets/SMTP; split into 2 workflow files"
+ },
+ {
+  "id": "d20261203-B08",
+  "name": "Behavior Consult Intake and Session Notes Pack",
+  "slug": "behavior-consult-intake-and-session-notes-pack",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "QA pass: opens, PDF renders, no placeholder text; no legal/vet review"
+ },
+ {
+  "id": "d20261203-B09",
+  "name": "Puppy Class Cohort and Waitlist Board",
+  "slug": "puppy-class-cohort-and-waitlist-board",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass, Playwright 29 checks (Chromium only)"
+ },
+ {
+  "id": "d20261203-B10",
+  "name": "Training Agreement and Refund Policy Pack",
+  "slug": "training-agreement-and-refund-policy-pack",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "QA pass: opens, PDF renders, no placeholder text; no legal/vet review"
+ }
+]
