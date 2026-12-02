@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RouteRank: Walk Route Profit Ranker</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.bar{height:16px;background:var(--a);border-radius:3px;min-width:2px}.bar.neg{background:var(--bad)}.bw{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;margin:4px 0}</style></head><body>
+<header><h1>RouteRank: Walk Route Profit Ranker</h1><p>See which routes earn money per hour of your time, and which to raise, keep or drop.</p></header>
+<main>
+<section class="card"><h2>1. Your numbers</h2><div class="grid" id="settings"></div>
+<p class="note">Mileage rate is yours to enter. 0.70 is only a starting example: check the current rate published by your tax authority. This tool is not tax or accounting advice.</p></section>
+<section class="card"><h2>2. Routes</h2><div class="tw"><table id="rt"><thead><tr><th>Route</th><th>Walks/wk</th><th>Avg price/walk</th><th>Avg walk min</th><th>Drive min/round trip</th><th>Miles/round trip</th><th>Walks per trip</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row noprint" style="margin-top:8px"><button id="add">Add route</button><button class="sec" id="reset">Reset to sample data</button><button class="sec" id="exp">Export JSON</button><label class="sec" style="margin:0"><input type="file" id="imp" accept=".json" class="hide"><button class="sec" onclick="this.previousElementSibling.click()">Import JSON</button></label><button class="sec" onclick="window.print()">Print</button></div></section>
+<section class="card"><h2>3. Ranking (best profit per owner hour first)</h2><div class="kpi" id="kpi"></div><div class="tw"><table id="rank"><thead><tr><th>#</th><th>Route</th><th>Revenue/wk</th><th>Cost/wk</th><th>Profit/wk</th><th>Hours/wk</th><th>Profit/hour</th><th>Margin after your pay</th><th>Verdict</th><th>Price needed/walk</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:14px">Profit per owner hour</h2><div id="chart"></div>
+<p class="note">Verdict rules: DROP-CANDIDATE = profit per hour is below your hourly target. RAISE = margin is below your target margin (price needed shown). KEEP = both targets met. Costs = mileage x rate x trips plus your monthly overhead shared across all walks. Platform fee is taken from revenue. Margin after your pay = (profit minus your hourly target for the hours worked) divided by revenue. Price needed covers all costs, your hourly target and the target margin.</p></section>
+</main>
+<script>
+const KEY='routerank.v1';
+const SAMPLE={s:{rate:0.70,target_h:25,fee:0,overhead:120,margin:30},routes:[
+{n:'Maple Heights',w:15,p:22,m:30,d:20,mi:10,v:5},
+{n:'Downtown Lofts',w:20,p:20,m:30,d:10,mi:4,v:10},
+{n:'Lakeside Estates',w:6,p:28,m:45,d:50,mi:30,v:2},
+{n:'Oak Park Cluster',w:12,p:24,m:30,d:15,mi:6,v:4},
+{n:'Hillcrest',w:4,p:34,m:60,d:45,mi:24,v:1}]};
+let st=load();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.s&&j.routes)return j}catch(e){}return JSON.parse(JSON.stringify(SAMPLE))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};
+function calc(s,routes){const fee=num(s.fee)/100,tm=num(s.margin)/100,rate=num(s.rate);
+ const totalW=routes.reduce((a,r)=>a+num(r.w),0);const ohWeek=num(s.overhead)*12/52;
+ const out=routes.map(r=>{const w=num(r.w),p=num(r.p),v=Math.max(num(r.v),1);const trips=w/v;
+  const rev=w*p*(1-fee);const mileage=num(r.mi)*rate*trips;const oh=totalW?ohWeek*w/totalW:0;const cost=mileage+oh;
+  const hours=(num(r.m)*w+num(r.d)*trips)/60;const profit=rev-cost;const pph=hours?profit/hours:0;const wage=hours*num(s.target_h);const margin=rev?(profit-wage)/rev:0;
+  let verdict='KEEP';if(pph<num(s.target_h))verdict='DROP-CANDIDATE';else if(margin<tm)verdict='RAISE';
+  const denom=(1-tm)*(1-fee);const need=(w&&denom>0)?((cost+wage)/w)/denom:0;
+  return {name:r.n,w,rev,cost,profit,hours,pph,margin,verdict,need,price:p}});
+ out.sort((a,b)=>b.pph-a.pph);
+ const tot=out.reduce((a,r)=>a+r.profit,0);
+ // effect if routes flagged RAISE move to their needed price
+ let after=0;out.forEach(r=>{after+=r.profit+(r.verdict==='RAISE'&&r.need>r.price?(r.need-r.price)*r.w*(1-fee):0)});
+ return {rows:out,total:tot,after,hours:out.reduce((a,r)=>a+r.hours,0)}}
+window.calc=calc;
+const money=x=>(x<0?'-':'')+'$'+Math.abs(x).toFixed(2);
+function field(id,label,key,step){const d=document.createElement('div');d.innerHTML='<label>'+label+'</label>';
+ if(key==='fee'){const s=document.createElement('select');s.id=id;[0,15,20].forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent=o+'%';s.appendChild(op)});s.value=st.s.fee;s.onchange=()=>{st.s.fee=num(s.value);upd()};d.appendChild(s)}
+ else{const i=document.createElement('input');i.type='number';i.step=step||'any';i.id=id;i.value=st.s[key];i.oninput=()=>{st.s[key]=num(i.value);upd()};d.appendChild(i)}return d}
+function drawSettings(){const g=document.getElementById('settings');g.innerHTML='';
+ [['s_rate','Mileage rate per mile ($)','rate','0.01'],['s_target','Your hourly pay target ($/h)','target_h'],['s_fee','Platform fee','fee'],['s_over','Insurance + supplies per month ($)','overhead'],['s_margin','Target margin (%)','margin']].forEach(a=>g.appendChild(field(...a)))}
+const F=[['n','text'],['w'],['p'],['m'],['d'],['mi'],['v']];
+function drawRoutes(){const tb=document.querySelector('#rt tbody');tb.innerHTML='';st.routes.forEach((r,i)=>{const tr=document.createElement('tr');
+ F.forEach(([k,t])=>{const td=document.createElement('td');const inp=document.createElement('input');inp.type=t||'number';inp.step='any';if(!t)inp.min=0;inp.value=r[k];inp.setAttribute('data-r',i);inp.setAttribute('data-k',k);inp.setAttribute('aria-label',k);if(t)inp.style.width='140px';
+  inp.oninput=()=>{st.routes[i][k]=t?inp.value:num(inp.value);upd()};td.appendChild(inp);tr.appendChild(td)});
+ const td=document.createElement('td');const b=document.createElement('button');b.className='del';b.textContent='Remove';b.onclick=()=>{st.routes.splice(i,1);drawRoutes();upd()};td.appendChild(b);tr.appendChild(td);tb.appendChild(tr)})}
+function upd(){save();const c=calc(st.s,st.routes);const tb=document.querySelector('#rank tbody');tb.innerHTML='';
+ c.rows.forEach((r,i)=>{const cls=r.verdict==='KEEP'?'t-ok':r.verdict==='RAISE'?'t-warn':'t-bad';
+  const need=r.verdict==='KEEP'?'-':money(r.need)+(r.need>r.price?' (now '+money(r.price)+')':'');
+  const tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+money(r.rev)+'</td><td>'+money(r.cost)+'</td><td>'+money(r.profit)+'</td><td>'+r.hours.toFixed(1)+'</td><td><b>'+money(r.pph)+'</b></td><td>'+(r.margin*100).toFixed(0)+'%</td><td><span class="tag '+cls+'">'+r.verdict+'</span></td><td>'+need+'</td>';tb.appendChild(tr)});
+ const k=document.getElementById('kpi');k.innerHTML='<div>Total profit/wk<b id="k_tot">'+money(c.total)+'</b></div><div>Owner hours/wk<b>'+c.hours.toFixed(1)+'</b></div><div>Profit per hour overall<b>'+money(c.hours?c.total/c.hours:0)+'</b></div><div>If RAISE routes hit needed price<b id="k_after">'+money(c.after)+'</b><span class="note">+'+money(c.after-c.total)+'/wk</span></div>';
+ const mx=Math.max(1,...c.rows.map(r=>Math.abs(r.pph)));const ch=document.getElementById('chart');ch.innerHTML='';
+ c.rows.forEach(r=>{const d=document.createElement('div');d.className='bw';d.innerHTML='<span>'+esc(r.name)+'</span><div><div class="bar'+(r.pph<0?' neg':'')+'" style="width:'+Math.max(0.5,Math.abs(r.pph)/mx*100)+'%"></div></div><b>'+money(r.pph)+'/h</b>';ch.appendChild(d)})}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+document.getElementById('add').onclick=()=>{st.routes.push({n:'New route',w:5,p:20,m:30,d:15,mi:6,v:3});drawRoutes();upd()};
+document.getElementById('reset').onclick=()=>{st=JSON.parse(JSON.stringify(SAMPLE));drawSettings();drawRoutes();upd()};
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}));a.download='routerank-data.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.s||!Array.isArray(j.routes))throw 0;st=j;drawSettings();drawRoutes();upd()}catch(x){alert('That file is not a RouteRank export.')}};r.readAsText(f)};
+drawSettings();drawRoutes();upd();
+</script></body></html>

@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KeyKeeper: Client Key and Access Log</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.printonly{display:none}@media print{.printonly{display:block}}.sign{margin-top:30px;border-top:1px solid #000;width:260px;padding-top:4px}</style></head><body>
+<header><h1>KeyKeeper: Client Key and Access Log</h1><p>Know where every client key is, who holds it, and what is overdue.</p></header>
+<main>
+<section class="card noprint"><b>Privacy:</b> do not type alarm codes, door codes or full addresses here. Use your own key tag number (for example K-014) and keep real codes in a password manager. Data stays in this browser only.</section>
+<section class="card"><div class="kpi" id="counts"></div></section>
+<section class="card noprint"><h2>Add or edit key</h2><form id="f" class="grid">
+<div><label>Client label</label><input id="client" required placeholder="e.g. Smith - Rex"></div>
+<div><label>Key tag no (your code)</label><input id="tag" required placeholder="K-009"></div>
+<div><label>Access type</label><select id="access"><option>key</option><option>lockbox</option><option>smart lock</option><option>door code on file elsewhere</option></select></div>
+<div><label>Copies held</label><input type="number" id="copies" min="0" value="1" style="width:80px"></div>
+<div><label>Holder</label><input id="holder" value="me"></div>
+<div><label>Last verified</label><input type="date" id="verified"></div>
+<div><label>Spare held?</label><select id="spare"><option value="Y">Yes</option><option value="N">No</option></select></div>
+<div><label>Return due date</label><input type="date" id="due"></div>
+<div style="grid-column:1/-1"><label>Notes</label><input id="notes" style="width:100%"></div>
+<div class="row"><button type="submit" id="save">Save key</button><button type="button" class="sec" id="clear">Clear form</button></div></form></section>
+<section class="card"><div class="row noprint tabs" id="tabs"></div><div class="row noprint" style="margin:8px 0"><label style="margin:0">Verify limit (days)</label><input type="number" id="stale" value="90" style="width:70px"><label style="margin:0" id="holderlbl" class="hide">Holder</label><select id="holderSel" class="hide"></select></div>
+<div class="printonly"><h2>Key audit sheet</h2><p>Date: <span id="auditDate"></span></p></div>
+<div class="tw"><table id="t"><thead><tr><th>Tag</th><th>Client</th><th>Access</th><th>Copies</th><th>Holder</th><th>Verified</th><th>Spare</th><th>Due</th><th>Status</th><th class="noprint">Actions</th><th class="printonly">Seen? </th></tr></thead><tbody></tbody></table></div>
+<div class="printonly sign">Checked by / date</div>
+<div class="row noprint" style="margin-top:10px"><button class="sec" id="csv">Export CSV</button><button class="sec" id="json">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"><button class="sec" id="print">Print audit sheet</button><button class="sec" id="reset">Reset to sample data</button></div>
+<div id="inc" class="note"></div></section>
+</main>
+<script>
+const KEY='keykeeper.v1';
+const today=()=>{const t=window.__TODAY||new URLSearchParams(location.search).get('today');if(t)return t;const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayDiff=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/864e5);
+const addDays=(s,n)=>{const d=new Date(Date.parse(s+'T00:00:00Z')+n*864e5);return d.toISOString().slice(0,10)};
+function sample(){const t=today();return {stale:90,keys:[
+{id:1,tag:'K-001',client:'Client A - Biscuit',access:'key',copies:2,holder:'me',verified:addDays(t,-20),spare:'Y',due:'',notes:'',lost:false,incident:''},
+{id:2,tag:'K-002',client:'Client B - Rex',access:'lockbox',copies:1,holder:'me',verified:addDays(t,-45),spare:'N',due:'',notes:'Lockbox code in password manager',lost:false,incident:''},
+{id:3,tag:'K-003',client:'Client C - Luna',access:'key',copies:1,holder:'Sam (staff)',verified:addDays(t,-10),spare:'Y',due:addDays(t,-3),notes:'Lent for holiday week',lost:false,incident:''},
+{id:4,tag:'K-004',client:'Client D - Max',access:'smart lock',copies:0,holder:'client',verified:addDays(t,-120),spare:'N',due:'',notes:'',lost:false,incident:''},
+{id:5,tag:'K-005',client:'Client E - Daisy',access:'key',copies:1,holder:'Sam (staff)',verified:addDays(t,-5),spare:'Y',due:addDays(t,6),notes:'',lost:false,incident:''},
+{id:6,tag:'K-006',client:'Client F - Coco',access:'key',copies:2,holder:'me',verified:addDays(t,-95),spare:'Y',due:'',notes:'',lost:false,incident:''},
+{id:7,tag:'K-007',client:'Client G - Bear',access:'door code on file elsewhere',copies:0,holder:'me',verified:addDays(t,-30),spare:'N',due:'',notes:'',lost:false,incident:''},
+{id:8,tag:'K-008',client:'Client H - Milo',access:'key',copies:1,holder:'Priya (staff)',verified:addDays(t,-15),spare:'Y',due:addDays(t,0),notes:'Due today',lost:false,incident:''}]}}
+let S=load(),view='all',nextId=100,editing=null;
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.keys))return j}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function flags(k){const t=today(),f=[];if(k.lost)f.push('LOST');
+ if(!k.lost&&k.due&&k.holder!=='me'&&t>k.due)f.push('OVERDUE '+dayDiff(t,k.due)+'d');
+ if(k.spare==='N'&&k.access!=='smart lock'&&k.access!=='door code on file elsewhere')f.push('NO SPARE');
+ if(!k.verified||dayDiff(t,k.verified)>S.stale)f.push('VERIFY');return f}
+window.flags=flags;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const VIEWS=[['all','All keys'],['overdue','Overdue'],['nospare','No spare'],['verify','Needs verify'],['holder','Per holder']];
+function match(k){const f=flags(k).join(' ');if(view==='overdue')return /OVERDUE/.test(f);if(view==='nospare')return /NO SPARE/.test(f);if(view==='verify')return /VERIFY/.test(f);
+ if(view==='holder')return k.holder===document.getElementById('holderSel').value;return true}
+function render(){save();document.getElementById('stale').value=S.stale;
+ const tabs=document.getElementById('tabs');tabs.innerHTML='';VIEWS.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.id='tab_'+v;if(v===view)b.className='on';b.onclick=()=>{view=v;render()};tabs.appendChild(b)});
+ const hs=document.getElementById('holderSel');const hold=[...new Set(S.keys.map(k=>k.holder))].sort();const cur=hs.value;hs.innerHTML=hold.map(h=>'<option>'+esc(h)+'</option>').join('');if(hold.includes(cur))hs.value=cur;hs.onchange=render;
+ hs.classList.toggle('hide',view!=='holder');document.getElementById('holderlbl').classList.toggle('hide',view!=='holder');
+ const all=S.keys.map(k=>flags(k));const cnt=re=>all.filter(f=>re.test(f.join(' '))).length;
+ document.getElementById('counts').innerHTML='<div>Total keys<b id="c_total">'+S.keys.length+'</b></div><div>Overdue<b id="c_over">'+cnt(/OVERDUE/)+'</b></div><div>No spare<b id="c_spare">'+cnt(/NO SPARE/)+'</b></div><div>Need verify<b id="c_ver">'+cnt(/VERIFY/)+'</b></div><div>Lost<b id="c_lost">'+cnt(/LOST/)+'</b></div>';
+ const tb=document.querySelector('#t tbody');tb.innerHTML='';
+ S.keys.filter(match).forEach(k=>{const f=flags(k);const tr=document.createElement('tr');tr.setAttribute('data-id',k.id);
+  const tags=f.length?f.map(x=>'<span class="tag '+(/LOST|OVERDUE/.test(x)?'t-bad':'t-warn')+'">'+x+'</span>').join(' '):'<span class="tag t-ok">OK</span>';
+  const acts=k.lost?'<button class="sec" data-a="found">Found</button>':(k.holder==='me'?'<button class="sec" data-a="out">Check out</button>':'<button class="sec" data-a="in">Check in</button>')+' <button class="sec" data-a="lost">Mark lost</button>';
+  tr.innerHTML='<td>'+esc(k.tag)+'</td><td>'+esc(k.client)+(k.notes?'<div class="note">'+esc(k.notes)+'</div>':'')+'</td><td>'+esc(k.access)+'</td><td>'+k.copies+'</td><td>'+esc(k.holder)+'</td><td>'+esc(k.verified)+'</td><td>'+k.spare+'</td><td>'+esc(k.due)+'</td><td>'+tags+'</td><td class="noprint">'+acts+' <button class="sec" data-a="edit">Edit</button> <button class="sec" data-a="verified">Verified today</button> <button class="del" data-a="del">Delete</button></td><td class="printonly">[ &nbsp; ]</td>';
+  tr.querySelectorAll('button').forEach(b=>b.onclick=()=>act(k,b.dataset.a));tb.appendChild(tr)});
+ document.getElementById('inc').innerHTML=S.keys.filter(k=>k.lost).map(k=>'<p><b>Incident '+esc(k.tag)+':</b> '+esc(k.incident||'(no note)')+'</p>').join('')}
+function act(k,a){if(a==='out'){const n=prompt('Check out to (name):');if(!n)return;const d=prompt('Return due date (YYYY-MM-DD):',addDays(today(),7));k.holder=n;k.due=d||''}
+ else if(a==='in'){k.holder='me';k.due=''}else if(a==='lost'){const n=prompt('Incident note (what happened, who was told):','');if(n===null)return;k.lost=true;k.incident=n}
+ else if(a==='found'){k.lost=false;k.holder='me';k.incident=''}else if(a==='verified'){k.verified=today()}
+ else if(a==='del'){if(!confirm('Delete '+k.tag+'?'))return;S.keys=S.keys.filter(x=>x!==k)}
+ else if(a==='edit'){editing=k.id;for(const f of ['client','tag','access','copies','holder','verified','spare','due','notes'])document.getElementById(f).value=k[f];window.scrollTo(0,0)}
+ render()}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const g=id=>document.getElementById(id).value;
+ const o={client:g('client'),tag:g('tag'),access:g('access'),copies:parseInt(g('copies'))||0,holder:g('holder')||'me',verified:g('verified'),spare:g('spare'),due:g('due'),notes:g('notes')};
+ if(editing){Object.assign(S.keys.find(k=>k.id===editing),o);editing=null}else S.keys.push(Object.assign({id:nextId++,lost:false,incident:''},o,{id:Date.now()}));
+ document.getElementById('f').reset();render()};
+document.getElementById('clear').onclick=()=>{editing=null;document.getElementById('f').reset()};
+document.getElementById('stale').oninput=e=>{S.stale=parseInt(e.target.value)||90;render()};
+document.getElementById('reset').onclick=()=>{S=sample();render()};
+const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()};
+document.getElementById('json').onclick=()=>dl('keykeeper-data.json',JSON.stringify(S,null,1),'application/json');
+document.getElementById('csv').onclick=()=>{const h=['tag','client','access','copies','holder','verified','spare','due','status','notes'];const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ dl('keys.csv',[h.join(',')].concat(S.keys.map(k=>h.map(c=>q(c==='status'?flags(k).join('; ')||'OK':k[c])).join(','))).join('\n'),'text/csv')};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.keys))throw 0;S=j;render()}catch(x){alert('That file is not a KeyKeeper export.')}};r.readAsText(f)};
+document.getElementById('print').onclick=()=>{document.getElementById('auditDate').textContent=today();window.print()};
+render();
+</script></body></html>
