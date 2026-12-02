@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flock Age and Replacement Planner</title>
+<style>
+:root{--a:#b45309;--bg:#fffbf5;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:var(--ok)}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.stop:last-child{border:0}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0}main{max-width:none}.printonly{display:block!important}}
+.printonly{display:none}
+
+canvas{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff}
+</style></head><body>
+<header><h1>Flock Age and Replacement Planner</h1><small>Project eggs by age for the next 24 months and see when to order chicks. Stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='flockPlanner.v1';
+var DEF={today:null,target:10,price:5,feedWeek:0.9,minNet:0.5,polWeeks:20,leadWeeks:3,curve:[80,70,60,50]};
+var S={cohorts:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};
+var tab='cohorts';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function todayStr(){return S.settings.today||iso(new Date())}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function daysBetween(a,b){return Math.round((pd(b)-pd(a))/86400000)}
+function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(o&&o.cohorts){S=o;S.settings=Object.assign(JSON.parse(JSON.stringify(DEF)),o.settings||{})}}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+// curve[k] = lay rate % for age year k+1; applies at the middle of that year (age k+0.5); linear between, flat outside
+function curveRate(ageY){
+  var c=S.settings.curve.map(Number),a=ageY-0.5;
+  if(a<=0)return c[0]/100; if(a>=c.length-1)return c[c.length-1]/100;
+  var i=Math.floor(a),f=a-i;return (c[i]+(c[i+1]-c[i])*f)/100;
+}
+function ageYears(co,dateStr){return daysBetween(co.hatch,dateStr)/365.25}
+function scaleFor(co){
+  var cur=parseFloat(co.curRate);if(!(cur>0))return 1;
+  var base=curveRate(ageYears(co,todayStr()));return base>0?(cur/100)/base:1;
+}
+function henState(co,i){ // month i after today
+  var date=addDays(todayStr(),Math.round(i*365.25/12)),age=ageYears(co,date);
+  var hens=co.count*Math.pow(1-(+co.mort||0)/100,i/12);
+  var laying=age*52.18>=S.settings.polWeeks;
+  var rate=laying?Math.min(1,curveRate(age)*scaleFor(co)):0;
+  var dozWeek=hens*rate*7/12;
+  var feedMonth=hens*S.settings.feedWeek*52/12;
+  var revMonth=dozWeek*52/12*S.settings.price;
+  return {i:i,date:date,age:age,hens:hens,laying:laying,rate:rate,dozWeek:dozWeek,feedMonth:feedMonth,revMonth:revMonth,netHen:hens>0?(revMonth-feedMonth)/hens:0};
+}
+function project(months){
+  months=months||24;var out=[];
+  for(var i=0;i<=months;i++){
+    var rows=S.cohorts.map(function(c){return henState(c,i)});
+    var tot=0;rows.forEach(function(r){tot+=r.dozWeek});
+    out.push({i:i,date:addDays(todayStr(),Math.round(i*365.25/12)),total:tot,gap:S.settings.target-tot,rows:rows});
+  }
+  return out;
+}
+function cohortSummary(co){
+  var now=henState(co,0),first=null;
+  for(var i=0;i<=24;i++){var s=henState(co,i);if(s.laying&&s.hens>0&&s.netHen<S.settings.minNet){first=i;break}}
+  return {now:now,reviewNow:now.laying&&now.netHen<S.settings.minNet,firstBelow:first};
+}
+function orderPlan(){
+  var p=project(24),firstGap=null;
+  for(var i=0;i<p.length;i++){if(p[i].gap>0.0001&&S.cohorts.length){firstGap=p[i];break}}
+  if(!firstGap)return {needed:false};
+  var weeks=S.settings.polWeeks+S.settings.leadWeeks;
+  var orderBy=addDays(firstGap.date,-weeks*7);
+  var y1=S.settings.curve[0]/100;
+  var chicks=y1>0?Math.ceil(firstGap.gap*12/7/y1):0;
+  return {needed:true,month:firstGap.i,gapDate:firstGap.date,gap:firstGap.gap,orderBy:orderBy,late:orderBy<todayStr(),chicks:chicks};
+}
+function addCohort(o){S.lastId++;var c={id:S.lastId,breed:o.breed||'',hatch:o.hatch,count:+o.count||0,mort:o.mort==null?10:+o.mort,curRate:o.curRate==null?'':o.curRate};S.cohorts.push(c);save();return c}
+function csv(){
+  var p=project(24),h=['month','date'].concat(S.cohorts.map(function(c){return '"'+(c.breed||('cohort '+c.id)).replace(/"/g,'""')+' dozens/week"'}),['total dozens/week','target','gap']);
+  var lines=[h.join(',')];
+  p.forEach(function(m){lines.push([m.i,m.date].concat(m.rows.map(function(r){return r2(r.dozWeek)}),[r2(m.total),S.settings.target,r2(m.gap)]).join(','))});
+  return lines.join('\n');
+}
+/* ---------- UI ---------- */
+function nav(){var t=[['cohorts','Cohorts'],['proj','Projection'],['plan','Order chicks'],['set','Settings']];
+  document.getElementById('nav').innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function val(id){return document.getElementById(id).value}
+function render(){nav();var m=document.getElementById('main');
+  if(tab==='cohorts')m.innerHTML=vCohorts();else if(tab==='proj')m.innerHTML=vProj();else if(tab==='plan')m.innerHTML=vPlan();else m.innerHTML=vSet();
+  if(tab==='proj')drawChart()}
+function vCohorts(){
+  var h='<div class="card"><h2>Add a hatch cohort</h2><div class="row"><div><label>Breed / label</label><input id="cb" placeholder="e.g. Red layers"></div><div><label>Hatch date</label><input id="ch" type="date" value="'+todayStr()+'"></div><div><label>Hens now</label><input id="cn" type="number" min="0" value="10"></div><div><label>Mortality % per year</label><input id="cm" type="number" min="0" max="100" value="10"></div><div><label>Current lay rate % (optional)</label><input id="cr" type="number" min="0" max="100" placeholder="blank = use curve"></div></div><p><button class="b" onclick="uiAdd()">Add cohort</button> <button class="b g" onclick="uiSample()">Load sample data</button></p><p class="mut">If you enter a current lay rate, the age curve is scaled to match it for that cohort.</p></div>';
+  if(!S.cohorts.length)return h+'<div class="card mut">No cohorts yet. Add one, or load sample data (fictional numbers).</div>';
+  h+='<div class="card wrap"><h2>Your cohorts today</h2><table><tr><th>Cohort</th><th class="n">Age (mo)</th><th class="n">Hens</th><th class="n">Lay %</th><th class="n">Doz/wk</th><th class="n">Net/hen/mo</th><th></th></tr>';
+  S.cohorts.forEach(function(c){var s=cohortSummary(c);
+    var flag=!s.now.laying?'<span class="pill">not laying yet</span>':s.reviewNow?'<span class="pill bad">review this cohort</span>':s.firstBelow!=null?'<span class="pill warn">below threshold in '+s.firstBelow+' mo</span>':'<span class="pill ok">pays its feed</span>';
+    h+='<tr><td>'+esc(c.breed||('Cohort '+c.id))+'<br>'+flag+'</td><td class="n">'+(s.now.age*12).toFixed(1)+'</td><td class="n">'+c.count+'</td><td class="n">'+(s.now.rate*100).toFixed(0)+'</td><td class="n">'+s.now.dozWeek.toFixed(2)+'</td><td class="n">'+money(s.now.netHen)+'</td><td><button class="b g" onclick="uiDel('+c.id+')">Remove</button></td></tr>'});
+  return h+'</table></div>'}
+function vProj(){
+  if(!S.cohorts.length)return '<div class="card mut">Add a cohort first.</div>';
+  var p=project(24),h='<div class="card"><h2>Dozens per week, next 24 months</h2><canvas id="cv" width="800" height="300"></canvas><p class="mut">Line = projected total. Dashed = your target ('+S.settings.target+' doz/wk). Defaults are examples: set your own curve in Settings.</p></div><div class="card wrap"><table><tr><th>Month</th><th>Date</th><th class="n">Dozens/wk</th><th class="n">Target</th><th class="n">Gap</th></tr>';
+  p.forEach(function(m){if(m.i%1===0)h+='<tr><td>'+m.i+'</td><td>'+m.date+'</td><td class="n">'+m.total.toFixed(2)+'</td><td class="n">'+S.settings.target+'</td><td class="n">'+(m.gap>0?'<span class="pill bad">'+m.gap.toFixed(2)+' short</span>':'<span class="pill ok">ok</span>')+'</td></tr>'});
+  return h+'</table></div><p class="noprint"><button class="b" onclick="uiCsv()">Download CSV</button></p>'}
+function drawChart(){
+  var cv=document.getElementById('cv');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height,p=project(24);
+  g.clearRect(0,0,W,H);var mx=Math.max(S.settings.target,1);p.forEach(function(m){if(m.total>mx)mx=m.total});mx*=1.15;
+  var L=44,B=26,T=10,R=10;function X(i){return L+(W-L-R)*i/24}function Y(v){return T+(H-T-B)*(1-v/mx)}
+  g.strokeStyle='#e5e7eb';g.fillStyle='#6b7280';g.font='12px sans-serif';
+  for(var k=0;k<=4;k++){var v=mx*k/4;g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.fillText(v.toFixed(1),4,Y(v)+4)}
+  for(var i=0;i<=24;i+=6)g.fillText('m'+i,X(i)-8,H-8);
+  g.setLineDash([6,4]);g.strokeStyle='#b91c1c';g.beginPath();g.moveTo(L,Y(S.settings.target));g.lineTo(W-R,Y(S.settings.target));g.stroke();g.setLineDash([]);
+  g.strokeStyle='#b45309';g.lineWidth=3;g.beginPath();p.forEach(function(m,i){i?g.lineTo(X(m.i),Y(m.total)):g.moveTo(X(m.i),Y(m.total))});g.stroke();g.lineWidth=1;
+  cv.setAttribute('data-drawn','1')}
+function vPlan(){
+  if(!S.cohorts.length)return '<div class="card mut">Add a cohort first.</div>';
+  var o=orderPlan();
+  if(!o.needed)return '<div class="card"><h2>No shortfall in the next 24 months</h2><p>Projected dozens stay at or above your target ('+S.settings.target+' per week) with the current cohorts and your curve.</p></div>';
+  return '<div class="card"><h2>Order chicks</h2><p>First shortfall: month <b>'+o.month+'</b> ('+o.gapDate+'), about <b>'+o.gap.toFixed(1)+' doz/wk</b> below target.</p><p>Time from order to laying = hatch lead ('+S.settings.leadWeeks+' wk) + point of lay ('+S.settings.polWeeks+' wk) = '+(S.settings.leadWeeks+S.settings.polWeeks)+' weeks.</p><p>Place your chick order by <b>'+o.orderBy+'</b> '+(o.late?'<span class="pill bad">already past: order now and expect a gap</span>':'')+'</p><p>Roughly <b>'+o.chicks+' pullets</b> would cover the gap at your year-1 lay rate (before mortality). Add a margin of your own.</p></div>'}
+function vSet(){var s=S.settings,c=s.curve;
+  function f(id,l,v,st){return '<div><label>'+l+'</label><input id="'+id+'" type="number" step="'+(st||'any')+'" value="'+v+'"></div>'}
+  return '<div class="card"><h2>Your numbers</h2><div class="row">'+f('s_target','Target dozens per week',s.target)+f('s_price','Price per dozen ($)',s.price)+f('s_feed','Feed cost per hen per week ($)',s.feedWeek)+f('s_min','Review if net per hen per month below ($)',s.minNet)+f('s_pol','Point-of-lay age (weeks)',s.polWeeks)+f('s_lead','Chick hatch/delivery lead (weeks)',s.leadWeeks)+'</div></div><div class="card"><h2>Lay-rate curve (% of hens laying per day)</h2><p class="mut">Example defaults only, not facts about your birds. Set rates from your own records.</p><div class="row">'+f('c1','Year 1',c[0])+f('c2','Year 2',c[1])+f('c3','Year 3',c[2])+f('c4','Year 4+',c[3])+'</div><p>Today override (testing): <input id="s_today" type="date" value="'+(s.today||'')+'" style="width:auto"></p><p><button class="b" onclick="uiSet()">Save settings</button> <button class="b g" onclick="uiBackup()">Download backup</button></p></div>'}
+function uiAdd(){if(!val('ch')||!(+val('cn')>0)){toast('Add hatch date and hens');return}addCohort({breed:val('cb'),hatch:val('ch'),count:val('cn'),mort:val('cm'),curRate:val('cr')});render();toast('Cohort added')}
+function uiDel(id){S.cohorts=S.cohorts.filter(function(c){return c.id!==id});save();render()}
+function uiSample(){var t=todayStr();addCohort({breed:'Sample A (fictional)',hatch:addDays(t,-400),count:12,mort:10});addCohort({breed:'Sample B (fictional)',hatch:addDays(t,-900),count:8,mort:10});render()}
+function uiSet(){var s=S.settings;s.target=+val('s_target');s.price=+val('s_price');s.feedWeek=+val('s_feed');s.minNet=+val('s_min');s.polWeeks=+val('s_pol');s.leadWeeks=+val('s_lead');s.curve=[+val('c1'),+val('c2'),+val('c3'),+val('c4')];s.today=val('s_today')||null;save();toast('Saved')}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
+function uiCsv(){dl('flock-projection.csv',csv(),'text/csv')}
+function uiBackup(){dl('flock-backup.json',JSON.stringify(S),'application/json')}
+window.FlockApp={S:function(){return S},reset:function(){S={cohorts:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};save()},setToday:function(d){S.settings.today=d},curveRate:curveRate,henState:henState,project:project,cohortSummary:cohortSummary,orderPlan:orderPlan,addCohort:addCohort,csv:csv,render:render};
+load();render();
+</script></body></html>
