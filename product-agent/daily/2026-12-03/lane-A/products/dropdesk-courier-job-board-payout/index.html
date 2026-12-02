@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DropDesk</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--acc:#7a3fc0;--bad:#b3261e;--line:#dde2ea}
+*{box-sizing:border-box}body{margin:0 auto;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:12px;max-width:980px}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:10px 0 4px;color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+button{padding:8px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer;margin:2px 4px 2px 0}button.sec{background:#fff;color:var(--acc)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:4px 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row>div{min-width:0}.mut{color:var(--mut);font-size:13px}.note{font-size:12px;color:var(--mut)}
+.job{border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;overflow-wrap:anywhere}.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:#efe6fa}.badge.f{background:#fde7e5;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;text-align:left;border-bottom:1px solid var(--line)}pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#fff;border:1px dashed #999;padding:10px;overflow-wrap:anywhere}
+@media print{body{background:#fff}.noprint{display:none!important}.card{border:0}}
+</style></head><body>
+<h1>DropDesk</h1>
+<p class="mut noprint">Courier job board for 2 to 15 drivers: log jobs, assign a driver, tap to advance, keep proof-of-delivery notes, and get each driver's payout and each client's statement. Data stays in this browser. No maps or GPS.</p>
+<div class="card noprint"><button class="sec" data-tab="board">Board</button><button class="sec" data-tab="pay">Driver payout</button><button class="sec" data-tab="stmt">Client statement</button><button class="sec" data-tab="unpaid">Unpaid</button><button class="sec" data-tab="setup">Clients and drivers</button><button class="sec" data-tab="data">Data</button></div>
+
+<div id="t-board"><div class="card noprint"><h2>Add job</h2><div class="row"><div><label for="jDate">Date</label><input type="date" id="jDate"></div><div><label for="jClient">Client</label><select id="jClient"></select></div><div><label for="jPick">Pickup</label><input id="jPick"></div><div><label for="jDrop">Drop-off</label><input id="jDrop"></div><div><label for="jFee">Fee</label><input id="jFee" type="number" min="0"></div><div><label for="jKm">Distance km (optional)</label><input id="jKm" type="number" min="0"></div><div><label for="jDrv">Driver (optional)</label><select id="jDrv"></select></div></div><p><button id="addJob">Add job</button></p></div>
+<div class="card"><h2>Board</h2><label for="bDate" class="noprint">Show day</label><input type="date" id="bDate" class="noprint"><div id="board"></div></div></div>
+<div id="t-pay" hidden><div class="card"><h2>Driver payout</h2><div class="row"><div><label for="pFrom">From</label><input type="date" id="pFrom"></div><div><label for="pTo">To</label><input type="date" id="pTo"></div></div><div id="payTable"></div><p class="note">Only delivered jobs earn pay. Failed jobs pay nothing under these rules; agree anything else with your driver separately.</p><p class="noprint"><button id="prnPay" class="sec">Print</button></p></div></div>
+<div id="t-stmt" hidden><div class="card"><h2>Client statement</h2><div class="row"><div><label for="sClient">Client</label><select id="sClient"></select></div><div></div><div><label for="sFrom">From</label><input type="date" id="sFrom"></div><div><label for="sTo">To</label><input type="date" id="sTo"></div></div><pre id="stmt"></pre><p class="noprint"><button id="prnStmt">Print statement</button></p></div></div>
+<div id="t-unpaid" hidden><div class="card"><h2>Unpaid invoices</h2><div id="unpaid"></div></div></div>
+<div id="t-setup" hidden><div class="card"><h2>Clients</h2><div id="clientList"></div><div class="row"><div><label for="cName">Client name</label><input id="cName"></div><div><label for="cNote">Rate-card note</label><input id="cNote"></div></div><p><button id="addClient">Add client</button></p></div>
+<div class="card"><h2>Drivers</h2><div id="drvList"></div><div class="row"><div><label for="dName">Driver name</label><input id="dName"></div><div><label for="dRule">Pay rule</label><select id="dRule"><option value="percent">percent of fee</option><option value="flat">flat per job</option><option value="km">per km</option></select></div><div><label for="dVal">Value (percent, amount or per km)</label><input id="dVal" type="number" min="0" step="any"></div></div><p><button id="addDrv">Add driver</button></p></div></div>
+<div id="t-data" hidden><div class="card"><h2>Data</h2><label for="cur">Currency label</label><input id="cur" value="PKR"><p><button class="sec" id="csv">Export CSV</button> <button class="sec" id="json">Export backup (JSON)</button> <button class="sec" id="sample">Load sample data</button> <button class="del" id="clr">Clear all</button></p><label for="imp">Import a backup (paste the JSON)</label><textarea id="imp" rows="3"></textarea><p><button class="sec" id="impBtn">Import</button> <span class="note" id="impMsg"></span></p><p class="note">Sample data is made-up illustration only.</p></div></div>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+var FLOW = ['new', 'assigned', 'picked up', 'delivered'];
+var ALL_STATUS = ['new', 'assigned', 'picked up', 'delivered', 'failed'];
+function num(v, d) { var n = Number(String(v === null || v === undefined ? '' : v).replace(/,/g, '')); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+// next status when the card is tapped; a job cannot reach assigned without a driver
+function nextStatus(job) {
+  if (job.status === 'delivered' || job.status === 'failed') return job.status;
+  var i = FLOW.indexOf(job.status); if (i < 0) return 'new';
+  var nx = FLOW[i + 1]; if (nx === 'assigned' && !job.driverId) return job.status; return nx;
+}
+// pay for one job under the driver's rule; only delivered jobs earn pay
+function jobPay(driver, job) {
+  if (!driver || job.status !== 'delivered') return 0;
+  var v = Math.max(0, num(driver.value)), fee = Math.max(0, num(job.fee)), km = Math.max(0, num(job.distance));
+  if (driver.rule === 'percent') return r2(fee * v / 100);
+  if (driver.rule === 'flat') return r2(v);
+  if (driver.rule === 'km') return r2(v * km);
+  return 0;
+}
+function inRange(d, from, to) { d = String(d); return (!from || d >= from) && (!to || d <= to); }
+function payoutTable(S, from, to) {
+  var rows = S.drivers.map(function (dr) {
+    var js = S.jobs.filter(function (j) { return j.driverId === dr.id && inRange(j.date, from, to); });
+    var del = js.filter(function (j) { return j.status === 'delivered'; });
+    var fees = r2(del.reduce(function (t, j) { return t + num(j.fee); }, 0)), pay = r2(del.reduce(function (t, j) { return t + jobPay(dr, j); }, 0));
+    return { driverId: dr.id, name: dr.name, jobs: js.length, delivered: del.length, failed: js.filter(function (j) { return j.status === 'failed'; }).length, fees: fees, pay: pay, margin: r2(fees - pay) };
+  });
+  var tot = rows.reduce(function (t, r) { return { jobs: t.jobs + r.jobs, delivered: t.delivered + r.delivered, fees: r2(t.fees + r.fees), pay: r2(t.pay + r.pay), margin: r2(t.margin + r.margin) }; }, { jobs: 0, delivered: 0, fees: 0, pay: 0, margin: 0 });
+  return { rows: rows, total: tot };
+}
+function clientStatement(S, clientId, from, to) {
+  var js = S.jobs.filter(function (j) { return j.clientId === clientId && j.status === 'delivered' && inRange(j.date, from, to); });
+  var total = r2(js.reduce(function (t, j) { return t + num(j.fee); }, 0)), paid = r2(js.filter(function (j) { return j.paid; }).reduce(function (t, j) { return t + num(j.fee); }, 0));
+  return { jobs: js, total: total, paid: paid, due: r2(total - paid) };
+}
+function unpaid(S) { // delivered, not paid, grouped by client, oldest first
+  var m = {}; S.jobs.forEach(function (j) { if (j.status === 'delivered' && !j.paid) { (m[j.clientId] = m[j.clientId] || []).push(j); } });
+  return Object.keys(m).map(function (cid) { var js = m[cid].sort(function (a, b) { return String(a.date) < String(b.date) ? -1 : 1; }); return { clientId: cid, jobs: js, due: r2(js.reduce(function (t, j) { return t + num(j.fee); }, 0)), oldest: js[0].date }; })
+    .sort(function (a, b) { return String(a.oldest) < String(b.oldest) ? -1 : 1; });
+}
+function statementText(S, clientId, from, to, cur) {
+  var c = S.clients.filter(function (x) { return x.id === clientId; })[0] || {}, st = clientStatement(S, clientId, from, to);
+  var L = ['STATEMENT: ' + (c.name || ''), 'Period: ' + (from || 'start') + ' to ' + (to || 'today'), ''];
+  st.jobs.forEach(function (j) { L.push(j.date + '  ' + (j.pickup || '') + ' -> ' + (j.dropoff || '') + '  ' + (cur ? cur + ' ' : '') + r2(num(j.fee)).toFixed(2) + (j.paid ? '  (paid)' : '') + (j.pod ? '  POD: ' + j.pod : '')); });
+  L.push('', 'Jobs: ' + st.jobs.length, 'Total: ' + (cur ? cur + ' ' : '') + st.total.toFixed(2), 'Paid: ' + (cur ? cur + ' ' : '') + st.paid.toFixed(2), 'Due: ' + (cur ? cur + ' ' : '') + st.due.toFixed(2)); return L.join('\n');
+}
+function csvCell(v) { var s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function toCsv(S) { var cn = {}, dn = {}; S.clients.forEach(function (c) { cn[c.id] = c.name; }); S.drivers.forEach(function (d) { dn[d.id] = d.name; });
+  var L = [['Date', 'Client', 'Pickup', 'Drop-off', 'Distance km', 'Fee', 'Driver', 'Status', 'POD note', 'Waiting min', 'Client paid', 'Driver pay'].join(',')];
+  S.jobs.forEach(function (j) { var dr = S.drivers.filter(function (d) { return d.id === j.driverId; })[0]; L.push([j.date, cn[j.clientId], j.pickup, j.dropoff, j.distance, j.fee, dn[j.driverId], j.status, j.pod, j.waiting, j.paid ? 'yes' : 'no', jobPay(dr, j)].map(csvCell).join(',')); });
+  return L.join('\r\n'); }
+// import: accepts the JSON this tool exports; returns {ok, state, error}
+function parseImport(text) { try { var o = JSON.parse(text); if (!o || !Array.isArray(o.jobs) || !Array.isArray(o.drivers) || !Array.isArray(o.clients)) return { ok: false, error: 'Not a DropDesk export (needs clients, drivers, jobs).' }; return { ok: true, state: { clients: o.clients, drivers: o.drivers, jobs: o.jobs, cur: o.cur || 'PKR' } }; } catch (e) { return { ok: false, error: 'Could not read the file as JSON.' }; } }
+if (false && typeof module !== 'undefined') module.exports = { FLOW: FLOW, ALL_STATUS: ALL_STATUS, nextStatus: nextStatus, jobPay: jobPay, payoutTable: payoutTable, clientStatement: clientStatement, unpaid: unpaid, statementText: statementText, csvCell: csvCell, toCsv: toCsv, parseImport: parseImport, num: num };
+
+var KEY='dropdesk1',S={clients:[],drivers:[],jobs:[],cur:'PKR'},tab='board';
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.jobs)S=o}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){var d=new Date();function p(n){return(n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function M(n){return S.cur+' '+Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+function nm(arr,id){var x=arr.filter(function(a){return a.id===id})[0];return x?x.name:''}
+function opts(arr,sel,blank){return(blank?'<option value="">'+blank+'</option>':'')+arr.map(function(a){return'<option value="'+a.id+'"'+(a.id===sel?' selected':'')+'>'+esc(a.name)+'</option>'}).join('')}
+function render(){
+ ['board','pay','stmt','unpaid','setup','data'].forEach(function(t){$('t-'+t).hidden=(t!==tab)});$('cur').value=S.cur;
+ if(!$('jDate').value)$('jDate').value=today();if(!$('bDate').value)$('bDate').value=today();
+ var cs=$('jClient').value,ds=$('jDrv').value,ss=$('sClient').value;$('jClient').innerHTML=opts(S.clients,cs);$('jDrv').innerHTML=opts(S.drivers,ds,'(no driver yet)');$('sClient').innerHTML=opts(S.clients,ss);
+ var day=$('bDate').value,js=S.jobs.filter(function(j){return j.date===day}),h='';
+ ALL_STATUS.forEach(function(st){var L=js.filter(function(j){return j.status===st});h+='<h3>'+st+' ('+L.length+')</h3>'+L.map(function(j){var adv=nextStatus(j);
+  return'<div class="job"><b>'+esc(nm(S.clients,j.clientId))+'</b> '+M(num(j.fee))+' <span class="badge'+(st==='failed'?' f':'')+'">'+esc(st)+'</span><div class="mut">'+esc(j.pickup)+' → '+esc(j.dropoff)+(j.distance?' · '+esc(j.distance)+' km':'')+'</div>'+
+  '<div class="row noprint"><div><label>Driver</label><select data-drv="'+j.id+'">'+opts(S.drivers,j.driverId,'(none)')+'</select></div><div><label>Waiting minutes</label><input type="number" min="0" data-wait="'+j.id+'" value="'+esc(j.waiting||'')+'"></div></div>'+
+  '<label>Proof of delivery (who received, when)</label><input data-pod="'+j.id+'" value="'+esc(j.pod||'')+'">'+
+  '<div class="noprint">'+((st!=='delivered'&&st!=='failed')?'<button data-adv="'+j.id+'"'+(adv===j.status?' disabled':'')+'>'+(adv===j.status?'Assign a driver first':'Mark '+adv)+'</button><button class="sec" data-fail="'+j.id+'">Failed</button>':'')+'<button class="del" data-delj="'+j.id+'">Delete</button></div></div>'}).join('')});
+ $('board').innerHTML=js.length?h:'<p class="mut">No jobs on this day.</p>';
+ var from=$('pFrom').value,to=$('pTo').value,pt=payoutTable(S,from,to);
+ $('payTable').innerHTML=S.drivers.length?'<table><tr><th>Driver</th><th>Jobs</th><th>Deliv.</th><th>Fail</th><th>Fees</th><th>Pay</th></tr>'+pt.rows.map(function(r){return'<tr><td>'+esc(r.name)+'</td><td>'+r.jobs+'</td><td>'+r.delivered+'</td><td>'+r.failed+'</td><td>'+M(r.fees)+'</td><td><b>'+M(r.pay)+'</b></td></tr>'}).join('')+'<tr><td><b>Total</b></td><td>'+pt.total.jobs+'</td><td>'+pt.total.delivered+'</td><td></td><td>'+M(pt.total.fees)+'</td><td><b>'+M(pt.total.pay)+'</b></td></tr></table><p class="mut">Fees minus driver pay: '+M(pt.total.margin)+'</p>':'<p class="mut">Add drivers first.</p>';
+ $('stmt').textContent=$('sClient').value?statementText(S,$('sClient').value,$('sFrom').value,$('sTo').value,S.cur):'Add a client first.';
+ var up=unpaid(S);$('unpaid').innerHTML=up.length?up.map(function(u){return'<div class="job"><b>'+esc(nm(S.clients,u.clientId))+'</b> owes '+M(u.due)+' (oldest '+esc(u.oldest)+')'+u.jobs.map(function(j){return'<div>'+esc(j.date)+' · '+M(num(j.fee))+' <button class="sec noprint" data-paid="'+j.id+'">Mark paid</button></div>'}).join('')+'</div>'}).join(''):'<p class="mut">Nothing unpaid.</p>';
+ $('clientList').innerHTML=S.clients.map(function(c){return'<div class="job"><b>'+esc(c.name)+'</b> <span class="mut">'+esc(c.note||'')+'</span> <button class="del" data-delc="'+c.id+'">Delete</button></div>'}).join('')||'<p class="mut">No clients yet.</p>';
+ $('drvList').innerHTML=S.drivers.map(function(d){return'<div class="job"><b>'+esc(d.name)+'</b> <span class="mut">'+(d.rule==='percent'?d.value+'% of fee':d.rule==='flat'?M(num(d.value))+' per job':M(num(d.value))+' per km')+'</span> <button class="del" data-deld="'+d.id+'">Delete</button></div>'}).join('')||'<p class="mut">No drivers yet.</p>';
+ save();
+}
+document.addEventListener('click',function(e){var d=e.target.dataset||{};
+ if(d.tab){tab=d.tab;render()}
+ if(d.adv){S.jobs.forEach(function(j){if(j.id===d.adv)j.status=nextStatus(j)});render()}
+ if(d.fail){S.jobs.forEach(function(j){if(j.id===d.fail)j.status='failed'});render()}
+ if(d.delj){S.jobs=S.jobs.filter(function(j){return j.id!==d.delj});render()}
+ if(d.paid){S.jobs.forEach(function(j){if(j.id===d.paid)j.paid=true});render()}
+ if(d.delc&&confirm('Delete this client and their jobs?')){S.clients=S.clients.filter(function(c){return c.id!==d.delc});S.jobs=S.jobs.filter(function(j){return j.clientId!==d.delc});render()}
+ if(d.deld){S.drivers=S.drivers.filter(function(c){return c.id!==d.deld});S.jobs.forEach(function(j){if(j.driverId===d.deld){j.driverId='';if(j.status==='assigned'||j.status==='picked up')j.status='new'}});render()}});
+document.addEventListener('change',function(e){var d=e.target.dataset||{},v=e.target.value;
+ if(d.drv){S.jobs.forEach(function(j){if(j.id===d.drv){j.driverId=v;if(v&&j.status==='new')j.status='assigned';if(!v&&j.status==='assigned')j.status='new'}});render()}
+ if(d.wait){S.jobs.forEach(function(j){if(j.id===d.wait)j.waiting=v});save()}
+ if(d.pod){S.jobs.forEach(function(j){if(j.id===d.pod)j.pod=v});save()}});
+['bDate','pFrom','pTo','sClient','sFrom','sTo'].forEach(function(i){$(i).addEventListener('change',render)});
+$('cur').onchange=function(){S.cur=$('cur').value||'PKR';render()};
+$('addJob').onclick=function(){if(!$('jClient').value)return;var dr=$('jDrv').value;S.jobs.push({id:uid(),date:$('jDate').value,clientId:$('jClient').value,pickup:$('jPick').value.trim(),dropoff:$('jDrop').value.trim(),fee:$('jFee').value,distance:$('jKm').value,driverId:dr,status:dr?'assigned':'new',pod:'',waiting:'',paid:false});$('bDate').value=$('jDate').value;['jPick','jDrop','jFee','jKm'].forEach(function(i){$(i).value=''});render()};
+$('addClient').onclick=function(){if(!$('cName').value.trim())return;S.clients.push({id:uid(),name:$('cName').value.trim(),note:$('cNote').value.trim()});$('cName').value='';$('cNote').value='';render()};
+$('addDrv').onclick=function(){if(!$('dName').value.trim())return;S.drivers.push({id:uid(),name:$('dName').value.trim(),rule:$('dRule').value,value:$('dVal').value});$('dName').value='';$('dVal').value='';render()};
+$('prnPay').onclick=$('prnStmt').onclick=function(){window.print()};
+$('csv').onclick=function(){var b=new Blob([toCsv(S)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dropdesk-jobs.csv';a.click()};
+$('json').onclick=function(){var b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dropdesk-backup.json';a.click()};
+$('impBtn').onclick=function(){var r=parseImport($('imp').value);if(!r.ok){$('impMsg').textContent=r.error;return}S=r.state;$('impMsg').textContent='Imported '+S.jobs.length+' jobs.';render()};
+$('clr').onclick=function(){if(confirm('Delete everything?')){S={clients:[],drivers:[],jobs:[],cur:S.cur};render()}};
+$('sample').onclick=function(){var D='2026-12-01';S.clients=[{id:'sc1',name:'Sample Client A',note:'sample'},{id:'sc2',name:'Sample Client B',note:'sample'}];S.drivers=[{id:'sd1',name:'Sample Driver Pct',rule:'percent',value:30},{id:'sd2',name:'Sample Driver Flat',rule:'flat',value:8},{id:'sd3',name:'Sample Driver Km',rule:'km',value:0.5}];
+ S.jobs=[{id:'sj1',date:D,clientId:'sc1',pickup:'Sample pickup 1',dropoff:'Sample drop 1',fee:40,distance:14,driverId:'sd1',status:'delivered',pod:'Sample: received by Sam 10:40',waiting:'',paid:true},{id:'sj2',date:D,clientId:'sc1',pickup:'Sample pickup 2',dropoff:'Sample drop 2',fee:30,distance:9,driverId:'sd2',status:'delivered',pod:'',waiting:'',paid:false},{id:'sj3',date:D,clientId:'sc2',pickup:'Sample pickup 3',dropoff:'Sample drop 3',fee:20,distance:14,driverId:'sd3',status:'picked up',pod:'',waiting:'',paid:false},{id:'sj4',date:D,clientId:'sc2',pickup:'Sample pickup 4',dropoff:'Sample drop 4',fee:25,distance:5,driverId:'',status:'new',pod:'',waiting:'',paid:false}];
+ $('jDate').value=D;$('bDate').value=D;$('pFrom').value=D;$('pTo').value=D;$('sFrom').value=D;$('sTo').value=D;tab='board';render()};
+load();render();
+</script></body></html>
