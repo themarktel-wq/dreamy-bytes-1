@@ -1,0 +1,110 @@
+[
+ {
+  "id": "d20261202-B01",
+  "name": "Market Day Cash-Up and Profit Log",
+  "slug": "market-day-cash-up-and-profit-log",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche farmers-market sellers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B02",
+  "name": "Market Product Price and Margin Calculator",
+  "slug": "home-food-product-price-calculator",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche farmers-market sellers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B03",
+  "name": "Which Market Pays: Booth Scorecard",
+  "slug": "which-market-pays-scorecard",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche farmers-market sellers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B04",
+  "name": "Stall Sell-Through and Leftover Planner",
+  "slug": "stall-sell-through-and-leftover-planner",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche farmers-market sellers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B05",
+  "name": "Market Application and Deadline Tracker",
+  "slug": "market-application-and-deadline-tracker",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche farmers-market sellers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B06",
+  "name": "Car Detail Job Price Quote Calculator",
+  "slug": "detail-job-price-quote-calculator",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche car detailers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B07",
+  "name": "Detail Job Profit-per-Hour Log",
+  "slug": "detail-job-profit-per-hour-log",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche car detailers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B08",
+  "name": "Recurring Detail Plan and Rebook Tracker",
+  "slug": "recurring-detail-plan-due-tracker",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche car detailers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B09",
+  "name": "Detailing Supplies Cost-per-Job Tracker",
+  "slug": "detailing-supplies-cost-per-job-tracker",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche car detailers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B10",
+  "name": "Detail Quote Follow-Up Tracker",
+  "slug": "detail-quote-follow-up-tracker",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche car detailers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B11",
+  "name": "Coating Warranty and Annual Check Tracker",
+  "slug": "coating-warranty-and-annual-check-tracker",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche car detailers; qa pass (LibreOffice recalc); no market research"
+ },
+ {
+  "id": "d20261202-B12",
+  "name": "Comeback and Warranty Cost Log",
+  "slug": "comeback-and-warranty-cost-log",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "niche auto repair shops; qa pass (LibreOffice recalc); no market research"
+ }
+]
