@@ -1,0 +1,1035 @@
+[
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "plant back in stock: one email, request marked notified and logged",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    },
+    {
+     "plant": "Philodendron Pink Princess",
+     "qty": 0,
+     "price": "65.00",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W1",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email",
+   "Mark notified",
+   "Log notification"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "Fiddle Leaf Fig is back in stock at Your Plant Shop"
+   ],
+   [
+    "Send email",
+    "Hi Dana"
+   ],
+   [
+    "Send email",
+    "$39.00"
+   ],
+   [
+    "Send email",
+    "https://shop.example/fig"
+   ],
+   [
+    "Send email",
+    "reply STOP"
+   ],
+   [
+    "Mark notified",
+    "W1"
+   ],
+   [
+    "Mark notified",
+    "2026-12-02"
+   ],
+   [
+    "Log notification",
+    "dana@example.com"
+   ]
+  ],
+  "counts": {
+   "Send email": 1,
+   "Mark notified": 1
+  },
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "plant still out of stock (qty 0): nobody emailed",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    },
+    {
+     "plant": "Philodendron Pink Princess",
+     "qty": 0,
+     "price": "65.00",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W2",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Philodendron Pink Princess",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Mark notified"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "already notified: not emailed again",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W3",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "yes",
+     "notified_date": "2026-11-29",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "opt-out values (yes, STOP, y) all respected",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W4",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": "yes"
+    },
+    {
+     "request_id": "W5",
+     "customer": "Dana Smith",
+     "email": "b@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": "STOP"
+    },
+    {
+     "request_id": "W6",
+     "customer": "Dana Smith",
+     "email": "c@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": "Y"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "opt-out on any row of a customer stops all their notes",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    },
+    {
+     "plant": "Monstera deliciosa",
+     "qty": 3,
+     "price": "28.00",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W7",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W8",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Monstera deliciosa",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": "yes"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "one customer waiting for two plants gets ONE email listing both",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    },
+    {
+     "plant": "Monstera deliciosa",
+     "qty": 3,
+     "price": "28.00",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W9",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W10",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "monstera  DELICIOSA ",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "2 plants you asked about"
+   ],
+   [
+    "Send email",
+    "Fiddle Leaf Fig"
+   ],
+   [
+    "Send email",
+    "Monstera deliciosa"
+   ],
+   [
+    "Mark notified",
+    "W9"
+   ],
+   [
+    "Mark notified",
+    "W10"
+   ]
+  ],
+  "counts": {
+   "Send email": 1,
+   "Mark notified": 2
+  },
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "same customer, email in different case, grouped into one note",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W11",
+     "customer": "Dana Smith",
+     "email": "Dana@Example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W12",
+     "customer": "Dana Smith",
+     "email": "dana@example.com ",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [],
+  "contains": [],
+  "counts": {
+   "Send email": 1,
+   "Mark notified": 2
+  },
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "only waiting customers of the restocked plant are emailed",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    },
+    {
+     "plant": "Philodendron Pink Princess",
+     "qty": 0,
+     "price": "65.00",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W13",
+     "customer": "Ann Lee",
+     "email": "a@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W14",
+     "customer": "Bo Ray",
+     "email": "b@example.com",
+     "plant": "Philodendron Pink Princess",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "a@example.com"
+   ]
+  ],
+  "counts": {
+   "Send email": 1
+  },
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "daily cap of 2: only the 2 longest-waiting customers get a note",
+  "sample": {},
+  "query": {},
+  "cfgset": {
+   "dailyCap": 2
+  },
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W15",
+     "customer": "Dana Smith",
+     "email": "new@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-12-01",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W16",
+     "customer": "Dana Smith",
+     "email": "old@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-02",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W17",
+     "customer": "Dana Smith",
+     "email": "mid@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-27",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "old@example.com"
+   ],
+   [
+    "Send email",
+    "mid@example.com"
+   ],
+   [
+    "Mark notified",
+    "W16"
+   ],
+   [
+    "Mark notified",
+    "W17"
+   ]
+  ],
+  "counts": {
+   "Send email": 2,
+   "Mark notified": 2
+  },
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "cap counts customers already emailed today",
+  "sample": {},
+  "query": {},
+  "cfgset": {
+   "dailyCap": 2
+  },
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W18",
+     "customer": "Dana Smith",
+     "email": "x@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "yes",
+     "notified_date": "2026-12-02",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W19",
+     "customer": "Dana Smith",
+     "email": "y@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W20",
+     "customer": "Dana Smith",
+     "email": "z@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [],
+  "contains": [],
+  "counts": {
+   "Send email": 1
+  },
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "cap already used up today: nobody more is emailed",
+  "sample": {},
+  "query": {},
+  "cfgset": {
+   "dailyCap": 1
+  },
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W21",
+     "customer": "Dana Smith",
+     "email": "x@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "yes",
+     "notified_date": "2026-12-02",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W22",
+     "customer": "Dana Smith",
+     "email": "y@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "notified yesterday does not use up today's cap",
+  "sample": {},
+  "query": {},
+  "cfgset": {
+   "dailyCap": 1
+  },
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W23",
+     "customer": "Dana Smith",
+     "email": "x@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "yes",
+     "notified_date": "2026-12-01",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W24",
+     "customer": "Dana Smith",
+     "email": "y@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [],
+  "contains": [],
+  "counts": {
+   "Send email": 1
+  },
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "invalid email, blank plant and unknown plant are skipped",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W25",
+     "customer": "Dana Smith",
+     "email": "not-an-email",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W26",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W27",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Rare Unlisted Plant",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Mark notified"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "minimum qty setting: qty 2 with minimum 3 is not \"in stock\"",
+  "sample": {},
+  "query": {},
+  "cfgset": {
+   "notifyMinQty": 3
+  },
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 2,
+     "price": "",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W28",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "minimum qty setting: qty 3 with minimum 3 is emailed",
+  "sample": {},
+  "query": {},
+  "cfgset": {
+   "notifyMinQty": 3
+  },
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 3,
+     "price": "",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W29",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "blank, text or negative qty is not treated as stock",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": "",
+     "price": "",
+     "link": ""
+    },
+    {
+     "plant": "Monstera deliciosa",
+     "qty": "soon",
+     "price": "",
+     "link": ""
+    },
+    {
+     "plant": "Hoya",
+     "qty": -2,
+     "price": "",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W30",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W31",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Monstera deliciosa",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W32",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Hoya",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "empty waitlist sheet",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {}
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email",
+   "Mark notified"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "empty stock sheet",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {}
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W33",
+     "customer": "Dana Smith",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send email"
+  ],
+  "contains": [],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "no price or link: email has no empty brackets",
+  "sample": {},
+  "query": {},
+  "cfgset": {},
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 4,
+     "price": "",
+     "link": ""
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W34",
+     "customer": "",
+     "email": "dana@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-22",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send email"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "Hi there"
+   ],
+   [
+    "Send email",
+    "- Fiddle Leaf Fig\\n"
+   ]
+  ],
+  "counts": {},
+  "trigger": "cron"
+ },
+ {
+  "file": "back-in-stock-waitlist.json",
+  "title": "first come first served ordering by requested date",
+  "sample": {},
+  "query": {},
+  "cfgset": {
+   "dailyCap": 1
+  },
+  "mocks": {
+   "Read Stock": [
+    {
+     "plant": "Fiddle Leaf Fig",
+     "qty": 5,
+     "price": "39.00",
+     "link": "https://shop.example/fig"
+    }
+   ],
+   "Read Waitlist": [
+    {
+     "request_id": "W35",
+     "customer": "Dana Smith",
+     "email": "late@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-30",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    },
+    {
+     "request_id": "W36",
+     "customer": "Dana Smith",
+     "email": "early@example.com",
+     "plant": "Fiddle Leaf Fig",
+     "requested_date": "2026-11-12",
+     "notified": "",
+     "notified_date": "",
+     "opt_out": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email",
+    "early@example.com"
+   ]
+  ],
+  "counts": {
+   "Send email": 1
+  },
+  "trigger": "cron"
+ }
+]

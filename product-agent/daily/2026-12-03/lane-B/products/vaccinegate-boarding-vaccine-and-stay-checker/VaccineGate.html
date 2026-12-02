@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VaccineGate: Boarding Vaccine and Stay Checker</title><style>:root{--a:#2b5fa8;--bg:#f5f7fa;--card:#fff;--ink:#1c2430;--mut:#5b6675;--line:#d8dee8;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1150px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input[type=date]{width:140px}td input[type=number]{width:80px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.s-OK{background:#dff3e5;color:var(--ok)}.s-warn{background:#fff1cc;color:var(--warn)}.s-bad{background:#fbdcda;color:var(--bad)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+textarea{width:100%;min-height:90px}.printonly{display:none}@media print{.noprint{display:none!important}.printonly{display:block}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}}</style></head><body>
+<header><h1>VaccineGate: Boarding Vaccine and Stay Checker</h1><p>Check every reservation against your own vaccine rules and see who to chase today.</p></header>
+<main>
+<section class="card noprint"><b>Your policy, your rules.</b> These checks use the rules you set below. Vaccine requirements differ by kennel, insurer and state or local law: confirm yours with your vet and your local rules. This tool is a record-keeping aid, not veterinary or legal advice. Data stays in this browser.</section>
+<section class="card"><div class="kpi" id="counts"></div></section>
+<section class="card noprint"><h2>Rules (editable)</h2>
+<div class="tw"><table id="rules"><thead><tr><th>Vaccine</th><th>Required</th><th>Valid for (months)</th><th>Min. days given before arrival</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><div><label>Records due (hours before arrival)</label><input type="number" id="hours" value="72" min="0" style="width:90px"></div><div><label>New vaccine name</label><input id="newvac" placeholder="e.g. Lepto"></div><button class="sec" id="addvac" type="button">Add vaccine</button></div></section>
+<section class="card noprint"><h2>Dogs and vaccine dates</h2>
+<div class="row" style="margin-bottom:8px"><div><label>Dog</label><input id="dname" placeholder="Rex"></div><div><label>Owner</label><input id="downer" placeholder="Smith"></div><button id="adddog" type="button">Add dog</button></div>
+<div class="tw"><table id="dogs"><thead></thead><tbody></tbody></table></div><p class="note">Type the date each vaccine was GIVEN (from the vet record). Leave blank if no record is on file.</p></section>
+<section class="card noprint"><h2>Add reservation</h2><form id="rf" class="row"><div><label>Dog</label><select id="rdog"></select></div><div><label>Arrival</label><input type="date" id="rarr" required></div><div><label>Departure</label><input type="date" id="rdep" required></div><button type="submit" id="rsave">Add reservation</button></form></section>
+<section class="card"><h2>Reservation check</h2><div class="row noprint" style="margin-bottom:8px"><div><label>Show</label><select id="flt"><option value="all">All</option><option value="next14">Arriving next 14 days</option><option value="chase">Needs action</option><option value="OK">OK</option><option value="EXPIRES DURING STAY">Expires during stay</option><option value="TOO RECENT">Too recent</option><option value="MISSING RECORD">Missing record</option><option value="RECORDS LATE">Records late</option></select></div>
+<button class="sec" id="csv" type="button">Export CSV</button><button class="sec" id="exp" type="button">Export JSON</button><label class="sec" style="margin:0"><span class="note">Import JSON</span> <input type="file" id="imp" accept=".json"></label><button class="sec" id="prt" type="button">Print</button><button class="sec" id="reset" type="button">Reset to sample data</button></div>
+<div class="tw"><table id="t"><thead><tr><th>Dog</th><th>Owner</th><th>Arrival</th><th>Departure</th><th>Status</th><th>Detail</th><th>Fix by / eligible on</th><th class="noprint"></th></tr></thead><tbody></tbody></table></div></section>
+<section class="card noprint"><h2>Chase list message</h2><div class="row"><div><label>Dog to message</label><select id="cdog"></select></div><button class="sec" id="mk" type="button">Write message</button><button class="sec" id="cp" type="button">Copy</button></div><textarea id="msg" placeholder="Pick a dog with an open issue and press Write message. You can edit the text before copying."></textarea></section>
+<div class="printonly"><p>Vaccine check printed <span id="pdate"></span>. Verified by: ____________________</p></div>
+</main>
+<script>
+const KEY='vaccinegate_v1';
+const today=()=>window.__TODAY||new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const ms=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const addDays=(s,n)=>iso(ms(s)+n*864e5);
+function addMonths(s,n){const [y,m,d]=s.split('-').map(Number);const t=new Date(Date.UTC(y,m-1+n,1));const last=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();t.setUTCDate(Math.min(d,last));return iso(t.getTime())}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function sample(){const T=today();return{hours:72,rules:[{n:'Rabies',req:true,months:12,lead:0},{n:'DHPP',req:true,months:12,lead:0},{n:'Bordetella',req:true,months:6,lead:14},{n:'Canine influenza',req:false,months:12,lead:14}],
+ dogs:[{id:1,name:'Rex',owner:'Smith',v:{'Rabies':'2026-03-01','DHPP':'2026-03-01','Bordetella':'2026-08-20'}},
+ {id:2,name:'Luna',owner:'Patel',v:{'Rabies':'2025-12-10','DHPP':'2026-01-15','Bordetella':'2026-09-01'}},
+ {id:3,name:'Milo',owner:'Garcia',v:{'Rabies':'2026-02-01','DHPP':'2026-02-01','Bordetella':'2026-12-01'}},
+ {id:4,name:'Daisy',owner:'Chen',v:{'Rabies':'2026-05-05','DHPP':'2026-05-05'}},
+ {id:5,name:'Bruno',owner:'Okafor',v:{'Rabies':'2025-12-14','DHPP':'2026-06-01','Bordetella':'2026-10-01'}}],
+ res:[{id:1,dog:1,arr:addDays(T,3),dep:addDays(T,7)},{id:2,dog:2,arr:addDays(T,5),dep:'2026-12-10'},{id:3,dog:3,arr:addDays(T,6),dep:addDays(T,9)},{id:4,dog:4,arr:addDays(T,2),dep:addDays(T,5)},{id:5,dog:4,arr:addDays(T,20),dep:addDays(T,24)},{id:6,dog:5,arr:addDays(T,10),dep:addDays(T,13)}],nid:10}}
+let S=load();function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.rules)return x}catch(e){}return sample()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+// status engine
+function check(r){const dog=S.dogs.find(d=>d.id==r.dog);if(!dog)return{st:'MISSING RECORD',detail:'Dog not found',fix:''};
+ const deadlineMs=ms(r.arr)-S.hours*36e5;const late=ms(today())>deadlineMs;const deadlineDate=iso(deadlineMs);
+ const miss=[],recent=[],exp=[];let fixRecent='',fixExp='';
+ for(const v of S.rules){if(!v.req)continue;const g=dog.v[v.n];
+  if(!g){miss.push(v.n);continue}
+  const expiry=addMonths(g,v.months);
+  if(expiry<r.dep){exp.push(v.n+' expires '+expiry);if(!fixExp||expiry<fixExp)fixExp=expiry}
+  const elig=addDays(g,v.lead);if(elig>r.arr){recent.push(v.n+' given '+g+', needs '+v.lead+' days before arrival');if(elig>fixRecent)fixRecent=elig}}
+ if(miss.length&&late)return{st:'RECORDS LATE',detail:'No record: '+miss.join(', ')+' (was due '+deadlineDate+')',fix:deadlineDate};
+ if(miss.length)return{st:'MISSING RECORD',detail:'No record: '+miss.join(', ')+' (due '+deadlineDate+')',fix:deadlineDate};
+ if(recent.length)return{st:'TOO RECENT',detail:recent.join('; '),fix:fixRecent};
+ if(exp.length)return{st:'EXPIRES DURING STAY',detail:exp.join('; '),fix:fixExp};
+ return{st:'OK',detail:'All required vaccines cover the stay',fix:''}}
+const cls=s=>s==='OK'?'s-OK':(s==='MISSING RECORD'?'s-warn':'s-bad');
+function rows(){return S.res.map(r=>({r,dog:S.dogs.find(d=>d.id==r.dog)||{name:'?',owner:''},c:check(r)})).sort((a,b)=>a.r.arr<b.r.arr?-1:1)}
+function render(){
+ const T=today(),all=rows(),n14=all.filter(x=>x.r.arr>=T&&x.r.arr<=addDays(T,14));const cnt=st=>all.filter(x=>x.c.st===st).length;
+ document.getElementById('counts').innerHTML=[['Reservations',all.length,'c_total'],['Arriving next 14 days',n14.length,'c_n14'],['Needs action',all.filter(x=>x.c.st!=='OK').length,'c_act'],['Expires during stay',cnt('EXPIRES DURING STAY'),'c_exp'],['Too recent',cnt('TOO RECENT'),'c_rec'],['Missing record',cnt('MISSING RECORD'),'c_mis'],['Records late',cnt('RECORDS LATE'),'c_late']].map(x=>`<div><b id="${x[2]}">${x[1]}</b>${x[0]}</div>`).join('');
+ document.querySelector('#rules tbody').innerHTML=S.rules.map((v,i)=>`<tr><td>${esc(v.n)}</td><td><input type="checkbox" data-r="${i}" data-k="req" ${v.req?'checked':''}></td><td><input type="number" min="1" data-r="${i}" data-k="months" value="${v.months}"></td><td><input type="number" min="0" data-r="${i}" data-k="lead" value="${v.lead}"></td><td><button class="del" data-delvac="${i}">x</button></td></tr>`).join('');
+ document.getElementById('hours').value=S.hours;
+ document.querySelector('#dogs thead').innerHTML='<tr><th>Dog</th><th>Owner</th>'+S.rules.map(v=>`<th>${esc(v.n)} given</th>`).join('')+'<th></th></tr>';
+ document.querySelector('#dogs tbody').innerHTML=S.dogs.map(d=>`<tr data-dog="${d.id}"><td>${esc(d.name)}</td><td>${esc(d.owner)}</td>`+S.rules.map((v,i)=>`<td><input type="date" data-d="${d.id}" data-v="${esc(v.n)}" value="${d.v[v.n]||''}"></td>`).join('')+`<td><button class="del" data-deldog="${d.id}">x</button></td></tr>`).join('');
+ const opts=S.dogs.map(d=>`<option value="${d.id}">${esc(d.name)} (${esc(d.owner)})</option>`).join('');document.getElementById('rdog').innerHTML=opts;
+ const issue=all.filter(x=>x.c.st!=='OK');document.getElementById('cdog').innerHTML=issue.map(x=>`<option value="${x.r.id}">${esc(x.dog.name)} ${x.r.arr} - ${x.c.st}</option>`).join('');
+ const f=document.getElementById('flt').value;let list=all;
+ if(f==='next14')list=n14;else if(f==='chase')list=issue;else if(f!=='all')list=all.filter(x=>x.c.st===f);
+ document.querySelector('#t tbody').innerHTML=list.map(x=>`<tr data-id="${x.r.id}"><td>${esc(x.dog.name)}</td><td>${esc(x.dog.owner)}</td><td>${x.r.arr}</td><td>${x.r.dep}</td><td><span class="tag ${cls(x.c.st)}">${x.c.st}</span></td><td style="white-space:normal">${esc(x.c.detail)}</td><td>${x.c.fix}</td><td class="noprint"><button class="del" data-delres="${x.r.id}">x</button></td></tr>`).join('');
+ document.getElementById('pdate').textContent=T}
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.r!==undefined){const v=S.rules[t.dataset.r];if(t.dataset.k==='req')v.req=t.checked;else v[t.dataset.k]=Math.max(0,+t.value||0);save();render()}
+ else if(t.dataset.d!==undefined){const d=S.dogs.find(x=>x.id==t.dataset.d);if(t.value)d.v[t.dataset.v]=t.value;else delete d.v[t.dataset.v];save();render()}
+ else if(t.id==='hours'){S.hours=Math.max(0,+t.value||0);save();render()}
+ else if(t.id==='flt')render();
+ else if(t.id==='imp'){const fr=new FileReader();fr.onload=()=>{try{const x=JSON.parse(fr.result);if(!x.rules||!x.dogs||!x.res)throw 0;S=x;save();render()}catch(err){alert('That file is not a VaccineGate export.')}};fr.readAsText(t.files[0])}});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.delvac!==undefined){S.rules.splice(+t.dataset.delvac,1);save();render()}
+ if(t.dataset.deldog!==undefined){const id=+t.dataset.deldog;S.dogs=S.dogs.filter(d=>d.id!==id);S.res=S.res.filter(r=>r.dog!==id);save();render()}
+ if(t.dataset.delres!==undefined){S.res=S.res.filter(r=>r.id!==+t.dataset.delres);save();render()}});
+document.getElementById('addvac').onclick=()=>{const n=document.getElementById('newvac').value.trim();if(!n||S.rules.some(v=>v.n.toLowerCase()===n.toLowerCase()))return;S.rules.push({n,req:false,months:12,lead:0});document.getElementById('newvac').value='';save();render()};
+document.getElementById('adddog').onclick=()=>{const n=document.getElementById('dname').value.trim();if(!n)return;S.dogs.push({id:S.nid++,name:n,owner:document.getElementById('downer').value.trim(),v:{}});document.getElementById('dname').value='';document.getElementById('downer').value='';save();render()};
+document.getElementById('rf').onsubmit=e=>{e.preventDefault();const a=document.getElementById('rarr').value,d=document.getElementById('rdep').value,g=document.getElementById('rdog').value;if(!g||!a||!d)return;if(d<a){alert('Departure is before arrival.');return}S.res.push({id:S.nid++,dog:+g,arr:a,dep:d});save();render()};
+document.getElementById('reset').onclick=()=>{if(confirm('Replace everything with the sample data?')){S=sample();save();render()}};
+document.getElementById('prt').onclick=()=>window.print();
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+document.getElementById('exp').onclick=()=>dl('vaccinegate.json',JSON.stringify(S),'application/json');
+document.getElementById('csv').onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';dl('vaccinegate-reservations.csv',['Dog,Owner,Arrival,Departure,Status,Detail,Fix by'].concat(rows().map(x=>[x.dog.name,x.dog.owner,x.r.arr,x.r.dep,x.c.st,x.c.detail,x.c.fix].map(q).join(','))).join('\n'),'text/csv')};
+document.getElementById('mk').onclick=()=>{const x=rows().find(x=>x.r.id==document.getElementById('cdog').value);if(!x)return;
+ document.getElementById('msg').value=`Hi ${x.dog.owner||'there'}, this is a quick note about ${x.dog.name}'s stay from ${x.r.arr} to ${x.r.dep}. Our vaccine check shows: ${x.c.detail}. Please send an updated vaccine record from your vet${x.c.fix?' by '+x.c.fix:''} so we can confirm the booking. Thank you!`};
+document.getElementById('cp').onclick=()=>{const m=document.getElementById('msg');m.select();try{navigator.clipboard.writeText(m.value)}catch(e){document.execCommand('copy')}};
+render();
+</script></body></html>

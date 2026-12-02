@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HonestyBox: Farm Gate and Egg Sales Cash Reconciler</title>
+<style>
+:root{--ink:#27301f;--mut:#5f6b5c;--bg:#f4f1e8;--card:#fff;--line:#d9d3bf;--acc:#7a5a12;--bad:#b3261e;--good:#2d6a2d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px}header h1{font-size:20px;margin:0}header .sub{font-size:12px;opacity:.9}
+main{padding:12px 14px 40px;max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 8px}
+button,input,select{font:inherit}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1 1 140px}
+label{display:block;margin:4px 0 2px;font-weight:600;font-size:13px}
+input[type=text],input[type=number],input[type=date]{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;font-size:13px}th{background:#efe9d3;white-space:nowrap}
+td input{min-width:60px}.wrap{overflow-x:auto}.num{text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#faf7ec}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.dim{color:var(--mut);font-size:12px}.err{color:var(--bad);font-size:13px;min-height:18px}
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--good);font-weight:700}
+.flag{background:#fde8e6}
+.prev{font-size:15px;padding:8px 10px;border-radius:8px;background:#faf7ec;border:1px dashed var(--line)}
+</style>
+</head>
+<body>
+<header><h1 id="title">HonestyBox</h1><div class="sub">Farm gate and egg sales cash reconciler. Works offline. Data stays in this browser.</div></header>
+<main>
+<div class="card"><h2>Settings</h2>
+<div class="row"><div><label for="s-shop">Stand name</label><input type="text" id="s-shop"></div><div><label for="s-cur">Currency symbol</label><input type="text" id="s-cur" maxlength="3"></div><div><label for="s-float">Float left in the box ($ you do not count as takings)</label><input type="number" id="s-float" step="0.01" min="0"></div><div><label for="s-alert">Flag a visit when shortfall is above (%)</label><input type="number" id="s-alert" step="0.1" min="0"></div></div></div>
+
+<div class="card"><h2>1. Products</h2>
+<div class="wrap"><table id="p-tb"><thead><tr><th>Product</th><th>Price each</th><th>Unit</th><th></th></tr></thead><tbody id="p-body"></tbody></table></div>
+<div class="bar"><button id="btn-addprod">+ Add product</button><button id="btn-demo">Load sample stand</button></div>
+<div class="dim">Price is what is written on the sign. Changing a price later does not change visits already saved.</div></div>
+
+<div class="card"><h2>2. Record a visit</h2>
+<div class="row"><div><label for="v-date">Date of visit</label><input type="date" id="v-date"></div><div><label for="v-cash">Cash counted in the box</label><input type="number" id="v-cash" step="0.01" min="0"></div><div><label for="v-note">Note (optional)</label><input type="text" id="v-note"></div></div>
+<div class="wrap"><table><thead><tr><th>Product</th><th>Stock put out</th><th>Stock left</th><th class="num">Sold</th><th class="num">Expected</th></tr></thead><tbody id="v-body"></tbody></table></div>
+<div class="prev" id="v-preview">Add products, then enter stock and cash.</div>
+<div class="bar"><button class="pri" id="btn-save">Save visit</button><span class="err" id="msg"></span></div></div>
+
+<div class="card"><h2>3. How the box is doing</h2>
+<div class="kpis"><div class="kpi"><b id="k-visits">0</b><span>visits</span></div><div class="kpi"><b id="k-exp">0.00</b><span>expected takings</span></div><div class="kpi"><b id="k-act">0.00</b><span>cash actually found</span></div><div class="kpi"><b id="k-var">0.00</b><span>total over / short</span></div><div class="kpi"><b id="k-pct">n/a</b><span>overall over / short %</span></div><div class="kpi"><b id="k-avg">n/a</b><span>average visit over / short %</span></div><div class="kpi"><b id="k-flag">0</b><span>visits flagged</span></div></div></div>
+
+<div class="card"><h2>Weekly totals (weeks start Monday)</h2><div class="wrap"><table><thead><tr><th>Week starting</th><th class="num">Visits</th><th class="num">Expected</th><th class="num">Cash found</th><th class="num">Over / short</th><th class="num">%</th></tr></thead><tbody id="w-body"></tbody></table></div></div>
+
+<div class="card"><h2>All visits</h2><div class="wrap"><table><thead><tr><th>Date</th><th class="num">Expected</th><th class="num">Cash found</th><th class="num">Over / short</th><th class="num">%</th><th>Note</th><th></th></tr></thead><tbody id="vl-body"></tbody></table></div>
+<div class="bar"><button id="btn-csv">Export CSV</button><button id="btn-export">Backup (JSON)</button><label class="dim" style="display:inline;margin:0">Restore: <input type="file" id="f-import" accept=".json,application/json"></label><button class="bad" id="btn-clear">Delete all visits</button></div>
+<div class="dim">A shortfall can come from theft, but also from wrong change, a price not updated, eggs given away, cracked stock or miscounting. This tool shows the size and the trend; it does not say why. Over / short = cash found minus the float, minus what the stock count says should be there.</div></div>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='honestybox_v1',qs=new URLSearchParams(location.search);
+function $(id){return document.getElementById(id)}
+function pad(n){return (n<10?'0':'')+n}
+function today(){var t=qs.get('today');if(t&&/^\d{4}-\d{2}-\d{2}$/.test(t))return t;var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function r2(x){return Math.round((x+Number.EPSILON)*100)/100}
+function num(v){if(v===''||v==null)return NaN;var n=Number(v);return isFinite(n)?n:NaN}
+function defaults(){return {v:1,settings:{shop:'My Farm Stand',cur:'$',fl:0,alert:5},products:[],visits:[],nid:1}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function valid(o){return o&&typeof o==='object'&&o.settings&&Array.isArray(o.products)&&Array.isArray(o.visits)&&o.products.every(function(p){return p&&typeof p.name==='string'&&isFinite(Number(p.price))})&&o.visits.every(function(v){return v&&typeof v.date==='string'&&Array.isArray(v.lines)&&isFinite(Number(v.cash))})}
+// ---- core calculation (also exposed for tests)
+function calcVisit(lines,cash,fl){var exp=0,bad=null;
+  lines.forEach(function(l){var o=num(l.out),f=num(l.left);if(isNaN(o)||isNaN(f)||o<0||f<0){bad=bad||'Stock numbers must be zero or more.';return}
+    if(f>o){bad=bad||'Stock left cannot be more than stock put out ('+l.name+').';return}
+    exp+=r2((o-f)*Number(l.price))});
+  var c=num(cash);if(isNaN(c)||c<0)bad=bad||'Enter the cash counted (zero or more).';
+  if(bad)return {error:bad};
+  exp=r2(exp);var act=r2(c-(Number(fl)||0));var vr=r2(act-exp);
+  return {expected:exp,actual:act,variance:vr,pct:exp>0?(vr/exp*100):null}}
+function weekStart(ds){var p=ds.split('-').map(Number),t=Date.UTC(p[0],p[1]-1,p[2]),dow=(new Date(t).getUTCDay()+6)%7,m=new Date(t-dow*86400000);return m.getUTCFullYear()+'-'+pad(m.getUTCMonth()+1)+'-'+pad(m.getUTCDate())}
+function summary(){var vs=S.visits.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id});
+  var e=0,a=0,pc=[],flag=0,weeks={};
+  vs.forEach(function(v){e+=v.expected;a+=v.actual;if(v.pct!=null){pc.push(v.pct);if(v.pct<-S.settings.alert)flag++}
+    var w=weekStart(v.date),o=weeks[w]||(weeks[w]={w:w,n:0,e:0,a:0});o.n++;o.e+=v.expected;o.a+=v.actual});
+  e=r2(e);a=r2(a);var vr=r2(a-e);
+  return {visits:vs.length,expected:e,actual:a,variance:vr,pct:e>0?vr/e*100:null,avg:pc.length?pc.reduce(function(x,y){return x+y},0)/pc.length:null,flagged:flag,weeks:Object.keys(weeks).sort().map(function(k){var o=weeks[k];o.e=r2(o.e);o.a=r2(o.a);o.v=r2(o.a-o.e);o.p=o.e>0?o.v/o.e*100:null;return o}),sorted:vs}}
+function money(x){var c=S.settings.cur||'';return (x<0?'-':'')+c+Math.abs(x).toFixed(2)}
+function pct(x){return x==null?'n/a':(x>0?'+':'')+x.toFixed(1)+'%'}
+function cls(x){return x<0?'neg':x>0?'pos':''}
+// ---- render
+function renderProducts(){var tb=$('p-body');tb.innerHTML=S.products.map(function(p,i){return '<tr><td><input type="text" data-p="'+i+'" data-f="name" value="'+esc(p.name)+'"></td><td><input type="number" step="0.01" min="0" data-p="'+i+'" data-f="price" value="'+esc(p.price)+'"></td><td><input type="text" data-p="'+i+'" data-f="unit" value="'+esc(p.unit)+'"></td><td><button data-delp="'+i+'">Delete</button></td></tr>'}).join('')}
+var draft={};
+function renderVisitForm(){var tb=$('v-body');
+  tb.innerHTML=S.products.filter(function(p){return p.name.trim()}).map(function(p){var d=draft[p.id]||{};return '<tr><td>'+esc(p.name)+' <span class="dim">('+esc(p.unit||'each')+' @ '+esc(S.settings.cur)+Number(p.price).toFixed(2)+')</span></td><td><input type="number" min="0" step="any" data-pid="'+p.id+'" data-k="out" value="'+esc(d.out==null?'':d.out)+'"></td><td><input type="number" min="0" step="any" data-pid="'+p.id+'" data-k="left" value="'+esc(d.left==null?'':d.left)+'"></td><td class="num" data-sold="'+p.id+'"></td><td class="num" data-exp="'+p.id+'"></td></tr>'}).join('');
+  preview()}
+function curLines(){return S.products.filter(function(p){return p.name.trim()}).map(function(p){var d=draft[p.id]||{};return {pid:p.id,name:p.name,price:Number(p.price),out:d.out==null?'':d.out,left:d.left==null?'':d.left}})}
+function preview(){var ls=curLines(),any=false;
+  ls.forEach(function(l){var o=num(l.out),f=num(l.left),s=$('v-body').querySelector('[data-sold="'+l.pid+'"]'),x=$('v-body').querySelector('[data-exp="'+l.pid+'"]');if(!s)return;
+    if(!isNaN(o)&&!isNaN(f)&&f<=o&&o>=0&&f>=0){s.textContent=(o-f);x.textContent=money(r2((o-f)*l.price));any=true}else{s.textContent='';x.textContent=''}});
+  var r=calcVisit(ls.map(function(l){return {name:l.name,price:l.price,out:l.out===''?0:l.out,left:l.left===''?0:l.left}}),$('v-cash').value,S.settings.fl);
+  var pv=$('v-preview');if(!ls.length){pv.textContent='Add products, then enter stock and cash.';return}
+  if(r.error){pv.textContent=r.error;return}
+  pv.innerHTML='Expected '+money(r.expected)+' &nbsp; Cash found (after float) '+money(r.actual)+' &nbsp; <b class="'+cls(r.variance)+'">'+(r.variance>=0?'Over ':'Short ')+money(Math.abs(r.variance))+(r.pct==null?'':' ('+pct(r.pct)+')')+'</b>'}
+function renderStats(){var s=summary();$('k-visits').textContent=s.visits;$('k-exp').textContent=money(s.expected);$('k-act').textContent=money(s.actual);
+  var kv=$('k-var');kv.textContent=money(s.variance);kv.className=cls(s.variance);$('k-pct').textContent=pct(s.pct);$('k-avg').textContent=pct(s.avg);$('k-flag').textContent=s.flagged;
+  $('w-body').innerHTML=s.weeks.slice().reverse().map(function(w){return '<tr><td>'+esc(w.w)+'</td><td class="num">'+w.n+'</td><td class="num">'+money(w.e)+'</td><td class="num">'+money(w.a)+'</td><td class="num '+cls(w.v)+'">'+money(w.v)+'</td><td class="num">'+pct(w.p)+'</td></tr>'}).join('');
+  $('vl-body').innerHTML=s.sorted.slice().reverse().map(function(v){var fl=v.pct!=null&&v.pct<-S.settings.alert;return '<tr class="'+(fl?'flag':'')+'"><td>'+esc(v.date)+'</td><td class="num">'+money(v.expected)+'</td><td class="num">'+money(v.actual)+'</td><td class="num '+cls(v.variance)+'">'+money(v.variance)+'</td><td class="num">'+pct(v.pct)+'</td><td>'+esc(v.note||'')+'</td><td><button data-delv="'+v.id+'">Delete</button></td></tr>'}).join('')}
+function renderSettings(){$('title').textContent=(S.settings.shop||'My Farm Stand')+' - HonestyBox';$('s-shop').value=S.settings.shop;$('s-cur').value=S.settings.cur;$('s-float').value=S.settings.fl;$('s-alert').value=S.settings.alert}
+function renderAll(){renderSettings();renderProducts();renderVisitForm();renderStats()}
+// ---- actions
+document.addEventListener('input',function(e){var t=e.target;if(!(t instanceof Element))return;
+  if(t.dataset.p!==undefined){var p=S.products[+t.dataset.p];if(p){p[t.dataset.f]=t.dataset.f==='price'?(t.value===''?0:Number(t.value)):t.value;save();renderVisitForm()}return}
+  if(t.dataset.pid!==undefined){var d=draft[t.dataset.pid]||(draft[t.dataset.pid]={});d[t.dataset.k]=t.value;preview();return}
+  if(t.id==='v-cash'){preview();return}
+  if(t.id==='s-shop'){S.settings.shop=t.value;save();$('title').textContent=(t.value||'My Farm Stand')+' - HonestyBox'}
+  if(t.id==='s-cur'){S.settings.cur=t.value;save();renderVisitForm();renderStats()}
+  if(t.id==='s-float'){S.settings.fl=Math.max(0,Number(t.value)||0);save();preview()}
+  if(t.id==='s-alert'){S.settings.alert=Math.max(0,Number(t.value)||0);save();renderStats()}});
+document.addEventListener('click',function(e){var b=e.target instanceof Element&&e.target.closest('button');if(!b)return;
+  if(b.dataset.delp!==undefined){var p=S.products[+b.dataset.delp];if(p&&confirm('Delete product '+(p.name||'')+'? Saved visits keep their numbers.')){S.products.splice(+b.dataset.delp,1);save();renderProducts();renderVisitForm()}}
+  if(b.dataset.delv!==undefined){if(confirm('Delete this visit?')){S.visits=S.visits.filter(function(v){return String(v.id)!==b.dataset.delv});save();renderStats()}}});
+$('btn-addprod').onclick=function(){S.products.push({id:S.nid++,name:'',price:0,unit:'each'});save();renderProducts();renderVisitForm();var i=$('p-body').querySelectorAll('input[data-f=name]');if(i.length)i[i.length-1].focus()};
+$('btn-demo').onclick=function(){if((S.products.length||S.visits.length)&&!confirm('Replace products and visits with the sample stand?'))return;
+  S=defaults();S.settings.shop='Sample Farm Gate (made-up data)';S.settings.fl=10;
+  [['Eggs, dozen',5,'dozen'],['Eggs, half dozen',3,'half dozen'],['Tomatoes',4,'kg'],['Honey jar',9,'jar']].forEach(function(a){S.products.push({id:S.nid++,name:a[0],price:a[1],unit:a[2]})});
+  function add(date,sold,cash){var ls=S.products.map(function(p,i){return {pid:p.id,name:p.name,price:p.price,out:sold[i]+2,left:2}});var r=calcVisit(ls,cash,S.settings.fl);S.visits.push({id:S.nid++,date:date,lines:ls,cash:cash,fl:S.settings.fl,expected:r.expected,actual:r.actual,variance:r.variance,pct:r.pct,note:''})}
+  add('2026-11-23',[10,4,6,3],10+10*5+4*3+6*4+3*9);add('2026-11-27',[12,5,5,2],10+12*5+5*3+5*4+2*9-6);add('2026-11-30',[9,3,8,4],10+9*5+3*3+8*4+4*9-20);add('2026-12-04',[11,6,4,3],10+11*5+6*3+4*4+3*9-3);
+  draft={};save();renderAll()};
+$('btn-save').onclick=function(){var ls=curLines();$('msg').textContent='';
+  if(!ls.length){$('msg').textContent='Add at least one product first.';return}
+  var date=$('v-date').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){$('msg').textContent='Pick the date of the visit.';return}
+  var full=ls.map(function(l){return {pid:l.pid,name:l.name,price:l.price,out:l.out===''?0:Number(l.out),left:l.left===''?0:Number(l.left)}});
+  var r=calcVisit(full,$('v-cash').value,S.settings.fl);if(r.error){$('msg').textContent=r.error;return}
+  S.visits.push({id:S.nid++,date:date,lines:full,cash:Number($('v-cash').value),fl:S.settings.fl,expected:r.expected,actual:r.actual,variance:r.variance,pct:r.pct,note:$('v-note').value});
+  save();draft={};$('v-cash').value='';$('v-note').value='';renderVisitForm();renderStats();$('msg').textContent='Visit saved.'};
+function csvCell(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function download(name,text,type){var b=new Blob([text],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$('btn-csv').onclick=function(){var s=summary(),rows=[['date','expected','cash_counted','float','cash_found','over_short','over_short_pct','note']];
+  s.sorted.forEach(function(v){rows.push([v.date,v.expected.toFixed(2),Number(v.cash).toFixed(2),Number(v.fl||0).toFixed(2),v.actual.toFixed(2),v.variance.toFixed(2),v.pct==null?'':v.pct.toFixed(2),v.note||''])});
+  download('honestybox-visits.csv',rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')+'\r\n','text/csv')};
+$('btn-export').onclick=function(){download('honestybox-backup.json',JSON.stringify(S,null,1),'application/json')};
+$('f-import').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!valid(o))throw 0;o.settings=Object.assign(defaults().settings,o.settings);o.nid=o.nid||1000;S=o;draft={};save();renderAll();$('msg').textContent='Backup restored.'}catch(x){$('msg').textContent='That file is not a HonestyBox backup. Nothing was changed.'}};r.readAsText(f);ev.target.value=''};
+$('btn-clear').onclick=function(){if(confirm('Delete every saved visit? Products stay.')){S.visits=[];save();renderStats()}};
+$('v-date').value=today();
+window.__hb={state:function(){return JSON.parse(JSON.stringify(S))},calc:calcVisit,summary:function(){var s=summary();delete s.sorted;return s},weekStart:weekStart};
+renderAll();
+})();
+</script>
+</body>
+</html>

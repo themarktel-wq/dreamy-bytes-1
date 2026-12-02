@@ -1,0 +1,5 @@
+# Brief: HonestyBox: Farm Gate and Egg Sales Cash Reconciler
+Niche: farm shops (lane C, S4 build 3, 2026-12-03). Suggested vault niche: farm shops / local food retail.
+Concept: Per-visit stock-and-cash reconciliation for unattended farm stands, with trend and weekly totals.
+Research: Farm-shop research (lane-C/research-farm-shops.md): seasonality is the core problem and winter relies on value-added goods; separate contacts and invoices per supplier cost admin | https://extension.usu.edu/apec/research/farm-shops-a-direct-to-consumer-extended-season-opportunity.php , https://collectivecrop.com/guides/how-small-businesses-can-buy-better-food-locally | 2026-12-03 | qual | medium. Produce loss is large at farm level (USDA ERS) | https://ageconsearch.umn.edu/record/301139/files/eib-216.pdf | 2026-12-03 | quant | medium-high. Existing farm software is subscription-priced (Barn2Door $159-$199/month, Local Line from $79/month) | https://barn2door.com/pricing , https://www.localline.co/subscriptions | 2026-12-03 | quant | medium.
+Confidence: medium. Sources are vendor, extension and aggregator pages; no evidence yet of buyer demand for this specific product.

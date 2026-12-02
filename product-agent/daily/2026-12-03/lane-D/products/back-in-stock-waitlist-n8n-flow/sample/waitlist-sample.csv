@@ -1,0 +1,6 @@
+request_id,customer,email,plant,requested_date,notified,notified_date,opt_out
+W001,Dana Smith,dana@example.com,Fiddle Leaf Fig,2026-11-20,,,
+W002,Dana Smith,dana@example.com,Monstera deliciosa,2026-11-21,,,
+W003,Lee Wong,lee@example.com,Philodendron Pink Princess,2026-11-22,,,
+W004,Ana Perez,ana@example.com,Hoya carnosa,2026-11-10,yes,2026-11-15,
+W005,Sam Cole,sam@example.com,Fiddle Leaf Fig,2026-11-25,,,yes

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WasteWatch: Farm Shop Markdown and Wastage Logger</title>
+<style>
+:root{--ink:#22301f;--mut:#5f6b5c;--bg:#eef3ea;--card:#fff;--line:#cfd9c6;--acc:#2f6b3a;--bad:#b3261e;--warn:#9a5b00}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px}header h1{font-size:20px;margin:0}header .sub{font-size:12px;opacity:.9}
+main{padding:12px 14px 40px;max-width:1300px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 8px}
+button,input,select{font:inherit}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1 1 150px}
+label{display:block;margin:4px 0 2px;font-weight:600;font-size:13px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:3px 5px;text-align:left;font-size:13px;vertical-align:middle}th{background:#e3ecdc;white-space:nowrap}
+td input,td select{min-width:62px;padding:4px 6px}.wrap{overflow-x:auto}.num{text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#f4f8f0}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.dim{color:var(--mut);font-size:12px}.err{color:var(--bad);font-size:13px;min-height:18px}
+tr.invalid{background:#fde8e6}.now{color:var(--bad);font-weight:700}.late{color:var(--warn);font-weight:700}
+ul.pr{margin:4px 0 0 18px;padding:0}
+</style>
+</head>
+<body>
+<header><h1 id="title">WasteWatch</h1><div class="sub">Farm shop markdown and wastage logger. Works offline. Data stays in this browser.</div></header>
+<main>
+<div class="card"><h2>Settings</h2><div class="row"><div><label for="s-shop">Shop name</label><input type="text" id="s-shop"></div><div><label for="s-cur">Currency symbol</label><input type="text" id="s-cur" maxlength="3"></div><div><label for="s-md">Usual markdown (% off)</label><input type="number" id="s-md" min="0" max="100" step="1"></div><div><label for="s-pr">Prompt me when this many days of shelf life are left</label><input type="number" id="s-pr" min="0" step="1"></div></div></div>
+
+<div class="card"><h2>Today's prompts</h2><div id="prompts" class="dim">Nothing to act on.</div></div>
+
+<div class="card"><h2>1. Items</h2><div class="wrap"><table><thead><tr><th>Item</th><th>Category</th><th>Cost each</th><th>Shelf price each</th><th>Shelf life (days)</th><th></th></tr></thead><tbody id="i-body"></tbody></table></div>
+<div class="bar"><button id="btn-additem">+ Add item</button><button id="btn-demo">Load sample shop</button></div>
+<div class="dim">Shelf life = days from the date you log a batch until you would stop selling it. Cost = what it cost you (bought or grown). The sample items and numbers are made up.</div></div>
+
+<div class="card"><h2>2. Batches (what came in, what happened to it)</h2><div class="wrap"><table><thead><tr><th>Item</th><th>Received on</th><th>Qty in</th><th>Sold full price</th><th>Sold marked down</th><th>Marked down on day</th><th>Binned / wasted</th><th>Reason</th><th class="num">Left on shelf</th><th class="num">Shrink %</th><th>Status</th><th></th></tr></thead><tbody id="b-body"></tbody></table></div>
+<div class="bar"><button class="pri" id="btn-addbatch">+ Log a batch</button><span class="err" id="msg"></span></div>
+<div class="dim">Update a batch as it sells: change the numbers in its row. "Marked down on day" = how many days after receiving you cut the price (0 = the day it arrived). A row where sold + marked down + binned is more than the quantity in is flagged and left out of all totals.</div></div>
+
+<div class="card"><h2>3. Shrink and cost</h2>
+<div class="kpis"><div class="kpi"><b id="k-rec">0</b><span>units received</span></div><div class="kpi"><b id="k-bin">0</b><span>units binned</span></div><div class="kpi"><b id="k-shrink">n/a</b><span>shrink % (binned / received)</span></div><div class="kpi"><b id="k-cost">0.00</b><span>cost of binned stock</span></div><div class="kpi"><b id="k-mdu">0</b><span>units sold marked down</span></div><div class="kpi"><b id="k-mdl">0.00</b><span>margin given away by markdowns</span></div><div class="kpi"><b id="k-rev">0.00</b><span>sales from these batches</span></div></div>
+<div class="row" style="margin-top:10px"><div style="flex-basis:340px"><h2>By category</h2><div class="wrap"><table><thead><tr><th>Category</th><th class="num">In</th><th class="num">Binned</th><th class="num">Shrink %</th><th class="num">Cost lost</th></tr></thead><tbody id="cat-body"></tbody></table></div></div>
+<div style="flex-basis:300px"><h2>By reason binned</h2><div class="wrap"><table><thead><tr><th>Reason</th><th class="num">Units</th><th class="num">Cost lost</th></tr></thead><tbody id="reason-body"></tbody></table></div></div></div></div>
+
+<div class="card"><h2>4. Best markdown day (from your own records)</h2><div class="wrap"><table><thead><tr><th>Item</th><th class="num">Batches with a markdown</th><th>Best day to mark down</th><th>Share rescued at that day</th><th>Note</th></tr></thead><tbody id="best-body"></tbody></table></div>
+<div class="dim">For each item, batches are grouped by the day you marked down. "Share rescued" = units sold marked down / (units sold marked down + units binned). The best day is the one with the highest share, with a tie going to the later day (less margin given away). It needs at least 3 batches with a markdown for that item, and it describes your past batches only: it does not predict demand.</div></div>
+
+<div class="card"><div class="bar"><button id="btn-csv">Export batches (CSV)</button><button id="btn-export">Backup (JSON)</button><label class="dim" style="display:inline;margin:0">Restore: <input type="file" id="f-import" accept=".json,application/json"></label><button class="bad" id="btn-clear">Delete all batches</button></div>
+<div class="dim">This is a record-keeping tool. It does not know food-safety rules: follow your local food-safety and date-label rules, and never use it to decide whether something is safe to sell.</div></div>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='wastewatch_v1',qs=new URLSearchParams(location.search),REASONS=['Past date','Damaged','Quality','Overstock','Theft or loss','Other'];
+function $(id){return document.getElementById(id)}
+function pad(n){return (n<10?'0':'')+n}
+function today(){var t=qs.get('today');if(t&&/^\d{4}-\d{2}-\d{2}$/.test(t))return t;var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function utc(ds){var p=ds.split('-').map(Number);return Date.UTC(p[0],p[1]-1,p[2])}
+function addDays(ds,n){var d=new Date(utc(ds)+n*86400000);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function r2(x){return Math.round((x+Number.EPSILON)*100)/100}
+function nz(v){var n=Number(v);return (v===''||v==null||!isFinite(n))?NaN:n}
+function defaults(){return {v:1,settings:{shop:'My Farm Shop',cur:'$',md:30,pr:1},items:[],batches:[],nid:1}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function valid(o){return o&&typeof o==='object'&&o.settings&&Array.isArray(o.items)&&Array.isArray(o.batches)&&o.items.every(function(i){return i&&typeof i.name==='string'&&isFinite(Number(i.cost))&&isFinite(Number(i.price))})&&o.batches.every(function(b){return b&&typeof b.date==='string'&&isFinite(Number(b.rec))})}
+function item(id){for(var i=0;i<S.items.length;i++)if(S.items[i].id===id)return S.items[i];return null}
+// ---- calculations (exposed for tests)
+function calcBatch(b,it,md,tdy){var rec=nz(b.rec),sold=nz(b.sold||0),m=nz(b.md||0),bin=nz(b.bin||0);var o={valid:true,err:''};
+  if(!it){o.valid=false;o.err='Pick an item';return o}
+  if([rec,sold,m,bin].some(function(x){return isNaN(x)||x<0})){o.valid=false;o.err='Numbers must be zero or more';return o}
+  if(rec===0){o.valid=false;o.err='Quantity in is zero';return o}
+  if(sold+m+bin>rec+1e-9){o.valid=false;o.err='Over by '+r2(sold+m+bin-rec);return o}
+  var cost=Number(it.cost),price=Number(it.price),mdp=Number(md)/100;
+  o.rec=rec;o.sold=sold;o.mdu=m;o.bin=bin;o.left=r2(rec-sold-m-bin);o.shrink=bin/rec*100;
+  o.costLost=r2(bin*cost);o.mdGiven=r2(m*price*mdp);o.rev=r2(sold*price+m*price*(1-mdp));
+  var sh=Number(it.shelf);o.daysLeft=(sh>0&&/^\d{4}-\d{2}-\d{2}$/.test(b.date))?sh-Math.round((utc(tdy)-utc(b.date))/86400000):null;
+  o.status=o.left>1e-9&&o.daysLeft!=null?(o.daysLeft<0?'PAST DATE':(o.daysLeft<=Number(S.settings.pr)?'MARK DOWN NOW':'OK')):(o.left>1e-9?'OK':'Closed');
+  return o}
+function analyse(){var tdy=today(),R={rec:0,bin:0,mdu:0,cost:0,mdl:0,rev:0,cats:{},reasons:{},prompts:[],best:[],invalid:0};var byItem={};
+  S.batches.forEach(function(b){var it=item(b.itemId),c=calcBatch(b,it,S.settings.md,tdy);b._c=c;if(!c.valid){R.invalid++;return}
+    R.rec+=c.rec;R.bin+=c.bin;R.mdu+=c.mdu;R.cost+=c.costLost;R.mdl+=c.mdGiven;R.rev+=c.rev;
+    var ca=it.cat||'(none)',o=R.cats[ca]||(R.cats[ca]={cat:ca,rec:0,bin:0,cost:0});o.rec+=c.rec;o.bin+=c.bin;o.cost+=c.costLost;
+    if(c.bin>0){var rs=b.reason||'Other',q=R.reasons[rs]||(R.reasons[rs]={reason:rs,u:0,cost:0});q.u+=c.bin;q.cost+=c.costLost}
+    if(c.status==='MARK DOWN NOW'||c.status==='PAST DATE')R.prompts.push({batch:b.id,item:it.name,left:c.left,daysLeft:c.daysLeft,status:c.status});
+    if(c.mdu>0&&b.mdDay!==''&&b.mdDay!=null&&isFinite(Number(b.mdDay))){var g=byItem[it.id]||(byItem[it.id]={it:it,n:0,days:{}});g.n++;var d=Number(b.mdDay),x=g.days[d]||(g.days[d]={d:d,md:0,bin:0});x.md+=c.mdu;x.bin+=c.bin}});
+  R.cost=r2(R.cost);R.mdl=r2(R.mdl);R.rev=r2(R.rev);R.shrink=R.rec>0?R.bin/R.rec*100:null;
+  Object.keys(byItem).forEach(function(k){var g=byItem[k],best=null;Object.keys(g.days).forEach(function(d){var x=g.days[d],rate=x.md/(x.md+x.bin);if(!best||rate>best.rate+1e-9||(Math.abs(rate-best.rate)<=1e-9&&x.d>best.d))best={d:x.d,rate:rate}});
+    R.best.push({item:g.it.name,n:g.n,day:g.n>=3?best.d:null,rate:g.n>=3?best.rate*100:null})});
+  R.prompts.sort(function(a,b){return a.daysLeft-b.daysLeft});return R}
+function money(x){return (x<0?'-':'')+(S.settings.cur||'')+Math.abs(x).toFixed(2)}
+function pc(x){return x==null?'n/a':x.toFixed(1)+'%'}
+// ---- render
+function itemOpts(sel){return '<option value="">(pick)</option>'+S.items.filter(function(i){return i.name.trim()}).map(function(i){return '<option value="'+i.id+'"'+(i.id===sel?' selected':'')+'>'+esc(i.name)+'</option>'}).join('')}
+function renderItems(){$('i-body').innerHTML=S.items.map(function(it,i){return '<tr>'+['name','cat','cost','price','shelf'].map(function(f){var num=(f==='cost'||f==='price'||f==='shelf');return '<td><input '+(num?'type="number" min="0" step="'+(f==='shelf'?'1':'0.01')+'"':'type="text"')+' data-i="'+i+'" data-f="'+f+'" value="'+esc(it[f])+'"></td>'}).join('')+'<td><button data-deli="'+i+'">Delete</button></td></tr>'}).join('')}
+function renderBatches(){$('b-body').innerHTML=S.batches.map(function(b,i){var c=b._c||{valid:false,err:''};
+  var rs=REASONS.map(function(r){return '<option'+(b.reason===r?' selected':'')+'>'+esc(r)+'</option>'}).join('');
+  function inp(f,w){return '<td><input type="number" min="0" step="any" data-b="'+i+'" data-f="'+f+'" value="'+esc(b[f])+'"></td>'}
+  return '<tr data-bi="'+i+'" class="'+(c.valid?'':'invalid')+'"><td><select data-b="'+i+'" data-f="itemId">'+itemOpts(b.itemId)+'</select></td><td><input type="date" data-b="'+i+'" data-f="date" value="'+esc(b.date)+'"></td>'+inp('rec')+inp('sold')+inp('md')+inp('mdDay')+inp('bin')+'<td><select data-b="'+i+'" data-f="reason"><option value=""></option>'+rs+'</select></td><td class="num" data-left>'+(c.valid?c.left:'')+'</td><td class="num" data-shrink>'+(c.valid?pc(c.shrink):'')+'</td><td data-status>'+(c.valid?(c.status==='MARK DOWN NOW'?'<span class="now">'+c.status+'</span>':c.status==='PAST DATE'?'<span class="late">'+c.status+'</span>':esc(c.status)):'<b>'+esc(c.err)+' (not counted)</b>')+'</td><td><button data-delb="'+i+'">Delete</button></td></tr>'}).join('')}
+function renderStats(){var R=analyse();$('k-rec').textContent=R.rec;$('k-bin').textContent=R.bin;$('k-shrink').textContent=pc(R.shrink);$('k-cost').textContent=money(R.cost);$('k-mdu').textContent=R.mdu;$('k-mdl').textContent=money(R.mdl);$('k-rev').textContent=money(R.rev);
+  $('cat-body').innerHTML=Object.keys(R.cats).sort().map(function(k){var o=R.cats[k];return '<tr><td>'+esc(o.cat)+'</td><td class="num">'+o.rec+'</td><td class="num">'+o.bin+'</td><td class="num">'+pc(o.rec>0?o.bin/o.rec*100:null)+'</td><td class="num">'+money(r2(o.cost))+'</td></tr>'}).join('');
+  $('reason-body').innerHTML=Object.keys(R.reasons).sort(function(a,b){return R.reasons[b].cost-R.reasons[a].cost}).map(function(k){var o=R.reasons[k];return '<tr><td>'+esc(o.reason)+'</td><td class="num">'+o.u+'</td><td class="num">'+money(r2(o.cost))+'</td></tr>'}).join('');
+  $('best-body').innerHTML=R.best.map(function(x){return '<tr><td>'+esc(x.item)+'</td><td class="num">'+x.n+'</td><td>'+(x.day==null?'not enough data':'day '+x.day)+'</td><td>'+(x.rate==null?'':pc(x.rate))+'</td><td>'+(x.day==null?'Needs 3 batches with a markdown':'From your own records')+'</td></tr>'}).join('');
+  $('prompts').innerHTML=R.prompts.length?'<ul class="pr">'+R.prompts.map(function(p){return '<li class="'+(p.status==='PAST DATE'?'late':'now')+'">'+esc(p.item)+': '+p.left+' left, '+(p.daysLeft<0?Math.abs(p.daysLeft)+' day(s) past its shelf life. Check it and bin or remove it.':p.daysLeft+' day(s) of shelf life left. Mark it down now?')+'</li>'}).join('')+'</ul>':'Nothing to act on today.';
+  $('msg').textContent=R.invalid?R.invalid+' batch row(s) are flagged and not counted in the totals.':''}
+function refreshRows(){S.batches.forEach(function(b,i){var c=b._c,tr=$('b-body').querySelector('tr[data-bi="'+i+'"]');if(!tr)return;tr.className=c.valid?'':'invalid';tr.querySelector('[data-left]').textContent=c.valid?c.left:'';tr.querySelector('[data-shrink]').textContent=c.valid?pc(c.shrink):'';
+  tr.querySelector('[data-status]').innerHTML=c.valid?(c.status==='MARK DOWN NOW'?'<span class="now">'+c.status+'</span>':c.status==='PAST DATE'?'<span class="late">'+c.status+'</span>':esc(c.status)):'<b>'+esc(c.err)+' (not counted)</b>'})}
+function renderSettings(){$('title').textContent=(S.settings.shop||'My Farm Shop')+' - WasteWatch';$('s-shop').value=S.settings.shop;$('s-cur').value=S.settings.cur;$('s-md').value=S.settings.md;$('s-pr').value=S.settings.pr}
+function renderAll(){renderSettings();renderItems();renderStats();renderBatches()}
+function recompute(){renderStats();refreshRows()}
+// ---- events
+document.addEventListener('input',function(e){var t=e.target;if(!(t instanceof Element))return;
+  if(t.dataset.i!==undefined){var it=S.items[+t.dataset.i];if(it){it[t.dataset.f]=t.value;save();if(t.dataset.f==='name'||t.dataset.f==='cat'){} recompute()}return}
+  if(t.dataset.b!==undefined){if(t.dataset.f==='itemId')return;var b=S.batches[+t.dataset.b];if(b){b[t.dataset.f]=t.value;save();recompute()}return}
+  if(t.id==='s-shop'){S.settings.shop=t.value;save();$('title').textContent=(t.value||'My Farm Shop')+' - WasteWatch'}
+  if(t.id==='s-cur'){S.settings.cur=t.value;save();recompute()}
+  if(t.id==='s-md'){S.settings.md=Math.min(100,Math.max(0,Number(t.value)||0));save();recompute()}
+  if(t.id==='s-pr'){S.settings.pr=Math.max(0,Number(t.value)||0);save();recompute()}});
+document.addEventListener('click',function(e){var b=e.target instanceof Element&&e.target.closest('button');if(!b)return;
+  if(b.dataset.deli!==undefined){var it=S.items[+b.dataset.deli];if(it&&confirm('Delete item '+(it.name||'')+'? Its batches will be flagged.')){S.items.splice(+b.dataset.deli,1);save();renderAll()}}
+  if(b.dataset.delb!==undefined){if(confirm('Delete this batch?')){S.batches.splice(+b.dataset.delb,1);save();renderAll()}}});
+document.addEventListener('change',function(e){var t=e.target;if(t instanceof Element&&t.dataset.b!==undefined&&t.dataset.f==='itemId'){S.batches[+t.dataset.b].itemId=t.value===''?null:Number(t.value);save();recompute()}});
+$('btn-additem').onclick=function(){S.items.push({id:S.nid++,name:'',cat:'',cost:0,price:0,shelf:0});save();renderItems();renderBatches();var i=$('i-body').querySelectorAll('input[data-f=name]');if(i.length)i[i.length-1].focus()};
+$('btn-addbatch').onclick=function(){S.batches.push({id:S.nid++,itemId:null,date:today(),rec:'',sold:'',md:'',mdDay:'',bin:'',reason:''});save();renderAll()};
+$('btn-demo').onclick=function(){if((S.items.length||S.batches.length)&&!confirm('Replace items and batches with the sample shop?'))return;
+  var keep=S.settings;S=defaults();S.settings.shop='Sample Farm Shop (made-up data)';S.settings.md=Number(keep.md)||30;var t=today();
+  var I=[['Tomatoes','Produce',2,4,5],['Salad leaves','Produce',1.2,2.9,3],['Eggs, dozen','Eggs and dairy',3,5,21],['Sourdough loaf','Bakery',1.8,4.5,2],['Strawberry jam','Pantry',2.6,7.5,365]].map(function(a){var o={id:S.nid++,name:a[0],cat:a[1],cost:a[2],price:a[3],shelf:a[4]};S.items.push(o);return o});
+  [[6,0,40,28,8,3,4,'Past date'],[12,0,40,30,6,3,4,'Past date'],[9,0,30,20,6,4,4,'Quality'],[7,1,20,12,4,2,4,'Past date'],[3,1,20,10,5,2,3,'Past date'],[1,3,12,5,0,'',0,''],[25,2,60,55,3,14,2,'Damaged'],[2,0,30,10,0,'',0,''],[8,3,12,6,3,1,3,'Past date'],[5,3,10,7,0,'',0,'']].forEach(function(a){S.batches.push({id:S.nid++,itemId:I[a[1]].id,date:addDays(t,-a[0]),rec:a[2],sold:a[3],md:a[4],mdDay:a[5],bin:a[6],reason:a[7]})});
+  save();renderAll()};
+function csvCell(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function download(name,text,type){var b=new Blob([text],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$('btn-csv').onclick=function(){analyse();var rows=[['received_on','item','category','qty_in','sold_full','sold_marked_down','marked_down_on_day','binned','reason','left_on_shelf','shrink_pct','cost_lost','margin_given_away','sales','status']];
+  S.batches.forEach(function(b){var it=item(b.itemId),c=b._c;rows.push([b.date,it?it.name:'',it?it.cat:'',b.rec,b.sold,b.md,b.mdDay,b.bin,b.reason,c.valid?c.left:'',c.valid?c.shrink.toFixed(2):'',c.valid?c.costLost.toFixed(2):'',c.valid?c.mdGiven.toFixed(2):'',c.valid?c.rev.toFixed(2):'',c.valid?c.status:'INVALID: '+c.err])});
+  download('wastewatch-batches.csv',rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')+'\r\n','text/csv')};
+$('btn-export').onclick=function(){var c=JSON.parse(JSON.stringify(S));c.batches.forEach(function(b){delete b._c});download('wastewatch-backup.json',JSON.stringify(c,null,1),'application/json')};
+$('f-import').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!valid(o))throw 0;o.settings=Object.assign(defaults().settings,o.settings);var mx=0;o.items.concat(o.batches).forEach(function(x){if(Number(x.id)>mx)mx=Number(x.id)});o.nid=Math.max(Number(o.nid)||1,mx+1);S=o;save();renderAll();$('msg').textContent='Backup restored.'}catch(x){$('msg').textContent='That file is not a WasteWatch backup. Nothing was changed.'}};r.readAsText(f);ev.target.value=''};
+$('btn-clear').onclick=function(){if(confirm('Delete every batch? Items stay.')){S.batches=[];save();renderAll()}};
+window.__ww={state:function(){var c=JSON.parse(JSON.stringify(S));c.batches.forEach(function(b){delete b._c});return c},summary:function(){var R=analyse();return JSON.parse(JSON.stringify(R))},calc:function(b,it,md,t){return calcBatch(b,it,md,t)}};
+renderAll();
+})();
+</script>
+</body>
+</html>
