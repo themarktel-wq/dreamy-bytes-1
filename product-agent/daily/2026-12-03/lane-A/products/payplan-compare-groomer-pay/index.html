@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayPlan Compare - Groomer Pay Plans</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#7c3aed;--acc2:#ede9fe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.neg{color:var(--bad);font-weight:600}.pos{color:var(--ok);font-weight:600}
+#grTbl td:first-child{min-width:130px}#grTbl input{min-width:70px}
+</style></head><body>
+<header class="top"><h1>PayPlan Compare</h1><p>Run a real week of grooming tickets through hourly, commission, greater-of and hourly-plus-bonus pay, and see what each groomer earns and what the salon keeps before you change anything. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs noprint" id="tabs"><button data-t="cmp" class="on">Compare</button><button data-t="tix">Tickets</button><button data-t="grm">Groomers</button><button data-t="set">Settings</button><button data-t="help">How it works</button></div>
+
+<section id="t-cmp">
+ <div class="card noprint"><div class="grid"><div><label>Week (pick any date in the week)</label><input type="date" id="w_date"></div></div><div class="row"><button class="btn sec" id="prevW">Previous week</button><button class="btn sec" id="nextW">Next week</button><button class="btn sec" id="printRep">Print summary</button></div><p class="note" id="sampleNote"></p></div>
+ <div class="card printable"><h2 id="wkTitle">Week</h2><div id="salon"></div></div>
+ <div id="groomers"></div>
+ <div class="card printable"><div class="note" id="refBox"></div></div>
+</section>
+
+<section id="t-tix" class="hidden">
+ <div class="card"><h2>Add a ticket</h2><div id="tkForm"></div><div class="row"><button class="btn" id="addTk">Add ticket</button><span class="mut" id="tk_msg"></span></div></div>
+ <div class="card"><h2 id="tkTitle">Tickets this week</h2><div class="tw"><table id="tkTbl"></table></div><div class="row"><button class="btn sec" id="expcsv">Export comparison CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div>
+</section>
+
+<section id="t-grm" class="hidden"><div class="card"><h2>Groomers</h2><div class="tw"><table id="grTbl"></table></div><div class="row"><input id="g_new" placeholder="New groomer name" style="max-width:240px"><button class="btn" id="addG">Add groomer</button><button class="btn sec" id="clearSample">Remove sample data</button></div><p class="note">Hours are the paid hours per week. "Current plan" is the plan the groomer is paid on today: the comparison shows each other plan against it.</p></div></section>
+
+<section id="t-set" class="hidden"><div class="card"><h2>Settings</h2><div class="grid"><div><label>Currency symbol</label><input id="s_cur"></div><div><label>Count tips in the commission base?</label><select id="s_tips"><option value="0">No: commission on service price only</option><option value="1">Yes: commission also on tips</option></select></div><div><label>Greater-of plan compares</label><select id="s_mode"><option value="week">Whole week (weekly floor vs weekly commission)</option><option value="day">Each day (daily floor vs daily commission)</option></select></div></div>
+ <label style="margin-top:8px">Reference notes (editable; for your own use, not part of any calculation)</label><textarea id="s_ref"></textarea></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How PayPlan Compare works</h2>
+<p><b>1. Groomers:</b> name, paid hours per week, hourly floor rate, days worked per week, commission %, a production bonus (an amount for each dog above a threshold in the week) and the plan they are paid on now. <b>2. Tickets:</b> date, dog or service, price, minutes and an optional tip. <b>3. Compare:</b> pick the week.</p>
+<p><b>Plans:</b> A Hourly = hours x rate. B Commission = commission % x service revenue (plus tips if you choose). C Greater-of = the higher of A and B for the whole week, or day by day if you choose: the daily floor is the weekly hours divided by the days worked, times the rate, and days without tickets still get the floor. D Hourly + bonus = A + bonus x dogs above the threshold.</p>
+<p>For each groomer and plan you see pay, the change compared with the current plan (red when the groomer would earn less), what the salon keeps (service revenue - pay, before rent, supplies and other costs), and pay as a share of revenue. The salon card adds up all groomers. Dogs per hour and revenue per hour use the paid hours.</p>
+<p><b>Honest notes.</b> The tool shows arithmetic on the week you enter: it does not know your costs, your local pay rules or how groomers will react to a change, and it gives no employment-law advice. Pay rules (minimum wage, overtime, how commission and tips must be treated) differ by location: check yours. The reference notes box holds example figures from public sources only for comparison: they are not recommendations. Sample data is fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function ud(s){return new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)));}
+function iso(d){return d.toISOString().slice(0,10);}
+function addDays(s,n){var d=ud(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);}
+function weekStart(s){var d=ud(s);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return iso(d);}
+function ticketsOf(D,gid,ws){var we=addDays(ws,6);return (D.tickets||[]).filter(function(t){return t.g===gid&&t.date>=ws&&t.date<=we;});}
+var PLANS=['A','B','C','D'],PNAME={A:'Hourly',B:'Commission',C:'Greater of hourly floor and commission',D:'Hourly plus production bonus'};
+function calc(D,g,ws){var T=ticketsOf(D,g.id,ws),S=D.S||{},tipsIn=S.tips===true||S.tips==='1'||S.tips===1,hours=num(g.hours),rate=num(g.rate),pct=num(g.pct)/100;
+ var rev=0,tips=0,mins=0,byDay={};T.forEach(function(t){rev+=num(t.price);tips+=num(t.tip);mins+=num(t.mins);var b=num(t.price)+(tipsIn?num(t.tip):0);byDay[t.date]=(byDay[t.date]||0)+b;});
+ var base=rev+(tipsIn?tips:0),dogs=T.length,A=hours*rate,B=pct*base,C;
+ if(S.mode==='day'){var days=num(g.days),dayCount=Object.keys(byDay).length,floorDay=days>0?hours/days*rate:0;C=0;Object.keys(byDay).forEach(function(k){C+=Math.max(floorDay,pct*byDay[k]);});if(days>dayCount)C+=(days-dayCount)*floorDay;}else C=Math.max(A,B);
+ var Dd=A+num(g.bonusAmt)*Math.max(0,dogs-num(g.bonusN));
+ var pay={A:A,B:B,C:C,D:Dd},cur=pay[g.current]!==undefined?g.current:'A',out={g:g,revenue:rev,tips:tips,dogs:dogs,hours:hours,minutes:mins,pay:pay,current:cur,plans:{}};
+ PLANS.forEach(function(p){out.plans[p]={pay:pay[p],delta:pay[p]-pay[cur],margin:rev-pay[p],payPct:rev>0?pay[p]/rev:null};});
+ out.dogsPerHour=hours>0?dogs/hours:null;out.revPerHour=hours>0?rev/hours:null;return out;}
+function compareAll(D,ws){var rows=(D.groomers||[]).map(function(g){return calc(D,g,ws);}),tot={revenue:0,dogs:0,hours:0,plans:{}};PLANS.forEach(function(p){tot.plans[p]={pay:0,margin:0,payPct:null,delta:0};});
+ rows.forEach(function(r){tot.revenue+=r.revenue;tot.dogs+=r.dogs;tot.hours+=r.hours;PLANS.forEach(function(p){tot.plans[p].pay+=r.plans[p].pay;tot.plans[p].margin+=r.plans[p].margin;tot.plans[p].delta+=r.plans[p].delta;});});
+ PLANS.forEach(function(p){tot.plans[p].payPct=tot.revenue>0?tot.plans[p].pay/tot.revenue:null;});return {rows:rows,total:tot};}
+function latestWeek(D){var m='';(D.tickets||[]).forEach(function(t){if(t.date>m)m=t.date;});return m?weekStart(m):null;}
+function compareCSV(D,ws){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var C=compareAll(D,ws),rows=[['week_start','groomer','plan','plan_name','pay','change_vs_current','salon_keeps','pay_percent_of_revenue','revenue','dogs','hours']];C.rows.forEach(function(r){PLANS.forEach(function(p){var x=r.plans[p];rows.push([ws,r.g.name,p,PNAME[p],r2(x.pay),r2(x.delta),r2(x.margin),x.payPct===null?'':Math.round(x.payPct*1000)/10,r2(r.revenue),r.dogs,r.hours]);});});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='payplancompare.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var REF='Examples from public sources, for comparison only (not recommendations): groomer guides often describe commission of roughly 40-60% of the service price, and a "greater of" floor versus commission is a common design. One self-reported pay site lists an average US groomer base around $17.33 per hour (2026, self-reported). Check current sources and your local pay rules.';
+function sample(){var G1='g1',G2='g2',ws=addDays(weekStart(TODAY),-7);
+ var T=function(g,off,label,price,mins,tip){return {id:uid(),sample:1,g:g,date:addDays(ws,off),label:label,price:price,mins:mins,tip:tip||''};};
+ var samP=[60,85,70,55,90,65,75,80,70,60,95,50,75,70],samD=[0,0,0,1,1,1,2,2,3,3,3,4,4,5],samT=[0,0,10,0,0,0,0,15,0,0,0,0,0,0];
+ var alP=[80,95,70,85,90,75,100,85,90,80,90],alD=[1,1,2,2,2,3,3,4,4,5,5];
+ var tk=[];samP.forEach(function(p,i){tk.push(T(G1,samD[i],'Dog '+(i+1)+' (sample)',p,60+(i%3)*20,samT[i]));});alP.forEach(function(p,i){tk.push(T(G2,alD[i],'Dog '+(i+1)+' (sample)',p,75+(i%4)*15,''));});
+ return {S:{cur:'$',tips:'0',mode:'week',ref:REF},groomers:[{id:G1,sample:1,name:'Sam (sample)',hours:30,rate:17.5,days:6,pct:50,bonusN:9,bonusAmt:4,current:'A'},{id:G2,sample:1,name:'Alex (sample)',hours:24,rate:16,days:5,pct:45,bonusN:8,bonusAmt:3,current:'A'}],tickets:tk};}
+var D=ld()||sample();if(!D.S)D.S={cur:'$',tips:'0',mode:'week',ref:REF};if(!D.groomers)D.groomers=[];if(!D.tickets)D.tickets=[];
+var WS=latestWeek(D)||weekStart(TODAY);
+function money(v){if(v===null||v===undefined)return '-';return (v<0?'-':'')+(D.S.cur||'')+Math.abs(r2(v)).toFixed(2);}
+function dmoney(v){if(Math.abs(v)<0.005)return '<span class="mut">same</span>';return '<span class="'+(v<0?'neg':'pos')+'">'+(v>0?'+':'')+money(v)+'</span>';}
+function pct(v){return v===null||v===undefined?'-':(Math.round(v*1000)/10).toFixed(1)+'%';}
+function hrs(v){return (Math.round(v*100)/100).toString();}
+function planTbl(r){var cur=r.current;return '<div class="tw"><table><tr><th>Plan</th><th class="num">Pay</th><th class="num">vs current</th><th class="num">Salon keeps</th><th class="num">Pay % of revenue</th></tr>'+PLANS.map(function(p){var x=r.plans[p];return '<tr><td>'+p+': '+esc(PNAME[p])+(p===cur?' <span class="pill g">current</span>':'')+'</td><td class="num"><b>'+money(x.pay)+'</b></td><td class="num">'+(p===cur?'-':dmoney(x.delta))+'</td><td class="num">'+money(x.margin)+'</td><td class="num">'+pct(x.payPct)+'</td></tr>';}).join('')+'</table></div>';}
+function renderCmp(){var C=compareAll(D,WS);$('w_date').value=WS;$('wkTitle').textContent='Week of '+WS+' to '+addDays(WS,6);
+ $('sampleNote').textContent=(D.groomers.some(function(g){return g.sample;})||D.tickets.some(function(t){return t.sample;}))?'Fictional sample groomers and tickets are loaded so you can see how it works. Remove them on the Groomers tab.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ var t=C.total;$('salon').innerHTML=D.groomers.length?'<div class="kpi"><div><span class="mut">Service revenue</span><b>'+money(t.revenue)+'</b></div><div><span class="mut">Dogs</span><b>'+t.dogs+'</b></div><div><span class="mut">Paid hours</span><b>'+hrs(t.hours)+'</b></div><div><span class="mut">Revenue per hour</span><b>'+(t.hours>0?money(t.revenue/t.hours):'-')+'</b></div></div><h3>Whole salon, every groomer on each plan</h3>'+planTblSalon(t):'<p class="mut">Add groomers on the Groomers tab.</p>';
+ $('groomers').innerHTML=C.rows.map(function(r){return '<div class="card printable"><h2>'+esc(r.g.name)+'</h2><p class="mut">'+hrs(r.hours)+' paid hours, '+r.dogs+' dogs, revenue '+money(r.revenue)+(r.tips>0?', tips '+money(r.tips):'')+'. Dogs per hour '+(r.dogsPerHour===null?'-':(Math.round(r.dogsPerHour*100)/100))+', revenue per hour '+(r.revPerHour===null?'-':money(r.revPerHour))+'.</p>'+planTbl(r)+'</div>';}).join('');
+ $('refBox').textContent=D.S.ref||'';$('refBox').style.display=D.S.ref?'':'none';}
+function planTblSalon(t){return '<div class="tw"><table><tr><th>Plan</th><th class="num">Total pay</th><th class="num">vs everyone on current plans</th><th class="num">Salon keeps</th><th class="num">Pay % of revenue</th></tr>'+PLANS.map(function(p){var x=t.plans[p];return '<tr><td>'+p+': '+esc(PNAME[p])+'</td><td class="num"><b>'+money(x.pay)+'</b></td><td class="num">'+dmoney(x.delta)+'</td><td class="num">'+money(x.margin)+'</td><td class="num">'+pct(x.payPct)+'</td></tr>';}).join('')+'</table></div>';}
+var DRAFT={g:'',date:TODAY,label:'',price:'',mins:'',tip:''};
+function tkForm(){var gs=D.groomers.map(function(g){return '<option value="'+esc(g.id)+'"'+(DRAFT.g===g.id?' selected':'')+'>'+esc(g.name)+'</option>';}).join('');var a='data-k="';if(!DRAFT.g&&D.groomers[0])DRAFT.g=D.groomers[0].id;
+ $('tkForm').innerHTML='<div class="grid"><div><label>Groomer</label><select '+a+'g">'+gs+'</select></div><div><label>Date</label><input type="date" '+a+'date" value="'+esc(DRAFT.date)+'"></div><div><label>Dog / service</label><input '+a+'label" value="'+esc(DRAFT.label)+'"></div><div><label>Service price</label><input type="number" min="0" step="0.01" '+a+'price" value="'+esc(DRAFT.price)+'"></div><div><label>Minutes (optional)</label><input type="number" min="0" '+a+'mins" value="'+esc(DRAFT.mins)+'"></div><div><label>Tip (optional)</label><input type="number" min="0" step="0.01" '+a+'tip" value="'+esc(DRAFT.tip)+'"></div></div>';}
+function renderTix(){var list=D.tickets.filter(function(t){return t.date>=WS&&t.date<=addDays(WS,6);}).sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});$('tkTitle').textContent='Tickets, week of '+WS;
+ $('tkTbl').innerHTML='<tr><th>Date</th><th>Groomer</th><th>Dog / service</th><th class="num">Price</th><th class="num">Min</th><th class="num">Tip</th><th></th></tr>'+(list.length?list.map(function(t){var g=D.groomers.filter(function(x){return x.id===t.g;})[0];return '<tr><td>'+esc(t.date)+'</td><td>'+esc(g?g.name:'?')+'</td><td>'+esc(t.label)+'</td><td class="num">'+money(num(t.price))+'</td><td class="num">'+esc(t.mins)+'</td><td class="num">'+(t.tip===''?'':money(num(t.tip)))+'</td><td><button class="btn del" data-dt="'+t.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="7" class="mut">No tickets in this week. Use the Compare tab to change the week.</td></tr>');}
+function renderGr(){var c=$('grTbl');if(c.contains(document.activeElement)&&c.dataset.n==String(D.groomers.length))return;c.dataset.n=D.groomers.length;var f=function(g,k,step){return '<td><input type="number" min="0" step="'+(step||'any')+'" data-g="'+g.id+'" data-f="'+k+'" value="'+esc(g[k])+'"></td>';};
+ c.innerHTML='<tr><th>Name</th><th>Paid hours / week</th><th>Hourly floor rate</th><th>Days worked / week</th><th>Commission %</th><th>Bonus above N dogs</th><th>Bonus per dog</th><th>Current plan</th><th></th></tr>'+(D.groomers.length?D.groomers.map(function(g){return '<tr><td><input data-g="'+g.id+'" data-f="name" value="'+esc(g.name)+'"></td>'+f(g,'hours')+f(g,'rate')+f(g,'days')+f(g,'pct')+f(g,'bonusN')+f(g,'bonusAmt')+'<td><select data-g="'+g.id+'" data-f="current">'+PLANS.map(function(p){return '<option value="'+p+'"'+(g.current===p?' selected':'')+'>'+p+': '+PNAME[p].split(' ')[0]+'</option>';}).join('')+'</select></td><td><button class="btn del" data-dg="'+g.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="9" class="mut">No groomers yet.</td></tr>');}
+function renderSet(){['cur','tips','mode','ref'].forEach(function(k){var e=$('s_'+k);if(document.activeElement!==e)e.value=D.S[k]==null?'':(k==='tips'?(D.S.tips===true||D.S.tips==='1'?'1':'0'):D.S[k]);});}
+function renderAll(){renderCmp();renderTix();renderGr();renderSet();tkForm();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.k){DRAFT[d.k]=t.value;return;}
+ if(d.g){var g=D.groomers.filter(function(x){return x.id===d.g;})[0];g[d.f]=t.type==='number'?(t.value===''?'':num(t.value)):t.value;sv();renderCmp();renderTix();return;}
+ if(t.id&&t.id.indexOf('s_')===0){D.S[t.id.slice(2)]=t.value;sv();renderCmp();}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='w_date'){if(t.value){WS=weekStart(t.value);renderCmp();renderTix();}return;}if(t.dataset.k==='g'){DRAFT.g=t.value;}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['cmp','tix','grm','set','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(t.id==='prevW'){WS=addDays(WS,-7);renderCmp();renderTix();return;}if(t.id==='nextW'){WS=addDays(WS,7);renderCmp();renderTix();return;}
+ if(d.dt){D.tickets=D.tickets.filter(function(x){return x.id!==d.dt;});sv();renderTix();renderCmp();return;}
+ if(d.dg){if(confirm('Delete this groomer and their tickets?')){D.groomers=D.groomers.filter(function(x){return x.id!==d.dg;});D.tickets=D.tickets.filter(function(x){return x.g!==d.dg;});DRAFT.g='';sv();renderAll();}return;}
+ if(t.id==='addG'){var n=$('g_new').value.trim();if(!n)return;D.groomers.push({id:uid(),name:n,hours:'',rate:'',days:5,pct:'',bonusN:'',bonusAmt:'',current:'A'});$('g_new').value='';sv();renderAll();return;}
+ if(t.id==='addTk'){if(!DRAFT.g){$('tk_msg').textContent='Add a groomer first.';return;}if(!(num(DRAFT.price)>0)){$('tk_msg').textContent='Enter the service price.';return;}if(!DRAFT.date){$('tk_msg').textContent='Choose a date.';return;}D.tickets.push({id:uid(),g:DRAFT.g,date:DRAFT.date,label:DRAFT.label,price:DRAFT.price,mins:DRAFT.mins,tip:DRAFT.tip});WS=weekStart(DRAFT.date);DRAFT.label='';DRAFT.price='';DRAFT.mins='';DRAFT.tip='';$('tk_msg').textContent='Ticket added.';sv();renderAll();return;}
+ if(t.id==='clearSample'){D.groomers=D.groomers.filter(function(x){return !x.sample;});D.tickets=D.tickets.filter(function(x){return !x.sample;});DRAFT.g='';sv();renderAll();return;}
+ if(t.id==='printRep'){window.print();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?compareCSV(D,WS):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'payplan-comparison.csv':'payplan-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.groomers&&x.tickets&&x.S){D=x;WS=latestWeek(D)||weekStart(TODAY);DRAFT.g='';sv();$('grTbl').dataset.n='';renderAll();}else alert('This file is not a PayPlan Compare backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderAll();
+</script></body></html>
