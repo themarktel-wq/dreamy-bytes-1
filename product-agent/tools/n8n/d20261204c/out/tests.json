@@ -1,0 +1,566 @@
+[
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "35 days: 10% tier, 40.00 -> 36.00 digest and sheet update",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A1",
+     "item": "Wool blazer A1",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-10-29",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Predict markdown",
+   "Mark flagged",
+   "Build digest",
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send digest",
+    "$40.00 -> $36.00"
+   ],
+   [
+    "Send digest",
+    "(-10%)"
+   ],
+   [
+    "Mark flagged",
+    "A1"
+   ],
+   [
+    "Send digest",
+    "Price drop: Wool blazer A1 is now $36.00"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "29 days: below the first tier, nothing",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A2",
+     "item": "Wool blazer A2",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-11-04",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Mark flagged",
+   "Send digest"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "exactly 30 days: first tier applies",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A3",
+     "item": "Wool blazer A3",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-11-03",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "65 days: 20% tier, 32.00",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A4",
+     "item": "Wool blazer A4",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send digest",
+    "$40.00 -> $32.00"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "100 days: 30% tier, 28.00",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A5",
+     "item": "Wool blazer A5",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-08-25",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send digest",
+    "$40.00 -> $28.00"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "floor: cost 30 + profit 3 = 33.00 beats 28.00",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A6",
+     "item": "Wool blazer A6",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-08-25",
+     "cost": 30,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send digest",
+    "$40.00 -> $33.00"
+   ],
+   [
+    "Send digest",
+    "held at your floor"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "no room: cost 39 means floor 42 is above the price",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A7",
+     "item": "Wool blazer A7",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-08-25",
+     "cost": 39,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send digest",
+    "no room to mark down"
+   ],
+   [
+    "Send digest",
+    "Bundle with another item"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "missing cost: markdown applied with a warning",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A8",
+     "item": "Wool blazer A8",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-10-29",
+     "cost": "",
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send digest",
+    "cost missing"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "flagged 5 days ago: cooldown blocks it",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A9",
+     "item": "Wool blazer A9",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": "2026-11-28"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send digest",
+   "Mark flagged"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "flagged 20 days ago: flagged again",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "A10",
+     "item": "Wool blazer A10",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": "2026-11-13"
+    }
+   ]
+  },
+  "expect": [
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "sold, draft and blank-status rows ignored",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "B1",
+     "item": "Wool blazer B1",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "sold",
+     "last_flagged": ""
+    },
+    {
+     "item_id": "B2",
+     "item": "Wool blazer B2",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "draft",
+     "last_flagged": ""
+    },
+    {
+     "item_id": "B3",
+     "item": "Wool blazer B3",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send digest"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "bad date, missing price, zero price ignored",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "B4",
+     "item": "Wool blazer B4",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "sometime",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    },
+    {
+     "item_id": "B5",
+     "item": "Wool blazer B5",
+     "platform": "eBay",
+     "list_price": "",
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    },
+    {
+     "item_id": "B6",
+     "item": "Wool blazer B6",
+     "platform": "eBay",
+     "list_price": 0,
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Send digest"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "one digest for several items",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "C1",
+     "item": "Wool blazer C1",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-10-29",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    },
+    {
+     "item_id": "C2",
+     "item": "Wool blazer C2",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-09-29",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    },
+    {
+     "item_id": "C3",
+     "item": "Wool blazer C3",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-11-23",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    },
+    {
+     "item_id": "C4",
+     "item": "Wool blazer C4",
+     "platform": "eBay",
+     "list_price": 40,
+     "list_date": "2026-08-25",
+     "cost": 10,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Predict markdown",
+   "Mark flagged",
+   "Build digest",
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send digest",
+    "3 to mark down"
+   ],
+   [
+    "Send digest",
+    "C1"
+   ],
+   [
+    "Send digest",
+    "C2"
+   ],
+   [
+    "Send digest",
+    "C4"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "custom tiers 7:5,14:15 and minProfit 0",
+  "sample": {},
+  "query": {},
+  "cfg": {
+   "markdownTiers": "7:5,14:15",
+   "minProfit": "0"
+  },
+  "mocks": {
+   "Read Listings": [
+    {
+     "item_id": "D1",
+     "item": "Wool blazer D1",
+     "platform": "eBay",
+     "list_price": 20,
+     "list_date": "2026-11-25",
+     "cost": 5,
+     "status": "listed",
+     "last_flagged": ""
+    },
+    {
+     "item_id": "D2",
+     "item": "Wool blazer D2",
+     "platform": "eBay",
+     "list_price": 20,
+     "list_date": "2026-11-18",
+     "cost": 5,
+     "status": "listed",
+     "last_flagged": ""
+    }
+   ]
+  },
+  "expect": [
+   "Send digest"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send digest",
+    "$20.00 -> $19.00"
+   ],
+   [
+    "Send digest",
+    "$20.00 -> $17.00"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "stalestock-weekly-digest.json",
+  "title": "empty sheet",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Listings": [
+    {}
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Mark flagged",
+   "Send digest"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ }
+]

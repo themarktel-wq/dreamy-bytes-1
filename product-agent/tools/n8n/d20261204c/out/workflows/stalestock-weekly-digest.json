@@ -1,0 +1,374 @@
+{
+ "name": "01 StaleStock Alert: weekly markdown digest for aging listings",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "weeksInterval": 1,
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 8,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "id": "73b1fba5-5b16-5671-b103-24951fd888ea",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Resale Shop",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "ffd2f010-a69b-59f6-96ce-3af65007bf56",
+       "name": "markdownTiers",
+       "value": "30:10,60:20,90:30",
+       "type": "string"
+      },
+      {
+       "id": "b97b215d-a82d-50ea-b7e7-e8bbcfe6e53e",
+       "name": "minProfit",
+       "value": "3",
+       "type": "string"
+      },
+      {
+       "id": "2ed1bca7-7eec-5f47-9f83-0e490fd07973",
+       "name": "cooldownDays",
+       "value": "14",
+       "type": "string"
+      },
+      {
+       "id": "4ee3666d-f08d-5047-bde5-4dd4c6c6c822",
+       "name": "currency",
+       "value": "$",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "5f66b720-c453-5e4c-bee7-5edc55173b17",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Listings",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "4c1cada2-36e9-5aa9-ba52-edd4d3166571",
+   "name": "Read Listings",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json;\nconst tiers = String(c.markdownTiers || '').split(',').map(s => s.trim().split(':').map(Number)).filter(t => t.length === 2 && t[0] >= 0 && t[1] > 0 && t[1] < 100).sort((a, b) => a[0] - b[0]);\nconst minProfit = Number(c.minProfit) || 0, COOL = Number(c.cooldownDays) || 0, cur = String(c.currency || '$');\nconst DAY = 864e5;\nconst parse = s => { const m = String(s || '').trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})/); if (!m) return null; const t = Date.UTC(+m[1], +m[2] - 1, +m[3]); return isNaN(t) ? null : t; };\nconst now = new Date(); const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());\nconst todayStr = new Date(today).toISOString().slice(0, 10);\nconst money = x => cur + (Math.round(x * 100) / 100).toFixed(2);\nconst out = [];\nfor (const r of $input.all().map(i => i.json)) {\n  if (!r || !r.item_id) continue;\n  if (String(r.status || '').trim().toLowerCase() !== 'listed') continue;\n  const listed = parse(r.list_date), price = Number(r.list_price);\n  if (listed === null || !(price > 0)) continue;\n  const age = Math.floor((today - listed) / DAY);\n  let pct = 0; for (const t of tiers) if (age >= t[0]) pct = t[1];\n  if (!pct) continue;\n  const lf = parse(r.last_flagged);\n  if (lf !== null && (today - lf) / DAY < COOL) continue;\n  const hasCost = r.cost !== undefined && String(r.cost).trim() !== '' && !isNaN(Number(r.cost));\n  const floor = hasCost ? Math.round((Number(r.cost) + minProfit) * 100) / 100 : null;\n  let sug = Math.ceil(price * (1 - pct / 100) * 100 - 1e-9) / 100; let note = '';\n  if (floor !== null && sug < floor) { sug = floor; note = 'held at your floor (cost + minimum profit)'; }\n  if (floor !== null && floor >= price) { sug = price; note = 'no room to mark down: at or below your floor. Consider a bundle, a relist or a donation.'; }\n  if (floor === null) note = 'cost missing: floor not applied';\n  const dropPct = Math.round((1 - sug / price) * 1000) / 10;\n  const name = String(r.item || r.item_id).trim(), plat = String(r.platform || '').trim();\n  const msg = sug < price ? 'Price drop: ' + name + ' is now ' + money(sug) + ' (was ' + money(price) + '). Offers welcome.' : 'Still available: ' + name + '. Bundle with another item for a discount?';\n  out.push({ json: { item_id: String(r.item_id), item: name, platform: plat, age, tier_pct: pct, list_price: price, suggested: sug, drop_pct: dropPct, note, relist_message: msg, today: todayStr } });\n}\nreturn out;"
+   },
+   "id": "894ebb83-1c51-57ed-86d0-5d90d2eb85f6",
+   "name": "Predict markdown",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Listings",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "item_id": "={{ $json.item_id }}",
+      "last_flagged": "={{ $json.today }}",
+      "suggested_price": "={{ $json.suggested }}"
+     },
+     "matchingColumns": [
+      "item_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "bb94e923-11d9-514a-a51c-d01b41551640",
+   "name": "Mark flagged",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1120,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json; const cur = String(c.currency || '$');\nconst items = $('Predict markdown').all().map(i => i.json);\nconst money = x => cur + (Math.round(x * 100) / 100).toFixed(2);\nconst lines = items.map(i => '- ' + i.item + (i.platform ? ' (' + i.platform + ')' : '') + ', listed ' + i.age + ' days: ' + money(i.list_price) + ' -> ' + money(i.suggested) + (i.drop_pct ? ' (-' + i.drop_pct + '%)' : '') + (i.note ? ' [' + i.note + ']' : '') + '\\n  Draft: ' + i.relist_message);\nreturn [{ json: { count: items.length, subject: 'Stale listings: ' + items.length + ' to mark down', text: 'Weekly stale stock for ' + c.businessName + '. ' + items.length + ' listing' + (items.length === 1 ? '' : 's') + ' need a look:\\n\\n' + lines.join('\\n') + '\\n\\nSuggested prices are drafts. Edit the price on the platform yourself.' } }];"
+   },
+   "id": "6730cc2a-bf9e-5154-9cb7-ea40c1f06b81",
+   "name": "Build digest",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1340,
+    300
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "32182633-c2bf-59a9-9838-d7e1fd98995c",
+   "name": "Send digest",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.telegram.org/botYOUR_BOT_TOKEN/sendMessage",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({chat_id: 'YOUR_CHAT_ID', text: $json.text}) }}",
+    "options": {}
+   },
+   "id": "bde57326-4dea-5619-935c-a35cdc502495",
+   "name": "Chat digest (optional, disabled)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1780,
+    300
+   ],
+   "disabled": true
+  },
+  {
+   "parameters": {
+    "content": "## StaleStock Alert: weekly markdown digest for aging listings\nRuns every Monday at 08:00. Reads your Listings sheet, finds listings older than your first tier, suggests a markdown by age tier (never below cost + minimum profit), drafts a price-drop message and emails you one digest. Writes last_flagged back so items are not repeated within the cooldown.\n\n**Setup**\n1. Create a Google Sheet with a tab named Listings using the header row in sample/listings-sample.csv (or import listings-sample.xlsx). Copy the sheet ID from its URL into the Config node (sheetId). Dates are YYYY-MM-DD (format the column as plain text).\n2. Columns: item_id (unique), item, platform, list_price, list_date, cost, status (only rows marked listed are checked) and last_flagged / suggested_price, which the workflow fills in.\n3. In Config set your shop name, ownerEmail (where the digest goes), markdownTiers (age:percent pairs, default 30:10,60:20,90:30), minProfit (the profit you refuse to go below, default 3) and cooldownDays (do not flag the same item again within this many days, default 14).\n4. Attach credentials on nodes with a warning icon: Google Sheets OAuth2 and your SMTP account.\n5. Run once with Execute workflow and check the email. The Telegram node is disabled; to use it, add your bot token and chat id, then enable it. The workflow never changes prices on any platform: you apply the suggestions yourself.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "cc000569-1882-5d07-9e97-e2b6995ca7af",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Listings",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Listings": {
+   "main": [
+    [
+     {
+      "node": "Predict markdown",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Predict markdown": {
+   "main": [
+    [
+     {
+      "node": "Mark flagged",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mark flagged": {
+   "main": [
+    [
+     {
+      "node": "Build digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build digest": {
+   "main": [
+    [
+     {
+      "node": "Send digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send digest": {
+   "main": [
+    [
+     {
+      "node": "Chat digest (optional, disabled)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

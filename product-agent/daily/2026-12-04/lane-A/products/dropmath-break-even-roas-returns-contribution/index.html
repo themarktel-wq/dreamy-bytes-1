@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DropMath - Break-Even ROAS, Returns and Contribution</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#047857;--acc2:#d1fae5}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.verdict{border-radius:12px;padding:14px;margin-bottom:10px;font-size:18px;font-weight:700}.verdict.g{background:var(--okbg);color:var(--ok)}.verdict.a{background:var(--warnbg);color:var(--warn)}.verdict.r{background:var(--badbg);color:var(--bad)}.verdict small{display:block;font-weight:400;font-size:14px;margin-top:4px}
+#pTbl td:first-child{min-width:140px}
+</style></head><body>
+<header class="top"><h1>DropMath</h1><p>Sales are not profit. Count product cost, shipping, fees, returns and COD failures, then see the break-even ROAS and CPA before you spend on ads. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="prod" class="on">Product</button><button data-t="list">All products</button><button data-t="set">Settings</button><button data-t="help">How it works</button></div>
+
+<section id="t-prod">
+ <div class="card"><div class="grid"><div><label>Product</label><select id="p_sel"></select></div></div><div class="row"><button class="btn sec" id="addP">New product</button><button class="btn del" id="delP">Delete this product</button><button class="btn sec" id="clearSample">Remove sample products</button></div><p class="note" id="sampleNote"></p><div id="editor"></div></div>
+ <div class="card"><h2>Result</h2><div id="result"></div></div>
+ <div class="card"><h2>What a higher return rate does</h2><div class="tw"><table id="rtTbl"></table></div></div>
+</section>
+
+<section id="t-list" class="hidden"><div class="card"><h2>All products</h2><div class="tw"><table id="pTbl"></table></div><div class="row"><button class="btn sec" id="expcsv">Export CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div></section>
+
+<section id="t-set" class="hidden"><div class="card"><h2>Settings</h2><div class="grid"><div><label>Currency symbol</label><input id="s_cur"></div><div><label>How returns are counted</label><select id="s_model"><option value="simple">Simple: subtract the expected loss per return (common calculators)</option><option value="full">Full refund: a returned order earns no revenue</option></select></div><div><label>Safety buffer above break-even ROAS: <span id="bufTxt"></span>%</label><input type="range" min="20" max="30" step="1" id="s_buffer"></div></div>
+ <label style="margin-top:8px">Reference notes (editable; context only, not used in any calculation)</label><textarea id="s_ref"></textarea></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How DropMath works</h2>
+<p><b>Card orders.</b> Fees = price x (payment fee % + platform fee %) + fixed payment fee. Reserve = chargeback reserve % x price (blank = 0). <b>Simple model:</b> contribution = price - product cost - shipping - fees - reserve - return rate x (loss per return), where loss per return = product cost x share not recovered + return shipping.</p>
+<p><b>Full refund model:</b> a returned order refunds the price, so its result is - (unrecovered product cost + shipping out + return shipping + fees) and a kept order earns price - cost - shipping - fees; contribution is the average of the two weighted by the return rate, minus the reserve. The result panel shows both so you can see the gap.</p>
+<p><b>COD orders.</b> A share of orders (RTO rate) comes back undelivered. A delivered order earns price - cost - shipping - fees; an RTO order costs the forward plus return shipping you enter (the product goes back to stock); every order placed also costs the confirmation call or message. Contribution per order placed = (1 - RTO) x (price - cost - shipping - fees) - RTO x loss per RTO - confirmation cost - reserve.</p>
+<p><b>Break-even CPA</b> = contribution per sale (before ads). <b>Break-even ROAS</b> = price / contribution. <b>Target ROAS</b> = break-even ROAS x (1 + buffer). If contribution is zero or negative, no ROAS can break even. <b>Profit at a ROAS</b> = contribution - price / ROAS.</p>
+<p><b>Honest notes.</b> The tool does arithmetic on the numbers you enter. Return and RTO rates are yours to measure: the reference notes quote vendor or article figures only as unverified context. It does not model taxes, currency conversion, subscriptions, upsells or the cost of testing. Sample products are fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function feesOf(P){return num(P.price)*(num(P.payPct)+num(P.platPct))/100+num(P.payFixed);}
+function lossPerReturn(P){return num(P.cost)*num(P.unrec)/100+num(P.retShip);}
+function contribution(P,model,rateOverride){var price=num(P.price),cost=num(P.cost),ship=num(P.ship),f=feesOf(P),reserve=num(P.reserve)/100*price,kept=price-cost-ship-f;
+ if(P.cod){var rto=(rateOverride!==undefined?rateOverride:num(P.rto))/100;return (1-rto)*kept-rto*num(P.rtoLoss)-num(P.confirm)-reserve;}
+ var r=(rateOverride!==undefined?rateOverride:num(P.ret))/100;
+ if(model==='full')return (1-r)*kept+r*(-(cost*num(P.unrec)/100+ship+num(P.retShip)+f))-reserve;
+ return kept-reserve-r*lossPerReturn(P);}
+function analyse(P,model,buffer){var c=contribution(P,model),price=num(P.price),be=c>0&&price>0?price/c:null;return {fees:feesOf(P),contribution:c,margin:price>0?c/price:null,beCPA:c,beROAS:be,targetROAS:be===null?null:be*(1+num(buffer)/100),simple:contribution(P,'simple'),full:contribution(P,'full'),lossPerReturn:lossPerReturn(P)};}
+function profitAtRoas(P,model,roas){var r=num(roas);if(!(r>0))return null;return contribution(P,model)-num(P.price)/r;}
+function rateTable(P,model,buffer,rates){return rates.map(function(rt){var c=contribution(P,model,rt),price=num(P.price),be=c>0&&price>0?price/c:null;return {rate:rt,contribution:c,margin:price>0?c/price:null,beROAS:be};});}
+function productsCSV(D){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['name','mode','price','product_cost','shipping','fees','return_or_rto_percent','contribution','contribution_margin_percent','break_even_cpa','break_even_roas','target_roas']];(D.products||[]).forEach(function(P){var a=analyse(P,D.S.model,D.S.buffer);rows.push([P.name,P.cod?'COD':'card',num(P.price),num(P.cost),num(P.ship),r2(a.fees),P.cod?num(P.rto):num(P.ret),r2(a.contribution),a.margin===null?'':Math.round(a.margin*1000)/10,r2(a.beCPA),a.beROAS===null?'':Math.round(a.beROAS*1000)/1000,a.targetROAS===null?'':Math.round(a.targetROAS*1000)/1000]);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='dropmath.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var REF='Unverified context from vendor and article sources: many guides call a ROAS of about 3:1 healthy and about 2.5x a rough break-even, but the right number depends on your own margin; return rates of 10-30% are quoted for some categories (higher for fashion), and one guide says 20% returns can cut a 25% gross margin to about 5%. For cash on delivery, return-to-origin (RTO) rates in some markets are quoted above 40% in articles, but these are illustrative, not measured: use your own numbers. Reserving a few percent of price for refunds and chargebacks is a common suggestion.';
+function sample(){var P=function(o){return Object.assign({id:uid(),sample:1,name:'',cod:false,price:'',cost:'',ship:'',payPct:'',payFixed:'',platPct:'',ret:'',unrec:100,retShip:'',reserve:'',rto:'',rtoLoss:'',confirm:'',roas:''},o);};
+ return {S:{cur:'$',model:'simple',buffer:25,ref:REF},products:[P({name:'Posture corrector (SAMPLE)',price:40,cost:12,ship:5,payPct:2.9,payFixed:0.3,ret:10,unrec:100,retShip:5,roas:2.5}),P({name:'LED desk lamp (SAMPLE)',price:55,cost:22,ship:7,payPct:2.9,payFixed:0.3,ret:15,unrec:80,retShip:7,roas:3}),P({name:'Phone holder, COD (SAMPLE)',cod:true,price:25,cost:6,ship:4,rto:30,rtoLoss:8,confirm:0.4,roas:3})]};}
+var D=ld()||sample();if(!D.S)D.S={cur:'$',model:'simple',buffer:25,ref:REF};if(!D.products)D.products=[];var CUR=D.products[0]?D.products[0].id:'';
+function cur(){return D.products.filter(function(p){return p.id===CUR;})[0];}
+function money(v){return v===null||v===undefined?'-':(v<0?'-':'')+(D.S.cur||'')+Math.abs(r2(v)).toFixed(2);}
+function pct(v){return v===null||v===undefined?'-':(Math.round(v*1000)/10).toFixed(1)+'%';}
+function x3(v){return v===null||v===undefined?'-':(Math.round(v*1000)/1000).toFixed(2)+'x';}
+function editorHTML(P){var a='data-p="';var n=function(k,l){return '<div><label>'+l+'</label><input type="number" min="0" step="any" '+a+k+'" value="'+esc(P[k])+'"></div>';};
+ var common=n('price','Selling price')+n('cost','Product cost')+n('ship','Shipping cost you pay per order')+n('payPct','Payment fee %')+n('payFixed','Payment fixed fee per order')+n('platPct','Platform fee % (blank if none)')+n('reserve','Chargeback / refund reserve % of price (blank = 0)');
+ var card=n('ret','Return / refund rate %')+n('unrec','Product cost not recovered on a return %')+n('retShip','Return shipping cost');
+ var cod=n('rto','RTO rate % (orders that come back undelivered)')+n('rtoLoss','Loss per RTO (forward + return shipping)')+n('confirm','Confirmation cost per order (call / message)');
+ return '<div class="grid" style="margin-top:8px"><div><label>Product name</label><input '+a+'name" value="'+esc(P.name)+'"></div><div><label>Order type</label><select '+a+'cod"><option value="0"'+(P.cod?'':' selected')+'>Card / prepaid</option><option value="1"'+(P.cod?' selected':'')+'>Cash on delivery (COD)</option></select></div>'+common+(P.cod?cod:card)+n('roas','ROAS you are getting (for the profit line)')+'</div>';}
+function renderSel(){var s=$('p_sel');s.innerHTML=D.products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name||'(unnamed)')+'</option>';}).join('');if(CUR)s.value=CUR;}
+function renderEditor(force){var P=cur(),e=$('editor');if(!P){e.innerHTML='<p class="mut">Add a product to start.</p>';return;}if(force||e.dataset.id!==P.id||!e.contains(document.activeElement)){e.dataset.id=P.id;e.innerHTML=editorHTML(P);}}
+function renderResult(){var P=cur(),el=$('result');$('sampleNote').textContent=D.products.some(function(p){return p.sample;})?'Fictional sample products are loaded so you can see how it works. Replace the numbers and remove the samples with the button above.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ if(!P){el.innerHTML='';$('rtTbl').innerHTML='';return;}
+ var a=analyse(P,D.S.model,D.S.buffer),pr=profitAtRoas(P,D.S.model,P.roas),cls=a.contribution<=0?'r':(a.margin<0.15?'a':'g');
+ var head=a.beROAS===null?'No ROAS breaks even: contribution is '+money(a.contribution)+' per sale':'Break-even ROAS '+x3(a.beROAS)+' (target '+x3(a.targetROAS)+' with a '+num(D.S.buffer)+'% buffer)';
+ el.innerHTML='<div class="verdict '+cls+'">'+head+'<small>Contribution per sale before ads: '+money(a.contribution)+' ('+pct(a.margin)+' of the price). Break-even CPA: '+money(a.beCPA)+'.</small></div>'
+ +'<div class="kpi"><div><span class="mut">Fees per order</span><b>'+money(a.fees)+'</b></div><div><span class="mut">Contribution (selected model)</span><b>'+money(a.contribution)+'</b></div><div><span class="mut">Break-even CPA</span><b>'+money(a.beCPA)+'</b></div><div><span class="mut">Break-even ROAS</span><b>'+x3(a.beROAS)+'</b></div><div><span class="mut">Target ROAS</span><b>'+x3(a.targetROAS)+'</b></div>'+(P.cod?'':'<div><span class="mut">Loss per return</span><b>'+money(a.lossPerReturn)+'</b></div>')+'</div>'
+ +(P.cod?'':'<p class="mut" style="margin-top:8px">Simple model: '+money(a.simple)+' per sale. Full-refund model: '+money(a.full)+' per sale. Choose which one drives the numbers in Settings.</p>')
+ +'<p style="margin-top:8px"><b>At your ROAS of '+(num(P.roas)>0?x3(num(P.roas)):'-')+':</b> '+(pr===null?'enter a ROAS above to see the profit per sale':'profit per sale '+money(pr)+', so '+money(pr*100)+' per 100 sales. '+(pr<0?'<span style="color:var(--bad)">This loses money.</span>':''))+'</p>';
+ var rates=[0,5,10,15,20,25,30,35,40],T=rateTable(P,D.S.model,D.S.buffer,rates);$('rtTbl').innerHTML='<tr><th>'+(P.cod?'RTO rate':'Return rate')+'</th><th class="num">Contribution per sale</th><th class="num">Margin</th><th class="num">Break-even ROAS</th></tr>'+T.map(function(r){return '<tr><td>'+r.rate+'%</td><td class="num"><b>'+money(r.contribution)+'</b></td><td class="num">'+pct(r.margin)+'</td><td class="num">'+(r.beROAS===null?'no break-even':x3(r.beROAS))+'</td></tr>';}).join('');}
+function renderList(){$('pTbl').innerHTML='<tr><th>Product</th><th>Type</th><th class="num">Price</th><th class="num">Contribution</th><th class="num">Margin</th><th class="num">Break-even ROAS</th><th class="num">Target ROAS</th><th></th></tr>'+(D.products.length?D.products.map(function(P){var a=analyse(P,D.S.model,D.S.buffer);return '<tr><td>'+esc(P.name)+'</td><td>'+(P.cod?'COD':'Card')+'</td><td class="num">'+money(num(P.price))+'</td><td class="num"><b>'+money(a.contribution)+'</b></td><td class="num">'+pct(a.margin)+'</td><td class="num">'+x3(a.beROAS)+'</td><td class="num">'+x3(a.targetROAS)+'</td><td><button class="btn sec" data-open="'+P.id+'">Open</button></td></tr>';}).join(''):'<tr><td colspan="8" class="mut">No products yet.</td></tr>');}
+function renderSet(){if(document.activeElement!==$('s_cur'))$('s_cur').value=D.S.cur||'';$('s_model').value=D.S.model;$('s_buffer').value=D.S.buffer;$('bufTxt').textContent=num(D.S.buffer);if(document.activeElement!==$('s_ref'))$('s_ref').value=D.S.ref||'';}
+function renderAll(){renderSel();renderEditor();renderResult();renderList();renderSet();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.p){var P=cur();if(d.p==='cod')return;P[d.p]=t.type==='number'?(t.value===''?'':num(t.value)):t.value;sv();if(d.p==='name')renderSel();renderResult();return;}
+ if(t.id&&t.id.indexOf('s_')===0){var k=t.id.slice(2);D.S[k]=(k==='buffer')?num(t.value):t.value;sv();renderResult();renderList();$('bufTxt').textContent=num(D.S.buffer);}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='p_sel'){CUR=t.value;renderEditor(true);renderResult();return;}if(t.dataset.p==='cod'){cur().cod=t.value==='1';sv();renderEditor(true);renderResult();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['prod','list','set','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.open){CUR=d.open;document.querySelector('#tabs [data-t=prod]').click();renderEditor(true);return;}
+ if(t.id==='addP'){var P={id:uid(),name:'New product',cod:false,price:'',cost:'',ship:'',payPct:'',payFixed:'',platPct:'',ret:'',unrec:100,retShip:'',reserve:'',rto:'',rtoLoss:'',confirm:'',roas:''};D.products.push(P);CUR=P.id;sv();renderAll();renderEditor(true);return;}
+ if(t.id==='delP'){if(CUR&&confirm('Delete this product?')){D.products=D.products.filter(function(x){return x.id!==CUR;});CUR=D.products[0]?D.products[0].id:'';sv();renderAll();renderEditor(true);}return;}
+ if(t.id==='clearSample'){D.products=D.products.filter(function(x){return !x.sample;});CUR=D.products[0]?D.products[0].id:'';sv();renderAll();renderEditor(true);return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?productsCSV(D):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'dropmath-products.csv':'dropmath-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.products&&x.S){D=x;CUR=D.products[0]?D.products[0].id:'';sv();renderAll();renderEditor(true);}else alert('This file is not a DropMath backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderAll();
+</script></body></html>
