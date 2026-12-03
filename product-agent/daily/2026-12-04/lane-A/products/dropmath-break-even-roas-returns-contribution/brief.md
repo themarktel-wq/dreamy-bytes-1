@@ -1,0 +1,7 @@
+# Brief: DropMath (d20261204-A11)
+- Lane A, niche: dropshipping stores. Type: html tool (software). Price USD 29 / PKR 8,120.
+- Unique concept: per-product calculator counting product cost, shipping, payment fees, return reserve and COD return cost to give contribution per sale, break-even ROAS and CPA, a target ROAS with a buffer and the effect of a higher return rate. Evidence (research-dropshipping-stores.md): D1, vendor/aggregator guidance (break-even ROAS = price / contribution; healthy ROAS about 3:1; returns of 10-30%; target 20-30% above break-even; confidence medium-low); D2, Pakistan COD context (high COD return / RTO rates, illustrative article figures, not measured). These appear only in an editable, unverified reference-notes box; no rate is used as a default in any calculation.
+- Persona: Shopify dropshipper testing products with paid ads.
+- Build: single-file index.html, vanilla JS, localStorage, no network, CSV/JSON export.
+- Spec followed: the plan's test (price 40, cost 12, shipping 5, fee 2.9% + 0.30 = 1.46, 10% returns losing 12 + 5 = 17 -> contribution 19.84, break-even ROAS 2.016) and a COD example with 25% RTO are in the core tests.
+- Deviations: a second, full-refund return model is shown next to the plan's simple one because the simple model keeps the refunded sale's revenue; COD uses (1 - RTO) x (price - cost - shipping - fees) - RTO x loss - confirmation cost.
