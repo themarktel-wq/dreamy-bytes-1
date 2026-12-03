@@ -31,6 +31,23 @@ def load(folder):
     return cfg
 
 
+def concept(cfg):
+    """Optional visual concept module (_engine/concepts/<name>.py). Any function it defines replaces the default:
+    cover(E,cfg,p), banner(E,cfg,key,w,h,fan_src), creative(E,cfg,it,cov), site_css(E,cfg), hero(E,cfg,img), card(E,cfg,p,img). Returns None for the default card look."""
+    name = cfg.BRAND.get("concept")
+    if not name:
+        return None
+    spec = importlib.util.spec_from_file_location("concept_" + name, os.path.join(ENGINE, "concepts", name + ".py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def cfn(cfg, fn):
+    C = getattr(cfg, "_concept", None)
+    return getattr(C, fn, None) if C else None
+
+
 def hl(text):
     """[[word]] → highlighted span."""
     return re.sub(r"\[\[(.+?)\]\]", r'<span class="hl">\1</span>', escape(text).replace("&lt;br&gt;", "<br>"))
@@ -51,7 +68,7 @@ def mark_svg(b, size=None, fill=None):
 def fonts_link(b):
     fam = b["display_font"].replace(" ", "+")
     return (f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            f'<link href="https://fonts.googleapis.com/css2?family={fam}:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
+            f'<link href="https://fonts.googleapis.com/css2?family={fam}:wght@600;700;800&family=Inter:wght@400;500;600;700{"".join("&family=" + f.replace(" ", "+") for f in b.get("extra_fonts", []))}&display=swap" rel="stylesheet">')
 
 
 # ---------------------------------------------------------------- products
@@ -127,6 +144,10 @@ def build_visuals(cfg, out, tmp):
     # covers (16:9) per product
     for p in cfg.PRODUCTS:
         bg, fg, ac = cfg.CAT_STYLE[p["cat"]]
+        if cfn(cfg, "cover"):
+            body, cbg = cfn(cfg, "cover")(sys.modules[__name__], cfg, p)
+            A[f"covers/{p['id']:02d}-{p['slug']}"] = (body, 1280, 720, cbg)
+            continue
         A[f"covers/{p['id']:02d}-{p['slug']}"] = (
             f'<div style="position:absolute;right:-90px;bottom:-140px;font-family:{b["display_font"]};font-weight:800;font-size:620px;line-height:1;color:{fg};opacity:.08">{escape(p["name"][0])}</div>'
             f'<div style="position:absolute;right:70px;top:150px;width:240px;height:240px;border-radius:50%;background:{ac};opacity:.95"></div>'
@@ -154,11 +175,15 @@ def build_visuals(cfg, out, tmp):
         fan = "".join(f'<img class="cov" src="{src}" style="position:absolute;width:{cw}px;left:{[0, 0.42, 0.18][i] * cw:.0f}px;top:{[0, 0.22, 0.48][i] * cw:.0f}px;transform:rotate({[-7, 6, -2][i]}deg)">' for i, src in enumerate(fan_src))
         fanbox = (f'<div style="position:absolute;right:{int(w*0.05)}px;top:{int(h*0.5 - cw*0.4)}px;width:{int(cw*1.45)}px;height:{int(cw*0.95)}px">{fan}</div>' if wide else
                   f'<div style="position:absolute;left:{int(w*0.12)}px;bottom:{int(h*0.06)}px;width:{int(cw*1.45)}px;height:{int(cw*0.9)}px">{fan}</div>')
-        body = (f'<div style="padding:{int(h*0.1)}px {int(w*0.06)}px;display:flex;flex-direction:column;box-sizing:border-box;justify-content:{"center" if wide else "flex-start"};height:{"100%" if wide else "auto"};gap:{int(u*0.05)}px;max-width:{int(w*0.52) if wide else w}px">'
+        bbg = dark
+        if cfn(cfg, "banner"):
+            body, bbg = cfn(cfg, "banner")(sys.modules[__name__], cfg, key, w, h, fan_src)
+        else:
+          body = (f'<div style="padding:{int(h*0.1)}px {int(w*0.06)}px;display:flex;flex-direction:column;box-sizing:border-box;justify-content:{"center" if wide else "flex-start"};height:{"100%" if wide else "auto"};gap:{int(u*0.05)}px;max-width:{int(w*0.52) if wide else w}px">'
                 f'{brand_html(cfg, int(u*0.1), int(u*0.085), "#fff")}<div class="d" style="font-size:{int(u*0.15)}px;color:#fff">{hl(b["banner_line"])}</div>'
                 f'<div style="font-size:{int(u*0.05)}px;color:#cfcfd6">{escape(b["banner_sub"])}</div></div>{fanbox}')
         src = os.path.join(tmp, f"banner__{key}.html")
-        open(src, "w", encoding="utf-8").write(html_page(cfg, body, w, h, dark))
+        open(src, "w", encoding="utf-8").write(html_page(cfg, body, w, h, bbg))
         o = os.path.join(out, "banners", key + ".png"); os.makedirs(os.path.dirname(o), exist_ok=True)
         jobs.append({"src": src, "out": o, "w": w, "h": h})
     render(jobs, tmp)
@@ -167,7 +192,7 @@ def build_visuals(cfg, out, tmp):
     jobs = []
     for group, items in (("posts", cfg.POSTS), ("ads", cfg.ADS)):
         for i, it in enumerate(items, 1):
-            body, bg = creative(cfg, it, cov)
+            body, bg = (cfn(cfg, "creative") or (lambda E, c, i, v: creative(c, i, v)))(sys.modules[__name__], cfg, it, cov)
             name = f"{group}/{'post' if group == 'posts' else 'ad'}-{i:02d}-{it['slug']}"
             src = os.path.join(tmp, name.replace("/", "__") + ".html")
             open(src, "w", encoding="utf-8").write(html_page(cfg, body, 1080, 1350, bg))
@@ -344,7 +369,7 @@ def build_site(cfg, out, covers_dir):
             "products": [dict(id=p["id"], slug=p["slug"], name=p["name"], catName=cfg.CATEGORIES[p["cat"]], fmt=(p.get("fmt_label") or FMT.get(p["fmt"], p["fmt"])), desc=p["desc"],
                               outcomes=p["outcomes"], includes=p["includes"], priceLabel=money(cfg, p["price"]), mrpLabel=money(cfg, p["mrp"]), img=img(p)) for p in cfg.PRODUCTS]}
     chips = f'<button class="chip on" data-cat="all">{escape(S["labels"]["all"])}</button>' + "".join(f'<button class="chip" data-cat="{k}">{escape(v)}</button>' for k, v in cfg.CATEGORIES.items())
-    cards = "".join(f'''<article class="card reveal" data-cat="{p["cat"]}" data-slug="{p["slug"]}" tabindex="0"><div class="thumb"><img src="{img(p)}" alt="{escape(p["name"])}" loading="lazy" width="640" height="360"></div>
+    cards = "".join(cfn(cfg, "card")(sys.modules[__name__], cfg, p, img) for p in cfg.PRODUCTS) if cfn(cfg, "card") else "".join(f'''<article class="card reveal" data-cat="{p["cat"]}" data-slug="{p["slug"]}" tabindex="0"><div class="thumb"><img src="{img(p)}" alt="{escape(p["name"])}" loading="lazy" width="640" height="360"></div>
 <div class="cb"><div class="ct"><span>No. {p["id"]:02d}</span>{f'<span class="badge">{escape(p["badge"])}</span>' if p.get("badge") else ""}<span style="margin-left:auto">{escape(cfg.CATEGORIES[p["cat"]])}</span></div>
 <h3>{escape(p["name"])}</h3><p>{escape(p["tagline"])}</p><div class="cf"><span class="price">{money(cfg, p["price"])}</span><s>{money(cfg, p["mrp"])}</s><button class="btn btn-sm">{escape(S["labels"]["view"])}</button></div></div></article>''' for p in cfg.PRODUCTS)
     hero_imgs = "".join(f'<img src="{img(next(x for x in cfg.PRODUCTS if x["slug"] == s))}" alt="">' for s in S["hero_covers"])
@@ -364,7 +389,7 @@ def build_site(cfg, out, covers_dir):
 <section class="hero"><div class="wrap hero-in"><div><span class="pill fade"><b>NEW</b> {escape(S["kicker"])}</span>
 <h1><span class="line"><span>{escape(h1a)}</span></span><span class="line"><span class="hl">{escape(h1b)}</span></span></h1>
 <p class="lead fade d2">{hl(S["lead"])}</p><div class="cta fade d3"><a class="btn btn-lg" href="#products">{escape(S["labels"]["cta1"])}</a><a class="btn btn-lg ghost" href="#bundle">{escape(cfg.BUNDLE["name"])} · {money(cfg, cfg.BUNDLE["price"])}</a></div>
-<div class="trust fade d4">{"".join(f"<span>✓ {escape(t)}</span>" for t in S["trust"])}</div></div><div class="stack fade d3">{hero_imgs}</div></div></section>
+<div class="trust fade d4">{"".join(f"<span>✓ {escape(t)}</span>" for t in S["trust"])}</div></div>{cfn(cfg, "hero")(sys.modules[__name__], cfg, img) if cfn(cfg, "hero") else f'<div class="stack fade d3">{hero_imgs}</div>'}</div></section>
 <div class="marquee"><div class="track">{marquee}</div></div>
 <section id="how" class="wrap sec"><div class="head reveal"><span class="eyebrow">{escape(S["labels"]["nav_how"])}</span><h2>{escape(S["how_title"])}</h2></div><div class="steps">{steps}</div></section>
 <section id="products" class="wrap sec"><div class="head reveal"><span class="eyebrow">{escape(S["labels"]["nav_products"])}</span><h2>{escape(S["products_title"])}</h2><p>{escape(S["products_sub"])}</p></div>
@@ -379,7 +404,8 @@ def build_site(cfg, out, covers_dir):
 <div class="modal" id="modal" hidden><div class="mb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><div id="mbody"></div></div></div>
 <script>window.SETUP={json.dumps(data, ensure_ascii=False)};</script><script src="assets/app.js" defer></script></body></html>'''
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
-    open(os.path.join(out, "assets", "style.css"), "w").write(SITE_CSS % dict(css_vars(b), primary=b["primary"], accent=b["accent"], paper=b["paper"], soft=b["soft"]))
+    open(os.path.join(out, "assets", "style.css"), "w").write(SITE_CSS % dict(css_vars(b), primary=b["primary"], accent=b["accent"], paper=b["paper"], soft=b["soft"])
+                                                             + (cfn(cfg, "site_css")(sys.modules[__name__], cfg) if cfn(cfg, "site_css") else ""))
     open(os.path.join(out, "assets", "app.js"), "w").write(SITE_JS)
     open(os.path.join(out, "assets", "favicon.svg"), "w").write(mark_svg(b))
 
@@ -514,6 +540,7 @@ def build_video(cfg, site_dir, out_mp4, tmp):
 def main(folder, skip_video=False):
     folder = os.path.abspath(folder)
     cfg = load(folder)
+    cfg._concept = concept(cfg)
     b = cfg.BRAND
     build = os.path.join(folder, "build"); tmp = os.path.join(build, "_tmp")
     shutil.rmtree(build, ignore_errors=True); os.makedirs(tmp)

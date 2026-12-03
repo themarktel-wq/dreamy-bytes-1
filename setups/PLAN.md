@@ -54,5 +54,41 @@ Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notio
 | 10 | International | AI marketing prompt system for marketers & creators (prompt OS + templates) | Promptdeck (Promptworks taken) | done | `setups/dist/Promptdeck-Setup.zip` (6.8 MB) |
 | — | Buffer | Replace 01 with a stronger local niche + English name | Gigcraft | done | Rangkit zip/video removed from dist |
 
-## Final delivery session (4 Dec, 11:55 PKT)
+## Final delivery session — batch 1 (done early)
+Owner asked on 3 Dec for one compressed zip of setups 01–10; sent in chat as `setups/All-10-Setups.zip` (38 MB, PNGs quantised, videos re-encoded). The old final-delivery prompt below is kept for reference only.
+
+### (old) Final delivery session (4 Dec, 11:55 PKT)
 Verify all 10 zips exist and open; build one summary PDF (`setups/ALL-SETUPS-SUMMARY.pdf`: niche, brand, products & prices, folder contents for each); then send in this chat: the summary PDF, the 10 zips, and the 10 website videos — all together in one message — with a short Roman Urdu summary of what was built and anything left open.
+
+
+---
+# BATCH 2 — setups 11–20 (owner request 3 Dec)
+Owner feedback on batch 1: the creatives all use **the same concept** (fanned product cards, same cover layout, same post templates). **Every setup in batch 2 must have its own visual concept** — covers, banners, posts, ads and the website hero/cards must look clearly different from batch 1 and from each other. Same quality rules, checklist, naming rules and honesty rules as batch 1.
+
+## How concepts work in the engine
+- Set `BRAND["concept"] = "<name>"` and write `setups/_engine/concepts/<name>.py`. Any of these functions it defines replaces the default (E = engine module, use `E.hl`, `E.money`, `E.mark_svg`, `E.brand_html`, `escape`):
+  - `cover(E, cfg, p) -> (html, bg)` — 1280×720 product cover
+  - `banner(E, cfg, key, w, h, fan_src) -> (html, bg)` — banners
+  - `creative(E, cfg, it, cov) -> (html, bg)` — 1080×1350 posts + ads (own `kind`s allowed — design the 9 posts/9 ads around the concept, not the batch-1 kinds)
+  - `hero(E, cfg, img) -> html` (right side of the site hero), `card(E, cfg, p, img) -> html` (product card; keep `class="card reveal"`, `data-cat`, `data-slug`), `site_css(E, cfg) -> css` (appended)
+  - `BRAND["extra_fonts"] = ["Caveat:wght@500;700", ...]` adds Google fonts.
+- **Do not** reuse the fanned-cards look (3 rotated cover images) anywhere in batch 2. Real product visuals should be concept-native (UI screens, pages, charts, spreads, notes…).
+- No fake reviews/testimonials/screenshots of results, no income claims, no real-brand impersonation (generic UIs only — no Amazon/Etsy/LinkedIn logos or exact UIs).
+
+## Batch 2 status
+| # | Market | Niche | Brand (web-check first) | Concept | Status | Zip |
+|---|---|---|---|---|---|---|
+| 11 | Local (PK) | Amazon virtual assistant (VA) course with AI, in Urdu — product research, listings, PPC basics, client hunting | pick name | **ui-mockup** — creatives as clean generic app screens: dashboards, browser windows, chat panels, spreadsheet views; covers = device/window frames | todo | |
+| 12 | International | AI voice agent agency kit — build & sell AI receptionists/phone agents to local businesses (Vapi/Retell-type tools) | pick name | **phone-call** — call screens, waveform, transcripts, iOS-style notifications, missed-call stats; covers = call-UI cards | todo | |
+| 13 | Local (PK) | AI graphic design course (Canva + AI image tools) for freelancers & small brands, Urdu | pick name | **sketchbook** — paper texture, pencil sketches, handwriting font (Caveat), sticky notes, tape, highlighter; covers = sketchbook pages | todo | |
+| 14 | International | AI search visibility (GEO/AEO) kit — get brands cited by ChatGPT/Perplexity/AI Overviews; audits, content templates, tracking | pick name | **infographic** — charts, flow diagrams, step arrows, data callouts, big stats (only sourced numbers); covers = mini-infographics | todo | |
+| 15 | Local (PK) | Print-on-demand with AI designs (Etsy/Redbubble/Amazon Merch-type) course, Urdu | pick name | **retro-print** — risograph two-colour, halftone dots, grain, stamps, sticker shapes, merch mock-shapes (generic tee/mug outlines) | todo | |
+| 16 | International | LinkedIn ghostwriting with AI — course + templates to write for founders/execs as a service | pick name | **editorial** — magazine/newspaper: serif display, columns, rules, pull-quotes, issue numbers; covers = magazine covers | todo | |
+| 17 | Local (PK) | Vibe coding in Urdu — build websites/apps/SaaS with AI tools (Lovable/Bolt/Cursor-type) and sell to clients | pick name | **terminal** — dark code windows, prompts→output, file trees, mono font, syntax colours, deploy logs | todo | |
+| 18 | International | AI cold outreach system — lists, AI personalisation, cold email copy, deliverability, follow-ups (kit + course) | pick name | **brutalist** — thick black borders, hard offset shadows, flat bright blocks, mono labels, oversized type | todo | |
+| 19 | Local (PK) | Excel + AI for jobs — data analysis, dashboards, formulas with ChatGPT/Copilot; course for students & job seekers, Urdu | pick name | **swiss-poster** — strict grid, giant numbers, geometric blocks, one accent, cell/grid motifs | todo | |
+| 20 | International | AI product photography studio — product photos & lifestyle shots with AI for e-commerce brands (offer as a service or in-house) | pick name | **glass-gradient** — mesh gradients, frosted glass panels, soft glow, 3D-ish depth, studio-light feel | todo | |
+
+## Batch 2 schedule
+- Build sessions: trigger `trig_01VATuU6hz5xSxNhqe1uGXr7` (hourly, see trigger). Each session: take the first batch-2 row `in-progress` or `todo`, build it fully (concept module first), QA (sites, sheets, **look at every image**), research.md, copy zip+video to `setups/dist/`, update this table, commit, push. Don't send files.
+- Final delivery (trigger `trig_0197ftmWftpdNs9QzYKz6EVw`): build one compressed `setups/All-Batch2-Setups.zip` (quantise PNGs, re-encode videos, like batch 1), plus a short summary PDF, and send them together with a Roman Urdu summary.
