@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FeeStack - Marketplace Fee and True Profit Pricer</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#be185d;--acc2:#fce7f3}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.verdict{border-radius:12px;padding:14px;margin-bottom:10px;font-size:18px;font-weight:700}.verdict.g{background:var(--okbg);color:var(--ok)}.verdict.a{background:var(--warnbg);color:var(--warn)}.verdict.r{background:var(--badbg);color:var(--bad)}.verdict small{display:block;font-weight:400;font-size:14px;margin-top:4px}
+#pTbl td:first-child{min-width:130px}
+</style></head><body>
+<header class="top"><h1>FeeStack</h1><p>Marketplace fees are a stack, and the fixed ones punish small orders. Enter a product, see the net profit per order and the price you need for your target margin. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="prod" class="on">Product</button><button data-t="list">All products</button><button data-t="fees">Fee profile</button><button data-t="help">How it works</button></div>
+
+<section id="t-prod">
+ <div class="card"><div class="grid"><div><label>Product</label><select id="p_sel"></select></div></div><div class="row"><button class="btn sec" id="addP">New product</button><button class="btn del" id="delP">Delete this product</button><button class="btn sec" id="clearSample">Remove sample products</button></div><p class="note" id="sampleNote"></p><div id="editor"></div></div>
+ <div class="card"><h2>Result per order</h2><div id="result"></div></div>
+ <div class="card"><h2>How fixed fees squeeze small orders</h2><p class="mut">Same product and costs at different item prices (your shipping charge stays the same).</p><div class="tw"><table id="squeeze"></table></div></div>
+</section>
+
+<section id="t-list" class="hidden"><div class="card"><h2>All products, best margin first</h2><div class="tw"><table id="pTbl"></table></div><div class="row"><button class="btn sec" id="expcsv">Export CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div></section>
+
+<section id="t-fees" class="hidden"><div class="card"><h2>Fee profile</h2><p class="note">The starting numbers are examples for a US Etsy-style marketplace taken from third-party guides. Fees and opt-out rules change: <b>verify them on the marketplace's own fee page</b> and edit every number to match your shop.</p><div id="feeForm"></div></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How FeeStack works</h2>
+<p><b>Order total</b> = item price + shipping charged. <b>Fees</b> = listing fee / sales per renewal + transaction % x order total + processing % x order total + processing fixed fee + offsite-ads fee (the % x order total, capped per order, multiplied by the share of your orders it applies to). <b>Costs</b> = shipping label + packaging + materials + labour (minutes / 60 x your hourly wage target) + ad spend per sale. <b>Refund reserve</b> = refund % x order total.</p>
+<p><b>Net per order</b> = order total - fees - costs - refund reserve. <b>Margin</b> = net / order total. The result also shows the net if Offsite Ads did apply to that order.</p>
+<p><b>Price for target margin:</b> with variable rate v (transaction + processing + refund + offsite share) the order total that gives margin m is T = (listing + fixed fees + costs) / (1 - v - m); the item price is T - shipping charged. If the offsite fee would be capped at that size, the capped version is used (T = (listing + fixed + costs + capped offsite) / (1 - v without offsite - m)). Plugging the price back in gives your target margin exactly.</p>
+<p><b>Honest notes.</b> The tool does arithmetic on the numbers you enter. It does not know your marketplace's current rules, sales tax, currency conversion, or income tax, and gives no tax advice. Sample products are fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function calc(F,P,forceOffsite){var price=num(P.price),ship=num(P.ship),T=price+ship,per=num(F.perRenewal)>0?num(F.perRenewal):1,q=forceOffsite?1:num(F.adsQ)/100;
+ var listing=num(F.listing)/per,trans=num(F.trans)/100*T,proc=num(F.proc)/100*T+num(F.procFixed),adsRaw=num(F.ads)/100*T,adsCapped=num(F.adsCap)>0?Math.min(adsRaw,num(F.adsCap)):adsRaw,ads=adsCapped*q;
+ var fees=listing+trans+proc+ads,labour=num(P.mins)/60*num(F.wage),refund=num(P.refund)/100*T,costs=num(P.label)+num(P.pack)+num(P.mat)+labour+num(P.cpa),net=T-fees-costs-refund;
+ return {orderTotal:T,listing:listing,trans:trans,proc:proc,ads:ads,fees:fees,label:num(P.label),pack:num(P.pack),mat:num(P.mat),labour:labour,cpa:num(P.cpa),costs:costs,refund:refund,net:net,margin:T>0?net/T:null,feePct:T>0?fees/T:null};}
+function priceForMargin(F,P,m){var per=num(F.perRenewal)>0?num(F.perRenewal):1,L=num(F.listing)/per+num(F.procFixed),ship=num(P.ship),q=num(F.adsQ)/100,a=num(F.ads)/100,cap=num(F.adsCap);
+ var C=num(P.label)+num(P.pack)+num(P.mat)+num(P.mins)/60*num(F.wage)+num(P.cpa),vBase=num(F.trans)/100+num(F.proc)/100+num(P.refund)/100;
+ var den1=1-(vBase+a*q)-m;if(den1<=0)return null;var T=(L+C)/den1;
+ if(cap>0&&a*T>cap){var den2=1-vBase-m;if(den2<=0)return null;T=(L+C+cap*q)/den2;}
+ return T-ship;}
+function squeeze(F,P,prices){return prices.map(function(p){var c=calc(F,Object.assign({},P,{price:p}));return {price:p,orderTotal:c.orderTotal,fees:c.fees,feePct:c.feePct,net:c.net,margin:c.margin};});}
+function productsCSV(F,list){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['name','item_price','shipping_charged','order_total','fees','costs','refund_reserve','net_per_order','margin_percent','net_if_offsite_ads_applies','price_for_target_margin']];list.forEach(function(P){var c=calc(F,P),o=calc(F,P,true),pf=priceForMargin(F,P,num(F.target)/100);rows.push([P.name,num(P.price),num(P.ship),r2(c.orderTotal),r2(c.fees),r2(c.costs),r2(c.refund),r2(c.net),c.margin===null?'':Math.round(c.margin*1000)/10,r2(o.net),pf===null?'':r2(pf)]);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='feestack.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function sample(){var P=function(n,price,ship,label,pack,mat,mins,cpa,ref){return {id:uid(),sample:1,name:n,price:price,ship:ship,label:label,pack:pack,mat:mat,mins:mins,cpa:cpa,refund:ref};};
+ return {F:{cur:'$',listing:0.2,perRenewal:1,trans:6.5,proc:3,procFixed:0.25,ads:15,adsCap:100,adsQ:0,wage:15,target:30},products:[P('Soy candle 8oz (SAMPLE)',30,0,0,1,5,0,0,0),P('Silver-plated earrings (SAMPLE)',18,4,4.5,0.8,3.2,20,0,2),P('Small art print (SAMPLE)',10,3.5,3.2,0.6,1.4,5,1.5,1)]};}
+var D=ld()||sample();if(!D.F)D.F=sample().F;if(!D.products)D.products=[];var CUR=D.products[0]?D.products[0].id:'';
+function cur(){return D.products.filter(function(p){return p.id===CUR;})[0];}
+function money(v){return v===null||v===undefined?'-':(v<0?'-':'')+(D.F.cur||'')+Math.abs(r2(v)).toFixed(2);}
+function pct(v){return v===null||v===undefined?'-':(Math.round(v*1000)/10).toFixed(1)+'%';}
+function editorHTML(P){var a='data-p="';var n=function(k,l,step){return '<div><label>'+l+'</label><input type="number" min="0" step="'+(step||'any')+'" '+a+k+'" value="'+esc(P[k])+'"></div>';};return '<div class="grid" style="margin-top:8px"><div><label>Product name</label><input '+a+'name" value="'+esc(P.name)+'"></div>'+n('price','Item price')+n('ship','Shipping charged to buyer')+n('label','Shipping label cost (you pay)')+n('pack','Packaging cost')+n('mat','Materials cost')+n('mins','Labour minutes per item')+n('cpa','Ad spend per sale')+n('refund','Expected refunds / returns (% of order)')+'</div>';}
+function feeHTML(F){var a='data-f="';var n=function(k,l,step){return '<div><label>'+l+'</label><input type="number" min="0" step="'+(step||'any')+'" '+a+k+'" value="'+esc(F[k])+'"></div>';};return '<div class="grid"><div><label>Currency symbol</label><input '+a+'cur" value="'+esc(F.cur)+'"></div>'+n('listing','Listing fee per listing')+n('perRenewal','Sales per listing renewal (1 = fee on every sale)')+n('trans','Transaction fee % (on item + shipping)')+n('proc','Payment processing %')+n('procFixed','Payment processing fixed fee per order')+n('ads','Offsite ads fee %')+n('adsCap','Offsite ads cap per order (0 = no cap)')+n('adsQ','Share of orders the offsite ads fee applies to (%)')+n('wage','Your hourly wage target')+n('target','Target margin (%)')+'</div>';}
+function renderSel(){var s=$('p_sel');s.innerHTML=D.products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name||'(unnamed)')+'</option>';}).join('');if(CUR)s.value=CUR;}
+function renderEditor(force){var P=cur(),e=$('editor');if(!P){e.innerHTML='<p class="mut">Add a product to start.</p>';return;}if(force||e.dataset.id!==P.id||!e.contains(document.activeElement)){e.dataset.id=P.id;e.innerHTML=editorHTML(P);}}
+function renderResult(){var P=cur(),el=$('result');$('sampleNote').textContent=D.products.some(function(p){return p.sample;})?'Fictional sample products and example fees are loaded so you can see how it works. Edit the Fee profile and remove the samples with the button above.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ if(!P){el.innerHTML='';$('squeeze').innerHTML='';return;}
+ var c=calc(D.F,P),o=calc(D.F,P,true),t=num(D.F.target)/100,pf=priceForMargin(D.F,P,t);
+ var cls=c.margin===null?'a':(c.net<0?'r':(c.margin>=t?'g':'a')),txt={g:'Meets your '+num(D.F.target)+'% target margin',a:'Below your '+num(D.F.target)+'% target margin',r:'You lose money on this order'}[cls];
+ el.innerHTML='<div class="verdict '+cls+'">Net '+money(c.net)+' per order ('+pct(c.margin)+' margin)<small>'+txt+'. If Offsite Ads applied to this order your net would be '+money(o.net)+' ('+pct(o.margin)+').</small></div>'
+ +'<div class="tw"><table><tr><th>Line</th><th class="num">Amount</th></tr><tr><td>Order total (item + shipping charged)</td><td class="num">'+money(c.orderTotal)+'</td></tr><tr><td>Listing fee (per sale)</td><td class="num">-'+money(c.listing)+'</td></tr><tr><td>Transaction fee</td><td class="num">-'+money(c.trans)+'</td></tr><tr><td>Payment processing</td><td class="num">-'+money(c.proc)+'</td></tr><tr><td>Offsite ads fee (expected)</td><td class="num">-'+money(c.ads)+'</td></tr><tr><td><b>Fees total ('+pct(c.feePct)+' of the order)</b></td><td class="num"><b>-'+money(c.fees)+'</b></td></tr><tr><td>Shipping label</td><td class="num">-'+money(c.label)+'</td></tr><tr><td>Packaging</td><td class="num">-'+money(c.pack)+'</td></tr><tr><td>Materials</td><td class="num">-'+money(c.mat)+'</td></tr><tr><td>Labour</td><td class="num">-'+money(c.labour)+'</td></tr><tr><td>Ad spend per sale</td><td class="num">-'+money(c.cpa)+'</td></tr><tr><td>Refund reserve</td><td class="num">-'+money(c.refund)+'</td></tr><tr><td><b>Net per order</b></td><td class="num"><b>'+money(c.net)+'</b></td></tr></table></div>'
+ +'<p style="margin-top:8px"><b>Price for your '+num(D.F.target)+'% target margin:</b> '+(pf===null?'not possible (fees and costs take more than the target allows)':money(pf)+' item price (you charge '+money(num(P.price))+')')+'</p>';
+ var S=squeeze(D.F,P,[10,20,40,60]);$('squeeze').innerHTML='<tr><th>Item price</th><th class="num">Order total</th><th class="num">Fees</th><th class="num">Fees % of order</th><th class="num">Net</th><th class="num">Margin</th></tr>'+S.map(function(r){return '<tr><td>'+money(r.price)+'</td><td class="num">'+money(r.orderTotal)+'</td><td class="num">'+money(r.fees)+'</td><td class="num">'+pct(r.feePct)+'</td><td class="num"><b>'+money(r.net)+'</b></td><td class="num">'+pct(r.margin)+'</td></tr>';}).join('');}
+function renderList(){var rows=D.products.map(function(p){var c=calc(D.F,p),o=calc(D.F,p,true);return {p:p,c:c,o:o};}).sort(function(a,b){return (b.c.margin===null?-9:b.c.margin)-(a.c.margin===null?-9:a.c.margin);});
+ $('pTbl').innerHTML='<tr><th>Product</th><th class="num">Item price</th><th class="num">Order total</th><th class="num">Fees</th><th class="num">Net</th><th class="num">Margin</th><th class="num">Net with offsite ads</th><th></th></tr>'+(rows.length?rows.map(function(r){return '<tr><td>'+esc(r.p.name)+'</td><td class="num">'+money(num(r.p.price))+'</td><td class="num">'+money(r.c.orderTotal)+'</td><td class="num">'+money(r.c.fees)+'</td><td class="num"><b>'+money(r.c.net)+'</b></td><td class="num" style="color:'+(r.c.net<0?'var(--bad)':'inherit')+'">'+pct(r.c.margin)+'</td><td class="num">'+money(r.o.net)+'</td><td><button class="btn sec" data-open="'+r.p.id+'">Open</button></td></tr>';}).join(''):'<tr><td colspan="8" class="mut">No products yet.</td></tr>');}
+function renderFees(){var e=$('feeForm');if(!e.innerHTML||!e.contains(document.activeElement))e.innerHTML=feeHTML(D.F);}
+function renderAll(){renderSel();renderEditor();renderResult();renderList();renderFees();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.p){var P=cur();P[d.p]=t.type==='number'?(t.value===''?'':num(t.value)):t.value;sv();if(d.p==='name')renderSel();renderResult();return;}
+ if(d.f){D.F[d.f]=d.f==='cur'?t.value:(t.value===''?'':num(t.value));sv();renderResult();renderList();}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='p_sel'){CUR=t.value;renderEditor(true);renderResult();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['prod','list','fees','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.open){CUR=d.open;document.querySelector('#tabs [data-t=prod]').click();renderEditor(true);return;}
+ if(t.id==='addP'){if(D.products.length>=50){alert('Up to 50 products.');return;}var P={id:uid(),name:'New product',price:'',ship:'',label:'',pack:'',mat:'',mins:'',cpa:'',refund:''};D.products.push(P);CUR=P.id;sv();renderSel();renderEditor(true);renderResult();renderList();return;}
+ if(t.id==='delP'){if(CUR&&confirm('Delete this product?')){D.products=D.products.filter(function(x){return x.id!==CUR;});CUR=D.products[0]?D.products[0].id:'';sv();renderAll();renderEditor(true);}return;}
+ if(t.id==='clearSample'){D.products=D.products.filter(function(x){return !x.sample;});CUR=D.products[0]?D.products[0].id:'';sv();renderAll();renderEditor(true);return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?productsCSV(D.F,D.products):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'feestack-products.csv':'feestack-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.F&&x.products){D=x;CUR=D.products[0]?D.products[0].id:'';sv();$('feeForm').innerHTML='';renderAll();renderEditor(true);}else alert('This file is not a FeeStack backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderAll();
+</script></body></html>
