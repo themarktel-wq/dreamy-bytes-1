@@ -78,7 +78,7 @@ Owner feedback on batch 1: the creatives all use **the same concept** (fanned pr
 ## Batch 2 status
 | # | Market | Niche | Brand (web-check first) | Concept | Status | Zip |
 |---|---|---|---|---|---|---|
-| 11 | Local (PK) | Amazon virtual assistant (VA) course with AI, in Urdu — product research, listings, PPC basics, client hunting | pick name | **ui-mockup** — creatives as clean generic app screens: dashboards, browser windows, chat panels, spreadsheet views; covers = device/window frames | todo | |
+| 11 | Local (PK) | Amazon virtual assistant (VA) course with AI, in Urdu — product research, listings, PPC basics, client hunting | Sellerpath | **ui-mockup** — creatives as clean generic app screens: dashboards, browser windows, chat panels, spreadsheet views; covers = device/window frames | done | `setups/dist/Sellerpath-Setup.zip` (6.2 MB) |
 | 12 | International | AI voice agent agency kit — build & sell AI receptionists/phone agents to local businesses (Vapi/Retell-type tools) | pick name | **phone-call** — call screens, waveform, transcripts, iOS-style notifications, missed-call stats; covers = call-UI cards | todo | |
 | 13 | Local (PK) | AI graphic design course (Canva + AI image tools) for freelancers & small brands, Urdu | pick name | **sketchbook** — paper texture, pencil sketches, handwriting font (Caveat), sticky notes, tape, highlighter; covers = sketchbook pages | todo | |
 | 14 | International | AI search visibility (GEO/AEO) kit — get brands cited by ChatGPT/Perplexity/AI Overviews; audits, content templates, tracking | pick name | **infographic** — charts, flow diagrams, step arrows, data callouts, big stats (only sourced numbers); covers = mini-infographics | todo | |
