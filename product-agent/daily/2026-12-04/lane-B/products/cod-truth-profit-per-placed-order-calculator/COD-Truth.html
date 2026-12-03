@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COD Truth: Profit per Placed Order Calculator</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--ok);font-weight:700}.bw{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;margin:4px 0}.bar{height:16px;background:var(--a);border-radius:3px;min-width:2px}.bar.n{background:var(--bad)}
+details{margin-top:8px}code{background:#eef2f0;padding:1px 4px;border-radius:4px}</style></head><body>
+<header><h1>COD Truth: Profit per Placed Order</h1><p>Cash-on-delivery profit the honest way: ad cost per PLACED order, failed deliveries and return freight included.</p></header>
+<main>
+<section class="card"><div class="row"><div><label>Currency symbol</label><select id="cur"><option>Rs</option><option>PKR</option><option>AED</option><option>SAR</option><option>$</option><option>&pound;</option></select></div><span class="note">All sample numbers are EXAMPLES. Replace them with your own.</span></div></section>
+<section class="card"><h2>1. Products</h2><div class="tw"><table id="pt"><thead><tr><th>Product</th><th>Price (AOV)</th><th>Product cost</th><th>Packaging</th><th>Forward ship</th><th>Return ship</th><th>COD fee %</th><th>COD fee flat</th><th>Ad cost per placed order</th><th>RTO %</th><th>Non-delivery %</th><th>Handling per return</th><th>Restock loss %</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row noprint" style="margin-top:8px"><button id="add">Add product</button><button class="sec" id="reset">Reset to sample data</button><button class="sec" id="exp">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"><button class="sec" onclick="window.print()">Print</button></div></section>
+<section class="card"><h2>2. Results per placed order (ranked by profit)</h2><div class="tw"><table id="res"><thead><tr><th>Product</th><th>Delivered share</th><th>Revenue per placed</th><th>Cost per placed</th><th>Profit per placed</th><th>Margin</th><th>Profit per 100 orders</th><th>Break-even RTO</th><th>Your RTO</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:14px">Profit per 100 placed orders</h2><div id="chart"></div>
+<details><summary><b>How it is worked out (help)</b></summary><p>Delivered share <code>d = 1 - RTO - NDR</code>. Failed share <code>f = RTO + NDR</code>. Contribution per delivered parcel <code>m = price - cost - packaging - COD fee</code>, where COD fee = price x fee% + flat fee. Loss per failed parcel <code>L = return shipping + handling + restock loss% x cost</code>.</p><p>Profit per placed order = <code>d x m - forward shipping - f x L - ad cost</code> = <code>(m - forward - ad) - f x (m + L)</code>. Forward shipping and ad cost are paid on every placed order, delivered or not.</p><p>Break-even failed share <code>f* = (m - forward - ad) / (m + L)</code>. Break-even RTO = <code>f* - NDR</code>. If it is below 0 the product loses money even with no returns. RTO benchmarks you may see online (about 18% and up from large couriers, 40% and up from some vendors) are not guarantees: use your own courier data.</p></details></section>
+<section class="card"><h2>3. Scenarios for one product</h2><div class="row"><div><label>Product</label><select id="sp"></select></div><div><label>Prepaid share of orders (%)</label><input type="number" id="ps" value="20"></div><div><label>Prepaid discount (%)</label><input type="number" id="pd" value="5"></div><div><label>Other courier: forward</label><input type="number" id="cf" value="200"></div><div><label>Other courier: return</label><input type="number" id="cr" value="200"></div><div><label>Other courier: RTO %</label><input type="number" id="cx" value="20"></div></div>
+<div class="tw"><table id="sc"><thead><tr><th>Scenario</th><th>Profit per placed order</th><th>Profit per 100 orders</th><th>Change vs base</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Prepaid orders: customer pays online, gets the discount, no COD fee, no RTO or non-delivery.</p></section>
+</main>
+<script>
+const KEY='codtruth.v1';
+const SAMPLE=()=>({cur:'Rs',items:[
+{n:'Wireless earbuds (EXAMPLE)',price:4500,cost:2200,pack:60,fwd:250,ret:250,codp:2,codf:0,cac:600,rto:25,ndr:5,hand:80,rest:5},
+{n:'Kurta set (EXAMPLE)',price:3200,cost:1400,pack:80,fwd:220,ret:220,codp:2,codf:0,cac:450,rto:35,ndr:8,hand:60,rest:10},
+{n:'Phone case (EXAMPLE)',price:1200,cost:350,pack:30,fwd:200,ret:200,codp:2,codf:0,cac:300,rto:20,ndr:5,hand:50,rest:0},
+{n:'Skin serum (EXAMPLE)',price:2500,cost:700,pack:70,fwd:230,ret:230,codp:2,codf:0,cac:1200,rto:28,ndr:6,hand:70,rest:15},
+{n:'Smart watch (EXAMPLE)',price:6500,cost:3800,pack:90,fwd:260,ret:260,codp:1.5,codf:0,cac:900,rto:30,ndr:7,hand:90,rest:5}]});
+let S=load();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.items))return j}catch(e){}return SAMPLE()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};
+function parts(p){const price=num(p.price),cost=num(p.cost),pack=num(p.pack);const cod=price*num(p.codp)/100+num(p.codf);
+ const m=price-cost-pack-cod;const L=num(p.ret)+num(p.hand)+num(p.rest)/100*cost;return {m,L,price,cost,pack,cod}}
+function calc(p,over){p=Object.assign({},p,over||{});const {m,L,price,cost,pack,cod}=parts(p);const rto=num(p.rto)/100,ndr=num(p.ndr)/100;const f=rto+ndr,d=1-f;
+ const rev=price*d;const cost_=(cost+pack)*d+num(p.fwd)+cod*d+f*L+num(p.cac);const profit=rev-cost_;
+ return {d,f,rev,cost:cost_,profit,margin:rev>0?profit/rev:0,per100:profit*100,be:breakEven(p)}}
+function breakEven(p){const {m,L}=parts(p);const ndr=num(p.ndr)/100;const den=m+L;if(den<=0)return null;const fs=(num(p.cac)*-1+m-num(p.fwd))/den;return (fs-ndr)*100}
+function scenario(p,s){ // returns profit per placed order for blended scenarios
+ const base=calc(p).profit;const up=calc(p,{rto:num(p.rto)+10}).profit;const dn=calc(p,{rto:Math.max(0,num(p.rto)-10)}).profit;
+ const ps=num(s.ps)/100,pd=num(s.pd)/100;const prepaidProfit=num(p.price)*(1-pd)-num(p.cost)-num(p.pack)-num(p.fwd)-num(p.cac);
+ const mix=ps*prepaidProfit+(1-ps)*base;const alt=calc(p,{fwd:s.cf,ret:s.cr,rto:s.cx}).profit;
+ return [['Base (as entered)',base],['RTO +10 points',up],['RTO -10 points',dn],['Prepaid mix ('+s.ps+'% at '+s.pd+'% off)',mix],['Other courier',alt]]}
+window.calc=calc;window.breakEven=breakEven;window.scenario=scenario;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=x=>(x<0?'-':'')+S.cur+' '+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2});
+const money0=x=>(x<0?'-':'')+S.cur+' '+Math.abs(Math.round(x)).toLocaleString('en-US');
+const F=['n','price','cost','pack','fwd','ret','codp','codf','cac','rto','ndr','hand','rest'];
+function drawItems(){const tb=document.querySelector('#pt tbody');tb.innerHTML='';S.items.forEach((p,i)=>{const tr=document.createElement('tr');
+ F.forEach(k=>{const td=document.createElement('td');const inp=document.createElement('input');inp.type=k==='n'?'text':'number';inp.step='any';inp.value=p[k];inp.setAttribute('data-i',i);inp.setAttribute('data-k',k);inp.setAttribute('aria-label',k);if(k==='n')inp.style.width='170px';
+  inp.oninput=()=>{p[k]=k==='n'?inp.value:num(inp.value);upd()};td.appendChild(inp);tr.appendChild(td)});
+ const td=document.createElement('td');const b=document.createElement('button');b.className='del';b.textContent='Remove';b.onclick=()=>{S.items.splice(i,1);drawItems();upd()};td.appendChild(b);tr.appendChild(td);tb.appendChild(tr)});
+ const sp=document.getElementById('sp');const cur=sp.value;sp.innerHTML=S.items.map((p,i)=>'<option value="'+i+'">'+esc(p.n)+'</option>').join('');if(cur&&S.items[+cur])sp.value=cur}
+function upd(){save();const rows=S.items.map(p=>({p,c:calc(p)})).sort((a,b)=>b.c.profit-a.c.profit);const tb=document.querySelector('#res tbody');tb.innerHTML='';
+ rows.forEach(({p,c})=>{const be=c.be;const tr=document.createElement('tr');const cls=x=>x<0?'neg':'pos';
+  tr.innerHTML='<td>'+esc(p.n)+'</td><td>'+(c.d*100).toFixed(0)+'%</td><td>'+money(c.rev)+'</td><td>'+money(c.cost)+'</td><td class="'+cls(c.profit)+'">'+money(c.profit)+'</td><td>'+(c.margin*100).toFixed(1)+'%</td><td class="'+cls(c.per100)+'">'+money0(c.per100)+'</td><td>'+(be===null?'n/a':be<0?'Loses money even at 0% RTO':be.toFixed(1)+'%')+'</td><td>'+num(p.rto)+'%'+(be!==null&&num(p.rto)>be?' <span class="tag t-bad">above break-even</span>':'')+'</td>';tb.appendChild(tr)});
+ const mx=Math.max(1,...rows.map(r=>Math.abs(r.c.per100)));const ch=document.getElementById('chart');ch.innerHTML='';
+ rows.forEach(({p,c})=>{const d=document.createElement('div');d.className='bw';d.innerHTML='<span>'+esc(p.n)+'</span><svg width="100%" height="16" role="img" aria-label="bar"><rect x="0" y="0" height="16" rx="3" width="'+Math.max(1,Math.abs(c.per100)/mx*100)+'%" fill="'+(c.per100<0?'#b3261e':'#1f6f5c')+'"/></svg><b class="'+(c.per100<0?'neg':'')+'">'+money0(c.per100)+'</b>';ch.appendChild(d)});
+ drawSc()}
+function drawSc(){const p=S.items[+document.getElementById('sp').value];const tb=document.querySelector('#sc tbody');tb.innerHTML='';if(!p)return;
+ const s={ps:num(document.getElementById('ps').value),pd:num(document.getElementById('pd').value),cf:num(document.getElementById('cf').value),cr:num(document.getElementById('cr').value),cx:num(document.getElementById('cx').value)};
+ const r=scenario(p,s),b=r[0][1];r.forEach(([n,v])=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+esc(n)+'</td><td class="'+(v<0?'neg':'')+'">'+money(v)+'</td><td>'+money0(v*100)+'</td><td>'+(v-b>=0?'+':'')+money(v-b)+'</td>';tb.appendChild(tr)})}
+['sp','ps','pd','cf','cr','cx'].forEach(id=>document.getElementById(id).oninput=drawSc);
+document.getElementById('cur').value=S.cur;document.getElementById('cur').onchange=e=>{S.cur=e.target.value;upd()};
+document.getElementById('add').onclick=()=>{S.items.push({n:'New product',price:2000,cost:800,pack:50,fwd:200,ret:200,codp:2,codf:0,cac:400,rto:25,ndr:5,hand:50,rest:5});drawItems();upd()};
+document.getElementById('reset').onclick=()=>{S=SAMPLE();document.getElementById('cur').value=S.cur;drawItems();upd()};
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='cod-truth-data.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.items))throw 0;S=j;document.getElementById('cur').value=S.cur||'Rs';drawItems();upd()}catch(x){alert('That file is not a COD Truth export.')}};r.readAsText(f)};
+drawItems();upd();
+</script></body></html>

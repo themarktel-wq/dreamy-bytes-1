@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RTO Reason Log and Courier Scorecard</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.bw{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;margin:4px 0}.rules p{margin:4px 0}</style></head><body>
+<header><h1>RTO Reason Log and Courier Scorecard</h1><p>Log every parcel, see WHY cash-on-delivery orders fail, and which courier really delivers.</p></header>
+<main>
+<section class="card"><div class="row"><div><label>From</label><input type="date" id="from"></div><div><label>To</label><input type="date" id="to"></div><div><label>Currency</label><select id="cur"><option>Rs</option><option>PKR</option><option>AED</option><option>SAR</option><option>$</option></select></div><button class="sec" id="clr" style="align-self:flex-end">Clear dates</button><span class="note" style="align-self:flex-end">Sample rows are EXAMPLES (order ids start with EX-).</span></div>
+<div class="kpi" id="kpi" style="margin-top:10px"></div></section>
+<section class="card"><h2>Courier scorecard</h2><div class="tw"><table id="cs"><thead><tr><th>Courier</th><th>Parcels</th><th>Delivered %</th><th>Failed (RTO) %</th><th>Cost of failures</th><th>Refused</th><th>Unreachable</th><th>Wrong address</th><th>Incomplete address</th><th>Other</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:14px">What to do (by the main reason)</h2><div class="rules" id="rules"></div></section>
+<section class="card"><h2>Reasons for failure</h2><div id="reasons"></div><h2 style="margin-top:14px">Weekly failure rate</h2><div id="trend"></div></section>
+<section class="card"><h2>Cities</h2><div class="tw"><table id="ct"><thead><tr><th>City</th><th>Parcels</th><th>Failed</th><th>Failed %</th></tr></thead><tbody></tbody></table></div><h3>Worst 10 cities (failed %, at least 3 parcels)</h3><ol id="worst"></ol></section>
+<section class="card noprint"><h2>Add a parcel</h2><form id="f" class="grid"><div><label>Date</label><input type="date" id="d" required></div><div><label>Order id</label><input id="o" required></div><div><label>Courier</label><input id="c" list="cl" required></div><datalist id="cl"></datalist><div><label>City</label><input id="y" required></div><div><label>Order value</label><input type="number" id="v" value="0"></div><div><label>Outcome</label><select id="u"></select></div><div><label>Attempts</label><input type="number" id="a" value="1" min="1"></div><div><label>Shipping cost</label><input type="number" id="s" value="0"></div><div><label>Return cost</label><input type="number" id="r" value="0"></div><div class="row"><button type="submit">Add parcel</button></div></form>
+<div class="row" style="margin-top:10px"><label class="sec" style="margin:0"></label><button class="sec" onclick="document.getElementById('imp').click()">Import CSV</button><input type="file" id="imp" accept=".csv,text/csv" class="hide"><button class="sec" id="exp">Export CSV</button><button class="sec" id="tpl">Download CSV template</button><button class="sec" id="reset">Reset to sample data</button><button class="sec" id="empty">Clear all rows</button><button class="sec" onclick="window.print()">Print</button><span class="note" id="msg"></span></div>
+<p class="note">CSV columns: date (YYYY-MM-DD), order_id, courier, city, order_value, outcome (delivered, refused, unreachable, wrong address, incomplete address, other), attempts, shipping_cost, return_cost. Cost of failures = shipping + return cost of failed parcels.</p></section>
+</main>
+<script>
+const KEY='rtolog.v1';const OUT=['delivered','refused','unreachable','wrong address','incomplete address','other'];
+const REAS=OUT.slice(1);
+const addDays=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+function sample(){const c=['SwiftEx','QuickPost','CityRider'],ci=['Karachi','Lahore','Islamabad','Faisalabad','Multan','Peshawar'];
+ const pat=[];for(let k=0;k<20;k++)pat.push('delivered');pat[3]='unreachable';pat[8]='refused';pat[13]='wrong address';pat[17]='incomplete address';
+ const rows=[];for(let i=0;i<60;i++){const o=pat[i%20];const fail=o!=='delivered';rows.push({date:addDays('2026-10-05',i),order:'EX-'+String(i+1).padStart(3,'0'),courier:c[i%3],city:ci[i%6],value:1500+(i%7)*250,outcome:o,attempts:fail?2:1,ship:200+(i%3)*20,ret:fail?200:0})}return rows}
+let rows=load(),cur='Rs';
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(j))return j}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}}
+const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=x=>cur+' '+Math.round(x).toLocaleString('en-US');
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'-';
+function filtered(){const f=document.getElementById('from').value,t=document.getElementById('to').value;return rows.filter(r=>(!f||r.date>=f)&&(!t||r.date<=t))}
+function stats(rs){const by={};rs.forEach(r=>{const o=by[r.courier]=by[r.courier]||{n:0,ok:0,fail:0,cost:0,re:{}};o.n++;if(r.outcome==='delivered')o.ok++;else{o.fail++;o.cost+=num(r.ship)+num(r.ret);o.re[r.outcome]=(o.re[r.outcome]||0)+1}});return by}
+window.stats=stats;
+const weekStart=d=>{const t=new Date(d+'T00:00:00Z');const k=(t.getUTCDay()+6)%7;return addDays(d,-k)};
+function render(){save();const rs=filtered();const by=stats(rs);const fails=rs.filter(r=>r.outcome!=='delivered');
+ const cost=fails.reduce((a,r)=>a+num(r.ship)+num(r.ret),0);
+ document.getElementById('kpi').innerHTML='<div>Parcels<b id="k_n">'+rs.length+'</b></div><div>Delivered<b>'+pct(rs.length-fails.length,rs.length)+'</b></div><div>Failed<b id="k_f">'+pct(fails.length,rs.length)+'</b></div><div>Cost of failures<b>'+money(cost)+'</b></div>';
+ const names=Object.keys(by).sort((a,b)=>by[a].fail/by[a].n-by[b].fail/by[b].n);const tb=document.querySelector('#cs tbody');tb.innerHTML='';
+ names.forEach(n=>{const o=by[n];const tr=document.createElement('tr');tr.innerHTML='<td>'+esc(n)+'</td><td>'+o.n+'</td><td>'+pct(o.ok,o.n)+'</td><td><b>'+pct(o.fail,o.n)+'</b></td><td>'+money(o.cost)+'</td>'+REAS.map(x=>'<td>'+(o.re[x]||0)+(o.fail?' <span class="note">('+pct(o.re[x]||0,o.fail)+')</span>':'')+'</td>').join('');tb.appendChild(tr)});
+ const adv={refused:'Customers refuse at the door: confirm every order by phone or WhatsApp before dispatch, and offer a small prepaid discount.',unreachable:'Courier cannot reach the customer: confirm the phone number at order time and ask the courier to call before the attempt.','wrong address':'Wrong address: show the address back to the customer for confirmation and add a landmark field.','incomplete address':'Incomplete address: make house number, area and landmark required at checkout.',other:'Other reasons: read the notes for these parcels and add a new reason if a pattern appears.'};
+ document.getElementById('rules').innerHTML=names.map(n=>{const o=by[n];const top=REAS.map(x=>[x,o.re[x]||0]).sort((a,b)=>b[1]-a[1])[0];return '<p><b>'+esc(n)+'</b> ('+pct(o.fail,o.n)+' failed): '+(top[1]?'main reason is <b>'+top[0]+'</b> ('+top[1]+' of '+o.fail+'). '+adv[top[0]]+(o.fail/o.n>0.3?' Failure rate is high: consider moving volume to a courier with a lower rate.':''):'no failures in this period.')+'</p>'}).join('')||'<p class="note">No data.</p>';
+ const rc={};fails.forEach(r=>rc[r.outcome]=(rc[r.outcome]||0)+1);const mx=Math.max(1,...REAS.map(x=>rc[x]||0));
+ document.getElementById('reasons').innerHTML=REAS.map(x=>'<div class="bw"><span>'+x+'</span><svg width="100%" height="16" role="img" aria-label="'+x+'"><rect height="16" rx="3" width="'+((rc[x]||0)/mx*100)+'%" fill="#1f6f5c"/></svg><b>'+(rc[x]||0)+'</b></div>').join('');
+ const wk={};rs.forEach(r=>{const w=weekStart(r.date);const o=wk[w]=wk[w]||{n:0,f:0};o.n++;if(r.outcome!=='delivered')o.f++});
+ document.getElementById('trend').innerHTML=Object.keys(wk).sort().map(w=>'<div class="bw"><span>week of '+w+'</span><svg width="100%" height="16" role="img" aria-label="week"><rect height="16" rx="3" width="'+(wk[w].f/wk[w].n*100)+'%" fill="#b3261e"/></svg><b>'+pct(wk[w].f,wk[w].n)+'</b></div>').join('');
+ const cm={};rs.forEach(r=>{const o=cm[r.city]=cm[r.city]||{n:0,f:0};o.n++;if(r.outcome!=='delivered')o.f++});const cn=Object.keys(cm).sort((a,b)=>cm[b].f/cm[b].n-cm[a].f/cm[a].n||cm[b].f-cm[a].f);
+ document.querySelector('#ct tbody').innerHTML=cn.map(n=>'<tr><td>'+esc(n)+'</td><td>'+cm[n].n+'</td><td>'+cm[n].f+'</td><td>'+pct(cm[n].f,cm[n].n)+'</td></tr>').join('');
+ document.getElementById('worst').innerHTML=cn.filter(n=>cm[n].n>=3).slice(0,10).map(n=>'<li>'+esc(n)+': '+pct(cm[n].f,cm[n].n)+' ('+cm[n].f+' of '+cm[n].n+')</li>').join('');
+ document.getElementById('cl').innerHTML=[...new Set(rows.map(r=>r.courier))].map(c=>'<option value="'+esc(c)+'">').join('')}
+document.getElementById('u').innerHTML=OUT.map(o=>'<option>'+o+'</option>').join('');
+['from','to'].forEach(id=>document.getElementById(id).oninput=render);document.getElementById('clr').onclick=()=>{document.getElementById('from').value='';document.getElementById('to').value='';render()};
+document.getElementById('cur').onchange=e=>{cur=e.target.value;render()};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const g=i=>document.getElementById(i).value;rows.push({date:g('d'),order:g('o'),courier:g('c').trim(),city:g('y').trim(),value:num(g('v')),outcome:g('u'),attempts:parseInt(g('a'))||1,ship:num(g('s')),ret:num(g('r'))});document.getElementById('f').reset();render()};
+document.getElementById('reset').onclick=()=>{rows=sample();render()};document.getElementById('empty').onclick=()=>{if(confirm('Delete all rows?')){rows=[];render()}};
+const H=['date','order_id','courier','city','order_value','outcome','attempts','shipping_cost','return_cost'];
+const q=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=n;a.click()};
+document.getElementById('exp').onclick=()=>dl('parcels.csv',[H.join(',')].concat(rows.map(r=>[r.date,r.order,r.courier,r.city,r.value,r.outcome,r.attempts,r.ship,r.ret].map(q).join(','))).join('\n'));
+document.getElementById('tpl').onclick=()=>dl('rto-template.csv',H.join(',')+'\n2026-12-01,ORD-1001,MyCourier,Karachi,2500,delivered,1,220,0\n2026-12-01,ORD-1002,MyCourier,Lahore,1800,refused,2,220,220');
+function parseCSV(t){const out=[];let row=[],f='',inq=false;for(let i=0;i<t.length;i++){const ch=t[i];if(inq){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else inq=false}else f+=ch}else if(ch==='"')inq=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x!==''))out.push(row);row=[]}else f+=ch}row.push(f);if(row.some(x=>x!==''))out.push(row);return out}
+window.parseCSV=parseCSV;
+document.getElementById('imp').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const t=parseCSV(r.result);const hd=t[0].map(x=>x.trim().toLowerCase());const ix=H.map(h=>hd.indexOf(h));
+ if(ix.slice(0,6).some(i=>i<0)){document.getElementById('msg').textContent='Import failed: the CSV header must contain '+H.join(', ');return}
+ let bad=0;const nr=[];t.slice(1).forEach(c=>{const g=i=>ix[i]<0?'':(c[ix[i]]||'').trim();const o=g(5).toLowerCase();if(!/^\d{4}-\d{2}-\d{2}$/.test(g(0))||!OUT.includes(o)){bad++;return}nr.push({date:g(0),order:g(1),courier:g(2),city:g(3),value:num(g(4)),outcome:o,attempts:parseInt(g(6))||1,ship:num(g(7)),ret:num(g(8))})});
+ rows=rows.concat(nr);document.getElementById('msg').textContent='Imported '+nr.length+' rows'+(bad?', skipped '+bad+' with a bad date or outcome':'');render()};r.readAsText(fl)};
+render();
+</script></body></html>
