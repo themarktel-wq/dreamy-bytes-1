@@ -51,7 +51,7 @@ Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notio
 | 07 | Local (PK) | Meta Ads mastery course (Urdu) for freelancers & agency starters | Scalepoint (was Scalemint — avoid reusing "mint" after Clipmint) | done | `setups/dist/Scalepoint-Setup.zip` (6.5 MB) |
 | 08 | International | AI automation agency starter kit (offers, proposals, pricing, client onboarding, demo workflows) | Flowsmith (Clientflow taken) | done | `setups/dist/Flowsmith-Setup.zip` (6.6 MB) |
 | 09 | Local (PK) | AI WhatsApp chatbot & automation kit for Pakistani businesses (AI-SaaS style) | Replybase | done | `setups/dist/Replybase-Setup.zip` (6.3 MB) |
-| 10 | International | AI marketing prompt system for marketers & creators (prompt OS + templates) | Promptworks | todo | |
+| 10 | International | AI marketing prompt system for marketers & creators (prompt OS + templates) | Promptdeck (Promptworks taken) | done | `setups/dist/Promptdeck-Setup.zip` (6.8 MB) |
 | — | Buffer | If time: rebrand/replace 01 with a stronger local niche + English name | | todo | |
 
 ## Final delivery session (4 Dec, 11:55 PKT)
