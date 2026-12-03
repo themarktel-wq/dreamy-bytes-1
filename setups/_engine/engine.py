@@ -557,6 +557,14 @@ def main(folder, skip_video=False):
     shutil.copytree(os.path.join(vis, "covers"), d("04-Product-Covers"))
     shutil.copytree(os.path.join(vis, "posts"), d("05-Social-Posts"))
     shutil.copytree(os.path.join(vis, "ads"), d("06-Ad-Creatives"))
+    if b.get("jpeg"):  # gradient-heavy concepts: ship covers/banners/posts/ads as JPEG (PNG gradients are huge, palettes band)
+        from PIL import Image
+        for sub in ("03-Logo-and-Banners/banners", "04-Product-Covers", "05-Social-Posts", "06-Ad-Creatives"):
+            for f in os.listdir(d(sub)):
+                if f.endswith(".png"):
+                    fp = d(sub, f)
+                    Image.open(fp).convert("RGB").save(fp[:-4] + ".jpg", quality=90, optimize=True, progressive=True, subsampling=0)
+                    os.remove(fp)
     print("docs…")
     md_pdf(cfg, start_md(cfg), d("00-START-HERE.pdf"), tmp)
     cap = captions_md(cfg); md_pdf(cfg, cap, d("05-Social-Posts", "Captions-and-Posting-Plan.pdf"), tmp); open(d("05-Social-Posts", "Captions.txt"), "w").write(cap)
