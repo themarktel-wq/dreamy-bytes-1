@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261204-B01",
+  "name": "COD Truth: Profit per Placed Order Calculator",
+  "slug": "cod-truth-profit-per-placed-order-calculator",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261204-B02",
+  "name": "RTO Reason Log and Courier Scorecard",
+  "slug": "rto-reason-log-and-courier-scorecard",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261204-B03",
+  "name": "COD Cash Stuck Planner: Courier Remittance Forecast",
+  "slug": "cod-cash-stuck-planner-courier-remittance-forecast",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261204-B04",
+  "name": "Accessory Margin and Bundle Pricer",
+  "slug": "accessory-margin-and-bundle-pricer",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261204-B05",
+  "name": "Open-to-Buy Season Planner",
+  "slug": "open-to-buy-season-planner",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ }
+]

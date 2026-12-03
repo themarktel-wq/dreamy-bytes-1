@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PODMargin - Plan Break-Even and True Profit</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#0369a1;--acc2:#e0f2fe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.best{background:var(--okbg)}#plTbl input{min-width:80px}#plTbl td:first-child input{min-width:170px}
+</style></head><body>
+<header class="top"><h1>PODMargin</h1><p>Is a paid print-on-demand plan worth it? Compare providers and plans on your real monthly orders, with shipping, marketplace fees, ad cost and remakes counted. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="prod" class="on">Product</button><button data-t="st">Whole store</button><button data-t="set">Plans and fees</button><button data-t="help">How it works</button></div>
+
+<section id="t-prod">
+ <div class="card"><div class="grid"><div><label>Product</label><select id="p_sel"></select></div><div><label>Compare each plan with</label><select id="s_base"></select></div></div><div class="row"><button class="btn sec" id="addP">New product</button><button class="btn del" id="delP">Delete this product</button><button class="btn sec" id="clearSample">Remove sample data</button></div><p class="note" id="sampleNote"></p><div id="editor"></div></div>
+ <div class="card"><h2>Profit per sale and per month, by plan</h2><div class="grid"><div><label>Orders per month for this product (slider and number)</label><input type="number" min="0" step="1" id="n_orders"></div><div><label>&nbsp;</label><input type="range" min="0" max="500" step="1" id="n_range"></div></div><div id="verdict" style="margin:8px 0"></div><div class="tw"><table id="cmp"></table></div><p class="mut" id="cmpNote"></p></div>
+</section>
+
+<section id="t-st" class="hidden"><div class="card"><h2>Whole store, every product on each plan</h2><p class="mut">Uses each product's orders per month and monthly design / other costs.</p><div class="tw"><table id="storeTbl"></table></div></div><div class="card"><div class="row"><button class="btn sec" id="expcsv">Export CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div></section>
+
+<section id="t-set" class="hidden"><div class="card"><h2>Providers and plans</h2><p class="note">The starting rows are labelled examples from public reports and reviews (for example the same Gildan tee quoted at 7.25, 8.11 and 6.04 in one 2026 test; membership fees of 24.99 or 39 per month). Prices and plan rules change and sources conflict: <b>verify the current price on each provider's own page</b> and edit every number. Shipping costs here are illustrative.</p><div class="tw"><table id="plTbl"></table></div><div class="row"><button class="btn" id="addPl">Add a provider / plan</button></div></div>
+ <div class="card"><h2>Marketplace fees and costs</h2><div id="feeForm"></div></div>
+ <div class="card"><h2>Reference notes (editable, not used in any calculation)</h2><textarea id="s_ref"></textarea></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How PODMargin works</h2>
+<p><b>Plans:</b> add each provider or plan you are considering with its monthly fee and shipping cost for a single item. <b>Products:</b> enter the selling price, whether you offer free shipping, the base cost on each plan, the ad cost per sale (CPA), the remake / refund allowance and monthly design or other costs.</p>
+<p><b>Net per sale</b> = order total - base cost - shipping cost - marketplace fees - ad cost per sale - remake allowance x (base + shipping). Order total = price + shipping charged (shipping charged is 0 with free shipping, otherwise the provider's shipping cost). Marketplace fees = transaction % + processing % of the order total + the fixed processing fee + offsite-ads % of the order total for the share of orders it applies to.</p>
+<p><b>Monthly profit</b> = orders per month x net per sale - plan fee - design / other costs. <b>Break-even orders</b> for a plan = how many orders per month it takes for the plan's lower cost per sale to cover its extra monthly fee compared with the baseline plan: (fee - baseline fee) / (net per sale - baseline net per sale), rounded up. If the plan does not earn more per sale it never pays for itself.</p>
+<p><b>Honest notes.</b> The tool does arithmetic on the numbers you enter. Provider prices, plan rules and marketplace fees change: verify them yourself. Reference margin ranges in the notes box come from vendor guides and are context only. Sample data is fictional or illustrative. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function planById(D,id){return (D.plans||[]).filter(function(p){return p.id===id;})[0];}
+function hasBase(prod,planId){var v=(prod.bases||{})[planId];return v!==undefined&&v!==''&&v!==null&&isFinite(parseFloat(v));}
+function sale(F,plan,prod){if(!hasBase(prod,plan.id))return null;var base=num(prod.bases[plan.id]),shipCost=num(plan.ship),shipCharged=prod.freeShip?0:shipCost,T=num(prod.price)+shipCharged,q=num(F.adsQ)/100;
+ var fees=num(F.trans)/100*T+num(F.proc)/100*T+num(F.procFixed)+num(F.ads)/100*T*q,remake=num(prod.remake)/100*(base+shipCost),cpa=num(prod.cpa),net=T-base-shipCost-fees-cpa-remake;
+ return {orderTotal:T,base:base,shipCost:shipCost,shipCharged:shipCharged,fees:fees,cpa:cpa,remake:remake,net:net,margin:T>0?net/T:null};}
+function monthly(F,plan,prod,orders){var s=sale(F,plan,prod);if(!s)return null;return num(orders)*s.net-num(plan.fee)-num(prod.design);}
+function breakEven(F,plan,basePlan,prod){var a=sale(F,basePlan,prod),b=sale(F,plan,prod);if(!a||!b)return {state:'n/a'};if(plan.id===basePlan.id)return {state:'baseline'};var feeDiff=num(plan.fee)-num(basePlan.fee),saving=b.net-a.net;
+ if(feeDiff<=0){if(saving>=0)return {state:'cheaper',orders:0};if(feeDiff===0)return {state:'never'};return {state:'belowN',orders:Math.ceil(-feeDiff/-saving-1e-9),saving:saving};}if(saving<=0)return {state:'never'};return {state:'orders',orders:Math.ceil(feeDiff/saving-1e-9),saving:saving};}
+function compare(D,prod,orders){var base=planById(D,D.S.baseline)||D.plans[0];return D.plans.map(function(pl){var s=sale(D.F,pl,prod);return {plan:pl,sale:s,monthly:s?monthly(D.F,pl,prod,orders):null,be:base?breakEven(D.F,pl,base,prod):{state:'n/a'}};});}
+function bestPlan(rows){var best=null;rows.forEach(function(r){if(r.monthly!==null&&(best===null||r.monthly>best.monthly))best=r;});return best;}
+function storeTotals(D){var design=(D.products||[]).reduce(function(a,p){return a+num(p.design);},0);return (D.plans||[]).map(function(pl){var ok=true,missing=[],orders=0,sum=0;(D.products||[]).forEach(function(p){var s=sale(D.F,pl,p);orders+=num(p.orders);if(!s){ok=false;missing.push(p.name);}else sum+=num(p.orders)*s.net;});return {plan:pl,ok:ok,missing:missing,orders:orders,profit:ok?sum-num(pl.fee)-design:null};});}
+function csvOut(D){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['product','plan','plan_fee_per_month','base_cost','shipping_cost','order_total','marketplace_fees','ad_cost','remake_allowance','net_per_sale','margin_percent','orders_per_month','monthly_profit_this_product','break_even_orders_vs_baseline']];(D.products||[]).forEach(function(p){compare(D,p,p.orders).forEach(function(r){var s=r.sale;rows.push([p.name,r.plan.name,num(r.plan.fee),s?r2(s.base):'',s?r2(s.shipCost):'',s?r2(s.orderTotal):'',s?r2(s.fees):'',s?r2(s.cpa):'',s?r2(s.remake):'',s?r2(s.net):'',s&&s.margin!==null?Math.round(s.margin*1000)/10:'',num(p.orders),r.monthly===null?'':r2(r.monthly),r.be.state==='orders'?r.be.orders:r.be.state]);});});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='podmargin.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var REF='Context only (vendor guides, unverified): print-on-demand guides quote typical net margins of roughly 20-40% after product cost, shipping and fees, and note that many calculators leave out ads, returns and remakes. One 2026 same-garment test quoted the same tee at about $7.25, $8.11 (free plan) and $6.04 (paid plan) from different providers. Plan prices change often: verify them.';
+function sample(){var A='pa',B='pb',Cc='pc';var P=function(n,price,fs,ba,bb,bc,cpa,rem,des,ord){var bs={};bs[A]=ba;bs[B]=bb;bs[Cc]=bc;return {id:uid(),sample:1,name:n,price:price,freeShip:fs,bases:bs,cpa:cpa,remake:rem,design:des,orders:ord};};
+ return {S:{cur:'$',baseline:A,ref:REF},F:{cur:'$',trans:6.5,proc:3,procFixed:0.25,ads:15,adsQ:0},plans:[{id:A,sample:1,name:'Provider A, free plan (example)',fee:0,ship:4.5},{id:B,sample:1,name:'Provider A, paid plan (example)',fee:39,ship:4.5},{id:Cc,sample:1,name:'Provider B, no membership (example)',fee:0,ship:4.75}],
+  products:[P('Unisex tee (SAMPLE)',24.99,false,8.11,6.04,7.25,2,3,15,60),P('Ceramic mug (SAMPLE)',16.99,false,5.8,5.1,5.4,1.5,3,10,25),P('Poster 18x24 (SAMPLE)',19.99,true,6.4,5.6,6.9,1.5,2,10,15)]};}
+var D=ld()||sample();if(!D.S)D.S={baseline:'',ref:REF};if(!D.F)D.F=sample().F;if(!D.plans)D.plans=[];if(!D.products)D.products=[];if(!D.S.baseline&&D.plans[0])D.S.baseline=D.plans[0].id;var CUR=D.products[0]?D.products[0].id:'';
+function cur(){return D.products.filter(function(p){return p.id===CUR;})[0];}
+function money(v){return v===null||v===undefined?'-':(v<0?'-':'')+(D.F.cur||'')+Math.abs(r2(v)).toFixed(2);}
+function pct(v){return v===null||v===undefined?'-':(Math.round(v*1000)/10).toFixed(1)+'%';}
+function editorHTML(P){var a='data-p="';var n=function(k,l,step){return '<div><label>'+l+'</label><input type="number" min="0" step="'+(step||'any')+'" '+a+k+'" value="'+esc(P[k])+'"></div>';};
+ return '<div class="grid" style="margin-top:8px"><div><label>Product name</label><input '+a+'name" value="'+esc(P.name)+'"></div>'+n('price','Selling price')+'<div><label>Shipping</label><select '+a+'freeShip"><option value="0"'+(P.freeShip?'':' selected')+'>Buyer pays shipping</option><option value="1"'+(P.freeShip?' selected':'')+'>Free shipping (you absorb it)</option></select></div>'+n('cpa','Ad cost per sale (CPA)')+n('remake','Remake / refund allowance (%)')+n('design','Design and other costs per month')+n('orders','Orders per month (this product)','1')+'</div><h3>Base cost per item on each plan</h3><div class="grid">'+D.plans.map(function(pl){return '<div><label>'+esc(pl.name)+'</label><input type="number" min="0" step="any" data-b="'+pl.id+'" value="'+esc((P.bases||{})[pl.id])+'"></div>';}).join('')+'</div>';}
+function feeHTML(F){var a='data-f="';var n=function(k,l){return '<div><label>'+l+'</label><input type="number" min="0" step="any" '+a+k+'" value="'+esc(F[k])+'"></div>';};return '<div class="grid"><div><label>Currency symbol</label><input '+a+'cur" value="'+esc(F.cur)+'"></div>'+n('trans','Marketplace transaction fee %')+n('proc','Payment processing %')+n('procFixed','Payment processing fixed fee per order')+n('ads','Offsite ads fee %')+n('adsQ','Share of orders the offsite ads fee applies to (%)')+'</div>';}
+function renderSel(){var s=$('p_sel');s.innerHTML=D.products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name||'(unnamed)')+'</option>';}).join('');if(CUR)s.value=CUR;var b=$('s_base');b.innerHTML=D.plans.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>';}).join('');if(D.S.baseline)b.value=D.S.baseline;}
+function renderEditor(force){var P=cur(),e=$('editor');if(!P){e.innerHTML='<p class="mut">Add a product to start.</p>';return;}if(force||e.dataset.id!==P.id||!e.contains(document.activeElement)){e.dataset.id=P.id;e.innerHTML=editorHTML(P);}}
+function renderCmp(){var P=cur();$('sampleNote').textContent=(D.products.some(function(p){return p.sample;})||D.plans.some(function(p){return p.sample;}))?'Fictional sample products and example plan numbers are loaded so you can see how it works. Edit the Plans and fees tab, then remove the samples with the button above.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ if(!P){$('cmp').innerHTML='';$('verdict').innerHTML='';return;}if(document.activeElement!==$('n_orders'))$('n_orders').value=P.orders===undefined?'':P.orders;$('n_range').value=Math.min(500,num(P.orders));
+ var rows=compare(D,P,P.orders),best=bestPlan(rows);
+ $('verdict').innerHTML=best?'<b>Best plan at '+num(P.orders)+' orders a month: '+esc(best.plan.name)+'</b> with a monthly profit of '+money(best.monthly)+' on this product.':'<span class="mut">Enter base costs for the plans to compare them.</span>';
+ $('cmp').innerHTML='<tr><th>Plan</th><th class="num">Fee / month</th><th class="num">Base</th><th class="num">Shipping</th><th class="num">Marketplace fees</th><th class="num">Net per sale</th><th class="num">Margin</th><th class="num">Profit / month</th><th>Orders to pay for itself</th></tr>'+rows.map(function(r){var s=r.sale,b=r.be,txt=b.state==='orders'?b.orders+' orders a month':(b.state==='baseline'?'baseline':(b.state==='never'?'never: no better per sale':(b.state==='cheaper'?'cheaper and better':(b.state==='belowN'?'wins below '+b.orders+' orders a month':'-'))));return '<tr class="'+(best&&best.plan.id===r.plan.id?'best':'')+'"><td>'+esc(r.plan.name)+'</td><td class="num">'+money(num(r.plan.fee))+'</td><td class="num">'+(s?money(s.base):'-')+'</td><td class="num">'+(s?money(s.shipCost):'-')+'</td><td class="num">'+(s?money(s.fees):'-')+'</td><td class="num"><b>'+(s?money(s.net):'-')+'</b></td><td class="num">'+(s?pct(s.margin):'-')+'</td><td class="num"><b>'+money(r.monthly)+'</b></td><td>'+txt+'</td></tr>';}).join('');
+ $('cmpNote').textContent='Net per sale includes marketplace fees, ad cost per sale and the remake allowance. Profit per month = orders x net per sale - plan fee - design / other costs.';}
+function renderStore(){var T=storeTotals(D),best=null;T.forEach(function(x){if(x.profit!==null&&(best===null||x.profit>best.profit))best=x;});
+ $('storeTbl').innerHTML='<tr><th>Plan</th><th class="num">Fee / month</th><th class="num">Orders / month</th><th class="num">Store profit / month</th><th>Note</th></tr>'+(T.length?T.map(function(x){return '<tr class="'+(best&&best.plan.id===x.plan.id?'best':'')+'"><td>'+esc(x.plan.name)+'</td><td class="num">'+money(num(x.plan.fee))+'</td><td class="num">'+x.orders+'</td><td class="num"><b>'+money(x.profit)+'</b></td><td>'+(x.ok?(best&&best.plan.id===x.plan.id?'highest':''):'missing base cost for '+esc(x.missing.join(', ')))+'</td></tr>';}).join(''):'<tr><td colspan="5" class="mut">Add plans first.</td></tr>');}
+function renderPlans(){var t=$('plTbl');if(t.contains(document.activeElement)&&t.dataset.n==String(D.plans.length))return;t.dataset.n=D.plans.length;t.innerHTML='<tr><th>Provider / plan</th><th>Fee per month</th><th>Shipping cost, one item</th><th></th></tr>'+(D.plans.length?D.plans.map(function(p){return '<tr><td><input data-pl="'+p.id+'" data-k="name" value="'+esc(p.name)+'"></td><td><input type="number" min="0" step="any" data-pl="'+p.id+'" data-k="fee" value="'+esc(p.fee)+'"></td><td><input type="number" min="0" step="any" data-pl="'+p.id+'" data-k="ship" value="'+esc(p.ship)+'"></td><td><button class="btn del" data-dpl="'+p.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="4" class="mut">No plans yet.</td></tr>');}
+function renderFees(){var e=$('feeForm');if(!e.innerHTML||!e.contains(document.activeElement))e.innerHTML=feeHTML(D.F);if(document.activeElement!==$('s_ref'))$('s_ref').value=D.S.ref||'';}
+function renderAll(){renderSel();renderEditor();renderCmp();renderStore();renderPlans();renderFees();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.p){var P=cur();P[d.p]=d.p==='freeShip'?(t.value==='1'):(t.type==='number'?(t.value===''?'':num(t.value)):t.value);sv();if(d.p==='name')renderSel();renderCmp();renderStore();return;}
+ if(d.b){var P2=cur();P2.bases=P2.bases||{};P2.bases[d.b]=t.value===''?'':num(t.value);sv();renderCmp();renderStore();return;}
+ if(d.pl){var pl=planById(D,d.pl);pl[d.k]=d.k==='name'?t.value:(t.value===''?'':num(t.value));sv();if(d.k==='name'){renderSel();$('editor').dataset.id='';renderEditor();}renderCmp();renderStore();return;}
+ if(d.f){D.F[d.f]=d.f==='cur'?t.value:(t.value===''?'':num(t.value));sv();renderCmp();renderStore();return;}
+ if(t.id==='n_orders'||t.id==='n_range'){var P3=cur();if(!P3)return;P3.orders=t.value===''?'':num(t.value);if(t.id==='n_range')$('n_orders').value=t.value;sv();renderCmp();renderStore();var oe=$('editor').querySelector('[data-p=orders]');if(oe&&document.activeElement!==oe)oe.value=P3.orders;return;}
+ if(t.id==='s_ref'){D.S.ref=t.value;sv();}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='p_sel'){CUR=t.value;renderEditor(true);renderCmp();return;}if(t.id==='s_base'){D.S.baseline=t.value;sv();renderCmp();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['prod','st','set','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.dpl){if(confirm('Delete this plan? Base costs entered for it are removed too.')){D.plans=D.plans.filter(function(p){return p.id!==d.dpl;});D.products.forEach(function(p){if(p.bases)delete p.bases[d.dpl];});if(D.S.baseline===d.dpl)D.S.baseline=D.plans[0]?D.plans[0].id:'';sv();$('plTbl').dataset.n='';renderAll();renderEditor(true);}return;}
+ if(t.id==='addPl'){D.plans.push({id:uid(),name:'New provider / plan',fee:0,ship:''});if(!D.S.baseline)D.S.baseline=D.plans[0].id;sv();$('plTbl').dataset.n='';renderAll();renderEditor(true);return;}
+ if(t.id==='addP'){var P={id:uid(),name:'New product',price:'',freeShip:false,bases:{},cpa:'',remake:'',design:'',orders:''};D.products.push(P);CUR=P.id;sv();renderAll();renderEditor(true);return;}
+ if(t.id==='delP'){if(CUR&&confirm('Delete this product?')){D.products=D.products.filter(function(x){return x.id!==CUR;});CUR=D.products[0]?D.products[0].id:'';sv();renderAll();renderEditor(true);}return;}
+ if(t.id==='clearSample'){D.products=D.products.filter(function(x){return !x.sample;});D.plans=D.plans.filter(function(x){return !x.sample;});D.S.baseline=D.plans[0]?D.plans[0].id:'';CUR=D.products[0]?D.products[0].id:'';sv();$('plTbl').dataset.n='';renderAll();renderEditor(true);return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?csvOut(D):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'podmargin-plans.csv':'podmargin-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.plans&&x.products&&x.F){D=x;if(!D.S)D.S={baseline:'',ref:REF};CUR=D.products[0]?D.products[0].id:'';sv();$('feeForm').innerHTML='';$('plTbl').dataset.n='';renderAll();renderEditor(true);}else alert('This file is not a PODMargin backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderAll();
+</script></body></html>
