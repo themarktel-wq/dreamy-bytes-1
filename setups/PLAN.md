@@ -46,7 +46,7 @@ Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notio
 | 02 | International | AI UGC video ads course + kit (make UGC-style ads with AI actors/video tools; for brands, freelancers, agencies) | Castframe | done | `setups/dist/Castframe-Setup.zip` (6.3 MB) |
 | 03 | Local (PK) | AI content creator course (Urdu/English): AI reels, AI voice-over, faceless pages, CapCut + AI | Clipmint (Reelhouse taken) | done | `setups/dist/Clipmint-Setup.zip` (6.1 MB) |
 | 04 | International | AI assistants pack for small businesses (Custom GPT / Claude Project configs, system prompts, knowledge files — AI-SaaS style) | Officemind (Agentdesk taken) | done | `setups/dist/Officemind-Setup.zip` (5.8 MB) |
-| 05 | Local (PK) | E-commerce store launch course: Shopify + Daraz + Meta ads + COD ops | Storeline | todo | |
+| 05 | Local (PK) | E-commerce store launch course: Shopify + Daraz + Meta ads + COD ops | Storeline | done | `setups/dist/Storeline-Setup.zip` (6.6 MB) |
 | 06 | International | Faceless YouTube with AI course kit (niche research, scripts, voice, editing, SEO, monetisation) | Tubeforge | todo | |
 | 07 | Local (PK) | Meta Ads mastery course (Urdu) for freelancers & agency starters | Scalepoint (was Scalemint — avoid reusing "mint" after Clipmint) | todo | |
 | 08 | International | AI automation agency starter kit (offers, proposals, pricing, client onboarding, demo workflows) | Clientflow | todo | |
