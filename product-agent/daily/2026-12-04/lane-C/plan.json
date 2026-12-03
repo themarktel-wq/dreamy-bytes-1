@@ -1,0 +1,328 @@
+[
+ {
+  "id": "d20261204-C01",
+  "niche": "thrift and resale sellers",
+  "type": "excel-google-sheets-template",
+  "name": "ThriftBasis: Per-Item Cost Basis, Platform Fees and Sell-Through Tracker",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "One-off thrift finds tracked item by item with the fee profile of the platform that actually sold it, so margin is real, plus 90-day sell-through and days-to-sell.",
+  "persona": "Part-time or full-time reseller on Poshmark/eBay/Mercari/Depop.",
+  "pain_points": [
+   "One flat fee guess misstates margin (Closo source)",
+   "Spreadsheets fail from inconsistent updating",
+   "Reorder-point software does not fit one-off finds"
+  ],
+  "pitch_points": [
+   "True margin per item",
+   "Sell-through and aging view",
+   "Fee table you can edit"
+  ],
+  "spec": "Sheets: Fees (platform, % fee, fixed fee, payment % + fixed, all editable, labelled 'check current fees'), Items (id, date bought, store, cost, category, listed date, platform, list price, sold date, sale price, shipping paid, status), Dashboard (profit per item via lookup of fee row, margin %, days to sell, 90-day sell-through % by category, aged stock >N days flag). Data validation, conditional formats, 25 sample rows. Instructions sheet. LibreOffice recalc test.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C02",
+  "niche": "thrift and resale sellers",
+  "type": "single-file-html-app-or-builder",
+  "name": "SourceRun: Thrift Sourcing Trip and Mileage Logger",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Log each store visit (spend, items bought, miles) and see cost and miles per sellable item and which stores earn their drive.",
+  "persona": "Reseller doing weekly sourcing trips across several stores.",
+  "pain_points": [
+   "Sourcing trips of 150-200 miles a month go unrecorded (Closo example)",
+   "No store scorecard"
+  ],
+  "pitch_points": [
+   "Store ranking by profit per trip",
+   "Mileage log with editable rate",
+   "Offline, phone friendly"
+  ],
+  "spec": "Single HTML file, vanilla JS, localStorage plus JSON/CSV export. Stores list; Trip form (date, stores visited, miles, spend, items bought, items sellable, later: revenue from those items via manual entry). Settings: mileage rate (editable, default blank-with-hint to check current IRS rate). Views: trips table, per-store score (spend, items, cost per item, revenue per item), monthly totals. Playwright tests: add trips, calculations, export/import.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C03",
+  "niche": "thrift and resale sellers",
+  "type": "single-file-html-app-or-builder",
+  "name": "OfferMath: Resale Break-Even and Lowest-Offer Calculator",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Enter cost, shipping and platform; get break-even price, floor offer to accept, and target price for desired profit, with side-by-side platforms.",
+  "persona": "Reseller answering offers and deciding list prices.",
+  "pain_points": [
+   "Fees differ by platform",
+   "Accepting offers below real break-even"
+  ],
+  "pitch_points": [
+   "Instant floor price",
+   "Compares platforms",
+   "Works offline"
+  ],
+  "spec": "Single HTML file. Editable platform fee table (defaults illustrative, user must check). Inputs: item cost, shipping, packaging, desired profit % or $, offer. Outputs per platform: break-even, min accept price, list price for target, profit at offer; verdict accept/counter/decline. localStorage for fee table. Tests: formula cases incl. fixed fees.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C04",
+  "niche": "thrift and resale sellers",
+  "type": "n8n-workflows",
+  "name": "StaleStock Alert: Aging Listing Markdown n8n Flow",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Weekly flow reads a listings sheet, flags items listed longer than N days and drafts a suggested markdown and relist message.",
+  "persona": "Reseller with 100+ active listings.",
+  "pain_points": [
+   "Items sit 45-60 days (seasonal) and nobody notices (Closo)",
+   "Manual review of listings"
+  ],
+  "pitch_points": [
+   "Cash freed from dead stock",
+   "No subscription fee"
+  ],
+  "spec": "n8n JSON: Schedule (weekly) -> Google Sheets read (item, platform, list price, list date, cost, status) -> Function: age days, tiered markdown % (editable tiers) , floor at cost+min profit -> IF aged -> Email/Telegram digest node (disabled placeholder for chat) -> sheet update 'last flagged'. Include sample csv, README, sim test via tools/n8n/sim.js (simulator only).",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C05",
+  "niche": "thrift and resale sellers",
+  "type": "excel-google-sheets-template",
+  "name": "Reseller Year-End Records Pack: Platform Payout Reconciler",
+  "price_usd": 22,
+  "price_pkr": 6160,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Reconcile each platform's reported payouts or 1099-K gross against the seller's own item sales, fees and cost of goods. Admin tracker only, no tax advice.",
+  "persona": "Reseller preparing records for an accountant.",
+  "pain_points": [
+   "1099-K may be issued below thresholds; income taxable regardless (sources)",
+   "Gross vs net confusion"
+  ],
+  "pitch_points": [
+   "Match platform totals to own records",
+   "Hand a clean summary to an accountant"
+  ],
+  "spec": "Sheets: Platform totals (monthly gross, fees, shipping, payouts, reported 1099-K gross input), Sales import area (paste item sales), Reconcile (differences by platform, flags >1% variance), COGS summary, Mileage summary, Year summary printable. Prominent 'not tax advice' line. Sample data.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C06",
+  "niche": "subscription box makers",
+  "type": "single-file-html-app-or-builder",
+  "name": "BoxMargin: Subscription Box Unit Economics and Payback Calculator",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Per-box cost stack (items, packaging, fulfillment, shipping tier, payment fees) to margin, then churn-based LTV and CAC payback months.",
+  "persona": "New or small subscription box maker.",
+  "pain_points": [
+   "Shipping is the largest margin threat (12-25% of revenue claimed)",
+   "Underpricing is a common mistake (Cratejoy)"
+  ],
+  "pitch_points": [
+   "See margin before launch",
+   "CAC payback and churn scenarios"
+  ],
+  "spec": "Single HTML file. Inputs: price, items cost list (add rows), packaging, labor, shipping cost, payment % + fixed, CAC, monthly churn. Outputs: contribution per box, margin %, shipping % of price flag vs 15% guide, LTV = contribution/churn, payback months, chart of cumulative profit per subscriber (canvas). Scenario compare (A/B). localStorage, CSV export. Tests of formulas.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C07",
+  "niche": "subscription box makers",
+  "type": "excel-google-sheets-template",
+  "name": "Box Curation and Order Planner",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Plan each month's box: items, supplier minimums, forecast subscribers with buffer, total order cost and per-box cost.",
+  "persona": "Box makers buying wholesale in batches.",
+  "pain_points": [
+   "Over/under ordering",
+   "Per-box cost drifts"
+  ],
+  "pitch_points": [
+   "Order quantities from forecast",
+   "Per-box cost per month"
+  ],
+  "spec": "Sheets: Months (theme, subscriber forecast, buffer %), Items (month, supplier, unit cost, MOQ, pack size), Order (qty = roundup to MOQ/pack, cost, leftover), Summary (cost per box, leftover value). 6 months sample data.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C08",
+  "niche": "subscription box makers",
+  "type": "n8n-workflows",
+  "name": "Failed Payment Nudge: Recovery Email Sequence n8n Flow",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Receives failed-payment events (webhook or sheet) and sends a 3-step reminder sequence with update-payment link, stopping when paid.",
+  "persona": "Box maker using any payment provider without built-in dunning.",
+  "pain_points": [
+   "10-20% of payments fail first attempt; involuntary churn 20-40% (vendor claims, ProfitWell cited)"
+  ],
+  "pitch_points": [
+   "Recover revenue",
+   "Editable copy",
+   "No per-seller fee"
+  ],
+  "spec": "n8n JSON: Webhook (and Sheet-poll alternative) -> store event -> Wait nodes (day 1, 3, 7 editable) -> check paid flag -> email nodes with templated copy -> final 'pause subscription' notice. Sample payload JSON, README, simulator test only; states provider not connected/tested live.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C09",
+  "niche": "subscription box makers",
+  "type": "docx-pdf-doc-template",
+  "name": "Subscriber Message Pack: Welcome, Skip, Save-Offer and Late-Box Templates",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Ready docx and txt templates for the subscriber lifecycle in a friendly brand voice with placeholders.",
+  "persona": "Small box maker writing the same emails repeatedly.",
+  "pain_points": [
+   "Retention depends on communication",
+   "No time to write copy"
+  ],
+  "pitch_points": [
+   "20+ message templates",
+   "Placeholders",
+   "Tone variants"
+  ],
+  "spec": "python-docx: welcome, shipping notice, delayed box apology, skip/pause, cancel save with 2 offer variants, payment failed, win-back, review request; each in friendly and professional tone. Plus .txt copy for pasting. No claims of results.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261204-C10",
+  "niche": "handmade soap and candle makers",
+  "type": "single-file-html-app-or-builder",
+  "name": "WaxMath: Candle and Soap Batch Calculator with Cost per Unit",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Batch maker: wax weight, fragrance load with a toggle for percent-of-wax vs percent-of-total basis, cost per unit and suggested price.",
+  "persona": "Home or studio candle and soap maker scaling batches.",
+  "pain_points": [
+   "Tools disagree on fragrance load basis (Craftybase vs others)",
+   "Costs not tied to fragrance load"
+  ],
+  "pitch_points": [
+   "Right oil weight for the batch",
+   "Cost per candle",
+   "Prints batch sheet"
+  ],
+  "spec": "Single HTML file. Inputs: number of units, fill weight g, wax cost/kg, fragrance load % + basis toggle, fragrance cost/kg, wick, container, label, labor minutes at rate. Outputs: wax g, fragrance g, batch cost, per unit, price at target margin. Soap mode: oils weight, fragrance % of oils. Print batch sheet. Saved recipes localStorage. Tests incl. basis conversion.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C11",
+  "niche": "handmade soap and candle makers",
+  "type": "excel-google-sheets-template",
+  "name": "Batch Log, Lot Code and Cure Calendar",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Log each batch with lot code, make date and cure-ready date, and see stock ready to sell.",
+  "persona": "Soap and candle makers selling at markets and online.",
+  "pain_points": [
+   "Cure times tracked on paper",
+   "No traceability of what went to whom"
+  ],
+  "pitch_points": [
+   "Know what is ready",
+   "Lot code to sales link"
+  ],
+  "spec": "Sheets: Recipes (product, cure days), Batches (lot auto from date+seq, product, units, make date, cure-ready formula, status), Sales (date, lot, qty, channel), Stock (on hand per lot, ready flag), Dashboard. Sample data.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C12",
+  "niche": "handmade soap and candle makers",
+  "type": "excel-google-sheets-template",
+  "name": "Maker Price Ladder: Retail, Wholesale and Market Pricing",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Derives retail, wholesale and market-day prices from true unit cost and checks margin at each rung.",
+  "persona": "Makers entering wholesale.",
+  "pain_points": [
+   "Wholesale discount kills margin"
+  ],
+  "pitch_points": [
+   "See margin per channel",
+   "Price ladder printable"
+  ],
+  "spec": "Sheets: Products (unit cost from inputs), Channels (fees, discount), Ladder (price per channel, margin %, flags below floor), Sheet printable price list. Sample 8 products.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-C13",
+  "niche": "handmade soap and candle makers",
+  "type": "single-file-html-app-or-builder",
+  "name": "LabelSheet: Candle and Soap Label Builder",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Generate print-ready label sheets with product name, net weight in oz and g, maker details and editable warning text blocks.",
+  "persona": "Makers printing labels at home.",
+  "pain_points": [
+   "FPLA needs identity and net weight statements (vendor guides)",
+   "Label layouts tedious"
+  ],
+  "pitch_points": [
+   "Correct oz/g conversion",
+   "Print sheets"
+  ],
+  "spec": "Single HTML file. Inputs: product, net weight (value+unit, auto oz/g), business name/address, ingredients text, warning text blocks (user supplied; tool states it is not legal advice and to verify FPLA/FDA/CPSC/ASTM). Layout presets for common label sizes in mm, print CSS, preview. localStorage. Tests: conversion, print layout screenshot.",
+  "score_40": 27,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261204-C14",
+  "niche": "handmade soap and candle makers",
+  "type": "docx-pdf-doc-template",
+  "name": "Wholesale Line Sheet and Catalog Template",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Fill-in line sheet and order form templates for approaching boutiques.",
+  "persona": "Makers approaching shops.",
+  "pain_points": [
+   "No professional wholesale paperwork"
+  ],
+  "pitch_points": [
+   "Editable docx",
+   "Order form"
+  ],
+  "spec": "python-docx: line sheet (2 layouts), wholesale terms template, order form, sample email. Placeholders, sample products with fictional brand.",
+  "score_40": 24,
+  "confidence": "low"
+ }
+]
