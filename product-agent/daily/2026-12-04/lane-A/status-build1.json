@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261204-A01",
+  "name": "FeeStack: Per-Order Marketplace Fee and True Profit Pricer",
+  "slug": "feestack-marketplace-fee-true-profit-pricer",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261204-A02",
+  "name": "Material Price Shock Sheet: Which Products Fall Below Margin?",
+  "slug": "material-price-shock-sheet",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261204-A05",
+  "name": "Channel Margin Compare: Marketplace vs Own Shop vs Fair vs Wholesale",
+  "slug": "channel-margin-compare-sheet",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261204-A06",
+  "name": "PODMargin: Plan Break-Even and True Profit per Design",
+  "slug": "podmargin-plan-break-even-true-profit",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261204-A11",
+  "name": "DropMath: Break-Even ROAS, Returns and Contribution Calculator",
+  "slug": "dropmath-break-even-roas-returns-contribution",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ }
+]
