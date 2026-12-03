@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sponsorship Rate and Deal Quoter</title>
+<style>
+:root{--a:#dc2626;--bg:#fff8f8;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}input[type=checkbox]{width:auto}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin:4px 0}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.q{display:flex;gap:8px;flex-wrap:wrap}.q div{flex:1 1 100px;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;background:#fff}.q b{display:block;font-size:22px}.q .t{border-color:var(--a);background:#fef2f2}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.kit{border:2px solid var(--a);border-radius:12px;padding:16px;background:#fff}.kit h3{margin:0 0 6px;color:var(--a);font-size:22px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Sponsorship Rate and Deal Quoter</h1><small>Your number in a minute, with the math shown. Ranges vary by source: set your own.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='sponsorQuoter.v1';
+function defS(){return {ch:{name:'My Channel',subs:12000,v30:10000,v90:12000,notes:'',contact:''},
+  basis:'lower',w30:60,step:5,cpm:{low:10,mid:20,high:35},
+  formats:[{name:'Integration (60-90 sec)',mult:1},{name:'Dedicated video',mult:2},{name:'Short mention (under 30 sec)',mult:0.5},{name:'YouTube Short',mult:0.35}],
+  addon:{usageMonth:5,exclPer30:5,rush:25,revision:5,shortsCut:15},
+  form:{brand:'',fmt:0,usage:0,excl:0,rush:false,rev:0,shorts:false},saved:[],lastId:0};}
+var S=defS(),tab='quote';
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:(v%1?2:0),maximumFractionDigits:2})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+function basisViews(v30,v90,basis,w30){v30=+v30||0;v90=+v90||0;
+  if(basis==='30')return v30;if(basis==='90')return v90;
+  if(v30>0&&v90>0){if(basis==='weighted'){var w=Math.min(100,Math.max(0,+w30))/100;return v30*w+v90*(1-w)}return Math.min(v30,v90)}
+  return v30>0?v30:v90}
+function addonPct(f,A){return (+f.usage||0)*A.usageMonth+(+f.excl||0)/30*A.exclPer30+(f.rush?A.rush:0)+(+f.rev||0)*A.revision+(f.shorts?A.shortsCut:0)}
+function roundTo(x,step){return step>0?Math.round(x/step-1e-9)*step:r2(x)}
+function quote(views,cpm,mult,addPct,step){if(!(views>0)||!(cpm>=0))return null;var raw=views/1000*cpm*mult*(1+addPct/100);return {raw:raw,price:roundTo(raw,step),effCpm:views>0?raw/(views/1000):0}}
+function quotes(){var v=basisViews(S.ch.v30,S.ch.v90,S.basis,S.w30),f=S.formats[+S.form.fmt]||S.formats[0],ap=addonPct(S.form,S.addon);
+  if(!(v>0))return {views:v,error:'Enter your average views (last 30 or 90 days) to get a quote.'};
+  return {views:v,format:f,addPct:ap,low:quote(v,S.cpm.low,f.mult,ap,S.step),mid:quote(v,S.cpm.mid,f.mult,ap,S.step),high:quote(v,S.cpm.high,f.mult,ap,S.step)}}
+function rateCard(){var v=basisViews(S.ch.v30,S.ch.v90,S.basis,S.w30);if(!(v>0))return null;return S.formats.map(function(f){return {name:f.name,low:quote(v,S.cpm.low,f.mult,0,S.step).price,mid:quote(v,S.cpm.mid,f.mult,0,S.step).price,high:quote(v,S.cpm.high,f.mult,0,S.step).price}})}
+function saveQuote(){var q=quotes();if(q.error)return null;var s={id:nid(),date:new Date().toISOString().slice(0,10),brand:S.form.brand||'(no name)',format:q.format.name,views:Math.round(q.views),addPct:r2(q.addPct),floor:q.low.price,target:q.mid.price,stretch:q.high.price,effCpm:r2(q.mid.effCpm)};S.saved.push(s);return s}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function savedCsv(){return [['date','brand','format','views_basis','addon_pct','floor','target','stretch','effective_cpm_target']].concat(S.saved.map(function(s){return [s.date,s.brand,s.format,s.views,s.addPct,s.floor,s.target,s.stretch,s.effCpm]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function sample(){S=defS();S.ch.notes='Audience: mostly 25-40, US/UK. Topics: home workshop builds.';S.ch.contact='hello@example.com';S.form.brand='Example Tool Co';S.form.usage=3;S.form.excl=30;S.formats[0].mult=1;saveQuote()}
+/* ---------- ui ---------- */
+var TABS=[['quote','Quote'],['card','Rate card'],['saved','Saved'],['set','Settings'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function vQuote(){var C=S.ch,F=S.form;
+  var h='<div class="card"><h2>Your channel</h2><div class="row"><div><label>Average views per video, last 30 days</label><input data-ch="v30" type="number" min="0" value="'+C.v30+'"></div><div><label>Average views, last 90 days</label><input data-ch="v90" type="number" min="0" value="'+C.v90+'"></div><div><label>Use as basis</label><select data-top="basis">'+[['lower','The lower of the two (safe)'],['30','Last 30 days'],['90','Last 90 days'],['weighted','Weighted ('+S.w30+'% 30-day)']].map(function(o){return '<option value="'+o[0]+'"'+(S.basis===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div></div></div>';
+  h+='<div class="card"><h2>The deal</h2><div class="row"><div><label>Brand (optional)</label><input data-form="brand" value="'+esc(F.brand)+'"></div><div><label>Format</label><select data-form="fmt">'+S.formats.map(function(f,i){return '<option value="'+i+'"'+(+F.fmt===i?' selected':'')+'>'+esc(f.name)+' (x'+f.mult+')</option>'}).join('')+'</select></div></div>'+
+  '<div class="row" style="margin-top:6px"><div><label>Usage rights (months)</label><input data-form="usage" type="number" min="0" step="1" value="'+F.usage+'"></div><div><label>Exclusivity (days)</label><input data-form="excl" type="number" min="0" step="1" value="'+F.excl+'"></div><div><label>Extra revisions</label><input data-form="rev" type="number" min="0" step="1" value="'+F.rev+'"></div></div>'+
+  '<div class="row"><label class="ck"><input type="checkbox" data-form="rush"'+(F.rush?' checked':'')+'> Rush (short notice)</label><label class="ck"><input type="checkbox" data-form="shorts"'+(F.shorts?' checked':'')+'> Add a Shorts cut-down</label></div></div>';
+  return h+'<div id="out">'+outHtml()+'</div>'}
+function outHtml(){var q=quotes(),h='';
+  if(q.error)return '<div class="card"><span class="pill bad">'+esc(q.error)+'</span></div>';
+  h+='<div class="card"><h2>Your quote</h2><div class="q"><div><span class="mut">Floor</span><b>'+money(q.low.price)+'</b><span class="mut">CPM '+r2(q.low.effCpm)+'</span></div><div class="t"><span class="mut">Target</span><b>'+money(q.mid.price)+'</b><span class="mut">CPM '+r2(q.mid.effCpm)+'</span></div><div><span class="mut">Stretch</span><b>'+money(q.high.price)+'</b><span class="mut">CPM '+r2(q.high.effCpm)+'</span></div></div>';
+  h+='<p class="mut">Math: '+Math.round(q.views).toLocaleString('en-US')+' views / 1,000 x CPM ('+S.cpm.low+' / '+S.cpm.mid+' / '+S.cpm.high+') x format '+q.format.mult+' x (1 + '+r2(q.addPct)+'% add-ons)'+(S.step>0?', rounded to the nearest '+money(S.step):'')+'. Effective CPM = price per 1,000 views.</p><p><button class="b" data-act="savequote">Save this quote</button></p></div>';
+  return h}
+function renderOut(){var o=document.getElementById('out');if(o)o.innerHTML=outHtml()}
+function vCard(){var rc=rateCard();if(!rc)return '<div class="card">Enter your average views on the Quote tab first.</div>';var C=S.ch,A=S.addon;
+  var h='<div class="card noprint"><p>Print this page or save it as PDF from the print dialog to send it to sponsors. <button class="b" data-act="print">Print / save PDF</button></p></div>';
+  h+='<div class="kit"><h3>'+esc(C.name)+' - Sponsorship rate card</h3><p><b>Subscribers:</b> '+(+C.subs||0).toLocaleString('en-US')+' &nbsp; <b>Average views:</b> '+(+C.v30||0).toLocaleString('en-US')+' (30 days), '+(+C.v90||0).toLocaleString('en-US')+' (90 days)</p>'+(C.notes?'<p>'+esc(C.notes)+'</p>':'')+
+  '<table><tr><th>Format</th><th class="n">From</th><th class="n">Standard</th><th class="n">Premium</th></tr>'+rc.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="n">'+money(r.low)+'</td><td class="n">'+money(r.mid)+'</td><td class="n">'+money(r.high)+'</td></tr>'}).join('')+'</table>'+
+  '<p><b>Add-ons</b> (added to the base price): usage rights +'+A.usageMonth+'% per month; exclusivity +'+A.exclPer30+'% per 30 days; rush +'+A.rush+'%; extra revision +'+A.revision+'% each; Shorts cut-down +'+A.shortsCut+'%.</p>'+(C.contact?'<p><b>Contact:</b> '+esc(C.contact)+'</p>':'')+'<p class="mut">Prices are starting points based on average views and are open to discussion.</p></div>';
+  return h}
+function vSaved(){var h='<div class="card wrap"><h2>Saved quotes ('+S.saved.length+')</h2><table><tr><th>Date</th><th>Brand / format</th><th class="n">Floor</th><th class="n">Target</th><th class="n">Stretch</th><th></th></tr>';
+  S.saved.slice().reverse().forEach(function(s){h+='<tr><td>'+s.date+'</td><td>'+esc(s.brand)+'<br><span class="mut">'+esc(s.format)+', +'+s.addPct+'%</span></td><td class="n">'+money(s.floor)+'</td><td class="n">'+money(s.target)+'</td><td class="n">'+money(s.stretch)+'</td><td><button class="b g" data-act="delq" data-id="'+s.id+'">x</button></td></tr>'});
+  return h+'</table><p><button class="b g" data-act="expcsv">Download CSV</button></p></div>'}
+function vSet(){var A=S.addon,h='<div class="card"><h2>Your CPM (price per 1,000 views)</h2><div class="row"><div><label>Floor</label><input data-cpm="low" type="number" min="0" step="1" value="'+S.cpm.low+'"></div><div><label>Target</label><input data-cpm="mid" type="number" min="0" step="1" value="'+S.cpm.mid+'"></div><div><label>Stretch</label><input data-cpm="high" type="number" min="0" step="1" value="'+S.cpm.high+'"></div><div><label>Round quotes to nearest ($, 0 = off)</label><input data-top="step" type="number" min="0" step="1" value="'+S.step+'"></div></div><p class="mut">The defaults (10 / 20 / 35) are placeholders. Published guides disagree widely (examples seen range from about $10 to $80 CPM depending on niche and source), so set numbers that match your niche and your own past deals. These are not market truth.</p></div>';
+  h+='<div class="card"><h2>Formats and multipliers</h2>';S.formats.forEach(function(f,i){h+='<div class="row" style="margin-bottom:6px"><div style="flex:3 1 160px"><input data-fn="'+i+'" value="'+esc(f.name)+'"></div><div><input data-fm="'+i+'" type="number" min="0" step="0.05" value="'+f.mult+'"></div></div>'});
+  h+='</div><div class="card"><h2>Add-on uplifts (%)</h2><div class="row"><div><label>Usage rights, per month</label><input data-ad="usageMonth" type="number" min="0" value="'+A.usageMonth+'"></div><div><label>Exclusivity, per 30 days</label><input data-ad="exclPer30" type="number" min="0" value="'+A.exclPer30+'"></div><div><label>Rush</label><input data-ad="rush" type="number" min="0" value="'+A.rush+'"></div><div><label>Per extra revision</label><input data-ad="revision" type="number" min="0" value="'+A.revision+'"></div><div><label>Shorts cut-down</label><input data-ad="shortsCut" type="number" min="0" value="'+A.shortsCut+'"></div></div></div>';
+  h+='<div class="card"><h2>Media kit details</h2><div class="row"><div><label>Channel name</label><input data-ch="name" value="'+esc(S.ch.name)+'"></div><div><label>Subscribers</label><input data-ch="subs" type="number" min="0" value="'+S.ch.subs+'"></div><div><label>Weight of 30-day views in "weighted" (%)</label><input data-top="w30" type="number" min="0" max="100" value="'+S.w30+'"></div></div><div style="margin-top:6px"><label>About your audience (shown on the rate card)</label><input data-ch="notes" value="'+esc(S.ch.notes)+'"></div><div style="margin-top:6px"><label>Contact (shown on the rate card)</label><input data-ch="contact" value="'+esc(S.ch.contact)+'"></div></div>';
+  return h}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">A quote is arithmetic on numbers you enter. It is not a promise about what any sponsor will pay, and not legal or tax advice.</p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={quote:vQuote,card:vCard,saved:vSaved,set:vSet,data:vData}[tab]()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='savequote'){var s=saveQuote();toast(s?'Quote saved':'Enter your views first')}
+  else if(a==='delq'){S.saved=S.saved.filter(function(x){return x.id!==id})}
+  else if(a==='print'){window.print();return}
+  else if(a==='expcsv'){download('quotes.csv',savedCsv(),'text/csv');return}
+  else if(a==='sample'){if(!S.saved.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('quoter-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+function applyField(t){var v=t.type==='checkbox'?t.checked:t.value,k;
+  if((k=t.getAttribute('data-ch'))){S.ch[k]=(k==='name'||k==='notes'||k==='contact')?v:(+v||0)}
+  else if((k=t.getAttribute('data-form'))){S.form[k]=(k==='brand'||k==='rush'||k==='shorts')?v:(k==='fmt'?+v:(+v||0))}
+  else if((k=t.getAttribute('data-top'))){S[k]=k==='basis'?v:(+v||0)}
+  else if((k=t.getAttribute('data-cpm'))){S.cpm[k]=+v||0}
+  else if((k=t.getAttribute('data-ad'))){S.addon[k]=+v||0}
+  else if(t.hasAttribute('data-fn')){S.formats[+t.getAttribute('data-fn')].name=v}
+  else if(t.hasAttribute('data-fm')){S.formats[+t.getAttribute('data-fm')].mult=+v||0}
+  else return false;
+  save();if(tab==='quote')renderOut();return true}   /* only the results area is redrawn, so typing and tabbing between fields keep focus */
+document.addEventListener('input',function(e){var t=e.target;if(t.type==='checkbox'||t.tagName==='SELECT')return;applyField(t)});
+document.addEventListener('change',function(e){var t=e.target;
+  if(applyField(t))return;
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.formats)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.QuoterApp={S:function(){return S},reset:function(){S=defS()},basisViews:basisViews,addonPct:addonPct,quote:quote,quotes:quotes,rateCard:rateCard,saveQuote:saveQuote,savedCsv:savedCsv,sample:sample,render:render};
+load();render();
+</script></body></html>

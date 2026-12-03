@@ -1,0 +1,114 @@
+[
+ {
+  "id": "d20261204-D02",
+  "file": "out/d20261204-D02.xlsx",
+  "checks": [
+   [
+    "Pieces",
+    "H7",
+    12,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "I7",
+    45.0,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "J7",
+    11.4,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "K7",
+    68.4,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "L7",
+    114,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "M7",
+    57.0,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "N7",
+    38.0,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "O7",
+    -0.2,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "P7",
+    183,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "Q7",
+    11.28,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "R7",
+    102.72,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "S7",
+    34.32,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "Pieces",
+    "T7",
+    52.88,
+    0.001,
+    "hand-computed: materials $12, 1.5 h at $30, 20% overhead, 40% margin"
+   ],
+   [
+    "LineSheet",
+    "C7",
+    57.0,
+    0.001,
+    "line sheet pulls keystone price"
+   ],
+   [
+    "LineSheet",
+    "B7",
+    "Hammered silver ring",
+    0,
+    "line sheet name"
+   ]
+  ],
+  "na_ok": []
+ }
+]
