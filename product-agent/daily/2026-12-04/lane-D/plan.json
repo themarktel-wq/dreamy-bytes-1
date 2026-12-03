@@ -1,0 +1,442 @@
+{
+ "date": "2026-12-04",
+ "lane": "D",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "jewellery makers",
+  "YouTubers",
+  "newsletter writers"
+ ],
+ "niche_pool_index": [
+  129,
+  130,
+  131
+ ],
+ "total": 14,
+ "software_count": 7,
+ "software_share": 0.5,
+ "stage_counts": {
+  "build1": 5,
+  "build2": 5,
+  "build3": 4
+ },
+ "products": [
+  {
+   "id": "d20261204-D01",
+   "niche": "jewellery makers",
+   "name": "Metal Weight Repricer",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Enter each piece's metal type and grams, type today's metal price once, and every piece reprices itself with your labor, overhead and margin, flagging pieces whose cost moved more than a threshold you set.",
+   "persona": "Handmade silver/gold jewellery maker or small studio with 20-300 SKUs",
+   "pain_points": "Silver and gold swung wildly in 2026; makers check metal prices daily and raise prices by feel",
+   "pitch_points": "Reprice a whole catalogue in one entry; see which pieces lost margin; export price list; one-time price instead of $39+/mo",
+   "features": [
+    "Catalogue: SKU, name, metal(s) with grams and loss/wastage %, stones and findings cost, labor minutes",
+    "Metal price table (user types price per gram/oz and date; keeps history of the last entries)",
+    "Settings: labor rate, overhead %, target margin, rounding rule (.00/.50/.95), wholesale = retail x factor",
+    "Auto retail and wholesale price per SKU; margin at old price vs new metal price; change flag over user-set %",
+    "Price-change report and CSV export; localStorage; print price list"
+   ],
+   "build_spec": "Single-file HTML, vanilla JS, no libs. Cost = sum(grams*(1+wastage)*price_per_gram) + stones + findings + labor_min/60*rate; subtotal*(1+overhead) / (1-margin). Troy-ounce to gram conversion (31.1035) shown in UI. Tests (Node/Playwright): 3 SKUs with hand-computed prices before/after a metal price change, rounding rules, threshold flag boundary, 390px width. No live price feed: prices typed by user.",
+   "evidence_refs": [
+    "J1",
+    "J2",
+    "J3"
+   ],
+   "score": 27,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D02",
+   "niche": "jewellery makers",
+   "name": "Jewellery Pricing and Keystone Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Per-piece costing workbook that builds retail, wholesale (keystone or triple keystone) and platform-fee-adjusted take-home from materials, labor and overhead, so a piece is priced from cost rather than 'materials x 2'.",
+   "persona": "Handmade jewellery maker pricing new pieces and wholesale line sheets",
+   "pain_points": "Materials x 2 shortcut ignores labor; keystone ignores fees; makers underestimate labor",
+   "pitch_points": "Price any piece in 2 minutes; see what Etsy/Square/wholesale leave you; line sheet ready",
+   "features": [
+    "Piece sheet: materials lines, labor time, overhead %, margin; outputs retail, keystone wholesale, triple keystone",
+    "Platform fee panel with editable fees (listing, transaction %, processing %+fixed, ads %) defaulted to example Etsy values labelled 'check current fees'",
+    "Take-home per sale and per hour of labor; below-minimum-wage warning at user rate",
+    "Wholesale line sheet print view; 10 sample pieces",
+    "README and formulas sheet"
+   ],
+   "build_spec": "openpyxl via tools/sheets. Sheets README, Settings, Pieces, Fees, LineSheet. Live formulas, validation, protected formula cells. LibreOffice recalc test vs hand-computed example (materials $12, 1.5 h at $30, 20% overhead, 40% margin).",
+   "evidence_refs": [
+    "J1",
+    "J8"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D03",
+   "niche": "jewellery makers",
+   "name": "Custom Commission and Deposit Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Pipeline for custom pieces and repairs from enquiry to delivery with quote, deposit and balance rules you set up front, a nudge list for waiting-on-client items, and a printable quote/receipt.",
+   "persona": "Jewellery maker taking commissions, resizes and repairs",
+   "pain_points": "Work started on unpaid pieces; deposit and cancellation rules unwritten; clients forgotten mid-process",
+   "pitch_points": "Never start without deposit flag; client nudge list; deposit/balance receipts; shows cash tied up in WIP",
+   "features": [
+    "Job card: client, brief, quote (materials, labor, design fee), deposit % rule, due date",
+    "Status: enquiry, quoted, deposit paid, making, awaiting client, ready, delivered/closed, cancelled",
+    "Rules panel (user-written): deposit %, what happens on cancel, revision rounds; printed on quote",
+    "Dashboard: balance due, WIP value, overdue, waiting on client more than N days",
+    "Print quote and receipt; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML + localStorage. Tests: 5 jobs through all statuses, deposit math, overdue and waiting-N-days logic, cancel with kept deposit per user rule, 390px width. Disclaimer: deposit refunds depend on local law and your written terms; tool records the rule you choose, not legal advice.",
+   "evidence_refs": [
+    "J4",
+    "J6"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D04",
+   "niche": "jewellery makers",
+   "name": "Component Stock and Piece Cost Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Bill-of-materials workbook where beads, findings and metal are logged once with bin and reorder point, then each piece pulls its cost from them and the sheet lists what to reorder for the pieces you plan to make.",
+   "persona": "Jewellery maker with hundreds of components",
+   "pain_points": "Dreads counting; no numbering system; spreadsheets break as they grow",
+   "pitch_points": "Components once, costs everywhere; reorder list from a make plan; stock value",
+   "features": [
+    "Components: SKU number, category, bin, unit cost, qty on hand, reorder point, supplier, lead days",
+    "Pieces: BOM lines referencing component SKUs, qty per piece; cost auto-calculated",
+    "Make plan: pieces x quantity -> component needs vs stock -> shortage and reorder list by supplier",
+    "Stock value and low-stock highlight; stock-take sheet to print",
+    "Sample data 40 components, 8 pieces"
+   ],
+   "build_spec": "openpyxl live formulas (INDEX/MATCH, SUMPRODUCT; avoid dynamic arrays for LibreOffice compatibility), validation lists, conditional formatting. LibreOffice recalc test: make plan of 3 pieces with hand-computed shortages.",
+   "evidence_refs": [
+    "J7",
+    "J3"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D05",
+   "niche": "jewellery makers",
+   "name": "Care Card, Warranty and Metal Wording Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Fill-in pack with printable care cards, a repair/warranty and sizing policy sheet and a metal-wording checklist (sterling, gold-filled, plated, rhodium) for listings and tags, with a field to record the rule text you verified yourself.",
+   "persona": "Jewellery maker adding policies and listing wording",
+   "pain_points": "Policies vary widely and are written ad hoc; metal terms have specific meanings under FTC guidance",
+   "pitch_points": "Print-ready cards; policy built from options; listing wording checklist",
+   "features": [
+    "Care cards (4 per page) for silver, gold-filled, plated, stone settings: editable text",
+    "Warranty and repair policy builder: window, what counts as normal wear, third-party repair voids, return exclusions for custom/engraved, damage report window, handmade tolerance",
+    "Metal wording checklist: terms to avoid or qualify, coating disclosure, fields to note source and date checked on eCFR",
+    "Tag and listing wording examples labelled 'edit to your product'",
+    "Disclaimer page: not legal advice"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF with LibreOffice and view PNGs for overflow. Do not state or interpret regulation: checklist asks maker to look up 16 CFR Part 23 and record date. Test: card grid fits A4/Letter.",
+   "evidence_refs": [
+    "J5",
+    "J6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D06",
+   "niche": "YouTubers",
+   "name": "Sponsorship Rate and Deal Quoter",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Type your average views, niche and what the sponsor gets (integration length, usage rights, exclusivity, revisions) and get a quote range with the math shown plus a one-page rate card you can send.",
+   "persona": "YouTuber with 1k-200k subscribers starting to get sponsor enquiries",
+   "pain_points": "Rate sources disagree ($10-$80 CPM); usage rights and exclusivity priced at zero; no rate card",
+   "pitch_points": "Know your number in a minute; shows math; add-on prices for usage and exclusivity; print rate card",
+   "features": [
+    "Inputs: avg views last 30/90 days (uses the lower or weighted), CPM low/mid/high (editable examples), format multipliers",
+    "Add-ons: usage rights months, exclusivity days, rush, extra revisions, Shorts cut-down (user % uplifts)",
+    "Output: floor / target / stretch quote and effective CPM",
+    "Rate card page and media-kit stats block (print or PDF via browser)",
+    "Saved quotes list; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. quote = views/1000*CPM*format*(1+sum add-on %). Tests: 4 hand-computed scenarios incl. add-ons, 30 vs 90 day basis, zero-views validation, 390px width. Shows 'ranges vary by source, set your own' note; no claim that rates are market truth.",
+   "evidence_refs": [
+    "Y1",
+    "Y2"
+   ],
+   "score": 26,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D07",
+   "niche": "YouTubers",
+   "name": "Brand Deal Pipeline and Payment Chaser",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Tracks every sponsor from pitched to paid with the real due date calculated from your contract rule (net days from invoice vs from publish), flags overdue, computes late fee if your contract has one and drafts the follow-up message.",
+   "persona": "YouTuber or creator juggling 3-20 sponsor deals a year",
+   "pain_points": "Net-30 clock start unclear; payments slip to 90+ days; usage and exclusivity dates forgotten",
+   "pitch_points": "Know who owes what by when; exclusivity calendar; follow-up drafts; cash forecast",
+   "features": [
+    "Deal card: brand, contact, fee, deliverables, publish date, exclusivity window, usage rights term",
+    "Stages: pitched, negotiating, signed, published, invoiced, paid",
+    "Due date rule: net N days from invoice or from publish (per deal); overdue flags and late-fee calculator (if in contract)",
+    "Follow-up message drafts at 3 levels; exclusivity conflict warning when new deal overlaps category",
+    "Cash forecast by month; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 6 deals with date maths (month ends, leap year), net-from-publish vs invoice, late fee 1.5%/month example computed, exclusivity overlap detection, 390px width. Late fee default is an example, user edits; not legal advice.",
+   "evidence_refs": [
+    "Y3"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D08",
+   "niche": "YouTubers",
+   "name": "Per-Video Profit and Outsourcing Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Workbook that logs each video's real cost (editor, thumbnail, tools, your hours) against its income (ads, sponsor, affiliate, memberships, entered by you) to show profit per video and per hour and when hiring an editor pays off.",
+   "persona": "YouTuber deciding whether to outsource editing or thumbnails",
+   "pain_points": "Outsourcing prices run $15 to $200+ per thumbnail and $10 to $1,000 per edit; no view of profit per video",
+   "pitch_points": "Profit per video; break-even uplift in views for hiring; hire-or-not scenario",
+   "features": [
+    "Videos sheet: title, date, hours, costs by role, income by source (user entered after 30/90 days)",
+    "Profit, profit per hour, ROI per video; averages by series/format",
+    "Scenario: outsource editing cost per video vs hours saved at your hourly value -> break-even extra videos per month",
+    "Monthly summary and chart",
+    "Sample data and how-to"
+   ],
+   "build_spec": "openpyxl live formulas and a bar chart; LibreOffice recalc test with 8 sample videos, hand-computed averages and break-even. Cost ranges from research shown only as labelled examples on README.",
+   "evidence_refs": [
+    "Y6",
+    "Y5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D09",
+   "niche": "YouTubers",
+   "name": "Video Pipeline Board and Idea Runway",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Kanban board from idea to published with a 'runway' meter that shows how many weeks of finished videos you have banked, so you can plan breaks instead of burning out.",
+   "persona": "Solo YouTuber posting weekly",
+   "pain_points": "Burnout reported by 43%-73% of creators; calendar chaos; ideas scattered",
+   "pitch_points": "See the runway in weeks; stages with due dates; reusable checklists per video; break planner",
+   "features": [
+    "Columns: ideas, scripting, filmed, editing, thumbnail, scheduled, published (rename allowed)",
+    "Card: title, target date, checklist (title/thumbnail/description/chapters), sponsor flag",
+    "Runway = scheduled+edited videos / uploads per week; warning below threshold",
+    "Break planner: pick break dates, tool shows videos you need banked",
+    "Calendar view, CSV, localStorage"
+   ],
+   "build_spec": "Single-file HTML with drag and drop plus tap-to-move for phones. Tests: runway maths with 5 banked videos at 2/week, break planner, drag state persistence, 390px width.",
+   "evidence_refs": [
+    "Y8"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D10",
+   "niche": "YouTubers",
+   "name": "Brand Deal Terms Sheet and Checklist",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Printable terms sheet and negotiation checklist (deliverables, usage rights, exclusivity, revisions, kill fee, payment trigger) with fill-in fields and plain-language notes for each clause.",
+   "persona": "Creator reading a sponsor's contract or sending their own terms",
+   "pain_points": "Usage rights priced at zero; payment-start ambiguity; no kill fee",
+   "pitch_points": "One page to send before the contract; red-flag checklist; deal memo",
+   "features": [
+    "Terms sheet: fee, milestones, deliverable specs, publish date, revision rounds, usage scope and term, exclusivity window, kill fee, payment days and clock start",
+    "Red-flag checklist with plain-language 'ask this' prompts",
+    "Deal memo to confirm terms by email",
+    "Glossary of 12 terms",
+    "Disclaimer: not legal advice; have a lawyer review contracts"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. Wording purely informational with blanks, no jurisdiction-specific legal claims.",
+   "evidence_refs": [
+    "Y3"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D11",
+   "niche": "newsletter writers",
+   "name": "Newsletter Platform Fee Break-Even Calculator",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Enter paid subscribers and price, then compare what Substack, beehiiv, Ghost, Kit and your own fee table cost per month including card fees, with a crossover chart showing the revenue where each platform wins.",
+   "persona": "Writer with a growing or planned paid newsletter",
+   "pain_points": "Headline fees hide card fees; competitor blogs compare unfairly; plans change",
+   "pitch_points": "Fair comparison in 1 minute; crossover point; fee table you can update; keep this as plans change",
+   "features": [
+    "Editable platform table: percent cut, fixed plan tiers by subscriber count, card fee % and fixed, example values dated and labelled 'verify'",
+    "Inputs: free subs, paid subs, price monthly/annual mix, refunds %",
+    "Output: net per platform, fees per year, crossover revenue chart (canvas)",
+    "Scenario: what if paid doubles",
+    "Save scenarios, CSV, localStorage"
+   ],
+   "build_spec": "Single-file HTML. Fee maths with plan tier lookup. Tests: 3 scenarios hand-computed (e.g. 500 paid at $8; 1,000 paid at $10), tier boundaries, crossover detection. Ships with example fees labelled with research date and must say prices change.",
+   "evidence_refs": [
+    "W1"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D12",
+   "niche": "newsletter writers",
+   "name": "Issue Pipeline, Checklist and Metrics Log",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Issue-by-issue calendar with draft/proof/send dates, a pre-send checklist, and a metrics log (sent, clicks, unsubscribes, paid conversions) that warns when unsubscribes or clicks cross your own thresholds.",
+   "persona": "Solo newsletter writer or small team",
+   "pain_points": "Cadence outruns content and unsubscribes rise; opens inflated by Apple MPP; benchmarks disagree",
+   "pitch_points": "Never miss a send; see trends on clicks not opens; thresholds you set",
+   "features": [
+    "Calendar of issues: topic, draft/proof/send dates, status, owner",
+    "Pre-send checklist (links, subject, preview, UTM/SubID tag, unsubscribe link) editable",
+    "Metrics log per issue; click rate = clicks/delivered; unsub rate; trend flags vs user thresholds (defaults labelled example)",
+    "Cadence check: issues planned vs ideas banked",
+    "CSV import/export, localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 6 issues with hand-computed rates, threshold flags, date sorting, checklist persistence, 390px width. Notes that open rate is unreliable post Apple MPP.",
+   "evidence_refs": [
+    "W4",
+    "W5"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D13",
+   "niche": "newsletter writers",
+   "name": "Sponsor Slot and Rate Calculator",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Workbook that prices ad slots from your verified clicks and opens (CPM, per-click and flat), plans a month's slot inventory and tracks sponsor payments and affiliate links with per-send tags.",
+   "persona": "Newsletter writer selling first sponsor slots",
+   "pain_points": "Rates range $5-$200 CPM; opens inflated; affiliate sales cannot be tied to sends",
+   "pitch_points": "Defensible price per slot; slot calendar; sponsor tracker; SubID convention",
+   "features": [
+    "Inputs: list size, delivered, opens (with MPP discount %), clicks, niche CPM range (examples)",
+    "Rate options: CPM, per-click, flat; compare and recommend range",
+    "Slot calendar for 8 weeks with sold/open and revenue",
+    "Sponsor pipeline: pitched/confirmed/ran/paid with due dates",
+    "Affiliate link table with naming convention (send date, variant, position) to paste as SubID"
+   ],
+   "build_spec": "openpyxl live formulas, validation, conditional formatting; LibreOffice recalc test with a 5,000-subscriber example by hand.",
+   "evidence_refs": [
+    "W2",
+    "W6"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261204-D14",
+   "niche": "newsletter writers",
+   "name": "Subscriber Conversion and Churn Tracker",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Monthly workbook that turns free, paid, new and cancelled counts into conversion %, churn %, average lifetime and recurring revenue after fees, with benchmark ranges shown as labelled references only.",
+   "persona": "Paid newsletter writer under 5,000 subscribers",
+   "pain_points": "Benchmarks vary 5% to 17% monthly churn; dashboards do not show lifetime or net revenue after fees",
+   "pitch_points": "Know conversion and lifetime; forecast next 6 months; see the month a cohort dropped",
+   "features": [
+    "Monthly input rows: free start/new/unsub, paid start/new/cancel, price, fees %",
+    "Outputs: free to paid conversion %, paid churn %, average lifetime months, MRR net of fees",
+    "6-month forecast with editable growth and churn assumptions",
+    "Benchmark panel with source and date, labelled 'reference, not target'",
+    "Charts: paid subs and churn"
+   ],
+   "build_spec": "openpyxl live formulas, charts; LibreOffice recalc test with 12 hand-computed months. Benchmarks sourced only from research file with confidence labels.",
+   "evidence_refs": [
+    "W3",
+    "W1"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no jewellery, YouTube or newsletter products). Nearest: 'Etsy seller profit tracker' and 'Freelancer income + quarterly tax tracker' (xlsx, generic) and farmers-market booth products: this plan avoids tax and craft-show scorecards. Other lanes' plans for today not pushed at planning time."
+  }
+ ]
+}
