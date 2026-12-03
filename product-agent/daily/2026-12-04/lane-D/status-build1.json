@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261204-D01",
+  "name": "Metal Weight Repricer",
+  "slug": "metal-weight-repricer",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261204-D02",
+  "name": "Jewellery Pricing and Keystone Sheet",
+  "slug": "jewellery-pricing-keystone-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261204-D06",
+  "name": "Sponsorship Rate and Deal Quoter",
+  "slug": "sponsorship-rate-deal-quoter",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261204-D07",
+  "name": "Brand Deal Pipeline and Payment Chaser",
+  "slug": "brand-deal-pipeline-payment-chaser",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261204-D11",
+  "name": "Newsletter Platform Fee Break-Even Calculator",
+  "slug": "newsletter-fee-break-even-calculator",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ }
+]

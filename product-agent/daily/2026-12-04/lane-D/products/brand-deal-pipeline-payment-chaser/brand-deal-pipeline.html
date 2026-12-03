@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand Deal Pipeline and Payment Chaser</title>
+<style>
+:root{--a:#be123c;--bg:#fff8f9;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:960px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}input[type=checkbox]{width:auto}textarea{min-height:120px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin:4px 0}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.deal{border-bottom:1px solid var(--line);padding:8px 0}.deal:last-child{border:0}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Brand Deal Pipeline and Payment Chaser</h1><small>From pitch to paid: real due dates, overdue flags, late fees from your contract and follow-up drafts.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='brandDealPipeline.v1',STAGES=['pitched','negotiating','signed','published','invoiced','paid'];
+function defS(){return {deals:[],set:{today:null,netDays:30,netFrom:'invoice',lateFee:1.5,cur:'$'},lastId:0,edit:null,draft:null,sel:null}}
+var S=defS(),tab='deals';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function today(){return S.set.today||iso(new Date())}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function fromUtc(t){var d=new Date(t);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function addDays(s,n){return fromUtc(utc(s)+n*86400000)}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function addMonths(s,n){var p=s.split('-'),y=+p[0],m=+p[1]-1+n,d=+p[2];y+=Math.floor(m/12);m=((m%12)+12)%12;var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return y+'-'+('0'+(m+1)).slice(-2)+'-'+('0'+Math.min(d,last)).slice(-2)}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+S.set.cur+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+function dueDate(d){var base=d.netFrom==='publish'?d.publishDate:d.invoiceDate;if(!base)return null;return addDays(base,+d.netDays||0)}
+function isOpen(d){return d.stage!=='paid'}
+function daysOverdue(d,t){var due=dueDate(d);if(!due||!isOpen(d))return 0;return Math.max(0,daysBetween(due,t))}
+function lateFee(d,t){if(!d.lateFeeOn||!(+d.lateFeePct>0))return 0;var n=daysOverdue(d,t);return r2((+d.fee||0)*(+d.lateFeePct)/100*(n/30))}
+function exclWindow(d){if(!d.exclCat||!(+d.exclDays>0)||!d.publishDate)return null;return {start:d.publishDate,end:addDays(d.publishDate,+d.exclDays),cat:d.exclCat.trim().toLowerCase()}}
+function overlaps(a,b){return a.start<=b.end&&b.start<=a.end}   /* inclusive of both end dates */
+function conflicts(d){var w=exclWindow(d);if(!w)return [];return S.deals.filter(function(o){if(o.id===d.id||o.stage==='pitched')return false;var x=exclWindow(o);return x&&x.cat===w.cat&&overlaps(w,x)})}
+function usageEnd(d){return d.publishDate&&+d.usageMonths>0?addMonths(d.publishDate,+d.usageMonths):null}
+function level(n){return n<=0?'friendly':n<=30?'firm':'final'}
+function draft(d,t,lv){var n=daysOverdue(d,t),due=dueDate(d),who=d.contact?d.contact.split(' ')[0]:'there',lf=lateFee(d,t);lv=lv||level(n);
+  var late=lf>0?' Under the agreed terms a late fee of '+d.lateFeePct+'% per month applies; to date this is '+money(lf)+'.':'';
+  var inv=d.invoiceDate?' dated '+d.invoiceDate:'';
+  if(lv==='friendly')return 'Hi '+who+',\n\nHope you are well. A quick note that the invoice for the '+d.brand+' integration ('+money(d.fee)+')'+inv+' is due on '+(due||'the agreed date')+'. Let me know if you need anything from my side to process it.\n\nThanks!';
+  if(lv==='firm')return 'Hi '+who+',\n\nThe invoice for the '+d.brand+' integration ('+money(d.fee)+')'+inv+' was due on '+due+' and is now '+n+' day'+(n===1?'':'s')+' overdue. Could you confirm the payment date this week?'+late+'\n\nThank you.';
+  return 'Hi '+who+',\n\nThis is a final reminder: the invoice for the '+d.brand+' integration ('+money(d.fee)+')'+inv+' was due on '+due+' and is now '+n+' days overdue. Please arrange payment by '+addDays(t,7)+' or let me know today why it is delayed.'+late+'\n\nThank you.'}
+function forecast(t){var buckets={},overdue=0,undated=0,expected=0;
+  S.deals.forEach(function(d){if(['signed','published','invoiced'].indexOf(d.stage)<0)return;var due=dueDate(d);if(!due){undated+=+d.fee||0;return}
+    if(due<t){overdue+=+d.fee||0;return}var m=due.slice(0,7);buckets[m]=r2((buckets[m]||0)+(+d.fee||0));expected+=+d.fee||0});
+  return {overdue:r2(overdue),undated:r2(undated),months:Object.keys(buckets).sort().map(function(m){return {month:m,amount:buckets[m]}}),upcoming:r2(expected)}}
+function addDeal(o){var d={id:nid(),brand:o.brand,contact:o.contact||'',fee:+o.fee||0,deliverables:o.deliverables||'',stage:o.stage||'pitched',publishDate:o.publishDate||'',invoiceDate:o.invoiceDate||'',netDays:o.netDays==null?S.set.netDays:+o.netDays,netFrom:o.netFrom||S.set.netFrom,exclCat:o.exclCat||'',exclDays:+o.exclDays||0,usageMonths:+o.usageMonths||0,lateFeeOn:!!o.lateFeeOn,lateFeePct:o.lateFeePct==null?S.set.lateFee:+o.lateFeePct,notes:o.notes||''};S.deals.push(d);return d}
+function sample(){
+  S=defS();S.set.today='2026-12-01';
+  addDeal({brand:'Alpha Tools',contact:'Sam Lee',fee:2000,stage:'invoiced',publishDate:'2026-10-10',invoiceDate:'2026-10-15',netDays:30,netFrom:'invoice',exclCat:'Tools',exclDays:60,usageMonths:3,lateFeeOn:true,lateFeePct:1.5});
+  addDeal({brand:'Beta Gear',contact:'Ana Cruz',fee:1500,stage:'invoiced',publishDate:'2026-10-20',invoiceDate:'2026-10-25',netDays:30,netFrom:'publish',exclCat:'tools',exclDays:30});
+  addDeal({brand:'Gamma Insure',contact:'Joe Kim',fee:3000,stage:'paid',publishDate:'2026-09-01',invoiceDate:'2026-09-05',netDays:30,netFrom:'invoice',exclCat:'Insurance',exclDays:30});
+  addDeal({brand:'Delta Apps',contact:'Mia Roy',fee:1000,stage:'published',publishDate:'2026-11-25',netDays:45,netFrom:'invoice'});
+  addDeal({brand:'Epsilon Foods',contact:'Lou Fox',fee:500,stage:'signed',publishDate:'2027-01-31',netDays:30,netFrom:'publish',usageMonths:1});
+  addDeal({brand:'Zeta Travel',contact:'Kai Ng',fee:800,stage:'negotiating'});
+}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function dealsCsv(){var t=today();return [['brand','contact','fee','stage','publish_date','invoice_date','net_days','net_from','due_date','days_overdue','late_fee','exclusivity_category','exclusivity_end','usage_end']].concat(S.deals.map(function(d){var w=exclWindow(d);return [d.brand,d.contact,d.fee,d.stage,d.publishDate,d.invoiceDate,d.netDays,d.netFrom,dueDate(d)||'',daysOverdue(d,t),lateFee(d,t),d.exclCat,w?w.end:'',usageEnd(d)||'']})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['deals','Deals'],['add','Add / edit'],['chase','Chaser'],['cal','Exclusivity'],['cash','Cash forecast'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function stageSel(d){return '<select data-stage="'+d.id+'">'+STAGES.map(function(s){return '<option'+(d.stage===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select>'}
+function vDeals(){var t=today();
+  if(!S.deals.length)return '<div class="card"><h2>No deals yet</h2><p>Add your first deal on the Add / edit tab, or load sample data on the Data tab.</p></div>';
+  var open=S.deals.filter(isOpen),owed=open.filter(function(d){return d.stage==='invoiced'||d.stage==='published'}).reduce(function(a,d){return a+(+d.fee||0)},0),od=open.filter(function(d){return daysOverdue(d,t)>0});
+  var h='<div class="card"><div class="row"><div><label>Today is</label><input type="date" id="today" value="'+t+'"></div><div><b>'+od.length+' overdue</b> '+(od.length?'('+money(od.reduce(function(a,d){return a+(+d.fee||0)},0))+')':'')+'<br><span class="mut">Published or invoiced and unpaid: '+money(owed)+'</span></div></div></div>';
+  h+='<div class="card">'+S.deals.slice().sort(function(a,b){var x=dueDate(a)||'9999',y=dueDate(b)||'9999';return (a.stage==='paid')-(b.stage==='paid')||(x<y?-1:x>y?1:0)}).map(function(d){var due=dueDate(d),n=daysOverdue(d,t),cf=conflicts(d),lf=lateFee(d,t);
+    return '<div class="deal"><div class="row"><div style="flex:2 1 180px"><b>'+esc(d.brand)+'</b> <span class="mut">'+esc(d.contact)+'</span><br>'+money(d.fee)+' '+(n>0?'<span class="pill bad">'+n+' days overdue</span>':due&&isOpen(d)?'<span class="pill warn">due '+due+'</span>':d.stage==='paid'?'<span class="pill ok">paid</span>':'<span class="pill">no due date yet</span>')+(lf>0?' <span class="pill bad">late fee '+money(lf)+'</span>':'')+(cf.length?' <span class="pill bad">exclusivity clash: '+cf.map(function(c){return esc(c.brand)}).join(', ')+'</span>':'')+'</div><div>'+stageSel(d)+'</div><div><button class="b g" data-act="edit" data-id="'+d.id+'">Edit</button> <button class="b g" data-act="chase" data-id="'+d.id+'">Chase</button></div></div></div>'}).join('')+'</div>';
+  return h}
+function fld(id,label,val,type,extra){return '<div><label>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'" '+(extra||'')+'></div>'}
+function vAdd(){var e=S.edit?S.deals.filter(function(d){return d.id===S.edit})[0]:null;e=e||{brand:'',contact:'',fee:'',stage:'pitched',publishDate:'',invoiceDate:'',netDays:S.set.netDays,netFrom:S.set.netFrom,exclCat:'',exclDays:'',usageMonths:'',lateFeeOn:false,lateFeePct:S.set.lateFee,deliverables:'',notes:''};
+  return '<div class="card"><h2>'+(S.edit?'Edit deal':'Add a deal')+'</h2><div class="row">'+fld('f_brand','Brand',e.brand)+fld('f_contact','Contact name',e.contact)+fld('f_fee','Fee',e.fee,'number','min="0" step="1"')+'<div><label>Stage</label><select id="f_stage">'+STAGES.map(function(s){return '<option'+(e.stage===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div></div>'+
+  '<div class="row" style="margin-top:6px">'+fld('f_pub','Publish date',e.publishDate,'date')+fld('f_inv','Invoice date',e.invoiceDate,'date')+fld('f_net','Net days',e.netDays,'number','min="0" step="1"')+'<div><label>Net days count from</label><select id="f_from"><option value="invoice"'+(e.netFrom==='invoice'?' selected':'')+'>invoice date</option><option value="publish"'+(e.netFrom==='publish'?' selected':'')+'>publish date</option></select></div></div>'+
+  '<div class="row" style="margin-top:6px">'+fld('f_ec','Exclusivity category (e.g. VPN)',e.exclCat)+fld('f_ed','Exclusivity (days after publish)',e.exclDays,'number','min="0" step="1"')+fld('f_um','Usage rights (months)',e.usageMonths,'number','min="0" step="1"')+'</div>'+
+  '<div class="row" style="margin-top:6px"><label class="ck"><input type="checkbox" id="f_lf"'+(e.lateFeeOn?' checked':'')+'> My contract has a late fee</label>'+fld('f_lp','Late fee % per month (from your contract)',e.lateFeePct,'number','min="0" step="0.1"')+'</div>'+
+  '<div style="margin-top:6px">'+fld('f_del','Deliverables',e.deliverables)+'</div><div style="margin-top:6px">'+fld('f_notes','Notes',e.notes)+'</div><p><button class="b" data-act="savedeal">'+(S.edit?'Save changes':'Add deal')+'</button> '+(S.edit?'<button class="b g" data-act="canceledit">Cancel</button> <button class="b d" data-act="deldeal">Delete</button>':'')+'</p><p class="mut">The 1.5% late fee is only an example; use the figure in your own contract or leave the box unticked. Not legal advice.</p></div>'}
+function vChase(){var t=today(),open=S.deals.filter(function(d){return isOpen(d)&&dueDate(d)&&(d.stage==='invoiced'||d.stage==='published')});
+  if(!S.sel&&open.length)S.sel=open[0].id;var d=S.deals.filter(function(x){return x.id===S.sel})[0];
+  var h='<div class="card"><div class="row"><div><label>Deal</label><select id="chsel">'+S.deals.map(function(x){return '<option value="'+x.id+'"'+(x.id===S.sel?' selected':'')+'>'+esc(x.brand)+' ('+x.stage+')</option>'}).join('')+'</select></div></div></div>';
+  if(!d)return h+'<div class="card">Add a deal first.</div>';
+  var n=daysOverdue(d,t),lv=level(n);
+  h+='<div class="card"><p><b>'+esc(d.brand)+'</b>: '+(dueDate(d)?'due '+dueDate(d)+(n>0?', '+n+' days overdue':', not overdue'):'<span class="pill warn">no due date: add an invoice date (or choose publish date)</span>')+'. Suggested tone: <b>'+lv+'</b>.</p>';
+  ['friendly','firm','final'].forEach(function(l){h+='<h2>'+l[0].toUpperCase()+l.slice(1)+(l===lv?' (suggested)':'')+'</h2><textarea readonly onclick="this.select()">'+esc(draft(d,t,l))+'</textarea>'});
+  return h+'<p class="mut">Click a draft to select it, then copy. Edit before sending.</p></div>'}
+function vCal(){var rows=S.deals.map(function(d){return {d:d,w:exclWindow(d),u:usageEnd(d),c:conflicts(d)}}).filter(function(r){return r.w||r.u});
+  var h='<div class="card wrap"><h2>Exclusivity and usage-rights dates</h2>';if(!rows.length)return h+'<p class="mut">No exclusivity or usage terms entered.</p></div>';
+  h+='<table><tr><th>Brand</th><th>Category</th><th>Exclusive until</th><th>Usage rights until</th><th>Clash</th></tr>';
+  rows.sort(function(a,b){return ((a.w&&a.w.end)||'9999')<((b.w&&b.w.end)||'9999')?-1:1}).forEach(function(r){h+='<tr><td>'+esc(r.d.brand)+'</td><td>'+esc(r.d.exclCat)+'</td><td>'+(r.w?r.w.start+' to '+r.w.end:'')+'</td><td>'+(r.u||'')+'</td><td>'+(r.c.length?'<span class="pill bad">'+r.c.map(function(c){return esc(c.brand)}).join(', ')+'</span>':'')+'</td></tr>'});
+  return h+'</table><p class="mut">A clash means two deals in the same category have overlapping exclusivity windows (pitched deals are ignored).</p></div>'}
+function vCash(){var f=forecast(today()),h='<div class="card"><h2>Cash forecast (signed, published and invoiced deals)</h2><p>Overdue now: <b>'+money(f.overdue)+'</b> &middot; Not yet dated: <b>'+money(f.undated)+'</b> &middot; Upcoming: <b>'+money(f.upcoming)+'</b></p><table><tr><th>Month due</th><th class="n">Amount</th></tr>';
+  f.months.forEach(function(m){h+='<tr><td>'+m.month+'</td><td class="n">'+money(m.amount)+'</td></tr>'});
+  return h+(f.months.length?'':'<tr><td colspan=2 class="mut">Nothing upcoming</td></tr>')+'</table><p class="mut">"Not yet dated" deals have no invoice or publish date to start the payment clock.</p></div>'}
+function vData(){var s=S.set;return '<div class="card"><h2>Defaults</h2><div class="row"><div><label>Default net days</label><input data-set="netDays" type="number" min="0" value="'+s.netDays+'"></div><div><label>Default clock starts at</label><select data-set="netFrom"><option value="invoice"'+(s.netFrom==='invoice'?' selected':'')+'>invoice date</option><option value="publish"'+(s.netFrom==='publish'?' selected':'')+'>publish date</option></select></div><div><label>Default late fee % / month</label><input data-set="lateFee" type="number" min="0" step="0.1" value="'+s.lateFee+'"></div><div><label>Currency symbol</label><input data-set="cur" value="'+esc(s.cur)+'"></div></div></div><div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Deals CSV</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">Dates use calendar days. Contract terms and late fees are whatever you enter: check your own contracts. Not legal or tax advice.</p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={deals:vDeals,add:vAdd,chase:vChase,cal:vCal,cash:vCash,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');if(tab!=='add')S.edit=null;render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='edit'){S.edit=id;tab='add'}
+  else if(a==='chase'){S.sel=id;tab='chase'}
+  else if(a==='canceledit'){S.edit=null;tab='deals'}
+  else if(a==='savedeal'){if(!val('f_brand').trim()){toast('Enter a brand');return}
+    var o={brand:val('f_brand').trim(),contact:val('f_contact'),fee:val('f_fee'),stage:val('f_stage'),publishDate:val('f_pub'),invoiceDate:val('f_inv'),netDays:val('f_net')===''?S.set.netDays:val('f_net'),netFrom:val('f_from'),exclCat:val('f_ec'),exclDays:val('f_ed'),usageMonths:val('f_um'),lateFeeOn:document.getElementById('f_lf').checked,lateFeePct:val('f_lp'),deliverables:val('f_del'),notes:val('f_notes')};
+    if(S.edit){var d=S.deals.filter(function(x){return x.id===S.edit})[0];var keep=d.id;for(var k in o)d[k]=(['fee','netDays','exclDays','usageMonths','lateFeePct'].indexOf(k)>=0?+o[k]||0:o[k]);d.id=keep;S.edit=null}else addDeal(o);
+    toast('Saved');tab='deals'}
+  else if(a==='deldeal'){if(confirm('Delete this deal?')){S.deals=S.deals.filter(function(x){return x.id!==S.edit});S.edit=null;tab='deals'}}
+  else if(a==='sample'){if(!S.deals.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('brand-deals-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='expcsv'){download('deals.csv',dealsCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.id==='today'){S.set.today=t.value||null;save();render();return}
+  if(t.hasAttribute('data-stage')){var d=S.deals.filter(function(x){return x.id===+t.getAttribute('data-stage')})[0];d.stage=t.value;save();render();return}
+  if(t.id==='chsel'){S.sel=+t.value;render();return}
+  var k=t.getAttribute('data-set');if(k){S.set[k]=(k==='cur'||k==='netFrom')?t.value:(+t.value||0);save();return}
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.deals)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.DealApp={S:function(){return S},reset:function(){S=defS()},addDeal:addDeal,dueDate:dueDate,daysOverdue:daysOverdue,lateFee:lateFee,exclWindow:exclWindow,overlaps:overlaps,conflicts:conflicts,usageEnd:usageEnd,addMonths:addMonths,addDays:addDays,level:level,draft:draft,forecast:forecast,dealsCsv:dealsCsv,sample:sample,render:render,daysBetween:daysBetween};
+load();render();
+</script></body></html>

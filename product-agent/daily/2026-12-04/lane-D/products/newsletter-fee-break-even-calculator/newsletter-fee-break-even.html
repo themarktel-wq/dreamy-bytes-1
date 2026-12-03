@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newsletter Platform Fee Break-Even Calculator</title>
+<style>
+:root{--a:#0f766e;--bg:#f6fbfa;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:960px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+tr.best td{background:#ecfdf5}.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px;font-size:14px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Newsletter Platform Fee Break-Even Calculator</h1><small>Compare real monthly cost across platforms, including card fees, and see where each one wins.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='newsletterFeeBreakEven.v1',DATED='2026-12-04';
+function defPlatforms(){return [
+ {id:1,name:'Substack',cut:10,cardPct:2.9,cardFixed:0.30,tiers:[{upTo:null,price:0}],note:'Example from search summaries ('+DATED+'): free to publish, 10% of paid subscriptions plus Stripe fees. Verify before relying on it.'},
+ {id:2,name:'beehiiv',cut:0,cardPct:2.9,cardFixed:0.30,tiers:[{upTo:1000,price:59},{upTo:10000,price:139}],note:'Example from one October 2026 listing ('+DATED+'): about $59/mo up to 1,000 subscribers and $139/mo up to 10,000; sources disagree on any free tier. Verify.'},
+ {id:3,name:'Ghost',cut:0,cardPct:2.9,cardFixed:0.30,tiers:[],note:'No plan price preloaded (not verified). Type your plan as upTo:price pairs, e.g. 1000:25, 10000:50.'},
+ {id:4,name:'Kit',cut:0,cardPct:3.5,cardFixed:0.30,tiers:[],note:'Example: 3.5% + $0.30 per transaction from search summaries; no plan price preloaded. Verify and enter your plan.'},
+ {id:5,name:'My own setup',cut:0,cardPct:2.9,cardFixed:0.30,tiers:[],note:'Your own tool or self-hosting: enter your monthly cost as a single tier, e.g. *:20.'}]}
+function defS(){return {inp:{free:4500,paid:500,price:8,annual:0,annualShare:0,refunds:0},plats:defPlatforms(),saved:[],lastId:10}}
+var S=defS(),tab='calc';
+function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+function parseTiers(str){var out=[];String(str||'').split(',').forEach(function(p){p=p.trim();if(!p)return;var kv=p.split(':');if(kv.length!==2)return;var u=kv[0].trim(),pr=parseFloat(kv[1]);if(isNaN(pr)||pr<0)return;var up=(u===''||u==='*')?null:parseFloat(u);if(up!==null&&(isNaN(up)||up<0))return;out.push({upTo:up,price:pr})});
+  out.sort(function(a,b){return (a.upTo==null?Infinity:a.upTo)-(b.upTo==null?Infinity:b.upTo)});return out}
+function tiersStr(t){return t.map(function(x){return (x.upTo==null?'*':x.upTo)+':'+x.price}).join(', ')}
+function tierPrice(p,total){if(!p.tiers.length)return null;for(var i=0;i<p.tiers.length;i++){var t=p.tiers[i];if(t.upTo==null||total<=t.upTo)return {price:t.price,above:false}}return {price:p.tiers[p.tiers.length-1].price,above:true}}
+function calc(p,inp){
+  var tp=tierPrice(p,(+inp.free||0)+(+inp.paid||0));if(!tp)return null;
+  var P=+inp.paid||0,m=+inp.price||0,a=+inp.annual||0,s=Math.min(1,Math.max(0,(+inp.annualShare||0)/100)),ref=Math.min(1,Math.max(0,(+inp.refunds||0)/100));
+  var gross=P*((1-s)*m+s*a/12),rev=gross*(1-ref);
+  var card=P*(1-s)*((p.cardPct/100)*m+p.cardFixed)+P*s*((p.cardPct/100)*a+p.cardFixed)/12;
+  var cut=rev*(p.cut/100),plan=tp.price,fees=cut+card+plan;
+  return {gross:gross,revenue:rev,cut:cut,card:card,plan:plan,fees:fees,net:rev-fees,feesYear:fees*12,above:tp.above}}
+function compare(inp){var rows=[],skipped=[];S.plats.forEach(function(p){var c=calc(p,inp);if(c)rows.push({p:p,c:c});else skipped.push(p)});
+  var best=null;rows.forEach(function(r){if(!best||r.c.net>best.c.net+1e-9)best=r});return {rows:rows,skipped:skipped,best:best}}
+function winner(inp){var cmp=compare(inp);return cmp.best?cmp.best.p.id:null}
+function crossovers(inp,maxPaid){var out=[],prev=null,base=Object.assign({},inp);
+  for(var p=0;p<=maxPaid;p++){base.paid=p;var cmp=compare(base);if(!cmp.best)return out;var w=cmp.best.p;
+    if(prev!==null&&w.id!==prev.id){out.push({paid:p,revenue:r2(cmp.best.c.gross),from:prev.name,to:w.name})}prev=w;
+    if(p===0&&prev)prev=w}
+  return out}
+function series(inp,maxPaid,step){var base=Object.assign({},inp),pts=S.plats.map(function(p){return {p:p,pts:[]}});
+  for(var x=0;x<=maxPaid;x+=step){base.paid=x;S.plats.forEach(function(p,i){var c=calc(p,base);if(c)pts[i].pts.push([x,c.net])})}return pts}
+function doubled(inp){var d=Object.assign({},inp);d.paid=(+inp.paid||0)*2;return compare(d)}
+function saveScenario(name){var cmp=compare(S.inp),o={name:name||'Scenario',date:new Date().toISOString().slice(0,10),inp:Object.assign({},S.inp),nets:{}};cmp.rows.forEach(function(r){o.nets[r.p.name]=r2(r.c.net)});S.saved.push(o);return o}
+function sample(){S=defS();S.inp={free:4500,paid:500,price:8,annual:80,annualShare:30,refunds:2};S.plats[2].tiers=parseTiers('1000:25, 10000:50');S.plats[2].note='SAMPLE plan price only: replace with your real Ghost plan.';saveScenario('Sample: 500 paid at $8')}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function resultCsv(){var cmp=compare(S.inp);return [['platform','plan_fee','platform_cut','card_fees','net_per_month','fees_per_year']].concat(cmp.rows.map(function(r){return [r.p.name,r2(r.c.plan),r2(r.c.cut),r2(r.c.card),r2(r.c.net),r2(r.c.feesYear)]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function scenarioCsv(){var names=[];S.saved.forEach(function(s){Object.keys(s.nets).forEach(function(k){if(names.indexOf(k)<0)names.push(k)})});
+  var head=['scenario','date','free_subs','paid_subs','monthly_price'].concat(names.map(function(n){return 'net_'+n}));
+  var rows=S.saved.map(function(s){return [s.name,s.date,s.inp.free,s.inp.paid,s.inp.price].concat(names.map(function(n){return s.nets[n]==null?'':s.nets[n]}))});
+  return [head].concat(rows).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['calc','Compare'],['plats','Fee table'],['saved','Scenarios'],['data','Data']],COLORS=['#dc2626','#2563eb','#16a34a','#d97706','#7c3aed','#0891b2'];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function fld(k,label,step){return '<div><label>'+label+'</label><input data-inp="'+k+'" type="number" min="0" step="'+(step||1)+'" value="'+S.inp[k]+'"></div>'}
+function vCalc(){return '<div class="warn"><b>Example fees, not live prices.</b> The fee table was filled on '+DATED+' from search summaries; platform prices change and sources disagree. Check each platform\'s own pricing page and edit the Fee table tab.</div><div class="card"><h2>Your newsletter</h2><div class="row">'+fld('free','Free subscribers')+fld('paid','Paid subscribers')+fld('price','Monthly price ($)',0.5)+'</div><div class="row" style="margin-top:6px">'+fld('annual','Annual price ($, 0 = none)',1)+fld('annualShare','Paid subs on annual plan (%)')+fld('refunds','Refunds / lost revenue (%)',0.5)+'</div></div><div id="out">'+outHtml()+'</div>'}
+function outHtml(){var cmp=compare(S.inp),h='';
+  if(!cmp.rows.length)return '<div class="card"><span class="pill bad">No platform has a plan price yet. Open the Fee table tab and enter plan prices.</span></div>';
+  h+='<div class="card wrap"><h2>Monthly cost and what you keep</h2><table><tr><th>Platform</th><th class="n">Plan</th><th class="n">Platform cut</th><th class="n">Card fees</th><th class="n">You keep / month</th><th class="n">Fees / year</th></tr>';
+  cmp.rows.forEach(function(r){h+='<tr'+(cmp.best===r?' class="best"':'')+'><td><b>'+esc(r.p.name)+'</b>'+(cmp.best===r?' <span class="pill ok">best at this size</span>':'')+(r.c.above?' <span class="pill warn">above your largest tier</span>':'')+'</td><td class="n">'+money(r.c.plan)+'</td><td class="n">'+money(r.c.cut)+'</td><td class="n">'+money(r.c.card)+'</td><td class="n"><b>'+money(r.c.net)+'</b></td><td class="n">'+money(r.c.feesYear)+'</td></tr>'});
+  h+='</table>'+(cmp.skipped.length?'<p class="mut"><span class="pill warn">Not compared (no plan price entered): '+cmp.skipped.map(function(p){return esc(p.name)}).join(', ')+'</span></p>':'')+'<p class="mut">Revenue before fees: '+money(cmp.rows[0].c.gross)+' per month ('+(+S.inp.paid||0)+' paid subscribers). Card fees are charged per payment: annual subscribers pay the fixed part once a year.</p></div>';
+  var d=doubled(S.inp);if(d.best)h+='<div class="card"><h2>What if paid subscribers double to '+((+S.inp.paid||0)*2)+'?</h2><p>Best: <b>'+esc(d.best.p.name)+'</b> keeping '+money(d.best.c.net)+' per month. '+d.rows.map(function(r){return esc(r.p.name)+' '+money(r.c.net)}).join(' &middot; ')+'</p></div>';
+  var mx=Math.max(100,Math.ceil(((+S.inp.paid||0)*3)/50)*50),co=crossovers(S.inp,mx);
+  h+='<div class="card"><h2>Where each platform wins (paid subscribers, free subscribers fixed at '+(+S.inp.free||0).toLocaleString('en-US')+')</h2>';
+  h+=co.length?'<ul>'+co.map(function(c){return '<li>From <b>'+c.paid+' paid subscribers</b> (about '+money(c.revenue)+' per month in revenue) <b>'+esc(c.to)+'</b> overtakes '+esc(c.from)+'.</li>'}).join('')+'</ul>':'<p class="mut">No change of winner between 0 and '+mx+' paid subscribers.</p>';
+  return h+'<canvas id="cv" width="900" height="420" aria-label="Net per month by paid subscribers for each platform"></canvas><div id="lg" class="mut"></div></div>'}
+function drawChart(){var cv=document.getElementById('cv');if(!cv)return;var ctx=cv.getContext('2d');if(!ctx)return;var W=cv.width,H=cv.height,L=70,B=40,T=14,Rr=14;ctx.clearRect(0,0,W,H);
+  var mx=Math.max(100,Math.ceil(((+S.inp.paid||0)*3)/50)*50),ser=series(S.inp,mx,Math.max(1,mx/150)),minY=0,maxY=1;
+  ser.forEach(function(s){s.pts.forEach(function(p){if(p[1]>maxY)maxY=p[1];if(p[1]<minY)minY=p[1]})});
+  function X(v){return L+(W-L-Rr)*v/mx}function Y(v){return T+(H-T-B)*(1-(v-minY)/(maxY-minY))}
+  ctx.font='20px sans-serif';ctx.fillStyle='#6b7280';ctx.strokeStyle='#e5e7eb';ctx.lineWidth=1;
+  for(var i=0;i<=4;i++){var v=minY+(maxY-minY)*i/4,y=Y(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-Rr,y);ctx.stroke();ctx.fillText('$'+Math.round(v).toLocaleString('en-US'),4,y+6)}
+  for(i=0;i<=4;i++){var x=X(mx*i/4);ctx.fillText(Math.round(mx*i/4),x-10,H-12)}
+  ctx.fillText('paid subscribers',W/2-60,H-2);
+  var cur=+S.inp.paid||0;if(cur<=mx){ctx.strokeStyle='#9ca3af';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(X(cur),T);ctx.lineTo(X(cur),H-B);ctx.stroke();ctx.setLineDash([])}
+  var lg=[];ser.forEach(function(s,i){var col=COLORS[i%COLORS.length];if(!s.pts.length)return;ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();s.pts.forEach(function(p,j){var x=X(p[0]),y=Y(p[1]);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke();lg.push('<span style="color:'+col+'">&#9632;</span> '+esc(s.p.name))});
+  var l=document.getElementById('lg');if(l)l.innerHTML=lg.join(' &nbsp; ')+' &nbsp; <span class="mut">(vertical dashed line = your current paid subscribers; vertical axis = what you keep per month)</span>'}
+function vPlats(){var h='<div class="warn">Values below are examples dated '+DATED+' and may be out of date. Edit anything. A platform without a plan price is left out of the comparison.</div>';
+  S.plats.forEach(function(p){h+='<div class="card"><div class="row"><div><label>Platform</label><input data-pl="name" data-id="'+p.id+'" value="'+esc(p.name)+'"></div><div><label>Cut of paid revenue (%)</label><input data-pl="cut" data-id="'+p.id+'" type="number" min="0" step="0.1" value="'+p.cut+'"></div><div><label>Card fee (%)</label><input data-pl="cardPct" data-id="'+p.id+'" type="number" min="0" step="0.1" value="'+p.cardPct+'"></div><div><label>Card fee fixed ($ per payment)</label><input data-pl="cardFixed" data-id="'+p.id+'" type="number" min="0" step="0.05" value="'+p.cardFixed+'"></div></div><div style="margin-top:6px"><label>Monthly plan by total subscribers (free + paid), as upTo:price pairs. Use * for no upper limit.</label><input data-pl="tiers" data-id="'+p.id+'" value="'+esc(tiersStr(p.tiers))+'" placeholder="1000:59, 10000:139"></div><p class="mut">'+esc(p.note)+'</p><button class="b g" data-act="delplat" data-id="'+p.id+'">Remove</button></div>'});
+  return h+'<p><button class="b" data-act="addplat">Add a platform</button></p>'}
+function vSaved(){var h='<div class="card"><h2>Save the current comparison</h2><div class="row"><div><label>Name</label><input id="sc_n" placeholder="e.g. 1,000 paid at $10"></div><div><button class="b" data-act="savesc">Save scenario</button></div></div></div><div class="card wrap"><h2>Scenarios ('+S.saved.length+')</h2><table><tr><th>Scenario</th><th class="n">Free</th><th class="n">Paid</th><th class="n">Price</th><th>You keep / month</th><th></th></tr>';
+  S.saved.forEach(function(s,i){h+='<tr><td>'+esc(s.name)+'<br><span class="mut">'+s.date+'</span></td><td class="n">'+s.inp.free+'</td><td class="n">'+s.inp.paid+'</td><td class="n">'+s.inp.price+'</td><td>'+Object.keys(s.nets).map(function(k){return esc(k)+' '+money(s.nets[k])}).join('<br>')+'</td><td><button class="b g" data-act="delsc" data-id="'+i+'">x</button> <button class="b g" data-act="loadsc" data-id="'+i+'">Load</button></td></tr>'});
+  return h+'</table><p><button class="b g" data-act="expsc">Scenarios CSV</button> <button class="b g" data-act="expres">Current result CSV</button></p></div>'}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="resetfees">Reset fee table to examples</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">This tool does arithmetic on the fees you enter. Platforms change prices and terms often, so verify before you decide. Not financial or tax advice.</p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={calc:vCalc,plats:vPlats,saved:vSaved,data:vData}[tab]();if(tab==='calc')drawChart()}
+function renderOut(){var o=document.getElementById('out');if(o){o.innerHTML=outHtml();drawChart()}}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='addplat'){S.plats.push({id:++S.lastId,name:'New platform',cut:0,cardPct:2.9,cardFixed:0.30,tiers:[],note:'Enter the plan price to include this platform.'})}
+  else if(a==='delplat'){S.plats=S.plats.filter(function(p){return p.id!==id})}
+  else if(a==='savesc'){saveScenario(val('sc_n').trim()||'Scenario '+(S.saved.length+1));toast('Scenario saved')}
+  else if(a==='delsc'){S.saved.splice(id,1)}
+  else if(a==='loadsc'){S.inp=Object.assign({},S.saved[id].inp);tab='calc'}
+  else if(a==='expsc'){download('scenarios.csv',scenarioCsv(),'text/csv');return}
+  else if(a==='expres'){download('result.csv',resultCsv(),'text/csv');return}
+  else if(a==='sample'){if(!S.saved.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='resetfees'){if(confirm('Reset the fee table to the dated examples?'))S.plats=defPlatforms()}
+  else if(a==='expjson'){download('fee-calculator-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+function applyField(t){var k;
+  if((k=t.getAttribute('data-inp'))){S.inp[k]=Math.max(0,+t.value||0);save();if(tab==='calc')renderOut();return true}
+  if((k=t.getAttribute('data-pl'))){var p=S.plats.filter(function(x){return x.id===+t.getAttribute('data-id')})[0];if(!p)return true;
+    if(k==='name')p.name=t.value;else if(k==='tiers')p.tiers=parseTiers(t.value);else p[k]=Math.max(0,+t.value||0);save();return true}
+  return false}
+document.addEventListener('input',function(e){if(e.target.type!=='file')applyField(e.target)});
+document.addEventListener('change',function(e){var t=e.target;if(applyField(t))return;
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.plats)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.FeeApp={S:function(){return S},reset:function(){S=defS()},parseTiers:parseTiers,tiersStr:tiersStr,tierPrice:tierPrice,calc:calc,compare:compare,crossovers:crossovers,doubled:doubled,series:series,saveScenario:saveScenario,resultCsv:resultCsv,scenarioCsv:scenarioCsv,sample:sample,render:render};
+load();render();
+</script></body></html>
