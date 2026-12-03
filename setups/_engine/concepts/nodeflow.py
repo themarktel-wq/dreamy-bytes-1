@@ -93,7 +93,7 @@ def banner(E, cfg, key, w, h, fan_src):
 def creative(E, cfg, it, cov):
     b = cfg.BRAND
     k = it["kind"]
-    ZD = {"flow": 1.3, "list": 1.25, "product": 1.05, "offer": 1.12, "stat": 1.2}
+    ZD = {"flow": 1.3, "list": 1.25, "product": 1.0, "offer": 1.12, "stat": 1.2}
     top = (f'<div style="display:flex;align-items:center;gap:14px">{E.brand_html(cfg, 46, 34, "#fff")}'
            f'<span style="margin-left:auto;font-family:\'Space Mono\',monospace;font-size:21px;color:{LIME};border:2px solid {LIME};border-radius:999px;padding:6px 16px">{escape(it.get("tag", k))}</span></div>')
     head = f'<div style="font-family:{disp(cfg)};font-weight:800;font-size:{it.get("size", 84)}px;line-height:1.02;letter-spacing:-.03em;word-spacing:.06em;color:#fff">{hlx(it["head"])}</div>'
@@ -119,7 +119,8 @@ def creative(E, cfg, it, cov):
         return frame(f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">{tiles}</div>')
     if k == "product":
         p = next(x for x in cfg.PRODUCTS if x["slug"] == it["product"])
-        inner = (flow_v(pflow(p), fs=30, gap=30)
+        inner = (f'<img src="{cov(p["slug"])}" style="width:100%;border-radius:22px;display:block;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);border:2px solid {LINE}">'
+                 + "".join(f'<div style="display:inline-block;margin:18px 10px 0 0;border:2px solid {LINE};border-radius:999px;padding:8px 16px;font-size:21px;color:#C9D0E6">✓ {escape(x)}</div>' for x in p["includes"][1:4])
                  + f'<div style="display:flex;align-items:center;gap:20px;margin-top:40px"><div style="font-family:{disp(cfg)};font-weight:800;font-size:88px;line-height:1;color:#fff">{E.money(cfg, p["price"])}</div>'
                  f'<s style="font-size:30px;color:#6E7796">{E.money(cfg, p["mrp"])}</s><span style="margin-left:auto;background:{LIME};color:{INK};border-radius:999px;padding:20px 30px;font-weight:800;font-size:27px">{escape(it.get("cta", "Order now"))} →</span></div>')
         return frame(inner)
@@ -211,3 +212,93 @@ SITE_JS = r"""
 
 def site_js(E, cfg):
     return SITE_JS
+
+
+# ================================================================ v2: bright product covers with real mockups + image hero slider
+PAL = {"sales": [("#D9FF5C", "#9BE84A"), ("#C6FF3D", "#5FE3A1"), ("#E8FF8A", "#B6F03C")],
+       "content": [("#FF9A5C", "#FFC46B"), ("#FF7A45", "#FF5D8F"), ("#FFB36B", "#FF8A5C")],
+       "ops": [("#6B8BFF", "#9DB2FF"), ("#5B7CFF", "#53C7FF"), ("#7C6BFF", "#6B9BFF")],
+       "freelance": [("#C3A3FF", "#F0B8FF"), ("#B48CFF", "#FF9ED8"), ("#D4BAFF", "#A3B8FF")]}
+LIGHT_TXT = {"ops"}
+
+
+def mock_pdf(p, cfg):
+    nodes = "".join((f'<div style="width:3px;height:14px;margin:0 auto;background:{LIME}"></div>' if j else "")
+                    + f'<div style="background:{CARD};border:1.5px solid {LINE};border-radius:9px;padding:7px 9px;font-size:12px;color:#fff;font-weight:700;text-align:left">'
+                      f'<span style="color:{NODE_C[k]};font-family:Space Mono,monospace;font-size:9px;letter-spacing:.1em;display:block">{k.upper()}</span>{escape(t)}</div>'
+                    for j, (k, t) in enumerate(p["flow"]))
+    back = '<div style="position:absolute;left:34px;top:-14px;width:270px;height:380px;background:#fff;border-radius:10px;transform:rotate(7deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.4);padding:30px 24px;box-sizing:border-box">' + "".join(f'<div style="height:9px;border-radius:5px;background:#E6E9F2;margin:12px 0;width:{w}%"></div>' for w in (80, 95, 70, 90, 60, 85, 75, 92, 66)) + '</div>'
+    front = (f'<div style="position:absolute;left:0;top:0;width:270px;height:380px;background:{INK};border-radius:10px;transform:rotate(-5deg);box-shadow:0 40px 70px -24px rgba(0,0,0,.6);padding:22px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px">'
+             f'<div style="display:flex;align-items:center;gap:6px;font-family:Manrope,sans-serif;font-weight:800;color:#fff;font-size:14px"><span style="width:8px;height:8px;border-radius:50%;background:{LIME}"></span>{escape(cfg.BRAND["wordmark"])}</div>'
+             f'<div style="font-family:Manrope,sans-serif;font-weight:800;color:#fff;font-size:22px;line-height:1.08;letter-spacing:-.02em">{escape(p["name"])}</div>'
+             f'<div style="margin-top:auto">{nodes}</div></div>')
+    return f'<div style="position:relative;width:310px;height:390px">{back}{front}</div>'
+
+
+def mock_xlsx(p, cfg):
+    cols = 5
+    head = "".join(f'<div style="background:#E9EDF7;font-size:10px;font-weight:700;color:#4A5370;padding:6px">{c}</div>' for c in "ABCDE")
+    vals = [("Example row", "14", "2", "OK"), ("Example row", "6", "1", "REORDER"), ("Example row", "40", "1.5", "OK"), ("Example row", "9", "3", "HIGH"), ("Example row", "22", "2", "OK"), ("Example row", "3", "1", "REORDER")]
+    rows = ""
+    for a, b, c, d in vals:
+        good = d == "OK"
+        rows += (f'<div style="padding:7px 6px;font-size:10px;color:#333">{a}</div><div style="padding:7px 6px;font-size:10px;color:#333">{b}</div><div style="padding:7px 6px;font-size:10px;color:#333">{c}</div>'
+                 f'<div style="padding:7px 6px;font-size:10px;color:#333">=f(x)</div><div style="padding:4px 6px"><span style="display:inline-block;border-radius:5px;padding:3px 6px;font-size:9px;font-weight:800;'
+                 f'background:{"#DFF7D0" if good else "#FFD9D3"};color:{"#1E7A2E" if good else "#B4231A"}">{d}</span></div>')
+    return (f'<div style="width:400px;background:#fff;border-radius:14px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 70px -24px rgba(0,0,0,.55)">'
+            f'<div style="background:#1F7A45;color:#fff;font-size:12px;font-weight:700;padding:9px 12px;display:flex;gap:8px;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:#fff;opacity:.7"></span>{escape(p["name"])}.xlsx</div>'
+            f'<div style="display:grid;grid-template-columns:1.6fr .7fr .7fr .8fr 1fr;border-top:1px solid #E6E9F2">{head}{rows}</div></div>')
+
+
+def mock_docx(p, cfg):
+    lines = "".join(f'<div style="height:8px;border-radius:4px;background:#E6E9F2;margin:10px 0;width:{w}%"></div>' for w in (90, 75, 85, 60, 88, 70, 80))
+    return (f'<div style="width:290px;height:380px;background:#fff;border-radius:10px;transform:rotate(-4deg);box-shadow:0 40px 70px -24px rgba(0,0,0,.55);padding:26px 24px;box-sizing:border-box">'
+            f'<div style="height:6px;width:60px;background:#2B5BD7;border-radius:3px"></div><div style="font-family:Manrope,sans-serif;font-weight:800;font-size:20px;color:{INK};margin:14px 0 6px">SOP template</div>'
+            f'{lines}<div style="margin-top:16px;border:2px dashed #C9D2EA;border-radius:8px;padding:10px;font-size:11px;color:#6B7390">1. ________________<br>2. ________________<br>3. ________________</div></div>')
+
+
+def cover(E, cfg, p):
+    c1, c2 = PAL[p["cat"]][p["id"] % 3]
+    light = p["cat"] in LIGHT_TXT
+    tc, sc = ("#fff", "rgba(255,255,255,.88)") if light else (INK, "rgba(11,16,32,.75)")
+    n = len(p["name"])
+    fs = 66 if n < 20 else (58 if n < 27 else 50)
+    mock = {"pdf": mock_pdf, "xlsx": mock_xlsx, "docx": mock_docx}[p["fmt"]](p, cfg)
+    fmt = {"pdf": "PDF blueprint", "xlsx": "Excel workbook", "docx": "Word template"}[p["fmt"]]
+    ang = (p["id"] * 37) % 180
+    return (f'<div style="position:absolute;inset:0;background:linear-gradient({ang}deg,{c1},{c2})"></div>'
+            f'<div style="position:absolute;inset:0;background-image:radial-gradient({"rgba(255,255,255,.25)" if light else "rgba(11,16,32,.12)"} 1.5px,transparent 1.5px);background-size:26px 26px"></div>'
+            f'<div style="position:absolute;right:-80px;bottom:-120px;width:560px;height:560px;border-radius:50%;background:rgba(255,255,255,.28)"></div>'
+            f'<div style="position:absolute;inset:0;padding:54px 60px;display:flex;gap:30px;font-family:Inter,sans-serif">'
+            f'<div style="flex:1.15;display:flex;flex-direction:column">'
+            f'<div style="display:flex;gap:10px;align-items:center"><span style="background:{INK};color:{LIME};font-family:Space Mono,monospace;font-weight:700;font-size:18px;border-radius:999px;padding:7px 14px">WF-{p["id"]:02d}</span>'
+            f'<span style="background:rgba(255,255,255,.55);color:{INK};font-weight:700;font-size:18px;border-radius:999px;padding:7px 14px">{escape(cfg.CATEGORIES[p["cat"]])}</span></div>'
+            f'<div style="font-family:{disp(cfg)};font-weight:800;font-size:{fs}px;line-height:1.02;letter-spacing:-.035em;color:{tc};margin-top:30px">{escape(p["name"])}</div>'
+            f'<div style="font-size:25px;line-height:1.35;color:{sc};margin-top:16px">{escape(p["tagline"])}</div>'
+            f'<div style="display:flex;flex-direction:column;gap:9px;margin-top:24px">' + "".join(f'<span style="font-size:20px;font-weight:600;color:{tc}">✓ {escape(x)}</span>' for x in p["includes"][1:4]) + '</div>'
+            f'<div style="margin-top:auto;display:flex;align-items:center;gap:14px"><span style="background:{INK};color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;font-size:26px;font-family:{disp(cfg)}">{E.money(cfg, p["price"])}</span>'
+            f'<span style="font-weight:700;font-size:20px;color:{sc}">{fmt}</span></div></div>'
+            f'<div style="flex:1;display:flex;align-items:center;justify-content:center"><div style="zoom:{1.42 if p["fmt"] == "xlsx" else 1.22}">{mock}</div></div></div>'), c1
+
+
+_site_css_v1 = site_css
+
+
+def hero(E, cfg, img):
+    picks = cfg.SITE["hero_slides"]
+    ps = [next(x for x in cfg.PRODUCTS if x["slug"] == s) for s in picks]
+    sl = "".join(f'<a class="nf-slide{" on" if i == 0 else ""}" href="products/{p["slug"]}.html"><img class="nf-shot" src="{img(p)}" alt="{escape(p["name"])}" width="640" height="360">'
+                 f'<span class="nf-bar"><b>{escape(p["name"])}</b><em>{E.money(cfg, p["price"])}</em></span></a>' for i, p in enumerate(ps))
+    dots = "".join(f'<button class="nf-dot{" on" if i == 0 else ""}" aria-label="Slide {i+1}"></button>' for i in range(len(ps)))
+    return f'<div class="nf-hero v2 fade d3"><div class="nf-track">{sl}</div><div class="nf-dots">{dots}</div></div>'
+
+
+def site_css(E, cfg):
+    return _site_css_v1(E, cfg) + f"""
+.nf-hero.v2{{padding:16px;min-height:0;background:#151B2E}}.nf-hero.v2 .nf-track{{height:auto;aspect-ratio:16/9}}
+.nf-hero.v2 .nf-slide{{display:block;text-decoration:none}}.nf-shot{{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}}
+.nf-bar{{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(11,16,32,.85);backdrop-filter:blur(8px);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px}}
+.hero .lead .hl{{background:none;color:{LIME};padding:0;font-weight:600}}
+.nf-bar em{{font-style:normal;color:{LIME};font-weight:800}}
+.card .thumb img{{transition:transform .5s cubic-bezier(.2,.8,.2,1)}}.card:hover .thumb img{{transform:scale(1.04)}}.card .thumb{{overflow:hidden}}
+"""
