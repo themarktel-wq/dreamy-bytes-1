@@ -275,7 +275,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 h1,h2,h3{font-family:'%(display)s',Inter,sans-serif;letter-spacing:-.035em;line-height:1.05}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.bar{background:var(--ink);color:#fff;text-align:center;font-size:13.5px;padding:9px 16px}.bar b{color:var(--hi)}.bar a{text-decoration:underline;color:var(--hi)}
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:13.5px;padding:9px 16px}.bar b{color:var(--hi)}.bar .hl{color:var(--ink)}.bar a{text-decoration:underline;color:var(--hi)}
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .logo{display:flex;align-items:center;gap:9px;font-family:'%(display)s';font-weight:800;font-size:23px;letter-spacing:-.035em}.logo svg{width:34px;height:34px}
