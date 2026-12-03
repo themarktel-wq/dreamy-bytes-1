@@ -1,0 +1,352 @@
+[
+ {
+  "id": "d20261204-A01",
+  "niche": "Etsy-style craft sellers",
+  "type": "single-file-html-app-or-builder",
+  "name": "FeeStack: Per-Order Marketplace Fee and True Profit Pricer",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Per-listing pricer that stacks listing renewal, transaction, payment processing, optional offsite-ads fee, shipping label, packaging, materials, labour and an ad-spend allowance, then shows net profit per order, the price needed for a target margin and how much a $10 vs $60 order is squeezed by fixed fees.",
+  "persona": "Part-time maker selling on Etsy-style marketplaces who prices by feel.",
+  "pain_points": [
+   "Fees are a stack, fixed fees punish small orders",
+   "Offsite ads change the margin on some orders",
+   "Labour and packaging forgotten"
+  ],
+  "pitch_points": [
+   "See net per order",
+   "Price for a target margin",
+   "Edit every fee as rules change"
+  ],
+  "spec": "Single-file HTML (localStorage, no network). Fee profile (editable, labelled 'verify on the marketplace fee page'; defaults shown as examples from Etsy US per third-party guides: listing 0.20, transaction 6.5% of item+shipping, processing 3% + 0.25, offsite ads 15% with a 'applies to X% of orders' slider and cap 100). Product entry: name, item price, shipping charged, shipping label cost, packaging cost, materials cost, minutes of labour x hourly wage target, ad spend per sale (CPA), expected return/refund % . Calc: order_total=price+shipping; fees=listing/ expected sales per listing renewal? (input: sales per renewal period, default 1) + 6.5%*order_total + 3%*order_total+0.25 + ads%*order_total*p_offsite; net = order_total - fees - label - packaging - materials - labour - CPA - refund_reserve; margin = net/order_total; price_for_margin = solve linear: p*(1 - t - proc - ads*q) ... derived closed form (document it). Views: single product, table of up to 50 products sorted by margin, 'fixed-fee squeeze' chart-free table at prices 10/20/40/60. CSV/JSON export. Sample products (3) labelled SAMPLE. Tests (node): price 30, ship 0, fees: 0.20+1.95+(0.90+0.25)=3.30; with offsite 15% -> +4.50; materials 5, packaging 1, label 0, labour 0 -> net numbers; closed-form price_for_margin consistency check (plug back gives target margin within 1e-9). Phone-width check. Evidence E1, E3. No tax advice.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A02",
+  "niche": "Etsy-style craft sellers",
+  "type": "excel-google-sheets-template",
+  "name": "Material Price Shock Sheet: Which Products Fall Below Margin?",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Bill-of-materials sheet where changing a supplier price (wax, silver, fabric, filament) instantly re-costs every product that uses it and lists the products that fall below the maker's target margin, with the price increase each would need.",
+  "persona": "Maker with 10-60 products and 20-100 materials (candles, soap, jewellery, textiles).",
+  "pain_points": [
+   "Supplier price rises silently eat margin",
+   "COGS misses labour and overhead",
+   "No list of products to reprice"
+  ],
+  "pitch_points": [
+   "One change re-costs everything",
+   "Reprice list",
+   "Batch yield handled"
+  ],
+  "spec": "Sheets: Materials (id, name, unit, pack price, pack qty, waste % -> unit cost; supplier; last updated), Recipes (product, material id, qty per batch), Products (product, batch yield units, labour minutes per batch, wage rate, overhead per unit (input or % of materials), packaging unit cost, current retail price, wholesale price, target margin), Costing (product, material cost per unit via SUMPRODUCT/SUMIFS, labour per unit, overhead, total COGS, retail margin, wholesale margin, price needed for target = COGS/(1-target), flag), Shock (input: material id + new pack price or +x%; shows new COGS, new margin and delta for affected products via helper columns), Instructions. Keystone check column: wholesale = 2 x COGS reference (Craftybase example shown as note only). 12 sample materials, 8 products labelled SAMPLE. Compatible with Excel and Google Sheets (no dynamic arrays; helper columns). Verify recalc, zero errors, 3 expected-value checks (e.g. candle: wax 2.00, wick 0.30, jar 1.50, labour 10 min at 18/h=3.00 -> COGS 6.80 plus overhead). Evidence E3. Differs from d20261202-B02 (farmers-market price calculator): BOM + shock re-costing across products.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A03",
+  "niche": "Etsy-style craft sellers",
+  "type": "single-file-html-app-or-builder",
+  "name": "LineSheet: Wholesale Price List and Order Form Builder",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Builds a printable wholesale line sheet and order form from the maker's products: wholesale price from retail or COGS (keystone default editable), case packs, minimum order, lead time, terms text, with an order total calculator the buyer can fill in on screen.",
+  "persona": "Maker approached by a gift shop or boutique asking for wholesale.",
+  "pain_points": [
+   "No wholesale price list or terms",
+   "Unsure wholesale price is profitable",
+   "Order forms in email threads"
+  ],
+  "pitch_points": [
+   "Professional line sheet in minutes",
+   "Margin check per line",
+   "Order total calculator"
+  ],
+  "spec": "Single-file HTML. Business info (name, contact, logo upload as data URL, terms: minimum order value, case pack rules, lead time, payment terms text, shipping notes). Products table (SKU, name, image data URL optional, retail price, COGS optional, wholesale price: mode keystone = retail/2 or custom or cost x multiplier, case pack qty, min qty). Margin warnings if wholesale < COGS x user margin. Outputs: (1) print-ready line sheet (A4 grid), (2) buyer order form view: quantities per SKU respecting case packs, line totals, order total, minimum check, printable/copyable order summary text, (3) CSV export. localStorage and JSON backup. Tests: keystone 32 retail -> 16 wholesale; case pack 6 enforced; minimum order $150 flagged; totals with 3 lines. Phone-width + print view check. Evidence E3. No legal terms template beyond editable text.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A04",
+  "niche": "Etsy-style craft sellers",
+  "type": "single-file-html-app-or-builder",
+  "name": "CustomQuote: Commission Quote, Deposit and Revision Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Custom-order desk for makers: build a quote from materials and hours, set deposit and included revisions, track each commission through stages with due dates and a message template for every stage.",
+  "persona": "Maker taking custom or personalised orders by DM and email.",
+  "pain_points": [
+   "Quotes by guesswork",
+   "Customers add changes mid-way",
+   "Deposits and due dates tracked in chats"
+  ],
+  "pitch_points": [
+   "Quote with deposit",
+   "Revision allowance",
+   "Stage messages ready"
+  ],
+  "spec": "Single-file HTML. Commission entity: customer, item description, quote lines (material cost, hours x rate, extras, rush %), deposit % and amount, included revision rounds, extra revision price, due date, status (enquiry, quoted, deposit paid, in progress, awaiting approval, shipped, complete), payments log (amount, date, method). Dashboard: due soon/overdue, unpaid balances. Message templates for quote, deposit request, progress photo, approval, shipping (copy buttons). Print quote. CSV export, localStorage. Tests: quote 3 lines + rush 20% , deposit 50%, balance; revision overage; overdue flags. Phone-width check. Evidence E3 only (Low).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261204-A05",
+  "niche": "Etsy-style craft sellers",
+  "type": "excel-google-sheets-template",
+  "name": "Channel Margin Compare: Marketplace vs Own Shop vs Fair vs Wholesale",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Spreadsheet that shows net profit per unit for the same product sold on a marketplace, an own web shop, at a craft fair and wholesale, with each channel's fees, shipping, booth share and ads, so the maker knows where to push each product.",
+  "persona": "Maker selling the same products through several channels.",
+  "pain_points": [
+   "Unknown which channel earns more",
+   "Fair costs hidden in booth fees",
+   "Wholesale margin unclear"
+  ],
+  "pitch_points": [
+   "Net per unit by channel",
+   "Break-even units per fair",
+   "Channel ranking per product"
+  ],
+  "spec": "Sheets: Products (name, COGS from user or linked cell, retail price), Channels (marketplace fees editable: listing, transaction %, processing %+fixed, ads %, avg shipping subsidy; own shop: platform processing % + fixed (example 2.9% + 0.30 per Shopify-style card rate, editable), ads CPA; fair: booth fee, travel, card fee % + fixed (example 2.6% + 0.10), expected units sold per event -> cost per unit; wholesale: price factor (keystone 0.5 editable), shipping), Compare (per product x channel net per unit and margin; best channel via INDEX/MATCH; fair break-even units = fixed costs/(price - variable cost)), Instructions. No benchmark claims; examples labelled 'examples only, verify current fees'. 6 sample products labelled SAMPLE. Verify recalc and expected values (price 30, COGS 8, marketplace fees 3.30 -> 18.70; wholesale 15 - 8 = 7). Evidence E1, E3, E4. Differs from memory xlsx-05 (Etsy seller profit tracker).",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A06",
+  "niche": "print-on-demand sellers",
+  "type": "single-file-html-app-or-builder",
+  "name": "PODMargin: Plan Break-Even and True Profit per Design",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "POD pricing tool that compares providers or plan tiers (free vs paid membership) on the seller's real monthly orders, shows the order count where a paid plan pays for itself, and builds true profit per sale including shipping, marketplace fees, ad cost and a remake/refund allowance.",
+  "persona": "Etsy/Shopify print-on-demand seller (apparel, mugs, posters) with 20-500 orders a month.",
+  "pain_points": [
+   "Plan prices and base costs change",
+   "Calculators omit ads, returns and remakes",
+   "Unclear if a paid plan is worth it"
+  ],
+  "pitch_points": [
+   "Break-even orders for a plan",
+   "True profit per sale",
+   "Compare providers side by side"
+  ],
+  "spec": "Single-file HTML. Provider profiles (editable table; examples shown as labelled examples from P2: Gildan tee base 7.25 / 8.11 / 6.04 reported in a Nov 2026 test, plan fees 24.99 or 39 monthly; all must be editable and flagged 'verify current price'). Product line: name, provider, plan, base cost, shipping (first item/additional), selling price, free-shipping toggle, marketplace fee set (same editable fee structure as FeeStack-like: transaction %, processing % + fixed, ads %), CPA ad cost per sale, refund/remake allowance %, design/other costs per month. Calcs: net = price - base - shipping - fees - CPA - remake% * (base+shipping) ; plan break-even orders = plan_fee/(base_free - base_paid per order) when paid base lower; monthly profit scenarios for N orders (slider) per plan; margin vs benchmark note (vendor guides state 20-40%, shown as reference only). Tests: tee price 24.99, base 8.11 free vs 6.04 paid, fee 29 -> break-even ceil(29/2.07)=15 orders; net per sale formulas; remake allowance. Phone-width check. Evidence P1, P2.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A07",
+  "niche": "print-on-demand sellers",
+  "type": "single-file-html-app-or-builder",
+  "name": "DesignLedger: Asset Licence and Trademark Check Log for POD Designs",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Per-design record of every asset used (own artwork, stock, font, AI-generated element), its licence terms (commercial use allowed? print-on-demand allowed? attribution?), proof file/date, and the checks run (trademark database, platform IP policy, reverse image search), with a risk flag and an export you can keep if a takedown arrives.",
+  "persona": "POD seller with many designs and mixed assets.",
+  "pain_points": [
+   "Stock assets often exclude POD or are personal-use only",
+   "Takedowns remove listings automatically",
+   "No records proving ownership or licence"
+  ],
+  "pitch_points": [
+   "One licence record per design",
+   "Pre-publish checklist",
+   "Exportable evidence file"
+  ],
+  "spec": "Single-file HTML (localStorage + JSON/CSV/printable). Entities: designs (id, title, text on design, listings/URLs notes, status draft/live/removed, date), assets (design id, type: own/stock/font/AI/other, source, licence name, commercial allowed Y/N/unknown, POD/merch allowed Y/N/unknown, attribution required, licence URL/note, proof reference (file name), purchase/download date), checks (design id, check type: trademark search (which database, query, date, result), platform IP policy read (date), reverse image search (date, result), notes). Risk flag logic: any asset with commercial/POD = N or unknown -> red; text design with no trademark check -> amber; all green only when every asset Y/Y with proof and checks done. Pre-publish checklist per design. Reports: designs by risk, evidence sheet per design (printable). Tests: flag logic cases (6 combos), export round trip. README says: record keeper and checklist, not legal advice; Etsy IP policy and local law decide. Evidence P4 (Med-Low).",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A08",
+  "niche": "print-on-demand sellers",
+  "type": "excel-google-sheets-template",
+  "name": "POD Design Test Tracker: Keep, Fix or Kill by Numbers",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Sheet that tracks each design x product x platform from launch: views, favourites, orders, ad spend, profit and age, then labels it keep, fix or kill using thresholds the seller sets and shows which design themes earn per listing.",
+  "persona": "POD seller with dozens of listings and no pruning routine.",
+  "pain_points": [
+   "Listings accumulate without results",
+   "Ad spend spread over losers",
+   "No rule for when to stop"
+  ],
+  "pitch_points": [
+   "Weekly keep/kill list",
+   "Theme comparison",
+   "Profit per listing"
+  ],
+  "spec": "Sheets: Settings (kill rules: days live >= N and orders = 0; ad spend > X with profit < Y; fix rule: views > A and orders = 0; thresholds user-set, defaults illustrative), Listings (design id, theme/tag, product, platform, launch date, views, favourites, orders, revenue, product+shipping cost, fees, ad spend; formulas: profit, profit per view, conversion = orders/views, age days, verdict via nested IF), Themes (SUMIFS by theme: listings, orders, profit, profit per listing), Weekly (top 10 / bottom 10 using LARGE/SMALL + INDEX with tie-breaker helper), Instructions. 25 sample listings labelled SAMPLE. Verify recalc and expected values. Evidence P1 (Low). No performance benchmarks claimed.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261204-A09",
+  "niche": "print-on-demand sellers",
+  "type": "single-file-html-app-or-builder",
+  "name": "ReprintLog: POD Defect, Remake and Provider Claim Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Logs every defective, late or wrong POD order with photos reference, provider, cost of remake or refund and claim status, then scores each provider by defect rate and net cost so the seller can switch providers on data.",
+  "persona": "POD seller dealing with print defects and delays.",
+  "pain_points": [
+   "Quality varies between providers",
+   "Claims not filed in time",
+   "Real cost of defects hidden"
+  ],
+  "pitch_points": [
+   "Defect rate per provider",
+   "Claim deadlines",
+   "Cost per 100 orders"
+  ],
+  "spec": "Single-file HTML. Providers (name, claim window days user-set, contact), orders log (order id, date, provider, product, qty, item cost, outcome: OK/defect/late/wrong/lost, issue note, evidence file reference, customer remedy (reprint/refund/partial/none) and cost, provider credit claimed Y/N, claim submitted date, claim result and credit amount). Calc: defect rate = issues/orders per provider and product; net cost = remedy cost - credits; cost per 100 orders; claim due date = order date + window; overdue claims list. Needs 'orders count' input per provider/month to compute rates (manual entry or CSV paste). Provider scorecard table with sorting. CSV export, localStorage. Tests: 200 orders, 8 issues -> 4%; credit 15 of 40 cost -> net 25; claim deadline flags. Phone-width check. Evidence P5 (Low).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261204-A10",
+  "niche": "print-on-demand sellers",
+  "type": "excel-google-sheets-template",
+  "name": "POD Monthly P&L by Platform Sheet",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Monthly profit and loss for a POD business by platform (marketplace, own store, social shop) including provider invoices, marketplace fees, ad spend, refunds, plan fees and tools, with margin and ad-efficiency (ROAS, CPA) lines.",
+  "persona": "POD seller with several channels and tools.",
+  "pain_points": [
+   "Profit unclear across platforms",
+   "Tool and plan fees forgotten",
+   "Ad efficiency not tracked"
+  ],
+  "pitch_points": [
+   "Monthly profit by platform",
+   "ROAS and CPA lines",
+   "Tools cost visible"
+  ],
+  "spec": "Sheets: Months (12 columns) x Platforms (up to 4) blocks with inputs: revenue (orders, gross sales, shipping charged), provider cost (base + shipping), marketplace fees, payment fees, refunds, ad spend, plan/tools fees; Summary (net profit per platform and total, margin %, ROAS = revenue/ad spend, CPA = ad spend/orders, profit per order), Charts-free trend table, Annual totals, Instructions. 3 months sample labelled SAMPLE. Verify recalc and expected values. No tax advice. Evidence P1 (Low-Med). Differs from xlsx-05: POD costs and multi-platform.",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A11",
+  "niche": "dropshipping stores",
+  "type": "single-file-html-app-or-builder",
+  "name": "DropMath: Break-Even ROAS, Returns and Contribution Calculator",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Per-product calculator for dropshippers that counts product cost, shipping, payment fees, return/refund reserve and COD return cost, then gives contribution per sale, break-even ROAS and CPA, the ROAS needed with a 20-30% buffer and what a higher return rate does to profit.",
+  "persona": "Shopify dropshipper testing products with paid ads.",
+  "pain_points": [
+   "Sales but losses after ads and returns",
+   "ROAS targets copied from videos",
+   "Return rate impact ignored"
+  ],
+  "pitch_points": [
+   "Break-even ROAS per product",
+   "Return-rate what-if",
+   "Decide kill/scale numbers"
+  ],
+  "spec": "Single-file HTML. Product entry: selling price, product cost, shipping cost to customer, payment fee % and fixed (editable), platform fee, return/refund rate %, cost lost per return (product cost not recoverable % + return shipping), chargeback reserve % (default blank), COD mode toggle (COD orders: RTO rate %, forward + return shipping loss per RTO, confirmation cost per order). Calcs: contribution = price - cost - shipping - fees - reserve - rate*(loss per return); break-even CPA = contribution; break-even ROAS = price / contribution; target ROAS = break-even x (1 + buffer) with buffer slider 20-30%; profit at given ROAS; table of return rate 0-40% vs contribution; multiple products list with CSV. Reference notes show vendor guidance ('3:1 healthy, 2.5x rough break-even; 20% returns can cut 25% gross margin to ~5%') as unverified context. Tests: price 40, cost 12, ship 5, fee 2.9%+0.30 = 1.46, returns 10% losing 12+5=17 -> 1.7 => contribution 40-12-5-1.46-1.7=19.84; BE ROAS = 2.016; COD example with RTO 25%. Phone-width check. Evidence D1, D2.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A12",
+  "niche": "dropshipping stores",
+  "type": "single-file-html-app-or-builder",
+  "name": "VerifyDesk: COD Order Verification and RTO Tracker",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Desk for Pakistani COD stores to log each order, record confirmation attempts (call, WhatsApp, OTP), mark outcome (delivered, RTO, cancelled) and see RTO rate by city, courier, product and verification method, with the money lost per RTO and a simple user-defined high-risk rule.",
+  "persona": "COD dropshipper or e-commerce store owner in Pakistan or a similar market.",
+  "pain_points": [
+   "High RTO on COD parcels",
+   "No record of which verification works",
+   "Cost of returns unclear"
+  ],
+  "pitch_points": [
+   "Know your own RTO rate",
+   "See which method and city fail",
+   "Cost per RTO in PKR"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV import/export, Urdu/English labels optional). Order entry/import: order id, date, customer name/phone, city, product, price, ad source, courier, shipping cost out, shipping cost return (user-set), verification: method (none/call/WhatsApp/OTP), attempts, result (confirmed/no answer/refused), outcome (pending/delivered/RTO/cancelled), RTO reason. Calc: RTO rate = RTO/dispatched in a chosen period (Markaz definition); by city/courier/product/method/source; verified vs unverified RTO comparison from the user's own data (no external rates assumed); cost per RTO = out + return shipping + packaging + lost margin if damaged (user-set %); weekly loss total. High-risk rule builder: user picks conditions (e.g. city list, order value above X, new customer, no verification) and sees how many past orders would have been flagged and their RTO rate (back-test on own data only). Printable weekly report. Tests: 20 sample orders -> expected rates; back-test counts; CSV round trip. Phone-width check. README: figures in research are vendor/model claims, not measured. Evidence D2 (Low). Differs from 2026-12-03 A03 COD Settlement Desk (rider cash).",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A13",
+  "niche": "dropshipping stores",
+  "type": "excel-google-sheets-template",
+  "name": "Dropship Supplier Scorecard Sheet",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Scores each dropshipping supplier on processing time, delivery time, late orders, defect/refund rate, communication and chargebacks from the store's own orders and shows which supplier is costing the most per order.",
+  "persona": "Dropshipper with 2-10 suppliers.",
+  "pain_points": [
+   "Late shipping hurts reviews",
+   "Refunds and chargebacks from one supplier hidden",
+   "No data to drop a supplier"
+  ],
+  "pitch_points": [
+   "Supplier ranking",
+   "Cost of problems per order",
+   "Evidence for switching"
+  ],
+  "spec": "Sheets: Suppliers (name, country, promised processing days, promised delivery days), Orders (order id, date, supplier, product, order value, supplier cost, date shipped, date delivered, promised delivery date, late Y/N formula, refund amount, chargeback Y/N, complaint note), Scorecard (per supplier via COUNTIFS/AVERAGEIFS/SUMIFS: orders, avg processing days, avg delivery days, late %, refund %, chargeback count, total problem cost = refunds + chargeback fees (input per chargeback) , problem cost per order; composite score with weights the user sets (default equal; documented)), Dashboard (rank via RANK, flags), Instructions. 40 sample orders labelled SAMPLE. Verify recalc and expected values. Context from D4 (58% stop after three delays: shown as vendor/study claim). Evidence D4 (Low-Med).",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261204-A14",
+  "niche": "dropshipping stores",
+  "type": "n8n-workflows",
+  "name": "Late Order Update Flow: Tracking Check and Customer Message",
+  "price_usd": 39,
+  "price_pkr": 10920,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "n8n workflow that reads an orders Sheet, flags orders past their promised ship or delivery date, drafts a polite delay message to each customer and lists the orders to chase with the supplier, before customers complain or open disputes.",
+  "persona": "Dropshipper handling support alone.",
+  "pain_points": [
+   "Customers write after delays",
+   "Disputes and chargebacks from silence",
+   "Supplier status checked by hand"
+  ],
+  "pitch_points": [
+   "Proactive delay messages",
+   "Daily chase list",
+   "Log of contact"
+  ],
+  "spec": "tools/n8n workflow JSON validated with sim.js: Schedule trigger daily -> Google Sheets read (Orders: order id, customer email/phone, product, supplier, order date, promised ship date, shipped date, tracking no, promised delivery date, delivered Y/N, status) -> Code node computes late flags (shipped late if today > promised ship date and shipped empty; delivery late if today > promised delivery and not delivered) -> IF branches -> Gmail/SMTP draft nodes (drafts only, user sends) with template: apology, reason placeholder, new estimate field, tracking link -> append to Contact Log sheet (order id, date, template used) and avoid repeat messages within N days (dedupe via log lookup) -> daily digest email of orders to chase by supplier. Credentials placeholders only, no real accounts. Tests (sim.js): sample orders produce expected flags and dedupe. QA states: simulator only, not run on live Sheets/Gmail. README: messaging/consent rules vary by region. Evidence D4 (Low-Med).",
+  "score_40": 25,
+  "confidence": "low"
+ }
+]
