@@ -1,0 +1,1597 @@
+{
+ "file": "/home/user/dreamy-bytes-1/product-agent/daily/2026-12-04/lane-A/products/material-price-shock-sheet/Material-Price-Shock-Sheet.xlsx",
+ "checks": [
+  [
+   "Materials",
+   "G6",
+   8.0,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G7",
+   0.3,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G8",
+   1.5,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G9",
+   0.09795918367346938,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G10",
+   0.9,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G11",
+   14.43298969072165,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G12",
+   0.4,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G13",
+   0.08,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G14",
+   1.8,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G15",
+   4.3478260869565215,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G16",
+   0.06,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Materials",
+   "G17",
+   0.036,
+   1e-12,
+   "unit cost"
+  ],
+  [
+   "Costing",
+   "B6",
+   38.0,
+   1e-12,
+   "batch"
+  ],
+  [
+   "Costing",
+   "C6",
+   3.8,
+   1e-12,
+   "mat/unit"
+  ],
+  [
+   "Costing",
+   "D6",
+   3.0,
+   1e-12,
+   "labour"
+  ],
+  [
+   "Costing",
+   "E6",
+   0.5,
+   1e-12,
+   "overhead"
+  ],
+  [
+   "Costing",
+   "F6",
+   0.7,
+   1e-12,
+   "pack"
+  ],
+  [
+   "Costing",
+   "G6",
+   8.0,
+   1e-12,
+   "COGS"
+  ],
+  [
+   "Costing",
+   "H6",
+   0.6666666666666666,
+   1e-12,
+   "retail margin"
+  ],
+  [
+   "Costing",
+   "I6",
+   0.3333333333333333,
+   1e-12,
+   "wholesale margin"
+  ],
+  [
+   "Costing",
+   "J6",
+   20.0,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Costing",
+   "K6",
+   "OK",
+   0,
+   "flag"
+  ],
+  [
+   "Costing",
+   "L6",
+   "Under 2 x cost",
+   0,
+   "keystone"
+  ],
+  [
+   "Shock",
+   "B33",
+   "Yes",
+   0,
+   "uses"
+  ],
+  [
+   "Shock",
+   "C33",
+   8.0,
+   1e-12,
+   "cogs today"
+  ],
+  [
+   "Shock",
+   "D33",
+   8.4,
+   1e-12,
+   "cogs after"
+  ],
+  [
+   "Shock",
+   "E33",
+   0.40000000000000036,
+   1e-12,
+   "delta"
+  ],
+  [
+   "Shock",
+   "F33",
+   0.6666666666666666,
+   1e-12,
+   "margin today"
+  ],
+  [
+   "Shock",
+   "G33",
+   0.65,
+   1e-12,
+   "margin after"
+  ],
+  [
+   "Shock",
+   "H33",
+   -0.016666666666666607,
+   1e-12,
+   "margin change"
+  ],
+  [
+   "Shock",
+   "I33",
+   21.0,
+   1e-12,
+   "needed after"
+  ],
+  [
+   "Shock",
+   "J33",
+   -3.0,
+   1e-12,
+   "increase"
+  ],
+  [
+   "Shock",
+   "K33",
+   "OK",
+   0,
+   "flag after"
+  ],
+  [
+   "Shock",
+   "M33",
+   "OK",
+   0,
+   "flag today"
+  ],
+  [
+   "Costing",
+   "B7",
+   52.69387755102041,
+   1e-12,
+   "batch"
+  ],
+  [
+   "Costing",
+   "C7",
+   5.2693877551020405,
+   1e-12,
+   "mat/unit"
+  ],
+  [
+   "Costing",
+   "D7",
+   3.3,
+   1e-12,
+   "labour"
+  ],
+  [
+   "Costing",
+   "E7",
+   0.5,
+   1e-12,
+   "overhead"
+  ],
+  [
+   "Costing",
+   "F7",
+   0.7,
+   1e-12,
+   "pack"
+  ],
+  [
+   "Costing",
+   "G7",
+   9.76938775510204,
+   1e-12,
+   "COGS"
+  ],
+  [
+   "Costing",
+   "H7",
+   0.6510932944606415,
+   1e-12,
+   "retail margin"
+  ],
+  [
+   "Costing",
+   "I7",
+   0.30218658892128286,
+   1e-12,
+   "wholesale margin"
+  ],
+  [
+   "Costing",
+   "J7",
+   27.137188208616777,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Costing",
+   "K7",
+   "OK",
+   0,
+   "flag"
+  ],
+  [
+   "Costing",
+   "L7",
+   "Under 2 x cost",
+   0,
+   "keystone"
+  ],
+  [
+   "Shock",
+   "B34",
+   "Yes",
+   0,
+   "uses"
+  ],
+  [
+   "Shock",
+   "C34",
+   9.76938775510204,
+   1e-12,
+   "cogs today"
+  ],
+  [
+   "Shock",
+   "D34",
+   10.16938775510204,
+   1e-12,
+   "cogs after"
+  ],
+  [
+   "Shock",
+   "E34",
+   0.40000000000000036,
+   1e-12,
+   "delta"
+  ],
+  [
+   "Shock",
+   "F34",
+   0.6510932944606415,
+   1e-12,
+   "margin today"
+  ],
+  [
+   "Shock",
+   "G34",
+   0.6368075801749271,
+   1e-12,
+   "margin after"
+  ],
+  [
+   "Shock",
+   "H34",
+   -0.014285714285714346,
+   1e-12,
+   "margin change"
+  ],
+  [
+   "Shock",
+   "I34",
+   28.24829931972789,
+   1e-12,
+   "needed after"
+  ],
+  [
+   "Shock",
+   "J34",
+   0.24829931972789154,
+   1e-12,
+   "increase"
+  ],
+  [
+   "Shock",
+   "K34",
+   "Reprice",
+   0,
+   "flag after"
+  ],
+  [
+   "Shock",
+   "M34",
+   "OK",
+   0,
+   "flag today"
+  ],
+  [
+   "Costing",
+   "B8",
+   24.0,
+   1e-12,
+   "batch"
+  ],
+  [
+   "Costing",
+   "C8",
+   2.0,
+   1e-12,
+   "mat/unit"
+  ],
+  [
+   "Costing",
+   "D8",
+   2.0,
+   1e-12,
+   "labour"
+  ],
+  [
+   "Costing",
+   "E8",
+   0.3,
+   1e-12,
+   "overhead"
+  ],
+  [
+   "Costing",
+   "F8",
+   0.4,
+   1e-12,
+   "pack"
+  ],
+  [
+   "Costing",
+   "G8",
+   4.7,
+   1e-12,
+   "COGS"
+  ],
+  [
+   "Costing",
+   "H8",
+   0.6642857142857144,
+   1e-12,
+   "retail margin"
+  ],
+  [
+   "Costing",
+   "I8",
+   0.32857142857142857,
+   1e-12,
+   "wholesale margin"
+  ],
+  [
+   "Costing",
+   "J8",
+   13.823529411764708,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Costing",
+   "K8",
+   "OK",
+   0,
+   "flag"
+  ],
+  [
+   "Costing",
+   "L8",
+   "Under 2 x cost",
+   0,
+   "keystone"
+  ],
+  [
+   "Shock",
+   "B35",
+   "Yes",
+   0,
+   "uses"
+  ],
+  [
+   "Shock",
+   "C35",
+   4.7,
+   1e-12,
+   "cogs today"
+  ],
+  [
+   "Shock",
+   "D35",
+   4.86,
+   1e-12,
+   "cogs after"
+  ],
+  [
+   "Shock",
+   "E35",
+   0.16000000000000014,
+   1e-12,
+   "delta"
+  ],
+  [
+   "Shock",
+   "F35",
+   0.6642857142857144,
+   1e-12,
+   "margin today"
+  ],
+  [
+   "Shock",
+   "G35",
+   0.6528571428571429,
+   1e-12,
+   "margin after"
+  ],
+  [
+   "Shock",
+   "H35",
+   -0.011428571428571455,
+   1e-12,
+   "margin change"
+  ],
+  [
+   "Shock",
+   "I35",
+   14.294117647058826,
+   1e-12,
+   "needed after"
+  ],
+  [
+   "Shock",
+   "J35",
+   0.29411764705882604,
+   1e-12,
+   "increase"
+  ],
+  [
+   "Shock",
+   "K35",
+   "Reprice",
+   0,
+   "flag after"
+  ],
+  [
+   "Shock",
+   "M35",
+   "OK",
+   0,
+   "flag today"
+  ],
+  [
+   "Costing",
+   "B9",
+   34.93938144329897,
+   1e-12,
+   "batch"
+  ],
+  [
+   "Costing",
+   "C9",
+   2.9116151202749143,
+   1e-12,
+   "mat/unit"
+  ],
+  [
+   "Costing",
+   "D9",
+   1.5,
+   1e-12,
+   "labour"
+  ],
+  [
+   "Costing",
+   "E9",
+   0.29116151202749146,
+   1e-12,
+   "overhead"
+  ],
+  [
+   "Costing",
+   "F9",
+   0.2,
+   1e-12,
+   "pack"
+  ],
+  [
+   "Costing",
+   "G9",
+   4.902776632302406,
+   1e-12,
+   "COGS"
+  ],
+  [
+   "Costing",
+   "H9",
+   0.3871529209621992,
+   1e-12,
+   "retail margin"
+  ],
+  [
+   "Costing",
+   "I9",
+   -0.22569415807560156,
+   1e-12,
+   "wholesale margin"
+  ],
+  [
+   "Costing",
+   "J9",
+   10.895059182894236,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Costing",
+   "K9",
+   "Below target",
+   0,
+   "flag"
+  ],
+  [
+   "Costing",
+   "L9",
+   "Under 2 x cost",
+   0,
+   "keystone"
+  ],
+  [
+   "Shock",
+   "B36",
+   "",
+   0,
+   "uses"
+  ],
+  [
+   "Shock",
+   "C36",
+   4.902776632302406,
+   1e-12,
+   "cogs today"
+  ],
+  [
+   "Shock",
+   "D36",
+   4.902776632302406,
+   1e-12,
+   "cogs after"
+  ],
+  [
+   "Shock",
+   "E36",
+   0.0,
+   1e-12,
+   "delta"
+  ],
+  [
+   "Shock",
+   "F36",
+   0.3871529209621992,
+   1e-12,
+   "margin today"
+  ],
+  [
+   "Shock",
+   "G36",
+   0.3871529209621992,
+   1e-12,
+   "margin after"
+  ],
+  [
+   "Shock",
+   "H36",
+   0.0,
+   1e-12,
+   "margin change"
+  ],
+  [
+   "Shock",
+   "I36",
+   10.895059182894236,
+   1e-12,
+   "needed after"
+  ],
+  [
+   "Shock",
+   "J36",
+   2.8950591828942365,
+   1e-12,
+   "increase"
+  ],
+  [
+   "Shock",
+   "K36",
+   "Reprice",
+   0,
+   "flag after"
+  ],
+  [
+   "Shock",
+   "M36",
+   "Below target",
+   0,
+   "flag today"
+  ],
+  [
+   "Costing",
+   "B10",
+   39.88948453608248,
+   1e-12,
+   "batch"
+  ],
+  [
+   "Costing",
+   "C10",
+   6.648247422680413,
+   1e-12,
+   "mat/unit"
+  ],
+  [
+   "Costing",
+   "D10",
+   2.5,
+   1e-12,
+   "labour"
+  ],
+  [
+   "Costing",
+   "E10",
+   0.6648247422680413,
+   1e-12,
+   "overhead"
+  ],
+  [
+   "Costing",
+   "F10",
+   0.4,
+   1e-12,
+   "pack"
+  ],
+  [
+   "Costing",
+   "G10",
+   10.213072164948455,
+   1e-12,
+   "COGS"
+  ],
+  [
+   "Costing",
+   "H10",
+   0.43260710194730806,
+   1e-12,
+   "retail margin"
+  ],
+  [
+   "Costing",
+   "I10",
+   -0.1347857961053839,
+   1e-12,
+   "wholesale margin"
+  ],
+  [
+   "Costing",
+   "J10",
+   22.69571592210768,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Costing",
+   "K10",
+   "Below target",
+   0,
+   "flag"
+  ],
+  [
+   "Costing",
+   "L10",
+   "Under 2 x cost",
+   0,
+   "keystone"
+  ],
+  [
+   "Shock",
+   "B37",
+   "",
+   0,
+   "uses"
+  ],
+  [
+   "Shock",
+   "C37",
+   10.213072164948455,
+   1e-12,
+   "cogs today"
+  ],
+  [
+   "Shock",
+   "D37",
+   10.213072164948455,
+   1e-12,
+   "cogs after"
+  ],
+  [
+   "Shock",
+   "E37",
+   0.0,
+   1e-12,
+   "delta"
+  ],
+  [
+   "Shock",
+   "F37",
+   0.43260710194730806,
+   1e-12,
+   "margin today"
+  ],
+  [
+   "Shock",
+   "G37",
+   0.43260710194730806,
+   1e-12,
+   "margin after"
+  ],
+  [
+   "Shock",
+   "H37",
+   0.0,
+   1e-12,
+   "margin change"
+  ],
+  [
+   "Shock",
+   "I37",
+   22.69571592210768,
+   1e-12,
+   "needed after"
+  ],
+  [
+   "Shock",
+   "J37",
+   4.695715922107681,
+   1e-12,
+   "increase"
+  ],
+  [
+   "Shock",
+   "K37",
+   "Reprice",
+   0,
+   "flag after"
+  ],
+  [
+   "Shock",
+   "M37",
+   "Below target",
+   0,
+   "flag today"
+  ],
+  [
+   "Costing",
+   "B11",
+   4.438260869565218,
+   1e-12,
+   "batch"
+  ],
+  [
+   "Costing",
+   "C11",
+   0.5547826086956522,
+   1e-12,
+   "mat/unit"
+  ],
+  [
+   "Costing",
+   "D11",
+   3.0,
+   1e-12,
+   "labour"
+  ],
+  [
+   "Costing",
+   "E11",
+   0.25,
+   1e-12,
+   "overhead"
+  ],
+  [
+   "Costing",
+   "F11",
+   0.5,
+   1e-12,
+   "pack"
+  ],
+  [
+   "Costing",
+   "G11",
+   4.304782608695652,
+   1e-12,
+   "COGS"
+  ],
+  [
+   "Costing",
+   "H11",
+   0.8043280632411066,
+   1e-12,
+   "retail margin"
+  ],
+  [
+   "Costing",
+   "I11",
+   0.6086561264822135,
+   1e-12,
+   "wholesale margin"
+  ],
+  [
+   "Costing",
+   "J11",
+   10.76195652173913,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Costing",
+   "K11",
+   "OK",
+   0,
+   "flag"
+  ],
+  [
+   "Costing",
+   "L11",
+   "At least 2 x cost",
+   0,
+   "keystone"
+  ],
+  [
+   "Shock",
+   "B38",
+   "",
+   0,
+   "uses"
+  ],
+  [
+   "Shock",
+   "C38",
+   4.304782608695652,
+   1e-12,
+   "cogs today"
+  ],
+  [
+   "Shock",
+   "D38",
+   4.304782608695652,
+   1e-12,
+   "cogs after"
+  ],
+  [
+   "Shock",
+   "E38",
+   0.0,
+   1e-12,
+   "delta"
+  ],
+  [
+   "Shock",
+   "F38",
+   0.8043280632411066,
+   1e-12,
+   "margin today"
+  ],
+  [
+   "Shock",
+   "G38",
+   0.8043280632411066,
+   1e-12,
+   "margin after"
+  ],
+  [
+   "Shock",
+   "H38",
+   0.0,
+   1e-12,
+   "margin change"
+  ],
+  [
+   "Shock",
+   "I38",
+   10.76195652173913,
+   1e-12,
+   "needed after"
+  ],
+  [
+   "Shock",
+   "J38",
+   -11.23804347826087,
+   1e-12,
+   "increase"
+  ],
+  [
+   "Shock",
+   "K38",
+   "OK",
+   0,
+   "flag after"
+  ],
+  [
+   "Shock",
+   "M38",
+   "OK",
+   0,
+   "flag today"
+  ],
+  [
+   "Costing",
+   "B12",
+   17.321739130434782,
+   1e-12,
+   "batch"
+  ],
+  [
+   "Costing",
+   "C12",
+   1.7321739130434781,
+   1e-12,
+   "mat/unit"
+  ],
+  [
+   "Costing",
+   "D12",
+   2.7,
+   1e-12,
+   "labour"
+  ],
+  [
+   "Costing",
+   "E12",
+   0.25,
+   1e-12,
+   "overhead"
+  ],
+  [
+   "Costing",
+   "F12",
+   0.5,
+   1e-12,
+   "pack"
+  ],
+  [
+   "Costing",
+   "G12",
+   5.182173913043478,
+   1e-12,
+   "COGS"
+  ],
+  [
+   "Costing",
+   "H12",
+   0.7408913043478261,
+   1e-12,
+   "retail margin"
+  ],
+  [
+   "Costing",
+   "I12",
+   0.4817826086956522,
+   1e-12,
+   "wholesale margin"
+  ],
+  [
+   "Costing",
+   "J12",
+   12.955434782608695,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Costing",
+   "K12",
+   "OK",
+   0,
+   "flag"
+  ],
+  [
+   "Costing",
+   "L12",
+   "Under 2 x cost",
+   0,
+   "keystone"
+  ],
+  [
+   "Shock",
+   "B39",
+   "",
+   0,
+   "uses"
+  ],
+  [
+   "Shock",
+   "C39",
+   5.182173913043478,
+   1e-12,
+   "cogs today"
+  ],
+  [
+   "Shock",
+   "D39",
+   5.182173913043478,
+   1e-12,
+   "cogs after"
+  ],
+  [
+   "Shock",
+   "E39",
+   0.0,
+   1e-12,
+   "delta"
+  ],
+  [
+   "Shock",
+   "F39",
+   0.7408913043478261,
+   1e-12,
+   "margin today"
+  ],
+  [
+   "Shock",
+   "G39",
+   0.7408913043478261,
+   1e-12,
+   "margin after"
+  ],
+  [
+   "Shock",
+   "H39",
+   0.0,
+   1e-12,
+   "margin change"
+  ],
+  [
+   "Shock",
+   "I39",
+   12.955434782608695,
+   1e-12,
+   "needed after"
+  ],
+  [
+   "Shock",
+   "J39",
+   -7.044565217391305,
+   1e-12,
+   "increase"
+  ],
+  [
+   "Shock",
+   "K39",
+   "OK",
+   0,
+   "flag after"
+  ],
+  [
+   "Shock",
+   "M39",
+   "OK",
+   0,
+   "flag today"
+  ],
+  [
+   "Costing",
+   "B13",
+   38.25979381443299,
+   1e-12,
+   "batch"
+  ],
+  [
+   "Costing",
+   "C13",
+   6.376632302405498,
+   1e-12,
+   "mat/unit"
+  ],
+  [
+   "Costing",
+   "D13",
+   3.75,
+   1e-12,
+   "labour"
+  ],
+  [
+   "Costing",
+   "E13",
+   0.4,
+   1e-12,
+   "overhead"
+  ],
+  [
+   "Costing",
+   "F13",
+   0.6,
+   1e-12,
+   "pack"
+  ],
+  [
+   "Costing",
+   "G13",
+   11.126632302405497,
+   1e-12,
+   "COGS"
+  ],
+  [
+   "Costing",
+   "H13",
+   0.6522927405498282,
+   1e-12,
+   "retail margin"
+  ],
+  [
+   "Costing",
+   "I13",
+   0.30458548109965644,
+   1e-12,
+   "wholesale margin"
+  ],
+  [
+   "Costing",
+   "J13",
+   24.725849560901107,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Costing",
+   "K13",
+   "OK",
+   0,
+   "flag"
+  ],
+  [
+   "Costing",
+   "L13",
+   "Under 2 x cost",
+   0,
+   "keystone"
+  ],
+  [
+   "Shock",
+   "B40",
+   "Yes",
+   0,
+   "uses"
+  ],
+  [
+   "Shock",
+   "C40",
+   11.126632302405497,
+   1e-12,
+   "cogs today"
+  ],
+  [
+   "Shock",
+   "D40",
+   11.393298969072166,
+   1e-12,
+   "cogs after"
+  ],
+  [
+   "Shock",
+   "E40",
+   0.26666666666666927,
+   1e-12,
+   "delta"
+  ],
+  [
+   "Shock",
+   "F40",
+   0.6522927405498282,
+   1e-12,
+   "margin today"
+  ],
+  [
+   "Shock",
+   "G40",
+   0.6439594072164948,
+   1e-12,
+   "margin after"
+  ],
+  [
+   "Shock",
+   "H40",
+   -0.008333333333333415,
+   1e-12,
+   "margin change"
+  ],
+  [
+   "Shock",
+   "I40",
+   25.318442153493706,
+   1e-12,
+   "needed after"
+  ],
+  [
+   "Shock",
+   "J40",
+   -6.681557846506294,
+   1e-12,
+   "increase"
+  ],
+  [
+   "Shock",
+   "K40",
+   "OK",
+   0,
+   "flag after"
+  ],
+  [
+   "Shock",
+   "M40",
+   "OK",
+   0,
+   "flag today"
+  ],
+  [
+   "Shock",
+   "D6",
+   8.0,
+   1e-12,
+   "shock today"
+  ],
+  [
+   "Shock",
+   "E6",
+   9.6,
+   1e-12,
+   "shock after"
+  ],
+  [
+   "Shock",
+   "F6",
+   0.2,
+   1e-12,
+   "shock change"
+  ],
+  [
+   "Shock",
+   "B10",
+   4,
+   0,
+   "affected n"
+  ],
+  [
+   "Shock",
+   "B11",
+   4,
+   0,
+   "reprice n"
+  ],
+  [
+   "Shock",
+   "B12",
+   2,
+   0,
+   "newly below"
+  ],
+  [
+   "Shock",
+   "A15",
+   "Scented candle 8oz (SAMPLE)",
+   0,
+   "reprice name"
+  ],
+  [
+   "Shock",
+   "C15",
+   28,
+   1e-12,
+   "reprice price"
+  ],
+  [
+   "Shock",
+   "D15",
+   10.16938775510204,
+   1e-12,
+   "reprice cogs"
+  ],
+  [
+   "Shock",
+   "E15",
+   0.6368075801749271,
+   1e-12,
+   "reprice margin"
+  ],
+  [
+   "Shock",
+   "F15",
+   28.24829931972789,
+   1e-12,
+   "reprice needed"
+  ],
+  [
+   "Shock",
+   "G15",
+   0.24829931972789154,
+   1e-12,
+   "reprice increase"
+  ],
+  [
+   "Shock",
+   "H15",
+   0.008867832847424697,
+   1e-12,
+   "reprice %"
+  ],
+  [
+   "Shock",
+   "A16",
+   "Travel tin candle (SAMPLE)",
+   0,
+   "reprice name"
+  ],
+  [
+   "Shock",
+   "C16",
+   14,
+   1e-12,
+   "reprice price"
+  ],
+  [
+   "Shock",
+   "D16",
+   4.86,
+   1e-12,
+   "reprice cogs"
+  ],
+  [
+   "Shock",
+   "E16",
+   0.6528571428571429,
+   1e-12,
+   "reprice margin"
+  ],
+  [
+   "Shock",
+   "F16",
+   14.294117647058826,
+   1e-12,
+   "reprice needed"
+  ],
+  [
+   "Shock",
+   "G16",
+   0.29411764705882604,
+   1e-12,
+   "reprice increase"
+  ],
+  [
+   "Shock",
+   "H16",
+   0.021008403361344716,
+   1e-12,
+   "reprice %"
+  ],
+  [
+   "Shock",
+   "A17",
+   "Soap bar (SAMPLE)",
+   0,
+   "reprice name"
+  ],
+  [
+   "Shock",
+   "C17",
+   8,
+   1e-12,
+   "reprice price"
+  ],
+  [
+   "Shock",
+   "D17",
+   4.902776632302406,
+   1e-12,
+   "reprice cogs"
+  ],
+  [
+   "Shock",
+   "E17",
+   0.3871529209621992,
+   1e-12,
+   "reprice margin"
+  ],
+  [
+   "Shock",
+   "F17",
+   10.895059182894236,
+   1e-12,
+   "reprice needed"
+  ],
+  [
+   "Shock",
+   "G17",
+   2.8950591828942365,
+   1e-12,
+   "reprice increase"
+  ],
+  [
+   "Shock",
+   "H17",
+   0.36188239786177956,
+   1e-12,
+   "reprice %"
+  ],
+  [
+   "Shock",
+   "A18",
+   "Soap gift set (SAMPLE)",
+   0,
+   "reprice name"
+  ],
+  [
+   "Shock",
+   "C18",
+   18,
+   1e-12,
+   "reprice price"
+  ],
+  [
+   "Shock",
+   "D18",
+   10.213072164948455,
+   1e-12,
+   "reprice cogs"
+  ],
+  [
+   "Shock",
+   "E18",
+   0.43260710194730806,
+   1e-12,
+   "reprice margin"
+  ],
+  [
+   "Shock",
+   "F18",
+   22.69571592210768,
+   1e-12,
+   "reprice needed"
+  ],
+  [
+   "Shock",
+   "G18",
+   4.695715922107681,
+   1e-12,
+   "reprice increase"
+  ],
+  [
+   "Shock",
+   "H18",
+   0.26087310678376,
+   1e-12,
+   "reprice %"
+  ],
+  [
+   "Recipes",
+   "D6",
+   20.0,
+   1e-12,
+   "recipe line"
+  ],
+  [
+   "Recipes",
+   "E6",
+   24.0,
+   1e-12,
+   "recipe shocked line"
+  ],
+  [
+   "Recipes",
+   "E7",
+   3.0,
+   1e-12,
+   "unshocked line"
+  ]
+ ],
+ "reprice": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "candle": {
+  "batch": 38.0,
+  "mat": 3.8,
+  "lab": 3.0,
+  "ov": 0.5,
+  "pack": 0.7,
+  "cogs": 8.0,
+  "rm": 0.6666666666666666,
+  "wm": 0.3333333333333333,
+  "need": 20.0
+ }
+}
