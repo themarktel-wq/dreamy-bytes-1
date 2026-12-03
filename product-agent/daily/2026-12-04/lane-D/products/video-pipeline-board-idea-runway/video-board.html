@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Pipeline Board and Idea Runway</title>
+<style>
+:root{--a:#dc2626;--bg:#fff7f7;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:var(--ok)}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.stop:last-child{border:0}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0}main{max-width:none}.printonly{display:block!important}}
+.printonly{display:none}
+
+.board{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
+.col{flex:0 0 220px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:120px}
+.col.over{outline:2px dashed var(--a)}.col h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
+.vc{background:#fff;border:1px solid #cbd5e1;border-left:4px solid var(--a);border-radius:8px;padding:6px;margin-bottom:6px;font-size:13px;cursor:grab}
+.vc.sp{border-left-color:#16a34a}.vc select,.vc input{font-size:12px;padding:3px}
+.run{font-size:28px;font-weight:700}
+main{max-width:1100px}
+</style></head><body>
+<header><h1>Video Pipeline Board and Idea Runway</h1><small>From idea to published, plus how many weeks of finished videos you have banked. Stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='videoBoard.v1';
+var DEF={today:null,perWeek:1,minRunway:2,checklist:['Title','Thumbnail','Description','Chapters'],cols:[{id:'c1',name:'Ideas',banked:false},{id:'c2',name:'Scripting',banked:false},{id:'c3',name:'Filmed',banked:false},{id:'c4',name:'Editing',banked:false},{id:'c5',name:'Thumbnail',banked:true},{id:'c6',name:'Scheduled',banked:true},{id:'c7',name:'Published',banked:false}],breakFrom:'',breakTo:''};
+var S={cards:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};
+var tab='board';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function todayStr(){return S.settings.today||iso(new Date())}
+function daysBetween(a,b){return Math.round((pd(b)-pd(a))/86400000)}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function r2(x){return Math.round(x*100)/100}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(o&&o.cards){S=o;S.settings=Object.assign(JSON.parse(JSON.stringify(DEF)),o.settings||{})}}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function card(id){return S.cards.filter(function(c){return c.id===id})[0]}
+function col(id){return S.settings.cols.filter(function(c){return c.id===id})[0]}
+function addCard(o){S.lastId++;var c={id:S.lastId,title:o.title||'',target:o.target||'',col:o.col||S.settings.cols[0].id,checks:{},sponsor:!!o.sponsor,order:S.lastId};S.cards.push(c);save();return c}
+function move(id,colId,beforeId){var c=card(id);if(!col(colId))return false;c.col=colId;
+  var inCol=S.cards.filter(function(x){return x.col===colId&&x.id!==id}).sort(function(a,b){return a.order-b.order});
+  var idx=beforeId?inCol.map(function(x){return x.id}).indexOf(beforeId):-1;if(idx<0)idx=inCol.length;inCol.splice(idx,0,c);inCol.forEach(function(x,i){x.order=i});save();return true}
+function inCol(colId){return S.cards.filter(function(c){return c.col===colId}).sort(function(a,b){return a.order-b.order})}
+function banked(){var n=0;S.settings.cols.forEach(function(c){if(c.banked)n+=inCol(c.id).length});return n}
+function runway(){var b=banked(),w=S.settings.perWeek>0?b/S.settings.perWeek:0;return {banked:b,weeks:r2(w),low:w<S.settings.minRunway}}
+function breakPlan(from,to){
+  from=from||S.settings.breakFrom;to=to||S.settings.breakTo;if(!from||!to||to<from)return null;
+  var days=daysBetween(from,to)+1,weeks=days/7,need=Math.ceil(weeks*S.settings.perWeek-1e-9),have=banked(),short=Math.max(0,need-have),until=daysBetween(todayStr(),from);
+  return {days:days,weeks:r2(weeks),need:need,have:have,short:short,daysUntil:until,pace:short>0&&until>0?r2(short/(until/7)):0,started:until<=0};
+}
+function setCheck(id,item,on){card(id).checks[item]=!!on;save()}
+function renameCol(id,name){col(id).name=name;save()}
+function toggleBanked(id,on){col(id).banked=!!on;save()}
+function csvq(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(){var L=['title,column,target_date,sponsor,checklist_done'];S.cards.slice().sort(function(a,b){return a.id-b.id}).forEach(function(c){L.push([c.title,col(c.col).name,c.target,c.sponsor?'yes':'no',S.settings.checklist.filter(function(k){return c.checks[k]}).length+'/'+S.settings.checklist.length].map(csvq).join(','))});return L.join('\n')}
+/* ---------- UI ---------- */
+function nav(){var t=[['board','Board'],['cal','Calendar'],['brk','Break planner'],['set','Settings']];
+  document.getElementById('nav').innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function val(id){return document.getElementById(id).value}
+function render(){nav();var m=document.getElementById('main');m.innerHTML=tab==='board'?vBoard():tab==='cal'?vCal():tab==='brk'?vBrk():vSet()}
+function runCard(){var r=runway();return '<div class="card"><div class="row"><div><span class="run">'+r.weeks+'</span> weeks<br><span class="mut">runway: '+r.banked+' finished video(s) at '+S.settings.perWeek+' upload(s) per week</span></div><div>'+(r.low?'<span class="pill bad">below your '+S.settings.minRunway+'-week target: batch more before you burn out</span>':'<span class="pill ok">runway ok</span>')+'</div></div></div>'}
+function cardHtml(c){var done=S.settings.checklist.filter(function(k){return c.checks[k]}).length;
+  return '<div class="vc'+(c.sponsor?' sp':'')+'" draggable="true" data-id="'+c.id+'" ondragstart="dragS(event,'+c.id+')"><b>'+esc(c.title||'(untitled)')+'</b>'+(c.sponsor?' <span class="pill ok">sponsor</span>':'')+'<br><span class="mut">'+(c.target||'no date')+' | '+done+'/'+S.settings.checklist.length+' checklist</span><br><select class="mv" onchange="uiMove('+c.id+',this.value)"><option value="">Move to...</option>'+S.settings.cols.map(function(k){return '<option value="'+k.id+'"'+(k.id===c.col?' disabled':'')+'>'+esc(k.name)+'</option>'}).join('')+'</select> <button class="b g" style="padding:2px 6px" onclick="uiOpen('+c.id+')">Edit</button></div>'}
+function vBoard(){
+  var h=runCard()+'<div class="card"><div class="row"><div><label>New video idea</label><input id="nt" placeholder="Title"></div><div><label>Target date</label><input id="nd" type="date"></div><div><label><input type="checkbox" id="ns" style="width:auto"> sponsored</label><button class="b" onclick="uiAdd()">Add to Ideas</button> <button class="b g" onclick="uiSample()">Sample</button></div></div></div>';
+  h+='<div class="board" id="board">'+S.settings.cols.map(function(k){var L=inCol(k.id);return '<div class="col" data-col="'+k.id+'" ondragover="dragO(event)" ondragleave="this.classList.remove(\'over\')" ondrop="dropC(event,\''+k.id+'\')"><h3><span>'+esc(k.name)+(k.banked?' *':'')+'</span><span class="pill">'+L.length+'</span></h3>'+L.map(cardHtml).join('')+'</div>'}).join('')+'</div><p class="mut">* counts toward your runway. Drag cards between columns, or use "Move to..." on a phone.</p>';
+  if(window._edit)h+=editHtml(card(window._edit));return h}
+function editHtml(c){if(!c)return '';return '<div class="card"><h2>Edit video</h2><div class="row"><div><label>Title</label><input id="et" value="'+esc(c.title)+'"></div><div><label>Target date</label><input id="ed" type="date" value="'+c.target+'"></div><div><label><input type="checkbox" id="es" style="width:auto"'+(c.sponsor?' checked':'')+'> sponsored</label></div></div>'+S.settings.checklist.map(function(k,i){return '<label style="display:block;font-size:14px;color:inherit"><input type="checkbox" style="width:auto" id="ec'+i+'"'+(c.checks[k]?' checked':'')+'> '+esc(k)+'</label>'}).join('')+'<p><button class="b" onclick="uiSaveEdit('+c.id+')">Save</button> <button class="b g" onclick="window._edit=null;render()">Close</button> <button class="b d" onclick="uiDel('+c.id+')">Delete</button></p></div>'}
+function vCal(){var L=S.cards.filter(function(c){return c.target}).sort(function(a,b){return a.target<b.target?-1:a.target>b.target?1:a.id-b.id});
+  if(!L.length)return runCard()+'<div class="card mut">Give cards a target date to see them here.</div>';
+  var h=runCard()+'<div class="card"><h2>By target date</h2>';L.forEach(function(c){h+='<div class="stop"><span><b>'+esc(c.title)+'</b>'+(c.sponsor?' <span class="pill ok">sponsor</span>':'')+'</span><span>'+c.target+' <span class="pill">'+esc(col(c.col).name)+'</span>'+(c.target<todayStr()&&col(c.col).name!=='Published'&&c.col!==S.settings.cols[S.settings.cols.length-1].id?' <span class="pill bad">late</span>':'')+'</span></div>'});return h+'</div>'}
+function vBrk(){var s=S.settings,p=breakPlan();
+  var h=runCard()+'<div class="card"><h2>Plan a break</h2><div class="row"><div><label>Break starts</label><input id="bf" type="date" value="'+s.breakFrom+'"></div><div><label>Break ends</label><input id="bt" type="date" value="'+s.breakTo+'"></div><div><button class="b" onclick="uiBreak()">Calculate</button></div></div>';
+  if(p)h+='<p>The break is <b>'+p.days+' days ('+p.weeks+' weeks)</b>. At '+s.perWeek+' upload(s) per week you need <b>'+p.need+'</b> finished videos banked to publish through it. You have <b>'+p.have+'</b>.</p>'+(p.short>0?'<p><span class="pill bad">Short by '+p.short+'</span> '+(p.started?'The break has already started or is today.':'About '+p.pace+' extra finished video(s) per week until '+s.breakFrom+' ('+p.daysUntil+' days away).')+'</p>':'<p><span class="pill ok">Covered</span> You can take this break without a gap.</p>');
+  else h+='<p class="mut">Pick start and end dates.</p>';return h+'</div>'}
+function vSet(){var s=S.settings;return '<div class="card"><h2>Pace</h2><div class="row"><div><label>Uploads per week</label><input id="s_pw" type="number" step="0.25" value="'+s.perWeek+'"></div><div><label>Warn when runway below (weeks)</label><input id="s_mr" type="number" step="0.5" value="'+s.minRunway+'"></div></div></div><div class="card"><h2>Columns</h2><p class="mut">Rename freely. Tick "counts toward runway" for the stages where a video is finished and waiting to go out (default: Thumbnail and Scheduled).</p>'+s.cols.map(function(k,i){return '<div class="row"><div><input id="cn'+i+'" value="'+esc(k.name)+'"></div><div><label style="display:inline;color:inherit"><input type="checkbox" style="width:auto" id="cb'+i+'"'+(k.banked?' checked':'')+'> counts toward runway</label></div></div>'}).join('')+'</div><div class="card"><h2>Checklist per video (one per line)</h2><textarea id="s_c" rows="5">'+esc(s.checklist.join('\n'))+'</textarea><p>Test date override: <input id="s_today" type="date" value="'+(s.today||'')+'" style="width:auto"></p><p><button class="b" onclick="uiSet()">Save settings</button> <button class="b g" onclick="uiCsv()">Download CSV</button></p></div>'}
+var dragId=null;
+function dragS(e,id){dragId=id;try{e.dataTransfer.setData('text/plain',String(id));e.dataTransfer.effectAllowed='move'}catch(x){}}
+function dragO(e){e.preventDefault();e.currentTarget.classList.add('over')}
+function dropC(e,colId){e.preventDefault();e.currentTarget.classList.remove('over');var id=dragId||+e.dataTransfer.getData('text/plain');if(id){move(id,colId);dragId=null;render()}}
+function uiMove(id,colId){if(colId){move(id,colId);render()}}
+function uiAdd(){if(!val('nt')){toast('Enter a title');return}addCard({title:val('nt'),target:val('nd'),sponsor:document.getElementById('ns').checked});render()}
+function uiOpen(id){window._edit=id;render()}
+function uiSaveEdit(id){var c=card(id);c.title=val('et');c.target=val('ed');c.sponsor=document.getElementById('es').checked;S.settings.checklist.forEach(function(k,i){c.checks[k]=document.getElementById('ec'+i).checked});save();window._edit=null;render()}
+function uiDel(id){S.cards=S.cards.filter(function(c){return c.id!==id});window._edit=null;save();render()}
+function uiBreak(){S.settings.breakFrom=val('bf');S.settings.breakTo=val('bt');save();render()}
+function uiSet(){var s=S.settings;s.perWeek=+val('s_pw');s.minRunway=+val('s_mr');s.cols.forEach(function(k,i){k.name=val('cn'+i)||k.name;k.banked=document.getElementById('cb'+i).checked});s.checklist=val('s_c').split('\n').map(function(x){return x.trim()}).filter(Boolean);s.today=val('s_today')||null;save();toast('Saved')}
+function uiSample(){var t=todayStr();addCard({title:'Sample idea (fictional)',target:addDays(t,21),col:'c1'});addCard({title:'Sample edit (fictional)',target:addDays(t,10),col:'c4'});addCard({title:'Sample scheduled (fictional)',target:addDays(t,3),col:'c6',sponsor:true});render()}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
+function uiCsv(){dl('video-board.csv',csv(),'text/csv')}
+window.BoardApp={S:function(){return S},reset:function(){S={cards:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};save()},setToday:function(d){S.settings.today=d},addCard:addCard,move:move,inCol:inCol,banked:banked,runway:runway,breakPlan:breakPlan,setCheck:setCheck,renameCol:renameCol,toggleBanked:toggleBanked,csv:csv,render:render};
+load();render();
+</script></body></html>
