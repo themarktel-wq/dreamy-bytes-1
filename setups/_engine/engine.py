@@ -522,7 +522,7 @@ def build_video(cfg, site_dir, out_mp4, tmp):
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=site_dir)
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     th = threading.Thread(target=httpd.serve_forever, daemon=True); th.start()
-    js = os.path.join(tmp, "video.js"); open(js, "w").write(VIDEO_JS)
+    js = os.path.join(tmp, "video.js"); open(js, "w").write(getattr(cfg, "VIDEO_JS", VIDEO_JS))
     vdir = os.path.join(tmp, "vid"); os.makedirs(vdir, exist_ok=True)
     try:
         r = subprocess.run(["node", js, vdir, f"http://127.0.0.1:{port}/", mark_svg(cfg.BRAND, 110), cfg.BRAND["wordmark"], cfg.BRAND["ink"]],

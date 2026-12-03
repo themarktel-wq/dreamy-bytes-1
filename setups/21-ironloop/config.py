@@ -542,3 +542,34 @@ LAUNCH_INTL = ""
 OPEN_ITEMS = ("- WhatsApp number is a placeholder (92XXXXXXXXXX) — replace before going live.\n"
               "- Name check: web search found no company named 'Ironloop' (3 Dec 2026); do a trademark check and buy the domain/handles.\n"
               "- Meta ad policies and tool features change — re-check before running ads.")
+
+
+# custom website video: cards open real product pages, so the walkthrough visits one instead of a popup
+VIDEO_JS = r"""
+const { chromium, devices } = require('playwright');
+const OUT = process.argv[2], BASE = process.argv[3], LOGO = process.argv[4], NAME = process.argv[5], BG = process.argv[6];
+const CUR = `(()=>{const a=()=>{if(document.getElementById('__c'))return;const c=document.createElement('div');c.id='__c';c.style.cssText='position:fixed;z-index:99999;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.18);border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.4);pointer-events:none;transform:translate(-50%,-50%)';document.body.appendChild(c);document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'})};document.body?a():document.addEventListener('DOMContentLoaded',a)})();`;
+const intro = s => `<body style="margin:0;height:100vh;display:grid;place-items:center;background:${BG};font-family:sans-serif;color:#fff"><div style="text-align:center;animation:i 1s ease both"><div style="width:110px;margin:0 auto 18px">${LOGO}</div><div style="font-size:64px;font-weight:800;letter-spacing:-2px">${NAME}</div><div style="font-size:24px;opacity:.75;margin-top:8px">${s}</div></div><style>@keyframes i{from{opacity:0;transform:translateY(20px)}}</style></body>`;
+const w = (p, ms) => p.waitForTimeout(ms);
+async function sc(p, t, d = 2000) { await p.evaluate(async ({ t, d }) => { const s = scrollY, e = typeof t === 'number' ? t : document.querySelector(t).getBoundingClientRect().top + scrollY - 80; const t0 = performance.now();
+  await new Promise(r => { const f = n => { const k = Math.min(1, (n - t0) / d), q = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, s + (e - s) * q); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }); }, { t, d }); }
+async function mv(p, s) { const b = await p.locator(s).first().boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 22 }); }
+async function ck(p, s) { await mv(p, s); await w(p, 300); await p.locator(s).first().click(); }
+(async () => { const b = await chromium.launch();
+  const c = await b.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: OUT, size: { width: 1440, height: 900 } } }); await c.addInitScript(CUR); const p = await c.newPage();
+  await p.setContent(intro('25 AI workflows · website preview'), { waitUntil: 'networkidle' }); await w(p, 2400);
+  await p.goto(BASE, { waitUntil: 'networkidle' }); await p.mouse.move(1000, 420, { steps: 20 }); await w(p, 7500);
+  await sc(p, '#how'); await w(p, 2000); await sc(p, '#products'); await w(p, 1500);
+  await ck(p, '.chip >> nth=1'); await w(p, 1400); await ck(p, '.chip >> nth=2'); await w(p, 1400); await ck(p, '.chip >> nth=3'); await w(p, 1400); await ck(p, '.chip >> nth=0'); await w(p, 800);
+  await sc(p, '#products', 600); await mv(p, '.card >> nth=1'); await w(p, 900); await mv(p, '.card >> nth=2'); await w(p, 900);
+  await ck(p, '.card >> nth=0'); await p.waitForLoadState('networkidle'); await w(p, 3200);
+  for (const y of [800, 1500, 2300, 3100]) { await sc(p, y, 1500); await w(p, 1300); }
+  await p.goBack({ waitUntil: 'networkidle' }); await w(p, 800);
+  await sc(p, '#bundle', 2000); await w(p, 2600); await sc(p, '#faq', 1600); await ck(p, '.faq details >> nth=0'); await w(p, 2000);
+  const dv = p.video(); await c.close();
+  const m = await b.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, recordVideo: { dir: OUT, size: { width: 390, height: 844 } } }); const mp = await m.newPage();
+  await mp.goto(BASE, { waitUntil: 'networkidle' }); await w(mp, 2600); for (const y of [800, 1700, 2700]) { await sc(mp, y, 1400); await w(mp, 900); }
+  await mp.tap('.card >> nth=1'); await mp.waitForLoadState('networkidle'); await w(mp, 2400); for (const y of [900, 1900]) { await sc(mp, y, 1400); await w(mp, 900); }
+  const mvid = mp.video(); await m.close(); await b.close();
+  console.log(JSON.stringify({ d: await dv.path(), m: await mvid.path() })); })();
+"""
