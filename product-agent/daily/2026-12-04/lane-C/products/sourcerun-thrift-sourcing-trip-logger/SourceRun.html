@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SourceRun: Thrift Sourcing Trip and Mileage Logger</title>
+<style>
+:root{--ink:#1c2230;--mut:#5d6677;--bg:#f2f3f8;--line:#d6d9e4;--acc:#7048e8;--ok:#2f9e44;--warn:#e8890c;--bad:#c92a2a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{margin:0;font-size:20px;flex:1 1 220px}
+header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1150px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:16px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}
+input,select,button,textarea{font:inherit}
+input[type=number],input[type=text],input[type=date],select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stop{display:grid;grid-template-columns:2fr repeat(4,1fr) auto;gap:8px;align-items:end;margin-bottom:6px}
+@media(max-width:700px){.stop{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:5px 8px;font-size:13px;text-align:left}th{background:#ece9fb}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;color:#fff;font-size:12px;font-weight:600;background:#868e96}
+.tag.yes{background:var(--ok)}.tag.no{background:var(--bad)}.tag.even{background:var(--warn)}
+.err{color:var(--bad);font-size:13px;min-height:18px}.dim{color:var(--mut);font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+</style>
+</head>
+<body>
+<header><h1>SourceRun</h1><button id="b-csv" type="button">Export CSV</button><button id="b-json" type="button">Backup JSON</button><button id="b-imp" type="button">Restore JSON</button><button id="b-demo" type="button">Load demo trips</button><input type="file" id="f-imp" accept=".json,application/json" hidden></header>
+<main>
+<section>
+  <h2>Settings</h2>
+  <div class="row"><div style="width:190px"><label for="s-rate">Mileage cost per mile</label><input type="number" id="s-rate" min="0" step="0.001" placeholder="blank = not counted"></div><div style="width:110px"><label for="s-cur">Currency symbol</label><input type="text" id="s-cur" maxlength="4" value="$"></div></div>
+  <div class="dim">Leave the mileage rate blank to ignore driving cost, or enter the rate you use. Check the current official rate yourself: it changes and depends on where you file. Miles on a trip are split equally across its stops.</div>
+</section>
+<section>
+  <h2 id="f-title">Log a trip</h2>
+  <div class="grid"><div><label for="t-date">Date</label><input type="date" id="t-date"></div><div><label for="t-miles">Miles driven (whole trip)</label><input type="number" id="t-miles" min="0" step="0.1" value="0"></div></div>
+  <label>Stops (one row per store)</label>
+  <div id="stops"></div>
+  <button type="button" id="b-addstop">Add stop</button>
+  <div class="dim">Revenue: type the money earned from those items once they have sold (you can edit the trip later and fill it in).</div>
+  <div class="err" id="t-err"></div>
+  <div class="row"><button type="button" class="pri" id="b-save">Save trip</button><button type="button" id="b-cancel" hidden>Cancel edit</button></div>
+</section>
+<section>
+  <h2>Which stores earn their drive?</h2>
+  <div class="tw"><table id="t-store"><thead><tr><th>Store</th><th>Visits</th><th>Spend</th><th>Items bought</th><th>Sellable</th><th>Cost per sellable item</th><th>Revenue</th><th>Revenue per sellable item</th><th>Miles (share)</th><th>Driving cost</th><th>Net</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+  <div class="dim">Net = revenue - spend - driving cost. Verdict needs some revenue entered for that store; with no revenue yet it shows "waiting for revenue".</div>
+</section>
+<section>
+  <h2>Monthly totals</h2>
+  <div class="tw"><table id="t-month"><thead><tr><th>Month</th><th>Trips</th><th>Miles</th><th>Spend</th><th>Items bought</th><th>Sellable</th><th>Revenue</th><th>Driving cost</th><th>Net</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section>
+  <h2>All trips</h2>
+  <div class="tw"><table id="t-trips"><thead><tr><th>Date</th><th>Stops</th><th>Miles</th><th>Spend</th><th>Bought</th><th>Sellable</th><th>Revenue</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='sourcerun.v1';
+var S=load();
+function load(){try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&Array.isArray(o.trips))return o;}}catch(e){}return {v:1,rate:'',cur:'$',trips:[]};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function r2(x){return Math.round(x*100)/100;}
+function m(x){return (x<0?'-':'')+S.cur+Math.abs(r2(x)).toFixed(2);}
+function rate(){var v=parseFloat(S.rate);return isNaN(v)||v<0?0:v;}
+var editing=null,nid=1;
+function stopRow(s){s=s||{};var d=document.createElement('div');d.className='stop';
+  d.innerHTML='<div><label>Store</label><input type="text" class="x-store" value="'+esc(s.store||'')+'" list="stores"></div><div><label>Spend</label><input type="number" class="x-spend" min="0" step="0.01" value="'+(s.spend!=null?s.spend:0)+'"></div><div><label>Items bought</label><input type="number" class="x-bought" min="0" step="1" value="'+(s.bought!=null?s.bought:0)+'"></div><div><label>Sellable</label><input type="number" class="x-sell" min="0" step="1" value="'+(s.sellable!=null?s.sellable:0)+'"></div><div><label>Revenue (later)</label><input type="number" class="x-rev" min="0" step="0.01" value="'+(s.revenue!=null?s.revenue:0)+'"></div><button type="button" class="x-rm">Remove</button>';
+  d.querySelector('.x-rm').onclick=function(){if($('stops').children.length>1)d.remove();};$('stops').appendChild(d);}
+function resetForm(){editing=null;$('f-title').textContent='Log a trip';$('t-date').value=today();$('t-miles').value=0;$('stops').innerHTML='';stopRow();$('t-err').textContent='';$('b-cancel').hidden=true;$('b-save').textContent='Save trip';}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function nz(v){var x=parseFloat(v);return isNaN(x)?0:x;}
+$('b-addstop').onclick=function(){stopRow();};
+$('b-cancel').onclick=resetForm;
+$('b-save').onclick=function(){var date=$('t-date').value,miles=nz($('t-miles').value);var stops=[];var bad='';
+  [].forEach.call($('stops').children,function(d){var st=d.querySelector('.x-store').value.trim(),sp=nz(d.querySelector('.x-spend').value),bo=Math.round(nz(d.querySelector('.x-bought').value)),se=Math.round(nz(d.querySelector('.x-sell').value)),rv=nz(d.querySelector('.x-rev').value);
+    if(!st){bad='Every stop needs a store name.';return;}if(sp<0||bo<0||se<0||rv<0){bad='Numbers cannot be negative.';return;}if(se>bo){bad='Sellable items cannot be more than items bought ('+st+').';return;}stops.push({store:st,spend:sp,bought:bo,sellable:se,revenue:rv});});
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))bad=bad||'Enter the trip date.';if(miles<0)bad=bad||'Miles cannot be negative.';
+  if(bad){$('t-err').textContent=bad;return;}
+  if(editing!==null){var t=S.trips.filter(function(x){return x.id===editing;})[0];t.date=date;t.miles=miles;t.stops=stops;}else{S.trips.push({id:Date.now()+'-'+(nid++)+'-'+S.trips.length,date:date,miles:miles,stops:stops});}
+  save();resetForm();render();};
+function compute(){var st={},mo={};S.trips.forEach(function(t){var n=t.stops.length,share=n?t.miles/n:0;var key=t.date.slice(0,7);var M=mo[key]||(mo[key]={trips:0,miles:0,spend:0,bought:0,sell:0,rev:0});M.trips++;M.miles+=t.miles;
+    t.stops.forEach(function(s){var o=st[s.store]||(st[s.store]={visits:0,spend:0,bought:0,sell:0,rev:0,miles:0});o.visits++;o.spend+=s.spend;o.bought+=s.bought;o.sell+=s.sellable;o.rev+=s.revenue;o.miles+=share;M.spend+=s.spend;M.bought+=s.bought;M.sell+=s.sellable;M.rev+=s.revenue;});});return {st:st,mo:mo};}
+function render(){$('s-rate').value=S.rate;$('s-cur').value=S.cur;var C=compute();var rt=rate();
+  $('stores').innerHTML=Object.keys(C.st).map(function(k){return '<option value="'+esc(k)+'">';}).join('');
+  $('t-store').querySelector('tbody').innerHTML=Object.keys(C.st).sort().map(function(k){var o=C.st[k];var dc=o.miles*rt,net=o.rev-o.spend-dc;var verdict=o.rev<=0?'<span class="tag">waiting for revenue</span>':(r2(net)>0?'<span class="tag yes">earns its drive</span>':(r2(net)===0?'<span class="tag even">break-even</span>':'<span class="tag no">loses money</span>'));
+    return '<tr><td>'+esc(k)+'</td><td class="n">'+o.visits+'</td><td class="n">'+m(o.spend)+'</td><td class="n">'+o.bought+'</td><td class="n">'+o.sell+'</td><td class="n">'+(o.sell?m(o.spend/o.sell):'-')+'</td><td class="n">'+m(o.rev)+'</td><td class="n">'+(o.sell&&o.rev>0?m(o.rev/o.sell):'-')+'</td><td class="n">'+(Math.round(o.miles*10)/10)+'</td><td class="n">'+m(dc)+'</td><td class="n">'+m(net)+'</td><td>'+verdict+'</td></tr>';}).join('')||'<tr><td colspan="12" class="dim">No trips yet.</td></tr>';
+  $('t-month').querySelector('tbody').innerHTML=Object.keys(C.mo).sort().reverse().map(function(k){var o=C.mo[k];var dc=o.miles*rt;return '<tr><td>'+k+'</td><td class="n">'+o.trips+'</td><td class="n">'+(Math.round(o.miles*10)/10)+'</td><td class="n">'+m(o.spend)+'</td><td class="n">'+o.bought+'</td><td class="n">'+o.sell+'</td><td class="n">'+m(o.rev)+'</td><td class="n">'+m(dc)+'</td><td class="n">'+m(o.rev-o.spend-dc)+'</td></tr>';}).join('')||'<tr><td colspan="9" class="dim">No trips yet.</td></tr>';
+  $('t-trips').querySelector('tbody').innerHTML=S.trips.slice().sort(function(a,b){return a.date<b.date?1:-1;}).map(function(t){var sp=0,bo=0,se=0,rv=0;t.stops.forEach(function(s){sp+=s.spend;bo+=s.bought;se+=s.sellable;rv+=s.revenue;});
+    return '<tr><td>'+esc(t.date)+'</td><td>'+esc(t.stops.map(function(s){return s.store;}).join(', '))+'</td><td class="n">'+t.miles+'</td><td class="n">'+m(sp)+'</td><td class="n">'+bo+'</td><td class="n">'+se+'</td><td class="n">'+m(rv)+'</td><td><button type="button" data-edit="'+esc(t.id)+'">Edit</button> <button type="button" data-del="'+esc(t.id)+'">Delete</button></td></tr>';}).join('')||'<tr><td colspan="8" class="dim">No trips logged.</td></tr>';}
+$('t-trips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.getAttribute('data-edit')||b.getAttribute('data-del');var t=S.trips.filter(function(x){return x.id===id;})[0];if(!t)return;
+  if(b.hasAttribute('data-del')){if(confirm('Delete this trip?')){S.trips=S.trips.filter(function(x){return x.id!==id;});save();render();}return;}
+  editing=id;$('f-title').textContent='Edit trip';$('t-date').value=t.date;$('t-miles').value=t.miles;$('stops').innerHTML='';t.stops.forEach(stopRow);$('b-cancel').hidden=false;$('b-save').textContent='Update trip';$('t-err').textContent='';window.scrollTo(0,0);});
+$('s-rate').addEventListener('input',function(){S.rate=$('s-rate').value;save();render();});
+$('s-cur').addEventListener('input',function(){S.cur=$('s-cur').value.trim()||'$';save();render();});
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function cell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
+$('b-csv').onclick=function(){var rows=['date,trip_miles,stops_in_trip,store,spend,items_bought,items_sellable,revenue,miles_share'];S.trips.forEach(function(t){t.stops.forEach(function(s){rows.push([t.date,t.miles,t.stops.length,s.store,s.spend,s.bought,s.sellable,s.revenue,r2(t.miles/t.stops.length)].map(cell).join(','));});});dl('sourcing-trips-'+today()+'.csv',rows.join('\r\n'),'text/csv');};
+$('b-json').onclick=function(){dl('sourcerun-backup-'+today()+'.json',JSON.stringify(S,null,2),'application/json');};
+$('b-imp').onclick=function(){$('f-imp').click();};
+$('f-imp').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!Array.isArray(o.trips))throw 0;o.trips.forEach(function(t){if(!t.date||!Array.isArray(t.stops))throw 0;});if(!confirm('Restore replaces all trips on screen. Continue?'))return;S=o;S.cur=S.cur||'$';save();resetForm();render();}catch(e){alert('That file is not a SourceRun backup.');}};r.readAsText(f);this.value='';});
+$('b-demo').onclick=function(){if(S.trips.length&&!confirm('Demo trips are added to your existing trips. Continue?'))return;
+  var d=[['2026-11-03',40,[['Goodwill North',30,10,8,120],['Estate sale',20,3,3,30]]],['2026-11-10',25,[['Goodwill North',15,5,4,40]]],['2026-12-01',30,[['Thrift Hub',25,9,6,0],['Church sale',12,6,5,0]]]];
+  d.forEach(function(x,i){S.trips.push({id:'demo-'+Date.now()+'-'+i,date:x[0],miles:x[1],stops:x[2].map(function(s){return {store:s[0],spend:s[1],bought:s[2],sellable:s[3],revenue:s[4]};})});});save();render();};
+var dl_=document.createElement('datalist');dl_.id='stores';document.body.appendChild(dl_);
+resetForm();render();
+})();
+</script>
+</body>
+</html>

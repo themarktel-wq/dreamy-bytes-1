@@ -1,0 +1,7 @@
+item_id,item,platform,list_price,list_date,cost,status,last_flagged,suggested_price
+L001,Wool blazer,eBay,42,2026-09-01,9,listed,,
+L002,Leather boots,Poshmark,85,2026-10-05,30,listed,,
+L003,Silk blouse,Mercari,34,2026-11-20,4,listed,,
+L004,Cast iron pan,eBay,35,2026-08-15,34,listed,,
+L005,Denim jacket,Poshmark,45,2026-07-10,7,sold,,
+L006,Trench coat,Depop,90,2026-09-20,,listed,,

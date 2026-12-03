@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OfferMath: Resale Break-Even and Lowest-Offer Calculator</title>
+<style>
+:root{--ink:#1c2230;--mut:#5d6677;--bg:#f2f3f8;--line:#d6d9e4;--acc:#7048e8;--ok:#2f9e44;--warn:#e8890c;--bad:#c92a2a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:12px 16px}header h1{margin:0;font-size:20px}header div{font-size:13px;opacity:.9}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:16px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}
+input,select,button{font:inherit}
+input[type=number],input[type=text],select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.warn{background:#fff8ec;border:1px solid #f0cf94;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;font-size:13.5px;text-align:left}th{background:#ece9fb}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+td input{min-width:70px;padding:5px 6px}
+.v{font-weight:700;border-radius:6px;padding:2px 8px;color:#fff;display:inline-block}
+.v.accept{background:var(--ok)}.v.counter{background:var(--warn)}.v.decline{background:var(--bad)}.v.na{background:#868e96}
+tr.best td{background:#f3fbf5}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.dim{color:var(--mut);font-size:12.5px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:6px;align-items:center;font-weight:400;margin:0}.chk input{width:auto}
+</style>
+</head>
+<body>
+<header><h1>OfferMath</h1><div>Break-even, lowest offer to accept and list price, across platforms</div></header>
+<main>
+<div class="warn">The fee table below holds EXAMPLE numbers only. Platforms change fees and have exceptions (price tiers, promoted listings, category rates). Check each platform's current fees and edit the table before you rely on the results. This is a calculator, not financial advice.</div>
+<section>
+  <h2>The item</h2>
+  <div class="grid">
+    <div><label for="i-cost">Item cost</label><input type="number" id="i-cost" min="0" step="0.01" value="10"></div>
+    <div><label for="i-ship">Shipping you pay (0 if the buyer pays)</label><input type="number" id="i-ship" min="0" step="0.01" value="5"></div>
+    <div><label for="i-pack">Packaging and supplies</label><input type="number" id="i-pack" min="0" step="0.01" value="1"></div>
+    <div><label for="i-mode">Profit goal type</label><select id="i-mode"><option value="usd">Dollars per item</option><option value="pct">Margin % of sale price</option></select></div>
+    <div><label for="i-goal" id="l-goal">Desired profit ($)</label><input type="number" id="i-goal" min="0" step="0.01" value="10"></div>
+    <div><label for="i-min">Lowest profit you would accept ($)</label><input type="number" id="i-min" min="0" step="0.01" value="3"></div>
+    <div><label for="i-offer">Offer received (leave empty if none)</label><input type="number" id="i-offer" min="0" step="0.01" value="25"></div>
+  </div>
+  <div class="err" id="err"></div>
+</section>
+<section>
+  <h2>Results by platform</h2>
+  <div class="tw"><table id="res"><thead><tr><th>Platform</th><th>Break-even price</th><th>Lowest price to accept</th><th>List price for your goal</th><th>Profit at the offer</th><th>Margin at the offer</th><th>Verdict on the offer</th></tr></thead><tbody></tbody></table></div>
+  <div class="dim" id="best"></div>
+  <div class="dim">Break-even = the price where profit is 0. Lowest price to accept = the price that leaves your minimum profit. List price = the price that leaves your goal, rounded up to the next cent. Verdict: Accept if the offer reaches the list price for your goal, Counter if it is at or above the lowest price to accept, Decline if lower.</div>
+</section>
+<section>
+  <h2>Fee table (edit to match each platform today)</h2>
+  <div class="tw"><table id="fees"><thead><tr><th>Platform</th><th>Selling fee %</th><th>Fixed fee per sale</th><th>Payment fee %</th><th>Fixed payment fee</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div style="margin-top:8px" class="row"><button type="button" id="b-add">Add platform</button><button type="button" id="b-reset">Restore example fees</button></div>
+  <div class="dim">Profit at a sale price P = P x (1 - selling % - payment %) - fixed fees - shipping - packaging - item cost. Fees are saved in this browser.</div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='offermath.v1';
+var DEF=[{n:'eBay (example)',f:13.6,x:0.40,p:0,px:0},{n:'Poshmark (example)',f:20,x:0,p:0,px:0},{n:'Mercari (example)',f:10,x:0,p:2.9,px:0.50},{n:'Depop (example)',f:0,x:0,p:3.3,px:0.45},{n:'Local / cash',f:0,x:0,p:0,px:0}];
+var S=load();
+function load(){try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&Array.isArray(o.fees)&&o.fees.length)return o;}}catch(e){}return {fees:JSON.parse(JSON.stringify(DEF)),inp:null};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?null:v;}
+function r2(x){return Math.round(x*100)/100;}
+function up(x){return Math.ceil(x*100-1e-9)/100;}
+function money(x){return (x<0?'-':'')+'$'+Math.abs(r2(x)).toFixed(2);}
+function inputs(){return {cost:num('i-cost')||0,ship:num('i-ship')||0,pack:num('i-pack')||0,mode:$('i-mode').value,goal:num('i-goal')||0,min:num('i-min')||0,offer:num('i-offer')};}
+function calc(pl,I){var rate=(pl.f+pl.p)/100,fixed=pl.x+pl.px,costs=I.cost+I.ship+I.pack+fixed,net=1-rate;var o={ok:true};
+  if(!(net>0)){return {ok:false,why:'fees are 100% or more'};}
+  o.be=up(costs/net);o.floor=up((costs+I.min)/net);
+  if(I.mode==='usd')o.target=up((costs+I.goal)/net);else{var d=net-I.goal/100;o.target=d>0?up(costs/d):null;}
+  if(I.offer!==null){o.profit=r2(I.offer*net-costs);o.margin=I.offer>0?o.profit/I.offer:null;
+    if(o.target!==null&&I.offer>=o.target)o.verdict='accept';else if(I.offer>=o.floor)o.verdict='counter';else o.verdict='decline';}
+  return o;}
+function render(){var I=inputs();$('l-goal').textContent=I.mode==='usd'?'Desired profit ($)':'Desired margin (% of sale price)';
+  var err=[];if(I.cost<0||I.ship<0||I.pack<0)err.push('Costs cannot be negative.');if(I.mode==='pct'&&I.goal>=100)err.push('A margin of 100% or more is not possible.');$('err').textContent=err.join(' ');
+  var rows=S.fees.map(function(pl){return {pl:pl,c:calc(pl,I)};});var best=null;
+  rows.forEach(function(r){if(r.c.ok&&r.c.profit!==undefined&&(best===null||r.c.profit>best.c.profit))best=r;});
+  $('res').querySelector('tbody').innerHTML=rows.map(function(r){var c=r.c;if(!c.ok)return '<tr><td>'+esc(r.pl.n)+'</td><td colspan="6">Cannot calculate: '+esc(c.why)+'.</td></tr>';
+    var vd=c.verdict?'<span class="v '+c.verdict+'">'+({accept:'Accept',counter:'Counter at '+(c.target!==null?money(c.target):money(c.floor)),decline:'Decline'}[c.verdict])+'</span>':'<span class="v na">no offer entered</span>';
+    return '<tr'+(best&&best===r?' class="best"':'')+'><td>'+esc(r.pl.n)+'</td><td class="n">'+money(c.be)+'</td><td class="n">'+money(c.floor)+'</td><td class="n">'+(c.target!==null?money(c.target):'not reachable')+'</td><td class="n">'+(c.profit!==undefined?money(c.profit):'-')+'</td><td class="n">'+(c.margin!=null?(Math.round(c.margin*1000)/10)+'%':'-')+'</td><td>'+vd+'</td></tr>';}).join('');
+  $('best').textContent=best&&I.offer!==null?'Best platform for this offer: '+best.pl.n+' (profit '+money(best.c.profit)+').':'';
+  save();}
+function renderFees(){$('fees').querySelector('tbody').innerHTML=S.fees.map(function(p,i){return '<tr><td><input type="text" data-i="'+i+'" data-k="n" value="'+esc(p.n)+'"></td><td><input type="number" step="0.01" min="0" data-i="'+i+'" data-k="f" value="'+p.f+'"></td><td><input type="number" step="0.01" min="0" data-i="'+i+'" data-k="x" value="'+p.x+'"></td><td><input type="number" step="0.01" min="0" data-i="'+i+'" data-k="p" value="'+p.p+'"></td><td><input type="number" step="0.01" min="0" data-i="'+i+'" data-k="px" value="'+p.px+'"></td><td><button type="button" data-rm="'+i+'">Remove</button></td></tr>';}).join('');}
+$('fees').addEventListener('input',function(e){var t=e.target;var i=t.getAttribute('data-i');if(i===null)return;var k=t.getAttribute('data-k');S.fees[+i][k]=k==='n'?t.value:(parseFloat(t.value)||0);render();});
+$('fees').addEventListener('click',function(e){var b=e.target.closest('button[data-rm]');if(!b)return;if(S.fees.length<=1)return;S.fees.splice(+b.getAttribute('data-rm'),1);renderFees();render();});
+$('b-add').onclick=function(){S.fees.push({n:'New platform',f:10,x:0,p:0,px:0});renderFees();render();};
+$('b-reset').onclick=function(){S.fees=JSON.parse(JSON.stringify(DEF));renderFees();render();};
+['i-cost','i-ship','i-pack','i-mode','i-goal','i-min','i-offer'].forEach(function(id){$(id).addEventListener('input',function(){S.inp=S.inp||{};S.inp[id]=$(id).value;render();});$(id).addEventListener('change',function(){S.inp=S.inp||{};S.inp[id]=$(id).value;render();});});
+if(S.inp){Object.keys(S.inp).forEach(function(id){if($(id))$(id).value=S.inp[id];});}
+renderFees();render();
+})();
+</script>
+</body>
+</html>
