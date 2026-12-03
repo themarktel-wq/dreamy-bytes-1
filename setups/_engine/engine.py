@@ -406,7 +406,9 @@ def build_site(cfg, out, covers_dir):
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
     open(os.path.join(out, "assets", "style.css"), "w").write(SITE_CSS % dict(css_vars(b), primary=b["primary"], accent=b["accent"], paper=b["paper"], soft=b["soft"])
                                                              + (cfn(cfg, "site_css")(sys.modules[__name__], cfg) if cfn(cfg, "site_css") else ""))
-    open(os.path.join(out, "assets", "app.js"), "w").write(SITE_JS)
+    open(os.path.join(out, "assets", "app.js"), "w").write(SITE_JS + (cfn(cfg, "site_js")(sys.modules[__name__], cfg) if cfn(cfg, "site_js") else ""))
+    if hasattr(cfg, "SITE_EXTRA"):  # e.g. per-product SEO pages
+        cfg.SITE_EXTRA(sys.modules[__name__], cfg, out, img)
     open(os.path.join(out, "assets", "favicon.svg"), "w").write(mark_svg(b))
 
 
