@@ -1,0 +1,1 @@
+S4b (05:20 PKT 2026-12-03): no backfill needed. Lane D delivered 14 of 14 planned (build1 5, build2 5, build3 4); target was 12. All 14 product folders have README.md and cover.png.
