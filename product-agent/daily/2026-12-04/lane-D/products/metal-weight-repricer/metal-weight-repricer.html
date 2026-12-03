@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metal Weight Repricer</title>
+<style>
+:root{--a:#475569;--bg:#f8fafc;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:1000px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Metal Weight Repricer</h1><small>Type today's metal price once; every piece reprices itself. Prices are typed by you: no live feed.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='metalWeightRepricer.v1',OZ=31.1035;
+function defS(){return {metals:[],skus:[],set:{laborRate:30,overhead:20,margin:40,rounding:'none',wholesale:0.5,threshold:5},lastId:0,edit:null}}
+var S=defS(),tab='prices';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2200)}
+/* ---------- pure logic ---------- */
+function metal(id){return S.metals.filter(function(m){return m.id===id})[0]}
+function perGram(price,unit){return unit==='oz'?price/OZ:price}
+function hist(m){return m.history.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+function ppg(m,which){var h=hist(m);if(!h.length)return 0;var e=which==='prev'?(h.length>1?h[h.length-2]:h[h.length-1]):h[h.length-1];return perGram(e.price,m.unit)}
+function metalCost(sku,which){return sku.lines.reduce(function(a,l){var m=metal(l.mid);return a+(m?(+l.grams||0)*(1+(+l.wastage||0)/100)*ppg(m,which):0)},0)}
+function labor(sku){return (+sku.laborMin||0)/60*(+S.set.laborRate||0)}
+function subtotal(sku,which){return metalCost(sku,which)+(+sku.stones||0)+(+sku.findings||0)+labor(sku)}
+function fullCost(sku,which){return subtotal(sku,which)*(1+(+S.set.overhead||0)/100)}
+function rawRetail(sku,which){var mg=(+S.set.margin||0)/100;return mg<1?fullCost(sku,which)/(1-mg):NaN}
+function roundPrice(raw,rule){
+  if(!(raw>=0))return NaN;
+  if(rule==='1.00')return Math.ceil(raw-1e-9);
+  if(rule==='0.50')return Math.ceil(raw*2-1e-9)/2;
+  if(rule==='0.95'){var n=Math.floor(raw+1e-9);var c=n+0.95;if(c<raw-1e-9)c=n+1.95;return r2(c)}
+  return r2(raw)}
+function retail(sku,which){return roundPrice(rawRetail(sku,which),S.set.rounding)}
+function wholesale(sku,which){return r2(retail(sku,which)*(+S.set.wholesale||0))}
+function changePct(sku){var a=fullCost(sku,'prev'),b=fullCost(sku,'now');return a>0?(b-a)/a*100:0}
+function flagged(pct,thr){return Math.abs(pct)>=thr-1e-9}
+function marginAt(price,cost){return price>0?(price-cost)/price:null}
+function report(){return S.skus.map(function(s){var cp=changePct(s),cur=+s.current||0;
+  return {sku:s,costPrev:fullCost(s,'prev'),costNow:fullCost(s,'now'),change:cp,flag:flagged(cp,+S.set.threshold||0),retail:retail(s,'now'),wholesale:wholesale(s,'now'),current:cur,marginOld:marginAt(cur,fullCost(s,'prev')),marginNew:marginAt(cur,fullCost(s,'now'))}})}
+function addMetal(name,unit,price,date){var m={id:nid(),name:name,unit:unit,history:[{date:date,price:+price}]};S.metals.push(m);return m}
+function setMetalPrice(id,price,date){var m=metal(id);var h=m.history.filter(function(e){return e.date===date})[0];if(h)h.price=+price;else m.history.push({date:date,price:+price});m.history=hist(m).slice(-30)}
+function addSku(o){var s={id:nid(),code:o.code||'',name:o.name,lines:o.lines||[],stones:+o.stones||0,findings:+o.findings||0,laborMin:+o.laborMin||0,current:+o.current||0};S.skus.push(s);return s}
+function sample(){
+  S=defS();S.set={laborRate:30,overhead:20,margin:40,rounding:'0.95',wholesale:0.5,threshold:5};
+  var ag=addMetal('Sterling silver','g',1.0,'2026-11-01'),au=addMetal('14k gold','g',60,'2026-11-01');
+  setMetalPrice(ag.id,1.5,'2026-12-01');setMetalPrice(au.id,75,'2026-12-01');
+  addSku({code:'R-101',name:'Stacking ring',lines:[{mid:ag.id,grams:5,wastage:10}],stones:4,findings:1,laborMin:30,current:50});
+  addSku({code:'P-205',name:'Drop pendant',lines:[{mid:ag.id,grams:3,wastage:0}],stones:0,findings:0.5,laborMin:20,current:28});
+  addSku({code:'E-310',name:'Gold studs',lines:[{mid:au.id,grams:2,wastage:5}],stones:0,findings:5,laborMin:60,current:340});
+}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function priceCsv(){return [['sku','name','cost_before','cost_now','change_pct','retail','wholesale','your_price','margin_at_your_price_now']].concat(report().map(function(r){return [r.sku.code,r.sku.name,r2(r.costPrev),r2(r.costNow),r2(r.change),r.retail,r.wholesale,r.current,r.marginNew==null?'':r2(r.marginNew*100)]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['prices','Prices'],['metals','Metals'],['cat','Catalogue'],['set','Settings'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function pc(x){return x==null?'-':r2(x*100)+'%'}
+function vPrices(){
+  if(!S.skus.length)return '<div class="card"><h2>Start here</h2><p>1. Metals tab: add the metals you use and today\'s price. 2. Catalogue tab: add pieces with grams. 3. Come back here for new prices. Or load sample data on the Data tab.</p></div>';
+  var R=report(),nf=R.filter(function(r){return r.flag}).length;
+  var h='<div class="card"><b>'+R.length+' pieces</b> &middot; '+(nf?'<span class="pill bad">'+nf+' moved by '+S.set.threshold+'% or more</span>':'<span class="pill ok">none moved by '+S.set.threshold+'% or more</span>')+' &middot; rounding: '+esc({none:'to the cent','1.00':'up to whole dollar','0.50':'up to .50','0.95':'up to .95'}[S.set.rounding])+' &middot; margin target '+S.set.margin+'% &middot; <button class="b g noprint" data-act="print">Print price list</button></div>';
+  h+='<div class="card wrap"><table><tr><th>Piece</th><th class="n">Cost before</th><th class="n">Cost now</th><th class="n">Change</th><th class="n">New retail</th><th class="n">Wholesale</th><th class="n">Your price</th><th class="n">Margin then</th><th class="n">Margin now</th></tr>';
+  R.forEach(function(r){h+='<tr><td><b>'+esc(r.sku.name)+'</b><br><span class="mut">'+esc(r.sku.code)+'</span></td><td class="n">'+money(r.costPrev)+'</td><td class="n">'+money(r.costNow)+'</td><td class="n">'+(r.flag?'<span class="pill bad">':'<span class="pill">')+(r.change>0?'+':'')+r2(r.change)+'%</span></td><td class="n"><b>'+money(r.retail)+'</b></td><td class="n">'+money(r.wholesale)+'</td><td class="n">'+(r.current?money(r.current):'-')+'</td><td class="n">'+pc(r.marginOld)+'</td><td class="n">'+(r.marginNew!=null&&r.marginNew<(+S.set.margin/100)?'<span class="pill warn">'+pc(r.marginNew)+'</span>':pc(r.marginNew))+'</td></tr>'});
+  return h+'</table><p class="mut">Cost = metal (grams x (1 + wastage) x price per gram) + stones + findings + labor, then overhead added. "Before" uses the previous price you typed for each metal. Margin now is at the price you charge today. These are your own inputs; check results before changing real prices.</p></div>'}
+function vMetals(){
+  var h='<div class="card"><h2>Add a metal</h2><div class="row"><div><label>Name</label><input id="m_n" placeholder="Sterling silver"></div><div><label>Price is per</label><select id="m_u"><option value="g">gram</option><option value="oz">troy ounce (31.1035 g)</option></select></div><div><label>Price ($)</label><input id="m_p" type="number" min="0" step="0.01"></div><div><label>Date</label><input id="m_d" type="date" value="'+iso(new Date())+'"></div></div><p><button class="b" data-act="addmetal">Add metal</button></p></div>';
+  h+='<div class="card wrap"><h2>Metals and price history</h2>';
+  if(!S.metals.length)h+='<p class="mut">No metals yet.</p>';
+  S.metals.forEach(function(m){var hh=hist(m);h+='<div style="border-bottom:1px solid var(--line);padding:6px 0"><b>'+esc(m.name)+'</b> <span class="mut">per '+(m.unit==='oz'?'troy oz':'gram')+'</span> &middot; now <b>'+money(hh[hh.length-1].price)+'</b> = '+r2(ppg(m,'now')*10000)/10000+' per gram'+(hh.length>1?' &middot; before '+money(hh[hh.length-2].price):'')+'<div class="row" style="margin-top:6px"><div><label>New price ($ per '+(m.unit==='oz'?'oz':'g')+')</label><input type="number" min="0" step="0.01" id="np'+m.id+'"></div><div><label>Date</label><input type="date" id="nd'+m.id+'" value="'+iso(new Date())+'"></div><div><button class="b" data-act="setprice" data-id="'+m.id+'">Update price</button> <button class="b g" data-act="delmetal" data-id="'+m.id+'">Delete</button></div></div><div class="mut">'+hh.slice(-6).map(function(e){return e.date+': '+money(e.price)}).join(' &middot; ')+'</div></div>'});
+  return h+'</div>'}
+function metalOpts(sel){return S.metals.map(function(m){return '<option value="'+m.id+'"'+(m.id===sel?' selected':'')+'>'+esc(m.name)+'</option>'}).join('')}
+function vCat(){
+  if(!S.metals.length)return '<div class="card">Add at least one metal first (Metals tab).</div>';
+  var e=S.edit?S.skus.filter(function(s){return s.id===S.edit})[0]:null;e=e||{code:'',name:'',lines:[],stones:0,findings:0,laborMin:0,current:0};
+  var h='<div class="card"><h2>'+(S.edit?'Edit piece':'Add a piece')+'</h2><div class="row"><div><label>SKU</label><input id="s_c" value="'+esc(e.code)+'"></div><div><label>Name</label><input id="s_n" value="'+esc(e.name)+'"></div></div>';
+  for(var i=0;i<3;i++){var l=e.lines[i]||{};h+='<div class="row" style="margin-top:6px"><div><label>Metal '+(i+1)+'</label><select id="s_m'+i+'"><option value="">(none)</option>'+metalOpts(l.mid)+'</select></div><div><label>Grams</label><input id="s_g'+i+'" type="number" min="0" step="0.01" value="'+(l.grams||'')+'"></div><div><label>Wastage / loss %</label><input id="s_w'+i+'" type="number" min="0" step="0.5" value="'+(l.wastage==null?'':l.wastage)+'"></div></div>'}
+  h+='<div class="row" style="margin-top:6px"><div><label>Stones ($)</label><input id="s_s" type="number" min="0" step="0.01" value="'+e.stones+'"></div><div><label>Findings ($)</label><input id="s_f" type="number" min="0" step="0.01" value="'+e.findings+'"></div><div><label>Labor (minutes)</label><input id="s_l" type="number" min="0" step="1" value="'+e.laborMin+'"></div><div><label>Price you charge now ($)</label><input id="s_p" type="number" min="0" step="0.01" value="'+e.current+'"></div></div><p><button class="b" data-act="savesku">'+(S.edit?'Save changes':'Add piece')+'</button>'+(S.edit?' <button class="b g" data-act="canceledit">Cancel</button>':'')+'</p></div>';
+  h+='<div class="card wrap"><h2>Catalogue ('+S.skus.length+')</h2><table><tr><th>Piece</th><th>Metals</th><th></th></tr>';
+  S.skus.forEach(function(s){h+='<tr><td><b>'+esc(s.name)+'</b><br><span class="mut">'+esc(s.code)+'</span></td><td>'+s.lines.map(function(l){var m=metal(l.mid);return (m?esc(m.name):'?')+' '+l.grams+' g (+'+(l.wastage||0)+'%)'}).join('<br>')+'</td><td><button class="b g" data-act="editsku" data-id="'+s.id+'">Edit</button> <button class="b g" data-act="delsku" data-id="'+s.id+'">x</button></td></tr>'});
+  return h+'</table></div>'}
+function vSet(){var s=S.set;return '<div class="card"><h2>Pricing settings</h2><div class="row"><div><label>Labor rate ($ per hour)</label><input data-set="laborRate" type="number" min="0" step="1" value="'+s.laborRate+'"></div><div><label>Overhead % (on cost)</label><input data-set="overhead" type="number" min="0" step="1" value="'+s.overhead+'"></div><div><label>Target margin % (of price)</label><input data-set="margin" type="number" min="0" max="95" step="1" value="'+s.margin+'"></div></div><div class="row" style="margin-top:6px"><div><label>Rounding</label><select data-set="rounding">'+[['none','To the cent'],['1.00','Up to whole dollar'],['0.50','Up to .50'],['0.95','Up to .95']].map(function(o){return '<option value="'+o[0]+'"'+(s.rounding===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div><div><label>Wholesale = retail x</label><input data-set="wholesale" type="number" min="0" max="1" step="0.05" value="'+s.wholesale+'"></div><div><label>Flag when cost moves by (%)</label><input data-set="threshold" type="number" min="0" step="0.5" value="'+s.threshold+'"></div></div><p class="mut">Price = cost x (1 + overhead) / (1 - margin). Troy ounce to gram: 1 oz = 31.1035 g.</p></div>'}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Price list CSV</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">No live metal prices: you type them. Not accounting, tax or hallmarking/legal advice; jewellery marking and description rules differ by country.</p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={prices:vPrices,metals:vMetals,cat:vCat,set:vSet,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='addmetal'){if(!val('m_n').trim()||!(+val('m_p')>0)){toast('Enter a name and a price above 0');return}addMetal(val('m_n').trim(),val('m_u'),val('m_p'),val('m_d')||iso(new Date()))}
+  else if(a==='setprice'){if(!(+val('np'+id)>0)){toast('Enter the new price');return}setMetalPrice(id,val('np'+id),val('nd'+id)||iso(new Date()));toast('Price updated: pieces repriced')}
+  else if(a==='delmetal'){if(confirm('Delete this metal? Pieces using it will lose that line.')){S.metals=S.metals.filter(function(m){return m.id!==id});S.skus.forEach(function(s){s.lines=s.lines.filter(function(l){return l.mid!==id})})}}
+  else if(a==='savesku'){if(!val('s_n').trim()){toast('Enter a name');return}var lines=[];for(var i=0;i<3;i++){if(val('s_m'+i)&&+val('s_g'+i)>0)lines.push({mid:+val('s_m'+i),grams:+val('s_g'+i),wastage:+val('s_w'+i)||0})}
+    var o={code:val('s_c'),name:val('s_n').trim(),lines:lines,stones:val('s_s'),findings:val('s_f'),laborMin:val('s_l'),current:val('s_p')};
+    if(S.edit){var s=S.skus.filter(function(x){return x.id===S.edit})[0];s.code=o.code;s.name=o.name;s.lines=lines;s.stones=+o.stones||0;s.findings=+o.findings||0;s.laborMin=+o.laborMin||0;s.current=+o.current||0;S.edit=null}else addSku(o);toast('Saved')}
+  else if(a==='editsku'){S.edit=id}else if(a==='canceledit'){S.edit=null}
+  else if(a==='delsku'){S.skus=S.skus.filter(function(s){return s.id!==id})}
+  else if(a==='print'){window.print();return}
+  else if(a==='sample'){if(!S.skus.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('repricer-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='expcsv'){download('price-list.csv',priceCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target,k=t.getAttribute('data-set');
+  if(k){S.set[k]=k==='rounding'?t.value:(+t.value||0);save();return}
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.skus)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.RepriceApp={S:function(){return S},reset:function(){S=defS()},perGram:perGram,addMetal:addMetal,setMetalPrice:setMetalPrice,addSku:addSku,metalCost:metalCost,fullCost:fullCost,rawRetail:rawRetail,roundPrice:roundPrice,retail:retail,wholesale:wholesale,changePct:changePct,flagged:flagged,report:report,priceCsv:priceCsv,sample:sample,render:render};
+load();render();
+</script></body></html>
