@@ -42,7 +42,7 @@ Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notio
 ## Status
 | # | Market | Niche | Brand | Status | Zip |
 |---|---|---|---|---|---|
-| 01 | Local (PK) | Clothing-brand launch kit (owner disliked — redo in buffer slot if time) | Rangkit | done | `setups/dist/Rangkit-Setup.zip` (6.7 MB) |
+| 01 | Local (PK) | AI freelancing course (Urdu): sell AI-powered services on Fiverr & Upwork — replaced Rangkit (clothing kit, owner rejected) | Gigcraft | done | `setups/dist/Gigcraft-Setup.zip` (6.4 MB) |
 | 02 | International | AI UGC video ads course + kit (make UGC-style ads with AI actors/video tools; for brands, freelancers, agencies) | Castframe | done | `setups/dist/Castframe-Setup.zip` (6.3 MB) |
 | 03 | Local (PK) | AI content creator course (Urdu/English): AI reels, AI voice-over, faceless pages, CapCut + AI | Clipmint (Reelhouse taken) | done | `setups/dist/Clipmint-Setup.zip` (6.1 MB) |
 | 04 | International | AI assistants pack for small businesses (Custom GPT / Claude Project configs, system prompts, knowledge files — AI-SaaS style) | Officemind (Agentdesk taken) | done | `setups/dist/Officemind-Setup.zip` (5.8 MB) |
@@ -52,7 +52,7 @@ Owner rejected "Rangkit" (Urdu-mix name) and the soft niches (fashion kit, Notio
 | 08 | International | AI automation agency starter kit (offers, proposals, pricing, client onboarding, demo workflows) | Flowsmith (Clientflow taken) | done | `setups/dist/Flowsmith-Setup.zip` (6.6 MB) |
 | 09 | Local (PK) | AI WhatsApp chatbot & automation kit for Pakistani businesses (AI-SaaS style) | Replybase | done | `setups/dist/Replybase-Setup.zip` (6.3 MB) |
 | 10 | International | AI marketing prompt system for marketers & creators (prompt OS + templates) | Promptdeck (Promptworks taken) | done | `setups/dist/Promptdeck-Setup.zip` (6.8 MB) |
-| — | Buffer | If time: rebrand/replace 01 with a stronger local niche + English name | | todo | |
+| — | Buffer | Replace 01 with a stronger local niche + English name | Gigcraft | done | Rangkit zip/video removed from dist |
 
 ## Final delivery session (4 Dec, 11:55 PKT)
 Verify all 10 zips exist and open; build one summary PDF (`setups/ALL-SETUPS-SUMMARY.pdf`: niche, brand, products & prices, folder contents for each); then send in this chat: the summary PDF, the 10 zips, and the 10 website videos — all together in one message — with a short Roman Urdu summary of what was built and anything left open.
