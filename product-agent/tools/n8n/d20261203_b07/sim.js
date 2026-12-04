@@ -21,12 +21,12 @@ for(const T of tests){
    case 'n8n-nodes-base.wait':res=items;break;
    case 'n8n-nodes-base.stickyNote':return;
    default:{ // http, email, sheets: evaluate every parameter per item; mock response
-    if(n.disabled){res=items;break}
     const mock=T.mocks[name];const isRead=n.parameters.operation==='read';
     res=[];for(const it of items){const c=mkCtx(it,n);const p=evDeep(n.parameters,c,tag);(evald[name]=evald[name]||[]).push(JSON.stringify(p));
      for(const k of ['jsonBody','text','subject','toEmail','url']){if(p[k]!==undefined&&bad(p[k]))E(tag+': parameter '+k+' contains undefined/NaN/[object Object]: '+String(p[k]).slice(0,120))}
      if(p.jsonBody){try{JSON.parse(p.jsonBody)}catch(e){E(tag+': jsonBody is not valid JSON')}}
      if(n.type==='n8n-nodes-base.httpRequest'&&!/^https?:\/\//.test(String(p.url)))E(tag+': url not absolute: '+p.url);
+     if(n.disabled){res.push(it);continue}
      if(name.startsWith('AI: ')){if(mock===undefined)E(tag+': missing AI mock');res.push({json:{choices:[{message:{content:typeof mock==='string'?mock:JSON.stringify(mock)}}]}})}
      else if(Array.isArray(mock))mock.forEach(m=>res.push({json:m}));
      else if(mock!==undefined)res.push({json:mock});
