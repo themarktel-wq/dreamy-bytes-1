@@ -1,0 +1,254 @@
+[
+ {
+  "id": "d20261205-D02",
+  "file": "out/d20261205-D02.xlsx",
+  "checks": [
+   [
+    "Cost",
+    "C6",
+    12,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Cost",
+    "C9",
+    4.0,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Cost",
+    "C11",
+    400.0,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Cost",
+    "C12",
+    1733.333333,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Cost",
+    "C13",
+    20800.0,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Cost",
+    "C10",
+    0.154167,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Weekly Log",
+    "H8",
+    4,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Weekly Log",
+    "I11",
+    600,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C6",
+    26.722222,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C8",
+    21.377778,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C10",
+    346.666667,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C11",
+    684.088889,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C12",
+    1030.755556,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C13",
+    1386.666667,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C14",
+    81.081081,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C16",
+    173.333333,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C17",
+    113.333333,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C18",
+    0.6,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy",
+    "C19",
+    0.034615,
+    0.001,
+    "hand-computed in Python from the 12 sample weeks"
+   ],
+   [
+    "Policy Wording",
+    "B7",
+    "Your Clinic - Appointment and Cancellation Policy",
+    0,
+    "wording title"
+   ]
+  ],
+  "na_ok": []
+ },
+ {
+  "id": "d20261205-D13",
+  "file": "out/d20261205-D13.xlsx",
+  "checks": [
+   [
+    "Margins",
+    "E8",
+    0.405459,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Margins",
+    "D8",
+    0.382904,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Margins",
+    "C8",
+    6,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Margins",
+    "F8",
+    307.58,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Margins",
+    "E15",
+    0.389772,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Margins",
+    "E16",
+    4128.21,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Margins",
+    "E17",
+    1463.14,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Margins",
+    "E18",
+    6,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Margins",
+    "E19",
+    543.6,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Reorder",
+    "C6",
+    0,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Reorder",
+    "D6",
+    0,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Items",
+    "Q6",
+    "OK",
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Items",
+    "P6",
+    33,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ],
+   [
+    "Items",
+    "L6",
+    7.12,
+    0.001,
+    "hand-computed in Python from the 40 sample lines"
+   ]
+  ],
+  "na_ok": []
+ }
+]

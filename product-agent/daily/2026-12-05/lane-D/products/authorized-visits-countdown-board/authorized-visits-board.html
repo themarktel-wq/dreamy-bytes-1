@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Authorized Visits Countdown Board</title>
+<style>
+:root{--a:#0e7490;--bg:#f5fafc;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+.banner{background:#fef3c7;border-bottom:1px solid #fcd34d;padding:8px 14px;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:1000px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.red{background:#fee2e2;color:var(--bad)}.pill.green{background:#dcfce7;color:#166534}.pill.amber{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.pt{border-bottom:1px solid var(--line);padding:8px 0}.pt:last-child{border:0}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast,.banner{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Authorized Visits Countdown Board</h1><small>See who is about to run out of authorized visits or time, before a visit goes unauthorized.</small></header>
+<div class="banner"><b>Use patient IDs or initials only, never full names or clinical details.</b> This is an administrative reminder board. It is not a compliance, HIPAA or GDPR tool and does not verify anything with a payer. Data stays in this browser on this device.</div>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='authVisitsBoard.v1';
+function defS(){return {pts:[],reauth:[],denied:[],reasons:['Authorization expired','No authorization on file','Visit limit reached','Other'],set:{visits:3,days:14,lead:14,today:null},lastId:0,edit:null}}
+var S=defS(),tab='board';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function today(){return S.set.today||iso(new Date())}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=new Date(utc(s)+n*86400000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function nid(){return ++S.lastId}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function pt(id){return S.pts.filter(function(p){return p.id===id})[0]}
+function info(p,t){
+  var rem=(+p.authorized||0)-(+p.used||0),days=p.end?daysBetween(t,p.end):null,reasons=[],level='green';
+  if(+p.used>+p.authorized){reasons.push('More visits used than authorized');level='red'}
+  else if(rem<=0){reasons.push('No authorized visits left');level='red'}
+  if(days!==null&&days<0){reasons.push('Authorization expired '+(-days)+' day'+(days===-1?'':'s')+' ago');level='red'}
+  if(p.lastVisit&&p.end&&p.lastVisit>p.end){reasons.push('Visit on '+p.lastVisit+' was after the end date');level='red'}
+  if((p.unauth||0)>0){reasons.push((p.unauth)+' visit(s) recorded without authorization');level='red'}
+  if(level!=='red'){
+    if(rem<=+S.set.visits){reasons.push(rem+' visit'+(rem===1?'':'s')+' left');level='amber'}
+    if(days!==null&&days<=+S.set.days){reasons.push(days===0?'Expires today':days+' days to expiry');level='amber'}}
+  var due=p.end?addDays(p.end,-(+S.set.lead||0)):null,pending=S.reauth.filter(function(r){return r.pid===p.pid&&r.asked&&!r.approved}).length>0;
+  var needReauth=level!=='green';
+  return {rem:rem,days:days,level:level,reasons:reasons,reauthDue:due,pending:pending,reauthOverdue:!!(due&&due<t&&!pending&&p.end>=t&&needReauth),needReauth:needReauth}}
+var RANK={red:0,amber:1,green:2};
+function board(t){t=t||today();return S.pts.map(function(p){return {p:p,i:info(p,t)}}).sort(function(a,b){return RANK[a.i.level]-RANK[b.i.level]||a.i.rem-b.i.rem||((a.p.end||'9999')<(b.p.end||'9999')?-1:1)})}
+function recordVisit(id,date){var p=pt(id);if(!p)return null;var ok=!(date>p.end)&&(+p.used<+p.authorized);p.used=(+p.used||0)+1;p.lastVisit=date;if(!ok)p.unauth=(p.unauth||0)+1;return ok}
+function addPt(o){var p={id:nid(),pid:o.pid,payer:o.payer||'',therapist:o.therapist||'',authorized:+o.authorized||0,used:+o.used||0,start:o.start||'',end:o.end||'',lastVisit:o.lastVisit||'',unauth:0};S.pts.push(p);return p}
+function askReauth(pid,date){S.reauth.push({id:nid(),pid:pid,asked:date,approved:'',newVisits:0,newEnd:''})}
+function approveReauth(rid,date,newVisits,newEnd){var r=S.reauth.filter(function(x){return x.id===rid})[0];if(!r)return;r.approved=date;r.newVisits=+newVisits||0;r.newEnd=newEnd||'';
+  var p=S.pts.filter(function(x){return x.pid===r.pid})[0];if(p){p.authorized=(+p.authorized||0)+(+newVisits||0);if(newEnd)p.end=newEnd}}
+function addDenied(pid,date,reason){S.denied.push({id:nid(),pid:pid,date:date,reason:reason})}
+function deniedByReason(){var m={};S.denied.forEach(function(d){m[d.reason]=(m[d.reason]||0)+1});return m}
+function sample(){S=defS();S.set.today='2026-12-01';
+  [['AB-101','Payer A','T1',12,4,'2026-10-15','2026-12-31'],['CD-102','Payer A','T1',12,9,'2026-10-15','2026-12-31'],['EF-103','Payer B','T2',12,8,'2026-10-15','2026-12-31'],['GH-104','Payer B','T2',12,2,'2026-10-15','2026-12-15'],['IJ-105','Payer A','T1',12,2,'2026-10-15','2026-12-16'],['KL-106','Payer C','T3',12,12,'2026-10-15','2026-12-31'],['MN-107','Payer C','T3',12,5,'2026-10-01','2026-11-30']].forEach(function(r){addPt({pid:r[0],payer:r[1],therapist:r[2],authorized:r[3],used:r[4],start:r[5],end:r[6]})});
+  addPt({pid:'OP-108',payer:'Payer A',therapist:'T2',authorized:10,used:11,start:'2026-10-20',end:'2026-12-31'});addPt({pid:'QR-109',payer:'Payer B',therapist:'T1',authorized:10,used:6,start:'2026-10-01',end:'2026-11-28',lastVisit:'2026-11-29'});
+  askReauth('GH-104','2026-11-28');addDenied('MN-107','2026-12-01','Authorization expired')}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function parseCsv(t){var rows=[],row=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);rows.push(row);row=[];c=''}else c+=ch}
+  if(c!==''||row.length){row.push(c);rows.push(row)}return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})})}
+function importCsv(text){var rows=parseCsv(text);if(!rows.length)return 0;var h=rows[0].map(function(x){return x.trim().toLowerCase()}),n=0;function ix(k){return h.indexOf(k)}
+  rows.slice(1).forEach(function(r){var id=(r[ix('patient_id')]||'').trim();if(!id)return;addPt({pid:id,payer:r[ix('payer')],therapist:r[ix('therapist')],authorized:r[ix('authorized')],used:r[ix('used')],start:r[ix('start')],end:r[ix('end')]});n++});return n}
+function boardCsv(){var t=today();return [['patient_id','payer','therapist','authorized','used','remaining','start','end','days_to_expiry','status','reasons','reauth_request_by']].concat(board(t).map(function(b){return [b.p.pid,b.p.payer,b.p.therapist,b.p.authorized,b.p.used,b.i.rem,b.p.start,b.p.end,b.i.days==null?'':b.i.days,b.i.level,b.i.reasons.join('; '),b.i.reauthDue||'']})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['board','Board'],['add','Add / edit'],['reauth','Re-authorization'],['denied','Denied visits'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function vBoard(){var t=today(),B=board(t),c={red:0,amber:0,green:0};B.forEach(function(b){c[b.i.level]++});
+  var h='<div class="card"><div class="row"><div><label>Today is</label><input type="date" id="today" value="'+t+'"></div><div><span class="pill red">'+c.red+' red</span> <span class="pill amber">'+c.amber+' amber</span> <span class="pill green">'+c.green+' green</span><br><span class="mut">Amber when '+S.set.visits+' or fewer visits are left or '+S.set.days+' or fewer days remain (your settings, on the Data tab).</span></div><div class="noprint"><button class="b g" data-act="print">Print worklist</button></div></div></div>';
+  if(!B.length)return h+'<div class="card"><p>No patients yet. Add one on the Add / edit tab, import a CSV or load sample data on the Data tab.</p></div>';
+  h+='<div class="card">';B.forEach(function(b){var p=b.p,i=b.i;h+='<div class="pt"><div class="row"><div style="flex:2 1 220px"><b>'+esc(p.pid)+'</b> <span class="pill '+i.level+'">'+i.level+'</span> <span class="mut">'+esc(p.payer)+' '+esc(p.therapist)+'</span><br>'+p.used+' of '+p.authorized+' used &middot; <b>'+i.rem+' left</b> &middot; ends '+(p.end||'?')+(i.days!=null?' ('+i.days+' days)':'')+'<br><span class="mut">'+esc(i.reasons.join(' | '))+'</span>'+(i.needReauth?'<br><span class="mut">Re-auth request by '+(i.reauthDue||'?')+'</span>'+(i.pending?' <span class="pill">requested</span>':i.reauthOverdue?' <span class="pill red">request overdue</span>':''):'')+'</div><div class="noprint"><button class="b" data-act="visit" data-id="'+p.id+'">Record visit</button> <button class="b g" data-act="ask" data-id="'+p.id+'">Ask re-auth</button> <button class="b g" data-act="edit" data-id="'+p.id+'">Edit</button></div></div></div>'});
+  return h+'</div>'}
+function f(id,label,val,type,extra){return '<div><label>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'" '+(extra||'')+'></div>'}
+function vAdd(){var e=S.edit?pt(S.edit):null;e=e||{pid:'',payer:'',therapist:'',authorized:'',used:0,start:'',end:'',lastVisit:''};
+  return '<div class="card"><h2>'+(S.edit?'Edit patient':'Add patient')+'</h2><div class="row">'+f('f_pid','Patient ID or initials (no names)',e.pid,'text','maxlength="24"')+f('f_payer','Payer',e.payer)+f('f_th','Therapist',e.therapist)+'</div><div class="row" style="margin-top:6px">'+f('f_auth','Authorized visits',e.authorized,'number','min="0"')+f('f_used','Visits used',e.used,'number','min="0"')+f('f_start','Auth start',e.start,'date')+f('f_end','Auth end',e.end,'date')+'</div><p><button class="b" data-act="savept">'+(S.edit?'Save changes':'Add patient')+'</button>'+(S.edit?' <button class="b g" data-act="canceledit">Cancel</button> <button class="b d" data-act="delpt">Delete</button>':'')+'</p><p class="mut">Use an ID your clinic already uses. Avoid full names, diagnoses or notes.</p></div>'}
+function vReauth(){var h='<div class="card wrap"><h2>Re-authorization requests</h2><table><tr><th>Patient ID</th><th>Asked</th><th>Approved</th><th class="n">New visits</th><th>New end</th><th></th></tr>';
+  S.reauth.slice().reverse().forEach(function(r){h+='<tr><td>'+esc(r.pid)+'</td><td>'+r.asked+'</td><td>'+(r.approved||'<span class="pill amber">waiting</span>')+'</td><td class="n">'+(r.approved?r.newVisits:'')+'</td><td>'+(r.newEnd||'')+'</td><td>'+(r.approved?'':'<span class="noprint"><input style="width:70px" type="number" min="0" id="nv'+r.id+'" placeholder="visits"> <input style="width:140px" type="date" id="ne'+r.id+'"> <button class="b g" data-act="approve" data-id="'+r.id+'">Approved</button></span>')+'</td></tr>'});
+  return h+(S.reauth.length?'':'<tr><td colspan=6 class="mut">None yet. Use "Ask re-auth" on the Board.</td></tr>')+'</table><p class="mut">When approved, the new visits are added to the patient\'s authorized visits and the end date is updated if you enter one.</p></div>'}
+function vDenied(){var o=S.reasons.map(function(r){return '<option>'+esc(r)+'</option>'}).join('');var pids=S.pts.map(function(p){return '<option value="'+esc(p.pid)+'">'}).join('');
+  var h='<div class="card"><h2>Log a denied visit</h2><div class="row"><div><label>Patient ID</label><input id="d_pid" list="pl"><datalist id="pl">'+pids+'</datalist></div><div><label>Date</label><input type="date" id="d_date" value="'+today()+'"></div><div><label>Reason</label><select id="d_reason">'+o+'</select></div></div><p><button class="b" data-act="adddenied">Log</button></p><p class="mut">Edit the reason list below to match your own codes.</p><div class="row"><div><label>Reasons (comma separated)</label><input id="d_reasons" value="'+esc(S.reasons.join(', '))+'"></div><div><button class="b g" data-act="savereasons">Save reasons</button></div></div></div>';
+  var bm=deniedByReason();h+='<div class="card wrap"><h2>Denied visits ('+S.denied.length+')</h2><p>'+Object.keys(bm).map(function(k){return '<span class="pill">'+esc(k)+': '+bm[k]+'</span>'}).join(' ')+'</p><table><tr><th>Date</th><th>Patient ID</th><th>Reason</th></tr>'+S.denied.slice().reverse().map(function(d){return '<tr><td>'+d.date+'</td><td>'+esc(d.pid)+'</td><td>'+esc(d.reason)+'</td></tr>'}).join('')+'</table></div>';return h}
+function vData(){var s=S.set;return '<div class="card"><h2>Alert thresholds (examples, set your own)</h2><div class="row"><div><label>Amber at or below this many visits left</label><input data-set="visits" type="number" min="0" value="'+s.visits+'"></div><div><label>Amber at or below this many days to expiry</label><input data-set="days" type="number" min="0" value="'+s.days+'"></div><div><label>Ask for re-authorization this many days before end</label><input data-set="lead" type="number" min="0" value="'+s.lead+'"></div></div><p class="mut">Defaults (3 visits, 14 days) are examples only. Payer rules decide what you actually need.</p></div><div class="card"><h2>Data</h2><p class="mut">Stored only in this browser on this device. Back up before clearing browser data or changing computers.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Board CSV</button></p><div class="row"><div><label>Import patients (CSV columns: patient_id, payer, therapist, authorized, used, start, end)</label><input type="file" id="fc" accept=".csv"></div><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={board:vBoard,add:vAdd,reauth:vReauth,denied:vDenied,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');if(tab!=='add')S.edit=null;render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id'),t0=today();
+  if(a==='visit'){var ok=recordVisit(id,t0);toast(ok?'Visit recorded':'Recorded, but it was NOT authorized: flagged')}
+  else if(a==='ask'){var p=pt(id);askReauth(p.pid,t0);toast('Re-authorization request logged')}
+  else if(a==='edit'){S.edit=id;tab='add'}else if(a==='canceledit'){S.edit=null;tab='board'}
+  else if(a==='savept'){var pid=val('f_pid').trim();if(!pid){toast('Enter an ID');return}if(/\s.*\s/.test(pid)||pid.length>24){toast('Use an ID or initials, not a full name');return}
+    var o={pid:pid,payer:val('f_payer'),therapist:val('f_th'),authorized:val('f_auth'),used:val('f_used'),start:val('f_start'),end:val('f_end')};
+    if(S.edit){var p2=pt(S.edit);p2.pid=o.pid;p2.payer=o.payer;p2.therapist=o.therapist;p2.authorized=+o.authorized||0;p2.used=+o.used||0;p2.start=o.start;p2.end=o.end;S.edit=null}else addPt(o);tab='board';toast('Saved')}
+  else if(a==='delpt'){if(confirm('Delete this patient entry?')){S.pts=S.pts.filter(function(p){return p.id!==S.edit});S.edit=null;tab='board'}}
+  else if(a==='approve'){approveReauth(id,t0,val('nv'+id),val('ne'+id));toast('Approval recorded')}
+  else if(a==='adddenied'){if(!val('d_pid').trim()){toast('Enter an ID');return}addDenied(val('d_pid').trim(),val('d_date')||t0,val('d_reason'));toast('Logged')}
+  else if(a==='savereasons'){var rs=val('d_reasons').split(',').map(function(x){return x.trim()}).filter(Boolean);if(rs.length)S.reasons=rs;toast('Reasons saved')}
+  else if(a==='print'){window.print();return}
+  else if(a==='sample'){if(!S.pts.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('visits-board-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='expcsv'){download('board.csv',boardCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.id==='today'){S.set.today=t.value||null;save();render();return}
+  var k=t.getAttribute('data-set');if(k){S.set[k]=Math.max(0,+t.value||0);save();return}
+  if(t.id==='fc'&&t.files[0]){var r=new FileReader();r.onload=function(){var n=importCsv(r.result);save();render();toast(n+' patients imported')};r.readAsText(t.files[0]);return}
+  if(t.id==='fj'&&t.files[0]){var r2=new FileReader();r2.onload=function(){try{var o=JSON.parse(r2.result);if(!o.pts)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r2.readAsText(t.files[0])}});
+window.VisitsApp={S:function(){return S},reset:function(){S=defS()},info:info,board:board,addPt:addPt,recordVisit:recordVisit,askReauth:askReauth,approveReauth:approveReauth,addDenied:addDenied,deniedByReason:deniedByReason,importCsv:importCsv,boardCsv:boardCsv,sample:sample,render:render,addDays:addDays};
+load();render();
+</script></body></html>
