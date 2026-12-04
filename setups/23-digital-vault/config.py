@@ -15,12 +15,12 @@ WHATSAPP = "923147352474"  # change here + rebuild if Digital Vault uses a diffe
 
 BRAND = dict(
     name="Digital Vault", wordmark="Digital VAULT.", domain="digitalvault.pk", market="local", concept="vault",
-    extra_fonts=["Anton", "Lexend:wght@400;500", "Space Mono:wght@400;700"],
+    extra_fonts=["Anton", "Inter Tight:wght@400;500;600;700", "Lexend:wght@400;500", "Space Mono:wght@400;700"],
     tagline="AI tools, templates & digital products",
     promise="25 AI automation and AI workflow products for Pakistani businesses, creators and freelancers — blueprints, prompts, Excel workbooks and templates. Order on WhatsApp, instant delivery.",
     name_story="The client's own brand — Digital Vault, Karachi: 'Unlock Your Potential'. A vault of ready-to-use AI systems.",
-    primary="#0C0F14", accent="#8D96A5", highlight="#D9DEE5", green="#25D366", ink="#0C0F14", paper="#F4F6F8", soft="#E9ECF0",
-    muted="#6A7282", line="#DDE1E7",
+    primary="#111110", accent="#F2542D", highlight="#F2542D", green="#25D366", ink="#111110", paper="#F1EEE7", soft="#E7E2D6",
+    muted="#6A655C", line="#D9D3C6",
     display_font="Inter", jpeg=True, whatsapp=WHATSAPP, handle="@digitalvaultofficial1",
     support="Questions? Message Digital Vault on WhatsApp — we reply within working hours.",
     license_note="Personal/business licence: use these files in your own business or for your clients. Reselling or sharing the files is not allowed.",
@@ -31,14 +31,14 @@ BRAND = dict(
 )
 
 CATEGORIES = {"auto": "AI Automations", "agents": "AI Agents & Chatbots", "content": "AI Content Studio", "biz": "Business Systems"}
-CAT_STYLE = {k: ("#0C0F14", "#FFFFFF", c) for k, c in {"auto": "#7CC4FF", "agents": "#6FE3B4", "content": "#FFB27C", "biz": "#C4B5FF"}.items()}
+CAT_STYLE = {k: ("#111110", "#FFFFFF", c) for k, c in {"auto": "#F2542D", "agents": "#2F7D5B", "content": "#3557D4", "biz": "#9A7330"}.items()}
 
 # ---------------------------------------------------------------- client brand: wordmark logo, not a letter mark
 E = sys.modules.get("__main__")
 if E is not None and hasattr(E, "mark_svg"):
     def _mark(b, size=None, fill=None):
         s = f' width="{size}" height="{size}"' if size else ""
-        return (f'<svg viewBox="0 0 64 64"{s} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="{fill or "#0C0F14"}"/>'
+        return (f'<svg viewBox="0 0 64 64"{s} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="{fill or "#111110"}"/>'
                 f'<text x="32" y="44" text-anchor="middle" font-family="Anton, Impact, \'Arial Narrow\', sans-serif" font-size="32" fill="#fff" letter-spacing=".5">DV.</text></svg>')
 
     def _brand_html(cfg, size, fs, color, bg=None):
@@ -565,144 +565,439 @@ SITE = dict(
 )
 
 
-# ---------------------------------------------------------------- per-product SEO + conversion pages
-def SITE_EXTRA(E, cfg, out, img):
+# ---------------------------------------------------------------- hand-built website (home + product pages)
+CAT_COLOR = {"auto": "#F2542D", "agents": "#2F7D5B", "content": "#3557D4", "biz": "#9A7330"}
+CAT_DESC = {"auto": "Make, Zapier and n8n workflows that move leads, emails, receipts and reports without copy-paste.",
+            "agents": "WhatsApp and website assistants that answer from your own catalogue — and hand real conversations to you.",
+            "content": "Repeatable systems for YouTube, Reels, captions, product photos and blogs.",
+            "biz": "Prompt library, hiring, proposals, tool costs and ROI — the back office, organised."}
+CAT_SHORT = {"auto": "Automations", "agents": "Agents", "content": "Content", "biz": "Systems"}
+IG, FB = "https://www.instagram.com/digitalvaultofficial1", "https://www.facebook.com/digitalvaultofficial1"
+ARROW = '<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def _wa_svg(E):
+    return E.WA_SVG.replace("<svg ", '<svg class="wa-i" aria-hidden="true" ')
+
+
+def _hd_covers(out, cfg):
+    """Sharper 1280px WebP covers for large placements (hero, product page)."""
+    from PIL import Image
+    src = os.path.join(out, "..", "..", "visuals", "covers")
+    os.makedirs(os.path.join(out, "assets", "covers-hd"), exist_ok=True)
+    for p in cfg.PRODUCTS:
+        f = f"{p['id']:02d}-{p['slug']}"
+        Image.open(os.path.join(src, f + ".png")).convert("RGB").save(os.path.join(out, "assets", "covers-hd", f + ".webp"), "WEBP", quality=80)
+    return lambda p: f"assets/covers-hd/{p['id']:02d}-{p['slug']}.webp"
+
+
+def _header(b, S, wa_link, root="", active=""):
+    links = "".join(f'<a href="{root}index.html#products" data-f="{k}">{CAT_SHORT[k]}</a>' for k in CATEGORIES)
+    return (f'<header class="hd" id="top"><div class="wrap hd-in"><a class="wordmark" href="{root}index.html" aria-label="Digital Vault — home">Digital VAULT.</a>'
+            f'<nav class="hd-nav" aria-label="Main">{links}<a href="{root}index.html#full-vault">Full Vault</a><a href="{root}index.html#faq">FAQ</a></nav>'
+            f'<a class="hd-cta" href="{wa_link}" target="_blank" rel="noopener">WhatsApp us</a></div></header>')
+
+
+def _footer(b, root=""):
+    cats = "".join(f'<li><a href="{root}index.html#products" data-f="{k}">{escape(v)}</a></li>' for k, v in CATEGORIES.items())
+    return (f'<footer class="ft"><div class="wrap"><div class="ft-grid"><div><p class="ft-tag">AI tools, templates &amp; digital products.<br>Made in Karachi.</p></div>'
+            f'<div><h4>Shop</h4><ul>{cats}<li><a href="{root}index.html#full-vault">The Full Vault</a></li></ul></div>'
+            f'<div><h4>Help</h4><ul><li><a href="{root}index.html#faq">FAQ</a></li><li><a href="https://wa.me/{b["whatsapp"]}" target="_blank" rel="noopener">WhatsApp</a></li><li>JazzCash · Easypaisa · Bank</li></ul></div>'
+            f'<div><h4>Follow</h4><ul><li><a href="{IG}" target="_blank" rel="noopener">Instagram</a></li><li><a href="{FB}" target="_blank" rel="noopener">Facebook</a></li><li>{escape(b["handle"])}</li></ul></div></div>'
+            f'<div class="ft-word" aria-hidden="true">Digital VAULT.</div><div class="ft-base"><span>© 2026 Digital Vault, Karachi</span><span>Unlock Your Potential</span></div></div></footer>')
+
+
+def _card(E, cfg, p, img, root=""):
+    badge = f'<span class="cd-badge">{escape(p["badge"])}</span>' if p.get("badge") else ""
+    return (f'<a class="cd rv" href="{root}products/{p["slug"]}.html" data-cat="{p["cat"]}" style="--c:{CAT_COLOR[p["cat"]]}">'
+            f'<figure class="cd-img">{badge}<img src="{root}{img(p)}" alt="{escape(p["name"])}" loading="lazy" width="640" height="360"></figure>'
+            f'<div class="cd-body"><p class="cd-cat"><i></i>{escape(cfg.CATEGORIES[p["cat"]])}<span>DV-{p["id"]:02d}</span></p>'
+            f'<h3>{escape(p["name"])}</h3><p class="cd-tag">{escape(p["tagline"])}</p>'
+            f'<p class="cd-foot"><b>{E.money(cfg, p["price"])}</b><span>View {ARROW}</span></p></div></a>')
+
+
+def _home(E, cfg, img, hd):
     b, S = cfg.BRAND, cfg.SITE
+    P = cfg.PRODUCTS
+    by = {p["slug"]: p for p in P}
+    total = sum(p["price"] for p in P)
+    wa_hi = f'https://wa.me/{b["whatsapp"]}?text={quote("Hi Digital Vault! I have a question.")}'
+    wa_bundle = f'https://wa.me/{b["whatsapp"]}?text={quote(S["wa_text"].replace("{name}", cfg.BUNDLE["name"]).replace("{price}", E.money(cfg, cfg.BUNDLE["price"])))}'
+    art = [by[s] for s in ("lead-capture-autopilot", "whatsapp-ai-sales-assistant", "automation-roi-calculator")]
+    art_h = "".join(f'<a class="ha ha{i}" href="products/{p["slug"]}.html" aria-label="{escape(p["name"])}"><img src="{hd(p)}" alt="{escape(p["name"])}" width="1280" height="720"{"" if i == 0 else " loading=lazy"}></a>' for i, p in enumerate(art))
+    shelves = ""
+    for i, (k, v) in enumerate(CATEGORIES.items(), 1):
+        ps = [p for p in P if p["cat"] == k]
+        th = "".join(f'<img src="{img(p)}" alt="" loading="lazy" width="640" height="360">' for p in ps[:3])
+        shelves += (f'<li class="rv"><a class="sh" href="#products" data-f="{k}" style="--c:{CAT_COLOR[k]}"><span class="sh-no">0{i}</span>'
+                    f'<span class="sh-main"><span class="sh-name"><i></i>{escape(v)}</span><span class="sh-desc">{escape(CAT_DESC[k])}</span></span>'
+                    f'<span class="sh-thumbs" aria-hidden="true">{th}</span><span class="sh-count">{len(ps)} products {ARROW}</span></a></li>')
+    tabs = f'<button class="on" data-f="all">All <sup>{len(P)}</sup></button>' + "".join(f'<button data-f="{k}">{CAT_SHORT[k]} <sup>{sum(1 for p in P if p["cat"] == k)}</sup></button>' for k in CATEGORIES)
+    cards = "".join(_card(E, cfg, p, img) for p in P)
+    mosaic = "".join(f'<img src="{img(p)}" alt="" loading="lazy" width="640" height="360">' for p in P + P[:5])
+    faq = "".join(f'<details class="rv"><summary>{escape(q)}<span aria-hidden="true"></span></summary><p>{escape(a)}</p></details>' for q, a in S["faq"])
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "name": "Digital Vault", "url": f"https://{b['domain']}/", "sameAs": [IG, FB], "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}},
+        {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f"https://{b['domain']}/products/{p['slug']}.html", "name": p["name"]} for i, p in enumerate(P, 1)]}]}
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Vault — AI automations, agents & workflows for Pakistani businesses</title>
+<meta name="description" content="{escape(b["promise"])}"><link rel="canonical" href="https://{b["domain"]}/">
+<meta property="og:title" content="Digital Vault — Work smarter. Create faster."><meta property="og:description" content="{escape(b["promise"])}"><meta property="og:image" content="assets/og.png">
+<meta name="theme-color" content="#F1EEE7"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">{E.fonts_link(b)}<link rel="stylesheet" href="assets/dv.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body class="home">
+{_header(b, S, wa_hi)}
+<main>
+<section class="hero"><div class="wrap hero-in">
+<div class="hero-copy"><p class="kicker"><i></i>Karachi · AI tools, templates &amp; digital products</p>
+<h1><span class="ln"><span>Work smarter.</span></span><span class="ln"><span>Create <em>faster.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17 C 80 6, 190 4, 297 12"/></svg></em></span></span></h1>
+<p class="lede">25 ready-to-use AI automations, chatbot blueprints, content workflows and business systems — with the tools, steps, prompts and checks to actually run them.</p>
+<div class="hero-cta"><a class="btn" href="#products">Browse the vault {ARROW}</a><a class="tlink" href="#full-vault">Or get all 25 for {E.money(cfg, cfg.BUNDLE["price"])}</a></div>
+<ul class="facts"><li><b>25</b> products, 4 categories</li><li><b>Instant</b> delivery on WhatsApp</li><li><b>Local</b> JazzCash · Easypaisa · Bank</li></ul></div>
+<div class="hero-art"><div class="ha-stack">{art_h}</div><p class="ha-note"><span>Start here</span><a href="products/automation-starter-kit.html">AI Automation Starter Kit — {E.money(cfg, by["automation-starter-kit"]["price"])} {ARROW}</a></p></div>
+</div></section>
+
+<section class="sec" id="inside"><div class="wrap">
+<div class="sh-head rv"><p class="label">What's inside</p><h2>Four shelves.<br>Twenty-five tools.</h2></div>
+<ol class="shelves">{shelves}</ol></div></section>
+
+<section class="sec sec-tight" id="products"><div class="wrap">
+<div class="pr-head"><div class="rv"><p class="label">The vault</p><h2>Every product</h2></div><div class="tabs rv" role="tablist" aria-label="Filter products">{tabs}</div></div>
+<div class="grid" id="grid">{cards}</div></div></section>
+
+<section class="dark" id="how"><div class="wrap">
+<div class="how-head rv"><p class="label">How it works</p><h2>From file to running system<br>in an afternoon.</h2></div>
+<ol class="how">
+<li class="rv"><span>01</span><h3>Order on WhatsApp</h3><p>Pick a product, message us, pay by JazzCash, Easypaisa or bank transfer. Your download link arrives right away.</p></li>
+<li class="rv"><span>02</span><h3>Follow the build</h3><p>Every file walks you through it: the tools, each step in Make, Zapier, n8n or Sheets, and the exact prompt to paste.</p></li>
+<li class="rv"><span>03</span><h3>Check, then switch on</h3><p>Test with real examples using the checklist. A person stays in the loop wherever it matters.</p></li></ol>
+<div class="every rv"><p>Inside every file</p><ul><li>Workflow map</li><li>Step-by-step build</li><li>Copy-paste AI prompt</li><li>Quality checklist</li><li>Troubleshooting</li></ul></div>
+</div></section>
+
+<section class="sec" id="full-vault"><div class="wrap fv">
+<div class="fv-art" aria-hidden="true"><div class="fv-mosaic">{mosaic}</div></div>
+<div class="fv-copy rv"><p class="label">The Full Vault</p><h2>All 25 products.<br>One price.</h2>
+<p class="fv-price"><b>{E.money(cfg, cfg.BUNDLE["price"])}</b><span>instead of {E.money(cfg, total)} if bought one by one</span></p>
+<ul class="ticks"><li>All 25 automations, agents, workflows and systems</li><li>3 Excel workbooks + 2 Word templates</li><li>The 60-prompt Business Prompt Vault</li><li>Free updates when tools change</li></ul>
+<a class="btn btn-lg" href="{wa_bundle}" target="_blank" rel="noopener">{_wa_svg(E)} Order the Full Vault</a>
+<p class="small">One-time payment. Files delivered on WhatsApp right after payment.</p></div></div></section>
+
+<section class="sec promise"><div class="wrap"><ul class="pm">
+<li class="rv"><h3>Human-checked AI</h3><p>Every workflow keeps a person in the loop before anything reaches a customer.</p></li>
+<li class="rv"><h3>No fake promises</h3><p>No income claims, no "save 40 hours" headlines. Measure your own time with the ROI calculator.</p></li>
+<li class="rv"><h3>Built for Pakistan</h3><p>WhatsApp-first, Roman Urdu where it helps, rupee pricing, local payment methods.</p></li>
+<li class="rv"><h3>7-day file guarantee</h3><p>If a file doesn't open or isn't as described, message us within 7 days.</p></li></ul></div></section>
+
+<section class="sec" id="faq"><div class="wrap faq-in">
+<div class="faq-side rv"><p class="label">FAQ</p><h2>Questions,<br>answered.</h2><div class="ask"><p>Still unsure which one to start with?</p><a class="btn btn-ghost" href="{wa_hi}" target="_blank" rel="noopener">{_wa_svg(E)} Ask us on WhatsApp</a></div></div>
+<div class="faq">{faq}</div></div></section>
+</main>
+{_footer(b)}
+<a class="wa-fab" href="{wa_hi}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{_wa_svg(E)}</a>
+<script src="assets/dv.js" defer></script></body></html>'''
+
+
+def _pdp(E, cfg, p, img, hd):
+    b, S = cfg.BRAND, cfg.SITE
+    price = E.money(cfg, p["price"])
+    wa = f'https://wa.me/{b["whatsapp"]}?text={quote(S["wa_text"].replace("{name}", p["name"]).replace("{price}", price))}'
+    wa_hi = f'https://wa.me/{b["whatsapp"]}?text={quote("Hi Digital Vault! I have a question about " + p["name"] + ".")}'
+    site = f"https://{b['domain']}"
+    c = CAT_COLOR[p["cat"]]
+    title = f"{p['name']} — {cfg.CATEGORIES[p['cat']]} | Digital Vault"
+    meta = f"{p['tagline']} Tools, step-by-step build, copy-paste prompt and checks. {price}, instant delivery in Pakistan."
+    fmt = E.FMT.get(p["fmt"], p["fmt"]) + (" + PDF blueprint" if p["fmt"] == "xlsx" else "")
+    faq = [("Do I need coding?", "No. Every step uses no-code tools and is explained from zero."),
+           ("What format is it?", fmt + "."),
+           ("How do I receive it?", "Order on WhatsApp, pay by JazzCash, Easypaisa or bank transfer, and we send your download link right away."),
+           ("What if it doesn't open?", "Message us within 7 days and we'll fix or replace the file.")]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Product", "name": p["name"], "description": meta, "image": f"{site}/{hd(p)}", "sku": f"DV-{p['id']:02d}", "brand": {"@type": "Brand", "name": "Digital Vault"},
+         "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "PKR", "availability": "https://schema.org/InStock", "url": f"{site}/products/{p['slug']}.html"}},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": site + "/"},
+                                                         {"@type": "ListItem", "position": 2, "name": cfg.CATEGORIES[p["cat"]], "item": site + "/#products"},
+                                                         {"@type": "ListItem", "position": 3, "name": p["name"]}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
+    NODE = {"trigger": "Trigger", "ai": "AI step", "action": "Action", "check": "You check"}
+    flow = "".join(f'<li class="{"hot" if k == "ai" else ""}"><span>{j}</span><small>{NODE.get(k, k)}</small><b>{escape(t)}</b></li>' for j, (k, t) in enumerate(p["flow"], 1))
+    open_steps = "".join(f'<li class="rv"><span>{i:02d}</span><p>{escape(s)}</p></li>' for i, s in enumerate(p["steps"][:3], 1))
+    locked = "".join(f'<li class="lk"><span>{i:02d}</span><p>{escape(s)}</p></li>' for i, s in enumerate(p["steps"][3:], 4))
+    rel = [x for x in cfg.PRODUCTS if x["cat"] == p["cat"] and x["slug"] != p["slug"]][:3]
+    relh = "".join(_card(E, cfg, x, img, "../") for x in rel)
+    faqh = "".join(f'<details class="rv"><summary>{escape(q)}<span aria-hidden="true"></span></summary><p>{escape(a)}</p></details>' for q, a in faq)
+    pv = escape(p["prompt"][:150])
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(meta)}"><link rel="canonical" href="{site}/products/{p['slug']}.html">
+<meta property="og:type" content="product"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(meta)}"><meta property="og:image" content="{site}/{hd(p)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F1EEE7"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+{E.fonts_link(b)}<link rel="stylesheet" href="../assets/dv.css"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
+<body class="pdp" style="--c:{c}">
+{_header(b, S, wa_hi, "../")}
+<main><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../index.html#products" data-f="{p["cat"]}">{escape(cfg.CATEGORIES[p["cat"]])}</a><span>/</span><b>{escape(p["name"])}</b></nav>
+<section class="pd">
+<div class="pd-media"><figure class="pd-cover"><img src="../{hd(p)}" alt="{escape(p["name"])} — product cover" width="1280" height="720"></figure>
+<div class="pd-flow"><p class="label">How it runs</p><ol>{flow}</ol></div></div>
+<aside class="pd-buy" id="buy"><p class="cd-cat"><i></i>{escape(cfg.CATEGORIES[p["cat"]])}<span>DV-{p["id"]:02d}</span>{f'<em>{escape(p["badge"])}</em>' if p.get("badge") else ""}</p>
+<h1>{escape(p["name"])}</h1><p class="pd-tag">{escape(p["tagline"])}</p>
+<p class="pd-price">{price}<span>one-time payment</span></p>
+<dl class="pd-facts"><div><dt>Format</dt><dd>{escape(fmt)}</dd></div><div><dt>Delivery</dt><dd>Instant, on WhatsApp</dd></div><div><dt>Coding</dt><dd>None needed</dd></div><div><dt>Payment</dt><dd>JazzCash · Easypaisa · Bank</dd></div></dl>
+<a class="btn btn-lg btn-block" id="buy-btn" href="{wa}" target="_blank" rel="noopener">{_wa_svg(E)} Order on WhatsApp — {price}</a>
+<a class="pd-up" href="../index.html#full-vault"><span>Or unlock all 25 products</span><b>{E.money(cfg, cfg.BUNDLE["price"])} {ARROW}</b></a>
+<ul class="pd-trust"><li>7-day file guarantee</li><li>Free updates</li><li>Human-checked AI</li></ul></aside>
+</section>
+
+<section class="pd-sec pd-two"><div class="rv"><p class="label">What you get</p><h2>Outcomes</h2><ul class="ticks">{"".join(f"<li>{escape(o)}</li>" for o in p["outcomes"])}</ul></div>
+<div class="rv"><p class="label">In the file</p><h2>Included</h2><ul class="ticks">{"".join(f"<li>{escape(o)}</li>" for o in p["includes"])}</ul></div></section>
+
+<section class="pd-sec"><div class="rv"><p class="label">Build preview</p><h2>The first steps, in full.</h2></div>
+<ol class="steps">{open_steps}{locked}</ol>
+<div class="vault-lock rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+<p><b>{len(p["steps"]) - 3} more steps, the full prompt and the checklist</b> unlock with the file.</p><a class="tlink" href="#buy">Get it — {price}</a></div></section>
+
+<section class="pd-sec pd-two"><div class="rv"><p class="label">Prompt preview</p><h2>The AI prompt</h2><div class="prompt"><code>{pv}…</code></div><p class="small">Full prompt, with every [bracket] explained, in the file.</p></div>
+<div class="rv"><p class="label">Tools</p><h2>What you need</h2><ul class="ticks">{"".join(f"<li>{escape(t)}</li>" for t in p["tools"])}</ul></div></section>
+
+<section class="pd-sec"><div class="checks rv"><p class="label">Quality checks</p><h2>Built-in human checks</h2><ol>{"".join(f"<li><span>{i}</span>{escape(x)}</li>" for i, x in enumerate(p["checks"], 1))}</ol></div></section>
+
+<section class="pd-sec faq-in"><div class="faq-side rv"><p class="label">FAQ</p><h2>Good to know</h2></div><div class="faq">{faqh}</div></section>
+
+<section class="pd-sec"><div class="rv rel-head"><p class="label">Related</p><h2>More from {escape(cfg.CATEGORIES[p["cat"]])}</h2></div><div class="grid">{relh}</div></section>
+</div>
+<section class="dark endcta"><div class="wrap"><h2>Unlock it today.</h2><p>{escape(p["tagline"])}</p><a class="btn btn-lg btn-light" href="{wa}" target="_blank" rel="noopener">{_wa_svg(E)} Order on WhatsApp — {price}</a></div></section>
+</main>
+{_footer(b, "../")}
+<div class="sticky"><span><b>{escape(p["name"])}</b>{price}</span><a class="btn" href="{wa}" target="_blank" rel="noopener">{_wa_svg(E)} Order</a></div>
+<script src="../assets/dv.js" defer></script></body></html>'''
+
+
+def SITE_EXTRA(E, cfg, out, img):
+    b = cfg.BRAND
+    hd = _hd_covers(out, cfg)
     os.makedirs(os.path.join(out, "products"), exist_ok=True)
-    wa = lambda name, price: f'https://wa.me/{b["whatsapp"]}?text={quote(S["wa_text"].replace("{name}", name).replace("{price}", price))}'
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(_home(E, cfg, img, hd))
     site = f"https://{b['domain']}"
     urls = [site + "/"]
-    ACC = {"auto": "#7CC4FF", "agents": "#6FE3B4", "content": "#FFB27C", "biz": "#C4B5FF"}
-    NODE = {"trigger": "Trigger", "ai": "AI step", "action": "Action", "check": "You check"}
     for p in cfg.PRODUCTS:
-        price, mrp = E.money(cfg, p["price"]), E.money(cfg, p["mrp"])
-        save = round(100 * (1 - p["price"] / p["mrp"]))
-        title = f"{p['name']} — {cfg.CATEGORIES[p['cat']]} | Digital Vault Pakistan"
-        meta = f"{p['tagline']} Tools, step-by-step build, copy-paste prompt and checks. {price}, instant delivery in Pakistan."
-        faq = [("Do I need coding?", "No. Every step uses no-code tools and is explained from zero."),
-               ("What format is it?", f"{E.FMT.get(p['fmt'], p['fmt'])}" + (" plus a PDF blueprint." if p["fmt"] == "xlsx" else ".")),
-               ("How do I receive it?", "Order on WhatsApp, pay by bank transfer, JazzCash or Easypaisa, and we send your download link."),
-               ("What if it doesn't open?", "Message us within 7 days and we'll fix or replace the file.")]
-        ld = {"@context": "https://schema.org", "@graph": [
-            {"@type": "Product", "name": p["name"], "description": meta, "image": f"{site}/{img(p)}", "sku": f"DV-{p['id']:02d}", "brand": {"@type": "Brand", "name": "Digital Vault"},
-             "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "PKR", "availability": "https://schema.org/InStock", "url": f"{site}/products/{p['slug']}.html"}},
-            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": site + "/"},
-                                                             {"@type": "ListItem", "position": 2, "name": cfg.CATEGORIES[p["cat"]], "item": site + "/#products"},
-                                                             {"@type": "ListItem", "position": 3, "name": p["name"]}]},
-            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
-        flow = "".join((f'<div class="pv-wire" aria-hidden="true"></div>' if j else "") + f'<div class="pv-node{" hot" if k == "ai" else ""}"><small>{NODE.get(k, k)}</small><b>{escape(t)}</b></div>' for j, (k, t) in enumerate(p["flow"]))
-        rel = [x for x in cfg.PRODUCTS if x["cat"] == p["cat"] and x["slug"] != p["slug"]][:3]
-        relh = "".join(f'<a class="pv-rel reveal" href="{x["slug"]}.html"><img src="../{img(x)}" alt="{escape(x["name"])}" loading="lazy" width="640" height="360"><b>{escape(x["name"])}</b><span>{E.money(cfg, x["price"])}</span></a>' for x in rel)
-        faqh = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in faq)
-        logo = f'<a class="logo" href="../index.html"><span>{escape(b["wordmark"])}</span></a>'
-        html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)}</title><meta name="description" content="{escape(meta)}"><link rel="canonical" href="{site}/products/{p['slug']}.html">
-<meta property="og:type" content="product"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(meta)}"><meta property="og:image" content="{site}/{img(p)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0C0F14"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-{E.fonts_link(b)}<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/product.css">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body style="--acc:{ACC[p["cat"]]}">
-<header class="nav"><div class="wrap nav-in">{logo}
-<nav><a href="../index.html#products">Products</a><a href="../index.html#bundle">Full Vault</a><a href="../index.html#faq">FAQ</a></nav>
-<a class="btn wa" href="{wa(p["name"], price)}" target="_blank" rel="noopener">Order · {price}</a></div></header>
-<main><section class="pv-hero"><div class="wrap">
-<nav class="pv-crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../index.html#products">{escape(cfg.CATEGORIES[p["cat"]])}</a><span>/</span><b>{escape(p["name"])}</b></nav>
-<div class="pv-top"><div class="pv-media fade"><img class="pv-cover" src="../{img(p)}" alt="{escape(p["name"])} — product cover" width="640" height="360">
-<div class="pv-flow"><span class="pv-label">How it runs</span><div class="pv-nodes">{flow}</div></div></div>
-<aside class="pv-buy fade d2"><span class="pv-cat"><i></i>{escape(cfg.CATEGORIES[p["cat"]])} · DV-{p["id"]:02d}</span>{f'<span class="pv-badge">{escape(p["badge"])}</span>' if p.get("badge") else ""}
-<h1 class="pv-split">{escape(p["name"])}</h1><p class="pv-lead">{escape(p["tagline"])}</p>
-<div class="pv-price"><b>{price}</b><s>{mrp}</s><em>Save {save}%</em></div>
-<ul class="pv-facts"><li><small>Format</small>{escape(E.FMT.get(p["fmt"], p["fmt"]))}</li><li><small>Delivery</small>Instant, on WhatsApp</li><li><small>Coding</small>None needed</li><li><small>Payment</small>JazzCash · Easypaisa · Bank</li></ul>
-<a class="btn btn-lg wa pv-cta" href="{wa(p["name"], price)}" target="_blank" rel="noopener">Order on WhatsApp · {price}</a>
-<a class="pv-up" href="../index.html#bundle"><b>Or unlock all 25 for {E.money(cfg, cfg.BUNDLE["price"])}</b><span>The Full Vault — save {E.money(cfg, cfg.BUNDLE["mrp"] - cfg.BUNDLE["price"])}</span></a>
-<ul class="pv-trust"><li>✓ 7-day file guarantee</li><li>✓ Free updates</li><li>✓ Human-checked AI, no fake claims</li></ul></aside></div></div></section>
-<section class="wrap sec pv-two"><div class="pv-box reveal"><span class="eyebrow">What you get</span><h2>Outcomes</h2><ul class="pv-list">{"".join(f"<li>{escape(o)}</li>" for o in p["outcomes"])}</ul>
-<h3>Included</h3><ul class="pv-list">{"".join(f"<li>{escape(o)}</li>" for o in p["includes"])}</ul></div>
-<div class="pv-box reveal"><span class="eyebrow">Tools</span><h2>What you need</h2><ul class="pv-list">{"".join(f"<li>{escape(t)}</li>" for t in p["tools"])}</ul>
-<h3>Build steps (preview)</h3><ol class="pv-steps">{"".join(f"<li>{escape(s)}</li>" for s in p["steps"][:3])}<li class="pv-more">+ {len(p["steps"]) - 3} more steps, the full prompt and the checklist in the file</li></ol></div></section>
-<section class="wrap sec"><div class="pv-checks reveal"><span class="eyebrow">Quality checks</span><h2>Built-in human checks</h2><ul>{"".join(f"<li>{escape(c)}</li>" for c in p["checks"])}</ul></div></section>
-<section class="wrap sec"><div class="head reveal"><span class="eyebrow">FAQ</span><h2>Good to know</h2></div><div class="faq">{faqh}</div></section>
-<section class="wrap sec"><div class="head reveal"><span class="eyebrow">Related</span><h2>More from {escape(cfg.CATEGORIES[p["cat"]])}</h2></div><div class="pv-rels">{relh}</div></section>
-<section class="wrap sec"><div class="pv-final reveal"><h2>Unlock it today.</h2><p>{escape(p["tagline"])}</p><a class="btn btn-lg wa" href="{wa(p["name"], price)}" target="_blank" rel="noopener">Order on WhatsApp · {price}</a></div></section></main>
-<div class="pv-sticky"><span><b>{escape(p["name"])}</b>{price}</span><a class="btn wa" href="{wa(p["name"], price)}" target="_blank" rel="noopener">Order</a></div>
-<footer><div class="wrap foot">{logo}<p>{escape(b["tagline"])} · {escape(b["contact_line"])}</p></div></footer>
-<script src="../assets/product.js" defer></script></body></html>'''
-        open(os.path.join(out, "products", f"{p['slug']}.html"), "w", encoding="utf-8").write(html)
+        open(os.path.join(out, "products", f"{p['slug']}.html"), "w", encoding="utf-8").write(_pdp(E, cfg, p, img, hd))
         urls.append(f"{site}/products/{p['slug']}.html")
-    open(os.path.join(out, "assets", "product.css"), "w").write(PDP_CSS)
-    open(os.path.join(out, "assets", "product.js"), "w").write(PDP_JS)
+    open(os.path.join(out, "assets", "dv.css"), "w").write(DV_CSS)
+    open(os.path.join(out, "assets", "dv.js"), "w").write(DV_JS)
+    for f in ("style.css", "app.js"):  # engine defaults are replaced by dv.css / dv.js
+        try:
+            os.remove(os.path.join(out, "assets", f))
+        except OSError:
+            pass
     open(os.path.join(out, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                                      + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {site}/sitemap.xml\n")
 
 
-PDP_CSS = """
-html,body{overflow-x:clip}body{padding-bottom:0}
-.pv-hero{padding:26px 0 40px;background-color:#0C0F14;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px;position:relative}
-.pv-hero::before{content:"";position:absolute;right:-10%;top:-30%;width:60%;height:100%;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 60%);pointer-events:none}
-.pv-crumb{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#8D96A5;margin-bottom:18px}.pv-crumb a:hover{color:#fff}.pv-crumb b{color:#fff;font-weight:600}
-.pv-top{display:grid;grid-template-columns:1.12fr 1fr;gap:32px;align-items:start;position:relative}
-.pv-media{display:grid;gap:14px}.pv-cover{width:100%;height:auto;border-radius:18px;border:1px solid #262E3A;display:block;box-shadow:0 50px 100px -40px rgba(0,0,0,.95);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pv-flow{background:#141921;border:1px solid #262E3A;border-radius:18px;padding:18px}.pv-label{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8D96A5}
-.pv-nodes{display:flex;align-items:stretch;margin-top:12px}.pv-node{flex:1;background:#1B212B;border:1px solid #262E3A;border-radius:12px;padding:12px 14px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.pv-node.in{opacity:1;transform:none}.pv-node small{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}.pv-node b{display:block;color:#fff;font-size:14.5px;margin-top:4px;line-height:1.3}
-.pv-node.hot{background:#fff;border-color:#fff}.pv-node.hot small{color:#0C0F14}.pv-node.hot b{color:#0C0F14}
-.pv-wire{flex:none;width:22px;align-self:center;height:2px;background:linear-gradient(90deg,#fff,#262E3A);position:relative;overflow:hidden}
-.pv-wire::after{content:"";position:absolute;top:0;left:-8px;width:8px;height:2px;background:var(--acc);animation:pvw 1.8s linear infinite}@keyframes pvw{to{left:22px}}
-.pv-buy{background:#141921;border:1px solid #262E3A;border-radius:22px;padding:26px;position:sticky;top:84px}
-.pv-cat{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#C9CFD8;border:1px solid #262E3A;border-radius:999px;padding:5px 12px}.pv-cat i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
-.pv-badge{display:inline-block;margin-left:8px;background:#fff;color:#0C0F14;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700}
-.pv-buy h1{font-size:clamp(36px,4.4vw,54px);margin:16px 0 10px;color:#fff}.pv-lead{color:#C9CFD8;font-size:17.5px}
-.pv-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:20px 0 16px}.pv-price>*{white-space:nowrap}.pv-price b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:46px;color:#fff;letter-spacing:.02em}.pv-price s{color:#5E6776}
-.pv-price em{font-style:normal;font-size:13px;font-weight:700;background:#fff;color:#0C0F14;border-radius:999px;padding:3px 10px}
-.pv-facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.pv-facts li{background:#1B212B;border:1px solid #262E3A;border-radius:12px;padding:10px 12px;font-size:14px;color:#fff}
-.pv-facts small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8D96A5;margin-bottom:2px}
-.pv-cta{width:100%}.pv-up{display:block;margin-top:12px;border:1px dashed #3A4350;border-radius:14px;padding:12px 14px;transition:border-color .3s,background .3s}.pv-up:hover{border-color:#fff;background:#1B212B}
-.pv-up b{display:block;color:#fff;font-size:15px}.pv-up span{font-size:13px;color:#8D96A5}
-.pv-trust{list-style:none;margin-top:14px;display:grid;gap:5px;color:#C9CFD8;font-size:14px}
-.pv-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.pv-box{background:#141921;border:1px solid #262E3A;border-radius:22px;padding:28px}.pv-box h2{font-size:34px;margin-bottom:12px}.pv-box h3{font-size:22px;margin:20px 0 8px}
-.pv-list{padding-left:20px;line-height:1.75;color:#C9CFD8}.pv-steps{padding-left:22px;line-height:1.6;color:#C9CFD8}.pv-steps li{margin:6px 0}.pv-more{list-style:none;margin-left:-22px!important;color:#fff;font-weight:700}
-.pv-checks{background:#fff;color:#0C0F14;border-radius:24px;padding:34px}.pv-checks .eyebrow{color:#5E6776}.pv-checks h2{color:#0C0F14;font-size:clamp(30px,4vw,46px)}
-.pv-checks ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.pv-checks li{border:1px solid #DDE1E7;border-radius:14px;padding:16px;font-weight:600}.pv-checks li::before{content:"✓";display:block;font-family:Anton,sans-serif;font-size:24px;margin-bottom:6px}
-.pv-rels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pv-rel{display:flex;flex-direction:column;gap:6px;background:#141921;border:1px solid #262E3A;border-radius:18px;padding:10px 10px 14px;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s}
-.pv-rel:hover{transform:translateY(-6px);border-color:#465060}.pv-rel img{width:100%;height:auto;border-radius:12px}.pv-rel b{color:#fff;padding:0 4px}.pv-rel span{font-family:Anton,sans-serif;color:#C9CFD8;padding:0 4px;letter-spacing:.03em}
-.pv-final{text-align:center;background:#141921;border:1px solid #262E3A;border-radius:26px;padding:56px 24px;position:relative;overflow:hidden}.pv-final h2{font-size:clamp(40px,6vw,72px)}.pv-final p{color:#C9CFD8;margin:10px auto 22px;max-width:560px}
-.pv-final::before{content:"";position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;border:1px dashed rgba(255,255,255,.12);animation:spin 90s linear infinite;pointer-events:none}
-.pv-sticky{position:fixed;left:10px;right:10px;bottom:10px;display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(20,25,33,.96);backdrop-filter:blur(10px);border:1px solid #262E3A;color:#fff;border-radius:16px;padding:10px 10px 10px 16px;z-index:50;font-size:14px;transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.pv-sticky.show{transform:none}.pv-sticky span{display:flex;flex-direction:column;line-height:1.25;min-width:0}.pv-sticky b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
-.w{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}.w.in{opacity:1;transform:none}
-@media(max-width:900px){.pv-top,.pv-two{grid-template-columns:1fr}.pv-media{display:contents}.pv-cover{order:1}.pv-buy{order:2;position:static}.pv-flow{order:3}
-.pv-nodes{flex-direction:column}.pv-wire{width:2px;height:16px;margin:0 auto;background:linear-gradient(#fff,#262E3A)}.pv-wire::after{display:none}
-.pv-checks ul,.pv-rels{grid-template-columns:1fr}.pv-sticky{display:flex}body{padding-bottom:78px}.nav .btn{display:none}}
-@media (prefers-reduced-motion:reduce){.pv-node,.w{opacity:1;transform:none;transition:none}.pv-wire::after,.pv-final::before{animation:none}}
+DV_CSS = r"""
+:root{--paper:#F1EEE7;--paper2:#E7E2D6;--card:#FFFFFF;--ink:#111110;--ink2:#2A2926;--muted:#6A655C;--line:#D9D3C6;--acc:#F2542D;
+--d:'Anton','Impact','Arial Narrow',sans-serif;--t:'Inter Tight','Inter',system-ui,sans-serif;--e:cubic-bezier(.2,.75,.15,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--t);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-weight:400}h2{font-family:var(--d);font-size:clamp(40px,5.4vw,76px);line-height:.98;letter-spacing:.003em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.label{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.small{font-size:14px;color:var(--muted)}
+.ar{width:18px;height:18px;flex:none;transition:transform .35s var(--e)}
+.wa-i{width:18px;height:18px;fill:currentColor;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:14px 24px;font-weight:600;font-size:16px;transition:background .25s,transform .25s var(--e)}
+.btn:hover{background:#000;transform:translateY(-1px)}.btn:hover .ar{transform:translateX(3px)}
+.btn-lg{padding:18px 30px;font-size:17px}.btn-block{width:100%}.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-light{background:#fff;color:var(--ink)}.btn-light:hover{background:var(--acc);color:#fff}
+.tlink{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:color .2s}.tlink:hover{color:var(--acc)}
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(241,238,231,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hd.on{border-color:var(--line)}.hd-in{height:72px;display:flex;align-items:center;gap:28px}
+.wordmark{font-family:var(--d);font-size:28px;line-height:1;letter-spacing:.01em}
+.hd-nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500;color:var(--ink2)}.hd-nav a{position:relative}.hd-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--e)}
+.hd-nav a:hover::after{transform:scaleX(1)}
+.hd-cta{font-size:15px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;transition:background .2s,color .2s}.hd-cta:hover{background:var(--ink);color:#fff}
+/* hero */
+.hero{padding:64px 0 88px;border-bottom:1px solid var(--line)}.hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.kicker{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink2)}.kicker i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.hero h1{font-family:var(--d);font-size:clamp(58px,6.6vw,104px);line-height:.95;letter-spacing:.003em;margin:26px 0 28px}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}.ln>span{display:inline-block;transform:translateY(104%);animation:rise 1s var(--e) forwards}.ln+.ln>span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero h1 em{font-style:normal;position:relative;display:inline-block;color:var(--acc)}
+.hero h1 em svg{position:absolute;left:0;right:0;bottom:-.06em;width:100%;height:.2em;overflow:visible}
+.hero h1 em path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1s .95s var(--e) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{font-size:20px;line-height:1.5;color:var(--ink2);max-width:540px}
+.hero-cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin:34px 0 40px}
+.facts{list-style:none;display:flex;border-top:1px solid var(--line)}.facts li{flex:1;padding:16px 16px 0 0;font-size:14px;color:var(--muted);line-height:1.35}.facts li+li{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--d);font-weight:400;font-size:22px;color:var(--ink);letter-spacing:.01em}
+.hero-copy>*:not(h1){opacity:0;animation:fade .9s var(--e) forwards}.hero-copy .kicker{animation-delay:.05s}.hero-copy .lede{animation-delay:.35s}.hero-copy .hero-cta{animation-delay:.5s}.hero-copy .facts{animation-delay:.65s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-art{position:relative}.ha-stack{position:relative;aspect-ratio:1/1.2}
+.ha{position:absolute;width:76%;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 rgba(17,17,16,.05),0 40px 70px -36px rgba(60,45,20,.55);opacity:0;animation:deal 1.1s var(--e) forwards;transition:transform .5s var(--e),box-shadow .5s}
+.ha0{left:0;top:0;--r:-4deg;z-index:3;animation-delay:.3s}.ha1{right:0;top:32%;--r:3deg;z-index:2;animation-delay:.45s}.ha2{left:4%;top:64%;--r:-1.5deg;z-index:1;animation-delay:.6s}
+.ha{transform:rotate(var(--r))}.ha:hover{transform:rotate(0) translateY(-8px) scale(1.02);z-index:5;box-shadow:0 1px 0 rgba(17,17,16,.05),0 50px 80px -34px rgba(60,45,20,.6)}
+@keyframes deal{from{opacity:0;transform:translate(60px,30px) rotate(calc(var(--r) + 6deg))}to{opacity:1;transform:rotate(var(--r))}}
+.ha-note{margin-top:22px;display:flex;flex-direction:column;gap:4px;font-size:14px;opacity:0;animation:fade .9s 1.1s var(--e) forwards}
+.ha-note span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.ha-note a{display:inline-flex;align-items:center;gap:8px;font-weight:600}.ha-note a:hover .ar{transform:translateX(3px)}
+/* sections */
+.sec{padding:110px 0}.sec-tight{padding-top:40px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--e),transform .8s var(--e)}.rv.in{opacity:1;transform:none}
+/* shelves */
+.sh-head{display:flex;flex-direction:column;margin-bottom:44px}
+.shelves{list-style:none;border-top:1.5px solid var(--ink)}
+.sh{display:grid;grid-template-columns:70px 1fr 300px 150px;gap:26px;align-items:center;padding:30px 4px;border-bottom:1px solid var(--line);position:relative;transition:padding .45s var(--e)}
+.sh::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--e);z-index:-1}
+.shelves li{position:relative;z-index:0}
+.sh:hover{color:#fff;padding-left:20px;padding-right:20px}.sh:hover::before{transform:scaleY(1)}
+.sh-no{font-family:var(--d);font-size:26px;color:var(--muted);transition:color .3s}.sh:hover .sh-no{color:var(--c)}
+.sh-name{display:flex;align-items:center;gap:12px;font-family:var(--d);font-size:clamp(30px,3.4vw,46px);line-height:1}.sh-name i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.sh-desc{display:block;margin-top:8px;color:var(--muted);max-width:520px;transition:color .3s}.sh:hover .sh-desc{color:#BDB8AD}
+.sh-thumbs{position:relative;height:96px}.sh-thumbs img{position:absolute;top:8px;width:150px;border-radius:6px;box-shadow:0 14px 26px -16px rgba(0,0,0,.5);transition:transform .5s var(--e)}
+.sh-thumbs img:nth-child(1){left:0;transform:rotate(-5deg)}.sh-thumbs img:nth-child(2){left:70px;transform:rotate(2deg);z-index:1}.sh-thumbs img:nth-child(3){left:140px;transform:rotate(6deg)}
+.sh:hover .sh-thumbs img:nth-child(1){transform:rotate(-8deg) translate(-12px,-6px)}.sh:hover .sh-thumbs img:nth-child(3){transform:rotate(9deg) translate(12px,-6px)}
+.sh-count{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:600;font-size:15px}.sh:hover .ar{transform:translateX(4px)}
+/* product grid */
+.pr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px;padding-top:70px;border-top:1px solid var(--line)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--paper2);border-radius:999px;padding:5px}
+.tabs button{border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;color:var(--ink2);transition:background .25s,color .25s}.tabs button sup{font-size:11px;color:var(--muted);margin-left:2px}
+.tabs button:hover{background:rgba(255,255,255,.6)}.tabs button.on{background:var(--ink);color:#fff}.tabs button.on sup{color:#BDB8AD}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.cd{display:flex;flex-direction:column;transition:opacity .35s,transform .35s var(--e)}.cd.hide{display:none}
+.cd-img{position:relative;border-radius:10px;overflow:hidden;background:var(--paper2);box-shadow:0 1px 0 rgba(17,17,16,.05),0 20px 40px -30px rgba(60,45,20,.5);transition:transform .5s var(--e),box-shadow .5s}
+.cd-img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .8s var(--e)}
+.cd:hover .cd-img{transform:translateY(-6px);box-shadow:0 1px 0 rgba(17,17,16,.05),0 34px 50px -30px rgba(60,45,20,.6)}.cd:hover .cd-img img{transform:scale(1.035)}
+.cd-badge{position:absolute;left:12px;top:12px;z-index:1;background:var(--ink);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px}
+.cd-body{padding:18px 2px 0;display:flex;flex-direction:column;flex:1}
+.cd-cat{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.cd-cat i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cd-cat span{margin-left:auto;letter-spacing:.06em}.cd-cat em{font-style:normal;background:var(--ink);color:#fff;border-radius:999px;padding:3px 9px;letter-spacing:.04em;text-transform:none;font-size:12px}
+.cd h3{font-family:var(--d);font-size:28px;line-height:1.04;margin:10px 0 8px}
+.cd-tag{color:var(--muted);font-size:15.5px;line-height:1.45;flex:1}
+.cd-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.cd-foot b{font-family:var(--d);font-weight:400;font-size:24px;letter-spacing:.02em;white-space:nowrap}.cd-foot span{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px}.cd:hover .cd-foot .ar{transform:translateX(4px)}
+/* dark band */
+.dark{background:var(--ink);color:#EDEAE3;padding:110px 0}.dark .label{color:#A39E93}
+.how-head{margin-bottom:60px}.how{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #34322E}
+.how li{padding:34px 34px 10px 0}.how li+li{padding-left:34px;border-left:1px solid #34322E}
+.how span{font-family:var(--d);font-size:64px;line-height:1;color:var(--acc)}.how h3{font-family:var(--d);font-size:32px;margin:22px 0 10px;color:#fff}.how p{color:#BDB8AD}
+.every{margin-top:64px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding-top:26px;border-top:1px solid #34322E}.every p{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#A39E93}
+.every ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}.every li{border:1px solid #3B3934;border-radius:999px;padding:7px 15px;font-size:15px}
+/* full vault */
+.fv{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.fv-art{position:relative;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:var(--paper2)}
+.fv-mosaic{position:absolute;inset:-25%;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;transform:rotate(-12deg);animation:drift 40s linear infinite alternate}
+.fv-mosaic img{width:100%;border-radius:6px;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+@keyframes drift{to{transform:rotate(-12deg) translateY(-12%)}}
+.fv-price{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:26px 0 22px}.fv-price b{font-family:var(--d);font-weight:400;font-size:clamp(56px,6vw,84px);line-height:1;white-space:nowrap}.fv-price span{color:var(--muted);max-width:220px;line-height:1.35}
+.ticks{list-style:none;display:grid;gap:12px;margin-bottom:30px}.ticks li{position:relative;padding-left:30px}.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.fv-copy .small{margin-top:14px}
+/* promise */
+.promise{padding-top:0}.pm{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink)}
+.pm li{padding:26px 24px 0 0}.pm li+li{padding-left:24px;border-left:1px solid var(--line)}.pm h3{font-family:var(--d);font-size:26px;margin-bottom:8px}.pm p{color:var(--muted);font-size:15.5px}
+/* faq */
+.faq-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.faq-side{position:sticky;top:110px}.ask{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}.ask p{color:var(--muted);margin-bottom:14px}
+.faq{border-top:1.5px solid var(--ink)}.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:19px;font-weight:600}.faq summary::-webkit-details-marker{display:none}
+.faq summary span{position:relative;width:16px;height:16px;flex:none}.faq summary span::before,.faq summary span::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--ink);transition:transform .35s var(--e)}
+.faq summary span::after{transform:rotate(90deg)}.faq details[open] summary span::after{transform:rotate(0)}
+.faq details p{color:var(--ink2);padding:0 40px 24px 0;max-width:640px}
+/* footer */
+.ft{background:var(--ink);color:#EDEAE3;padding:80px 0 30px}.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.ft-tag{font-size:20px;line-height:1.4}.ft h4{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#A39E93;margin-bottom:14px}
+.ft ul{list-style:none;display:grid;gap:8px;color:#D6D2C8}.ft ul a:hover{color:#fff}
+.ft-word{font-family:var(--d);font-size:clamp(60px,15.2vw,218px);line-height:.9;letter-spacing:.005em;margin:70px 0 22px;white-space:nowrap;color:#EDEAE3}
+.ft-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:#A39E93;border-top:1px solid #34322E;padding-top:18px}
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:45;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);
+transform:translateY(120px);transition:transform .45s var(--e),background .2s}.wa-fab.on{transform:none}.wa-fab:hover{background:#25D366}.wa-fab .wa-i{width:26px;height:26px}
+/* product page */
+.crumb{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding:26px 0 22px}.crumb a:hover{color:var(--ink)}.crumb b{color:var(--ink);font-weight:600}
+.pd{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start;padding-bottom:40px}
+.pd-media{display:grid;gap:22px}.pd-cover{border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(17,17,16,.05),0 40px 70px -40px rgba(60,45,20,.55);opacity:0;animation:fade 1s .1s var(--e) forwards}
+.pd-flow{background:var(--card);border-radius:14px;padding:24px 26px}.pd-flow .label{margin-bottom:14px}
+.pd-flow ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:x}
+.pd-flow li{position:relative;padding:0 18px 0 0;opacity:0;animation:fade .8s var(--e) forwards}.pd-flow li:nth-child(1){animation-delay:.5s}.pd-flow li:nth-child(2){animation-delay:.7s}.pd-flow li:nth-child(3){animation-delay:.9s}
+.pd-flow li+li{padding-left:18px;border-left:1px solid var(--line)}
+.pd-flow li span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);font-family:var(--d);font-size:15px;margin-bottom:12px}
+.pd-flow li.hot span{background:var(--c);border-color:var(--c);color:#fff}
+.pd-flow small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.pd-flow b{display:block;font-weight:600;line-height:1.35;margin-top:4px}
+.pd-buy{position:sticky;top:96px;opacity:0;animation:fade 1s .25s var(--e) forwards}
+.pd-buy h1{font-family:var(--d);font-size:clamp(42px,4.6vw,64px);line-height:.98;margin:16px 0 14px}
+.pd-tag{font-size:19px;color:var(--ink2);line-height:1.45}
+.pd-price{display:flex;align-items:baseline;gap:14px;font-family:var(--d);font-size:54px;line-height:1;margin:28px 0 24px;white-space:nowrap}.pd-price span{font-family:var(--t);font-size:15px;color:var(--muted)}
+.pd-facts{border-top:1.5px solid var(--ink);margin-bottom:24px}.pd-facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.pd-facts dt{color:var(--muted)}.pd-facts dd{font-weight:600;text-align:right}
+.pd-up{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:16px 20px;border-radius:14px;background:var(--paper2);font-size:15px;transition:background .25s}
+.pd-up b{display:flex;align-items:center;gap:6px;white-space:nowrap}.pd-up:hover{background:#DED7C7}.pd-up:hover .ar{transform:translateX(3px)}
+.pd-trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px;color:var(--muted)}.pd-trust li::before{content:"—";margin-right:6px}
+.pd-sec{padding:70px 0;border-top:1px solid var(--line)}.pd-sec h2{font-size:clamp(34px,4vw,56px);margin-bottom:26px}
+.pd-two{display:grid;grid-template-columns:1fr 1fr;gap:56px}.pd-two .ticks{margin:0}
+.steps{list-style:none;border-top:1.5px solid var(--ink)}.steps li{display:grid;grid-template-columns:80px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:18px}
+.steps li span{font-family:var(--d);font-size:30px;line-height:1;color:var(--c)}
+.steps li.lk p{filter:blur(5px);user-select:none;color:var(--muted)}.steps li.lk span{color:var(--line)}
+.vault-lock{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px;padding:20px 24px;border-radius:14px;background:var(--ink);color:#EDEAE3}
+.vault-lock svg{width:28px;height:28px;color:var(--acc)}.vault-lock p{flex:1;min-width:220px}.vault-lock .tlink{color:#fff}
+.prompt{background:var(--ink);color:#EDEAE3;border-radius:14px;padding:24px 26px;position:relative;overflow:hidden;margin-bottom:14px}
+.prompt code{font-family:'Space Mono',ui-monospace,monospace;font-size:14.5px;line-height:1.7}
+.prompt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,var(--ink))}
+.checks ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.checks li{background:var(--card);border-radius:14px;padding:22px;font-weight:600;line-height:1.4}
+.checks li span{display:block;font-family:var(--d);font-size:30px;font-weight:400;color:var(--c);margin-bottom:12px}
+.rel-head{margin-bottom:6px}
+.endcta{text-align:center;padding:100px 0}.endcta h2{color:#fff}.endcta p{color:#BDB8AD;margin:14px auto 30px;max-width:560px;font-size:18px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;
+transform:translateY(140%);transition:transform .45s var(--e)}.sticky.on{transform:none}
+.sticky span{display:flex;flex-direction:column;min-width:0;font-family:var(--d);font-size:20px;line-height:1.15}.sticky b{font-family:var(--t);font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#BDB8AD}
+.sticky .btn{background:#fff;color:var(--ink);padding:12px 20px}
+/* responsive */
+@media(max-width:1020px){.hd-nav{display:none}.hd-cta{margin-left:auto}.hero-in,.fv,.faq-in,.pd{grid-template-columns:1fr}.hero-art{max-width:560px;width:100%;margin:10px auto 0}
+.sh{grid-template-columns:52px 1fr 140px}.sh-thumbs{display:none}.grid{grid-template-columns:repeat(2,1fr)}.pm{grid-template-columns:1fr 1fr;row-gap:30px}.pm li:nth-child(3){padding-left:0;border-left:0}
+.faq-side{position:static}.pd-buy{position:static}.ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){body{font-size:16px}.wrap{padding:0 18px}.hero{padding:34px 0 64px}.hero h1{margin:20px 0 22px}.lede{font-size:18px}.hero-cta{gap:18px;margin:26px 0 32px}
+.facts{flex-direction:column}.facts li,.facts li+li{padding:12px 0;border-left:0;border-bottom:1px solid var(--line)}.facts b{display:inline;margin-right:6px;font-size:20px}
+.sec{padding:80px 0}.sh{grid-template-columns:40px 1fr;gap:14px;padding:22px 0}.sh:hover{padding-left:12px;padding-right:12px}.sh-count{grid-column:2;justify-content:flex-start}
+.grid{grid-template-columns:1fr;gap:36px}.tabs{border-radius:16px}.pr-head{padding-top:50px}
+.dark{padding:80px 0}.how{grid-template-columns:1fr}.how li,.how li+li{padding:26px 0;border-left:0;border-bottom:1px solid #34322E}.how span{font-size:48px}
+.pm{grid-template-columns:1fr}.pm li,.pm li+li{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+.ft-grid{grid-template-columns:1fr}
+.pd-flow ol{grid-template-columns:1fr;gap:16px}.pd-flow li,.pd-flow li+li{padding:0;border-left:0;display:grid;grid-template-columns:42px 1fr;column-gap:0}.pd-flow li span{grid-row:span 2;margin:0}
+.pd-two{grid-template-columns:1fr;gap:50px}.checks ol{grid-template-columns:1fr}.steps li{grid-template-columns:52px 1fr;font-size:16.5px}
+.sticky{display:flex}.pdp main{padding-bottom:40px}.pdp .ft{padding-bottom:96px}.wa-fab{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln>span,.rv,.ha,.hero-copy>*,.pd-cover,.pd-buy,.pd-flow li{opacity:1!important;transform:none}
+.ha0{transform:rotate(-4deg)}.ha1{transform:rotate(3deg)}.ha2{transform:rotate(-1.5deg)}.hero h1 em path{stroke-dashoffset:0}}
 """
 
-PDP_JS = r"""
+DV_JS = r"""
 (function(){
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bar = document.createElement('div'); bar.className = 'dv-progress'; document.body.appendChild(bar);
-  const st = document.querySelector('.pv-sticky'), buy = document.querySelector('.pv-cta');
-  const onS = () => { const h = document.documentElement; bar.style.transform = 'scaleX(' + (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ')';
-    if (st && buy) st.classList.toggle('show', buy.getBoundingClientRect().bottom < 0); };
-  addEventListener('scroll', onS, { passive: true }); onS();
-  document.querySelectorAll('.pv-split, .sec h2').forEach(el => { el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => '<span class="w" style="transition-delay:' + i * 60 + 'ms">' + w.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])) + '</span>').join(' '); });
-  const show = el => { el.classList.add('in'); el.querySelectorAll('.w').forEach(w => w.classList.add('in')); };
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: .15 }) : null;
-  document.querySelectorAll('.reveal, .pv-split, .sec h2').forEach(el => io ? io.observe(el) : show(el));
-  document.querySelectorAll('.pv-node').forEach((n, i) => setTimeout(() => n.classList.add('in'), RM ? 0 : 500 + i * 220));
+  const hd = document.querySelector('.hd'), fab = document.querySelector('.wa-fab'), sticky = document.querySelector('.sticky'), buy = document.getElementById('buy-btn');
+  const onScroll = () => { const y = scrollY; hd && hd.classList.toggle('on', y > 8); fab && fab.classList.toggle('on', y > innerHeight * .7);
+    if (sticky && buy) sticky.classList.toggle('on', buy.getBoundingClientRect().bottom < 0); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // scroll reveals (staggered within a group)
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); }), { threshold: .12, rootMargin: '0px 0px -40px 0px' }) : null;
+  const rv = [...document.querySelectorAll('.rv')];
+  rv.forEach(el => { const sib = [...el.parentElement.children].filter(x => x.classList.contains('rv')); const i = sib.indexOf(el); el.style.transitionDelay = Math.min(i % 6, 5) * 70 + 'ms'; io ? io.observe(el) : el.classList.add('in'); });
+  // product filter
+  const grid = document.getElementById('grid'), tabs = [...document.querySelectorAll('.tabs button')];
+  const filter = f => { if (!grid) return; tabs.forEach(t => t.classList.toggle('on', t.dataset.f === f));
+    grid.querySelectorAll('.cd').forEach(c => { const show = f === 'all' || c.dataset.cat === f; c.classList.toggle('hide', !show); if (show) { c.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); } }); };
+  tabs.forEach(t => t.addEventListener('click', () => filter(t.dataset.f)));
+  document.querySelectorAll('a[data-f]').forEach(a => a.addEventListener('click', e => { if (!grid) { try { sessionStorage.setItem('dvf', a.dataset.f); } catch (_) {} return; }
+    e.preventDefault(); filter(a.dataset.f); document.getElementById('products').scrollIntoView({ behavior: 'smooth' }); }));
+  try { const f = sessionStorage.getItem('dvf'); if (f && grid) { sessionStorage.removeItem('dvf'); filter(f); } } catch (_) {}
 })();
 """
 
+
 POSTS = [
-    dict(slug="launch", kind="brand", tag="now open", head="Unlock your [[potential.]]", size=104, sub="25 AI automations, agents & workflows. Karachi · instant delivery."),
-    dict(slug="lead-flow", kind="flow", cat="auto", tag="automation", head="Every lead, [[followed up.]]", size=100,
+    dict(slug="launch", kind="brand", tag="now open", head="Unlock your [[potential.]]", size=118, sub="25 AI automations, agents, content workflows and business systems. Karachi · instant delivery."),
+    dict(slug="lead-flow", kind="flow", cat="auto", tag="automation", head="Every lead, [[followed up.]]", size=112,
          nodes=[("trigger", "New Facebook / website lead"), ("ai", "AI scores need + budget"), ("action", "Sheet row + WhatsApp alert to you")]),
-    dict(slug="first-five", kind="list", tag="start here", head="Automate [[these]] first", size=104,
+    dict(slug="first-five", kind="list", dark=True, tag="start here", head="Automate [[these]] first", size=118,
          items=["Typing leads into a sheet", "Answering the same questions", "Sorting your inbox", "Writing captions", "Making monthly reports"]),
-    dict(slug="whatsapp-bot", kind="compare", tag="ai agent", head="Your WhatsApp, [[answered.]]", size=100, left="Without", right="With the assistant",
+    dict(slug="whatsapp-bot", kind="compare", cat="agents", tag="ai agent", head="Your WhatsApp, [[answered.]]", size=112, left="Without", right="With the assistant",
          rows=[("Same questions all day", "Instant answers from your catalogue"), ("Late-night chats missed", "Replies 24/7, hands hot chats to you"), ("Prices typed by hand", "Prices from one doc, always correct")]),
-    dict(slug="rule", kind="list", tag="the rule", head="AI drafts. [[You check.]]", size=104,
+    dict(slug="rule", kind="list", tag="the rule", head="AI drafts. [[You check.]]", size=118,
          items=["Facts match the real product", "Prices match your list", "No fake reviews or urgency", "Customer data stays private", "A person approves what's sent"]),
-    dict(slug="full-vault", kind="offer", tag="full vault", head="All 25. [[Rs\u00a07,999.]]", size=110, cta="Order"),
+    dict(slug="full-vault", kind="offer", dark=True, tag="full vault", head="All 25. [[One price.]]", size=118, cta="Order"),
 ]
 CAPTIONS = [
     "Digital Vault is open. 🔓\n25 ready-to-use AI automations, chatbot blueprints, content workflows and business systems — tools, steps, prompts and checks. Work smarter. Create faster.\nOrder on WhatsApp · instant delivery.\n#DigitalVault #AIautomation #Karachi #smallbusinesspk",
@@ -715,9 +1010,9 @@ CAPTIONS = [
 POSTING_NOTE = "Posting plan: Instagram + Facebook (@digitalvaultofficial1). One post a day for 6 days, then 3 per week; reply to every comment and DM within working hours."
 
 ADS = [
-    dict(slug="full-vault", kind="offer", tag="full vault", head="25 AI products. [[Rs\u00a07,999.]]", size=100, cta="Order"),
-    dict(slug="lead-autopilot", kind="product", product="lead-capture-autopilot", tag="best seller", head="Never lose a lead [[again]]", size=96, cta="Order"),
-    dict(slug="whatsapp-assistant", kind="product", product="whatsapp-ai-sales-assistant", tag="ai agent", head="Answer customers [[24/7]]", size=100, cta="Order"),
+    dict(slug="full-vault", kind="offer", dark=True, tag="full vault", head="25 AI products. [[One price.]]", size=108, cta="Order"),
+    dict(slug="lead-autopilot", kind="product", cat="auto", product="lead-capture-autopilot", tag="best seller", head="Never lose a lead [[again.]]", size=104, cta="Order"),
+    dict(slug="whatsapp-assistant", kind="product", cat="agents", dark=True, product="whatsapp-ai-sales-assistant", tag="ai agent", head="Answer customers [[24/7.]]", size=104, cta="Order"),
 ]
 AD_COPY = [
     ("All 25 AI automations, chatbot blueprints, content workflows and business systems — tools, steps, prompts and checks. Rs 7,999, instant delivery on WhatsApp.", "The Full Vault — Digital Vault", "Send WhatsApp message"),
@@ -746,8 +1041,8 @@ OPEN_ITEMS = ("- WhatsApp number set to 923147352474 — confirm it's the Digita
 VIDEO_JS = r"""
 const { chromium, devices } = require('playwright');
 const OUT = process.argv[2], BASE = process.argv[3], LOGO = process.argv[4], NAME = process.argv[5], BG = process.argv[6];
-const CUR = `(()=>{const a=()=>{if(document.getElementById('__c'))return;const c=document.createElement('div');c.id='__c';c.style.cssText='position:fixed;z-index:99999;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5);pointer-events:none;transform:translate(-50%,-50%)';document.body.appendChild(c);document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'})};document.body?a():document.addEventListener('DOMContentLoaded',a)})();`;
-const intro = s => `<head><link href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400&display=swap" rel="stylesheet"></head><body style="margin:0;height:100vh;display:grid;place-items:center;background:#0C0F14;color:#fff"><div style="text-align:center;animation:i 1.1s ease both"><div style="font-family:Anton;font-size:120px;line-height:1">Digital VAULT.</div><div style="font-family:Lexend;font-size:34px;margin-top:10px">Unlock Your Potential</div><div style="font-family:Lexend;font-size:20px;opacity:.6;margin-top:30px">${s}</div></div><style>@keyframes i{from{opacity:0;transform:translateY(20px)}}</style></body>`;
+const CUR = `(()=>{const a=()=>{if(document.getElementById('__c'))return;const c=document.createElement('div');c.id='__c';c.style.cssText='position:fixed;z-index:99999;width:22px;height:22px;border-radius:50%;background:rgba(17,17,16,.15);border:2.5px solid #111;box-shadow:0 0 0 1.5px rgba(255,255,255,.7);pointer-events:none;transform:translate(-50%,-50%)';document.body.appendChild(c);document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'})};document.body?a():document.addEventListener('DOMContentLoaded',a)})();`;
+const intro = s => `<head><link href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400&display=swap" rel="stylesheet"></head><body style="margin:0;height:100vh;display:grid;place-items:center;background:#F1EEE7;color:#111110"><div style="text-align:center;animation:i 1.1s ease both"><div style="font-family:Anton;font-size:120px;line-height:1">Digital VAULT.</div><div style="font-family:Lexend;font-size:34px;margin-top:10px">Unlock Your Potential</div><div style="font-family:Lexend;font-size:20px;opacity:.6;margin-top:30px">${s}</div></div><style>@keyframes i{from{opacity:0;transform:translateY(20px)}}</style></body>`;
 const w = (p, ms) => p.waitForTimeout(ms);
 async function sc(p, t, d = 2000) { await p.evaluate(async ({ t, d }) => { const s = scrollY, e = typeof t === 'number' ? t : document.querySelector(t).getBoundingClientRect().top + scrollY - 80; const t0 = performance.now();
   await new Promise(r => { const f = n => { const k = Math.min(1, (n - t0) / d), q = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scrollTo(0, s + (e - s) * q); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }); }, { t, d }); }
@@ -757,17 +1052,17 @@ async function ck(p, s) { await mv(p, s); await w(p, 300); await p.locator(s).fi
   const c = await b.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: OUT, size: { width: 1440, height: 900 } } }); await c.addInitScript(CUR); const p = await c.newPage();
   await p.setContent(intro('25 AI automations & workflows · website preview'), { waitUntil: 'networkidle' }); await w(p, 2800);
   await p.goto(BASE, { waitUntil: 'networkidle' }); await p.mouse.move(1000, 420, { steps: 20 }); await w(p, 8000);
-  await sc(p, '#how'); await w(p, 2600); await sc(p, '#products'); await w(p, 1500);
-  await ck(p, '.chip >> nth=1'); await w(p, 1400); await ck(p, '.chip >> nth=2'); await w(p, 1400); await ck(p, '.chip >> nth=3'); await w(p, 1400); await ck(p, '.chip >> nth=0'); await w(p, 800);
-  await sc(p, '#products', 600); await mv(p, '.card >> nth=1'); await w(p, 900); await mv(p, '.card >> nth=2'); await w(p, 900);
-  await ck(p, '.card >> nth=1'); await p.waitForLoadState('networkidle'); await w(p, 3400);
+  await sc(p, '#inside'); await mv(p, '.sh >> nth=1'); await w(p, 1400); await mv(p, '.sh >> nth=2'); await w(p, 1400); await sc(p, '#products'); await w(p, 1500);
+  await ck(p, '.tabs button >> nth=1'); await w(p, 1400); await ck(p, '.tabs button >> nth=2'); await w(p, 1400); await ck(p, '.tabs button >> nth=3'); await w(p, 1400); await ck(p, '.tabs button >> nth=0'); await w(p, 800);
+  await sc(p, '#products', 600); await mv(p, '.cd >> nth=1'); await w(p, 900); await mv(p, '.cd >> nth=2'); await w(p, 900);
+  await ck(p, '.cd >> nth=1'); await p.waitForLoadState('networkidle'); await w(p, 3400);
   for (const y of [800, 1500, 2300, 3100]) { await sc(p, y, 1500); await w(p, 1300); }
   await p.goBack({ waitUntil: 'networkidle' }); await w(p, 800);
-  await sc(p, '#bundle', 2000); await w(p, 2600); await sc(p, '#faq', 1600); await ck(p, '.faq details >> nth=0'); await w(p, 2000);
+  await sc(p, '#how', 2000); await w(p, 2600); await sc(p, '#full-vault', 1800); await w(p, 2600); await sc(p, '#faq', 1600); await ck(p, '.faq details >> nth=0'); await w(p, 2000);
   const dv = p.video(); await c.close();
   const m = await b.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, recordVideo: { dir: OUT, size: { width: 390, height: 844 } } }); const mp = await m.newPage();
   await mp.goto(BASE, { waitUntil: 'networkidle' }); await w(mp, 2800); for (const y of [800, 1700, 2700]) { await sc(mp, y, 1400); await w(mp, 900); }
-  await mp.tap('.card >> nth=1'); await mp.waitForLoadState('networkidle'); await w(mp, 2400); for (const y of [900, 1900]) { await sc(mp, y, 1400); await w(mp, 900); }
+  await mp.tap('.cd >> nth=1'); await mp.waitForLoadState('networkidle'); await w(mp, 2400); for (const y of [900, 1900]) { await sc(mp, y, 1400); await w(mp, 900); }
   const mvid = mp.video(); await m.close(); await b.close();
   console.log(JSON.stringify({ d: await dv.path(), m: await mvid.path() })); })();
 """
