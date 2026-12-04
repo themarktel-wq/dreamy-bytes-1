@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlatformMath - Course Platform Fee Compare</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#4338ca;--acc2:#e0e7ff}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.best{background:var(--okbg)}#plTbl input{min-width:78px}#plTbl td:nth-child(1) input,#plTbl td:nth-child(2) input{min-width:140px}
+</style></head><body>
+<header class="top"><h1>PlatformMath</h1><p>What a course platform really costs at YOUR sales: plan fee, transaction fee and payment processing, and the sales level where a pricier plan starts to win. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="cmp" class="on">Compare</button><button data-t="plat">Platforms and fees</button><button data-t="sheet">Decision sheet</button><button data-t="help">How it works</button></div>
+
+<section id="t-cmp">
+ <div class="card"><div class="grid"><div><label>Expected sales revenue per month</label><input type="number" min="0" step="1" id="i_rev"></div><div><label>Average price of a sale</label><input type="number" min="0" step="0.01" id="i_avg"></div><div><label>Billing you would choose</label><select id="i_bill"><option value="monthly">Monthly billing</option><option value="annual">Annual billing (monthly equivalent)</option></select></div><div><label>Months to cost out</label><input type="number" min="1" step="1" id="i_months"></div></div><label style="margin-top:8px">Revenue slider</label><input type="range" min="0" max="30000" step="100" id="i_range"><p class="note" id="sampleNote"></p></div>
+ <div class="card"><h2 id="cmpTitle">Cost at this revenue</h2><div id="verdict" style="margin-bottom:8px"></div><div class="tw"><table id="cmpTbl"></table></div></div>
+ <div class="card"><h2>Which plan wins at which sales level</h2><p class="mut">Cheapest total platform cost (plan fee + transaction fee + payment processing), found from the crossover points of every pair of plans.</p><div class="tw"><table id="rangeTbl"></table></div></div>
+ <div class="card"><h2>Costs at set revenue levels</h2><div class="grid"><div><label>Levels (comma separated)</label><input id="i_levels"></div></div><div class="tw"><table id="lvlTbl"></table></div></div>
+ <div class="card"><h2>Crossover revenue between plans</h2><p class="mut">Monthly revenue above which the plan with the higher fee becomes the cheaper one.</p><div class="tw"><table id="xTbl"></table></div></div>
+</section>
+
+<section id="t-plat" class="hidden"><div class="card"><h2>Platforms and plans (up to 8)</h2><p class="note">The starting rows are labelled EXAMPLES loosely based on third-party comparison articles in 2026 where sources conflict. <b>Verify every price, fee and rule on the platform's official page</b> and edit every number. Leave "annual billing fee" blank if there is none.</p><div class="tw"><table id="plTbl"></table></div><div class="row"><button class="btn" id="addPl">Add a plan</button><button class="btn sec" id="clearSample">Remove example rows</button><button class="btn sec" id="expcsv">Export CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div></section>
+
+<section id="t-sheet" class="hidden"><div class="card printable" id="sheetCard"><h2>Platform decision sheet</h2><div id="sheet"></div></div><div class="card noprint"><button class="btn" id="printSheet">Print this sheet</button></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How PlatformMath works</h2>
+<p><b>Cost of a plan at revenue R</b> = plan fee + transaction fee % x R + processing % x R + processing fixed fee x number of orders, where orders = R / average price. The plan fee is the monthly-billing fee, or the annual-billing monthly equivalent if you choose annual billing and the plan has one. <b>Effective fee</b> = cost / R. <b>Cost over the months</b> = cost x months.</p>
+<p><b>Crossover revenue</b> between plans A and B = (fee A - fee B) / (variable rate B - variable rate A), where the variable rate = transaction % + processing % + fixed fee / average price. It is the revenue where both plans cost the same; above it the plan with the higher fee and lower rate is cheaper. With a 39 plan at 7.5% and a 119 plan at 0%, and the same processing, the crossover is 80 / 0.075 = 1,066.67 a month.</p>
+<p><b>Winning ranges:</b> all crossovers are sorted and the cheapest plan is found in each interval between them.</p>
+<p><b>Honest notes.</b> Prices, fees, plan limits and rules (including penalties for not using a platform's own payments) change often and sources conflict: verify everything on the official pages. The tool compares only the numbers you enter: it does not rate features, support, design or the value of a platform's audience. No tax advice. Sample rows are labelled examples. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function feeOf(P,billing){return billing==='annual'&&P.annualFee!==''&&P.annualFee!==null&&P.annualFee!==undefined&&isFinite(parseFloat(P.annualFee))?num(P.annualFee):num(P.fee);}
+function rate(P,avg){return num(P.txn)/100+num(P.proc)/100+(num(avg)>0?num(P.fixed)/num(avg):0);}
+function costAt(P,R,avg,billing){var rev=num(R),orders=num(avg)>0?rev/num(avg):0,fee=feeOf(P,billing),txn=num(P.txn)/100*rev,proc=num(P.proc)/100*rev+num(P.fixed)*orders,cost=fee+txn+proc;return {fee:fee,txn:txn,proc:proc,cost:cost,net:rev-cost,effective:rev>0?cost/rev:null,orders:orders};}
+function rank(plans,R,avg,billing){return plans.map(function(P){var c=costAt(P,R,avg,billing);c.plan=P;return c;}).sort(function(a,b){return a.cost-b.cost;});}
+function crossover(A,B,avg,billing){var fa=feeOf(A,billing),fb=feeOf(B,billing),ra=rate(A,avg),rb=rate(B,avg);if(Math.abs(rb-ra)<1e-12)return null;var x=(fa-fb)/(rb-ra);return x>0?x:null;}
+function crossovers(plans,avg,billing){var out=[];for(var i=0;i<plans.length;i++)for(var j=i+1;j<plans.length;j++){var x=crossover(plans[i],plans[j],avg,billing);if(x!==null)out.push({a:plans[i],b:plans[j],revenue:x});}out.sort(function(p,q){return p.revenue-q.revenue;});return out;}
+function ranges(plans,avg,billing){if(!plans.length)return [];var bp=[0],xs=crossovers(plans,avg,billing);xs.forEach(function(x){if(bp.indexOf(x.revenue)<0)bp.push(x.revenue);});bp.sort(function(a,b){return a-b;});var out=[];bp.forEach(function(lo,i){var hi=i+1<bp.length?bp[i+1]:null,mid=hi===null?lo+Math.max(1,lo)*0.5+1:(lo+hi)/2,best=rank(plans,mid,avg,billing)[0].plan;if(out.length&&out[out.length-1].plan===best)out[out.length-1].to=hi;else out.push({from:lo,to:hi,plan:best});});return out;}
+function platformsCSV(D){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['platform','plan','monthly_fee','annual_billing_monthly_fee','transaction_percent','processing_percent','processing_fixed','cost_at_revenue','effective_fee_percent','cost_over_months','limits','notes']];D.plans.forEach(function(P){var c=costAt(P,D.I.rev,D.I.avg,D.I.billing);rows.push([P.name,P.plan,num(P.fee),P.annualFee===''?'':num(P.annualFee),num(P.txn),num(P.proc),num(P.fixed),r2(c.cost),c.effective===null?'':Math.round(c.effective*1000)/10,r2(c.cost*num(D.I.months)),P.limits,P.notes]);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='platformmath.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function sample(){var P=function(n,p,fee,ann,txn,proc,fx,lim,notes){return {id:uid(),sample:1,name:n,plan:p,fee:fee,annualFee:ann,txn:txn,proc:proc,fixed:fx,limits:lim,notes:notes};};
+ return {I:{rev:1500,avg:100,billing:'monthly',months:12,levels:'500, 1000, 2000, 5000, 10000, 20000'},plans:[P('Platform A (example)','Starter (example)',39,29,7.5,2.9,0.3,'','Transaction fee on every sale'),P('Platform A (example)','Pro (example)',119,'',0,2.9,0.3,'','No transaction fee'),P('Platform B (example)','Mover (example)',42,'',5,2.9,0.3,'','Verify'),P('Platform C (example)','Own payments (example)',49,'',0,2.9,0.3,'','Check rules on using its own payments'),P('Platform D (example)','Entry (example)',179,143,0,2.9,0.3,'','Verify current plans')]};}
+var D=ld()||sample();if(!D.I)D.I={rev:'',avg:'',billing:'monthly',months:12,levels:''};if(!D.plans)D.plans=[];
+function money(v){return v===null||v===undefined?'-':(v<0?'-':'')+'$'+Math.abs(r2(v)).toFixed(2);}
+function money0(v){return '$'+Math.round(v).toLocaleString('en-US');}
+function pct(v){return v===null||v===undefined?'-':(Math.round(v*1000)/10).toFixed(1)+'%';}
+function nm(P){return (P.name||'?')+(P.plan?' - '+P.plan:'');}
+function renderCmp(){var I=D.I;$('sampleNote').textContent=D.plans.some(function(p){return p.sample;})?'Example plans are loaded so you can see how it works. They are NOT verified prices: edit them on the Platforms and fees tab.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ if(document.activeElement!==$('i_rev'))$('i_rev').value=I.rev;if(document.activeElement!==$('i_avg'))$('i_avg').value=I.avg;if(document.activeElement!==$('i_months'))$('i_months').value=I.months;$('i_bill').value=I.billing;$('i_range').value=Math.min(30000,num(I.rev));if(document.activeElement!==$('i_levels'))$('i_levels').value=I.levels||'';
+ var R=rank(D.plans,I.rev,I.avg,I.billing),best=R[0];$('cmpTitle').textContent='Cost at '+money0(num(I.rev))+' a month ('+(I.billing==='annual'?'annual':'monthly')+' billing)';
+ $('verdict').innerHTML=best?'<b>Cheapest: '+esc(nm(best.plan))+'</b> at '+money(best.cost)+' a month ('+pct(best.effective)+' of revenue).'+(R.length>1?' The most expensive costs '+money(R[R.length-1].cost)+'.':''):'<span class="mut">Add plans first.</span>';
+ $('cmpTbl').innerHTML='<tr><th>Plan</th><th class="num">Plan fee</th><th class="num">Transaction fee</th><th class="num">Processing</th><th class="num">Total / month</th><th class="num">Effective fee</th><th class="num">You keep</th><th class="num">Over '+num(I.months)+' months</th></tr>'+R.map(function(c,i){return '<tr class="'+(i===0?'best':'')+'"><td>'+esc(nm(c.plan))+'</td><td class="num">'+money(c.fee)+'</td><td class="num">'+money(c.txn)+'</td><td class="num">'+money(c.proc)+'</td><td class="num"><b>'+money(c.cost)+'</b></td><td class="num">'+pct(c.effective)+'</td><td class="num">'+money(c.net)+'</td><td class="num">'+money(c.cost*num(I.months))+'</td></tr>';}).join('');
+ var G=ranges(D.plans,I.avg,I.billing);$('rangeTbl').innerHTML='<tr><th>Monthly revenue</th><th>Cheapest plan</th></tr>'+(G.length?G.map(function(g){return '<tr><td>'+money0(g.from)+(g.to===null?' and above':' to '+money0(g.to))+'</td><td><b>'+esc(nm(g.plan))+'</b></td></tr>';}).join(''):'<tr><td colspan="2" class="mut">Add plans first.</td></tr>');
+ var lv=String(I.levels||'').split(',').map(function(x){return parseFloat(x);}).filter(function(x){return isFinite(x)&&x>=0;});$('lvlTbl').innerHTML='<tr><th>Revenue / month</th>'+D.plans.map(function(p){return '<th class="num">'+esc(nm(p))+'</th>';}).join('')+'<th>Cheapest</th></tr>'+(lv.length&&D.plans.length?lv.map(function(r){var rk=rank(D.plans,r,I.avg,I.billing);return '<tr><td>'+money0(r)+'</td>'+D.plans.map(function(p){return '<td class="num">'+money(costAt(p,r,I.avg,I.billing).cost)+'</td>';}).join('')+'<td><b>'+esc(nm(rk[0].plan))+'</b></td></tr>';}).join(''):'<tr><td class="mut">Enter revenue levels above.</td></tr>');
+ var X=crossovers(D.plans,I.avg,I.billing);$('xTbl').innerHTML='<tr><th>Plans</th><th class="num">Same cost at this monthly revenue</th></tr>'+(X.length?X.map(function(x){var hi=feeOf(x.a,I.billing)>feeOf(x.b,I.billing)?x.a:x.b,lo=hi===x.a?x.b:x.a;return '<tr><td>'+esc(nm(lo))+' vs '+esc(nm(hi))+'</td><td class="num"><b>'+money(x.revenue)+'</b></td></tr>';}).join(''):'<tr><td colspan="2" class="mut">No crossovers: one plan is always cheaper than the other at every revenue.</td></tr>');}
+function renderPl(){var t=$('plTbl');if(t.contains(document.activeElement)&&t.dataset.n===String(D.plans.length))return;t.dataset.n=D.plans.length;var f=function(p,k,st){return '<td><input type="number" min="0" step="'+(st||'any')+'" data-pl="'+p.id+'" data-k="'+k+'" value="'+esc(p[k])+'"></td>';},s=function(p,k){return '<td><input data-pl="'+p.id+'" data-k="'+k+'" value="'+esc(p[k])+'"></td>';};
+ t.innerHTML='<tr><th>Platform</th><th>Plan</th><th>Monthly fee</th><th>Annual billing: monthly fee</th><th>Transaction fee %</th><th>Processing %</th><th>Processing fixed fee</th><th>Limits</th><th>Notes</th><th></th></tr>'+(D.plans.length?D.plans.map(function(p){return '<tr>'+s(p,'name')+s(p,'plan')+f(p,'fee')+f(p,'annualFee')+f(p,'txn')+f(p,'proc')+f(p,'fixed')+s(p,'limits')+s(p,'notes')+'<td><button class="btn del" data-dpl="'+p.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="10" class="mut">No plans yet.</td></tr>');}
+function renderSheet(){var I=D.I,R=rank(D.plans,I.rev,I.avg,I.billing),G=ranges(D.plans,I.avg,I.billing);$('sheet').innerHTML='<p>Expected sales: <b>'+money0(num(I.rev))+' a month</b>, average price '+money(num(I.avg))+', '+(I.billing==='annual'?'annual':'monthly')+' billing, costed over '+num(I.months)+' months.</p><div class="tw"><table><tr><th>Plan</th><th class="num">Total / month</th><th class="num">Effective fee</th><th class="num">Over '+num(I.months)+' months</th></tr>'+R.map(function(c){return '<tr><td>'+esc(nm(c.plan))+'</td><td class="num">'+money(c.cost)+'</td><td class="num">'+pct(c.effective)+'</td><td class="num">'+money(c.cost*num(I.months))+'</td></tr>';}).join('')+'</table></div><h3>Cheapest plan by monthly revenue</h3><ul>'+G.map(function(g){return '<li>'+money0(g.from)+(g.to===null?' and above':' to '+money0(g.to))+': <b>'+esc(nm(g.plan))+'</b></li>';}).join('')+'</ul><p class="mut">Prices and fees are the figures entered in PlatformMath on the date of printing and must be verified on each platform\'s official page. Features, support and audience are not compared.</p>';}
+function renderAll(){renderCmp();renderPl();renderSheet();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset,I=D.I;
+ if(d.pl){var p=D.plans.filter(function(x){return x.id===d.pl;})[0];p[d.k]=t.type==='number'?(t.value===''?'':num(t.value)):t.value;sv();renderCmp();renderSheet();return;}
+ if(t.id==='i_rev'||t.id==='i_range'){I.rev=t.value===''?'':num(t.value);if(t.id==='i_range')$('i_rev').value=t.value;}
+ else if(t.id==='i_avg')I.avg=t.value===''?'':num(t.value);else if(t.id==='i_months')I.months=t.value===''?'':num(t.value);else if(t.id==='i_levels')I.levels=t.value;else return;sv();renderCmp();renderSheet();});
+document.addEventListener('change',function(e){if(e.target.id==='i_bill'){D.I.billing=e.target.value;sv();renderCmp();renderSheet();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['cmp','plat','sheet','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.dpl){D.plans=D.plans.filter(function(x){return x.id!==d.dpl;});sv();$('plTbl').dataset.n='';renderAll();return;}
+ if(t.id==='addPl'){if(D.plans.length>=8){alert('Up to 8 plans.');return;}D.plans.push({id:uid(),name:'New platform',plan:'',fee:'',annualFee:'',txn:'',proc:'',fixed:'',limits:'',notes:''});sv();$('plTbl').dataset.n='';renderAll();return;}
+ if(t.id==='clearSample'){D.plans=D.plans.filter(function(x){return !x.sample;});sv();$('plTbl').dataset.n='';renderAll();return;}
+ if(t.id==='printSheet'){window.print();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?platformsCSV(D):JSON.stringify(D,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'platformmath-plans.csv':'platformmath-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.plans&&x.I){D=x;sv();$('plTbl').dataset.n='';renderAll();}else alert('This file is not a PlatformMath backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderAll();
+</script></body></html>

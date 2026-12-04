@@ -1,0 +1,274 @@
+{
+ "name": "07 Daily sales digest: yesterday at a glance",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "daysInterval": 1,
+       "triggerAtHour": 7,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "id": "ef64fc61-9596-5c3d-8069-a876adfb1b88",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Store",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "236ec01d-32b4-5a0e-b41b-807e257c2558",
+       "name": "supplierEmail",
+       "value": "orders@your-supplier.com",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "f04dc5cf-7778-5d44-9642-9a8cdf645048",
+       "name": "deliveryDays",
+       "value": "7-15",
+       "type": "string"
+      },
+      {
+       "id": "5d46558b-b344-509f-ac1b-9dc79ba95a36",
+       "name": "trackingUrl",
+       "value": "https://t.17track.net/en#nums=",
+       "type": "string"
+      },
+      {
+       "id": "60493463-eebc-5c42-affa-f74073fe12da",
+       "name": "reviewLink",
+       "value": "https://yourstore.com/review",
+       "type": "string"
+      },
+      {
+       "id": "459eeb6b-e4ea-57cd-a17c-91f287c724ba",
+       "name": "reviewAfterDays",
+       "value": "10",
+       "type": "string"
+      },
+      {
+       "id": "a8517c5b-446c-5b72-b8c6-c056f9869158",
+       "name": "promisedDays",
+       "value": "15",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "dd701d4e-f706-596f-933e-a427a199bef6",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Orders",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "2df83a4d-7950-50a7-8f0b-24f84b450c02",
+   "name": "Read orders",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const DAY = 864e5; const parse = s => { const m = String(s || '').trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})/); if (!m) return null; const t = Date.UTC(+m[1], +m[2] - 1, +m[3]); return isNaN(t) ? null : t; }; const now = new Date(); const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()); const todayStr = new Date(today).toISOString().slice(0, 10);\nconst y = new Date(today - DAY).toISOString().slice(0, 10); const P = Number($('Config').first().json.promisedDays) || 15; let orders = 0, rev = 0, waiting = 0, late = 0, cur = '';\nfor (const it of $input.all()) { const r = it.json; if (!r.order) continue; const st = String(r.status || '').toUpperCase(); if (String(r.date || '').slice(0, 10) === y) { orders++; const m = String(r.total || '').match(/([A-Z]{3})?\\s*([0-9.,]+)/); if (m) { rev += Number(String(m[2]).replace(/,/g, '')) || 0; cur = cur || m[1] || ''; } } if (st === 'NEW') waiting++; if (st === 'SHIPPED') { const sd = parse(r.ship_date); if (sd !== null && Math.floor((today - sd) / DAY) > P) late++; } }\nreturn [{ json: { subject: 'Daily digest: ' + orders + ' orders yesterday', text: 'Store report for ' + y + '\\n\\nOrders: ' + orders + '\\nRevenue: ' + cur + ' ' + (Math.round(rev * 100) / 100).toFixed(2) + '\\nWaiting for tracking: ' + waiting + '\\nShipped and past ' + P + ' days: ' + late } }];"
+   },
+   "id": "e22cbb87-f79a-58ea-abc9-636f312d428b",
+   "name": "Build digest",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "577ae1a5-0609-5016-87c2-b41d75a50470",
+   "name": "Send digest",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1120,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Daily sales digest: yesterday at a glance\nEvery morning emails you yesterday's orders, revenue, items sold and orders waiting for tracking, plus how many orders are late. One look, no dashboard.\n\n**Setup**\n1. Uses the Orders tab (date column is the order date, total like \"USD 44.80\").\n2. Set ownerEmail and promisedDays in Config. Attach Google Sheets and SMTP credentials.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "ae552645-4f1e-5b4d-a53f-9feed283f1b9",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read orders",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read orders": {
+   "main": [
+    [
+     {
+      "node": "Build digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build digest": {
+   "main": [
+    [
+     {
+      "node": "Send digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

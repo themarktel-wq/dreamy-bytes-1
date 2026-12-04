@@ -1,0 +1,561 @@
+{
+ "name": "01 Change Request Triage: bug or feature, estimate and reply",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "change-request",
+    "options": {},
+    "responseMode": "onReceived"
+   },
+   "id": "9a1f831e-b62d-5220-994a-a7ee497b2341",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "webhookId": "a1316e6a-41f4-536d-8550-bbb42c39b065"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Studio",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "b3a9d1bb-d816-5d93-9ab6-15973f7068e5",
+       "name": "builderName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "b62a451e-4076-5428-b5e8-01ec478f80f0",
+       "name": "autoReply",
+       "value": "draft",
+       "type": "string"
+      },
+      {
+       "id": "37b76c8c-b6a5-5d3e-a70d-c4edd5d57859",
+       "name": "bugKeywords",
+       "value": "error,broken,not working,doesn't work,does not work,fails,failed,crash,crashes,crashed,broke,bug,wrong,missing,stopped,cannot,can't,won't,not sending,not loading",
+       "type": "string"
+      },
+      {
+       "id": "011d3b74-ea66-584b-a43f-21be53155e2e",
+       "name": "featureKeywords",
+       "value": "add,new,can we,could you,would like,wish,feature,change,also,integrate,redesign,improve,update the design",
+       "type": "string"
+      },
+      {
+       "id": "eaa12afd-06c2-5b4d-8b4b-ae51631e0acd",
+       "name": "estimateTable",
+       "value": "report:4,dashboard:8,email:2,integration:6,field:1,page:5,automation:3,export:3,payment:8,login:4",
+       "type": "string"
+      },
+      {
+       "id": "f80718d4-3eb0-5117-9a27-8e78bc69f7e4",
+       "name": "defaultHours",
+       "value": "3",
+       "type": "string"
+      },
+      {
+       "id": "defa97ad-eb97-519f-9ad3-3a7c93bc1855",
+       "name": "hourlyRate",
+       "value": "75",
+       "type": "string"
+      },
+      {
+       "id": "5f7a0397-584b-5990-9753-b94186fdefa6",
+       "name": "highFactor",
+       "value": "1.3",
+       "type": "string"
+      },
+      {
+       "id": "4ee3666d-f08d-5047-bde5-4dd4c6c6c822",
+       "name": "currency",
+       "value": "$",
+       "type": "string"
+      },
+      {
+       "id": "e71e0929-ea06-5f20-b1df-ce6a77896f1a",
+       "name": "fixDays",
+       "value": "5",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "a3d07d74-f89d-59d9-ba40-0204a56b1ef4",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Projects",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "33b1e58d-271a-55b0-a3ff-51eec2f2ad2d",
+   "name": "Read Projects",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json; const b = $('Webhook').first().json.body || {};\nconst cur = String(c.currency || '$'); const DAY = 864e5;\nconst list = s => String(s || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);\nconst esc = s => s.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\nconst text = (String(b.subject || '') + ' ' + String(b.message || '')).toLowerCase();\nconst hit = k => new RegExp('(^|[^a-z0-9])' + esc(k) + '($|[^a-z0-9])').test(text);\nconst email = String(b.client_email || '').trim();\nconst validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\nconst client = String(b.client_name || '').trim(); const pid = String(b.project_id || '').trim();\nconst subject = String(b.subject || '').trim() || String(b.message || '').trim().slice(0, 60);\nconst now = new Date(); const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()); const todayStr = new Date(today).toISOString().slice(0, 10);\nif (!String(b.message || '').trim()) return [{ json: { incomplete: true, today: todayStr, to: c.ownerEmail, subject: 'Incomplete change request received', text: 'A request arrived without a message. From: ' + (client || 'unknown') + ' <' + email + '>, project ' + pid + '.' } }];\nconst bug = list(c.bugKeywords).filter(hit), feat = list(c.featureKeywords).filter(hit);\nconst type = bug.length > feat.length ? 'bug' : 'feature';\nlet hours = 0; const parts = [];\nfor (const pair of String(c.estimateTable || '').split(',')) { const [k, h] = pair.split(':').map(x => x.trim().toLowerCase()); if (k && Number(h) > 0 && hit(k)) { hours += Number(h); parts.push(k); } }\nif (!hours) hours = Number(c.defaultHours) || 3;\nconst lo = Math.round(hours * 10) / 10, hi = Math.ceil(hours * (Number(c.highFactor) || 1.3));\nconst rate = Number(c.hourlyRate) || 0;\nconst projects = $input.all().map(i => i.json).filter(r => r && r.project_id);\nconst proj = projects.find(r => String(r.project_id).trim() === pid);\nlet warrantyEnd = null; if (proj) { const m = String(proj.warranty_end || '').trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})/); if (m) warrantyEnd = Date.UTC(+m[1], +m[2] - 1, +m[3]); }\nconst inWarranty = warrantyEnd !== null && today <= warrantyEnd;\nconst autoFix = type === 'bug' && inWarranty;\nconst toClient = String(c.autoReply).toLowerCase() === 'yes' && validEmail;\nconst first = (client || 'there').split(/\\s+/)[0]; const sign = '\\n\\n' + c.builderName + ', ' + c.businessName;\nconst money = x => cur + (Math.round(x * 100) / 100).toFixed(2);\nlet body, subj;\nif (autoFix) { subj = 'Re: ' + subject + ' (bug report received)'; body = 'Hi ' + first + ', thanks for reporting this. It looks like a bug and your project is still inside its warranty period (until ' + proj.warranty_end + '), so we will look at it at no charge. We aim to confirm or fix it within ' + c.fixDays + ' business days. If you can, reply with the steps to reproduce it and a screenshot.' + sign; }\nelse { subj = 'Re: ' + subject + ' (estimate)'; body = 'Hi ' + first + ', thanks for your request. We classed it as ' + (type === 'bug' ? 'a fix that is outside the warranty period' : 'a change or new feature') + '. A first estimate is ' + lo + ' to ' + hi + ' hours, about ' + money(lo * rate) + ' to ' + money(hi * rate) + ' at ' + money(rate) + ' per hour. Reply \"approve\" and we will schedule it, or tell us what to adjust. This is an estimate, not a fixed quote, until we confirm scope.' + sign; }\nconst notes = []; if (!proj) notes.push('project id not found in the Projects sheet: treated as outside warranty'); if (proj && warrantyEnd === null) notes.push('project has no valid warranty_end date'); if (!validEmail) notes.push('client email missing or invalid');\nconst to = toClient ? email : c.ownerEmail;\nconst subjectOut = (toClient ? '' : '[DRAFT for ' + (validEmail ? email : 'client') + '] ') + subj;\nconst bodyOut = (toClient ? '' : 'DRAFT reply: review, then send it yourself.' + (notes.length ? ' Notes: ' + notes.join('; ') + '.' : '') + '\\n\\n---\\n') + body;\nreturn [{ json: { incomplete: false, autoFix, type, in_warranty: inWarranty, bug_hits: bug.join('|'), feature_hits: feat.join('|'), est_parts: parts.join('+'), hours_low: lo, hours_high: hi, quote_low: lo * rate, quote_high: hi * rate, to, subject: subjectOut, text: bodyOut, client, client_email: email, project_id: pid, request: subject, today: todayStr, notes: notes.join('; ') } }];"
+   },
+   "id": "1120bd85-84bf-5c30-abb1-e20491e4c2ef",
+   "name": "Triage",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "91cd3b8b-9ddc-5c27-8b49-087ded0d2a96",
+       "leftValue": "={{ !!($json.incomplete) }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "6726901c-6074-5876-9a77-dfd2ef3791df",
+   "name": "IF jsonincomplete",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "b1771572-75d4-5548-b214-4ec0f3651494",
+   "name": "Alert owner",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    180
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "5c947edb-f337-57de-83dc-2f0d1228e5fe",
+       "leftValue": "={{ !!($json.autoFix) }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "4b251ae0-e284-5d7e-a1b8-9d4750087853",
+   "name": "IF jsonautoFix",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1340,
+    420
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "fe072d7b-69a8-51f0-afb1-b48dad8ffa52",
+   "name": "Reply: bug in warranty",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Requests",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "date": "={{ $json.today }}",
+      "client": "={{ $json.client }}",
+      "project_id": "={{ $json.project_id }}",
+      "request": "={{ $json.request }}",
+      "type": "={{ $json.type }}",
+      "in_warranty": "={{ $json.in_warranty }}",
+      "hours_low": "={{ $json.hours_low }}",
+      "hours_high": "={{ $json.hours_high }}",
+      "action": "={{ $json.autoFix ? 'fix at no charge' : 'estimate sent' }}",
+      "notes": "={{ $json.notes }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "7d84a7e0-ea71-5e0d-8f45-0bf3bc9e999f",
+   "name": "Log request (fix)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "31b18718-113e-5b15-a83c-3ee93a42ba7a",
+   "name": "Reply: estimate",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    540
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Requests",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "date": "={{ $json.today }}",
+      "client": "={{ $json.client }}",
+      "project_id": "={{ $json.project_id }}",
+      "request": "={{ $json.request }}",
+      "type": "={{ $json.type }}",
+      "in_warranty": "={{ $json.in_warranty }}",
+      "hours_low": "={{ $json.hours_low }}",
+      "hours_high": "={{ $json.hours_high }}",
+      "action": "={{ $json.autoFix ? 'fix at no charge' : 'estimate sent' }}",
+      "notes": "={{ $json.notes }}"
+     },
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "bffa0e6c-e87c-5d0e-a6c7-534bba6f595f",
+   "name": "Log request (quote)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    540
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Change Request Triage: bug or feature, estimate and reply\nA client request arrives by webhook. Keyword rules label it bug or feature (default feature), an hours estimate is looked up, the project warranty window is checked, and the right reply is drafted: a free-fix acknowledgement for a bug inside warranty, otherwise an estimate. Every request is logged to a sheet.\n\n**Setup**\n1. Create a Google Sheet with two tabs: Projects (header: project_id, client, project, warranty_end) and Requests (header: date, client, project_id, request, type, in_warranty, hours_low, hours_high, action, notes). Samples are in sample/. Put the sheet ID in the Config node (sheetId). warranty_end is YYYY-MM-DD, the last day of free bug fixes.\n2. In Config set your name, studio, ownerEmail and emailFrom. Edit bugKeywords, featureKeywords (comma separated) and estimateTable (keyword:hours pairs, hours are added together; unmatched requests use defaultHours), hourlyRate and highFactor.\n3. autoReply is \"draft\" by default: every reply is emailed to YOU as a draft to review. Set it to \"yes\" only when you trust the rules: replies then go straight to the client.\n4. Attach credentials on nodes with a warning icon: Google Sheets OAuth2 and your SMTP account.\n5. Copy the Production URL of the Webhook node into your request form (Tally, Typeform, Softr, Airtable automation, Zapier...) as a POST with JSON fields client_name, client_email, project_id, subject, message. Test with the sample payload in sample/request-sample.json before going live.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "6057b63f-ac40-5b54-ad4c-f830261612a5",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Projects",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Projects": {
+   "main": [
+    [
+     {
+      "node": "Triage",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Triage": {
+   "main": [
+    [
+     {
+      "node": "IF jsonincomplete",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonincomplete": {
+   "main": [
+    [
+     {
+      "node": "Alert owner",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IF jsonautoFix",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonautoFix": {
+   "main": [
+    [
+     {
+      "node": "Reply: bug in warranty",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Reply: estimate",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Reply: bug in warranty": {
+   "main": [
+    [
+     {
+      "node": "Log request (fix)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Reply: estimate": {
+   "main": [
+    [
+     {
+      "node": "Log request (quote)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

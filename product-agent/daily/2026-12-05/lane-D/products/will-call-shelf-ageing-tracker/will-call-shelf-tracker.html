@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will-Call Shelf Ageing Tracker</title>
+<style>
+:root{--a:#047857;--bg:#f5fbf8;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+.banner{background:#fef3c7;border-bottom:1px solid #fcd34d;padding:8px 14px;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:1000px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.tiles{display:flex;gap:8px;flex-wrap:wrap}.tiles div{flex:1 1 90px;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;background:#fff}.tiles b{display:block;font-size:22px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast,.banner{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Will-Call Shelf Ageing Tracker</h1><small>Bag numbers and dates only. See what is waiting too long and who to nudge today.</small></header>
+<div class="banner"><b>Bag numbers only.</b> Never enter patient names, drug names or any health information. Set the return-to-stock deadline from your own pharmacy policy and follow your board and payer rules; this tool only counts days. Data stays in this browser on this device.</div>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='willCallShelf.v1';
+function defS(){return {bags:[],set:{deadline:10,nudgeStart:3,nudgeGap:3,today:null},lastId:0}}
+var S=defS(),tab='today';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function today(){return S.set.today||iso(new Date())}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=new Date(utc(s)+n*86400000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function weekStart(s){var d=new Date(utc(s)),k=(d.getUTCDay()+6)%7;return addDays(s,-k)}
+function nid(){return ++S.lastId}function r1(x){return Math.round(x*10)/10}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function bag(id){return S.bags.filter(function(b){return b.id===id})[0]}
+function age(b,t){return daysBetween(b.ready,t)}
+function waiting(){return S.bags.filter(function(b){return b.status==='waiting'})}
+function dueReturn(b,t){return b.status==='waiting'&&age(b,t)>=+S.set.deadline}   /* at or past the deadline */
+function lastContact(b){return b.attempts.length?b.attempts.slice().sort().pop():null}
+function needsNudge(b,t){if(b.status!=='waiting'||dueReturn(b,t))return false;if(age(b,t)<+S.set.nudgeStart)return false;var lc=lastContact(b);return lc===null||daysBetween(lc,t)>=+S.set.nudgeGap}
+function nudgeList(t){return waiting().filter(function(b){return needsNudge(b,t)}).sort(function(a,b){return age(b,t)-age(a,t)})}
+function returnList(t){return waiting().filter(function(b){return dueReturn(b,t)}).sort(function(a,b){return age(b,t)-age(a,t)})}
+function buckets(t){var c={'0-2':0,'3-5':0,'6-9':0,'10+':0};waiting().forEach(function(b){var a=age(b,t);c[a<=2?'0-2':a<=5?'3-5':a<=9?'6-9':'10+']++});return c}
+function weekly(){var m={};S.bags.forEach(function(b){if(!b.closed||(b.status!=='picked'&&b.status!=='returned'))return;var w=weekStart(b.closed),e=m[w]||(m[w]={week:w,picked:0,returned:0});e[b.status]++});
+  return Object.keys(m).sort().map(function(k){var e=m[k],tot=e.picked+e.returned;e.abandon=tot?e.returned/tot*100:null;return e})}
+function addBag(o){var b={id:nid(),bag:String(o.bag).trim(),ready:o.ready,shelf:o.shelf||'',attempts:[],status:'waiting',closed:''};S.bags.push(b);return b}
+function logAttempt(id,date){var b=bag(id);if(b)b.attempts.push(date)}
+function close(id,status,date){var b=bag(id);if(b){b.status=status;b.closed=date}}
+function looksLikeName(v){return /\s/.test(v.trim())||v.trim().length>14}
+function sample(){S=defS();S.set.today='2026-12-10';
+  [['101','2026-12-10','A1'],['102','2026-12-08','A1'],['103','2026-12-07','A2'],['104','2026-12-05','A2'],['105','2026-12-05','B1'],['106','2026-12-03','B1'],['107','2026-12-01','B2'],['108','2026-11-30','B2'],['109','2026-11-25','C1']].forEach(function(r){addBag({bag:r[0],ready:r[1],shelf:r[2]})});
+  var id=function(n){return S.bags.filter(function(b){return b.bag===n})[0].id};logAttempt(id('104'),'2026-12-08');logAttempt(id('105'),'2026-12-07');logAttempt(id('106'),'2026-12-04');logAttempt(id('106'),'2026-12-07');
+  [['110','2026-12-01','picked','2026-12-04'],['111','2026-12-02','picked','2026-12-05'],['112','2026-11-28','returned','2026-12-08'],['113','2026-11-29','returned','2026-12-09'],['114','2026-12-03','picked','2026-12-09'],['115','2026-12-01','picked','2026-12-10']].forEach(function(r){var b=addBag({bag:r[0],ready:r[1],shelf:'D1'});close(b.id,r[2],r[3])})}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function bagsCsv(){var t=today();return [['bag','shelf','date_ready','days_waiting','status','contact_attempts','last_contact','closed_date','due_to_return']].concat(S.bags.map(function(b){return [b.bag,b.shelf,b.ready,age(b,t),b.status,b.attempts.length,lastContact(b)||'',b.closed,dueReturn(b,t)?'yes':'']})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['today','Today'],['add','Add bag'],['shelf','Shelf sheet'],['rep','Weekly report'],['data','Settings and data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function acts(b){return '<span class="noprint"><button class="b g" data-act="contact" data-id="'+b.id+'">Contacted</button> <button class="b" data-act="picked" data-id="'+b.id+'">Picked up</button> <button class="b g" data-act="returned" data-id="'+b.id+'">Returned to stock</button></span>'}
+function vToday(){var t=today(),bk=buckets(t),N=nudgeList(t),Rt=returnList(t),h='<div class="card"><div class="row"><div><label>Today is</label><input type="date" id="today" value="'+t+'"></div><div class="tiles"><div><b>'+waiting().length+'</b>waiting</div><div><b>'+N.length+'</b>to nudge</div><div><b>'+Rt.length+'</b>due to return</div></div></div><p class="mut">Return-to-stock deadline: '+S.set.deadline+' days (your pharmacy\'s own rule, set on the last tab). Waiting by age: '+Object.keys(bk).map(function(k){return k+' days: <b>'+bk[k]+'</b>'}).join(' &middot; ')+'</p></div>';
+  h+='<div class="card"><h2>Nudge today ('+N.length+')</h2>';N.forEach(function(b){var lc=lastContact(b);h+='<div style="border-bottom:1px solid var(--line);padding:6px 0"><b>Bag '+esc(b.bag)+'</b> <span class="mut">shelf '+esc(b.shelf)+'</span> &middot; '+age(b,t)+' days waiting &middot; '+(lc?'last contact '+lc+' ('+b.attempts.length+' attempt'+(b.attempts.length===1?'':'s')+')':'not contacted yet')+'<br>'+acts(b)+'</div>'});
+  h+=(N.length?'':'<p class="mut">Nobody to nudge today.</p>')+'</div><div class="card"><h2>Due to return to stock ('+Rt.length+')</h2>';
+  Rt.forEach(function(b){h+='<div style="border-bottom:1px solid var(--line);padding:6px 0"><b>Bag '+esc(b.bag)+'</b> <span class="mut">shelf '+esc(b.shelf)+'</span> <span class="pill bad">'+age(b,t)+' days</span> &middot; '+b.attempts.length+' contact attempt'+(b.attempts.length===1?'':'s')+'<br>'+acts(b)+'</div>'});
+  return h+(Rt.length?'':'<p class="mut">None at or past the deadline.</p>')+'</div>'}
+function vAdd(){return '<div class="card"><h2>Add a waiting bag</h2><div class="row"><div><label>Bag number</label><input id="a_bag" maxlength="14" autocomplete="off"></div><div><label>Date ready</label><input type="date" id="a_ready" value="'+today()+'"></div><div><label>Shelf / row</label><input id="a_shelf" maxlength="10"></div></div><p><button class="b" data-act="addbag">Add bag</button></p><p class="mut">Bag numbers only. No names, no drug names, no notes.</p></div><div class="card"><h2>Add several at once</h2><div class="row"><div><label>Bag numbers separated by spaces or commas (all ready on the date above)</label><input id="a_many" autocomplete="off"></div></div><p><button class="b g" data-act="addmany">Add all</button></p></div>'}
+function vShelf(){var t=today(),L=waiting().sort(function(a,b){return (a.shelf>b.shelf?1:a.shelf<b.shelf?-1:0)||(a.bag>b.bag?1:-1)});
+  var h='<div class="card wrap"><p class="noprint"><button class="b g" data-act="print">Print shelf sheet</button></p><h2>Waiting bags by shelf ('+L.length+') as of '+t+'</h2><table><tr><th>Shelf</th><th>Bag</th><th>Ready</th><th class="n">Days</th><th class="n">Contacts</th><th></th></tr>';
+  L.forEach(function(b){h+='<tr><td>'+esc(b.shelf)+'</td><td><b>'+esc(b.bag)+'</b></td><td>'+b.ready+'</td><td class="n">'+age(b,t)+'</td><td class="n">'+b.attempts.length+'</td><td>'+(dueReturn(b,t)?'<span class="pill bad">due to return</span>':needsNudge(b,t)?'<span class="pill warn">nudge</span>':'')+'</td></tr>'});
+  return h+'</table></div>'}
+function vRep(){var W=weekly(),h='<div class="card wrap"><h2>Abandonment by week (bags closed that week)</h2><table><tr><th>Week of</th><th class="n">Picked up</th><th class="n">Returned</th><th class="n">Abandonment</th></tr>';
+  W.forEach(function(w){h+='<tr><td>'+w.week+'</td><td class="n">'+w.picked+'</td><td class="n">'+w.returned+'</td><td class="n"><b>'+(w.abandon==null?'-':r1(w.abandon)+'%')+'</b></td></tr>'});
+  return h+(W.length?'':'<tr><td colspan=4 class="mut">No closed bags yet. Mark bags Picked up or Returned to stock on the Today tab.</td></tr>')+'</table><p class="mut">Abandonment = returned to stock / (picked up + returned), for bags closed in that week (weeks start Monday).</p></div>'}
+function vData(){var s=S.set;return '<div class="card"><h2>Your rules (examples shown, set your own)</h2><div class="row"><div><label>Return to stock after this many days</label><input data-set="deadline" type="number" min="1" value="'+s.deadline+'"></div><div><label>Start nudging after this many days</label><input data-set="nudgeStart" type="number" min="0" value="'+s.nudgeStart+'"></div><div><label>Nudge again after this many days</label><input data-set="nudgeGap" type="number" min="1" value="'+s.nudgeGap+'"></div></div><p class="mut">The defaults (10 / 3 / 3) are examples. Your pharmacy policy, board rules and payer rules decide the real deadline.</p></div><div class="card"><h2>Data</h2><p class="mut">Stored only in this browser on this device. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Bags CSV</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={today:vToday,add:vAdd,shelf:vShelf,rep:vRep,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id'),t0=today();
+  if(a==='contact'){logAttempt(id,t0);toast('Contact logged')}
+  else if(a==='picked'){close(id,'picked',t0)}else if(a==='returned'){close(id,'returned',t0)}
+  else if(a==='addbag'){var v=val('a_bag').trim();if(!v){toast('Enter a bag number');return}if(looksLikeName(v)){toast('Bag numbers only: that looks like a name');return}if(S.bags.some(function(x){return x.bag===v&&x.status==='waiting'})){toast('That bag is already waiting');return}addBag({bag:v,ready:val('a_ready')||t0,shelf:val('a_shelf').trim()});toast('Bag added')}
+  else if(a==='addmany'){var list=val('a_many').split(/[\s,]+/).filter(Boolean),bad=list.filter(looksLikeName);if(bad.length){toast('Bag numbers only');return}list.forEach(function(v){addBag({bag:v,ready:val('a_ready')||t0})});toast(list.length+' bags added')}
+  else if(a==='print'){window.print();return}
+  else if(a==='sample'){if(!S.bags.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('shelf-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='expcsv'){download('bags.csv',bagsCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target,k;
+  if(t.id==='today'){S.set.today=t.value||null;save();render();return}
+  if((k=t.getAttribute('data-set'))){S.set[k]=Math.max(0,+t.value||0);save();return}
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.bags)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.ShelfApp={S:function(){return S},reset:function(){S=defS()},addBag:addBag,logAttempt:logAttempt,close:close,age:age,needsNudge:needsNudge,dueReturn:dueReturn,nudgeList:nudgeList,returnList:returnList,buckets:buckets,weekly:weekly,looksLikeName:looksLikeName,bagsCsv:bagsCsv,sample:sample,render:render};
+load();render();
+</script></body></html>

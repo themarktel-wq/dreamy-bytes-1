@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261205-D01",
+  "name": "Authorized Visits Countdown Board",
+  "slug": "authorized-visits-countdown-board",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261205-D02",
+  "name": "Missed Visit Cost and Policy Sheet",
+  "slug": "missed-visit-cost-policy-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261205-D06",
+  "name": "Remake and Lab Scorecard",
+  "slug": "remake-lab-scorecard",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261205-D11",
+  "name": "Will-Call Shelf Ageing Tracker",
+  "slug": "will-call-shelf-ageing-tracker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261205-D13",
+  "name": "Front-End Margin and Reorder Sheet",
+  "slug": "front-end-margin-reorder-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ }
+]

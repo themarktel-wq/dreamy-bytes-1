@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{background:#888;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+#ad{width:1080px;height:1350px;position:relative;overflow:hidden;color:#14171f;background:#fff}
+.art{position:absolute;overflow:hidden}.art svg{width:100%;height:100%;display:block}
+.brand{position:absolute;left:60px;top:54px;font-weight:800;font-size:38px;letter-spacing:-.02em;display:flex;gap:14px;align-items:center}.brand i{width:44px;height:44px;border-radius:13px;display:inline-block}
+.h{position:absolute;left:60px;right:60px;font-weight:800;letter-spacing:-.035em;line-height:1.04}
+.cta{position:absolute;left:60px;bottom:60px;font-weight:800;font-size:40px;padding:26px 54px;border-radius:22px;color:#fff}
+.price{position:absolute;right:60px;font-weight:800;border-radius:999px;display:grid;place-items:center;text-align:center}
+.ft{position:absolute;right:60px;bottom:74px;font-size:28px;font-weight:600;opacity:.75}
+.pt{position:absolute;display:flex;gap:18px;align-items:center;font-size:40px;font-weight:700}.pt b{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:34px;flex:none}
+</style></head><body><div id="ad"></div>
+<script>
+__ART__
+function art(kind,color,acc2){const f=ART[kind]||ART.box;return bg(shade(color,.78),shade(color,.5),f(color,acc2)).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}
+window.render=function(a){
+ const A=a.acc,B=a.acc2,K=a.kind,ad=document.getElementById('ad');
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const brand=`<div class="brand"><i style="background:linear-gradient(135deg,${A},${B})"></i>${esc(a.brand)}</div>`;
+ const cta=(c)=>`<div class="cta" style="background:${c||A}">${esc(a.cta)}</div>`;
+ const L={
+  1:()=>{ad.style.background='#fff';return `${brand}<div class="h" style="top:170px;font-size:${a.hook.length>46?74:92}px">${esc(a.hook)}</div><div class="art" style="left:190px;right:190px;top:560px;height:560px;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.18)">${art(K,A,B)}</div><div class="price" style="top:520px;width:200px;height:200px;background:${B};font-size:50px;color:#111">${esc(a.price)}</div>${cta()}<div class="ft">${esc(a.product)}</div>`},
+  2:()=>{ad.style.background='#fff';return `<div style="position:absolute;left:0;right:0;top:0;height:560px;background:#e8e9ee"></div><div class="h" style="top:70px;font-size:40px;color:#6b7080;letter-spacing:.04em;text-transform:uppercase">The usual way</div><div class="h" style="top:130px;font-size:84px;color:#3a3f4d">${esc(a.pain)}</div><div class="art" style="left:0;right:0;top:560px;height:790px;opacity:.55">${art(K,A,B)}</div><div style="position:absolute;left:60px;right:60px;top:600px;background:#fff;border-radius:30px;padding:36px 40px;box-shadow:0 20px 50px rgba(0,0,0,.18)"><div style="font-size:34px;font-weight:700;color:${A};text-transform:uppercase;letter-spacing:.04em">${esc(a.brand)} way</div><div style="font-size:60px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:8px">${esc(a.benefit)}</div></div>${cta()}<div class="ft" style="color:#fff">${esc(a.price)}</div>`},
+  3:()=>{ad.style.background=A;return `${brand.replace('class="brand"','class="brand" style="color:#fff"')}<div class="h" style="top:150px;font-size:104px;color:#fff">${esc(a.product)}</div><div class="art" style="left:260px;right:260px;top:520px;height:520px;border-radius:50%;box-shadow:0 30px 80px rgba(0,0,0,.3)">${art(K,A,B)}</div><div class="price" style="top:900px;right:120px;width:230px;height:230px;background:${B};font-size:62px;color:#111;transform:rotate(-8deg)">Only ${esc(a.price)}</div><div class="cta" style="background:#fff;color:${A}">${esc(a.cta)}</div>`},
+  4:()=>{ad.style.background='#fff';return `${brand}<div class="h" style="top:170px;font-size:84px">${esc(a.hook)}</div><div class="art" style="left:60px;width:440px;top:560px;height:440px;border-radius:36px;box-shadow:0 24px 60px rgba(0,0,0,.16)">${art(K,A,B)}</div>${a.points.map((p,i)=>`<div class="pt" style="left:540px;right:50px;top:${590+i*130}px"><b style="background:${A}">&#10003;</b><span style="font-size:36px;line-height:1.15">${esc(p)}</span></div>`).join('')}${cta()}<div class="price" style="bottom:60px;right:60px;height:110px;width:230px;background:${B};font-size:50px;color:#111">${esc(a.price)}</div>`},
+  5:()=>{ad.style.background=`linear-gradient(160deg,${A},#111)`;return `${brand.replace('class="brand"','class="brand" style="color:#fff"')}<div class="h" style="top:190px;font-size:34px;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.8">The simple fix</div><div class="h" style="top:260px;font-size:${a.q.length>40?96:118}px;color:#fff">${esc(a.q)}</div><div class="art" style="left:600px;right:60px;top:880px;height:400px;border-radius:36px;box-shadow:0 20px 60px rgba(0,0,0,.4)">${art(K,A,B)}</div><div class="cta" style="background:${B};color:#111;bottom:150px">${esc(a.cta)}</div><div class="ft" style="left:60px;right:auto;color:#fff;bottom:70px">${esc(a.product)} &middot; ${esc(a.price)}</div>`},
+  6:()=>{ad.style.background='#fff';const st=['Choose your favourite','We ship it with tracking','Enjoy it at home'];return `${brand}<div class="h" style="top:170px;font-size:84px">3 easy steps to ${esc(a.stepGoal)}</div>${st.map((s,i)=>`<div class="pt" style="left:60px;right:60px;top:${520+i*150}px"><b style="background:${A};width:84px;height:84px;font-size:44px">${i+1}</b><span>${esc(s)}</span></div>`).join('')}<div class="art" style="left:390px;width:300px;top:930px;height:300px;border-radius:30px">${art(K,A,B)}</div>${cta()}<div class="ft">${esc(a.price)}</div>`}
+ };
+ ad.innerHTML=L[a.layout]();
+};
+</script></body></html>

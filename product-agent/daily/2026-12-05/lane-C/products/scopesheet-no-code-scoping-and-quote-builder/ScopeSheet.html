@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScopeSheet: No-Code Project Scoping and Quote Builder</title>
+<style>
+:root{--ink:#14272e;--mut:#56686f;--bg:#eef4f5;--line:#cfdde0;--acc:#0c8599;--bad:#c92a2a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{margin:0;font-size:20px;flex:1 1 240px}
+header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1200px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:16px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}
+input,select,button,textarea{font:inherit}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:90px}
+button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:5px 7px;font-size:13px;text-align:left;vertical-align:middle}th{background:#e1f1f4}td.n{text-align:right;font-variant-numeric:tabular-nums}
+td input,td select{padding:5px 6px}
+.tw{overflow-x:auto}
+.dim{color:var(--mut);font-size:12.5px}.err{color:var(--bad);font-size:13px;min-height:18px}
+.total{font-weight:700;background:#f1fafb}
+#quote{display:none}
+.q{max-width:780px;margin:0 auto;color:#000;font-family:Georgia,'Times New Roman',serif}
+.q h1{font-size:26px;margin:0 0 4px}.q h3{margin:16px 0 4px;font-size:15px;border-bottom:1px solid #000}
+.q table{margin:6px 0}.q th,.q td{border:1px solid #444;font-size:12.5px}.q th{background:#eee}
+.q .small{font-size:11px;color:#333}
+@page{margin:14mm}
+@media print{body{background:#fff}header,main,.noprint{display:none!important}#quote{display:block!important}}
+</style>
+</head>
+<body>
+<header><h1>ScopeSheet</h1><button id="b-print" type="button">Print quote</button><button id="b-export" type="button">Export JSON</button><button id="b-import" type="button">Import JSON</button><button id="b-reset" type="button">Reset to defaults</button><input type="file" id="f-import" accept=".json,application/json" hidden></header>
+<main>
+<section>
+  <h2>Project and rates</h2>
+  <div class="grid">
+    <div><label for="p-client">Client</label><input type="text" id="p-client"></div>
+    <div><label for="p-project">Project name</label><input type="text" id="p-project"></div>
+    <div><label for="p-platform">Platform(s)</label><input type="text" id="p-platform" placeholder="Bubble, Webflow, Airtable..."></div>
+    <div><label for="p-by">Prepared by</label><input type="text" id="p-by"></div>
+    <div><label for="s-rate">Hourly rate</label><input type="number" id="s-rate" min="0" step="1"></div>
+    <div><label for="s-cont">Contingency %</label><input type="number" id="s-cont" min="0" max="200" step="1"></div>
+    <div><label for="s-disc">Paid discovery fee</label><input type="number" id="s-disc" min="0" step="1"></div>
+    <div><label for="s-maint">Annual maintenance % of build price</label><input type="number" id="s-maint" min="0" max="100" step="0.5"></div>
+    <div><label for="s-basis">Quote the price at</label><select id="s-basis"><option value="low">Low end</option><option value="mid">Midpoint</option><option value="high">High end</option></select></div>
+    <div><label for="s-cur">Currency symbol</label><input type="text" id="s-cur" maxlength="4"></div>
+    <div><label for="s-valid">Quote valid for (days)</label><input type="number" id="s-valid" min="1" step="1"></div>
+  </div>
+  <label class="chk" style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="s-credit" style="width:auto"> The discovery fee is credited against the build price if the client proceeds</label>
+  <div class="dim">Maintenance default is 15%: sources describe 10% to 20% of the build price per year as a rule of thumb, but set what you actually offer. Hourly rates, hours and all defaults here are examples to replace with your own.</div>
+</section>
+<section>
+  <h2>Features and hours</h2>
+  <div class="tw"><table id="t-feat"><thead><tr><th>Include</th><th>Feature</th><th>Hours low</th><th>Hours high</th><th>Complexity</th><th>Qty</th><th>Hours (low - high)</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="b-addfeat">Add feature</button></div>
+  <h2 style="margin-top:14px">Complexity multipliers</h2>
+  <div class="grid" id="mults"></div>
+  <div class="err" id="err"></div>
+</section>
+<section>
+  <h2>Result</h2>
+  <div class="tw"><table id="t-res"><tbody></tbody></table></div>
+  <h2 style="margin-top:14px">Payment milestones</h2>
+  <div class="tw"><table id="t-ms"><thead><tr><th>Milestone</th><th>Percent</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table></div>
+  <button type="button" id="b-addms" style="margin-top:8px">Add milestone</button>
+  <div class="err" id="ms-err"></div>
+</section>
+<section>
+  <h2>Assumptions and exclusions (printed on the quote)</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr"><div><label for="t-assume">Assumptions</label><textarea id="t-assume"></textarea></div><div><label for="t-excl">Exclusions</label><textarea id="t-excl"></textarea></div></div>
+  <div class="dim">One item per line. This is an estimate tool and a quote layout, not a contract and not legal advice.</div>
+</section>
+</main>
+<div id="quote"></div>
+<script>
+(function(){
+'use strict';
+var KEY='scopesheet.v1';
+function def(){return {v:1,p:{client:'',project:'',platform:'',by:''},s:{rate:90,cont:15,disc:500,credit:true,maint:15,basis:'mid',cur:'$',valid:30},
+ mult:{simple:1,standard:1.25,complex:1.6},
+ feats:[['Login and user roles',6,10,'standard',1,true],['Database / data model design',5,8,'standard',1,true],['Forms and data capture',4,6,'standard',1,true],['Dashboard / reporting',8,14,'standard',1,false],['Email notifications',3,5,'simple',1,true],['Payments integration',8,14,'complex',1,false],['Third-party API integration',6,12,'complex',1,false],['Admin panel',8,12,'standard',1,false],['Automation workflow',3,6,'standard',1,false],['Responsive polish and QA',6,10,'simple',1,true],['Data migration',4,10,'complex',1,false],['Training and handoff',3,4,'simple',1,true]].map(function(f){return {n:f[0],lo:f[1],hi:f[2],c:f[3],q:f[4],on:f[5]};}),
+ ms:[{n:'Deposit on signing',p:30},{n:'Prototype approved',p:40},{n:'Delivery',p:30}],
+ assume:'The client supplies content, logos and access to existing accounts within 3 business days of request.\nOne round of revisions per milestone is included.\nHours are estimates based on the features listed; the price changes if the scope changes.',
+ excl:'Features not listed above.\nPlatform subscription fees and third-party service costs.\nData entry, content writing and photography.\nHosting, support and changes after delivery unless covered by a separate maintenance agreement.'};}
+var S=load();
+function load(){try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&o.s&&Array.isArray(o.feats)&&o.mult&&Array.isArray(o.ms))return o;}}catch(e){}return def();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function nz(v){var x=parseFloat(v);return isNaN(x)?0:x;}
+function r2(x){return Math.round(x*100)/100;}
+function m(x){return (x<0?'-':'')+S.s.cur+Math.abs(r2(x)).toFixed(2);}
+function h1(x){return (Math.round(x*100)/100).toString();}
+function calc(){var lo=0,hi=0,lines=[];S.feats.forEach(function(f){if(!f.on)return;var mu=S.mult[f.c]!=null?S.mult[f.c]:1;var l=f.lo*mu*f.q,h=f.hi*mu*f.q;lo+=l;hi+=h;lines.push({n:f.n,lo:l,hi:h,c:f.c,q:f.q});});
+  var k=1+S.s.cont/100,rate=S.s.rate;var pl=lo*rate*k,ph=hi*rate*k,pm=(pl+ph)/2;var q=S.s.basis==='low'?pl:(S.s.basis==='high'?ph:pm);
+  var credit=S.s.credit?Math.min(S.s.disc,q):0;var base=q-credit;var maint=q*S.s.maint/100;var psum=S.ms.reduce(function(a,x){return a+x.p;},0);
+  return {lo:lo,hi:hi,pl:pl,ph:ph,pm:pm,q:q,credit:credit,base:base,maint:maint,psum:psum,lines:lines};}
+function renderFeats(){var tb=$('t-feat').querySelector('tbody');tb.innerHTML=S.feats.map(function(f,i){var mu=S.mult[f.c]!=null?S.mult[f.c]:1;return '<tr><td><input type="checkbox" data-i="'+i+'" data-k="on"'+(f.on?' checked':'')+' style="width:auto"></td><td><input type="text" data-i="'+i+'" data-k="n" value="'+esc(f.n)+'"></td><td><input type="number" min="0" step="0.5" data-i="'+i+'" data-k="lo" value="'+f.lo+'"></td><td><input type="number" min="0" step="0.5" data-i="'+i+'" data-k="hi" value="'+f.hi+'"></td><td><select data-i="'+i+'" data-k="c">'+['simple','standard','complex'].map(function(c){return '<option value="'+c+'"'+(f.c===c?' selected':'')+'>'+c+'</option>';}).join('')+'</select></td><td><input type="number" min="1" step="1" data-i="'+i+'" data-k="q" value="'+f.q+'"></td><td class="n" id="lh-'+i+'">'+(f.on?h1(f.lo*mu*f.q)+' - '+h1(f.hi*mu*f.q):'-')+'</td><td><button type="button" data-rm="'+i+'">Remove</button></td></tr>';}).join('');}
+function renderMs(){$('t-ms').querySelector('tbody').innerHTML=S.ms.map(function(x,i){return '<tr><td><input type="text" data-mi="'+i+'" data-mk="n" value="'+esc(x.n)+'"></td><td><input type="number" min="0" max="100" step="1" data-mi="'+i+'" data-mk="p" value="'+x.p+'"></td><td class="n" id="ma-'+i+'"></td><td><button type="button" data-mrm="'+i+'">Remove</button></td></tr>';}).join('');}
+function renderMults(){$('mults').innerHTML=['simple','standard','complex'].map(function(k){return '<div><label>'+k+' multiplier</label><input type="number" min="0.1" step="0.05" data-mu="'+k+'" value="'+S.mult[k]+'"></div>';}).join('');}
+function update(){var C=calc();var err=[];if(S.feats.some(function(f){return f.on&&f.hi<f.lo;}))err.push('A feature has "hours high" below "hours low".');if(!S.feats.some(function(f){return f.on;}))err.push('Tick at least one feature.');$('err').textContent=err.join(' ');
+  S.feats.forEach(function(f,i){var el=$('lh-'+i);if(el){var mu=S.mult[f.c]!=null?S.mult[f.c]:1;el.textContent=f.on?h1(f.lo*mu*f.q)+' - '+h1(f.hi*mu*f.q):'-';}});
+  var rows=[['Total hours (low - high)',h1(C.lo)+' - '+h1(C.hi)],['Build price, low end (with '+S.s.cont+'% contingency)',m(C.pl)],['Build price, high end',m(C.ph)],['Build price, midpoint',m(C.pm)],['<b>QUOTED BUILD PRICE ('+({low:'low end',mid:'midpoint',high:'high end'}[S.s.basis])+')</b>','<b>'+m(C.q)+'</b>'],['Paid discovery fee'+(S.s.credit?' (credited against the build price)':' (separate)'),m(S.s.disc)],['Build price still to pay after discovery credit',m(C.base)],['Annual maintenance ('+S.s.maint+'% of the build price)',m(C.maint)+' per year / '+m(C.maint/12)+' per month']];
+  $('t-res').querySelector('tbody').innerHTML=rows.map(function(r,i){return '<tr'+(i===4?' class="total"':'')+'><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>';}).join('');
+  S.ms.forEach(function(x,i){var el=$('ma-'+i);if(el)el.textContent=m(C.base*x.p/100);});
+  $('ms-err').textContent=C.psum===100?'':'Milestone percentages add up to '+C.psum+'%, not 100%.';save();}
+$('t-feat').addEventListener('input',function(e){var t=e.target,i=t.getAttribute('data-i');if(i===null)return;var k=t.getAttribute('data-k');var f=S.feats[+i];if(k==='n')f.n=t.value;else if(k==='on')f.on=t.checked;else if(k==='c')f.c=t.value;else if(k==='q')f.q=Math.max(1,Math.round(nz(t.value))||1);else f[k]=Math.max(0,nz(t.value));update();});
+$('t-feat').addEventListener('change',function(e){if(e.target.getAttribute('data-k')==='c'||e.target.getAttribute('data-k')==='on')update();});
+$('t-feat').addEventListener('click',function(e){var b=e.target.closest('button[data-rm]');if(!b)return;S.feats.splice(+b.getAttribute('data-rm'),1);renderFeats();update();});
+$('b-addfeat').onclick=function(){S.feats.push({n:'New feature',lo:2,hi:4,c:'standard',q:1,on:true});renderFeats();update();};
+$('t-ms').addEventListener('input',function(e){var t=e.target,i=t.getAttribute('data-mi');if(i===null)return;var k=t.getAttribute('data-mk');S.ms[+i][k]=k==='n'?t.value:Math.max(0,nz(t.value));update();});
+$('t-ms').addEventListener('click',function(e){var b=e.target.closest('button[data-mrm]');if(!b)return;if(S.ms.length<=1)return;S.ms.splice(+b.getAttribute('data-mrm'),1);renderMs();update();});
+$('b-addms').onclick=function(){S.ms.push({n:'New milestone',p:0});renderMs();update();};
+$('mults').addEventListener('input',function(e){var k=e.target.getAttribute('data-mu');if(!k)return;S.mult[k]=Math.max(0.1,nz(e.target.value)||1);update();});
+var bind={ 's-rate':['s','rate'],'s-cont':['s','cont'],'s-disc':['s','disc'],'s-maint':['s','maint'],'s-valid':['s','valid']};
+Object.keys(bind).forEach(function(id){$(id).addEventListener('input',function(){S[bind[id][0]][bind[id][1]]=Math.max(0,nz($(id).value));update();});});
+$('s-basis').addEventListener('change',function(){S.s.basis=$('s-basis').value;update();});
+$('s-cur').addEventListener('input',function(){S.s.cur=$('s-cur').value.trim()||'$';update();});
+$('s-credit').addEventListener('change',function(){S.s.credit=$('s-credit').checked;update();});
+['client','project','platform','by'].forEach(function(k){$('p-'+k).addEventListener('input',function(){S.p[k]=$('p-'+k).value;save();});});
+$('t-assume').addEventListener('input',function(){S.assume=$('t-assume').value;save();});$('t-excl').addEventListener('input',function(){S.excl=$('t-excl').value;save();});
+function fill(){['client','project','platform','by'].forEach(function(k){$('p-'+k).value=S.p[k];});$('s-rate').value=S.s.rate;$('s-cont').value=S.s.cont;$('s-disc').value=S.s.disc;$('s-maint').value=S.s.maint;$('s-basis').value=S.s.basis;$('s-cur').value=S.s.cur;$('s-valid').value=S.s.valid;$('s-credit').checked=!!S.s.credit;$('t-assume').value=S.assume;$('t-excl').value=S.excl;renderFeats();renderMs();renderMults();update();}
+function li(t){return String(t).split('\n').map(function(x){return x.trim();}).filter(Boolean).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
+$('b-print').onclick=function(){var C=calc();if(!C.lines.length){$('err').textContent='Tick at least one feature before printing.';return;}
+  var d=new Date();var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var h='<div class="q"><h1>Project quote</h1><div>'+esc(S.p.project||'[Project]')+' for '+esc(S.p.client||'[Client]')+'</div><div class="small">Prepared '+ds+(S.p.by?' by '+esc(S.p.by):'')+(S.p.platform?' | Platform: '+esc(S.p.platform):'')+' | Valid for '+S.s.valid+' days</div>';
+  h+='<h3>Scope and estimated hours</h3><table><thead><tr><th>Feature</th><th>Complexity</th><th>Qty</th><th>Hours (low - high)</th></tr></thead><tbody>'+C.lines.map(function(l){return '<tr><td>'+esc(l.n)+'</td><td>'+l.c+'</td><td>'+l.q+'</td><td>'+h1(l.lo)+' - '+h1(l.hi)+'</td></tr>';}).join('')+'<tr><th colspan="3">Total hours</th><th>'+h1(C.lo)+' - '+h1(C.hi)+'</th></tr></tbody></table>';
+  h+='<h3>Price</h3><table><tbody><tr><td>Estimated build price range (includes '+S.s.cont+'% contingency)</td><td>'+m(C.pl)+' - '+m(C.ph)+'</td></tr><tr><th>Quoted build price</th><th>'+m(C.q)+'</th></tr>'+(S.s.disc>0?'<tr><td>Paid discovery phase'+(S.s.credit?' (credited against the build price if you proceed)':'')+'</td><td>'+m(S.s.disc)+'</td></tr>':'')+'<tr><td>Annual maintenance and support (optional, '+S.s.maint+'% of the build price)</td><td>'+m(C.maint)+' per year ('+m(C.maint/12)+' per month)</td></tr></tbody></table>';
+  h+='<h3>Payment milestones</h3><table><thead><tr><th>Milestone</th><th>%</th><th>Amount</th></tr></thead><tbody>'+S.ms.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+x.p+'%</td><td>'+m(C.base*x.p/100)+'</td></tr>';}).join('')+'</tbody></table>'+(C.psum!==100?'<div class="small">Note: milestone percentages add up to '+C.psum+'%.</div>':'');
+  h+='<h3>Assumptions</h3><ul>'+li(S.assume)+'</ul><h3>Exclusions</h3><ul>'+li(S.excl)+'</ul><div class="small" style="margin-top:14px">This document is an estimate and proposal, not a contract. Platform and third-party fees are not included unless listed.</div><div style="margin-top:26px">Accepted by: ______________________ Date: ____________</div></div>';
+  $('quote').innerHTML=h;window.print();};
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+$('b-export').onclick=function(){dl('scopesheet-'+(S.p.project||'quote').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.json',JSON.stringify(S,null,2),'application/json');};
+$('b-import').onclick=function(){$('f-import').click();};
+$('f-import').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.s||!Array.isArray(o.feats)||!o.mult||!Array.isArray(o.ms))throw 0;if(!confirm('Import replaces everything on screen. Continue?'))return;S=o;fill();}catch(e){alert('That file is not a ScopeSheet export.');}};r.readAsText(f);this.value='';});
+$('b-reset').onclick=function(){if(confirm('Reset every field and the feature library to the defaults?')){S=def();fill();}};
+fill();
+window.__ss={state:function(){return S;}};
+})();
+</script>
+</body>
+</html>

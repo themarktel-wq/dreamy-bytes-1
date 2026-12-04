@@ -1,0 +1,274 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Winner Radar: AI-era product research workbench</title><meta name="description" content="Score, compare and validate dropshipping product ideas with a radar chart, red-flag detector and AI prompt generator. Offline, one file."><style>:root{--accent:#6d5efc;--accent2:#22d3ee}
+:root{--accent:#6d5efc;--accent2:#22d3ee;--bg:#0b0e17;--bg2:#121726;--card:#161c2e;--line:#27304a;--ink:#eef1fb;--mut:#9aa6c4;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--r:14px;--font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{--bg:#f4f6fb;--bg2:#fff;--card:#fff;--line:#dfe4f1;--ink:#121829;--mut:#55607d}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:radial-gradient(1200px 500px at 10% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),var(--bg);color:var(--ink);font:15px/1.55 var(--font);min-height:100vh}
+a{color:var(--accent2)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;box-shadow:0 6px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+.brand b{font-size:18px;letter-spacing:-.02em;display:block;line-height:1.1}.brand small{color:var(--mut);font-size:12.5px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;transition:.15s transform,.15s border-color,.15s background}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.p{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--accent2)));border-color:transparent;color:#fff}.btn.d{color:var(--bad)}.btn.s{padding:5px 9px;font-size:13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-width:0}input[type=range]{padding:0;accent-color:var(--accent)}input[type=checkbox]{width:auto;accent-color:var(--accent)}textarea{resize:vertical;min-height:80px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin}.tab{border:0;background:none;padding:9px 14px;border-radius:10px;cursor:pointer;color:var(--mut);font-weight:600;white-space:nowrap}.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);border:1px solid var(--line)}
+main{padding:22px 0 70px}.pane[hidden]{display:none}
+h2{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}h3{font-size:16px;margin-bottom:8px}.sub{color:var(--mut);margin-bottom:16px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.gA{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}.card.hi{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 14px 40px rgba(0,0,0,.25)}
+.f{display:grid;gap:5px;font-size:13px;color:var(--mut)}.f>span{font-weight:600}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.sp{justify-content:space-between}.row>.grow{flex:1;min-width:160px}
+.stat{padding:14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}.stat small{display:block;color:var(--mut);font-size:12.5px}.stat b{font-size:24px;letter-spacing:-.02em;display:block;margin-top:2px}.stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}.stat.warn b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);position:sticky;top:0;background:var(--card)}td input,td select{padding:5px 7px}.tw{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line)}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}.chip.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);border-color:var(--ok)}.chip.bad{background:color-mix(in srgb,var(--bad) 20%,transparent);border-color:var(--bad)}.chip.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);border-color:var(--warn)}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--accent);padding:6px 11px;background:var(--bg2);border-radius:0 8px 8px 0}.note.w{border-color:var(--warn)}
+.bar{height:9px;border-radius:9px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font:11px var(--font)}svg.ch .g{stroke:var(--line);stroke-width:1}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:var(--bg2);padding:5px 11px;border-radius:99px;cursor:pointer;font-size:13px}.pill[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.out{white-space:pre-wrap;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--card);border:1px solid var(--accent);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:99;pointer-events:none}.toast.on{opacity:1;transform:translateX(-50%)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:60;padding:16px}.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+.disc{font-size:12.5px;color:var(--mut);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+.pane>.grid{margin-bottom:14px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}.top-in{gap:8px}.brand small{display:none}}
+@media print{.top,.tabs,.noprint,.toast{display:none!important}body{background:#fff;color:#000}.card,.stat{border-color:#bbb;background:#fff}.pane[hidden]{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div id="app"><noscript>This tool needs JavaScript.</noscript></div><script>
+/* Shared kit for the AI-dropship product family. No network, no tracking. */
+const K = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, a = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(a || {})) {
+      if (v === false || v == null) continue;
+      if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'value') e.value = v; else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const num = (v, d = 0) => { const n = parseFloat(String(v).replace(/,/g, '')); return Number.isFinite(n) ? n : d; };
+  let CUR = '$';
+  const money = (n, dec) => { if (!Number.isFinite(n)) return '-'; const d = dec ?? (Math.abs(n) >= 100 ? 0 : 2); return (n < 0 ? '-' : '') + CUR + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  const fx = (n, d = 1) => Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-';
+  const pct = (n, d = 1) => Number.isFinite(n) ? fx(n * 100, d) + '%' : '-';
+  let toastT;
+  const toast = (m) => { let t = $('.toast'); if (!t) { t = h('div', { class: 'toast', role: 'status' }); document.body.append(t); } t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); };
+  const copy = async (text, msg = 'Copied') => { try { await navigator.clipboard.writeText(text); } catch (e) { const t = h('textarea', { value: text }); document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); } toast(msg); };
+  const download = (name, text, mime = 'text/plain') => { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: mime })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  const csv = (rows) => rows.map((r) => r.map((c) => { c = String(c ?? ''); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(',')).join('\n');
+  const modal = (title, body, buttons = []) => {
+    const bg = h('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
+    const close = () => bg.remove();
+    const m = h('div', { class: 'modal' }, h('div', { class: 'row sp' }, h('h2', {}, title), h('button', { class: 'btn s', onclick: close, 'aria-label': 'Close' }, 'Close')), body, h('div', { class: 'row', style: 'margin-top:14px' }, buttons.map((b) => h('button', { class: 'btn ' + (b.p ? 'p' : ''), onclick: () => { b.fn && b.fn(); if (!b.keep) close(); } }, b.label))));
+    bg.addEventListener('click', (e) => { if (e.target === bg) close(); });
+    document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc_); } });
+    document.body.append(bg); return { close, el: m };
+  };
+  const confirmBox = (msg, fn) => modal('Please confirm', h('p', {}, msg), [{ label: 'Yes', p: true, fn }, { label: 'Cancel' }]);
+
+  /* ---- charts (inline SVG) ---- */
+  const svg = (w, hgt, inner) => `<svg class="ch" viewBox="0 0 ${w} ${hgt}" role="img" aria-label="chart" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+  const palette = ['#6d5efc', '#22d3ee', '#34d399', '#fbbf24', '#fb7185', '#a78bfa', '#f97316'];
+  const bars = (data, o = {}) => {
+    const w = 640, hgt = o.h || 220, pad = 30, max = Math.max(1e-9, ...data.map((d) => Math.abs(d.v))), n = data.length, bw = (w - pad * 2) / n;
+    const zero = o.neg ? hgt - pad - (hgt - pad * 2) / 2 : hgt - pad, scale = o.neg ? (hgt - pad * 2) / 2 / max : (hgt - pad * 2) / max;
+    let s = `<line class="g" x1="${pad}" x2="${w - pad}" y1="${zero}" y2="${zero}"/>`;
+    data.forEach((d, i) => { const bh = Math.abs(d.v) * scale, x = pad + i * bw + bw * .15, y = d.v >= 0 ? zero - bh : zero; s += `<rect x="${x}" y="${y}" width="${bw * .7}" height="${Math.max(1, bh)}" rx="4" fill="${d.c || (d.v < 0 ? '#fb7185' : palette[0])}"><title>${esc(d.l)}: ${d.t ?? d.v}</title></rect><text x="${x + bw * .35}" y="${hgt - 10}" text-anchor="middle">${esc(String(d.l).slice(0, 10))}</text>`; });
+    return svg(w, hgt, s);
+  };
+  const line = (series, o = {}) => {
+    const w = 640, hgt = o.h || 240, pad = 38, all = series.flatMap((s) => s.p), mx = Math.max(1e-9, ...all), mn = Math.min(0, ...all), n = Math.max(...series.map((s) => s.p.length));
+    const X = (i) => pad + (n <= 1 ? 0 : i * (w - pad * 2) / (n - 1)), Y = (v) => hgt - pad - ((v - mn) / (mx - mn || 1)) * (hgt - pad * 2);
+    let s = '';
+    for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4, y = Y(v); s += `<line class="g" x1="${pad}" x2="${w - pad}" y1="${y}" y2="${y}"/><text x="4" y="${y + 4}">${o.fmt ? o.fmt(v) : Math.round(v)}</text>`; }
+    if (mn < 0) s += `<line x1="${pad}" x2="${w - pad}" y1="${Y(0)}" y2="${Y(0)}" stroke="#fb7185" stroke-dasharray="4 4"/>`;
+    series.forEach((se, k) => { const c = se.c || palette[k % palette.length]; s += `<polyline fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" points="${se.p.map((v, i) => X(i) + ',' + Y(v)).join(' ')}"/>`; });
+    s += `<text x="${pad}" y="${hgt - 8}">${esc(o.x0 || '')}</text><text x="${w - pad}" y="${hgt - 8}" text-anchor="end">${esc(o.x1 || '')}</text>`;
+    return svg(w, hgt, s);
+  };
+  const radar = (axes, series, o = {}) => {
+    const w = 360, c = w / 2, R = c - 52, n = axes.length, ang = (i) => -Math.PI / 2 + i * 2 * Math.PI / n;
+    let s = '';
+    for (let ring = 1; ring <= 5; ring++) s += `<polygon fill="none" class="g" points="${axes.map((_, i) => (c + R * ring / 5 * Math.cos(ang(i))) + ',' + (c + R * ring / 5 * Math.sin(ang(i)))).join(' ')}"/>`;
+    axes.forEach((a, i) => { s += `<line class="g" x1="${c}" y1="${c}" x2="${c + R * Math.cos(ang(i))}" y2="${c + R * Math.sin(ang(i))}"/><text x="${c + (R + 24) * Math.cos(ang(i))}" y="${c + (R + 18) * Math.sin(ang(i)) + 4}" text-anchor="middle">${esc(a)}</text>`; });
+    series.forEach((se, k) => { const col = se.c || palette[k % palette.length]; s += `<polygon fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2" points="${se.v.map((v, i) => (c + R * clamp(v, 0, 5) / 5 * Math.cos(ang(i))) + ',' + (c + R * clamp(v, 0, 5) / 5 * Math.sin(ang(i)))).join(' ')}"><title>${esc(se.l || '')}</title></polygon>`; });
+    return svg(w, w, s);
+  };
+  const donut = (parts, o = {}) => {
+    const tot = parts.reduce((a, p) => a + Math.max(0, p.v), 0) || 1; let a0 = -Math.PI / 2, s = ''; const R = 80, r = 52, c = 110;
+    parts.forEach((p, i) => { const a1 = a0 + Math.max(0, p.v) / tot * Math.PI * 2 - 1e-4, big = a1 - a0 > Math.PI ? 1 : 0, col = p.c || palette[i % palette.length]; s += `<path fill="${col}" d="M${c + R * Math.cos(a0)} ${c + R * Math.sin(a0)} A${R} ${R} 0 ${big} 1 ${c + R * Math.cos(a1)} ${c + R * Math.sin(a1)} L${c + r * Math.cos(a1)} ${c + r * Math.sin(a1)} A${r} ${r} 0 ${big} 0 ${c + r * Math.cos(a0)} ${c + r * Math.sin(a0)}Z"><title>${esc(p.l)}</title></path>`; a0 = a1; });
+    s += `<text x="${c}" y="${c + 5}" text-anchor="middle" style="font-size:15px;font-weight:700;fill:var(--ink)">${esc(o.center || '')}</text>`;
+    return svg(220, 220, s);
+  };
+  const meter = (v, max = 100) => h('div', { class: 'bar' }, h('i', { style: `width:${clamp(v / max * 100, 0, 100)}%` }));
+
+  /* ---- form helpers ---- */
+  const field = (label, input, hint) => h('label', { class: 'f' }, h('span', {}, label), input, hint ? h('small', {}, hint) : null);
+  const numIn = (get, set, o = {}) => { const i = h('input', { type: 'number', step: o.step ?? 'any', min: o.min, max: o.max, inputmode: 'decimal', value: get() }); i.addEventListener('input', () => { set(num(i.value, 0)); o.on && o.on(); }); return i; };
+  const txtIn = (get, set, o = {}) => { const i = h('input', { type: 'text', value: get(), placeholder: o.ph || '' }); i.addEventListener('input', () => { set(i.value); o.on && o.on(); }); return i; };
+  const selIn = (opts, get, set, o = {}) => { const s = h('select', {}, opts.map((x) => { const [v, l] = Array.isArray(x) ? x : [x, x]; return h('option', { value: v, selected: String(v) === String(get()) }, l); })); s.addEventListener('change', () => { set(s.value); o.on && o.on(); }); return s; };
+  const rangeIn = (get, set, o = {}) => { const out = h('output', { style: 'font-weight:700;color:var(--ink)' }, get()); const i = h('input', { type: 'range', min: o.min ?? 0, max: o.max ?? 5, step: o.step ?? 1, value: get() }); i.addEventListener('input', () => { out.textContent = i.value; set(num(i.value)); o.on && o.on(); }); return h('div', { class: 'row', style: 'flex-wrap:nowrap' }, i, out); };
+  const pills = (opts, get, set, on) => { const box = h('div', { class: 'pill-row' }); const draw = () => { box.replaceChildren(...opts.map((o) => h('button', { class: 'pill', type: 'button', 'aria-pressed': String(get() === o), onclick: () => { set(o); draw(); on && on(); } }, o))); }; draw(); return box; };
+
+  /* ---- app shell ---- */
+  function app(def) {
+    const KEY = 'dsp_' + def.id;
+    let S; try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { S = null; }
+    S = Object.assign(def.init(), S || {});
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Storage full or blocked: export your data'); } };
+    const ctx = { S, save, $, $$, h, rerender: () => draw(), toast };
+    CUR = S.cur || '$';
+    const root = $('#app');
+    const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Sections' });
+    const main = h('main', { class: 'wrap' });
+    let active = (def.tabs[0] || {}).id, built = {};
+    const panes = {};
+    def.tabs.forEach((t) => { panes[t.id] = h('section', { class: 'pane', id: 'pane-' + t.id, role: 'tabpanel', hidden: true }); main.append(panes[t.id]); });
+    const show = (id) => { active = id; $$('.tab', tabs).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.id === id))); def.tabs.forEach((t) => { panes[t.id].hidden = t.id !== id; }); draw(); try { history.replaceState(null, '', '#' + id); } catch (e) {} };
+    const draw = () => { const t = def.tabs.find((x) => x.id === active); if (!t) return; const p = panes[active]; const y = scrollY; p.replaceChildren(); t.render(p, ctx); scrollTo(0, y); };
+    def.tabs.forEach((t) => tabs.append(h('button', { class: 'tab', role: 'tab', 'data-id': t.id, 'aria-selected': 'false', onclick: () => show(t.id) }, t.label)));
+    tabs.addEventListener('keydown', (e) => { const ids = def.tabs.map((t) => t.id), i = ids.indexOf(active); if (e.key === 'ArrowRight') { show(ids[(i + 1) % ids.length]); $(`.tab[data-id="${active}"]`, tabs).focus(); } if (e.key === 'ArrowLeft') { show(ids[(i + ids.length - 1) % ids.length]); $(`.tab[data-id="${active}"]`, tabs).focus(); } });
+    const curSel = selIn(['$', '€', '£', 'Rs', 'AED', 'C$', 'A$'], () => S.cur || '$', (v) => { S.cur = v; CUR = v; save(); draw(); });
+    const imp = h('input', { type: 'file', accept: '.json,application/json', hidden: true });
+    imp.addEventListener('change', () => { const f = imp.files[0]; if (!f) return; f.text().then((t) => { try { const o = JSON.parse(t); if (o.__app !== def.id) throw new Error('This file belongs to another product'); delete o.__app; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init(), o); save(); CUR = S.cur || '$'; draw(); toast('Imported'); } catch (e) { toast('Import failed: ' + e.message); } }); });
+    const top = h('header', { class: 'top' }, h('div', { class: 'wrap top-in' },
+      h('div', { class: 'brand' }, h('div', { class: 'mark' }, def.mark || def.name[0]), h('div', {}, h('b', {}, def.name), h('small', {}, def.tag))),
+      h('div', { class: 'tools noprint' }, h('div', { style: 'width:78px' }, curSel),
+        h('button', { class: 'btn s', onclick: () => download(def.id + '-data.json', JSON.stringify(Object.assign({ __app: def.id }, S), null, 1), 'application/json') }, 'Export'),
+        h('button', { class: 'btn s', onclick: () => imp.click() }, 'Import'), imp,
+        h('button', { class: 'btn s', onclick: () => { const r = document.documentElement; const n = r.dataset.theme === 'light' ? 'dark' : 'light'; r.dataset.theme = n; try { localStorage.setItem('dsp_theme', n); } catch (e) {} } }, 'Theme'),
+        def.sample ? h('button', { class: 'btn s', onclick: () => confirmBox('Load the SAMPLE data? This replaces what you have now.', () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init(), def.sample()); save(); draw(); toast('Sample data loaded'); }) }, 'Load sample') : null,
+        h('button', { class: 'btn s d', onclick: () => confirmBox('Erase all data of this tool from this browser?', () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init()); save(); draw(); toast('Cleared'); }) }, 'Reset'))),
+      h('div', { class: 'wrap' }, tabs));
+    root.replaceChildren(top, main, h('div', { class: 'wrap' }, h('p', { class: 'disc' }, def.disclaimer || 'Your data stays in this browser. Nothing is sent anywhere. Figures are estimates from the numbers you enter; they are not financial, legal or tax advice and no income is promised.')));
+    try { const th = localStorage.getItem('dsp_theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+    if (def.sample && def.autoSample !== false && !localStorage.getItem(KEY)) { Object.assign(S, def.sample()); S.__sample = true; save(); }
+    show((location.hash || '').slice(1) && def.tabs.some((t) => t.id === location.hash.slice(1)) ? location.hash.slice(1) : active);
+    return ctx;
+  }
+  return { $, $$, h, esc, uid, clamp, num, money, fx, pct, toast, copy, download, csv, modal, confirmBox, bars, line, radar, donut, meter, field, numIn, txtIn, selIn, rangeIn, pills, app, setCur: (c) => { CUR = c; }, palette };
+})();
+
+</script><script>
+/*META
+title=Winner Radar: AI-era product research workbench
+desc=Score, compare and validate dropshipping product ideas with a radar chart, red-flag detector and AI prompt generator. Offline, one file.
+accent=#6d5efc
+*/
+const { h, field, numIn, txtIn, rangeIn, selIn, money, fx, pct, radar, meter, copy, download, csv, modal, toast, clamp, uid, esc } = K;
+const AXES = [['wow', 'Wow factor', 'Would a stranger stop scrolling and say "what is that?"'], ['problem', 'Solves a problem', 'Clear pain it removes, in one sentence'], ['demand', 'Demand proof', '0 = only my opinion, 5 = trends + ads + searches I checked myself'], ['comp', 'Room to compete', '5 = few sellers or you have a clear angle, 0 = everyone sells it'], ['speed', 'Shipping speed', '5 = under 8 days with tracking, 0 = 3+ weeks'], ['repeat', 'Repeat / upsell', 'Refills, accessories, bundles, gifting'], ['risk', 'Safe to sell', '5 = low return, no claims, no brand/IP/regulation risk']];
+const CHECKS = [['trends', 'Checked demand trend myself (search trend, marketplace sales)'], ['adlib', 'Looked at competitor ads and how long they ran'], ['sample', 'Ordered a sample or watched an honest unboxing'], ['margin', 'Margin and break-even ROAS work with my numbers'], ['supplier', 'Supplier answered questions, gave tracking and lead time'], ['legal', 'No trademark, health or safety claim problems']];
+const FEE = { pct: 0.029, fixed: 0.3, platform: 0.0 };
+const calc = (p) => {
+  const fees = p.price * FEE.pct + FEE.fixed, contrib = p.price - p.cost - p.ship - fees, m = p.price ? contrib / p.price : 0;
+  const be = contrib > 0 ? p.price / contrib : Infinity; // break-even ROAS
+  const mScore = clamp((m - 0.15) / 0.35 * 5, 0, 5);
+  const w = { wow: 14, problem: 18, demand: 18, comp: 10, speed: 8, repeat: 6, risk: 8, margin: 18 };
+  const tot = Object.values(w).reduce((a, b) => a + b, 0);
+  const score = Math.round((Object.keys(w).filter((k) => k !== 'margin').reduce((a, k) => a + (p[k] || 0) / 5 * w[k], 0) + mScore / 5 * w.margin) / tot * 100);
+  const flags = [];
+  if (contrib <= 0) flags.push(['bad', 'Loses money on every sale before ads']);
+  else if (be > 3) flags.push(['bad', 'Break-even ROAS ' + fx(be, 2) + 'x is hard to hit with cold traffic']);
+  else if (be > 2.2) flags.push(['warn', 'Break-even ROAS ' + fx(be, 2) + 'x leaves little room']);
+  if (m < 0.3 && contrib > 0) flags.push(['warn', 'Margin under 30% (guideline, not a law)']);
+  if ((p.demand || 0) <= 1) flags.push(['bad', 'No demand proof yet: do the checks first']);
+  if ((p.risk || 0) <= 1) flags.push(['bad', 'High risk (returns, claims or IP)']);
+  if ((p.speed || 0) <= 1) flags.push(['warn', 'Slow shipping will hurt conversion and disputes']);
+  if ((p.comp || 0) <= 1) flags.push(['warn', 'Crowded: you need a sharp angle']);
+  const done = CHECKS.filter(([k]) => p.checks && p.checks[k]).length;
+  const verdict = flags.some((f) => f[0] === 'bad') ? ['bad', 'Fix red flags first'] : score >= 75 && done >= 5 ? ['ok', 'Test now'] : score >= 60 ? ['warn', 'Validate more'] : ['bad', 'Skip'];
+  return { fees, contrib, m, be, score, flags, done, verdict, maxCpa: Math.max(0, contrib) };
+};
+const blank = () => ({ id: uid(), name: 'New product', niche: '', price: 29.99, cost: 7, ship: 3, src: '', notes: '', wow: 3, problem: 3, demand: 2, comp: 3, speed: 3, repeat: 2, risk: 4, checks: {} });
+const SP = (n, ni, price, cost, ship, w, pr, d, c, s, r, k, ch) => ({ id: uid(), name: n + ' (SAMPLE)', niche: ni, price, cost, ship, src: 'sample', notes: 'Sample row. Replace with your own research.', wow: w, problem: pr, demand: d, comp: c, speed: s, repeat: r, risk: k, checks: ch });
+const prompts = (p) => {
+  const n = p.name.replace(' (SAMPLE)', ''), ni = p.niche || 'general shoppers';
+  return [
+    ['Audience map', `Act as a customer researcher. For the product "${n}" aimed at ${ni}, list 5 distinct buyer groups. For each: who they are, the moment they need it, what they search, what they fear. Mark anything you are not sure about as GUESS.`],
+    ['Pain and words', `Give me 12 phrases real customers might use when complaining about the problem "${n}" solves. Keep them short and plain. Then group them into 3 themes.`],
+    ['Angle finder', `Suggest 10 different marketing angles for "${n}" (pain, outcome, curiosity, comparison, gift, routine, status, fear of missing out, social proof to collect later, objection-handling). One line each, no claims I cannot prove.`],
+    ['Objection killer', `List the 8 most likely reasons someone would not buy "${n}" at ${money(p.price)}. For each, give an honest answer I can put on the product page and one proof I can collect (photo, test, guarantee).`],
+    ['Competitor gap', `I will paste 5 competitor product pages for "${n}". Compare them in a table: promise, price, proof, shipping time, return policy. Then say what nobody is doing. If I have not pasted anything yet, ask me for it instead of guessing.`],
+    ['Demand check plan', `Give me a 30-minute checklist to verify demand for "${n}" without paid tools: what to search, which marketplaces to look at, which ad libraries to open, which numbers to write down. Remind me to verify with my own eyes, because you can be out of date.`],
+    ['Supplier questions', `Write 10 questions to ask a supplier of "${n}" about quality, lead time, packaging, tracking, returns and stock. Add the red-flag answers to watch for.`],
+    ['Honest claims', `List claims that would be unsafe or illegal to make for "${n}" (health, safety, guarantees, "as seen on", brand names). Suggest safe alternatives.`],
+    ['Bundle ideas', `Suggest 5 bundles or accessories that raise order value for "${n}" without hurting margin. Show the logic for each.`],
+    ['Product page outline', `Outline a product page for "${n}": headline options, 5 benefit bullets, how-it-works steps, FAQ (8), shipping and returns wording. Use plain English. Do not invent reviews or numbers.`],
+    ['Test plan', `Plan a 7-day ad test for "${n}" with a break-even CPA of ${money(Math.max(0, calc(p).contrib))}: how many creatives, what to change between them, budget per ad, when to stop. Keep it simple.`],
+    ['Risk review', `Play devil's advocate. Give the 8 ways "${n}" could fail as a business (quality, returns, shipping, saturation, claims, seasonality, margin, supplier). Rate each by likelihood and say how to check it cheaply.`],
+  ];
+};
+K.app({
+  id: 'winner-radar', name: 'Winner Radar', tag: 'Research, score and validate product ideas', mark: 'W',
+  init: () => ({ cur: '$', products: [], sel: null, cmp: [] }),
+  sample: () => ({ products: [
+    SP('Foldable pet travel bottle', 'dog owners who travel', 24.9, 4.8, 3.2, 4, 4, 4, 2, 3, 3, 4, { trends: true, adlib: true, sample: false, margin: true }),
+    SP('Magnetic cable organiser', 'desk setups', 14.9, 1.6, 1.8, 2, 3, 3, 2, 4, 3, 5, { trends: true, margin: true }),
+    SP('Posture reminder clip', 'office workers', 29.9, 5.9, 3.0, 4, 4, 3, 3, 3, 2, 3, { trends: true, adlib: true, sample: true, margin: true, supplier: true }),
+    SP('Rechargeable lint remover', 'pet and laundry', 19.9, 3.9, 2.6, 3, 4, 4, 1, 4, 2, 4, { trends: true, adlib: true }),
+    SP('Collapsible silicone lunch box', 'commuters', 22.9, 4.2, 3.4, 3, 3, 3, 3, 3, 3, 4, { trends: true, margin: true, supplier: true }),
+    SP('LED sunrise alarm lamp', 'bad sleepers', 49.9, 17.5, 5.5, 5, 5, 4, 3, 2, 3, 3, { trends: true, adlib: true, sample: true, margin: true, supplier: true, legal: true }),
+  ] }),
+  tabs: [
+    { id: 'cand', label: 'Candidates', render(el, c) {
+      const S = c.S; el.append(h('h2', {}, 'Candidates'), h('p', { class: 'sub' }, 'Add every idea here. Each gets a Radar Score out of 100 from your 7 ratings and real unit economics.'));
+      el.append(h('div', { class: 'row noprint', style: 'margin-bottom:12px' }, h('button', { class: 'btn p', onclick: () => { const p = blank(); S.products.push(p); S.sel = p.id; c.save(); c.rerender(); } }, '+ Add product'), h('button', { class: 'btn', onclick: () => download('winner-radar.csv', csv([['name', 'niche', 'price', 'cost', 'ship', 'score', 'verdict', 'break-even ROAS'], ...S.products.map((p) => { const k = calc(p); return [p.name, p.niche, p.price, p.cost, p.ship, k.score, k.verdict[1], Number.isFinite(k.be) ? k.be.toFixed(2) : 'n/a']; })]), 'text/csv') }, 'Export CSV'), h('span', { class: 'chip' }, S.products.length + ' products')));
+      if (!S.products.length) { el.append(h('div', { class: 'card empty' }, 'No products yet. Press "+ Add product" or "Load sample" at the top.')); return; }
+      const rows = [...S.products].sort((a, b) => calc(b).score - calc(a).score);
+      const tb = h('tbody');
+      rows.forEach((p) => { const k = calc(p); tb.append(h('tr', {}, h('td', {}, h('b', {}, p.name), h('div', { class: 'sub', style: 'margin:0;font-size:12px' }, p.niche)), h('td', {}, h('div', { style: 'min-width:90px' }, h('b', {}, k.score), meter(k.score))), h('td', {}, money(p.price)), h('td', {}, money(k.contrib)), h('td', {}, Number.isFinite(k.be) ? fx(k.be, 2) + 'x' : 'n/a'), h('td', {}, h('span', { class: 'chip ' + k.verdict[0] }, k.verdict[1])), h('td', {}, h('button', { class: 'btn s', onclick: () => { S.sel = p.id; c.save(); document.querySelector('.tab[data-id=radar]').click(); } }, 'Open'), ' ', h('button', { class: 'btn s d', onclick: () => K.confirmBox('Delete "' + p.name + '"?', () => { S.products = S.products.filter((x) => x.id !== p.id); c.save(); c.rerender(); }) }, 'x')))); });
+      el.append(h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Product', 'Radar score', 'Price', 'Profit before ads', 'Break-even ROAS', 'Verdict', ''].map((t) => h('th', {}, t)))), tb)));
+      el.append(h('p', { class: 'note', style: 'margin-top:12px' }, 'Break-even ROAS = price divided by profit before ads (after product, shipping and a 2.9% + 0.30 payment fee estimate). Verdict rules: red flags first; then 75+ with 5 of 6 checks = Test now; 60-74 = Validate more.'));
+    } },
+    { id: 'radar', label: 'Radar', render(el, c) {
+      const S = c.S; if (!S.products.length) { el.append(h('div', { class: 'card empty' }, 'Add a product first.')); return; }
+      const p = S.products.find((x) => x.id === S.sel) || S.products[0]; S.sel = p.id; const k = calc(p);
+      const pick = selIn(S.products.map((x) => [x.id, x.name]), () => p.id, (v) => { S.sel = v; c.save(); c.rerender(); });
+      el.append(h('div', { class: 'row sp' }, h('h2', {}, 'Radar'), h('div', { style: 'min-width:240px' }, pick)));
+      const ed = h('div', { class: 'card' }, h('h3', {}, 'Numbers'), h('div', { class: 'grid g2' },
+        field('Name', txtIn(() => p.name, (v) => { p.name = v; c.save(); })), field('Audience / niche', txtIn(() => p.niche, (v) => { p.niche = v; c.save(); })),
+        field('Selling price', numIn(() => p.price, (v) => { p.price = v; c.save(); }, { step: 0.5, on: () => redraw() })), field('Product cost', numIn(() => p.cost, (v) => { p.cost = v; c.save(); }, { step: 0.1, on: () => redraw() })),
+        field('Shipping cost to customer', numIn(() => p.ship, (v) => { p.ship = v; c.save(); }, { step: 0.1, on: () => redraw() })), field('Where from (link or note)', txtIn(() => p.src, (v) => { p.src = v; c.save(); }))));
+      const sc = h('div', { class: 'card' }, h('h3', {}, 'Rate honestly (0-5)'), h('div', { class: 'grid' }, AXES.map(([key, lab, hint]) => field(lab, rangeIn(() => p[key] || 0, (v) => { p[key] = v; c.save(); }, { on: () => redraw() }), hint))));
+      const out = h('div'); const redraw = () => { const kk = calc(p); out.replaceChildren(
+        h('div', { class: 'grid g2' }, h('div', { class: 'card hi', style: 'display:grid;place-items:center' }, h('div', { html: radar(AXES.map((a) => a[1].split(' ')[0]), [{ v: AXES.map((a) => p[a[0]] || 0), l: p.name }]) }), h('div', { class: 'stat ' + kk.verdict[0], style: 'width:100%;text-align:center' }, h('small', {}, 'Radar Score'), h('b', {}, kk.score + ' / 100'), h('span', { class: 'chip ' + kk.verdict[0] }, kk.verdict[1]))),
+          h('div', { class: 'grid' }, h('div', { class: 'grid g2' }, h('div', { class: 'stat' }, h('small', {}, 'Profit before ads'), h('b', {}, money(kk.contrib))), h('div', { class: 'stat' }, h('small', {}, 'Margin'), h('b', {}, pct(kk.m, 0))), h('div', { class: 'stat' }, h('small', {}, 'Break-even ROAS'), h('b', {}, Number.isFinite(kk.be) ? fx(kk.be, 2) + 'x' : 'n/a')), h('div', { class: 'stat' }, h('small', {}, 'Max CPA (break-even)'), h('b', {}, money(kk.maxCpa)))), h('div', { class: 'card' }, h('h3', {}, 'Red flags and warnings'), kk.flags.length ? h('div', { class: 'grid' }, kk.flags.map((f) => h('div', {}, h('span', { class: 'chip ' + f[0] }, f[0] === 'bad' ? 'RED' : 'WATCH'), ' ' + f[1]))) : h('p', { class: 'sub' }, 'No automatic flags. That is not proof it will sell: finish the Validate checks.')))));
+      }; redraw(); el.append(h('div', { class: 'grid g2' }, h('div', { class: 'grid' }, ed, sc), out));
+    } },
+    { id: 'compare', label: 'Compare', render(el, c) {
+      const S = c.S; el.append(h('h2', {}, 'Compare side by side'), h('p', { class: 'sub' }, 'Tick up to 4 products to overlay their radars.'));
+      if (S.products.length < 2) { el.append(h('div', { class: 'card empty' }, 'Add at least 2 products.')); return; }
+      const box = h('div', { class: 'pill-row', style: 'margin-bottom:12px' }, S.products.map((p) => h('button', { class: 'pill', 'aria-pressed': String(S.cmp.includes(p.id)), onclick: () => { S.cmp = S.cmp.includes(p.id) ? S.cmp.filter((x) => x !== p.id) : [...S.cmp, p.id].slice(-4); c.save(); c.rerender(); } }, p.name)));
+      el.append(box); const sel = S.products.filter((p) => S.cmp.includes(p.id)); if (sel.length < 2) { el.append(h('div', { class: 'card empty' }, 'Pick 2 to 4 products above.')); return; }
+      el.append(h('div', { class: 'grid g2' }, h('div', { class: 'card', html: radar(AXES.map((a) => a[1].split(' ')[0]), sel.map((p) => ({ v: AXES.map((a) => p[a[0]] || 0), l: p.name }))) + '<div class="pill-row">' + sel.map((p, i) => `<span class="chip" style="border-color:${K.palette[i]}">${esc(p.name)}</span>`).join('') + '</div>' }), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, ''), sel.map((p) => h('th', {}, p.name)))), h('tbody', {}, [['Radar score', (p) => calc(p).score], ['Price', (p) => money(p.price)], ['Profit before ads', (p) => money(calc(p).contrib)], ['Break-even ROAS', (p) => Number.isFinite(calc(p).be) ? fx(calc(p).be, 2) + 'x' : 'n/a'], ['Checks done', (p) => calc(p).done + ' / 6'], ['Verdict', (p) => calc(p).verdict[1]]].map(([l, f]) => h('tr', {}, h('td', {}, h('b', {}, l)), sel.map((p) => h('td', {}, String(f(p)))))))))));
+    } },
+    { id: 'validate', label: 'Validate', render(el, c) {
+      const S = c.S; el.append(h('h2', {}, 'Validate before spending'), h('p', { class: 'sub' }, 'Tick what you have really done. A product should not get ad budget until most boxes are ticked.'));
+      if (!S.products.length) { el.append(h('div', { class: 'card empty' }, 'Add a product first.')); return; }
+      el.append(h('div', { class: 'grid gA' }, S.products.map((p) => { const k = calc(p); return h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('b', {}, p.name), h('span', { class: 'chip ' + k.verdict[0] }, k.done + '/6')), meter(k.done, 6), h('div', { class: 'grid', style: 'margin-top:10px' }, CHECKS.map(([key, lab]) => h('label', { class: 'row', style: 'flex-wrap:nowrap;align-items:flex-start;gap:8px' }, h('input', { type: 'checkbox', checked: !!(p.checks || {})[key], onchange: (e) => { p.checks = p.checks || {}; p.checks[key] = e.target.checked; c.save(); c.rerender(); } }), h('span', { style: 'font-size:13.5px' }, lab))))); })));
+    } },
+    { id: 'prompts', label: 'AI prompts', render(el, c) {
+      const S = c.S; el.append(h('h2', {}, 'AI prompt generator'), h('p', { class: 'sub' }, 'Twelve ready-to-paste prompts for any AI chat tool, filled with your product. AI can be out of date or wrong: use it to widen your thinking, then verify with your own eyes.'));
+      if (!S.products.length) { el.append(h('div', { class: 'card empty' }, 'Add a product first.')); return; }
+      const p = S.products.find((x) => x.id === S.sel) || S.products[0];
+      el.append(h('div', { style: 'max-width:340px;margin-bottom:12px' }, selIn(S.products.map((x) => [x.id, x.name]), () => p.id, (v) => { S.sel = v; c.save(); c.rerender(); })));
+      const list = prompts(p); el.append(h('div', { class: 'row noprint', style: 'margin-bottom:10px' }, h('button', { class: 'btn p', onclick: () => copy(list.map(([t, x]) => '### ' + t + '\n' + x).join('\n\n'), 'All 12 prompts copied') }, 'Copy all 12'), h('button', { class: 'btn', onclick: () => download('prompts-' + p.name.replace(/\W+/g, '-').toLowerCase() + '.txt', list.map(([t, x]) => '### ' + t + '\n' + x).join('\n\n')) }, 'Download .txt')));
+      el.append(h('div', { class: 'grid g2' }, list.map(([t, x]) => h('div', { class: 'card' }, h('div', { class: 'row sp' }, h('h3', {}, t), h('button', { class: 'btn s', onclick: () => copy(x) }, 'Copy')), h('div', { class: 'out' }, x)))));
+    } },
+    { id: 'short', label: 'Shortlist', render(el, c) {
+      const S = c.S; el.append(h('h2', {}, 'Shortlist'), h('p', { class: 'sub' }, 'Your top products, ranked. Print this page or save it as PDF from your browser.'));
+      const top = [...S.products].map((p) => ({ p, k: calc(p) })).sort((a, b) => b.k.score - a.k.score).slice(0, 5);
+      if (!top.length) { el.append(h('div', { class: 'card empty' }, 'Nothing to rank yet.')); return; }
+      el.append(h('div', { class: 'grid' }, top.map(({ p, k }, i) => h('div', { class: 'card ' + (i === 0 ? 'hi' : '') }, h('div', { class: 'row sp' }, h('h3', {}, '#' + (i + 1) + ' ' + p.name), h('span', { class: 'chip ' + k.verdict[0] }, k.verdict[1] + ' - ' + k.score)), h('p', { class: 'sub', style: 'margin:0' }, `${money(p.price)} price, ${money(k.contrib)} profit before ads, break-even ROAS ${Number.isFinite(k.be) ? fx(k.be, 2) + 'x' : 'n/a'}, ${k.done}/6 checks.`), k.flags.length ? h('p', { style: 'font-size:13px;margin-top:6px' }, 'Watch: ' + k.flags.map((f) => f[1]).join('; ')) : null))));
+      el.append(h('button', { class: 'btn p noprint', style: 'margin-top:14px', onclick: () => print() }, 'Print / save as PDF'));
+    } },
+  ],
+});
+
+</script></body></html>
