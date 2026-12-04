@@ -1,0 +1,352 @@
+[
+ {
+  "id": "d20261205-A01",
+  "niche": "course creators",
+  "type": "single-file-html-app-or-builder",
+  "name": "PlatformMath: Course Platform Fee and Break-Even Compare",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Compares course platforms on the creator's own expected sales: monthly plan fee, transaction fee percent, payment processing, annual billing and tier jumps, and shows the sales level where each plan wins, with every fee editable and flagged 'verify on the official page'.",
+  "persona": "Solo course creator or coach choosing or leaving a platform.",
+  "pain_points": [
+   "Fees and plans changed in 2026 and sources conflict",
+   "Transaction fee vs higher tier crossover unclear",
+   "Payment processing forgotten"
+  ],
+  "pitch_points": [
+   "Real cost at your sales",
+   "Crossover between plans",
+   "Printable decision sheet"
+  ],
+  "spec": "Single-file HTML (localStorage). Platform table (up to 8 rows, editable): name, plan name, monthly fee (monthly billing), monthly fee (annual billing), transaction fee %, payment processing % + fixed, limits note, notes. Presets shown as labelled EXAMPLES from C2 (Teachable Starter 7.5%/ $39 or $29 annual; Podia Mover 5%; Thinkific and Kajabi 0% with own payments), all editable, 'verify current price'. Inputs: expected monthly sales revenue (and number of sales/average price for fixed fee), months, billing choice. Calc per plan: platform cost = fee + txn% x revenue + processing% x revenue + fixed x orders; net revenue; effective fee percent; crossover revenue between any two plans = (feeA - feeB)/(txnB - txnA) (when slopes differ); best plan per revenue band table (0-5k, 5-10k...). Scenario slider for revenue; annual cost over 12 months. Tests: Starter 39 + 7.5% vs Pro 119 + 0% crossover = 80/0.075 = 1,066.67; effective fee percents; multi-plan best-in-band. Phone-width check. Evidence C2.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-A02",
+  "niche": "course creators",
+  "type": "excel-google-sheets-template",
+  "name": "Course Launch Math Sheet: List, Conversion, Ads, Refunds and Profit",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Launch planner where the creator types their own list size and conversion guesses, ad spend, price, refund rate and platform fees and sees sales, revenue, profit and the break-even conversion, with best/likely/worst scenarios, without any invented benchmarks.",
+  "persona": "Creator planning a course or cohort launch.",
+  "pain_points": [
+   "Launch costs not netted against revenue",
+   "Refunds and fees surprise at the end",
+   "No break-even conversion number"
+  ],
+  "pitch_points": [
+   "Profit before launching",
+   "Three scenarios side by side",
+   "Break-even conversion rate"
+  ],
+  "spec": "Sheets: Inputs (course price, payment plan option: instalments count and instalment price, email list size, expected open/click/landing conversion funnel as user-entered percentages, ad spend, cost per click or per lead optional, affiliate commission %, platform fee %, payment processing % + fixed, refund rate %, refund window days, tools/design/other costs, live call/support hours x hourly value), Scenarios (worst/likely/best columns with different funnel percentages), Calc (leads, buyers, gross revenue, refunds, fees, affiliates, ad spend, net profit, profit per buyer, break-even buyers = fixed costs/(net per buyer), break-even conversion = break-even buyers/leads, payment-plan cash timing by month), Instructions. Defaults are blank or illustrative and labelled ILLUSTRATIVE; no industry conversion numbers asserted. Verify recalc, zero errors, 3 expected-value checks (price 300, 100 buyers, 8% refunds, fee 5% etc.). Evidence C2 context.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261205-A03",
+  "niche": "course creators",
+  "type": "single-file-html-app-or-builder",
+  "name": "DropOff Radar: Student Progress and Re-engagement Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Imports a progress export (student, lessons completed, last active date) and shows completion percent, who has gone quiet, the lesson or week where most students stall and ready-to-send nudge messages by stage, with cohort and self-paced modes.",
+  "persona": "Course creator or cohort coach with 20-500 students.",
+  "pain_points": [
+   "Students vanish after early lessons",
+   "Drop-off weeks unknown",
+   "Nudges sent ad hoc"
+  ],
+  "pitch_points": [
+   "Quiet-student list",
+   "Stall point chart-free table",
+   "Nudge scripts by stage"
+  ],
+  "spec": "Single-file HTML. CSV import (columns: student name/email, lesson/module id or order, completed (Y/N) or completion date, last active; flexible column mapping UI) or manual entry; course structure editor (modules, lessons count). Calcs: completion % per student = completed/total; days inactive = today - last active; stall list = inactive > N days (user-set, default blank until chosen) and completion < 100%; drop-off table: number of students who stopped at each lesson (last completed lesson), highlighted maximum; cohort mode: weekly schedule vs progress (behind schedule flag); nudge templates by stage (day 3 no start, stalled mid-course, near finish, finished) with copy buttons. Optional 1-2 question 'why did you stop' survey link placeholder text (from ASEE advice: pair data with a survey; C4). No external completion benchmarks asserted. Export stalled list CSV. Tests: 10-student fixture -> expected completion %, stall list, drop-off table. Phone-width check. Evidence C1, C4.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-A04",
+  "niche": "course creators",
+  "type": "excel-google-sheets-template",
+  "name": "Cohort Run Sheet: Schedule, Assignments, Attendance and Completion",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "One workbook per cohort that lays out weeks, live sessions, assignments and reminders, tracks each student's attendance and submissions and shows completion and who is behind, so a cohort course runs from a single sheet.",
+  "persona": "Coach or creator running paid cohorts of 10-60 students.",
+  "pain_points": [
+   "Live sessions and deadlines scattered",
+   "Attendance and submissions tracked by memory",
+   "Completion unknown until the end"
+  ],
+  "pitch_points": [
+   "Cohort at a glance",
+   "Behind-schedule list",
+   "Reminder dates automatic"
+  ],
+  "spec": "Sheets: Setup (cohort name, start date, weeks, session weekday/time, timezone note, completion rule: percent of assignments and sessions, user-set), Schedule (week, theme, live session date via start + 7*(week-1), assignment due date, reminder dates = due - 3/-1 via editable offsets), Students (name, email, payment status, notes), Attendance (matrix students x sessions with P/A/E), Submissions (matrix students x assignments with date or blank), Progress (per student attendance %, submissions %, overall completion %, status: on track/behind/at risk by editable thresholds; completion count and rate), Dashboard (cohort completion %, sessions attendance trend by week, behind list via helper rank columns), Instructions. 20 sample students labelled SAMPLE. Compatible with Excel and Google Sheets (no dynamic arrays). Verify recalc and expected values. Evidence C1 (cohort vs self-paced figures vendor-sourced; not used as targets).",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-A05",
+  "niche": "course creators",
+  "type": "n8n-workflows",
+  "name": "Quiet Student Nudge Flow",
+  "price_usd": 39,
+  "price_pkr": 10920,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "n8n workflow that reads a student progress Sheet daily and drafts re-engagement emails to students who have been inactive for the number of days you set, with different messages for not-started, stalled and nearly-finished students and a log to avoid repeats.",
+  "persona": "Course creator who exports progress from their platform.",
+  "pain_points": [
+   "Manual follow-up never happens",
+   "Same message to everyone",
+   "No record of who was nudged"
+  ],
+  "pitch_points": [
+   "Automatic nudge drafts",
+   "Stage-based messages",
+   "Repeat protection"
+  ],
+  "spec": "tools/n8n workflow JSON validated with sim.js. Schedule daily -> Google Sheets read (Students: name, email, lessons completed, total lessons, last active date, status, last nudged date, nudge count) -> Code node computes days inactive and stage (not started if 0 lessons; stalled if inactive >= N; nearly finished if >= 80% complete and inactive; thresholds as variables) -> IF cooldown (days since last nudge >= M) -> Gmail drafts (not auto-send) with templates per stage -> update Students (last nudged, count) -> digest email of drafts count. Credentials placeholders. Tests (sim.js): sample students produce expected stages, cooldown and counts. README: simulator only, not run on live Gmail/Sheets; messaging consent rules vary. Evidence C4 (progress reminders and re-engagement prompts suggested in a university poster).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261205-A06",
+  "niche": "community managers",
+  "type": "single-file-html-app-or-builder",
+  "name": "MemberMath: Paid Community Churn, Lifetime Value and Break-Even",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Calculator for paid-community owners that turns monthly joins, churn and price into lifetime value, expected members after 12 months, revenue retained by better onboarding and break-even members, plus a cohort table for the 'cancels after 1-3 payments' problem using the owner's own numbers.",
+  "persona": "Owner or manager of a paid membership community.",
+  "pain_points": [
+   "Churn benchmarks conflict between monthly and annual",
+   "Early cancellations hidden in average churn",
+   "Unclear value of improving retention"
+  ],
+  "pitch_points": [
+   "Your own churn math",
+   "12-month projection",
+   "What +1 point of retention is worth"
+  ],
+  "spec": "Single-file HTML. Inputs: price per month (and annual price option), new members per month, current members, monthly churn % (or enter cancels and start members to compute), early-cancel profile (percent cancelling after payment 1, 2, 3 - user entered), platform/payment fees %, fixed monthly costs (platform, tools, manager time cost). Calc: LTV = ARPU x (1 - fee)/churn; expected lifetime months = 1/churn; 12-month projection table (members, MRR, costs, profit) iterating m_{t+1}=m_t*(1-churn)+joins; cohort survival table by month for a cohort of 100 joins using churn (and early-cancel profile if given); break-even members = fixed costs/(ARPU x (1-fee)); retention uplift: delta in MRR after 12 months for churn -1/-2 points; references box: 'Kourses monthly ranges 3-9% by model; Memberful annual ~6.7% (not comparable)' as unverified context. Tests: price 49, churn 5% -> lifetime 20 months, LTV 49*0.95/0.05=930.9 with 5% fees; projection first 3 months hand-checked. Phone-width check. Evidence M3.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-A07",
+  "niche": "community managers",
+  "type": "single-file-html-app-or-builder",
+  "name": "First30: New Member Onboarding Journey and Stall Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Defines the community's first-30-days journey (welcome, profile, first post, first reply, event, intro call), tracks each new member's step completion and flags who has stalled at which step, with message templates for every step.",
+  "persona": "Community manager of a paid or brand community with 20-100 joins a month.",
+  "pain_points": [
+   "New members join and never post",
+   "No view of onboarding progress",
+   "Welcome messages are ad hoc"
+  ],
+  "pitch_points": [
+   "See who is stuck",
+   "Step conversion table",
+   "Templates per step"
+  ],
+  "spec": "Single-file HTML. Journey editor (steps with day target, e.g. day 0 welcome DM, day 1 profile complete, day 3 first post/reply, day 7 attend event, day 14 introduction, day 30 check-in; all editable). Members list (name, join date, plan, source, notes) with checkbox/date per step. Calcs: step completion %, median days-to-complete (simple), stalled = current day beyond target without completion; funnel table (joined -> each step) for chosen join-month cohort; early-cancel flag input (cancelled date) to compare onboarding completion vs cancel (own data only). Message templates per step (copy). CSV import/export (join list), localStorage. Tests: 12-member fixture -> funnel counts and stalled lists. Phone-width check. Evidence M4 (Circle onboarding recommendation), M3.",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261205-A08",
+  "niche": "community managers",
+  "type": "single-file-html-app-or-builder",
+  "name": "CommunityValue: Monthly Value Report Builder for Leadership",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Builds a one-page monthly or quarterly community value report from the manager's own numbers (members, active members, retained revenue or deflected support, events, member stories, costs) with an auto-written summary, trend arrows versus last period and an ROI line, for the executive buy-in conversation.",
+  "persona": "Community manager who must justify budget.",
+  "pain_points": [
+   "Value accountability gap with executives",
+   "Numbers scattered across tools",
+   "Reports take hours to write"
+  ],
+  "pitch_points": [
+   "One-page report in minutes",
+   "Trend vs last period",
+   "ROI line with working shown"
+  ],
+  "spec": "Single-file HTML. Period entry form: members (start/end), new joins, cancels, active members (definition text field), posts, replies, events and attendance, median first response time, support tickets deflected (count x user cost per ticket), retained or influenced revenue (user-entered with method note), costs (platform, tools, time cost, events), 3 member stories (text), 3 goals with status. Calc: active %, net member growth, churn %, deflection value, ROI = (value - cost)/cost with value lines listed (each optional so unsupported numbers are not forced), trend vs previous saved period with arrow, auto-summary sentences from data (template-based, deterministic), print layout A4 (header, KPIs, trends, stories, asks). Previous periods in localStorage, JSON export. Tests: 2 periods fixture -> trends and ROI; missing-value handling. Phone-width + print check. Evidence M2 (value accountability gap, ROI confidence).",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-A09",
+  "niche": "community managers",
+  "type": "excel-google-sheets-template",
+  "name": "Moderation Log and Escalation Sheet",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Incident log for community moderators with rule triggered, action taken, member history, repeat-offender count, time spent and escalation notes, plus a monthly summary of the rules most often hit and moderation hours, to keep decisions consistent and visible.",
+  "persona": "Community manager or moderator team of 1-5.",
+  "pain_points": [
+   "Inconsistent decisions between moderators",
+   "Repeat offenders not tracked",
+   "Moderation workload invisible"
+  ],
+  "pitch_points": [
+   "Consistent decisions",
+   "Repeat-offender flag",
+   "Hours spent per month"
+  ],
+  "spec": "Sheets: Rules (rule id, text, default action ladder: note/warn/mute/remove user-defined), Incidents (date, member handle, rule id, platform/channel, link or screenshot ref, action, moderator, minutes spent, escalated Y/N, outcome notes), Members (handle, incident count via COUNTIF, last incident, status flag at thresholds editable), Summary (incidents per month, top rules via helper rank, minutes per moderator, escalation rate, repeat offenders list), Instructions. Data validation lists. 25 sample incidents labelled SAMPLE. Verify recalc and expected values. Evidence M2 (burnout and workload visibility; vendor figures not used as targets).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261205-A10",
+  "niche": "community managers",
+  "type": "excel-google-sheets-template",
+  "name": "Community Health Scorecard (Weekly Engagement Sheet)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Weekly sheet of the community's own health numbers (active members percent, posts per active member, median reply time, new-member 7-day activation, event attendance, churn) with weights you set into a single trend score and traffic-light flags against your own targets.",
+  "persona": "Community manager reporting weekly.",
+  "pain_points": [
+   "Metrics scattered, no single health view",
+   "ROI confidence is low without trend",
+   "Targets not agreed"
+  ],
+  "pitch_points": [
+   "One score trend",
+   "Own targets",
+   "Weekly in 10 minutes"
+  ],
+  "spec": "Sheets: Targets (metric, direction better up/down, green/amber thresholds user-set), Weekly (week start, members, active members, posts, replies, median reply time hours, new members, new members active within 7 days, event attendees, cancels), Calc (active %, posts per active, activation %, churn %, per-metric score 0-100 by target ranges, weighted total with weights user-set default equal), Dashboard (latest week flags, 12-week trend table using INDEX, best/worst metrics), Instructions. 12 weeks sample labelled SAMPLE. Verify recalc and expected values. Evidence M2.",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-A11",
+  "niche": "social media managers",
+  "type": "single-file-html-app-or-builder",
+  "name": "ApprovalBoard: Client Content Approval and Deadline Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Board where every post for every client has a status (drafting, sent for approval, changes requested, approved, scheduled) and a due date, showing which clients are blocking the calendar and for how long, with chase-message templates.",
+  "persona": "Freelance social media manager with 3-10 clients.",
+  "pain_points": [
+   "Approvals are a bottleneck",
+   "Calendar slips because clients reply late",
+   "No view across clients"
+  ],
+  "pitch_points": [
+   "See who is blocking",
+   "Overdue approvals list",
+   "Chase messages ready"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV import/export). Clients (name, contact, approval SLA hours/days user-set, platform list), posts (client, planned publish date, platform, topic/caption, asset link, status, date sent for approval, date approved, change round count). Views: kanban by status across clients; waiting-on-client list with days waiting vs SLA; publish-risk list = posts with publish date within N days not approved; per-client metrics: average days to approve, average change rounds (own data). Templates: send for approval, reminder 1/2, final reminder 'will publish as drafted' (editable; no claims). Tests: fixture of 20 posts -> overdue list, averages. Phone-width check. Evidence S2 (approvals 22% bottleneck, marketer poll).",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-A12",
+  "niche": "social media managers",
+  "type": "single-file-html-app-or-builder",
+  "name": "MonthEnd Report Builder for Social Clients",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Enter or paste each platform's key numbers for this and last month and get a clean client report: comparisons, plain-language summary, top posts with notes and next-month plan, ready to print or save as PDF, using the client's own prior numbers instead of vendor benchmarks.",
+  "persona": "Freelance social media manager who builds reports by hand.",
+  "pain_points": [
+   "Reports eat evenings",
+   "Different formats for each client",
+   "Benchmarks from vendors disagree"
+  ],
+  "pitch_points": [
+   "Report in 10 minutes",
+   "Consistent layout",
+   "Client logo and branding"
+  ],
+  "spec": "Single-file HTML. Client profile (name, logo data URL, brand colour, platforms). Monthly entry per platform (followers start/end, reach/impressions, engagement count, posts published, link clicks, website/booking conversions if available, top 3 posts: link/caption, metric, note). Calcs: change vs previous month (absolute and percent), engagement rate = engagement/reach or per follower (user chooses formula, shown on report), best day/format notes (manual). Auto-summary: template sentences ('Reach rose 12% to 8,400; best post was ...'), flags declines. Sections: highlights, numbers table, top posts, what we learned (text), next month plan (text), appendix definitions. Print layout A4 and save as PDF via browser print. Data in localStorage with JSON export. External benchmarks NOT used (S4: vendors disagree). Tests: percent change calcs, divide by zero, summary text for rise/fall. Phone-width + print check. Evidence S2, S4 (Low).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261205-A13",
+  "niche": "social media managers",
+  "type": "excel-google-sheets-template",
+  "name": "Account Load Planner: Hours per Client and Capacity Ceiling",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Planner that converts each client's deliverables (posts, stories, short videos, community replies, reporting, calls) into weekly hours using the manager's own time-per-task numbers, shows total load against a weekly hour limit and the effective hourly rate per client.",
+  "persona": "Freelance manager or small agency adding clients.",
+  "pain_points": [
+   "Client count grows past workable load",
+   "Hours per deliverable not measured",
+   "Some retainers underpay the real hours"
+  ],
+  "pitch_points": [
+   "See capacity before saying yes",
+   "Effective rate per client",
+   "Burnout early warning"
+  ],
+  "spec": "Sheets: Task times (task, minutes each: user-set; defaults blank/illustrative), Clients (client, monthly retainer, deliverables per month by task, calls per month), Load (weekly hours per client = sum(deliverables x minutes)/60/4.33 + admin hours per client; total hours vs weekly limit input; utilisation %; effective hourly rate = retainer/(hours per month); flag below target rate or total over limit), What-if (add a client: retainer and deliverables -> new load and rate), Instructions. 5 sample clients labelled SAMPLE. Verify recalc and expected values. Differs from d20261130-06 Retainer Hours Tracker (usage per month vs included hours): this is forward capacity planning from deliverables. Evidence S2 (SocialPilot 5-8 accounts is a vendor estimate, only noted).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261205-A14",
+  "niche": "social media managers",
+  "type": "single-file-html-app-or-builder",
+  "name": "RetainerBuilder: Deliverable-Based Social Media Retainer Pricer",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Builds a retainer quote from the deliverables a client wants (posts per week, stories, reels, community management minutes per day, reporting, strategy call) using time-per-task numbers, target hourly rate and tool costs, with good/better/best packages and a printable proposal summary.",
+  "persona": "Freelance social media manager quoting new clients.",
+  "pain_points": [
+   "Retainers priced by feel",
+   "Scope not tied to price",
+   "Market rates vary widely"
+  ],
+  "pitch_points": [
+   "Price from hours",
+   "Three package tiers",
+   "Printable proposal page"
+  ],
+  "spec": "Single-file HTML. Settings: target hourly rate, task minutes (post, story, reel, carousel, reply handling per day, reporting, strategy call), tool costs per client per month, admin overhead percent, tax/fee reserve % optional. Package builder: quantities per deliverable for tiers A/B/C -> hours, price = (hours x rate + tools) x (1 + overhead) rounded to nearest 10 (round rule editable); effective rate display; add-ons price list; reference box: market ranges from S1 ('retainers $500-5,000+; survey: most $1,000-2,499; Upwork $14-35/hour') labelled editable context, never applied automatically. Proposal view: deliverables per tier, what's not included, term notes (editable text), print layout. Presets in localStorage, JSON export. Tests: 24 posts at 45 min + 8 reels at 90 + reporting 120 -> hours; price rounding; rate recompute. Phone-width + print check. Differs from d20261130-04 Project Price Builder (fixed project fee from task hours): recurring deliverable retainer with tiers. Evidence S1, S3.",
+  "score_40": 25,
+  "confidence": "medium"
+ }
+]

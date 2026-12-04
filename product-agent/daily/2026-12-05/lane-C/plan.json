@@ -1,0 +1,317 @@
+[
+ {
+  "id": "d20261205-C01",
+  "niche": "no-code builders",
+  "type": "single-file-html-app-or-builder",
+  "name": "ScopeSheet: No-Code Project Scoping and Quote Builder",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Turns a feature checklist into hours, price, paid discovery fee and a maintenance line so freelancers quote consistently.",
+  "persona": "Freelance or small-agency Bubble/Webflow/Airtable/Zapier builder.",
+  "pain_points": [
+   "Scoping takes too long and frustrates both sides (Bubble forum)",
+   "Poor scoping causes rebuilds"
+  ],
+  "pitch_points": [
+   "Quote in minutes",
+   "Discovery fee and maintenance included",
+   "Printable quote"
+  ],
+  "spec": "Single HTML file, vanilla JS, localStorage plus JSON export. Feature library (editable name, hours low/high, complexity multiplier). Settings: hourly rate, contingency %, discovery fee, annual maintenance % (default 15%, note sources say 10-20% rule of thumb), platform. Output: hours range, price range, payment milestones, print-ready quote page with assumptions and exclusions. Tests: calc cases, print layout.",
+  "score_40": 31,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C02",
+  "niche": "no-code builders",
+  "type": "docx-pdf-doc-template",
+  "name": "HandoffKit: Client Handoff, Warranty and Retainer Pack",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Templates for the end of a no-code build: handoff doc, warranty window, retainer tiers and a bug-vs-feature rule. Templates only, not legal advice.",
+  "persona": "No-code freelancers who get unpaid support after launch.",
+  "pain_points": [
+   "Ambiguous post-handoff terms lead to unpaid support (source)",
+   "Handoff docs written for technical readers"
+  ],
+  "pitch_points": [
+   "Clear support boundary",
+   "Retainer tier table",
+   "Plain-language handoff doc"
+  ],
+  "spec": "python-docx: handoff document (access list, data model summary, automations list, how-to), warranty clause template (30-day example in brackets), retainer tier sheet (hours, response, price blanks), bug vs feature classification checklist, renewal calendar table. 'Template, not legal advice' note.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C03",
+  "niche": "no-code builders",
+  "type": "excel-google-sheets-template",
+  "name": "BuildLog: No-Code Project Profit and Scope-Creep Tracker",
+  "price_usd": 22,
+  "price_pkr": 6160,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Quoted vs actual hours per project with effective hourly rate and scope-creep flags.",
+  "persona": "No-code freelancers pricing by project.",
+  "pain_points": [
+   "Fixed-price projects hide real hourly rate"
+  ],
+  "pitch_points": [
+   "See effective hourly rate",
+   "Flags overruns"
+  ],
+  "spec": "Sheets: Projects (client, platform, quote, deposit, status), TimeLog (date, project, hours, category: build/change/meeting), Dashboard (actual hours, effective rate, overrun %, change-request hours, flag > threshold editable). 15 sample rows.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C04",
+  "niche": "no-code builders",
+  "type": "n8n-workflows",
+  "name": "Change Request Triage: Bug vs Feature n8n Flow",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Client requests land in a sheet or webhook; keyword rules label bug or feature, add an hours estimate lookup and reply with next steps.",
+  "persona": "Freelancers on retainers.",
+  "pain_points": [
+   "Need to separate bug fixes from feature requests"
+  ],
+  "pitch_points": [
+   "Consistent replies",
+   "Editable rules"
+  ],
+  "spec": "n8n JSON: Webhook or Sheet trigger -> Function classify (editable keyword lists, default feature) -> estimate lookup table -> IF bug within warranty window -> reply email A else quote email B -> append row to log. Sample requests, README. Simulator test only (tools/n8n/sim.js).",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C05",
+  "niche": "no-code builders",
+  "type": "single-file-html-app-or-builder",
+  "name": "StackCost: Client Monthly Tool Cost Estimator",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Estimates a client's monthly stack cost across seat-based and operation-based tools with an editable price table.",
+  "persona": "No-code builders proposing a stack.",
+  "pain_points": [
+   "Pricing changes often and varies per seat vs editors only (sources)",
+   "Clients surprised by running costs"
+  ],
+  "pitch_points": [
+   "Show running costs upfront",
+   "Printable comparison"
+  ],
+  "spec": "Single HTML file. Editable price table (Airtable, Notion, Zapier, Make seeded with source figures marked 'verify on vendor page'), inputs: editors, members, operations per month. Output: monthly cost per tool and total, annual, comparison scenarios, print. localStorage. Tests: seat vs editor logic.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261205-C06",
+  "niche": "indie game developers",
+  "type": "single-file-html-app-or-builder",
+  "name": "WishlistMath: Steam Wishlist to Net Revenue Calculator",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Scenario calculator from wishlists to first-week and first-month sales, then to net revenue after platform cut, refunds and taxes the dev enters.",
+  "persona": "Solo and small indie dev planning a Steam launch.",
+  "pain_points": [
+   "Wishlists do not reliably predict sales; benchmarks conflict (sources)"
+  ],
+  "pitch_points": [
+   "Low/median/high scenarios",
+   "Net income after cuts"
+  ],
+  "spec": "Single HTML file. Inputs: wishlists, price, regional discount %, platform share % (editable, default blank hint to verify), refund %, tax %, conversion low/median/high presets (0.06/0.22/0.27-style presets from GameDiscoverCo as editable defaults labelled illustrative). Output: units, gross, net, per scenario table and bar chart (canvas). Tests.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C07",
+  "niche": "indie game developers",
+  "type": "excel-google-sheets-template",
+  "name": "Launch Runway Planner: 12-Week Pre-Launch Schedule",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Enter launch date; get dated tasks for Steam page, press kit, demo, Next Fest, outreach and launch week.",
+  "persona": "Indie devs unsure when to do what.",
+  "pain_points": [
+   "Timing matters more than spend (Unity source)",
+   "Steam page and press kit needed about 12 weeks out (presskit.gg)"
+  ],
+  "pitch_points": [
+   "Dates auto-fill",
+   "Checklist with owners and status"
+  ],
+  "spec": "Sheets: Settings (launch date), Tasks (task, offset weeks, owner, due date formula, status, notes), Timeline view, Press list tracker (contact, outlet, sent, replied). 40+ tasks.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C08",
+  "niche": "indie game developers",
+  "type": "single-file-html-app-or-builder",
+  "name": "PlaytestLog: Feedback Logger and Theme Counter",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Quickly log playtest comments with tags and severity and see counts per theme and per build.",
+  "persona": "Devs running small playtests.",
+  "pain_points": [
+   "Feedback scattered across chats"
+  ],
+  "pitch_points": [
+   "One list",
+   "Counts by theme",
+   "Export CSV"
+  ],
+  "spec": "Single HTML file. Entry form (tester, build, area tag, severity, comment, quote), tag manager, filters, summary counts and top themes bar chart, CSV/JSON export, localStorage. Tests.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C09",
+  "niche": "indie game developers",
+  "type": "single-file-html-app-or-builder",
+  "name": "PressKit Builder: Game Fact Sheet and One-Page Press Kit Generator",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Fill in a form and get a copyable fact sheet plus a downloadable one-page HTML press kit with placeholders for trailer and screenshots.",
+  "persona": "Indie devs preparing outreach.",
+  "pain_points": [
+   "Press kits missing key info or out of date (Impress source)"
+  ],
+  "pitch_points": [
+   "Standard sections",
+   "Download and host anywhere"
+  ],
+  "spec": "Single HTML file. Form: title, tagline, release date, platforms, price, description, features, team, links, contact. Image fields use URLs. Output: preview, 'Copy fact sheet', 'Download press-kit.html'. Checklist panel of contents from sources. Tests: output includes all fields, HTML escapes input.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C10",
+  "niche": "indie game developers",
+  "type": "excel-google-sheets-template",
+  "name": "Game Dev Runway and Budget Planner",
+  "price_usd": 22,
+  "price_pkr": 6160,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Months of runway with savings, contractor costs, tool subscriptions and projected net launch income.",
+  "persona": "Solo devs working without a publisher.",
+  "pain_points": [
+   "Revenue after launch is uncertain and median low (source)"
+  ],
+  "pitch_points": [
+   "Runway in months",
+   "Scenario columns"
+  ],
+  "spec": "Sheets: Inputs, Monthly burn (rows editable), Income scenarios (links to units x price x net %), Runway chart. Sample data.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C11",
+  "niche": "dentists (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Recall Tracker: Recall Due, Lapsed and Reactivation Lists (Admin Only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Front-desk tracker of recall due dates, scheduled vs lapsed, recall-to-chair rate and reactivation call list. Admin only: no clinical content.",
+  "persona": "Small dental practice front desk or practice manager.",
+  "pain_points": [
+   "Recall rates 60-70% average claimed; pre-booked recalls fail less (source)"
+  ],
+  "pitch_points": [
+   "See what is lapsed",
+   "Weekly recall-to-chair metric"
+  ],
+  "spec": "Sheets: Patients (placeholder IDs, last visit, recall interval months), Recall (due date formula, status, contacted, scheduled), Dashboard (due this month, lapsed >60 days, recall-to-chair %, reactivation list). Privacy note: use patient ID not names or consult counsel on privacy rules. Sample fake data.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C12",
+  "niche": "dentists (admin only)",
+  "type": "single-file-html-app-or-builder",
+  "name": "NoShow Cost: Open Chair Cost and Deposit Scenario Calculator",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Computes cost of no-shows from rate, chair hourly value and recovered slots; compares deposit and confirmation scenarios.",
+  "persona": "Practice managers.",
+  "pain_points": [
+   "No-show averages 4%, new patients 12% (vendor sources)"
+  ],
+  "pitch_points": [
+   "Annual cost of no-shows",
+   "Scenario compare"
+  ],
+  "spec": "Single HTML file. Inputs: appointments per week, no-show %, new patient share and rate, chair value per hour, avg appt hours, fill rate. Output: weekly/annual lost, scenarios with reduced rates. localStorage, print. Tests.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C13",
+  "niche": "dentists (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Practice Overhead Dashboard vs Target Ranges",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Enter monthly expenses; see each category as % of collections against editable target ranges.",
+  "persona": "Owners reviewing finances.",
+  "pain_points": [
+   "Benchmarks conflict across sources (55-65% to 60-75%)"
+  ],
+  "pitch_points": [
+   "Editable ranges",
+   "Month trend"
+  ],
+  "spec": "Sheets: Inputs (monthly categories), Targets (low/high editable, seeded from sources with notes), Dashboard flags, 12-month trend. Not financial advice note.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261205-C14",
+  "niche": "dentists (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Office Supply Par and Reorder Sheet (Non-Clinical)",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Par levels, on-hand, reorder quantity and expiry tracking for office and general supplies.",
+  "persona": "Practice managers.",
+  "pain_points": [
+   "Supplies ordered ad hoc"
+  ],
+  "pitch_points": [
+   "Reorder list from par",
+   "Expiry flags"
+  ],
+  "spec": "Sheets: Items (par, on hand, unit cost, supplier, lead time, expiry), Reorder (qty = max(0, par-on hand)), Spend summary. Sample data. States it is not an infection-control or compliance record.",
+  "score_40": 24,
+  "confidence": "low"
+ }
+]
