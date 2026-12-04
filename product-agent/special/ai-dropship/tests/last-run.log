@@ -10,3 +10,12 @@ PASS p05-storeaudit desktop 6 tabs
 PASS p05-storeaudit phone 6 tabs
 PASS p06-launch-command desktop 7 tabs
 PASS p06-launch-command phone 7 tabs
+PASS p07-support-vault desktop 6 tabs
+PASS p07-support-vault phone 6 tabs
+PASS p08-niche-spinner desktop 5 tabs
+PASS p08-niche-spinner phone 5 tabs
+PASS p09-bundle-lab desktop 7 tabs
+PASS p09-bundle-lab phone 7 tabs
+PASS p10-tycoon desktop 4 tabs
+PASS p10-tycoon phone 4 tabs
+ALLDONE fail=0
