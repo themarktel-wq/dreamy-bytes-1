@@ -1,0 +1,283 @@
+[
+ {
+  "file": "01-order-to-supplier.json",
+  "title": "Order to supplier: log, brief the supplier, confirm to the customer",
+  "sample": {
+   "id": 1001,
+   "name": "#1001",
+   "email": "sam@example.com",
+   "total_price": "44.80",
+   "currency": "USD",
+   "created_at": "2026-12-01T10:00:00Z",
+   "customer": {
+    "first_name": "Sam"
+   },
+   "shipping_address": {
+    "name": "Sam Rivera",
+    "address1": "12 Oak Road",
+    "city": "Austin",
+    "zip": "73301",
+    "country": "United States",
+    "phone": "+15125550100"
+   },
+   "line_items": [
+    {
+     "title": "Foldable Travel Water Bottle",
+     "quantity": 2,
+     "sku": "PET-001",
+     "price": "22.40"
+    }
+   ]
+  },
+  "mocks": {},
+  "expect": [
+   "Log order",
+   "Brief supplier",
+   "Confirm to customer"
+  ],
+  "notexpect": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "02-tracking-updater.json",
+  "title": "Tracking updater: email customers when you add a tracking number",
+  "sample": {},
+  "mocks": {
+   "Read orders": [
+    {
+     "order": "#1001",
+     "email": "sam@example.com",
+     "first": "Sam",
+     "status": "NEW",
+     "tracking": "LX123456789CN"
+    },
+    {
+     "order": "#1002",
+     "email": "b@example.com",
+     "first": "Bo",
+     "status": "NEW",
+     "tracking": ""
+    },
+    {
+     "order": "#1003",
+     "email": "c@example.com",
+     "first": "Cy",
+     "status": "SHIPPED",
+     "tracking": "ZZ1"
+    }
+   ]
+  },
+  "expect": [
+   "Find new tracking",
+   "Email tracking",
+   "Mark shipped"
+  ],
+  "notexpect": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "03-abandoned-cart-ai.json",
+  "title": "Abandoned cart: AI writes a short friendly reminder",
+  "sample": {
+   "email": "sam@example.com",
+   "customer": {
+    "first_name": "Sam"
+   },
+   "line_items": [
+    {
+     "title": "Foldable Travel Water Bottle",
+     "quantity": 1
+    }
+   ],
+   "currency": "USD",
+   "total_price": "24.90",
+   "abandoned_checkout_url": "https://yourstore.com/checkouts/abc"
+  },
+  "mocks": {
+   "AI: Write reminder": {
+    "subject": "Still thinking about your water bottle?",
+    "body": "Hi Sam, you left a Foldable Travel Water Bottle in your cart. It is still there if you would like it. If you have any question about it, just reply to this email."
+   }
+  },
+  "expect": [
+   "Build email",
+   "Send reminder",
+   "Log reminder"
+  ],
+  "notexpect": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "04-ai-product-description.json",
+  "title": "AI product description writer: title, benefits, SEO and honest claims",
+  "sample": {
+   "title": "Foldable Travel Water Bottle",
+   "facts": "500 ml, flip-out bowl, lock cap, food-grade plastic, folds flat",
+   "audience": "dog owners",
+   "price": "24.90"
+  },
+  "mocks": {
+   "AI: Write listing": {
+    "description": "A foldable bottle with a built-in bowl for walks and trips.\n\nIt holds about 500 ml and folds flat when empty.",
+    "bullets": [
+     "Built-in flip-out bowl",
+     "Lock cap helps stop drips",
+     "Food-grade plastic",
+     "Folds flat",
+     "Easy to rinse"
+    ],
+    "seoTitle": "Foldable Travel Water Bottle for Dogs",
+    "metaDescription": "A 500 ml foldable bottle with a flip-out bowl for walks and trips.",
+    "faq": [
+     {
+      "q": "Is it dishwasher safe?",
+      "a": "Check the care note on the product page."
+     }
+    ]
+   }
+  },
+  "expect": [
+   "Format listing",
+   "Save description",
+   "Email me the copy"
+  ],
+  "notexpect": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "05-review-request.json",
+  "title": "Review request: ask after delivery, once",
+  "sample": {},
+  "mocks": {
+   "Read orders": [
+    {
+     "order": "#1001",
+     "email": "sam@example.com",
+     "first": "Sam",
+     "status": "SHIPPED",
+     "ship_date": "2026-11-20",
+     "review_asked": ""
+    },
+    {
+     "order": "#1002",
+     "email": "b@example.com",
+     "first": "Bo",
+     "status": "SHIPPED",
+     "ship_date": "2026-12-01",
+     "review_asked": ""
+    },
+    {
+     "order": "#1003",
+     "email": "c@example.com",
+     "first": "Cy",
+     "status": "SHIPPED",
+     "ship_date": "2026-11-20",
+     "review_asked": "2026-11-20"
+    }
+   ]
+  },
+  "expect": [
+   "Find orders to ask",
+   "Send review request",
+   "Mark asked"
+  ],
+  "notexpect": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "06-late-delivery-watch.json",
+  "title": "Late delivery watch: warn the customer before they ask",
+  "sample": {},
+  "mocks": {
+   "Read orders": [
+    {
+     "order": "#1001",
+     "email": "sam@example.com",
+     "first": "Sam",
+     "status": "SHIPPED",
+     "ship_date": "2026-08-26",
+     "tracking": "LX1",
+     "delay_noticed": ""
+    },
+    {
+     "order": "#1002",
+     "email": "b@example.com",
+     "first": "Bo",
+     "status": "SHIPPED",
+     "ship_date": "2026-12-01",
+     "tracking": "LX2",
+     "delay_noticed": ""
+    }
+   ]
+  },
+  "expect": [
+   "Find late orders",
+   "Email customer",
+   "Mark noticed",
+   "Email me the list"
+  ],
+  "notexpect": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "07-daily-sales-digest.json",
+  "title": "Daily sales digest: yesterday at a glance",
+  "sample": {},
+  "mocks": {
+   "Read orders": [
+    {
+     "order": "#1",
+     "date": "__AGO1__",
+     "total": "USD 44.80",
+     "status": "NEW"
+    },
+    {
+     "order": "#2",
+     "date": "__AGO1__",
+     "total": "USD 20.00",
+     "status": "SHIPPED",
+     "ship_date": "2026-12-01"
+    },
+    {
+     "order": "#3",
+     "date": "2026-08-26",
+     "total": "USD 10.00",
+     "status": "SHIPPED",
+     "ship_date": "2026-08-26"
+    }
+   ]
+  },
+  "expect": [
+   "Build digest",
+   "Send digest"
+  ],
+  "notexpect": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "08-cod-confirmation.json",
+  "title": "COD order confirmation: text the buyer before you ship",
+  "sample": {
+   "name": "#2001",
+   "currency": "PKR",
+   "total_price": "4500",
+   "customer": {
+    "first_name": "Ali"
+   },
+   "shipping_address": {
+    "name": "Ali Khan",
+    "address1": "House 5, Street 3",
+    "city": "Lahore",
+    "zip": "54000",
+    "phone": "+923001234567"
+   }
+  },
+  "mocks": {},
+  "expect": [
+   "Send SMS (Twilio)",
+   "Alert me"
+  ],
+  "notexpect": [],
+  "trigger": "webhook"
+ }
+]

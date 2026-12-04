@@ -1,0 +1,358 @@
+{
+ "name": "04 AI product description writer: title, benefits, SEO and honest claims",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "product-description",
+    "options": {}
+   },
+   "id": "b44d9ae5-d9a8-5240-b28a-47a6299089f8",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "webhookId": "396d140d-6114-56bd-b566-e759cdcad6db"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Store",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "236ec01d-32b4-5a0e-b41b-807e257c2558",
+       "name": "supplierEmail",
+       "value": "orders@your-supplier.com",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "f04dc5cf-7778-5d44-9642-9a8cdf645048",
+       "name": "deliveryDays",
+       "value": "7-15",
+       "type": "string"
+      },
+      {
+       "id": "5d46558b-b344-509f-ac1b-9dc79ba95a36",
+       "name": "trackingUrl",
+       "value": "https://t.17track.net/en#nums=",
+       "type": "string"
+      },
+      {
+       "id": "60493463-eebc-5c42-affa-f74073fe12da",
+       "name": "reviewLink",
+       "value": "https://yourstore.com/review",
+       "type": "string"
+      },
+      {
+       "id": "459eeb6b-e4ea-57cd-a17c-91f287c724ba",
+       "name": "reviewAfterDays",
+       "value": "10",
+       "type": "string"
+      },
+      {
+       "id": "a8517c5b-446c-5b72-b8c6-c056f9869158",
+       "name": "promisedDays",
+       "value": "15",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "8a0e8cd4-3745-5113-95f1-fa400d817808",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nif (!b.title || !b.facts) throw new Error('Send title and facts');\nreturn [{ json: { title: String(b.title), facts: String(b.facts), audience: String(b.audience || 'general shoppers'), price: String(b.price || '') } }];"
+   },
+   "id": "e3212b51-2539-5dd3-823a-ccc85ca4b10d",
+   "name": "Normalize",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    680,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.aiBaseUrl }}",
+    "options": {},
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({model: $('Config').first().json.aiModel, temperature: 0.2, messages:[{role:'system',content:\"You write honest ecommerce product copy. Use only the facts given. Never claim health, safety, certification or performance results that are not in the facts. Never invent reviews, numbers or brand names. Reply as JSON: {\\\"description\\\":\\\"2 short paragraphs\\\",\\\"bullets\\\":[\\\"5 benefit bullets\\\"],\\\"seoTitle\\\":\\\"max 60 chars\\\",\\\"metaDescription\\\":\\\"max 155 chars\\\",\\\"faq\\\":[{\\\"q\\\":\\\"\\\",\\\"a\\\":\\\"\\\"}]}\"},{role:'user',content:JSON.stringify({title: $json.title, facts: $json.facts, audience: $json.audience, price: $json.price})}], response_format:{type:'json_object'}}) }}"
+   },
+   "id": "0930bc84-db4c-5462-b224-7160746c96a9",
+   "name": "AI: Write listing",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "AI API key (Header Auth: Authorization = Bearer sk-...)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const t = $input.first().json.choices[0].message.content;\nlet o; try { o = JSON.parse(String(t).replace(/^```json\\s*|```$/g, '')); } catch (e) { o = { text: String(t) }; }\nreturn [{ json: { ...$('Normalize').first().json, ai: o } }];"
+   },
+   "id": "f5d508ba-e9b8-5a30-988d-3565b172ff63",
+   "name": "Parse: Write listing",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const j = $input.first().json; const a = j.ai || {}; if (!a.description || !Array.isArray(a.bullets)) throw new Error('AI did not return a description and bullets'); const bullets = a.bullets.map(x => '- ' + x).join('\\n'); const faq = (a.faq || []).map(f => 'Q: ' + f.q + '\\nA: ' + f.a).join('\\n\\n'); return [{ json: { title: j.title, description: a.description, bullets: a.bullets.join(' | '), seoTitle: a.seoTitle || '', metaDescription: a.metaDescription || '', text: j.title + '\\n\\n' + a.description + '\\n\\n' + bullets + '\\n\\nSEO title: ' + (a.seoTitle || '') + '\\nMeta: ' + (a.metaDescription || '') + '\\n\\n' + faq } }];"
+   },
+   "id": "f0924e38-35b0-5128-bf85-662032372510",
+   "name": "Format listing",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1340,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Descriptions",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "7f9a30f4-250b-56b5-ae6f-fe05e215ae07",
+   "name": "Save description",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ 'Product copy: ' + $json.title }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "22128d75-fe00-5b94-ac3e-1926120c03f7",
+   "name": "Email me the copy",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## AI product description writer: title, benefits, SEO and honest claims\nSend a product name and a few facts. An AI model writes a clean description, 5 benefit bullets, an SEO title and meta description, and a short FAQ, with a rule against medical, safety and made-up claims. The result is emailed to you and saved to a Descriptions tab.\n\n**Setup**\n1. POST JSON {title, facts, audience, price} to the Production URL (a simple form, Zapier-style tool, or curl).\n2. Add the AI credential (see workflow 03) and a Descriptions tab in the sheet.\n3. Always read AI copy before publishing. It can be wrong. Add real facts: it can only use what you give it.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "3c7c4e41-6a24-5538-aa98-04d926694753",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Normalize",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalize": {
+   "main": [
+    [
+     {
+      "node": "AI: Write listing",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI: Write listing": {
+   "main": [
+    [
+     {
+      "node": "Parse: Write listing",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse: Write listing": {
+   "main": [
+    [
+     {
+      "node": "Format listing",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Format listing": {
+   "main": [
+    [
+     {
+      "node": "Save description",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save description": {
+   "main": [
+    [
+     {
+      "node": "Email me the copy",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}
