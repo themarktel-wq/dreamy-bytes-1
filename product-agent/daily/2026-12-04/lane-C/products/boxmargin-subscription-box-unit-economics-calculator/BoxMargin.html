@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoxMargin: Subscription Box Unit Economics and Payback Calculator</title>
+<style>
+:root{--ink:#241f33;--mut:#625b78;--bg:#f4f2fa;--card:#fff;--line:#d9d4ea;--acc:#5b3fb5;--a:#5b3fb5;--b:#e07b00;--ok:#2f7d32;--bad:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}header h1{font-size:20px;margin:0;flex:1 1 auto}
+button,input{font:inherit}button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}button:hover{background:#f5f2fd}
+header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.45)}
+main{padding:14px 16px 40px;max-width:1200px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;min-width:0}
+.card h2{margin:0 0 8px;font-size:17px}.card.A{border-top:5px solid var(--a)}.card.B{border-top:5px solid var(--b)}
+label{display:block;margin:8px 0 3px;font-weight:600;font-size:13px}
+input[type=text],input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}input.bad{border-color:var(--bad);background:#fff3f2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.items .it{display:grid;grid-template-columns:1fr 90px 34px;gap:6px;margin-bottom:5px}
+.res{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.res .r{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.res .r b{font-variant-numeric:tabular-nums}
+.flag{color:var(--bad);font-weight:700}.good{color:var(--ok);font-weight:700}.dim{color:var(--mut);font-size:12px}.err{color:var(--bad);font-size:13px;min-height:18px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:5px 8px;font-size:13px;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#efeafb}
+canvas{width:100%;height:320px;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}
+</style>
+</head>
+<body>
+<header><h1>BoxMargin</h1><button id="btn-copy">Copy A to B</button><button id="btn-csv">Export CSV</button><button id="btn-reset">Reset</button></header>
+<main>
+<div class="card"><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"><div><label for="g-guide">Shipping guide (% of revenue)</label><input type="number" id="g-guide" min="0" max="100" step="0.1"></div><div><label for="g-target">Target margin (%)</label><input type="number" id="g-target" min="0" max="95" step="0.1"></div><div><label for="g-hor">Chart months</label><input type="number" id="g-hor" min="3" max="60" step="1"></div></div>
+<p class="dim">Two scenarios, A and B, side by side: for example your current box and a price or shipping change. All money is per subscriber per month in your own currency. Numbers shown at first are made-up examples. Changes save in this browser as you type.</p><div class="err" id="gerr"></div></div>
+<div class="grid" id="scen"></div>
+<div class="card"><h2>Compare</h2><div class="wrap"><table id="cmp"><thead><tr><th>Metric</th><th>A</th><th>B</th><th>B minus A</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card"><h2>Cumulative profit per acquired subscriber</h2><p class="dim">Starts at minus your CAC, then adds expected contribution each month after churn. Where a line crosses zero is the payback month.</p><canvas id="chart" width="1000" height="320" aria-label="Cumulative profit chart"></canvas><div class="dim" id="legend"></div></div>
+<div class="card dim">How it is calculated: revenue = price + shipping charged to the customer. Payment fee = revenue x % + fixed fee. Cost per box = items + packaging + labor + shipping cost + payment fee + other. Contribution = revenue - cost. LTV = contribution / monthly churn. Payback ignoring churn = CAC / contribution (rounded up). Payback with churn is the first month where the expected cumulative contribution, contribution x (1 - (1 - churn)^n) / churn, reaches CAC. This is a planning tool: results are only as good as your inputs, and it does not include taxes, returns, free boxes or fixed overhead.</div>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='boxmargin_v1';function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function sc(){return {price:34.99,shipCharged:0,items:[{name:'Item 1: candle',cost:4.2},{name:'Item 2: tea',cost:3.1},{name:'Item 3: snack',cost:2.6},{name:'Item 4: card and sticker',cost:0.8}],pack:1.9,labor:1.5,ship:7.2,payPct:2.9,payFixed:0.3,other:0.35,cac:28,churn:9}}
+function defaults(){var b=sc();b.price=39.99;return {v:1,A:sc(),B:b,guide:15,target:40,hor:24}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function vsc(s){return s&&typeof s==='object'&&Array.isArray(s.items)&&['price','shipCharged','pack','labor','ship','payPct','payFixed','other','cac','churn'].every(function(k){return typeof s[k]==='number'})&&s.items.every(function(i){return i&&typeof i.name==='string'&&typeof i.cost==='number'})}
+function valid(o){return o&&vsc(o.A)&&vsc(o.B)&&typeof o.guide==='number'&&typeof o.target==='number'&&typeof o.hor==='number'}
+var FIELDS=[['price','Price per box','n'],['shipCharged','Shipping charged to customer','n'],['pack','Packaging per box','n'],['labor','Fulfillment labor per box','n'],['ship','Shipping cost per box','n'],['payPct','Payment fee %','n'],['payFixed','Payment fixed fee per charge','n'],['other','Other per box (inserts, cards)','n'],['cac','CAC (cost to acquire a subscriber)','n'],['churn','Monthly churn %','n']];
+function ok(v){return typeof v==='number'&&isFinite(v)&&v>=0}
+function check(s){var bad=[];FIELDS.forEach(function(f){var v=s[f[0]];if(!ok(v)||((f[0]==='payPct'||f[0]==='churn')&&v>100))bad.push(f[0])});s.items.forEach(function(i,k){if(!ok(i.cost))bad.push('item'+k)});return bad}
+function calc(s){var bad=check(s);if(bad.length)return {bad:bad};
+  var items=s.items.reduce(function(t,i){return t+i.cost},0),rev=s.price+s.shipCharged,fee=rev*s.payPct/100+s.payFixed;
+  var cost=items+s.pack+s.labor+s.ship+fee+s.other,con=rev-cost,c=s.churn/100,r={bad:[],items:items,revenue:rev,fee:fee,cost:cost,contribution:con,margin:rev>0?con/rev*100:0,shipPct:rev>0?s.ship/rev*100:0};
+  r.ltv=c>0?con/c:null;r.life=c>0?1/c:null;r.ltvCac=(r.ltv!==null&&s.cac>0)?r.ltv/s.cac:null;
+  r.paybackSimple=s.cac===0?0:(con>0?Math.ceil(s.cac/con-1e-9):null);
+  r.paybackChurn=null;if(s.cac===0)r.paybackChurn=0;else if(con>0){for(var n=1;n<=600;n++){var cum=c>0?con*(1-Math.pow(1-c,n))/c:con*n;if(cum>=s.cac-1e-9){r.paybackChurn=n;break}}}
+  var d=1-s.payPct/100-S.target/100;r.minPrice=d>0?((s.payFixed+items+s.pack+s.labor+s.ship+s.other)/d-s.shipCharged):null;
+  return r}
+function series(s,r,N){var out=[],c=s.churn/100;for(var n=0;n<=N;n++){out.push(n===0?-s.cac:-s.cac+(c>0?r.contribution*(1-Math.pow(1-c,n))/c:r.contribution*n))}return out}
+var M=function(x){return x===null||x===undefined||!isFinite(x)?'n/a':(x<0?'-':'')+Math.abs(x).toFixed(2)}
+var P=function(x){return x===null||!isFinite(x)?'n/a':x.toFixed(1)+'%'}
+function buildForm(){var h='';['A','B'].forEach(function(k){h+='<div class="card '+k+'" data-s="'+k+'"><h2>Scenario '+k+'</h2><div class="two">'+FIELDS.slice(0,2).map(function(f){return fld(k,f)}).join('')+'</div><label>Items in the box (cost each)</label><div class="items" data-items="'+k+'"></div><button data-add="'+k+'">+ Add item</button><div class="two">'+FIELDS.slice(2,8).map(function(f){return fld(k,f)}).join('')+'</div><div class="two">'+FIELDS.slice(8).map(function(f){return fld(k,f)}).join('')+'</div><div class="err" data-err="'+k+'"></div><div class="res" data-res="'+k+'"></div></div>'});$('scen').innerHTML=h}
+function fld(k,f){return '<div><label for="'+k+'-'+f[0]+'">'+f[1]+'</label><input type="number" id="'+k+'-'+f[0]+'" data-s="'+k+'" data-f="'+f[0]+'" step="0.01" min="0"></div>'}
+function fill(){['A','B'].forEach(function(k){var s=S[k];FIELDS.forEach(function(f){$(k+'-'+f[0]).value=s[f[0]]});renderItems(k)});$('g-guide').value=S.guide;$('g-target').value=S.target;$('g-hor').value=S.hor}
+function renderItems(k){var el=document.querySelector('[data-items="'+k+'"]');el.innerHTML=S[k].items.map(function(i,n){return '<div class="it"><input type="text" data-s="'+k+'" data-i="'+n+'" data-f="name" value="'+esc(i.name)+'" aria-label="Item name"><input type="number" step="0.01" min="0" data-s="'+k+'" data-i="'+n+'" data-f="cost" value="'+esc(i.cost)+'" aria-label="Item cost"><button data-del="'+k+':'+n+'" title="Remove item">x</button></div>'}).join('')}
+function render(){var R={};['A','B'].forEach(function(k){var s=S[k],r=R[k]=calc(s),e=document.querySelector('[data-err="'+k+'"]'),box=document.querySelector('[data-res="'+k+'"]');
+  [].forEach.call(document.querySelectorAll('[data-s="'+k+'"] input'),function(x){var f=x.dataset.f;var isBad=r.bad&&r.bad.some(function(b){return b===f||(x.dataset.i!==undefined&&f==='cost'&&b==='item'+x.dataset.i)});x.classList.toggle('bad',!!isBad)});
+  if(r.bad.length){e.textContent='Fix the red fields (numbers of 0 or more; percentages up to 100).';box.innerHTML='';return}e.textContent='';
+  var flag=r.shipPct>S.guide;
+  box.innerHTML=row('Revenue per box',M(r.revenue))+row('Cost per box',M(r.cost))+row('Contribution per box','<span class="'+(r.contribution<0?'flag':'')+'">'+M(r.contribution)+'</span>')+row('Margin',P(r.margin))+row('Shipping cost, % of revenue','<span class="'+(flag?'flag':'good')+'">'+P(r.shipPct)+(flag?' (above '+S.guide+'% guide)':' (within guide)')+'</span>')+row('LTV (contribution / churn)',M(r.ltv))+row('LTV / CAC',r.ltvCac===null?'n/a':r.ltvCac.toFixed(2)+'x')+row('Payback, ignoring churn',r.paybackSimple===null?'never':r.paybackSimple+' mo')+row('Payback, with churn',r.paybackChurn===null?'never':r.paybackChurn+' mo')+row('Price for '+S.target+'% margin',r.minPrice===null?'n/a':M(r.minPrice))});
+  cmp(R);chart(R)}
+function row(a,b){return '<div class="r"><span>'+a+'</span><b>'+b+'</b></div>'}
+function metrics(r){return [['Revenue per box',r.revenue,M],['Cost per box',r.cost,M],['Contribution per box',r.contribution,M],['Margin %',r.margin,P],['Shipping % of revenue',r.shipPct,P],['LTV',r.ltv,M],['LTV / CAC',r.ltvCac,function(x){return x===null?'n/a':x.toFixed(2)+'x'}],['Payback months, ignoring churn',r.paybackSimple,function(x){return x===null?'never':String(x)}],['Payback months, with churn',r.paybackChurn,function(x){return x===null?'never':String(x)}],['Price for target margin',r.minPrice,M]]}
+function cmp(R){var tb=$('cmp').querySelector('tbody');if(R.A.bad.length||R.B.bad.length){tb.innerHTML='<tr><td colspan="4">Fix the red fields to compare.</td></tr>';return}var a=metrics(R.A),b=metrics(R.B);
+  tb.innerHTML=a.map(function(m,i){var d=(typeof m[1]==='number'&&typeof b[i][1]==='number')?(b[i][1]-m[1]):null;var dt=d===null?'':(m[2]===P?(d>=0?'+':'')+d.toFixed(1)+' pts':(d>=0?'+':'')+(Math.abs(d)<1000?d.toFixed(2):d.toFixed(0)));return '<tr><td>'+m[0]+'</td><td>'+m[2](m[1])+'</td><td>'+b[i][2](b[i][1])+'</td><td>'+dt+'</td></tr>'}).join('')}
+var lastSeries={A:[],B:[]};
+function chart(R){var cv=$('chart'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  if(R.A.bad.length||R.B.bad.length){lastSeries={A:[],B:[]};ctx.fillStyle='#625b78';ctx.font='16px sans-serif';ctx.fillText('Fix the red fields to see the chart.',20,40);return}
+  var N=Math.max(3,Math.min(60,Math.round(S.hor)||24));var sa=series(S.A,R.A,N),sb=series(S.B,R.B,N);lastSeries={A:sa,B:sb};
+  var all=sa.concat(sb),mn=Math.min.apply(null,all.concat([0])),mx=Math.max.apply(null,all.concat([0]));if(mx===mn){mx=mn+1}var pad=mx-mn;mn-=pad*.05;mx+=pad*.05;
+  var L=60,Rr=W-16,T=16,B=H-34;function X(n){return L+(Rr-L)*n/N}function Y(v){return B-(B-T)*(v-mn)/(mx-mn)}
+  ctx.strokeStyle='#d9d4ea';ctx.fillStyle='#625b78';ctx.font='13px sans-serif';ctx.lineWidth=1;
+  for(var g=0;g<=4;g++){var v=mn+(mx-mn)*g/4,y=Y(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(Rr,y);ctx.stroke();ctx.fillText(v.toFixed(0),6,y+4)}
+  var step=Math.max(1,Math.ceil(N/12));for(var n=0;n<=N;n+=step){ctx.fillText(String(n),X(n)-4,H-12)}
+  ctx.strokeStyle='#241f33';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,Y(0));ctx.lineTo(Rr,Y(0));ctx.stroke();
+  [['A',sa,'#5b3fb5'],['B',sb,'#e07b00']].forEach(function(p){ctx.strokeStyle=p[2];ctx.lineWidth=3;ctx.beginPath();p[1].forEach(function(v,n){n?ctx.lineTo(X(n),Y(v)):ctx.moveTo(X(n),Y(v))});ctx.stroke();
+    var pb=R[p[0]].paybackChurn;if(pb!==null&&pb>0&&pb<=N){ctx.fillStyle=p[2];ctx.beginPath();ctx.arc(X(pb),Y(p[1][pb]),6,0,7);ctx.fill()}});
+  $('legend').innerHTML='<span style="color:#5b3fb5">&#9632; A</span> &nbsp; <span style="color:#e07b00">&#9632; B</span> &nbsp; dots mark payback with churn; black line = break-even'}
+function csvCell(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+(\.\d+)?$/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function csv(){var A=calc(S.A),B=calc(S.B);var rows=[['Metric','A','B']];rows.push(['Price',S.A.price,S.B.price]);S.A.items.forEach(function(i,n){rows.push(['A item: '+i.name,i.cost,''])});S.B.items.forEach(function(i){rows.push(['B item: '+i.name,'',i.cost])});
+  ['pack','labor','ship','payPct','payFixed','other','cac','churn'].forEach(function(k){rows.push([k,S.A[k],S.B[k]])});
+  if(!A.bad.length&&!B.bad.length){var a=metrics(A),b=metrics(B);a.forEach(function(m,i){rows.push([m[0],m[1]===null?'':Math.round(m[1]*100)/100,b[i][1]===null?'':Math.round(b[i][1]*100)/100])})}
+  return rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text){var b=new Blob([text],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+document.addEventListener('input',function(e){var t=e.target;if(!(t instanceof Element)||!t.dataset||!t.dataset.f)return;var k=t.dataset.s,f=t.dataset.f;
+  if(t.dataset.i!==undefined){var it=S[k].items[+t.dataset.i];if(f==='name')it.name=t.value;else it.cost=t.value===''?NaN:parseFloat(t.value)}else S[k][f]=t.value===''?NaN:parseFloat(t.value);
+  if(!(typeof S[k][f]==='number'&&isNaN(S[k][f]))||true){}save2();render()});
+function save2(){try{var o=JSON.parse(JSON.stringify(S,function(k,v){return typeof v==='number'&&isNaN(v)?-1:v}));localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+['g-guide','g-target','g-hor'].forEach(function(id){$(id).oninput=function(){var v=parseFloat($(id).value),k={'g-guide':'guide','g-target':'target','g-hor':'hor'}[id];var okv=isFinite(v)&&v>=0&&(k!=='target'||v<95)&&(k!=='hor'||(v>=3&&v<=60));$(id).classList.toggle('bad',!okv);$('gerr').textContent=okv?'':'Check the highlighted value.';if(okv){S[k]=v;save();render()}}});
+document.addEventListener('click',function(e){var b=e.target instanceof Element&&e.target.closest('button');if(!b)return;
+  if(b.dataset.add){S[b.dataset.add].items.push({name:'New item',cost:0});save();renderItems(b.dataset.add);render()}
+  if(b.dataset.del){var p=b.dataset.del.split(':');S[p[0]].items.splice(+p[1],1);save();renderItems(p[0]);render()}});
+$('btn-copy').onclick=function(){S.B=JSON.parse(JSON.stringify(S.A));save();fill();render()};
+$('btn-reset').onclick=function(){if(confirm('Reset both scenarios to the example numbers?')){S=defaults();save();fill();render()}};
+$('btn-csv').onclick=function(){download('boxmargin.csv',csv())};
+window.__bm={calc:function(k){return calc(S[k])},state:function(){return JSON.parse(JSON.stringify(S))},series:function(){return lastSeries},csv:csv};
+buildForm();fill();render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# QA report: Moderation Log and Escalation Sheet (2026-12-05, lane A)
+Result: PASS (tested items below).
+
+## Tested (automated, run on this build)
+- `qa/verify.py` recalculates the workbook in LibreOffice headless and compares 322 cells with values computed independently in plain Python (`qa/build_xlsx.py`): for all 25 sample incidents the earlier-incident count, the ladder's suggested action, the consistency flag, the member total, the member flag, the month and the member number; the Members sheet (handle, incidents, minutes, escalations, last incident, status); the Summary totals (25 incidents, 353 minutes, 5.9 hours, 24% escalation, 9 members, 5 repeat members, 3 actions differing from the ladder); the 12-month table (8 / 9 / 8 incidents in Sep / Oct / Nov); rule counts, minutes and ranks including a tie; the top-5 rules; per-moderator figures; and the repeat-offender list. 2,337 formulas scanned: no error values. 0 value failures.
+- 12 scenarios edit the workbook, recalculate and check the result: repeat threshold lowered to 2 (8 members, list sorted); a new incident added in a spare row (second incident for the member under that rule, ladder suggests Note, action Warn differs, December counts); an edited ladder step; a rule ID not on the Rules sheet; a blank rule ID; an empty log (zeros, blank ratios, no members); a moderator not on the list; the monthly summary starting in October; ties between rules ranked in rule order; the review threshold lowered; minutes edited; a newer incident updating a member's last incident.
+- The Incidents and Summary sheets were rendered to PDF through LibreOffice and viewed; a too-narrow date column and a truncated header found there were widened.
+
+## Not tested
+- Microsoft Excel (any version), Excel for Mac, Excel Online and Google Sheets: not opened in this build, including the dropdown lists and conditional formats there (the sheet uses SUMPRODUCT(MAX(...)), EDATE, COUNTIFS and RANK, which are standard but were verified in LibreOffice only).
+- Real communities: no moderator team has used it; handles, rules and incidents are fictional. Out-of-order incidents (the ladder counts earlier lines) and more than 200 incidents, 100 members or 15 rules are not handled without extending the ranges.

@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drop Cap: Instagram Drop and Preorder Size Manager</title><style>:root{--a:#9b2f5b;--bg:#faf5f7;--card:#fff;--ink:#2a1d24;--mut:#6d5d65;--line:#e6d9de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.92;font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}td input.w{width:130px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#ece6e9;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}#msg{min-height:22px;font-weight:600}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:120px}.kpi b{display:block;font-size:20px}
+#pack{display:none}@media print{header,.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}#pack{display:block}}</style></head><body>
+<header><h1>Drop Cap</h1><p>Set a cap for every size in your Instagram or WhatsApp drop. Never sell a size you do not have, keep a waitlist, and get your packing list.</p></header>
+<main>
+<section class="card noprint"><h2>Drop setup</h2><div class="grid"><div><label>Drop name</label><input id="dname"></div><div><label>Drop date</label><input id="ddate" type="date"></div><div><label>Orders are cash on delivery (Pakistan)</label><select id="cod"><option value="0">No, prepaid</option><option value="1">Yes, COD</option></select></div></div>
+<p class="note">Each row below is one variant (style, colour, size). Cap = stock in hand + preorder allowance. Orders can never take a variant above its cap; extra requests go to the waitlist.</p>
+<div class="tw"><table id="vt"><thead><tr><th>Style</th><th>Colour</th><th>Size</th><th>Price</th><th>Stock</th><th>Preorder allowance</th><th>Cap</th><th>Reserved</th><th>Left</th><th>Waitlist</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button class="sec" id="addv">Add variant</button></div></section>
+<section class="card noprint"><h2>Take an order</h2><div class="grid"><div><label>Customer</label><input id="ocust"></div><div><label>Contact (phone / @handle)</label><input id="ocon"></div><div><label>Variant</label><select id="ovar"></select></div><div><label>Qty</label><input id="oqty" type="number" min="1" value="1"></div></div>
+<div class="row" style="margin-top:8px"><button id="reserve">Reserve</button><button class="sec" id="wl">Add to waitlist instead</button></div><p id="msg" role="status"></p></section>
+<section class="card noprint"><h2>Orders</h2><div class="tw"><table id="ot"><thead><tr><th>#</th><th>Customer</th><th>Contact</th><th>Item</th><th>Qty</th><th>Status</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button class="sec" id="csv">Export orders (CSV)</button><button class="sec" id="print">Print packing list</button><button class="sec" id="reset">Reset to sample drop</button></div></section>
+<section class="card noprint"><h2>Reports</h2><div class="kpi" id="kpi"></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:10px"><div><h2>Sell-through by size</h2><div id="byS"></div></div><div><h2>Oversell check</h2><div id="over"></div></div><div><h2 id="payH">Payment pending</h2><div id="pay"></div></div></div></section>
+<section class="card" id="pack"></section>
+</main>
+<script>
+var KEY='dropCap.v1';
+function sample(){return{name:'Eid Drop 01',date:'2026-12-12',cod:1,nextOrder:9,
+v:[{id:1,style:'Linen Kurta',colour:'Sand',size:'S',price:4500,stock:3,allow:2},{id:2,style:'Linen Kurta',colour:'Sand',size:'M',price:4500,stock:4,allow:3},{id:3,style:'Linen Kurta',colour:'Sand',size:'L',price:4500,stock:2,allow:2},{id:4,style:'Embroidered Shawl',colour:'Ivory',size:'Free',price:6200,stock:5,allow:0},{id:5,style:'Wrap Dress',colour:'Rose',size:'S',price:5200,stock:1,allow:2},{id:6,style:'Wrap Dress',colour:'Rose',size:'M',price:5200,stock:2,allow:2}],
+o:[{id:1,cust:'Ayesha K',contact:'@ayesha.k',vid:1,qty:2,status:'paid'},{id:2,cust:'Maria S',contact:'0300-1112223',vid:1,qty:3,status:'reserved'},{id:3,cust:'Hina R',contact:'@hina_r',vid:2,qty:2,status:'reserved'},{id:4,cust:'Sara T',contact:'0321-5556667',vid:4,qty:1,status:'packed'},{id:5,cust:'Noor F',contact:'@noorf',vid:5,qty:3,status:'reserved'},{id:6,cust:'Zainab A',contact:'@zainab',vid:1,qty:1,status:'waitlist'},{id:7,cust:'Mehwish B',contact:'0333-9998887',vid:5,qty:1,status:'waitlist'},{id:8,cust:'Iqra H',contact:'@iqra',vid:3,qty:1,status:'reserved'}]}}
+function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return sample()}
+var S=load();function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var HOLD={reserved:1,paid:1,packed:1,shipped:1};
+function V(id){return S.v.filter(function(x){return x.id===id})[0]}
+function cap(v){return(+v.stock||0)+(+v.allow||0)}
+function reserved(v){return S.o.filter(function(o){return o.vid===v.id&&HOLD[o.status]}).reduce(function(a,o){return a+(+o.qty||0)},0)}
+function left(v){return cap(v)-reserved(v)}
+function waitlist(v){return S.o.filter(function(o){return o.vid===v.id&&o.status==='waitlist'}).sort(function(a,b){return a.id-b.id})}
+function label(v){return v.style+' / '+v.colour+' / '+v.size}
+function promote(v){var p=[];var again=true;while(again){again=false;var w=waitlist(v);for(var i=0;i<w.length;i++){if(w[i].qty<=left(v)){w[i].status='reserved';p.push(w[i]);again=true;break}}}return p}
+function reserve(vid,qty,cust,contact,asWait){var v=V(vid);qty=Math.floor(+qty);if(!v||!(qty>0))return{ok:false,msg:'Choose a variant and a quantity of at least 1.'};
+ var id=S.nextOrder++;if(!asWait&&qty>left(v)){S.nextOrder--;return{ok:false,blocked:true,msg:'Only '+Math.max(left(v),0)+' left for '+label(v)+'. Not reserved. Use "Add to waitlist instead" to queue this order.'}}
+ S.o.push({id:id,cust:cust||'(no name)',contact:contact||'',vid:vid,qty:qty,status:asWait?'waitlist':'reserved'});save();return{ok:true,id:id,msg:asWait?'Added to the waitlist: '+label(v)+' x'+qty+'.':'Reserved '+label(v)+' x'+qty+'. '+left(v)+' left.'}}
+function setStatus(id,st){var o=S.o.filter(function(x){return x.id===id})[0];if(!o)return[];var wasHold=HOLD[o.status];o.status=st;var p=[];if(wasHold&&!HOLD[st]){p=promote(V(o.vid))}save();return p}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){return Math.round(n).toLocaleString('en-US')}
+function draw(){document.getElementById('dname').value=S.name;document.getElementById('ddate').value=S.date;document.getElementById('cod').value=S.cod?'1':'0';
+ var h='';S.v.forEach(function(v){var l=left(v),w=waitlist(v).length;h+='<tr data-id="'+v.id+'"><td><input class="w" data-f="style" value="'+esc(v.style)+'"></td><td><input data-f="colour" value="'+esc(v.colour)+'"></td><td><input data-f="size" value="'+esc(v.size)+'" style="width:60px"></td><td><input data-f="price" type="number" value="'+v.price+'"></td><td><input data-f="stock" type="number" min="0" value="'+v.stock+'"></td><td><input data-f="allow" type="number" min="0" value="'+v.allow+'"></td><td class="cap">'+cap(v)+'</td><td class="res">'+reserved(v)+'</td><td class="left"><span class="tag '+(l<0?'t-bad':l===0?'t-warn':'t-ok')+'">'+l+'</span></td><td class="wlc">'+w+'</td><td><button class="del" data-delv="'+v.id+'">x</button></td></tr>'});
+ document.querySelector('#vt tbody').innerHTML=h;
+ var sel=document.getElementById('ovar'),cur=sel.value;sel.innerHTML=S.v.map(function(v){return'<option value="'+v.id+'">'+esc(label(v))+' ('+Math.max(left(v),0)+' left)</option>'}).join('');if(cur)sel.value=cur;
+ var o='';S.o.slice().sort(function(a,b){return a.id-b.id}).forEach(function(r){var v=V(r.vid);o+='<tr data-oid="'+r.id+'"><td>'+r.id+'</td><td>'+esc(r.cust)+'</td><td>'+esc(r.contact)+'</td><td>'+(v?esc(label(v)):'(removed)')+'</td><td>'+r.qty+'</td><td><select data-st>'+['reserved','paid','packed','shipped','waitlist','cancelled'].map(function(s){return'<option'+(s===r.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td>'+(v?money(v.price*r.qty):'')+'</td><td><button class="del" data-delo="'+r.id+'">x</button></td></tr>'});
+ document.querySelector('#ot tbody').innerHTML=o;
+ var tcap=0,tres=0;S.v.forEach(function(v){tcap+=cap(v);tres+=Math.min(reserved(v),cap(v))});var wlAll=S.o.filter(function(x){return x.status==='waitlist'}).length;
+ var rev=S.o.filter(function(x){return HOLD[x.status]}).reduce(function(a,x){var v=V(x.vid);return a+(v?v.price*x.qty:0)},0);
+ document.getElementById('kpi').innerHTML='<div><b id="k_res">'+tres+' / '+tcap+'</b>units reserved of cap</div><div><b id="k_st">'+(tcap?Math.round(100*tres/tcap):0)+'%</b>sell-through</div><div><b id="k_wl">'+wlAll+'</b>orders on waitlist</div><div><b id="k_rev">'+money(rev)+'</b>order value held</div>';
+ var sz={};S.v.forEach(function(v){var k=v.size;sz[k]=sz[k]||{cap:0,res:0};sz[k].cap+=cap(v);sz[k].res+=reserved(v)});
+ document.getElementById('byS').innerHTML='<table>'+Object.keys(sz).map(function(k){var s=sz[k];return'<tr><td>'+esc(k)+'</td><td>'+s.res+' / '+s.cap+'</td><td>'+(s.cap?Math.round(100*s.res/s.cap):0)+'%</td></tr>'}).join('')+'</table>';
+ var ov=S.v.filter(function(v){return reserved(v)>cap(v)});
+ document.getElementById('over').innerHTML=ov.length?ov.map(function(v){return'<p><span class="tag t-bad">Oversold</span> '+esc(label(v))+': reserved '+reserved(v)+' vs cap '+cap(v)+'. Cancel or raise stock.</p>'}).join(''):'<p><span class="tag t-ok">No oversold sizes</span></p>';
+ var pend;if(S.cod){document.getElementById('payH').textContent='COD cash to collect';pend=S.o.filter(function(x){return HOLD[x.status]&&x.status!=='shipped'||x.status==='shipped'})}else{document.getElementById('payH').textContent='Payment pending';pend=S.o.filter(function(x){return x.status==='reserved'})}
+ var tot=0;document.getElementById('pay').innerHTML=pend.length?'<table>'+pend.map(function(x){var v=V(x.vid),a=v?v.price*x.qty:0;tot+=a;return'<tr><td>#'+x.id+' '+esc(x.cust)+'</td><td>'+esc(x.status)+'</td><td>'+money(a)+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td></td><td><b id="payTot">'+money(tot)+'</b></td></tr></table>':'<p class="note">Nothing pending.</p>';
+ var pk='<h2>Packing list: '+esc(S.name)+' ('+esc(S.date)+')</h2><table><thead><tr><th>Order</th><th>Customer</th><th>Contact</th><th>Items</th><th>'+(S.cod?'COD to collect':'Amount')+'</th></tr></thead><tbody>';
+ var byC={};S.o.filter(function(x){return x.status==='paid'||x.status==='reserved'&&S.cod}).forEach(function(x){(byC[x.id]=x)});
+ S.o.filter(function(x){return x.status==='paid'||(S.cod&&x.status==='reserved')}).forEach(function(x){var v=V(x.vid);pk+='<tr><td>#'+x.id+'</td><td>'+esc(x.cust)+'</td><td>'+esc(x.contact)+'</td><td>'+(v?esc(label(v)):'')+' x'+x.qty+'</td><td>'+(v?(S.cod?money(v.price*x.qty):'paid'):'')+'</td></tr>'});
+ pk+='</tbody></table><p class="note">Waitlist: '+(S.o.filter(function(x){return x.status==='waitlist'}).map(function(x){var v=V(x.vid);return esc(x.cust)+' ('+(v?esc(label(v)):'')+' x'+x.qty+')'}).join('; ')||'none')+'</p>';
+ document.getElementById('pack').innerHTML=pk;bind()}
+function bind(){Array.prototype.forEach.call(document.querySelectorAll('#vt [data-f]'),function(i){i.onchange=function(){var v=V(+i.closest('tr').dataset.id),k=i.dataset.f;v[k]=i.type==='number'?(+i.value||0):i.value;var p=promote(v);save();draw();if(p.length)say('Stock/allowance changed: promoted '+p.map(function(o){return o.cust}).join(', ')+' from the waitlist.')}});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-delv]'),function(b){b.onclick=function(){if(!confirm('Delete this variant and its orders?'))return;var id=+b.dataset.delv;S.v=S.v.filter(function(x){return x.id!==id});S.o=S.o.filter(function(x){return x.vid!==id});save();draw()}});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-delo]'),function(b){b.onclick=function(){if(!confirm('Delete this order?'))return;var id=+b.dataset.delo,o=S.o.filter(function(x){return x.id===id})[0],p=[];S.o=S.o.filter(function(x){return x.id!==id});if(o&&HOLD[o.status])p=promote(V(o.vid));save();draw();if(p.length)say('Promoted from waitlist: '+p.map(function(x){return x.cust}).join(', ')+'.')}});
+ Array.prototype.forEach.call(document.querySelectorAll('#ot [data-st]'),function(s){s.onchange=function(){var id=+s.closest('tr').dataset.oid,o=S.o.filter(function(x){return x.id===id})[0];
+  if(s.value!=='waitlist'&&s.value!=='cancelled'&&!HOLD[o.status]){var v=V(o.vid);if(o.qty>left(v)){say('Cannot move to '+s.value+': only '+Math.max(left(v),0)+' left for '+label(v)+'.');draw();return}}
+  var p=setStatus(id,s.value);draw();if(p.length)say('Promoted from waitlist: '+p.map(function(x){return x.cust}).join(', ')+'.')}})}
+function say(t){document.getElementById('msg').textContent=t}
+document.getElementById('reserve').onclick=function(){var r=reserve(+document.getElementById('ovar').value,document.getElementById('oqty').value,document.getElementById('ocust').value.trim(),document.getElementById('ocon').value.trim(),false);draw();say(r.msg)};
+document.getElementById('wl').onclick=function(){var r=reserve(+document.getElementById('ovar').value,document.getElementById('oqty').value,document.getElementById('ocust').value.trim(),document.getElementById('ocon').value.trim(),true);draw();say(r.msg)};
+document.getElementById('addv').onclick=function(){var id=S.v.reduce(function(m,x){return Math.max(m,x.id)},0)+1;S.v.push({id:id,style:'New style',colour:'Colour',size:'M',price:0,stock:0,allow:0});save();draw()};
+document.getElementById('dname').onchange=function(){S.name=this.value;save();draw()};document.getElementById('ddate').onchange=function(){S.date=this.value;save();draw()};document.getElementById('cod').onchange=function(){S.cod=this.value==='1'?1:0;save();draw()};
+function csvText(){var q=function(s){s=String(s==null?'':s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},L=[['order','customer','contact','style','colour','size','qty','status','amount'].join(',')];
+ S.o.forEach(function(o){var v=V(o.vid)||{};L.push([o.id,o.cust,o.contact,v.style,v.colour,v.size,o.qty,o.status,v.price?v.price*o.qty:''].map(q).join(','))});return L.join('\n')}
+document.getElementById('csv').onclick=function(){var b=new Blob([csvText()],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='drop-orders.csv';document.body.appendChild(a);a.click();a.remove()};
+document.getElementById('print').onclick=function(){window.print()};
+document.getElementById('reset').onclick=function(){if(!confirm('Reset to the sample drop? Your data will be replaced.'))return;S=sample();save();say('');draw()};
+draw();
+</script></body></html>

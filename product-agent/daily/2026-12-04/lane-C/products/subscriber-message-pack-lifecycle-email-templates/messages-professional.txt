@@ -1,0 +1,166 @@
+SUBSCRIBER MESSAGE PACK: PROFESSIONAL TONE
+Templates only. Edit every message so it is true for your business. Check consumer, privacy and email rules where you sell.
+
+============================================================
+1. Welcome
+When to use: Right after a new subscriber signs up.
+
+Subject: Welcome to [Box brand]
+
+Dear [First name],
+
+Thank you for subscribing to [Box brand]. Your first box, [Box name], will ship on or around [Ship date], and you will receive a tracking link at dispatch.
+
+You can skip, pause or update your details at any time at [Account link]. For help, contact [Support email].
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+2. Shipping notice
+When to use: When the box leaves your hands.
+
+Subject: Your [Box name] box has shipped
+
+Dear [First name],
+
+Your [Box name] box was dispatched on [Ship date]. Tracking: [Tracking link]. Estimated delivery: [Delivery estimate].
+
+If the box has not arrived by [Late date], please contact [Support email] and we will look into it.
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+3. Delayed box apology
+When to use: When a box will ship or arrive later than promised. State the real new date. Do not promise what you cannot control.
+
+Subject: Update on the shipping date of your [Box name] box
+
+Dear [First name],
+
+Your [Box name] box will ship later than planned. The new expected ship date is [New ship date]. The reason is [Short, true reason].
+
+We apologise for the inconvenience. If you would prefer to skip this box or have a question, please contact [Support email].
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+4. Skip a month confirmation
+When to use: When a subscriber skips one box.
+
+Subject: Confirmation: [Skipped month] box skipped
+
+Dear [First name],
+
+Your [Skipped month] box has been skipped and no charge will be made for it. Your next scheduled box is [Next box name], with billing on [Next billing date].
+
+To reverse this, visit [Account link] before [Cut-off date].
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+5. Pause confirmation
+When to use: When a subscriber pauses for more than one box.
+
+Subject: Subscription paused
+
+Dear [First name],
+
+Your subscription has been paused effective [Pause date]. No charges will be made and no boxes will be sent while it is paused. You may resume at [Account link] or by contacting [Support email].
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+6. Cancel-save, offer A: pause or skip instead
+When to use: When someone starts to cancel. Offers flexibility, costs you nothing.
+
+Subject: Options before cancelling your subscription
+
+Dear [First name],
+
+We received your request to cancel. As an alternative, you may skip a month or pause your subscription at no cost: [Skip or pause link].
+
+To proceed with cancellation, use [Cancel link]. Feedback is welcome at [Support email].
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+7. Cancel-save, offer B: a concession you can afford
+When to use: Only use an offer that fits your margins (check it with a calculator first). Replace the offer text with what you really offer.
+
+Subject: An offer before you cancel
+
+Dear [First name],
+
+Before your cancellation is processed, we can offer you [Your offer], valid until [Offer expiry]. To accept, visit [Accept offer link]. To cancel without the offer, visit [Cancel link].
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+8. Payment failed
+When to use: First message after a failed payment. (The three-step n8n sequence in this lane uses similar copy.)
+
+Subject: Payment unsuccessful: action required
+
+Dear [First name],
+
+We were unable to process your payment of [Amount] for [Box name]. Please update your payment details at [Update payment link] by [Date] to avoid your subscription being paused.
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+9. Win-back
+When to use: To someone who cancelled some time ago. Send it rarely.
+
+Subject: Resume your [Box brand] subscription
+
+Dear [First name],
+
+Your subscription ended on [Cancel date]. Our current box is [Box name]. If you would like to resume, visit [Restart link].
+
+If you do not wish to receive further messages of this kind, reply with "unsubscribe" or use [Unsubscribe link].
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]
+
+============================================================
+10. Review request
+When to use: About a week after a box arrives. Ask for honest feedback, never for a specific rating, and do not offer rewards for positive reviews only.
+
+Subject: Request for feedback on your [Box name] box
+
+Dear [First name],
+
+We would appreciate your honest feedback on your recent [Box name] box. You can leave a review at [Review link]. It takes approximately one minute.
+
+Thank you for your time.
+
+Kind regards,
+[Your name]
+[Box brand]
+[Support email]

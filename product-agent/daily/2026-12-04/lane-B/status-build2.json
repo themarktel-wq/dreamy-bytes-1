@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261204-B06",
+  "name": "COD Confirm n8n Flow for Sheet-Based Stores",
+  "slug": "cod-confirm-n8n-flow-for-sheet-based-stores",
+  "state": "delivered",
+  "type": "n8n workflow",
+  "software": true,
+  "note": "QA pass (simulator only, 26 scenarios; autoCancel=yes branch has no scenario); not run on live n8n/Sheets/WhatsApp/SMS; 3 workflow files"
+ },
+ {
+  "id": "d20261204-B07",
+  "name": "Address Gate: COD Address Quality Checker",
+  "slug": "address-gate-cod-address-quality-checker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass, Playwright 27 checks (Chromium only); keyword check, not a map lookup"
+ },
+ {
+  "id": "d20261204-B08",
+  "name": "Returns, Warranty and Genuine-Product Policy Pack",
+  "slug": "returns-warranty-and-genuine-product-policy-pack",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "QA pass: opens, PDF renders 8 pages, no placeholder text; no legal review"
+ },
+ {
+  "id": "d20261204-B09",
+  "name": "Drop Cap: Instagram Drop and Preorder Size Manager",
+  "slug": "drop-cap-instagram-drop-and-preorder-size-manager",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass, Playwright 27 checks (Chromium only)"
+ },
+ {
+  "id": "d20261204-B10",
+  "name": "SizeRun: Broken Size and Markdown Tracker",
+  "slug": "sizerun-broken-size-and-markdown-tracker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass, Playwright 31 checks with hand-computed values (Chromium only)"
+ }
+]

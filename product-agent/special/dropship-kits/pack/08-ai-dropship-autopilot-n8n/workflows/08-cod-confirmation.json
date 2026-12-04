@@ -1,0 +1,278 @@
+{
+ "name": "08 COD order confirmation: text the buyer before you ship",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "cod-order",
+    "options": {}
+   },
+   "id": "fe9e3d85-fb62-5cf9-8a42-dacc083f1825",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "webhookId": "874c0431-69b5-50da-a12c-41e3219df309"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Store",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "236ec01d-32b4-5a0e-b41b-807e257c2558",
+       "name": "supplierEmail",
+       "value": "orders@your-supplier.com",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "f04dc5cf-7778-5d44-9642-9a8cdf645048",
+       "name": "deliveryDays",
+       "value": "7-15",
+       "type": "string"
+      },
+      {
+       "id": "5d46558b-b344-509f-ac1b-9dc79ba95a36",
+       "name": "trackingUrl",
+       "value": "https://t.17track.net/en#nums=",
+       "type": "string"
+      },
+      {
+       "id": "60493463-eebc-5c42-affa-f74073fe12da",
+       "name": "reviewLink",
+       "value": "https://yourstore.com/review",
+       "type": "string"
+      },
+      {
+       "id": "459eeb6b-e4ea-57cd-a17c-91f287c724ba",
+       "name": "reviewAfterDays",
+       "value": "10",
+       "type": "string"
+      },
+      {
+       "id": "a8517c5b-446c-5b72-b8c6-c056f9869158",
+       "name": "promisedDays",
+       "value": "15",
+       "type": "string"
+      },
+      {
+       "id": "4d0c7a14-6592-5a34-9fee-4746ba84ee2d",
+       "name": "twilioSid",
+       "value": "ACXXXXXXXX",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "4c72e5d2-15a8-5d00-91e5-b5242cdf8675",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nconst o = b; const a = o.shipping_address || {}; const phone = String(a.phone || o.phone || '').trim();\nif (!o.name || !phone) throw new Error('COD order needs an order name and a phone number');\nreturn [{ json: { order: String(o.name), phone, first: (o.customer && o.customer.first_name) || a.name || 'there', total: (o.currency || '') + ' ' + (o.total_price || ''), address: [a.address1, a.city, a.zip].filter(Boolean).join(', ') } }];"
+   },
+   "id": "44a689a6-e707-5a28-aabc-c57cee5bbf73",
+   "name": "Normalize",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    680,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ 'https://api.twilio.com/2010-04-01/Accounts/' + $('Config').first().json.twilioSid + '/Messages.json' }}",
+    "options": {},
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "To",
+       "value": "={{ $json.phone }}"
+      },
+      {
+       "name": "From",
+       "value": "={{ $('Config').first().json.twilioFrom }}"
+      },
+      {
+       "name": "Body",
+       "value": "={{ 'Hi ' + $json.first + ', this is ' + $('Config').first().json.businessName + '. Please confirm your cash-on-delivery order ' + $json.order + ' (' + $json.total + ') to ' + $json.address + '. Reply YES to confirm or call us to change it.' }}"
+      }
+     ]
+    }
+   },
+   "id": "aee09e61-027c-594c-b0a6-dad95dff6412",
+   "name": "Send SMS (Twilio)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "Twilio (Basic Auth)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.slackWebhook }}",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({text: 'COD order ' + $json.order + ' (' + $json.total + '): confirmation SMS sent to ' + $json.phone + '. Hold shipping until the buyer replies YES.'}) }}",
+    "options": {}
+   },
+   "id": "5e95ff70-e566-5062-ac81-81330d632b80",
+   "name": "Alert me",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "content": "## COD order confirmation: text the buyer before you ship\nFor cash-on-delivery orders, sends the buyer an SMS asking them to confirm the order and address (reply YES), and pings you in Slack. Orders that are not confirmed can be held, which cuts refused parcels and wasted shipping.\n\n**Setup**\n1. Create a Twilio account (or swap this node for your local SMS or WhatsApp provider). Add Basic Auth credentials named as shown on the node and set twilioSid and twilioFrom in Config.\n2. In Shopify, create an Order creation webhook that only fires for COD (use a flow or payment-gateway filter) pointing at the Production URL.\n3. Reading replies is up to you: when a buyer answers YES, change the order status in your Orders sheet. Follow local SMS rules and get consent.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "a65b5e08-ea65-5795-bfc9-0102aed274f5",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Normalize",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalize": {
+   "main": [
+    [
+     {
+      "node": "Send SMS (Twilio)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send SMS (Twilio)": {
+   "main": [
+    [
+     {
+      "node": "Alert me",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}
