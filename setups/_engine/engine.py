@@ -443,12 +443,12 @@ def start_md(cfg):
 ## What's in this package
 | Folder | What it is |
 |---|---|
-| `01-Products` | The 12 products (real, ready-to-sell files) |
+| `01-Products` | The {len(cfg.PRODUCTS)} products (real, ready-to-sell files) |
 | `02-Website` | Storefront — open `index.html` to preview; host free on Netlify/Vercel/GitHub Pages |
 | `03-Logo-and-Banners` | Logo (dark/light/icon/profile), banners |
-| `04-Product-Covers` | 12 product covers (1280×720) for listings and ads |
-| `05-Social-Posts` | 9 launch posts + captions |
-| `06-Ad-Creatives` | 9 ads + ad copy |
+| `04-Product-Covers` | {len(cfg.PRODUCTS)} product covers (1280×720) for listings and ads |
+| `05-Social-Posts` | {len(cfg.POSTS)} launch posts + captions |
+| `06-Ad-Creatives` | {len(cfg.ADS)} ads + ad copy |
 | `07-Website-Video` | Website walkthrough video to share |
 
 ## Brand
