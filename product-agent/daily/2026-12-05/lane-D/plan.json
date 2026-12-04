@@ -1,0 +1,450 @@
+{
+ "date": "2026-12-05",
+ "lane": "D",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "physiotherapy clinics (admin only)",
+  "optical shops",
+  "pharmacy front-desk admin"
+ ],
+ "niche_pool_index": [
+  141,
+  142,
+  143
+ ],
+ "total": 14,
+ "software_count": 7,
+ "software_share": 0.5,
+ "stage_counts": {
+  "build1": 5,
+  "build2": 5,
+  "build3": 4
+ },
+ "products": [
+  {
+   "id": "d20261205-D01",
+   "niche": "physiotherapy clinics (admin only)",
+   "name": "Authorized Visits Countdown Board",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Front-desk board listing each patient ID with authorized visits, visits used and authorization end date, sorted by who runs out first, with a re-authorization request due date so no visit is delivered unauthorized.",
+   "persona": "Practice manager or front desk of a 1-6 therapist insurance-billing clinic",
+   "pain_points": "Running out of authorized visits without the clinic knowing is a common preventable denial cause; authorization burden is high (APTA)",
+   "pitch_points": "See who needs re-authorization this week; due-date lead time you set; one-time price vs $79-$300/provider/mo EMR",
+   "features": [
+    "Patient ID (initials/number only), payer, therapist, authorized visits, used, auth start/end dates",
+    "Remaining visits and days to expiry; traffic-light by user thresholds (default 3 visits / 14 days, labelled example)",
+    "Re-auth request log: date asked, date approved, new visits",
+    "Printable weekly worklist; CSV import/export; localStorage",
+    "Denied-visit log with reason codes (user-defined list)"
+   ],
+   "build_spec": "Single-file HTML, vanilla JS. Remaining = authorized - used; alert if remaining<=N or end-date<=D days. Tests: 8 patients with hand-computed flags incl. boundary values, expired auth, visit used after expiry flagged, 390px width. Warning banner: use IDs not names, not a compliance tool.",
+   "evidence_refs": [
+    "F4",
+    "F2"
+   ],
+   "score": 27,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D02",
+   "niche": "physiotherapy clinics (admin only)",
+   "name": "Missed Visit Cost and Policy Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Workbook that turns your own booked, attended, late-cancel and no-show counts and average collected per visit into lost revenue per month, then models a notice window and fee policy to see break-even fee and reminder impact.",
+   "persona": "Clinic owner measuring the cost of empty slots",
+   "pain_points": "No private-practice no-show benchmark exists; vendor examples are hypothetical; owners need their own number",
+   "pitch_points": "Your cost of an empty slot; policy scenario (fee, notice, waived share); reminder impact what-if; printable policy wording",
+   "features": [
+    "Weekly log: booked, attended, late-cancel, no-show, rebooked-in-slot",
+    "Lost revenue per week/month/year using avg collected per visit (user entered)",
+    "Policy scenario: notice hours, fee, % waived, expected reduction (user guess labelled)",
+    "Break-even: how many recovered slots pay for reminder software (user cost)",
+    "Policy wording page with blanks"
+   ],
+   "build_spec": "openpyxl live formulas, validation, charts. LibreOffice recalc test with hand-computed example (4 empty slots/week x $100 = $1,733/month using 4.33 weeks). Vendor example shown only as labelled illustration.",
+   "evidence_refs": [
+    "F1",
+    "F2"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D03",
+   "niche": "physiotherapy clinics (admin only)",
+   "name": "Dropout Early-Warning and Rebooking Board",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Tracks visits attended vs prescribed per patient ID, flags patients leaving without a next appointment or missing consecutive visits using risk rules you edit, and prepares a call-back list and message templates.",
+   "persona": "Front desk staff in a clinic with 40-300 active patients",
+   "pain_points": "Reports of 7-55% plan-of-care completion; early dropout in first 3 visits; patients leaving without a booked follow-up",
+   "pitch_points": "Daily call list; attendance ratio per patient; no-follow-up flag at checkout; templates",
+   "features": [
+    "Patient ID, prescribed visits, attended, next appointment date, missed streak",
+    "Retention % = attended/prescribed; flags: no next booking, 1 miss (moderate) and 2 consecutive misses (high) as editable default rules citing WebPT",
+    "Call-back list sorted by risk and days since last visit; contact log",
+    "Message templates (editable, no clinical content)",
+    "Weekly summary: completion %, no-show %, rebooked %; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 10 patients, hand-computed ratios and risk levels, streak reset logic, date maths, 390px width. Default rules labelled 'example from vendor article, set your own'.",
+   "evidence_refs": [
+    "F3"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D04",
+   "niche": "physiotherapy clinics (admin only)",
+   "name": "Referral Source and Leakage Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build3",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Logs every enquiry by source (physician, website, phone, walk-in, other clinic), tracks it from received to scheduled to attended, and shows conversion, leakage and average visits per source.",
+   "persona": "Clinic owner or marketing admin, insurance or cash-pay",
+   "pain_points": "Spreadsheets break at about 100+ referrals/week; sources scattered across fax, email and notes; cash clinics get most leads from non-physician sources",
+   "pitch_points": "Know which sources pay; stuck-referral list; monthly source report; no per-seat fee",
+   "features": [
+    "Referral card: date, source (editable list), referrer name/clinic, status (received, contacted, scheduled, attended, lost)",
+    "Follow-up owner and due date; stuck over N days list",
+    "Conversion by source, avg visits and revenue per referred patient (user enters revenue)",
+    "Thank-you/contact log per referring physician",
+    "CSV import/export; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 12 referrals across 4 sources, hand-computed conversion and averages, stuck-N-days filter, 390px width. No patient names: initials/IDs only.",
+   "evidence_refs": [
+    "F5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D05",
+   "niche": "physiotherapy clinics (admin only)",
+   "name": "Cash-Pay Package and Membership Pricer",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Workbook that prices single sessions, evaluation, 5/10/24-visit packages and monthly memberships from your cost per hour and shows margin per visit, prepaid discount depth and cash received upfront.",
+   "persona": "Cash-based or hybrid physiotherapy clinic setting prices",
+   "pain_points": "Pricing ranges $100-$250/session; discounts 10-20% for prepaid; owners guess",
+   "pitch_points": "Package price that still clears your margin; discount depth tester; revenue per therapist hour",
+   "features": [
+    "Inputs: therapist hourly cost, room/overhead per hour, session lengths, utilization",
+    "Single session and eval price at target margin",
+    "Package builder: visits, discount %, price per visit, margin per visit, upfront cash",
+    "Membership model: monthly fee vs expected visits",
+    "Comparison table and printable price list"
+   ],
+   "build_spec": "openpyxl live formulas and validation. LibreOffice recalc test: hand-computed examples (24 visits at $80). Market ranges shown as labelled examples only.",
+   "evidence_refs": [
+    "F6",
+    "F2"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D06",
+   "niche": "optical shops",
+   "name": "Remake and Lab Scorecard",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Logs each remake or redo with a reason code (measurement, transcription, warranty, lab error, non-adapt) and shows the remake rate and cost per lab and per staff member against thresholds you set.",
+   "persona": "Independent optician or small optical shop owner",
+   "pain_points": "Remake rates range 4-25%; non-adapt hides true cause; owners rarely compare lab stats",
+   "pitch_points": "Know your remake rate; evidence for lab credit talks; reasons ranked by cost",
+   "features": [
+    "Order record: order no., date, lab, staff, frame, lens type, order value",
+    "Remake record: date, reason code (editable list), cost, lab credit %, staff",
+    "Rates by lab, staff and reason; trend by month",
+    "Thresholds: warn above X% (default 8% labelled example)",
+    "Lab credit calculator using lab's 50%/100% windows (user sets); CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 30 orders, 4 remakes with hand-computed rates by lab/reason, credit windows 60/90 days boundaries, 390px width. Order numbers only, no Rx data.",
+   "evidence_refs": [
+    "O3"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D07",
+   "niche": "optical shops",
+   "name": "Uncollected Eyewear and Pickup Reminder Board",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Ageing board for finished glasses waiting on the shelf with deposit held, reminder steps due today, and cash tied up by age so staff chase the right orders.",
+   "persona": "Optical shop front desk",
+   "pain_points": "Unclaimed orders tie up cash; no consistent reminder sequence",
+   "pitch_points": "Today's reminder list; cash held vs owed; shelf clean-out report; message templates",
+   "features": [
+    "Order no., date ready, order value, deposit, balance due, customer initials/phone ending",
+    "Reminder schedule (editable, default ready notice, +3 days, +7 days, +14 days)",
+    "Ageing buckets and value at risk; policy line for unclaimed orders (user text)",
+    "Message templates; contacted log",
+    "CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 12 orders, hand-computed ageing and due reminders, deposit math, 390px width.",
+   "evidence_refs": [
+    "O4"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D08",
+   "niche": "optical shops",
+   "name": "Frame Board Markup and Turn Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Spreadsheet listing each frame with cost, markup multiple, price, date received and sales so you see turns, days on board, dead stock and margin by vendor.",
+   "persona": "Independent optical shop owner buying frames",
+   "pain_points": "Markup multiples vary (2x to 3x); luxury frames turn slower; too many vendors lose volume discounts",
+   "pitch_points": "Which frames earn their space; vendor ranking; markdown candidates",
+   "features": [
+    "Frame sheet: SKU, vendor, cost, markup, price, received date, sold date/qty",
+    "Margin, days on board, turn rate; dead-stock flag after N days (user)",
+    "Vendor summary: spend, margin, sell-through",
+    "Markdown candidate list; sample data 40 frames",
+    "Print frame board plan"
+   ],
+   "build_spec": "openpyxl live formulas (SUMIFS/COUNTIFS), conditional formatting; LibreOffice recalc with hand-computed vendor totals. Markup defaults labelled dated examples (2008 trade article).",
+   "evidence_refs": [
+    "O2"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D09",
+   "niche": "optical shops",
+   "name": "Capture Rate and Second-Pair Tracker",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Weekly workbook for prescriptions given vs filled in-house, multi-pair rate and revenue per patient, by staff member, with the 60% capture figure shown only as a labelled reference.",
+   "persona": "Optical manager or owner measuring conversion",
+   "pain_points": "Walkouts after the exam; second-pair leakage; no clear weekly number",
+   "pitch_points": "One weekly number; staff comparison; what-if for +5 points capture",
+   "features": [
+    "Weekly input: exams, prescriptions given, filled in-shop, multi-pair sales, revenue by staff",
+    "Capture rate, multi-pair rate, revenue per patient",
+    "What-if: +X points of capture = revenue (user avg ticket)",
+    "Trend charts, staff table",
+    "Benchmark panel with source/date, 'reference not target'"
+   ],
+   "build_spec": "openpyxl live formulas and charts; LibreOffice recalc with 12 hand-computed weeks.",
+   "evidence_refs": [
+    "O5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D10",
+   "niche": "optical shops",
+   "name": "Warranty and Protection Plan Policy Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Fill-in policy pack separating the defect warranty from an optional accidental-damage plan, with second-pair rules, exclusions, receipt wording and a counter sign.",
+   "persona": "Optical shop owner writing or updating policies",
+   "pain_points": "Policies copied from chains; rules unclear to staff and patients",
+   "pitch_points": "Policy in 20 minutes; receipt line; staff script; plan pricing worksheet",
+   "features": [
+    "Warranty section builder: defect period, scope, remake rules",
+    "Protection plan builder: price, one replacement per pair, second-pair discount, when it can be bought, refund/transfer rule",
+    "Receipt wording and counter sign",
+    "Staff Q&A script",
+    "Plan pricing worksheet (cost of claims vs plan fees, user numbers)"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. Wording is fill-in, no consumer-law claims; note to check local requirements.",
+   "evidence_refs": [
+    "O6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D11",
+   "niche": "pharmacy front-desk admin",
+   "name": "Will-Call Shelf Ageing Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Tracks waiting bags by bag number and date only, shows days waiting against your own return-to-stock deadline, lists who to nudge today and reports abandonment rate.",
+   "persona": "Independent pharmacy front-desk lead",
+   "pain_points": "Auto-refills sit about 9 days vs 3.5; uncollected bags clutter benches and cost rework",
+   "pitch_points": "Shelf ageing at a glance; nudge list; weekly return-to-stock count; no patient data stored",
+   "features": [
+    "Bag number, date ready, bucket (shelf row), contact attempts, status",
+    "Deadline rule field (days) set by pharmacy according to its own policy",
+    "Ageing buckets and today's nudge list; contact log",
+    "Returned-to-stock count and abandonment % per week",
+    "Print shelf sheet; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. No names, no drug data: bag numbers only. Tests: 15 bags, hand-computed ageing/deadline flags, abandonment %, 390px width. Banner: follow your board and payer rules.",
+   "evidence_refs": [
+    "R2"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D12",
+   "niche": "pharmacy front-desk admin",
+   "name": "Delivery Run Sheet and Cost Log",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Plans daily delivery runs by stop, logs delivered/failed/reattempt with timestamps and computes cost per delivery against the fee you charge.",
+   "persona": "Independent pharmacy offering local delivery",
+   "pain_points": "Delivery software costs $29-$35 per driver per month plus demos; many small pharmacies run on paper",
+   "pitch_points": "Run sheet print; failed-attempt tracking; true cost per delivery",
+   "features": [
+    "Run: date, driver, vehicle, start/end km; stops: order no., area, window, status",
+    "Status timeline and failed attempt reasons (editable)",
+    "Costs: driver time, mileage rate, packaging; fee charged",
+    "Cost per delivery, margin, deliveries per hour",
+    "Signature/photo not stored; note field only; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 3 runs with hand-computed cost per delivery, failed/reattempt counts, 390px width. No addresses or patient names stored beyond area code/text the user types; warning banner.",
+   "evidence_refs": [
+    "R4"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D13",
+   "niche": "pharmacy front-desk admin",
+   "name": "Front-End Margin and Reorder Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Spreadsheet for OTC and front-store lines showing margin per category against the 2014 Hamacher reference (labelled), reorder points, dead stock and cash tied up on the shelf.",
+   "persona": "Independent pharmacy owner or front-end buyer",
+   "pain_points": "Rx margins squeezed; front-end data scarce and dated; owners lack category margin view",
+   "pitch_points": "Category margin in one view; reorder list; dead-stock cash; shelf plan",
+   "features": [
+    "Item sheet: SKU, category, cost, price, on hand, reorder point, last sold date",
+    "Margin per item and category; weighted blended margin",
+    "Reorder list by supplier; dead stock after N days (user)",
+    "Reference panel: 38.2% OTC/personal care vs 21% Rx (2014 survey, dated, not a target)",
+    "Sample data 40 items"
+   ],
+   "build_spec": "openpyxl live formulas (SUMIFS), conditional formatting; LibreOffice recalc with hand-computed category margins.",
+   "evidence_refs": [
+    "R3",
+    "R1"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  },
+  {
+   "id": "d20261205-D14",
+   "niche": "pharmacy front-desk admin",
+   "name": "Front Desk Onboarding and Task Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Printable 30-60-90 day plan for new front-end staff with opening/closing checklists, customer-service scripts and a flu-clinic admin planner; clinical competencies are left to the pharmacist and board logbooks.",
+   "persona": "Pharmacy owner or manager hiring front-end staff",
+   "pain_points": "Most independents struggle to hire front-end staff; onboarding is ad hoc",
+   "pitch_points": "Week-by-week plan; sign-off sheet; daily checklists; seasonal clinic admin planner",
+   "features": [
+    "30-60-90 plan for register, inventory, will-call and delivery admin",
+    "Opening/closing/weekly checklists",
+    "Phone and counter scripts (non-clinical, refer to pharmacist)",
+    "Seasonal clinic admin planner (booking, supplies checklist user fills, signage)",
+    "Sign-off sheet; note to use board-issued logs for technician training"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. No clinical or legal content; every page says 'adapt to your board and policies'.",
+   "evidence_refs": [
+    "R5",
+    "R6"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no physio, optical or pharmacy products). Nearest generic: Inventory tracker with reorder alerts, Sales CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY. Stores no clinical or health data: patient/order IDs or initials only, data stays in the browser/file on the user's device; not a HIPAA/GDPR compliance tool."
+  }
+ ]
+}
