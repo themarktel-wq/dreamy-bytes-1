@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Address Gate: COD Address Quality Checker</title><style>:root{--a:#0f6b5c;--bg:#f4f8f7;--card:#fff;--ink:#1b2a27;--mut:#5b6b67;--line:#d6e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.92;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,textarea,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;margin:1px 3px 1px 0}.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.score{font-size:34px;font-weight:700}.note{font-size:12px;color:var(--mut)}pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.hide{display:none}</style></head><body>
+<header><h1>Address Gate</h1><p>Check a cash-on-delivery address before you dispatch. Get a score, the missing details and a ready confirmation message in English and Roman Urdu.</p></header>
+<main>
+<section class="card"><h2>Check one order</h2>
+<div class="grid"><div><label>Customer name</label><input id="name"></div><div><label>Phone</label><input id="phone" placeholder="03XX-XXXXXXX or +92 3XX XXXXXXX"></div><div><label>City</label><input id="city"></div></div>
+<div style="margin-top:10px"><label>Delivery address</label><textarea id="addr" rows="3"></textarea></div>
+<div class="row"><button id="check">Check address</button><button class="sec" id="sample">Load a sample</button><button class="sec" id="clear">Clear</button></div>
+<div id="result" class="hide" style="margin-top:12px"><div class="row"><span class="score" id="score"></span><span id="grade"></span></div><div id="issues"></div>
+<div class="cols"><div><label>Confirmation message (English)</label><pre id="msgEn"></pre><button class="sec" data-copy="msgEn">Copy</button></div><div><label>Confirmation message (Roman Urdu)</label><pre id="msgUr"></pre><button class="sec" data-copy="msgUr">Copy</button></div></div></div></section>
+<section class="card"><h2>Batch: paste many orders</h2><p class="note">One order per line: name, phone, address, city (CSV, quotes allowed for commas inside the address). A header line is fine.</p>
+<textarea id="batch" rows="6"></textarea><div class="row"><button id="runBatch">Check all</button><button class="sec" id="exp">Export results (CSV)</button></div>
+<div class="tw"><table id="bt" class="hide"><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Score</th><th>Status</th><th>Missing / warnings</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card"><h2>Settings (editable lists)</h2><div class="grid" id="settings"></div><div class="row"><button class="sec" id="resetSet">Reset lists to defaults</button></div>
+<p class="note">This is a keyword and pattern check, not a map lookup or courier address validation. It cannot tell if a street really exists. Use it to ask the right questions before dispatch. Lists are saved in this browser only.</p></section>
+</main>
+<script>
+var KEY='addressGate.v1';
+var DEF={minLen:20,streetWords:'sector,block,phase,street,st,road,rd,gali,mohalla,colony,town,society,chowk,bazaar,market,scheme,avenue,lane,nagar,sharif,abad,park,gulshan,defence,dha,bahria',landmarkWords:'near,opposite,opp,behind,beside,next to,front of,mosque,masjid,school,hospital,bank,petrol,pump,chowk,jamia,madrassa,park,plaza,mall,station,stop',cities:'karachi,lahore,islamabad,rawalpindi,faisalabad,multan,peshawar,quetta,hyderabad,sialkot,gujranwala,bahawalpur,sargodha,sukkur,larkana,abbottabad,mardan,sahiwal,gujrat,jhelum,rahim yar khan,sheikhupura,mirpur,muzaffarabad'};
+var SET;function loadSet(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')return Object.assign({},DEF,s)}catch(e){}return Object.assign({},DEF)}SET=loadSet();
+function saveSet(){try{localStorage.setItem(KEY,JSON.stringify(SET))}catch(e){}}
+function list(s){return String(s||'').split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean)}
+function normPhone(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('0092')===0)d=d.slice(2);if(d.indexOf('92')===0&&d.length===12)return'0'+d.slice(2);if(d.length===10&&d[0]==='3')return'0'+d;return d}
+function phoneOk(p){return /^03\d{9}$/.test(normPhone(p))}
+function hasWord(text,words){var t=' '+text.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g,' ')+' ';return words.some(function(w){return t.indexOf(' '+w.replace(/[^a-z0-9؀-ۿ ]+/g,' ').trim()+' ')>=0})}
+var W={phone:20,length:10,number:20,street:20,landmark:15,city:15};
+function scoreAddress(r,seen){var a=String(r.address||'').trim(),miss=[],warn=[],sc=0;
+ if(phoneOk(r.phone))sc+=W.phone;else miss.push('phone');
+ if(a.length>=Number(SET.minLen))sc+=W.length;else miss.push('length');
+ if(/\d/.test(a))sc+=W.number;else miss.push('number');
+ if(hasWord(a,list(SET.streetWords)))sc+=W.street;else miss.push('street');
+ if(hasWord(a,list(SET.landmarkWords)))sc+=W.landmark;else miss.push('landmark');
+ var cities=list(SET.cities),c=String(r.city||'').trim().toLowerCase();
+ if((c&&cities.indexOf(c)>=0)||hasWord(a,cities))sc+=W.city;else miss.push('city');
+ var np=normPhone(r.phone);if(seen&&np&&seen[np])warn.push('duplicate');
+ if(seen&&np)seen[np]=(seen[np]||0)+1;
+ return{score:sc,missing:miss,warnings:warn,grade:sc>=80?'Good':sc>=50?'Needs details':'Incomplete'}}
+var LBL={phone:'Phone is not a valid Pakistani mobile (03XX-XXXXXXX)',length:'Address is too short',number:'No house, shop or flat number',street:'No area, sector, block or street',landmark:'No landmark',city:'City missing or not in your list',duplicate:'Same phone already used in this session'};
+var QEN={phone:'Please share a correct mobile number (03XX-XXXXXXX).',length:'Please send your complete delivery address.',number:'What is your house / shop / flat number?',street:'Which area, sector, block or street is it?',landmark:'Please share a nearby landmark (mosque, school, shop or chowk).',city:'Which city is the order for?'};
+var QUR={phone:'Barah-e-meherbani sahi mobile number bhejein (03XX-XXXXXXX).',length:'Barah-e-meherbani apna poora delivery address bhejein.',number:'Aap ka ghar / dukan / flat number kya hai?',street:'Kaun sa area, sector, block ya gali hai?',landmark:'Qareeb koi nishani (masjid, school, dukan ya chowk) bata dein.',city:'Order kis shehar ke liye hai?'};
+function messages(r,res){var n=String(r.name||'').trim()||'customer',qs=res.missing;
+ if(!qs.length)return{en:'Hello '+n+', thank you for your order. Your delivery address: '+r.address.trim()+', '+(r.city||'').trim()+'. Please reply YES to confirm so we can dispatch.',ur:'Assalam o alaikum '+n+', aap ke order ka shukriya. Aap ka delivery address: '+r.address.trim()+', '+(r.city||'').trim()+'. Dispatch ke liye barah-e-meherbani YES likh kar confirm karein.'};
+ return{en:'Hello '+n+', thank you for your order. Before we dispatch we need a few details:\n'+qs.map(function(q,i){return(i+1)+'. '+QEN[q]}).join('\n')+'\nPlease reply with these and we will ship it.',ur:'Assalam o alaikum '+n+', aap ke order ka shukriya. Dispatch se pehle kuch maloomat chahiye:\n'+qs.map(function(q,i){return(i+1)+'. '+QUR[q]}).join('\n')+'\nBarah-e-meherbani yeh bata dein, hum order bhej dein ge.'}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SEEN={};
+function tagCls(g){return g==='Good'?'t-ok':g==='Needs details'?'t-warn':'t-bad'}
+function checkOne(){var r={name:v('name'),phone:v('phone'),address:v('addr'),city:v('city')},res=scoreAddress(r,SEEN),m=messages(r,res);
+ document.getElementById('result').classList.remove('hide');document.getElementById('score').textContent=res.score;
+ document.getElementById('grade').innerHTML='<span class="tag '+tagCls(res.grade)+'">'+res.grade+'</span> <span class="note">out of 100</span>';
+ document.getElementById('issues').innerHTML=res.missing.concat(res.warnings).map(function(k){return'<span class="tag '+(k==='duplicate'?'t-warn':'t-bad')+'">'+esc(LBL[k])+'</span>'}).join('')||'<span class="tag t-ok">Nothing missing</span>';
+ document.getElementById('msgEn').textContent=m.en;document.getElementById('msgUr').textContent=m.ur;return res}
+function v(id){return document.getElementById(id).value}
+function parseCSV(t){var rows=[],row=[],f='',q=false,i=0;t=String(t||'').replace(/\r/g,'');
+ for(;i<t.length;i++){var ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'){row.push(f);rows.push(row);row=[];f=''}else f+=ch}
+ if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})})}
+var LAST=[];
+function runBatch(){var rows=parseCSV(v('batch'));if(rows.length&&/^name$/i.test((rows[0][0]||'').trim())&&/phone/i.test(rows[0][1]||''))rows.shift();
+ var seen={};LAST=rows.map(function(c,i){var r={name:(c[0]||'').trim(),phone:(c[1]||'').trim(),address:(c[2]||'').trim(),city:(c[3]||'').trim()},res=scoreAddress(r,seen);return{n:i+1,r:r,res:res}});
+ var tb='';LAST.forEach(function(x){var tags=x.res.missing.concat(x.res.warnings).map(function(k){return'<span class="tag '+(k==='duplicate'?'t-warn':'t-bad')+'">'+esc(k)+'</span>'}).join('')||'<span class="tag t-ok">ok</span>';
+  tb+='<tr><td>'+x.n+'</td><td>'+esc(x.r.name)+'</td><td>'+esc(x.r.phone)+'</td><td><b>'+x.res.score+'</b></td><td><span class="tag '+tagCls(x.res.grade)+'">'+x.res.grade+'</span></td><td>'+tags+'</td></tr>'});
+ document.querySelector('#bt tbody').innerHTML=tb;document.getElementById('bt').classList.toggle('hide',!LAST.length)}
+function csvOut(){var q=function(s){s=String(s==null?'':s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ var L=[['name','phone','address','city','score','status','missing','warnings'].join(',')];
+ LAST.forEach(function(x){L.push([x.r.name,x.r.phone,x.r.address,x.r.city,x.res.score,x.res.grade,x.res.missing.join(' '),x.res.warnings.join(' ')].map(q).join(','))});return L.join('\n')}
+var SF=[['minLen','Minimum address length (characters)','number'],['streetWords','Area / street words (comma separated)','text'],['landmarkWords','Landmark words','text'],['cities','Cities you deliver to','text']];
+function drawSet(){var h='';SF.forEach(function(f){h+='<div><label>'+f[1]+'</label>'+(f[2]==='number'?'<input data-k="'+f[0]+'" type="number" value="'+esc(SET[f[0]])+'">':'<textarea data-k="'+f[0]+'" rows="3">'+esc(SET[f[0]])+'</textarea>')+'</div>'});
+ document.getElementById('settings').innerHTML=h;Array.prototype.forEach.call(document.querySelectorAll('#settings [data-k]'),function(i){i.oninput=function(){SET[i.dataset.k]=i.type==='number'?(+i.value||0):i.value;saveSet()}})}
+var SAMPLES=[['Ali Raza','0300-1234567','House 12, Street 5, Block C, Gulshan-e-Iqbal, near Al-Noor Masjid','Karachi'],['Sana Malik','+92 321 7654321','Shop 4 main market','Lahore'],['Hamza','0211234567','Ghar number 45, Gali 3, Mohalla Shah Din, opposite Jamia Masjid','Multan']];
+var si=0;
+document.getElementById('check').onclick=checkOne;
+document.getElementById('sample').onclick=function(){var s=SAMPLES[si++%SAMPLES.length];document.getElementById('name').value=s[0];document.getElementById('phone').value=s[1];document.getElementById('addr').value=s[2];document.getElementById('city').value=s[3];SEEN={};checkOne()};
+document.getElementById('clear').onclick=function(){['name','phone','addr','city'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('result').classList.add('hide');SEEN={}};
+document.getElementById('runBatch').onclick=runBatch;
+document.getElementById('exp').onclick=function(){var b=new Blob([csvOut()],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='address-gate-results.csv';document.body.appendChild(a);a.click();a.remove()};
+document.getElementById('resetSet').onclick=function(){SET=Object.assign({},DEF);saveSet();drawSet()};
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.onclick=function(){var t=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(t)}catch(e){}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});
+document.getElementById('batch').value='name,phone,address,city\nAli Raza,0300-1234567,"House 12, Street 5, Block C, Gulshan-e-Iqbal, near Al-Noor Masjid",Karachi\nSana Malik,+92 321 7654321,Shop 4 main market,Lahore\nHamza,0211234567,Lahore,';
+drawSet();
+</script></body></html>
