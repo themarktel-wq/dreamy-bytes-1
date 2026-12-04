@@ -126,7 +126,7 @@ def hero(E, cfg, img):
     picks = [next(x for x in cfg.PRODUCTS if x["slug"] == s) for s in cfg.SITE["hero_slides"]]
     sl = "".join(f'<a class="cp-slide{" on" if i == 0 else ""}" href="products/{p["slug"]}.html"><img src="{img(p)}" alt="{escape(p["name"])}" width="640" height="360"></a>' for i, p in enumerate(picks))
     dots = "".join(f'<button class="cp-dot{" on" if i == 0 else ""}" aria-label="Show {escape(p["name"])}"></button>' for i, p in enumerate(picks))
-    return (f'<div class="cp-hero fade d3"><div class="cp-win"><div class="cp-bar"><i></i><i></i><i></i><span>runwell library</span></div>'
+    return (f'<div class="cp-hero fade d3"><div class="cp-win"><div class="cp-bar"><i></i><i></i><i></i><span>{escape(cfg.BRAND["wordmark"])} · library</span></div>'
             f'<div class="cp-track">{sl}</div></div><div class="cp-dots">{dots}</div>'
             f'<div class="cp-float cp-f1"><b>✓ 16 automation kits</b><span>Zapier · Make · n8n</span></div><div class="cp-float cp-f2"><b>Human-in-the-loop</b><span>review steps built in</span></div></div>')
 
@@ -200,3 +200,85 @@ SITE_JS = r"""
 
 def site_js(E, cfg):
     return SITE_JS
+
+
+# ================================================================ v2 motion layer (Orbit Digital): orbit hero, gradient headline, count-ups, tilt cards, shine CTAs
+_css_v1, _js_v1 = site_css, SITE_JS
+
+MOTION_CSS = """
+.hero{position:relative;overflow:hidden}.hero .wrap{position:relative;z-index:1}
+.orb-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb-blob{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(70px);opacity:.45;animation:blob 18s ease-in-out infinite}
+.orb-blob.b1{background:#BFD0FF;left:-140px;top:-160px}.orb-blob.b2{background:#C8F5E6;right:-160px;top:120px;animation-delay:-6s}.orb-blob.b3{background:#FFD9CC;left:35%;bottom:-260px;animation-delay:-12s}
+@keyframes blob{33%{transform:translate(60px,40px) scale(1.08)}66%{transform:translate(-40px,30px) scale(.95)}}
+.orb-rings{position:absolute;right:-180px;top:50%;width:900px;height:900px;transform:translateY(-50%)}
+.orb-ring{position:absolute;inset:0;margin:auto;border:1.5px dashed rgba(46,91,255,.18);border-radius:50%;animation:spin 40s linear infinite}
+.orb-ring.r2{width:70%;height:70%;animation-duration:28s;animation-direction:reverse;border-color:rgba(20,184,143,.22)}.orb-ring.r3{width:42%;height:42%;animation-duration:18s;border-color:rgba(255,107,74,.2)}
+.orb-ring i{position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:#2E5BFF;box-shadow:0 0 18px #2E5BFF}.orb-ring.r2 i{background:#14B88F;box-shadow:0 0 18px #14B88F}.orb-ring.r3 i{background:#FF6B4A;box-shadow:0 0 18px #FF6B4A}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spot{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(46,91,255,.12),transparent 60%);pointer-events:none;transform:translate(-50%,-50%);transition:opacity .4s;z-index:0}
+.hero h1 .hl{background:linear-gradient(90deg,#2E5BFF,#14B88F,#7A4DFF,#2E5BFF)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:up .9s cubic-bezier(.2,.8,.2,1) .15s forwards,grad 6s linear 1s infinite}
+@keyframes grad{to{background-position:300% 0}}
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(46,91,255,.7)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+.btn.ghost::after,.chip::after{display:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stats>div{background:#fff;border:1.5px solid #E6E8EE;border-radius:18px;padding:22px;text-align:center;opacity:0;transform:translateY(20px) scale(.97);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.stats>div.in{opacity:1;transform:none}.stats b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:40px;color:#0E1116;letter-spacing:-.03em}.stats span{font-size:14px;color:#5B6472}
+.card{transform-style:preserve-3d;will-change:transform}.card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.card:hover .thumb::after{transform:translateX(120%)}
+.reveal.card{transform:translateY(34px) scale(.98)}.reveal.card.in{transform:none}
+.steps{position:relative}.steps::before{content:"";position:absolute;left:0;right:0;top:-18px;height:3px;border-radius:3px;background:linear-gradient(90deg,#2E5BFF,#14B88F);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform .2s linear}
+.steps b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#EEF2FF;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.steps>div.in b{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.bundle{position:relative;isolation:isolate}.bundle::before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:3px;background:conic-gradient(from var(--a,0deg),#2E5BFF,#14B88F,#FF6B4A,#7A4DFF,#2E5BFF);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:1;pointer-events:none;animation:rot 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes rot{to{--a:360deg}}
+.bundle .pb{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+.marquee .track{animation-duration:38s}
+.cp-win{transition:transform .2s linear}
+.faq details{transition:background .3s,box-shadow .3s}.faq details[open]{box-shadow:0 18px 36px -26px rgba(14,17,22,.4)}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.orb-rings{right:-420px;opacity:.6}.spot{display:none}}
+@media (prefers-reduced-motion:reduce){.orb-ring,.orb-blob,.btn::after,.bundle::before,.bundle .pb,.hero h1 .hl{animation:none!important}.stats>div{opacity:1;transform:none}}
+"""
+
+MOTION_JS = r"""
+(function(){
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, hero = document.querySelector('.hero');
+  if (hero) { const bg = document.createElement('div'); bg.className = 'orb-bg';
+    bg.innerHTML = '<div class="orb-blob b1"></div><div class="orb-blob b2"></div><div class="orb-blob b3"></div><div class="orb-rings"><div class="orb-ring"><i></i></div><div class="orb-ring r2"><i></i></div><div class="orb-ring r3"><i></i></div></div><div class="spot"></div>';
+    hero.prepend(bg); const spot = bg.querySelector('.spot');
+    hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(); spot.style.left = (e.clientX - r.left) + 'px'; spot.style.top = (e.clientY - r.top) + 'px'; });
+    const win = document.querySelector('.cp-win');
+    if (win && !rm) hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      win.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`; }); }
+  // stats band with count-up (real catalogue facts)
+  const how = document.getElementById('how'), D = window.SETUP;
+  if (how && D) { const cats = new Set(D.products.map(p => p.catName)).size;
+    const st = document.createElement('div'); st.className = 'stats wrap';
+    st.innerHTML = [[D.products.length, '', 'automation kits'], [3, '', 'platforms: Zapier · Make · n8n'], [cats, '', 'business areas'], [14, '-day', 'file guarantee']]
+      .map(([n, s, l]) => `<div><b data-n="${n}" data-s="${s}">0${s}</b><span>${l}</span></div>`).join('');
+    how.parentNode.insertBefore(st, how); }
+  const count = el => { const n = +el.dataset.n, s = el.dataset.s, t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + s; if (k < 1) requestAnimationFrame(f); }; rm ? el.textContent = n + s : requestAnimationFrame(f); };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); const b = e.target.querySelector('b[data-n]'); if (b) count(b); io.unobserve(e.target); } }), { threshold: .3 }) : null;
+  document.querySelectorAll('.stats>div').forEach((el, i) => { el.style.transitionDelay = i * 110 + 'ms'; io ? io.observe(el) : (el.classList.add('in'), count(el.querySelector('b'))); });
+  // 3D tilt on cards
+  if (!rm && matchMedia('(hover:hover)').matches) document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`; });
+    c.addEventListener('mouseleave', () => { c.style.transform = ''; }); });
+  // steps progress line draws with scroll
+  const steps = document.querySelector('.steps');
+  if (steps) { const upd = () => { const r = steps.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .8))); steps.style.setProperty('--p', p); };
+    addEventListener('scroll', upd, { passive: true }); upd(); }
+})();
+"""
+
+
+def site_css(E, cfg):
+    return _css_v1(E, cfg) + MOTION_CSS
+
+
+def site_js(E, cfg):
+    return _js_v1 + MOTION_JS

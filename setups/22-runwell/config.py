@@ -1,4 +1,4 @@
-"""Setup 22 — Runwell (International / US): AI automation kits for small businesses, agencies and operators.
+"""Setup 22 — Orbit Digital (International / US): AI automation kits for small businesses, agencies and operators.
 Concept: canvas-pro. Professional catalog + conversion-focused product pages (one per kit) + walkthrough video."""
 import json
 import os
@@ -6,17 +6,17 @@ from html import escape
 import filegen
 
 BRAND = dict(
-    name="Runwell", wordmark="runwell", domain="runwell.co", market="intl", concept="canvas-pro",
+    name="Orbit Digital", wordmark="orbit digital", domain="orbitdigital.co", market="intl", concept="canvas-pro",
     extra_fonts=["Plus Jakarta Sans:wght@500;600;700;800"],
-    tagline="AI automation kits that keep your business running well",
+    tagline="AI automation kits that keep your business in motion",
     promise="16 ready-to-build AI automation kits for sales, marketing, support and operations — each with a workflow map, build guide for Zapier, Make or n8n, AI prompts, test checklist and guardrails.",
-    name_story="'Run' + 'well' — systems that run smoothly in the background while you do the real work.",
+    name_story="'Orbit' — automations that circle your business nonstop, in the background, while you do the real work.",
     primary="#2E5BFF", accent="#14B88F", highlight="#DCE3FF", green="#14B88F", ink="#0E1116", paper="#F6F7F9", soft="#EEF2FF",
-    display_font="Plus Jakarta Sans", jpeg=True, handle="@runwell",
+    display_font="Plus Jakarta Sans", jpeg=True, handle="@orbitdigital.co",
     support="Questions? Reply to your receipt email — we answer within 1 business day (US Eastern).",
     license_note="Single-business licence: use the kits in your own business, or build them for your clients. Reselling or sharing the kit files is not allowed.",
-    contact_line="hello@runwell.co",
-    banner_line="Automations that [[run well.]]",
+    contact_line="hello@orbitdigital.co",
+    banner_line="Your business, [[on autopilot.]]",
     banner_sub="16 AI automation kits for sales, marketing, support & ops",
     banners={"og-image": (1200, 630), "linkedin-banner": (1584, 396), "x-header": (1500, 500)},
 )
@@ -213,13 +213,13 @@ def EXTRA_PRODUCT_FILES(out, cfg):
             pdfgen.build_pdf(os.path.join(out, f"{p['id']:02d}-{p['slug']}-guide.pdf"), dict(p, cat=cfg.CATEGORIES[p["cat"]], style=cfg.CAT_STYLE[p["cat"]]), guide(k))
 
 
-BUNDLE = dict(name="Runwell Complete Library", tagline="All 16 AI automation kits + the playbook and ROI planner.", price=199, mrp=sum(p["mrp"] for p in PRODUCTS))
+BUNDLE = dict(name="Orbit Digital Complete Library", tagline="All 16 AI automation kits + the playbook and ROI planner.", price=199, mrp=sum(p["mrp"] for p in PRODUCTS))
 
 SITE = dict(
     lang="en",
     bar="Complete Library: all 16 kits for [[$199]]",
     kicker="AI automation kits",
-    h1=("Automations that", "run well."),
+    h1=("Put your business", "on autopilot."),
     lead="Ready-to-build AI automation kits for sales, marketing, support and operations. Workflow maps, build guides for Zapier, Make and n8n, tested prompts and [[human review built in.]]",
     trust=["Instant download", "Zapier · Make · n8n", "14-day file guarantee"],
     hero_covers=["ai-lead-enrichment-routing", "ai-support-ticket-triage", "invoice-receipt-processing"],
@@ -349,7 +349,22 @@ main.wrap{padding-bottom:40px}
 .w{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}.w.in{opacity:1;transform:none}
 .cp-progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#2E5BFF;z-index:100}
 @media(max-width:900px){.pd-top,.pd-two{grid-template-columns:1fr}.pd-buy{position:static;order:1}.pd-gallery{display:contents}.pd-gallery img{order:0}.pd-flowcard{order:2;margin-top:0}.pd-flowcard ol{grid-template-columns:1fr 1fr}.pd-cards,.pd-rels{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.w{opacity:1;transform:none}}
+html,body{overflow-x:clip}.pd-top{position:relative}.pd-top::before{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;border:1.5px dashed rgba(46,91,255,.18);animation:spin 40s linear infinite;z-index:-1}
+.pd-top::after{content:"";position:absolute;left:-160px;top:40px;width:460px;height:460px;border-radius:50%;background:#C8F5E6;filter:blur(80px);opacity:.45;z-index:-1;animation:blob 16s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes blob{50%{transform:translate(60px,40px) scale(1.1)}}
+.pd-gallery img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.pd-gallery img:hover{transform:scale(1.02)}
+.pd-flowcard ol{position:relative}.pd-flowcard li{position:relative;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}.pd-flowcard li.in{opacity:1;transform:none}
+.pd-flowcard li.in .pd-ic{animation:icpop .6s cubic-bezier(.3,1.6,.5,1) both,glow 2.8s ease-in-out infinite 1s}
+@keyframes icpop{0%{transform:scale(.3)}100%{transform:scale(1)}}@keyframes glow{50%{box-shadow:0 0 0 6px rgba(46,91,255,.12)}}
+.pd-cta{position:relative;overflow:hidden;animation:ctaglow 2.6s ease-in-out infinite}@keyframes ctaglow{50%{box-shadow:0 0 0 7px rgba(46,91,255,.16)}}
+.btn{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.pd-buy{animation:buyin .8s cubic-bezier(.2,.8,.2,1) .15s forwards}@keyframes buyin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.pd-price .now{display:inline-block;animation:pricepop .7s cubic-bezier(.3,1.6,.5,1) both .6s}@keyframes pricepop{from{transform:scale(.6);opacity:0}}
+.pd-cards>div,.pd-box,.pd-rel{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.pd-cards>div:hover,.pd-box:hover{transform:translateY(-4px);box-shadow:0 24px 40px -30px rgba(14,17,22,.45)}
+.pd-final{position:relative;overflow:hidden}.pd-final::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(46,91,255,.35),transparent 30%);animation:spin 8s linear infinite}.pd-final>*{position:relative}
+@media (prefers-reduced-motion:reduce){.w{opacity:1;transform:none}.pd-top::before,.pd-top::after,.pd-cta,.btn::after,.pd-final::before{animation:none}.pd-flowcard li{opacity:1;transform:none}}
 """
 
 PDP_JS = r"""
@@ -363,12 +378,15 @@ PDP_JS = r"""
   document.querySelectorAll('.pd-h1, .pd-sec h2, .pd-final h2').forEach(split);
   const show = el => { el.classList.add('in'); el.querySelectorAll('.w').forEach(w => w.classList.add('in')); };
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: .15 }) : null;
-  document.querySelectorAll('.reveal, .pd-h1, .pd-sec h2').forEach((el, i) => { if (el.matches('.pd-flowcard li, .pd-cards>div')) el.style.transitionDelay = (i % 4) * 110 + 'ms'; io ? io.observe(el) : show(el); });
+  document.querySelectorAll('.reveal, .pd-h1, .pd-sec h2').forEach((el, i) => { if (el.matches('.pd-flowcard li, .pd-cards>div')) el.style.transitionDelay = (i % 4) * 160 + 'ms'; io ? io.observe(el) : show(el); });
+  const card = document.querySelector('.pd-gallery img');
+  if (card && matchMedia('(hover:hover)').matches) { card.addEventListener('mousemove', e => { const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) scale(1.02)`; }); card.addEventListener('mouseleave', () => card.style.transform = ''); }
 })();
 """
 
 POSTS = [
-    dict(slug="launch", kind="flow", tint="start", tag="launch", head="Automations that [[run well.]]", size=96, sub="16 AI automation kits for Zapier, Make and n8n.",
+    dict(slug="launch", kind="flow", tint="start", tag="launch", head="Your business, [[on autopilot.]]", size=96, sub="16 AI automation kits for Zapier, Make and n8n.",
          nodes=[("form", "New lead submitted"), ("ai", "AI scores + summarizes"), ("crm", "CRM updated, owner assigned"), ("mail", "Personal reply drafted")]),
     dict(slug="first", kind="list", tint="sales", tag="start here", head="Automate [[these]] first", size=96,
          items=["Replying to new leads", "Sorting support tickets", "Typing invoice data", "Writing meeting recaps", "Repurposing content"]),
@@ -382,12 +400,12 @@ POSTS = [
     dict(slug="library", kind="offer", tint="start", tag="complete library", head="All 16 kits. [[$199]]", size=96, cta="Get it"),
 ]
 CAPTIONS = [
-    "Automations that run well. ⚙️\nRunwell: 16 AI automation kits for sales, marketing, support and ops — workflow maps, Zapier/Make/n8n build guides, tested prompts, human review built in. Link in bio.\n#automation #nocode #AI #smallbusiness",
+    "Your business, on autopilot. ⚙️\nOrbit Digital: 16 AI automation kits for sales, marketing, support and ops — workflow maps, Zapier/Make/n8n build guides, tested prompts, human review built in. Link in bio.\n#automation #nocode #AI #smallbusiness",
     "Not sure what to automate first? Start with what you repeat daily: lead replies, ticket sorting, invoice entry, meeting recaps, content repurposing.\n#productivity #operations",
     "Ticket triage before vs after: AI tags topic and urgency, routes it, and suggests a reply from your docs. Your agent still sends it.\n#customersupport #AI",
     "Invoices that file themselves: extract vendor and totals, save the file, flag anything unusual for a person.\n#bookkeeping #automation",
     "Our rule: AI drafts, people decide. Strict outputs, 'unknown' over guesses, and fallbacks for failures.\n#responsibleAI #nocode",
-    "The Complete Library: all 16 kits + playbook + ROI planner for $199.\n#runwell #zapier #n8n #make",
+    "The Complete Library: all 16 kits + playbook + ROI planner for $199.\n#orbitdigital #zapier #n8n #make",
 ]
 POSTING_NOTE = "Posting plan: LinkedIn + X first (operators, founders, agencies), then Instagram. One post a day for 6 days; show your own builds, never clients' data."
 
@@ -397,7 +415,7 @@ ADS = [
     dict(slug="ticket-triage", kind="product", tint="support", product="ai-support-ticket-triage", tag="support", head="Tickets that [[sort themselves]]", size=88, cta="Get the kit"),
 ]
 AD_COPY = [
-    ("16 ready-to-build AI automation kits for sales, marketing, support and ops. Zapier, Make and n8n guides, tested prompts, human review built in. $199.", "Runwell Complete Library", "Shop now"),
+    ("16 ready-to-build AI automation kits for sales, marketing, support and ops. Zapier, Make and n8n guides, tested prompts, human review built in. $199.", "Orbit Digital Complete Library", "Shop now"),
     ("New lead → AI summary + fit score → CRM record → alert to the right rep. Build it in an afternoon.", "AI Lead Enrichment & Routing", "Shop now"),
     ("AI tags topic, urgency and sentiment, routes the ticket and suggests a reply from your docs. Agents stay in control.", "AI Support Ticket Triage", "Shop now"),
 ]
@@ -408,11 +426,11 @@ RESEARCH_SUMMARY = ("**Why this niche:** US small businesses and agencies use no
                     "with human review. Kits are tool-agnostic build guides with structured prompts, which stay useful as platform features change.")
 LAUNCH_LOCAL = ""
 LAUNCH_INTL = """1. **Checkout** — create the 16 kits + Complete Library on Gumroad / Lemon Squeezy / Stripe Payment Links; upload files from `01-Products`.
-2. **Website** — replace every `#buy-<slug>` link (home page and `products/*.html`) with your checkout links, then drag `02-Website` onto app.netlify.com/drop; connect runwell.co.
+2. **Website** — replace every `#buy-<slug>` link (home page and `products/*.html`) with your checkout links, then drag `02-Website` onto app.netlify.com/drop; connect orbitdigital.co (or your domain).
 3. **SEO** — submit `sitemap.xml` in Google Search Console; each kit has its own page with Product + FAQ structured data.
 4. **Socials** — logo + banners from `03-Logo-and-Banners`; post the 6 posts with captions (LinkedIn + X first).
 5. **Ads** — ads 01 and 02 (`Ad-Copy.pdf`), Sales objective, $30–50/day."""
-OPEN_ITEMS = ("- Name check: web search found no AI automation company named 'Runwell' (4 Dec 2026); run a USPTO trademark search and buy runwell.co + handles.\n"
+OPEN_ITEMS = ("- Name: 'Orbit Digital' was chosen by the owner. Web search (4 Dec 2026) found an existing New York agency called Orbit Digital (web development + digital marketing) — run a USPTO trademark search and consider a distinct domain/handle (e.g. orbitdigital.co) before launch.\n"
               "- Checkout links are `#buy-<slug>` placeholders.\n"
               "- Platform names (Zapier, Make, n8n, OpenAI, Anthropic, Google) are used only to describe compatibility; no affiliation is implied.")
 
