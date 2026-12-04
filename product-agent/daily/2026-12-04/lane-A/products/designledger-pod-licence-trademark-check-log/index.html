@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DesignLedger: Asset Licence and Trademark Check Log</title>
+<style>
+:root{--ink:#222a35;--mut:#5d6877;--bg:#f4f6fa;--line:#d9dfe9;--acc:#4338ca;--red:#b42318;--amb:#b45309;--grn:#157347}
+*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+header{background:var(--acc);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.93}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;color:var(--ink);cursor:pointer}nav button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 40px}section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}.card h2{margin:0 0 8px;font-size:17px}.card h3{margin:12px 0 6px;font-size:15px}
+.note{color:var(--mut);font-size:13px;margin:4px 0 10px}.warn{background:#fff7e6;border:1px solid #f0c36d;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #bfc8d6;border-radius:8px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:5px 4px;font-size:13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);white-space:nowrap}td input,td select{padding:6px;font-size:13px}
+#at{min-width:1100px}#ct{min-width:820px}#dt{min-width:520px}
+.pill{display:inline-block;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}.pill.red{background:var(--red)}.pill.amber{background:var(--amb)}.pill.green{background:var(--grn)}
+.chk li{margin:3px 0;list-style:none}.chk .y::before{content:"\2714  ";color:var(--grn)}.chk .n::before{content:"\2716  ";color:var(--red)}.chk .na::before{content:"-  ";color:var(--mut)}.chk ul{padding:0;margin:6px 0}
+button.btn,label.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;display:inline-block;margin:0}button.btn.alt,label.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.sm{padding:4px 9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg{font-size:13px;color:var(--mut);min-height:18px}
+#sheet{display:none;color:#000}#sheet h1{margin:0 0 4px}#sheet table{margin:6px 0}#sheet th,#sheet td{border:1px solid #c9d0dc;padding:5px 7px;font-size:12px}
+@media print{header,nav,.noprint,main>section{display:none!important}main{padding:0}body{background:#fff}#sheet{display:block!important}}
+</style></head><body>
+<header><h1>DesignLedger</h1><p>Licence and trademark check records for print-on-demand designs. Works offline; nothing is uploaded.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<div class="warn"><b>Record keeper and checklist, not legal advice.</b> The risk flag only reflects what you type here. Your marketplace's IP policy, the licence text and the law where you sell decide what you may sell. Starting entries are examples.</div>
+<section id="s-ds" class="on"><div class="card"><h2>Add a design</h2><div class="grid"><div><label for="ntitle">Title</label><input id="ntitle"></div><div><label for="ntext">Text printed on the design (leave blank if none)</label><input id="ntext"></div></div><div class="row"><button class="btn" id="addD">Add design</button></div><p class="msg" id="mD" role="status"></p></div>
+<div class="card"><h2>Designs</h2><div class="tw"><table id="dt"><thead><tr><th>Title</th><th>Status</th><th>Risk</th><th>Why</th><th></th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="s-rc"><div class="card"><h2>Design record</h2><div class="grid"><div><label for="sel">Design</label><select id="sel"></select></div><div><label for="dtitle">Title</label><input id="dtitle"></div><div><label for="dtext">Text on the design</label><input id="dtext"></div><div><label for="dstat">Status</label><select id="dstat"><option>draft</option><option>live</option><option>removed</option></select></div><div><label for="ddate">Date</label><input id="ddate" type="date"></div><div><label for="dnote">Listings / URLs notes</label><input id="dnote"></div></div><div id="risk" style="margin-top:10px"></div></div>
+<div class="card"><h2>Assets used</h2><p class="note">Every element: your own artwork, stock, fonts, AI-generated elements and others. Commercial and print-on-demand permission must be Y with proof for a green flag.</p><div class="tw"><table id="at"><thead><tr><th>Type</th><th>Source</th><th>Licence name</th><th>Commercial</th><th>POD / merch</th><th>Attribution</th><th>Licence URL / note</th><th>Proof file</th><th>Date</th><th></th></tr></thead><tbody></tbody></table></div><div class="row noprint"><button class="btn" id="addA">Add asset</button></div></div>
+<div class="card"><h2>Checks run</h2><div class="tw"><table id="ct"><thead><tr><th>Check</th><th>Database / where</th><th>Query</th><th>Date</th><th>Result</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div><div class="row noprint"><button class="btn" id="addC">Add check</button></div></div>
+<div class="card chk"><h2>Pre-publish checklist</h2><div id="cl"></div><div class="row noprint"><button class="btn" id="evPrint">Print evidence sheet</button></div></div></section>
+<section id="s-rp"><div class="card"><h2>Designs by risk</h2><div class="grid" id="rk"></div><div class="tw" style="margin-top:10px"><table id="rt"><thead><tr><th>Risk</th><th>Design</th><th>Reasons</th></tr></thead><tbody></tbody></table></div><div class="row"><button class="btn alt" id="csv">Export designs (CSV)</button><button class="btn alt" id="exp">Back up (JSON)</button><label class="btn alt">Restore backup<input id="imp" type="file" accept="application/json" hidden></label><button class="btn alt" id="reset">Reset to examples</button></div><p class="msg" id="msg" role="status"></p></div></section>
+</main>
+<div id="sheet"></div>
+<script id="logic">
+const DG = (function(){
+  const yn = v => v === 'Y' || v === 'N' ? v : 'unknown';
+  const has = s => typeof s === 'string' && s.trim() !== '';
+  const CHK = { trademark: 'Trademark search', platform: 'Platform IP policy read', reverse: 'Reverse image search' };
+  function checklist(d, assets, checks){ const mine = assets.filter(a => a.design === d.id), cs = checks.filter(c => c.design === d.id); const out = []; const done = t => cs.some(c => c.type === t && has(c.date));
+    out.push({ key: 'assets', label: 'At least one asset recorded', ok: mine.length > 0 });
+    mine.forEach(a => { const nm = (a.type || 'asset') + ' "' + (a.source || '?') + '"'; out.push({ key: 'comm', label: nm + ': commercial use allowed', ok: a.commercial === 'Y', bad: a.commercial === 'N' ? 'no' : a.commercial === 'Y' ? '' : 'unknown' }); out.push({ key: 'pod', label: nm + ': print-on-demand / merchandise allowed', ok: a.pod === 'Y', bad: a.pod === 'N' ? 'no' : a.pod === 'Y' ? '' : 'unknown' }); out.push({ key: 'proof', label: nm + ': proof reference saved', ok: has(a.proof) }); if (a.attribution === 'Y') out.push({ key: 'attr', label: nm + ': attribution required, credit wording noted', ok: has(a.note) }); });
+    if (has(d.text)) out.push({ key: 'tm', label: 'Trademark search done for the text on the design', ok: done('trademark') }); else out.push({ key: 'tm', label: 'Trademark search (no text on this design)', ok: true, na: true });
+    out.push({ key: 'plat', label: 'Platform IP policy read', ok: done('platform') });
+    out.push({ key: 'rev', label: 'Reverse image search done', ok: done('reverse') });
+    const concern = cs.filter(c => c.result === 'concern').length; out.push({ key: 'concern', label: 'No check recorded a concern', ok: concern === 0 });
+    return out; }
+  function risk(d, assets, checks){ const mine = assets.filter(a => a.design === d.id), cs = checks.filter(c => c.design === d.id); const reasons = []; let level = 'green';
+    const red = [], amb = [];
+    mine.forEach(a => { const nm = (a.type || 'asset') + ' "' + (a.source || '?') + '"'; if (a.commercial !== 'Y') red.push(nm + ': commercial use ' + (a.commercial === 'N' ? 'not allowed' : 'unknown')); if (a.pod !== 'Y') red.push(nm + ': print-on-demand ' + (a.pod === 'N' ? 'not allowed' : 'unknown')); });
+    if (cs.some(c => c.result === 'concern')) red.push('a check recorded a concern');
+    if (!mine.length) amb.push('no assets recorded');
+    mine.forEach(a => { if (a.commercial === 'Y' && a.pod === 'Y' && !has(a.proof)) amb.push('"' + (a.source || '?') + '": no proof reference'); if (a.attribution === 'Y' && !has(a.note)) amb.push('"' + (a.source || '?') + '": attribution wording missing'); });
+    if (has(d.text) && !cs.some(c => c.type === 'trademark' && has(c.date))) amb.push('text on design but no trademark check');
+    if (!cs.some(c => c.type === 'platform' && has(c.date))) amb.push('platform IP policy not recorded as read');
+    if (!cs.some(c => c.type === 'reverse' && has(c.date))) amb.push('no reverse image search');
+    if (red.length) { level = 'red'; reasons.push(...red, ...amb); } else if (amb.length) { level = 'amber'; reasons.push(...amb); }
+    return { level, reasons }; }
+  function counts(designs, assets, checks){ const c = { red: 0, amber: 0, green: 0 }; designs.forEach(d => c[risk(d, assets, checks).level]++); return c; }
+  const csvCell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  function toCsv(designs, assets, checks){ return ['title,text,status,date,risk,assets,checks,reasons'].concat(designs.map(d => { const r = risk(d, assets, checks); return [d.title, d.text, d.status, d.date, r.level, assets.filter(a => a.design === d.id).length, checks.filter(c => c.design === d.id).length, r.reasons.join('; ')].map(csvCell).join(','); })).join('\n'); }
+  function validate(o){ return !!o && Array.isArray(o.designs) && Array.isArray(o.assets) && Array.isArray(o.checks); }
+  return { yn, has, CHK, checklist, risk, counts, toCsv, validate };
+})();
+if (typeof module !== 'undefined') module.exports = DG;
+</script>
+<script id="ui">
+(function(){
+const DEF = { sel: 'd1', designs: [{ id: 'd1', title: 'Retro sunset mountains', text: '', status: 'live', date: '2026-11-02', note: 'Listing notes (example)' }, { id: 'd2', title: 'Quote tee with stock font', text: 'Coffee first', status: 'draft', date: '2026-11-20', note: '' }, { id: 'd3', title: 'Cute cat sticker', text: '', status: 'draft', date: '2026-11-25', note: '' }],
+  assets: [{ id: 'a1', design: 'd1', type: 'own', source: 'My own illustration', licence: 'Own work', commercial: 'Y', pod: 'Y', attribution: 'N', note: '', proof: 'sunset-source.psd', date: '2026-10-30' }, { id: 'a2', design: 'd2', type: 'font', source: 'Example Font Foundry', licence: 'Example commercial licence', commercial: 'Y', pod: 'unknown', attribution: 'N', note: 'Check POD clause', proof: 'font-licence.pdf', date: '2026-11-18' }, { id: 'a3', design: 'd3', type: 'stock', source: 'Example Stock Site', licence: 'Personal use', commercial: 'N', pod: 'N', attribution: 'Y', note: '', proof: '', date: '2026-11-24' }],
+  checks: [{ id: 'c1', design: 'd1', type: 'platform', where: 'Marketplace IP policy', query: '', date: '2026-10-31', result: 'clear', note: '' }] };
+let S; const KEY = 'designledger-v1'; const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+function load(){ try{ const t = localStorage.getItem(KEY); if (t){ const o = JSON.parse(t); if (DG.validate(o)){ S = o; return; } } }catch(e){} S = JSON.parse(JSON.stringify(DEF)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const tabs = [['s-ds', 'Designs'], ['s-rc', 'Design record'], ['s-rp', 'Report']];
+function showTab(id){ tabs.forEach(t => $(t[0]).classList.toggle('on', t[0] === id)); [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); renderAll(); }
+tabs.forEach(t => { const b = document.createElement('button'); b.textContent = t[1]; b.dataset.t = t[0]; b.setAttribute('role', 'tab'); b.onclick = () => showTab(t[0]); $('tabs').appendChild(b); });
+const cur = () => S.designs.find(d => d.id === S.sel) || S.designs[0];
+const pill = l => '<span class="pill ' + l + '">' + l.toUpperCase() + '</span>';
+function renderDesigns(){ $('dt').querySelector('tbody').innerHTML = S.designs.length ? S.designs.map(d => { const r = DG.risk(d, S.assets, S.checks); return '<tr><td>' + esc(d.title) + '</td><td>' + esc(d.status) + '</td><td>' + pill(r.level) + '</td><td>' + esc(r.reasons.slice(0, 2).join('; ')) + (r.reasons.length > 2 ? ' (+' + (r.reasons.length - 2) + ' more)' : '') + '</td><td><button class="btn alt sm" data-open="' + esc(d.id) + '">Open</button> <button class="btn alt sm" data-del="' + esc(d.id) + '" aria-label="Delete design">x</button></td></tr>'; }).join('') : '<tr><td colspan="5">No designs yet.</td></tr>'; }
+$('dt').addEventListener('click', e => { const o = e.target.closest('[data-open]'), x = e.target.closest('[data-del]'); if (o){ S.sel = o.dataset.open; save(); showTab('s-rc'); } else if (x && confirm('Delete this design and its assets and checks?')){ const id = x.dataset.del; S.designs = S.designs.filter(d => d.id !== id); S.assets = S.assets.filter(a => a.design !== id); S.checks = S.checks.filter(c => c.design !== id); if (S.sel === id) S.sel = S.designs[0] ? S.designs[0].id : ''; save(); renderAll(); } });
+$('addD').onclick = () => { const t = $('ntitle').value.trim(); if (!t){ $('mD').textContent = 'Enter a title.'; return; } const d = { id: uid('d'), title: t, text: $('ntext').value.trim(), status: 'draft', date: '', note: '' }; S.designs.unshift(d); S.sel = d.id; save(); $('ntitle').value = ''; $('ntext').value = ''; $('mD').textContent = 'Design added.'; renderAll(); };
+const YN = (f, v, opts) => '<select data-f="' + f + '">' + opts.map(o => '<option' + (v === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+function renderRecord(){ $('sel').innerHTML = S.designs.map(d => '<option value="' + esc(d.id) + '"' + (d.id === S.sel ? ' selected' : '') + '>' + esc(d.title) + '</option>').join('') || '<option value="">(no designs)</option>'; const d = cur();
+  ['dtitle', 'dtext', 'dstat', 'ddate', 'dnote'].forEach(i => $(i).disabled = !d); if (!d){ ['at', 'ct'].forEach(i => $(i).querySelector('tbody').innerHTML = ''); $('risk').innerHTML = ''; $('cl').innerHTML = ''; return; }
+  $('dtitle').value = d.title; $('dtext').value = d.text; $('dstat').value = d.status; $('ddate').value = d.date; $('dnote').value = d.note || '';
+  const A = S.assets.filter(a => a.design === d.id), C = S.checks.filter(c => c.design === d.id);
+  $('at').querySelector('tbody').innerHTML = A.length ? A.map(a => '<tr data-id="' + esc(a.id) + '"><td>' + YN('type', a.type, ['own', 'stock', 'font', 'AI', 'other']) + '</td><td><input data-f="source" value="' + esc(a.source) + '" style="width:130px"></td><td><input data-f="licence" value="' + esc(a.licence) + '" style="width:130px"></td><td>' + YN('commercial', a.commercial, ['Y', 'N', 'unknown']) + '</td><td>' + YN('pod', a.pod, ['Y', 'N', 'unknown']) + '</td><td>' + YN('attribution', a.attribution, ['N', 'Y']) + '</td><td><input data-f="note" value="' + esc(a.note) + '" style="width:150px"></td><td><input data-f="proof" value="' + esc(a.proof) + '" style="width:130px"></td><td><input data-f="date" type="date" value="' + esc(a.date) + '" style="width:135px"></td><td><button class="btn alt sm" data-delA="' + esc(a.id) + '" aria-label="Delete asset">x</button></td></tr>').join('') : '<tr><td colspan="10">No assets yet. Add every element used in this design.</td></tr>';
+  $('ct').querySelector('tbody').innerHTML = C.length ? C.map(c => '<tr data-id="' + esc(c.id) + '"><td><select data-f="type">' + Object.keys(DG.CHK).map(k => '<option value="' + k + '"' + (c.type === k ? ' selected' : '') + '>' + DG.CHK[k] + '</option>').join('') + '</select></td><td><input data-f="where" value="' + esc(c.where) + '" style="width:150px"></td><td><input data-f="query" value="' + esc(c.query) + '" style="width:120px"></td><td><input data-f="date" type="date" value="' + esc(c.date) + '" style="width:135px"></td><td>' + YN('result', c.result, ['clear', 'concern']) + '</td><td><input data-f="note" value="' + esc(c.note) + '" style="width:150px"></td><td><button class="btn alt sm" data-delC="' + esc(c.id) + '" aria-label="Delete check">x</button></td></tr>').join('') : '<tr><td colspan="7">No checks yet.</td></tr>';
+  renderRisk(); }
+function renderRisk(){ const d = cur(); if (!d) return; const r = DG.risk(d, S.assets, S.checks); $('risk').innerHTML = '<b>Risk flag:</b> ' + pill(r.level) + (r.reasons.length ? '<ul style="margin:6px 0 0 18px;padding:0">' + r.reasons.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : ' All recorded assets allow commercial and print-on-demand use, with proof, and the checks are done.');
+  $('cl').innerHTML = '<ul>' + DG.checklist(d, S.assets, S.checks).map(i => '<li class="' + (i.na ? 'na' : i.ok ? 'y' : 'n') + '">' + esc(i.label) + (i.bad ? ' (' + i.bad + ')' : '') + '</li>').join('') + '</ul>'; }
+$('sel').onchange = () => { S.sel = $('sel').value; save(); renderRecord(); };
+['dtitle', 'dtext', 'dstat', 'ddate', 'dnote'].forEach(i => { $(i).oninput = $(i).onchange = () => { const d = cur(); if (!d) return; d[{ dtitle: 'title', dtext: 'text', dstat: 'status', ddate: 'date', dnote: 'note' }[i]] = $(i).value; save(); renderRisk(); }; });
+function rowEdit(e, list){ const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return; const o = S[list].find(x => x.id === tr.dataset.id); if (!o) return; o[f] = e.target.value; save(); renderRisk(); }
+$('at').addEventListener('input', e => rowEdit(e, 'assets')); $('ct').addEventListener('input', e => rowEdit(e, 'checks'));
+$('at').addEventListener('click', e => { const b = e.target.closest('[data-delA]'); if (b){ S.assets = S.assets.filter(a => a.id !== b.getAttribute('data-delA')); save(); renderRecord(); } });
+$('ct').addEventListener('click', e => { const b = e.target.closest('[data-delC]'); if (b){ S.checks = S.checks.filter(c => c.id !== b.getAttribute('data-delC')); save(); renderRecord(); } });
+$('addA').onclick = () => { const d = cur(); if (!d) return; S.assets.push({ id: uid('a'), design: d.id, type: 'own', source: '', licence: '', commercial: 'Y', pod: 'Y', attribution: 'N', note: '', proof: '', date: '' }); save(); renderRecord(); };
+$('addC').onclick = () => { const d = cur(); if (!d) return; S.checks.push({ id: uid('c'), design: d.id, type: 'trademark', where: '', query: '', date: '', result: 'clear', note: '' }); save(); renderRecord(); };
+function evidence(){ const d = cur(); if (!d) return '<p>No design.</p>'; const r = DG.risk(d, S.assets, S.checks); const A = S.assets.filter(a => a.design === d.id), C = S.checks.filter(c => c.design === d.id);
+  return '<h1>Design evidence record</h1><p><b>' + esc(d.title) + '</b> &middot; status ' + esc(d.status) + ' &middot; date ' + esc(d.date) + (d.text ? '<br>Text on design: ' + esc(d.text) : '') + (d.note ? '<br>Notes: ' + esc(d.note) : '') + '</p><p>Risk flag from the records below: <b>' + r.level.toUpperCase() + '</b>' + (r.reasons.length ? ' (' + esc(r.reasons.join('; ')) + ')' : '') + '</p><h2>Assets</h2><table><thead><tr><th>Type</th><th>Source</th><th>Licence</th><th>Commercial</th><th>POD</th><th>Attribution</th><th>Note</th><th>Proof</th><th>Date</th></tr></thead><tbody>' + (A.map(a => '<tr><td>' + esc(a.type) + '</td><td>' + esc(a.source) + '</td><td>' + esc(a.licence) + '</td><td>' + esc(a.commercial) + '</td><td>' + esc(a.pod) + '</td><td>' + esc(a.attribution) + '</td><td>' + esc(a.note) + '</td><td>' + esc(a.proof) + '</td><td>' + esc(a.date) + '</td></tr>').join('') || '<tr><td colspan="9">None recorded</td></tr>') + '</tbody></table><h2>Checks run</h2><table><thead><tr><th>Check</th><th>Where</th><th>Query</th><th>Date</th><th>Result</th><th>Notes</th></tr></thead><tbody>' + (C.map(c => '<tr><td>' + esc(DG.CHK[c.type] || c.type) + '</td><td>' + esc(c.where) + '</td><td>' + esc(c.query) + '</td><td>' + esc(c.date) + '</td><td>' + esc(c.result) + '</td><td>' + esc(c.note) + '</td></tr>').join('') || '<tr><td colspan="6">None recorded</td></tr>') + '</tbody></table><p style="font-size:11px">Record kept by the seller. It is not legal advice and does not prove ownership by itself.</p>'; }
+$('evPrint').onclick = () => { $('sheet').innerHTML = evidence(); window.print(); };
+function renderReport(){ const c = DG.counts(S.designs, S.assets, S.checks); $('rk').innerHTML = [['red', 'Red: licence problem or concern'], ['amber', 'Amber: records or checks missing'], ['green', 'Green: complete']].map(x => '<div class="card" style="margin:0"><b style="font-size:22px" id="n-' + x[0] + '">' + c[x[0]] + '</b><br><span class="note">' + x[1] + '</span></div>').join('');
+  const rank = { red: 0, amber: 1, green: 2 }; const rows = S.designs.map(d => ({ d, r: DG.risk(d, S.assets, S.checks) })).sort((a, b) => rank[a.r.level] - rank[b.r.level]); $('rt').querySelector('tbody').innerHTML = rows.length ? rows.map(x => '<tr><td>' + pill(x.r.level) + '</td><td>' + esc(x.d.title) + '</td><td>' + esc(x.r.reasons.join('; ')) + '</td></tr>').join('') : '<tr><td colspan="3">No designs.</td></tr>'; }
+function renderAll(){ renderDesigns(); renderRecord(); renderReport(); }
+const dl = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); };
+$('csv').onclick = () => dl('designledger-designs.csv', DG.toCsv(S.designs, S.assets, S.checks), 'text/csv'); $('exp').onclick = () => dl('designledger-backup.json', JSON.stringify(S, null, 1), 'application/json');
+$('imp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try{ const o = JSON.parse(r.result); if (!DG.validate(o)) throw 0; S = o; if (!S.sel && S.designs[0]) S.sel = S.designs[0].id; save(); renderAll(); $('msg').textContent = 'Backup restored.'; }catch(x){ alert('That file is not a DesignLedger backup.'); } }; r.readAsText(f); };
+$('reset').onclick = () => { if (confirm('Reset everything to the example data?')){ S = JSON.parse(JSON.stringify(DEF)); save(); renderAll(); } };
+load(); showTab('s-ds');
+})();
+</script></body></html>
