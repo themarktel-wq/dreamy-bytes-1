@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemberMath - Paid Community Churn and LTV</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#0f766e;--acc2:#ccfbf1}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+</style></head><body>
+<header class="top"><h1>MemberMath</h1><p>Your own churn math for a paid community: lifetime value, the next 12 months, how many members cover your costs, and what one point of better retention is worth. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="calc" class="on">Calculator</button><button data-t="ret">Retention</button><button data-t="help">How it works</button></div>
+
+<section id="t-calc">
+ <div class="card"><h2>Your numbers</h2><p class="note" id="sampleNote"></p><div id="form"></div><div class="row"><button class="btn sec" id="clearSample">Clear the example numbers</button><button class="btn sec" id="useComputed">Use churn computed from cancels</button><span class="mut" id="compNote"></span></div></div>
+ <div class="card"><h2>Results</h2><div class="kpi" id="kpi"></div></div>
+ <div class="card"><h2>12-month projection</h2><p class="mut">Members next month = members this month x (1 - churn) + new members. Fees are a percent of revenue.</p><div class="tw"><table id="projTbl"></table></div></div>
+</section>
+
+<section id="t-ret" class="hidden">
+ <div class="card"><h2>What better retention is worth</h2><p class="mut">The same projection with churn lowered by 1 and 2 points (everything else unchanged).</p><div class="tw"><table id="upTbl"></table></div></div>
+ <div class="card"><h2>A cohort of 100 new members</h2><p class="mut" id="cohortNote"></p><div class="tw"><table id="cohTbl"></table></div></div>
+ <div class="card"><h2>Reference notes (editable)</h2><textarea id="s_ref"></textarea><div class="row"><button class="btn sec" id="expcsv">Export projection CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label></div></div>
+</section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How MemberMath works</h2>
+<p><b>ARPU</b> (revenue per member per month) = monthly price, or a blend with the annual price divided by 12 if you enter an annual price and the share of members on it. <b>Lifetime</b> = 1 / monthly churn (in months). <b>LTV</b> = ARPU x (1 - fees) / churn. Example: price 49, churn 5%, fees 5% gives a 20-month lifetime and LTV = 49 x 0.95 / 0.05 = 931.</p>
+<p><b>Projection:</b> members at the end of each month = previous members x (1 - churn) + new members; MRR = members x ARPU; profit = MRR - fees - fixed monthly costs (platform, tools, manager time you want to count). Members settle near new members / churn. <b>Break-even members</b> = fixed costs / (ARPU x (1 - fees)).</p>
+<p><b>Churn:</b> type your monthly churn, or enter the members at the start of a month and the cancellations during it and use the computed value (cancels / starting members). Annual and monthly churn are not comparable: use a monthly figure.</p>
+<p><b>Cohort:</b> 100 new members all pay month 1. If you enter the percent of the cohort cancelling after payment 1, 2 and 3 (your own numbers), those leave first and the rest follow your monthly churn from payment 4. With no early-cancel numbers the cohort simply follows monthly churn.</p>
+<p><b>Retention uplift:</b> the projection is rerun with churn lowered by 1 and 2 points to show the extra members, MRR and 12-month profit.</p>
+<p><b>Honest notes.</b> Everything comes from the numbers you type: the reference notes quote vendor and article ranges only as unverified context and are not benchmarks for your community. The model assumes steady churn and joins, no price changes, no refunds and no taxes. Example numbers are fictional. Data is stored in this browser only: use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function r2(x){return Math.round(x*100)/100;}
+function arpu(S){var m=num(S.price),a=num(S.annualPrice),sh=Math.min(100,Math.max(0,num(S.annualShare)))/100;return a>0&&sh>0?(1-sh)*m+sh*a/12:m;}
+function churnOf(S){var c=S.churn;if(c!==''&&c!==null&&c!==undefined&&isFinite(parseFloat(c)))return num(c)/100;return computedChurn(S);}
+function computedChurn(S){var st=num(S.startMembers),ca=num(S.cancels);return st>0?ca/st:null;}
+function fixedCosts(S){return num(S.fixPlatform)+num(S.fixTools)+num(S.fixManager);}
+function ltv(S){var c=churnOf(S),a=arpu(S),fee=num(S.fee)/100;return c>0?a*(1-fee)/c:null;}
+function lifetime(S){var c=churnOf(S);return c>0?1/c:null;}
+function breakEvenMembers(S){var a=arpu(S),fee=num(S.fee)/100,u=a*(1-fee);return u>0?fixedCosts(S)/u:null;}
+function steadyMembers(S){var c=churnOf(S);return c>0?num(S.joins)/c:null;}
+function project(S,churnOverride,months){var c=churnOverride!==undefined?churnOverride:churnOf(S),a=arpu(S),fee=num(S.fee)/100,fx=fixedCosts(S),m=num(S.current),rows=[],cum=0;months=months||12;for(var t=1;t<=months;t++){m=m*(1-(c||0))+num(S.joins);var mrr=m*a,fees=mrr*fee,profit=mrr-fees-fx;cum+=profit;rows.push({month:t,members:m,mrr:mrr,fees:fees,fixed:fx,profit:profit,cumProfit:cum});}return rows;}
+function uplift(S,points){var base=churnOf(S);return points.map(function(p){var c=Math.max(0,(base||0)-p/100),rows=project(S,c),last=rows[rows.length-1];return {points:p,churn:c,members:last?last.members:num(S.current),mrr:last?last.mrr:0,cumProfit:last?last.cumProfit:0,ltv:c>0?arpu(S)*(1-num(S.fee)/100)/c:null};});}
+function cohort(S,size,months){var c=churnOf(S)||0,a=arpu(S),fee=num(S.fee)/100,e=[num(S.early1),num(S.early2),num(S.early3)].map(function(x){return x/100*size;}),hasEarly=e.some(function(x){return x>0;}),pay=[],cum=0,rows=[];months=months||12;
+ for(var k=1;k<=months;k++){var p;if(k===1)p=size;else if(hasEarly&&k<=4)p=pay[k-2]-e[k-2];else p=pay[k-2]*(1-c);pay.push(p);var rev=p*a*(1-fee);cum+=rev;rows.push({month:k,paying:p,revenue:rev,cum:cum,perMember:cum/size,survival:p/size});}return rows;}
+function projectionCSV(S){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};var rows=[['month','members','mrr','fees','fixed_costs','profit','cumulative_profit']];project(S).forEach(function(r){rows.push([r.month,r2(r.members),r2(r.mrr),r2(r.fees),r2(r.fixed),r2(r.profit),r2(r.cumProfit)]);});return rows.map(function(r){return r.map(q).join(',');}).join('\n');}
+//ENDCORE
+var KEY='membermath.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var REF='Unverified context from vendor and article sources: monthly churn for paid communities is often quoted in ranges (for example about 3-9% a month depending on the model, with community-led groups higher and coaching groups lower), and one membership-software vendor cites a figure of about 6.7% for annual churn, which is not comparable with monthly churn. Use your own measured numbers. Onboarding guides suggest a dedicated onboarding space for new members; no first-30-day retention benchmark was found.';
+var EX={cur:'$',price:49,annualPrice:'',annualShare:'',joins:20,current:200,churn:5,cancels:'',startMembers:'',early1:'',early2:'',early3:'',fee:5,fixPlatform:300,fixTools:100,fixManager:1100,ref:REF,example:1};
+var S=ld()||JSON.parse(JSON.stringify(EX));
+function money(v){return v===null||v===undefined?'-':(v<0?'-':'')+(S.cur||'$')+Math.abs(r2(v)).toFixed(2);}
+function m0(v){return v===null||v===undefined?'-':(v<0?'-':'')+(S.cur||'$')+Math.round(Math.abs(v)).toLocaleString('en-US');}
+function pct(v){return v===null||v===undefined?'-':(Math.round(v*1000)/10).toFixed(1)+'%';}
+function mem(v){return (Math.round(v*10)/10).toString();}
+function formHTML(){var a='data-k="';var n=function(k,l,st){return '<div><label>'+l+'</label><input type="number" min="0" step="'+(st||'any')+'" '+a+k+'" value="'+esc(S[k])+'"></div>';};
+ return '<div class="grid"><div><label>Currency symbol</label><input '+a+'cur" value="'+esc(S.cur)+'"></div>'+n('price','Price per month')+n('annualPrice','Annual price (optional)')+n('annualShare','Share of members on annual (%)')+n('joins','New members per month')+n('current','Current members')+n('churn','Monthly churn (%)')+n('startMembers','Or: members at the start of a month')+n('cancels','Cancellations during that month')+'</div><h3>Early cancellations (optional: % of a new cohort cancelling after payment 1, 2, 3)</h3><div class="grid">'+n('early1','After payment 1 (%)')+n('early2','After payment 2 (%)')+n('early3','After payment 3 (%)')+'</div><h3>Fees and fixed monthly costs</h3><div class="grid">'+n('fee','Platform / payment fees (% of revenue)')+n('fixPlatform','Platform fee per month')+n('fixTools','Tools and other per month')+n('fixManager','Manager time cost per month')+'</div>';}
+function renderForm(force){var f=$('form');if(force||!f.innerHTML||!f.contains(document.activeElement))f.innerHTML=formHTML();}
+function renderCalc(){var c=churnOf(S),cc=computedChurn(S);$('sampleNote').textContent=S.example?'Fictional example numbers are loaded so you can see how it works. Replace them with your own (or clear them).':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ $('compNote').textContent=cc!==null?'Computed churn: '+pct(cc):'';
+ if(c===null||!(c>0)){$('kpi').innerHTML='<div><span class="mut">Enter a monthly churn above zero (or cancels and starting members) to see lifetime value.</span></div>';}
+ else $('kpi').innerHTML='<div><span class="mut">Revenue per member per month</span><b>'+money(arpu(S))+'</b></div><div><span class="mut">Monthly churn</span><b>'+pct(c)+'</b></div><div><span class="mut">Expected lifetime</span><b>'+mem(lifetime(S))+' months</b></div><div><span class="mut">Lifetime value after fees</span><b>'+money(ltv(S))+'</b></div><div><span class="mut">Members it settles near</span><b>'+mem(steadyMembers(S))+'</b></div><div><span class="mut">Break-even members</span><b>'+mem(breakEvenMembers(S)||0)+'</b></div><div><span class="mut">Fixed costs per month</span><b>'+money(fixedCosts(S))+'</b></div><div><span class="mut">Members now vs break-even</span><b>'+(num(S.current)>=(breakEvenMembers(S)||0)?'above':'BELOW')+'</b></div>';
+ var P=project(S);$('projTbl').innerHTML='<tr><th>Month</th><th class="num">Members</th><th class="num">MRR</th><th class="num">Fees</th><th class="num">Fixed costs</th><th class="num">Profit</th><th class="num">Cumulative profit</th></tr>'+P.map(function(r){return '<tr><td>'+r.month+'</td><td class="num">'+mem(r.members)+'</td><td class="num">'+money(r.mrr)+'</td><td class="num">'+money(r.fees)+'</td><td class="num">'+money(r.fixed)+'</td><td class="num"><b style="color:'+(r.profit<0?'var(--bad)':'inherit')+'">'+money(r.profit)+'</b></td><td class="num">'+money(r.cumProfit)+'</td></tr>';}).join('');}
+function renderRet(){var U=uplift(S,[0,1,2]),base=U[0];$('upTbl').innerHTML='<tr><th>Churn</th><th class="num">Members after 12 months</th><th class="num">MRR after 12 months</th><th class="num">12-month profit</th><th class="num">Extra profit vs now</th><th class="num">LTV after fees</th></tr>'+U.map(function(u){return '<tr><td>'+(u.points?'-'+u.points+' point'+(u.points>1?'s':'')+' ('+pct(u.churn)+')':'Now ('+pct(u.churn)+')')+'</td><td class="num">'+mem(u.members)+'</td><td class="num">'+money(u.mrr)+'</td><td class="num">'+money(u.cumProfit)+'</td><td class="num"><b>'+(u.points?money(u.cumProfit-base.cumProfit):'-')+'</b></td><td class="num">'+money(u.ltv)+'</td></tr>';}).join('');
+ var hasE=num(S.early1)+num(S.early2)+num(S.early3)>0;$('cohortNote').textContent=hasE?'Using your early-cancel numbers for payments 1-3, then '+pct(churnOf(S)||0)+' monthly churn.':'No early-cancel numbers entered: the cohort follows '+pct(churnOf(S)||0)+' monthly churn.';
+ var C=cohort(S,100,12);$('cohTbl').innerHTML='<tr><th>Month</th><th class="num">Members paying</th><th class="num">Still paying</th><th class="num">Revenue after fees</th><th class="num">Cumulative per member</th></tr>'+C.map(function(r){return '<tr><td>'+r.month+'</td><td class="num">'+mem(r.paying)+'</td><td class="num">'+pct(r.survival)+'</td><td class="num">'+money(r.revenue)+'</td><td class="num">'+money(r.perMember)+'</td></tr>';}).join('');
+ if(document.activeElement!==$('s_ref'))$('s_ref').value=S.ref||'';}
+function renderAll(){renderCalc();renderRet();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;if(d.k){S[d.k]=d.k==='cur'?t.value:(t.value===''?'':num(t.value));S.example=0;sv();renderCalc();renderRet();return;}if(t.id==='s_ref'){S.ref=t.value;sv();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['calc','ret','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(t.id==='useComputed'){var cc=computedChurn(S);if(cc!==null){S.churn=Math.round(cc*10000)/100;S.example=0;sv();renderForm(true);renderAll();}else $('compNote').textContent='Enter the starting members and the cancellations first.';return;}
+ if(t.id==='clearSample'){var ref=S.ref;S={cur:S.cur||'$',price:'',annualPrice:'',annualShare:'',joins:'',current:'',churn:'',cancels:'',startMembers:'',early1:'',early2:'',early3:'',fee:'',fixPlatform:'',fixTools:'',fixManager:'',ref:ref,example:0};sv();renderForm(true);renderAll();return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c=t.id==='expcsv',b=new Blob([c?projectionCSV(S):JSON.stringify(S,null,1)],{type:c?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c?'membermath-projection.csv':'membermath-backup.json';a.click();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x&&typeof x.price!=='undefined'&&typeof x.joins!=='undefined'){S=x;sv();renderForm(true);renderAll();}else alert('This file is not a MemberMath backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderForm(true);renderAll();
+</script></body></html>
