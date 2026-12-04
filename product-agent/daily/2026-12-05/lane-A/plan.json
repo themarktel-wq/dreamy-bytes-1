@@ -207,7 +207,7 @@
   "price_usd": 19,
   "price_pkr": 5320,
   "software": false,
-  "assigned_stage": "build2",
+  "assigned_stage": "build1",
   "unique_concept": "Incident log for community moderators with rule triggered, action taken, member history, repeat-offender count, time spent and escalation notes, plus a monthly summary of the rules most often hit and moderation hours, to keep decisions consistent and visible.",
   "persona": "Community manager or moderator team of 1-5.",
   "pain_points": [

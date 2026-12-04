@@ -14,7 +14,7 @@ Niches (pool rule, day_index 11, lane A, pool[132..134]): course creators, commu
 | d20261205-A06 | build1 | html | MemberMath: Paid Community Churn, Lifetime Value and Break-Even | 29 | 8,120 | 26 | medium |
 | d20261205-A07 | build3 | html | First30: New Member Onboarding Journey and Stall Tracker | 29 | 8,120 | 25 | low |
 | d20261205-A08 | build2 | html | CommunityValue: Monthly Value Report Builder for Leadership | 35 | 9,800 | 27 | medium |
-| d20261205-A09 | build2 | xlsx | Moderation Log and Escalation Sheet | 19 | 5,320 | 24 | low |
+| d20261205-A09 | build1 | xlsx | Moderation Log and Escalation Sheet | 19 | 5,320 | 24 | low |
 | d20261205-A10 | build2 | xlsx | Community Health Scorecard (Weekly Engagement Sheet) | 24 | 6,720 | 24 | medium |
 | d20261205-A11 | build1 | html | ApprovalBoard: Client Content Approval and Deadline Tracker | 29 | 8,120 | 26 | medium |
 | d20261205-A12 | build3 | html | MonthEnd Report Builder for Social Clients | 29 | 8,120 | 24 | low |
