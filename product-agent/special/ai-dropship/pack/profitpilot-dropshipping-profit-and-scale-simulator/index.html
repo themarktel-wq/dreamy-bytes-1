@@ -1,0 +1,254 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProfitPilot: true unit economics and 30-day scale simulator</title><meta name="description" content="Real profit per order, break-even ROAS, stress tests, cash needed and a day-by-day scaling simulator. Offline, one file."><style>:root{--accent:#10b981;--accent2:#38bdf8}
+:root{--accent:#6d5efc;--accent2:#22d3ee;--bg:#0b0e17;--bg2:#121726;--card:#161c2e;--line:#27304a;--ink:#eef1fb;--mut:#9aa6c4;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--r:14px;--font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{--bg:#f4f6fb;--bg2:#fff;--card:#fff;--line:#dfe4f1;--ink:#121829;--mut:#55607d}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:radial-gradient(1200px 500px at 10% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),var(--bg);color:var(--ink);font:15px/1.55 var(--font);min-height:100vh}
+a{color:var(--accent2)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;box-shadow:0 6px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+.brand b{font-size:18px;letter-spacing:-.02em;display:block;line-height:1.1}.brand small{color:var(--mut);font-size:12.5px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;transition:.15s transform,.15s border-color,.15s background}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.p{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--accent2)));border-color:transparent;color:#fff}.btn.d{color:var(--bad)}.btn.s{padding:5px 9px;font-size:13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-width:0}input[type=range]{padding:0;accent-color:var(--accent)}input[type=checkbox]{width:auto;accent-color:var(--accent)}textarea{resize:vertical;min-height:80px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin}.tab{border:0;background:none;padding:9px 14px;border-radius:10px;cursor:pointer;color:var(--mut);font-weight:600;white-space:nowrap}.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);border:1px solid var(--line)}
+main{padding:22px 0 70px}.pane[hidden]{display:none}
+h2{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}h3{font-size:16px;margin-bottom:8px}.sub{color:var(--mut);margin-bottom:16px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.gA{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}.card.hi{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 14px 40px rgba(0,0,0,.25)}
+.f{display:grid;gap:5px;font-size:13px;color:var(--mut)}.f>span{font-weight:600}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.sp{justify-content:space-between}.row>.grow{flex:1;min-width:160px}
+.stat{padding:14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}.stat small{display:block;color:var(--mut);font-size:12.5px}.stat b{font-size:24px;letter-spacing:-.02em;display:block;margin-top:2px}.stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}.stat.warn b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);position:sticky;top:0;background:var(--card)}td input,td select{padding:5px 7px}.tw{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line)}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}.chip.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);border-color:var(--ok)}.chip.bad{background:color-mix(in srgb,var(--bad) 20%,transparent);border-color:var(--bad)}.chip.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);border-color:var(--warn)}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--accent);padding:6px 11px;background:var(--bg2);border-radius:0 8px 8px 0}.note.w{border-color:var(--warn)}
+.bar{height:9px;border-radius:9px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font:11px var(--font)}svg.ch .g{stroke:var(--line);stroke-width:1}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:var(--bg2);padding:5px 11px;border-radius:99px;cursor:pointer;font-size:13px}.pill[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.out{white-space:pre-wrap;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--card);border:1px solid var(--accent);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:99;pointer-events:none}.toast.on{opacity:1;transform:translateX(-50%)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:60;padding:16px}.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+.disc{font-size:12.5px;color:var(--mut);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+.pane>.grid{margin-bottom:14px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}.top-in{gap:8px}.brand small{display:none}}
+@media print{.top,.tabs,.noprint,.toast{display:none!important}body{background:#fff;color:#000}.card,.stat{border-color:#bbb;background:#fff}.pane[hidden]{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div id="app"><noscript>This tool needs JavaScript.</noscript></div><script>
+/* Shared kit for the AI-dropship product family. No network, no tracking. */
+const K = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, a = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(a || {})) {
+      if (v === false || v == null) continue;
+      if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'value') e.value = v; else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const num = (v, d = 0) => { const n = parseFloat(String(v).replace(/,/g, '')); return Number.isFinite(n) ? n : d; };
+  let CUR = '$';
+  const money = (n, dec) => { if (!Number.isFinite(n)) return '-'; const d = dec ?? (Math.abs(n) >= 100 ? 0 : 2); return (n < 0 ? '-' : '') + CUR + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  const fx = (n, d = 1) => Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-';
+  const pct = (n, d = 1) => Number.isFinite(n) ? fx(n * 100, d) + '%' : '-';
+  let toastT;
+  const toast = (m) => { let t = $('.toast'); if (!t) { t = h('div', { class: 'toast', role: 'status' }); document.body.append(t); } t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); };
+  const copy = async (text, msg = 'Copied') => { try { await navigator.clipboard.writeText(text); } catch (e) { const t = h('textarea', { value: text }); document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); } toast(msg); };
+  const download = (name, text, mime = 'text/plain') => { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: mime })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  const csv = (rows) => rows.map((r) => r.map((c) => { c = String(c ?? ''); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(',')).join('\n');
+  const modal = (title, body, buttons = []) => {
+    const bg = h('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
+    const close = () => bg.remove();
+    const m = h('div', { class: 'modal' }, h('div', { class: 'row sp' }, h('h2', {}, title), h('button', { class: 'btn s', onclick: close, 'aria-label': 'Close' }, 'Close')), body, h('div', { class: 'row', style: 'margin-top:14px' }, buttons.map((b) => h('button', { class: 'btn ' + (b.p ? 'p' : ''), onclick: () => { b.fn && b.fn(); if (!b.keep) close(); } }, b.label))));
+    bg.addEventListener('click', (e) => { if (e.target === bg) close(); });
+    document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc_); } });
+    document.body.append(bg); return { close, el: m };
+  };
+  const confirmBox = (msg, fn) => modal('Please confirm', h('p', {}, msg), [{ label: 'Yes', p: true, fn }, { label: 'Cancel' }]);
+
+  /* ---- charts (inline SVG) ---- */
+  const svg = (w, hgt, inner) => `<svg class="ch" viewBox="0 0 ${w} ${hgt}" role="img" aria-label="chart" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+  const palette = ['#6d5efc', '#22d3ee', '#34d399', '#fbbf24', '#fb7185', '#a78bfa', '#f97316'];
+  const bars = (data, o = {}) => {
+    const w = 640, hgt = o.h || 220, pad = 30, max = Math.max(1e-9, ...data.map((d) => Math.abs(d.v))), n = data.length, bw = (w - pad * 2) / n;
+    const zero = o.neg ? hgt - pad - (hgt - pad * 2) / 2 : hgt - pad, scale = o.neg ? (hgt - pad * 2) / 2 / max : (hgt - pad * 2) / max;
+    let s = `<line class="g" x1="${pad}" x2="${w - pad}" y1="${zero}" y2="${zero}"/>`;
+    data.forEach((d, i) => { const bh = Math.abs(d.v) * scale, x = pad + i * bw + bw * .15, y = d.v >= 0 ? zero - bh : zero; s += `<rect x="${x}" y="${y}" width="${bw * .7}" height="${Math.max(1, bh)}" rx="4" fill="${d.c || (d.v < 0 ? '#fb7185' : palette[0])}"><title>${esc(d.l)}: ${d.t ?? d.v}</title></rect><text x="${x + bw * .35}" y="${hgt - 10}" text-anchor="middle">${esc(String(d.l).slice(0, 10))}</text>`; });
+    return svg(w, hgt, s);
+  };
+  const line = (series, o = {}) => {
+    const w = 640, hgt = o.h || 240, pad = 38, all = series.flatMap((s) => s.p), mx = Math.max(1e-9, ...all), mn = Math.min(0, ...all), n = Math.max(...series.map((s) => s.p.length));
+    const X = (i) => pad + (n <= 1 ? 0 : i * (w - pad * 2) / (n - 1)), Y = (v) => hgt - pad - ((v - mn) / (mx - mn || 1)) * (hgt - pad * 2);
+    let s = '';
+    for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4, y = Y(v); s += `<line class="g" x1="${pad}" x2="${w - pad}" y1="${y}" y2="${y}"/><text x="4" y="${y + 4}">${o.fmt ? o.fmt(v) : Math.round(v)}</text>`; }
+    if (mn < 0) s += `<line x1="${pad}" x2="${w - pad}" y1="${Y(0)}" y2="${Y(0)}" stroke="#fb7185" stroke-dasharray="4 4"/>`;
+    series.forEach((se, k) => { const c = se.c || palette[k % palette.length]; s += `<polyline fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" points="${se.p.map((v, i) => X(i) + ',' + Y(v)).join(' ')}"/>`; });
+    s += `<text x="${pad}" y="${hgt - 8}">${esc(o.x0 || '')}</text><text x="${w - pad}" y="${hgt - 8}" text-anchor="end">${esc(o.x1 || '')}</text>`;
+    return svg(w, hgt, s);
+  };
+  const radar = (axes, series, o = {}) => {
+    const w = 360, c = w / 2, R = c - 52, n = axes.length, ang = (i) => -Math.PI / 2 + i * 2 * Math.PI / n;
+    let s = '';
+    for (let ring = 1; ring <= 5; ring++) s += `<polygon fill="none" class="g" points="${axes.map((_, i) => (c + R * ring / 5 * Math.cos(ang(i))) + ',' + (c + R * ring / 5 * Math.sin(ang(i)))).join(' ')}"/>`;
+    axes.forEach((a, i) => { s += `<line class="g" x1="${c}" y1="${c}" x2="${c + R * Math.cos(ang(i))}" y2="${c + R * Math.sin(ang(i))}"/><text x="${c + (R + 24) * Math.cos(ang(i))}" y="${c + (R + 18) * Math.sin(ang(i)) + 4}" text-anchor="middle">${esc(a)}</text>`; });
+    series.forEach((se, k) => { const col = se.c || palette[k % palette.length]; s += `<polygon fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2" points="${se.v.map((v, i) => (c + R * clamp(v, 0, 5) / 5 * Math.cos(ang(i))) + ',' + (c + R * clamp(v, 0, 5) / 5 * Math.sin(ang(i)))).join(' ')}"><title>${esc(se.l || '')}</title></polygon>`; });
+    return svg(w, w, s);
+  };
+  const donut = (parts, o = {}) => {
+    const tot = parts.reduce((a, p) => a + Math.max(0, p.v), 0) || 1; let a0 = -Math.PI / 2, s = ''; const R = 80, r = 52, c = 110;
+    parts.forEach((p, i) => { const a1 = a0 + Math.max(0, p.v) / tot * Math.PI * 2 - 1e-4, big = a1 - a0 > Math.PI ? 1 : 0, col = p.c || palette[i % palette.length]; s += `<path fill="${col}" d="M${c + R * Math.cos(a0)} ${c + R * Math.sin(a0)} A${R} ${R} 0 ${big} 1 ${c + R * Math.cos(a1)} ${c + R * Math.sin(a1)} L${c + r * Math.cos(a1)} ${c + r * Math.sin(a1)} A${r} ${r} 0 ${big} 0 ${c + r * Math.cos(a0)} ${c + r * Math.sin(a0)}Z"><title>${esc(p.l)}</title></path>`; a0 = a1; });
+    s += `<text x="${c}" y="${c + 5}" text-anchor="middle" style="font-size:15px;font-weight:700;fill:var(--ink)">${esc(o.center || '')}</text>`;
+    return svg(220, 220, s);
+  };
+  const meter = (v, max = 100) => h('div', { class: 'bar' }, h('i', { style: `width:${clamp(v / max * 100, 0, 100)}%` }));
+
+  /* ---- form helpers ---- */
+  const field = (label, input, hint) => h('label', { class: 'f' }, h('span', {}, label), input, hint ? h('small', {}, hint) : null);
+  const numIn = (get, set, o = {}) => { const i = h('input', { type: 'number', step: o.step ?? 'any', min: o.min, max: o.max, inputmode: 'decimal', value: get() }); i.addEventListener('input', () => { set(num(i.value, 0)); o.on && o.on(); }); return i; };
+  const txtIn = (get, set, o = {}) => { const i = h('input', { type: 'text', value: get(), placeholder: o.ph || '' }); i.addEventListener('input', () => { set(i.value); o.on && o.on(); }); return i; };
+  const selIn = (opts, get, set, o = {}) => { const s = h('select', {}, opts.map((x) => { const [v, l] = Array.isArray(x) ? x : [x, x]; return h('option', { value: v, selected: String(v) === String(get()) }, l); })); s.addEventListener('change', () => { set(s.value); o.on && o.on(); }); return s; };
+  const rangeIn = (get, set, o = {}) => { const out = h('output', { style: 'font-weight:700;color:var(--ink)' }, get()); const i = h('input', { type: 'range', min: o.min ?? 0, max: o.max ?? 5, step: o.step ?? 1, value: get() }); i.addEventListener('input', () => { out.textContent = i.value; set(num(i.value)); o.on && o.on(); }); return h('div', { class: 'row', style: 'flex-wrap:nowrap' }, i, out); };
+  const pills = (opts, get, set, on) => { const box = h('div', { class: 'pill-row' }); const draw = () => { box.replaceChildren(...opts.map((o) => h('button', { class: 'pill', type: 'button', 'aria-pressed': String(get() === o), onclick: () => { set(o); draw(); on && on(); } }, o))); }; draw(); return box; };
+
+  /* ---- app shell ---- */
+  function app(def) {
+    const KEY = 'dsp_' + def.id;
+    let S; try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { S = null; }
+    S = Object.assign(def.init(), S || {});
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Storage full or blocked: export your data'); } };
+    const ctx = { S, save, $, $$, h, rerender: () => draw(), toast };
+    CUR = S.cur || '$';
+    const root = $('#app');
+    const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Sections' });
+    const main = h('main', { class: 'wrap' });
+    let active = (def.tabs[0] || {}).id, built = {};
+    const panes = {};
+    def.tabs.forEach((t) => { panes[t.id] = h('section', { class: 'pane', id: 'pane-' + t.id, role: 'tabpanel', hidden: true }); main.append(panes[t.id]); });
+    const show = (id) => { active = id; $$('.tab', tabs).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.id === id))); def.tabs.forEach((t) => { panes[t.id].hidden = t.id !== id; }); draw(); try { history.replaceState(null, '', '#' + id); } catch (e) {} };
+    const draw = () => { const t = def.tabs.find((x) => x.id === active); if (!t) return; const p = panes[active]; const y = scrollY; p.replaceChildren(); t.render(p, ctx); scrollTo(0, y); };
+    def.tabs.forEach((t) => tabs.append(h('button', { class: 'tab', role: 'tab', 'data-id': t.id, 'aria-selected': 'false', onclick: () => show(t.id) }, t.label)));
+    tabs.addEventListener('keydown', (e) => { const ids = def.tabs.map((t) => t.id), i = ids.indexOf(active); if (e.key === 'ArrowRight') { show(ids[(i + 1) % ids.length]); $(`.tab[data-id="${active}"]`, tabs).focus(); } if (e.key === 'ArrowLeft') { show(ids[(i + ids.length - 1) % ids.length]); $(`.tab[data-id="${active}"]`, tabs).focus(); } });
+    const curSel = selIn(['$', '€', '£', 'Rs', 'AED', 'C$', 'A$'], () => S.cur || '$', (v) => { S.cur = v; CUR = v; save(); draw(); });
+    const imp = h('input', { type: 'file', accept: '.json,application/json', hidden: true });
+    imp.addEventListener('change', () => { const f = imp.files[0]; if (!f) return; f.text().then((t) => { try { const o = JSON.parse(t); if (o.__app !== def.id) throw new Error('This file belongs to another product'); delete o.__app; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init(), o); save(); CUR = S.cur || '$'; draw(); toast('Imported'); } catch (e) { toast('Import failed: ' + e.message); } }); });
+    const top = h('header', { class: 'top' }, h('div', { class: 'wrap top-in' },
+      h('div', { class: 'brand' }, h('div', { class: 'mark' }, def.mark || def.name[0]), h('div', {}, h('b', {}, def.name), h('small', {}, def.tag))),
+      h('div', { class: 'tools noprint' }, h('div', { style: 'width:78px' }, curSel),
+        h('button', { class: 'btn s', onclick: () => download(def.id + '-data.json', JSON.stringify(Object.assign({ __app: def.id }, S), null, 1), 'application/json') }, 'Export'),
+        h('button', { class: 'btn s', onclick: () => imp.click() }, 'Import'), imp,
+        h('button', { class: 'btn s', onclick: () => { const r = document.documentElement; const n = r.dataset.theme === 'light' ? 'dark' : 'light'; r.dataset.theme = n; try { localStorage.setItem('dsp_theme', n); } catch (e) {} } }, 'Theme'),
+        def.sample ? h('button', { class: 'btn s', onclick: () => confirmBox('Load the SAMPLE data? This replaces what you have now.', () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init(), def.sample()); save(); draw(); toast('Sample data loaded'); }) }, 'Load sample') : null,
+        h('button', { class: 'btn s d', onclick: () => confirmBox('Erase all data of this tool from this browser?', () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init()); save(); draw(); toast('Cleared'); }) }, 'Reset'))),
+      h('div', { class: 'wrap' }, tabs));
+    root.replaceChildren(top, main, h('div', { class: 'wrap' }, h('p', { class: 'disc' }, def.disclaimer || 'Your data stays in this browser. Nothing is sent anywhere. Figures are estimates from the numbers you enter; they are not financial, legal or tax advice and no income is promised.')));
+    try { const th = localStorage.getItem('dsp_theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+    if (def.sample && def.autoSample !== false && !localStorage.getItem(KEY)) { Object.assign(S, def.sample()); S.__sample = true; save(); }
+    show((location.hash || '').slice(1) && def.tabs.some((t) => t.id === location.hash.slice(1)) ? location.hash.slice(1) : active);
+    return ctx;
+  }
+  return { $, $$, h, esc, uid, clamp, num, money, fx, pct, toast, copy, download, csv, modal, confirmBox, bars, line, radar, donut, meter, field, numIn, txtIn, selIn, rangeIn, pills, app, setCur: (c) => { CUR = c; }, palette };
+})();
+
+</script><script>
+/*META
+title=ProfitPilot: true unit economics and 30-day scale simulator
+desc=Real profit per order, break-even ROAS, stress tests, cash needed and a day-by-day scaling simulator. Offline, one file.
+accent=#10b981
+accent2=#38bdf8
+*/
+const { h, field, numIn, txtIn, selIn, money, fx, pct, line, bars, meter, copy, download, csv, modal, toast, clamp, uid, esc } = K;
+const DEF = { price: 39.9, cogs: 8.5, ship: 4.2, pack: 0.4, payPct: 2.9, payFixed: 0.3, platPct: 0, ret: 6, retCost: 3, disp: 0.5, dispFee: 15, cod: 0, apps: 90, cpm: 12, ctr: 1.4, cvr: 1.6, budget: 60, days: 30, grow: 20, growEvery: 3, cpmRise: 8, cvrDecay: 12, delay: 7, scalePause: 1 };
+const M = (p) => { // per-order model
+  const paid = 1 - p.cod / 100, refunded = p.ret / 100, disputed = p.disp / 100;
+  const netRev = p.price * paid * (1 - refunded - disputed);
+  const fees = (p.price * (p.payPct / 100 + p.platPct / 100) + p.payFixed) * paid;
+  const variable = p.cogs + p.ship + p.pack;
+  const returnCost = refunded * p.retCost, dispCost = disputed * p.dispFee;
+  const contrib = netRev - variable - fees - returnCost - dispCost;
+  return { netRev, fees, variable, returnCost, dispCost, contrib, be: contrib > 0 ? p.price / contrib : Infinity, margin: contrib / p.price };
+};
+const sim = (p, o = {}) => {
+  const q = { ...p, ...o }, m = M(q), out = { rows: [], cash: [], cum: [] };
+  let budget = q.budget, cum = 0, cash = 0, minCash = 0, payQueue = [], peakBudget = budget;
+  for (let d = 0; d < q.days; d++) {
+    const week = Math.floor(d / 7), cpm = q.cpm * Math.pow(1 + q.cpmRise / 100, week);
+    const scale = budget / q.budget, cvr = q.cvr * Math.max(0.4, 1 - (q.cvrDecay / 100) * (scale - 1));
+    const imps = budget / cpm * 1000, clicks = imps * q.ctr / 100, orders = clicks * cvr / 100, cpa = orders > 0 ? budget / orders : Infinity;
+    const profit = orders * m.contrib - budget - q.apps / 30; cum += profit;
+    // cash: pay ads and supplier now, revenue arrives after payout delay
+    cash -= budget + orders * m.variable + q.apps / 30; payQueue.push({ d: d + q.delay, v: orders * m.netRev - orders * m.fees - orders * m.returnCost - orders * m.dispCost });
+    payQueue = payQueue.filter((x) => { if (x.d <= d) { cash += x.v; return false; } return true; });
+    minCash = Math.min(minCash, cash);
+    out.rows.push({ d: d + 1, budget, cpm, cvr, orders, cpa, profit, cum, cash }); out.cash.push(cash); out.cum.push(cum);
+    // scale rule: raise budget every N days only if yesterday profit was positive
+    if ((d + 1) % Math.max(1, q.growEvery) === 0 && profit > 0) budget *= 1 + q.grow / 100;
+    peakBudget = Math.max(peakBudget, budget);
+  }
+  const tot = out.rows.reduce((a, r) => ({ spend: a.spend + r.budget, orders: a.orders + r.orders }), { spend: 0, orders: 0 });
+  return Object.assign(out, { m, minCash, spend: tot.spend, orders: tot.orders, profit: cum, peakBudget, roas: tot.spend ? tot.orders * q.price / tot.spend : 0 });
+};
+const F = [['price', 'Selling price', 0.5], ['cogs', 'Product cost', 0.1], ['ship', 'Shipping cost you pay', 0.1], ['pack', 'Packaging / extras per order', 0.1], ['payPct', 'Payment fee %', 0.1], ['payFixed', 'Payment fixed fee per order', 0.05], ['platPct', 'Other % fees (apps, platform)', 0.1], ['ret', 'Refund / return rate %', 0.5], ['retCost', 'Handling cost per return', 0.1], ['disp', 'Dispute / chargeback rate %', 0.1], ['dispFee', 'Dispute fee each', 1], ['cod', 'Orders never paid (COD refused, fraud) %', 0.5], ['apps', 'Fixed monthly costs (apps, tools)', 5]];
+const G = [['cpm', 'CPM (cost per 1000 views)', 0.5], ['ctr', 'Click-through rate %', 0.1], ['cvr', 'Conversion rate (click to order) %', 0.1], ['budget', 'Start daily ad budget', 5], ['days', 'Days to simulate', 1], ['grow', 'Raise budget by % ...', 5], ['growEvery', '... every N days (only if profitable)', 1], ['cpmRise', 'CPM rise per week %', 1], ['cvrDecay', 'Conversion loss per 100% extra budget %', 1], ['delay', 'Days until payout reaches you', 1]];
+const grid = (el, c, list, on) => el.append(h('div', { class: 'grid g2' }, list.map(([k, l, st]) => field(l, numIn(() => c.S.p[k], (v) => { c.S.p[k] = v; c.save(); }, { step: st, on })))));
+const stat = (l, v, cls = '') => h('div', { class: 'stat ' + cls }, h('small', {}, l), h('b', {}, v));
+K.app({
+  id: 'profitpilot', name: 'ProfitPilot', tag: 'True profit, break-even and scaling before you spend', mark: 'P',
+  init: () => ({ cur: '$', p: { ...DEF }, scen: [] }),
+  sample: () => ({ p: { ...DEF }, scen: [] }),
+  tabs: [
+    { id: 'unit', label: 'Unit economics', render(el, c) {
+      const p = c.S.p; el.append(h('h2', {}, 'What one order really earns'), h('p', { class: 'sub' }, 'Enter your real numbers. Everything on the other tabs follows from this page.'));
+      const out = h('div'); const draw = () => { const m = M(p), tgt = (x) => { const cpa = m.contrib - x * p.price; return cpa > 0 ? p.price / cpa : Infinity; };
+        out.replaceChildren(h('div', { class: 'grid g2' }, stat('Profit per order before ads', money(m.contrib), m.contrib > 0 ? 'ok' : 'bad'), stat('Break-even ROAS', Number.isFinite(m.be) ? fx(m.be, 2) + 'x' : 'never', m.be < 2.5 ? 'ok' : 'warn'), stat('Break-even CPA (max you can pay)', money(Math.max(0, m.contrib)), ''), stat('Margin before ads', pct(m.margin, 0))),
+          h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'Where the price goes'), h('div', { html: K.donut([{ l: 'Product', v: p.cogs }, { l: 'Shipping+pack', v: p.ship + p.pack }, { l: 'Fees', v: m.fees }, { l: 'Refunds+disputes+unpaid', v: p.price - m.netRev + m.returnCost + m.dispCost }, { l: 'Profit before ads', v: Math.max(0, m.contrib) }], { center: money(p.price) }) }), h('div', { class: 'pill-row' }, [['Product', 0], ['Shipping+pack', 1], ['Fees', 2], ['Refunds, disputes, unpaid', 3], ['Profit', 4]].map(([t, i]) => h('span', { class: 'chip', style: 'border-color:' + K.palette[i] }, t)))),
+          h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'ROAS you need for a target profit'), h('div', { class: 'grid g3' }, [0, 0.1, 0.2].map((x) => stat(x ? pct(x, 0) + ' of revenue as profit' : 'Break-even', Number.isFinite(tgt(x)) ? fx(tgt(x), 2) + 'x' : 'not possible')))),
+          m.contrib <= 0 ? h('p', { class: 'note w', style: 'margin-top:14px' }, 'You lose money on every order before paying for ads. Raise the price, cut cost, or drop the product.') : null);
+      }; grid(el, c, F, draw); el.append(out); draw();
+    } },
+    { id: 'funnel', label: 'Ad funnel', render(el, c) {
+      const p = c.S.p; el.append(h('h2', {}, 'From ad cost to profit'), h('p', { class: 'sub' }, 'Your CPM, click rate and conversion rate decide your CPA. The grid shows how fragile profit is.'));
+      const out = h('div'); const draw = () => { const m = M(p), cpc = p.cpm / 1000 / (p.ctr / 100), cpa = cpc / (p.cvr / 100), profit = m.contrib - cpa, roas = p.price / cpa;
+        const cvrs = [0.6, 0.9, 1.2, 1.6, 2.0, 2.6, 3.2], cpms = [6, 9, 12, 15, 20, 26];
+        out.replaceChildren(h('div', { class: 'grid g4' }, stat('Cost per click', money(cpc)), stat('CPA (cost per order)', money(cpa)), stat('ROAS', fx(roas, 2) + 'x', roas >= m.be ? 'ok' : 'bad'), stat('Profit per order after ads', money(profit), profit > 0 ? 'ok' : 'bad')),
+          h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'Profit per order after ads: conversion rate (rows) vs CPM (columns)'), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'CVR \\ CPM'), cpms.map((x) => h('th', {}, money(x))))), h('tbody', {}, cvrs.map((cv) => h('tr', {}, h('td', {}, h('b', {}, cv + '%')), cpms.map((cm) => { const cp = cm / 1000 / (p.ctr / 100) / (cv / 100), pr = m.contrib - cp; return h('td', { style: `background:color-mix(in srgb,${pr > 0 ? 'var(--ok)' : 'var(--bad)'} ${clamp(Math.abs(pr) / Math.max(m.contrib, 1) * 60, 6, 60)}%,transparent)` }, money(pr)); })))))), h('p', { class: 'note', style: 'margin-top:8px' }, 'Green = you keep money after ads. Red = you pay to sell. Uses your click rate and unit economics.')));
+      }; grid(el, c, G.slice(0, 3), draw); el.append(out); draw();
+    } },
+    { id: 'scale', label: '30-day simulator', render(el, c) {
+      const p = c.S.p; el.append(h('h2', {}, 'Scale simulator'), h('p', { class: 'sub' }, 'Budget rises only on profitable days. As you scale, CPM rises and conversion slips. See profit, ad spend and the cash you must have.'));
+      const out = h('div'); const draw = () => { const s = sim(p);
+        out.replaceChildren(h('div', { class: 'grid g4' }, stat('Total ad spend', money(s.spend)), stat('Orders', fx(s.orders, 0)), stat(p.days + '-day profit', money(s.profit), s.profit > 0 ? 'ok' : 'bad'), stat('Cash you must hold at the worst point', money(-s.minCash), 'warn')),
+          h('div', { class: 'grid g2', style: 'margin-top:14px' }, h('div', { class: 'card' }, h('h3', {}, 'Cumulative profit'), h('div', { html: line([{ p: s.cum, c: '#34d399' }], { fmt: (v) => money(v, 0), x0: 'Day 1', x1: 'Day ' + p.days }) })), h('div', { class: 'card' }, h('h3', {}, 'Cash balance (ads + supplier paid now, sales paid after ' + p.delay + ' days)'), h('div', { html: line([{ p: s.cash, c: '#fbbf24' }], { fmt: (v) => money(v, 0), x0: 'Day 1', x1: 'Day ' + p.days }) }))),
+          h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'Day by day'), h('div', { class: 'tw', style: 'max-height:340px' }, h('table', {}, h('thead', {}, h('tr', {}, ['Day', 'Budget', 'CPM', 'CVR', 'Orders', 'CPA', 'Profit'].map((t) => h('th', {}, t)))), h('tbody', {}, s.rows.map((r) => h('tr', {}, h('td', {}, r.d), h('td', {}, money(r.budget, 0)), h('td', {}, money(r.cpm)), h('td', {}, fx(r.cvr, 2) + '%'), h('td', {}, fx(r.orders, 1)), h('td', {}, Number.isFinite(r.cpa) ? money(r.cpa) : '-'), h('td', { style: 'color:var(--' + (r.profit > 0 ? 'ok' : 'bad') + ')' }, money(r.profit))))))), h('button', { class: 'btn s noprint', style: 'margin-top:8px', onclick: () => download('profitpilot-simulation.csv', csv([['day', 'budget', 'cpm', 'cvr', 'orders', 'cpa', 'profit'], ...s.rows.map((r) => [r.d, r.budget.toFixed(2), r.cpm.toFixed(2), r.cvr.toFixed(3), r.orders.toFixed(2), Number.isFinite(r.cpa) ? r.cpa.toFixed(2) : '', r.profit.toFixed(2)])]), 'text/csv') }, 'Export CSV')));
+      }; grid(el, c, G, draw); el.append(out); draw();
+    } },
+    { id: 'stress', label: 'Stress test', render(el, c) {
+      const p = c.S.p; el.append(h('h2', {}, 'What breaks you?'), h('p', { class: 'sub' }, 'Each row changes one thing and re-runs the 30-day simulation, so you see which risk hurts most.'));
+      const base = sim(p), tests = [['Base case', {}], ['CPM +25%', { cpm: p.cpm * 1.25 }], ['Conversion rate -20%', { cvr: p.cvr * 0.8 }], ['Returns double', { ret: p.ret * 2 }], ['Disputes triple', { disp: p.disp * 3 }], ['Product cost +15%', { cogs: p.cogs * 1.15 }], ['Shipping cost +20%', { ship: p.ship * 1.2 }], ['Payout takes 14 days', { delay: 14 }], ['CPM +25%, CVR -20%, returns x2', { cpm: p.cpm * 1.25, cvr: p.cvr * 0.8, ret: p.ret * 2 }]];
+      const rows = tests.map(([l, o]) => { const s = sim(p, o); return { l, s, d: s.profit - base.profit }; });
+      el.append(h('div', { class: 'card', html: bars(rows.map((r) => ({ l: r.l.split(' ')[0] + ' ' + (r.l.split(' ')[1] || ''), v: r.s.profit, t: money(r.s.profit), c: r.s.profit < 0 ? '#fb7185' : '#34d399' })), { neg: true, h: 240 }) }), h('div', { class: 'tw', style: 'margin-top:14px' }, h('table', {}, h('thead', {}, h('tr', {}, ['Scenario', 'Break-even ROAS', p.days + '-day profit', 'Change vs base', 'Cash needed'].map((t) => h('th', {}, t)))), h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, h('b', {}, r.l)), h('td', {}, Number.isFinite(r.s.m.be) ? fx(r.s.m.be, 2) + 'x' : 'never'), h('td', { style: 'color:var(--' + (r.s.profit > 0 ? 'ok' : 'bad') + ')' }, money(r.s.profit)), h('td', {}, money(r.d)), h('td', {}, money(-r.s.minCash))))))));
+    } },
+    { id: 'price', label: 'Price ladder', render(el, c) {
+      const p = c.S.p; el.append(h('h2', {}, 'Price ladder'), h('p', { class: 'sub' }, 'How profit and break-even ROAS change if you price higher or lower. Higher prices usually lower the ROAS you need, but conversion may fall: test, do not assume.'));
+      const steps = [-30, -20, -10, 0, 10, 20, 30, 50].map((x) => ({ x, price: Math.round(p.price * (1 + x / 100) * 100) / 100 }));
+      el.append(h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Change', 'Price', 'Profit before ads', 'Margin', 'Break-even ROAS', 'Break-even CPA'].map((t) => h('th', {}, t)))), h('tbody', {}, steps.map((s) => { const m = M({ ...p, price: s.price }); return h('tr', { style: s.x === 0 ? 'background:color-mix(in srgb,var(--accent) 14%,transparent)' : '' }, h('td', {}, (s.x > 0 ? '+' : '') + s.x + '%'), h('td', {}, money(s.price)), h('td', {}, money(m.contrib)), h('td', {}, pct(m.margin, 0)), h('td', {}, Number.isFinite(m.be) ? fx(m.be, 2) + 'x' : 'never'), h('td', {}, money(Math.max(0, m.contrib)))); })))));
+      const a = (1 - p.ret / 100 - p.disp / 100 - p.cod / 100) - (p.payPct / 100 + p.platPct / 100) * (1 - p.cod / 100), b = p.cogs + p.ship + p.pack + p.payFixed * (1 - p.cod / 100) + p.ret / 100 * p.retCost + p.disp / 100 * p.dispFee;
+      const need = h('div', { class: 'card', style: 'margin-top:14px' }, h('h3', {}, 'Lowest price that gives a break-even ROAS of ...'), h('div', { class: 'grid g4' }, [1.5, 2, 2.5, 3].map((T) => { const pr = a - 1 / T > 0 ? b / (a - 1 / T) : Infinity; return stat('ROAS ' + T + 'x', Number.isFinite(pr) ? money(pr) : 'impossible'); })));
+      el.append(need);
+    } },
+    { id: 'scen', label: 'Scenarios', render(el, c) {
+      const S = c.S; el.append(h('h2', {}, 'Scenarios'), h('p', { class: 'sub' }, 'Save the current numbers under a name, change them, save again, then compare.'));
+      const nm = h('input', { placeholder: 'Name, e.g. Supplier B with faster shipping' });
+      el.append(h('div', { class: 'row noprint' }, h('div', { class: 'grow' }, nm), h('button', { class: 'btn p', onclick: () => { S.scen.push({ id: uid(), name: nm.value || 'Scenario ' + (S.scen.length + 1), p: { ...S.p } }); c.save(); c.rerender(); } }, 'Save current as scenario')));
+      if (!S.scen.length) { el.append(h('div', { class: 'card empty', style: 'margin-top:14px' }, 'No saved scenarios yet.')); return; }
+      el.append(h('div', { class: 'tw', style: 'margin-top:14px' }, h('table', {}, h('thead', {}, h('tr', {}, ['Scenario', 'Price', 'Profit/order', 'Break-even ROAS', '30-day profit', 'Cash needed', ''].map((t) => h('th', {}, t)))), h('tbody', {}, S.scen.map((sc) => { const s = sim(sc.p); return h('tr', {}, h('td', {}, h('b', {}, sc.name)), h('td', {}, money(sc.p.price)), h('td', {}, money(s.m.contrib)), h('td', {}, Number.isFinite(s.m.be) ? fx(s.m.be, 2) + 'x' : 'never'), h('td', {}, money(s.profit)), h('td', {}, money(-s.minCash)), h('td', {}, h('button', { class: 'btn s', onclick: () => { S.p = { ...sc.p }; c.save(); toast('Loaded into the calculators'); } }, 'Load'), ' ', h('button', { class: 'btn s d', onclick: () => { S.scen = S.scen.filter((x) => x.id !== sc.id); c.save(); c.rerender(); } }, 'x'))); })))));
+    } },
+  ],
+});
+
+</script></body></html>

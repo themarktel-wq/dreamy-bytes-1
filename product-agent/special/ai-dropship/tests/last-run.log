@@ -1,0 +1,12 @@
+PASS p01-winner-radar desktop 6 tabs
+PASS p01-winner-radar phone 6 tabs
+PASS p02-profitpilot desktop 6 tabs
+PASS p02-profitpilot phone 6 tabs
+PASS p03-adforge desktop 7 tabs
+PASS p03-adforge phone 7 tabs
+PASS p04-supplier-shield desktop 6 tabs
+PASS p04-supplier-shield phone 6 tabs
+PASS p05-storeaudit desktop 6 tabs
+PASS p05-storeaudit phone 6 tabs
+PASS p06-launch-command desktop 7 tabs
+PASS p06-launch-command phone 7 tabs
