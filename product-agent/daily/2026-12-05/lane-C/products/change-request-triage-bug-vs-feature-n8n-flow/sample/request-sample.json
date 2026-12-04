@@ -1,0 +1,7 @@
+{
+ "client_name": "Dana Smith",
+ "client_email": "dana@example.com",
+ "project_id": "P001",
+ "subject": "Signup form",
+ "message": "The signup form is broken and the confirmation email is not sending."
+}

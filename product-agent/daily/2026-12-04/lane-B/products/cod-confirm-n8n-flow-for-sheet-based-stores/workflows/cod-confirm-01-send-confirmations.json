@@ -1,0 +1,551 @@
+{
+ "name": "01 COD Confirm 1: send confirmation requests for new orders",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "minutes",
+       "minutesInterval": 15
+      }
+     ]
+    }
+   },
+   "id": "32ff44c9-c0ad-56d6-8878-98354ddd8fa3",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Store",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "a26f9e30-5537-5185-9969-042795f197d2",
+       "name": "lang",
+       "value": "ur",
+       "type": "string"
+      },
+      {
+       "id": "f4d3146f-1bc0-5abe-a271-c571e309c64b",
+       "name": "waitHours",
+       "value": "6",
+       "type": "string"
+      },
+      {
+       "id": "5bd3283f-cf39-5286-9de7-f02a3925d2c2",
+       "name": "cancelHours",
+       "value": "24",
+       "type": "string"
+      },
+      {
+       "id": "5926a263-621b-597b-887a-c4c89e90c602",
+       "name": "autoCancel",
+       "value": "no",
+       "type": "string"
+      },
+      {
+       "id": "e427077a-15b5-5be9-8fc1-1bd16c28dd37",
+       "name": "waPhoneNumberId",
+       "value": "YOUR_WHATSAPP_PHONE_NUMBER_ID",
+       "type": "string"
+      },
+      {
+       "id": "4d0c7a14-6592-5a34-9fee-4746ba84ee2d",
+       "name": "twilioSid",
+       "value": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+       "type": "string"
+      },
+      {
+       "id": "fe825d06-d6ad-5e3c-afc7-b45a846aec20",
+       "name": "templateEn",
+       "value": "Hello {name}, thank you for your order {order} from {shop} (total Rs {amount}). Please reply YES to confirm, or NO to cancel. We will dispatch after your confirmation.",
+       "type": "string"
+      },
+      {
+       "id": "24fb50d5-a0c8-53b9-9427-0ecfc5debef5",
+       "name": "templateUr",
+       "value": "Assalam o alaikum {name}, {shop} se order {order} (total Rs {amount}) ka shukriya. Confirm karne ke liye YES likhein, cancel karne ke liye NO. Aap ki confirmation ke baad hi dispatch kiya jayega.",
+       "type": "string"
+      },
+      {
+       "id": "f0dc4923-8c97-523d-b632-d9feaa6c1133",
+       "name": "thanksEn",
+       "value": "Thank you {name}, order {order} is confirmed. We will dispatch it soon.",
+       "type": "string"
+      },
+      {
+       "id": "1841a555-0e9b-5780-a55a-db287684d67b",
+       "name": "thanksUr",
+       "value": "Shukriya {name}, order {order} confirm ho gaya hai. Jaldi dispatch kar diya jayega.",
+       "type": "string"
+      },
+      {
+       "id": "ccfe6665-c410-5768-9202-e7a3eef06dfd",
+       "name": "cancelEn",
+       "value": "Order {order} has been cancelled as requested. Thank you.",
+       "type": "string"
+      },
+      {
+       "id": "4ceb8581-56a0-56f2-ad5f-46bfb7266ff9",
+       "name": "cancelUr",
+       "value": "Order {order} aap ki darkhwast par cancel kar diya gaya hai. Shukriya.",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "d80c13b2-f14e-57aa-bae1-ea2ee5828a86",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Orders",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "3c826c7d-d23d-5b63-ade3-c3e847970215",
+   "name": "Read Orders",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const normPhone = p => { let d = String(p || '').replace(/\\D/g, ''); if (d.startsWith('0092')) d = d.slice(2); else if (d.startsWith('0') && d.length === 11) d = '92' + d.slice(1); else if (d.length === 10 && d[0] === '3') d = '92' + d; return /^923\\d{9}$/.test(d) ? '+' + d : ''; };\nconst c = $('Config').first().json;\nconst fill = (t, r) => String(t).replace(/\\{name\\}/g, String(r.name || 'customer').trim().split(/\\s+/)[0]).replace(/\\{order\\}/g, String(r.order_id)).replace(/\\{amount\\}/g, String(r.amount || '')).replace(/\\{shop\\}/g, c.businessName);\nconst T = k => c.lang === 'en' ? c[k + 'En'] : c[k + 'Ur'];\n\nconst out = [];\nfor (const r of $input.all().map(i => i.json)) {\n  if (!r || r.order_id === undefined || String(r.order_id) === '') continue;\n  const status = String(r.status || '').trim().toLowerCase(); if (status !== '' && status !== 'new') continue;\n  const phone = normPhone(r.phone);\n  if (!phone) { out.push({ json: { order_id: String(r.order_id), action: 'badphone', status: 'bad-phone', reason: 'invalid phone: ' + String(r.phone || '(empty)'), phone_clean: '', sent_at: '', owner_subject: 'Fix phone for order ' + r.order_id, owner_text: 'Order ' + r.order_id + ' (' + (r.name || 'customer') + ') has an invalid phone number: ' + String(r.phone || '(empty)') + '. Please call or correct the sheet row; no message was sent.' } }); continue; }\n  out.push({ json: { order_id: String(r.order_id), action: 'send', status: 'awaiting', reason: '', phone_clean: phone, to: phone, text: fill(T('template'), r), sent_at: new Date().toISOString() } });\n}\nreturn out;"
+   },
+   "id": "0c98096e-b1b5-58dd-a433-287560a9ed2d",
+   "name": "Decide",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "8b8e85f9-5543-5aec-ba4e-c46e24169f63",
+       "leftValue": "={{ !!($json.action === 'badphone') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "2d49b9cd-096f-5ca2-8202-d6d7d822e018",
+   "name": "IF jsonaction  badphone",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.ownerEmail }}",
+    "subject": "={{ $('Decide').item.json.owner_subject }}",
+    "emailFormat": "text",
+    "text": "={{ $('Decide').item.json.owner_text }}",
+    "options": {}
+   },
+   "id": "520ea4d6-c734-508c-978c-581df2af0a46",
+   "name": "Alert owner: bad phone",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    180
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Orders",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "order_id": "={{ $('Decide').item.json.order_id }}",
+      "status": "={{ $('Decide').item.json.status }}",
+      "reason": "={{ $('Decide').item.json.reason }}",
+      "phone_clean": "={{ $('Decide').item.json.phone_clean }}"
+     },
+     "matchingColumns": [
+      "order_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "d393e0ff-2e51-50ff-bc3f-54466eba7714",
+   "name": "Mark bad phone",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    180
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ 'https://graph.facebook.com/v19.0/' + $('Config').first().json.waPhoneNumberId + '/messages' }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({messaging_product: 'whatsapp', to: String($('Decide').item.json.to).replace('+', ''), type: 'text', text: {body: $('Decide').item.json.text}}) }}",
+    "options": {}
+   },
+   "id": "f678db2b-6e1f-5c00-954a-7aaa9c1dc20f",
+   "name": "Send WhatsApp (disabled until credentials)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1340,
+    420
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "WhatsApp Cloud API (Header Auth: Authorization = Bearer YOUR_TOKEN)"
+    }
+   },
+   "disabled": true
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ 'https://api.twilio.com/2010-04-01/Accounts/' + $('Config').first().json.twilioSid + '/Messages.json' }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBasicAuth",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "specifyBody": "keypair",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "To",
+       "value": "={{ $('Decide').item.json.to }}"
+      },
+      {
+       "name": "From",
+       "value": "={{ $('Config').first().json.twilioFrom }}"
+      },
+      {
+       "name": "Body",
+       "value": "={{ $('Decide').item.json.text }}"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "79a19194-c1f3-59b7-8792-eed748d4fc57",
+   "name": "Send SMS (disabled until credentials)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1560,
+    420
+   ],
+   "credentials": {
+    "httpBasicAuth": {
+     "id": "",
+     "name": "SMS provider (Twilio: Basic Auth Account SID / Auth Token)"
+    }
+   },
+   "disabled": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Orders",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "order_id": "={{ $('Decide').item.json.order_id }}",
+      "status": "={{ $('Decide').item.json.status }}",
+      "sent_at": "={{ $('Decide').item.json.sent_at }}",
+      "phone_clean": "={{ $('Decide').item.json.phone_clean }}",
+      "reason": "={{ $('Decide').item.json.reason }}"
+     },
+     "matchingColumns": [
+      "order_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "33efa740-1593-5cab-a902-c288220079fe",
+   "name": "Mark awaiting",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    420
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## COD Confirm 1: send confirmation requests for new orders\nRuns every 15 minutes. Finds new sheet rows, normalises the phone number to +92 format, sends the confirmation message and marks the order as awaiting. Orders with an invalid phone number are marked bad-phone and you are emailed.\n\n**Setup**\n1. Create a Google Sheet with a tab named Orders using the header row in Orders-sample.xlsx (order_id, name, phone, address, city, product, amount, status, sent_at, phone_clean, confirmed_at, reason, flag). Your order form can add rows with status left blank. Paste the sheet ID into the Config node.\n2. Fill the Config node: your store name, your email (ownerEmail), language (lang: ur for Roman Urdu or en for English), waitHours (when to flag a non-reply), autoCancel (yes or no) and cancelHours. Edit the message templates; {name}, {order}, {amount} and {shop} are filled in automatically.\n3. Messaging nodes are DISABLED until you add credentials: enable the WhatsApp Cloud API node (and add your phone number ID in Config) or the SMS node, whichever you use. Customers must have agreed to be contacted; WhatsApp business-initiated messages usually need an approved template, check the provider rules.\n4. Point your WhatsApp or SMS provider incoming-message webhook at the Production URL of workflow 2 (POST JSON with from and text; Twilio form fields From and Body also work).\n5. Test with your own phone number and a test row before activating all three workflows.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "1d5be6cd-ef6b-5c08-8ae0-33502e9026bb",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Orders",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Orders": {
+   "main": [
+    [
+     {
+      "node": "Decide",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Decide": {
+   "main": [
+    [
+     {
+      "node": "IF jsonaction  badphone",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonaction  badphone": {
+   "main": [
+    [
+     {
+      "node": "Alert owner: bad phone",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send WhatsApp (disabled until credentials)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Alert owner: bad phone": {
+   "main": [
+    [
+     {
+      "node": "Mark bad phone",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send WhatsApp (disabled until credentials)": {
+   "main": [
+    [
+     {
+      "node": "Send SMS (disabled until credentials)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send SMS (disabled until credentials)": {
+   "main": [
+    [
+     {
+      "node": "Mark awaiting",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

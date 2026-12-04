@@ -1,0 +1,5 @@
+# Brief: ScopeSheet: No-Code Project Scoping and Quote Builder
+Niche: no-code builders (lane C, S2 build 1, 2026-12-05)
+Concept: Consistent, itemised scoping and quoting for no-code projects, including a paid discovery fee and a maintenance line.
+Research (from lane-C/research-no-code-builders.md): Scoping is slow and poor scoping causes rebuilds; paid discovery phases are common | https://forum.bubble.io/t/how-to-build-any-app-for-10k-productising-no-code-development-business-of-bubble/284974 , https://www.lowcode.agency/blog/how-to-work-with-no-code-agency | 2026-12-05 | qual (promotional) | low-medium. Maintenance budget of 10 to 20% of build cost per year is a consultancy rule of thumb | https://ferdinebi.github.io/software-engineering-with-ai/maintenance-retainer/ | 2026-12-05 | qual/quant | low-medium. Project prices conflict between sources | https://www.jobbers.io/no-code-low-code-freelancing-bubble-webflow-zapier-2026/ | 2026-12-05 | quant | low.
+Confidence: medium-low. Most sources are vendor or agency marketing; no evidence yet of buyer demand for this specific product. Price: $29 / Rs 8,120.

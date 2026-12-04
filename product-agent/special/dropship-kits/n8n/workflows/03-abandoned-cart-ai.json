@@ -1,0 +1,364 @@
+{
+ "name": "03 Abandoned cart: AI writes a short friendly reminder",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "abandoned-cart",
+    "options": {}
+   },
+   "id": "2262a001-a90f-54d1-ac04-f122325c3751",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "webhookId": "35c20079-091d-5c39-a7ba-8e145d9c6870"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Store",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "236ec01d-32b4-5a0e-b41b-807e257c2558",
+       "name": "supplierEmail",
+       "value": "orders@your-supplier.com",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "f04dc5cf-7778-5d44-9642-9a8cdf645048",
+       "name": "deliveryDays",
+       "value": "7-15",
+       "type": "string"
+      },
+      {
+       "id": "5d46558b-b344-509f-ac1b-9dc79ba95a36",
+       "name": "trackingUrl",
+       "value": "https://t.17track.net/en#nums=",
+       "type": "string"
+      },
+      {
+       "id": "60493463-eebc-5c42-affa-f74073fe12da",
+       "name": "reviewLink",
+       "value": "https://yourstore.com/review",
+       "type": "string"
+      },
+      {
+       "id": "459eeb6b-e4ea-57cd-a17c-91f287c724ba",
+       "name": "reviewAfterDays",
+       "value": "10",
+       "type": "string"
+      },
+      {
+       "id": "a8517c5b-446c-5b72-b8c6-c056f9869158",
+       "name": "promisedDays",
+       "value": "15",
+       "type": "string"
+      },
+      {
+       "id": "506bf474-6d61-529e-89b7-a7f35bd70593",
+       "name": "aiTone",
+       "value": "warm, short, plain English, no pressure",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "f496b6a3-c46a-5f19-8aaa-3b4a02ea649b",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nconst o = b; const items = (o.line_items || []).map(l => l.quantity + ' x ' + l.title);\nif (!o.email || !items.length) throw new Error('Missing email or cart items');\nreturn [{ json: { email: String(o.email), first: (o.customer && o.customer.first_name) || 'there', items: items.join(', '), url: String(o.abandoned_checkout_url || ''), total: (o.currency || '') + ' ' + (o.total_price || '') } }];"
+   },
+   "id": "1e334312-e853-551d-a861-2d7622ee836b",
+   "name": "Normalize",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    680,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.aiBaseUrl }}",
+    "options": {},
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({model: $('Config').first().json.aiModel, temperature: 0.2, messages:[{role:'system',content:\"You write short abandoned-cart emails for a small online store. Tone: as instructed. Never invent discounts, deadlines, stock levels or reviews. Reply as JSON: {\\\"subject\\\":\\\"...\\\",\\\"body\\\":\\\"...\\\"} where body is 3 to 5 short sentences ending with a line saying the customer can reply with any question.\"},{role:'user',content:JSON.stringify({tone: $('Config').first().json.aiTone, firstName: $json.first, items: $json.items, store: $('Config').first().json.businessName})}], response_format:{type:'json_object'}}) }}"
+   },
+   "id": "af1df83f-0e3c-5aa3-9fd0-0a77c87201bf",
+   "name": "AI: Write reminder",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "",
+     "name": "AI API key (Header Auth: Authorization = Bearer sk-...)"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const t = $input.first().json.choices[0].message.content;\nlet o; try { o = JSON.parse(String(t).replace(/^```json\\s*|```$/g, '')); } catch (e) { o = { text: String(t) }; }\nreturn [{ json: { ...$('Normalize').first().json, ai: o } }];"
+   },
+   "id": "a1df0b65-4371-507b-b769-86e4b5fb0667",
+   "name": "Parse: Write reminder",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const j = $input.first().json; const a = j.ai || {}; if (!a.subject || !a.body) throw new Error('AI did not return a subject and body'); return [{ json: { ...j, subject: a.subject, text: a.body + (j.url ? '\\n\\nYour cart: ' + j.url : '') + '\\n\\n' + $('Config').first().json.businessName } }];"
+   },
+   "id": "03efc479-debb-5a2b-ba3b-238f29c4ad56",
+   "name": "Build email",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1340,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "340e3fed-84b4-5ef0-bb39-807554d0127a",
+   "name": "Send reminder",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1560,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Reminders",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "d345c15d-85fb-5dbe-b5dd-40296a0c369c",
+   "name": "Log reminder",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Abandoned cart: AI writes a short friendly reminder\nWhen a checkout is abandoned, an AI model drafts a short, honest reminder (no fake urgency, no invented discounts) listing what was left in the cart, then emails it and logs it. Uses your own AI key.\n\n**Setup**\n1. Shopify webhook: event Checkout creation or an abandoned-checkout app that can POST JSON, pointing at the Production URL.\n2. Create an HTTP Header Auth credential named exactly as shown on the AI node (Authorization: Bearer YOUR_KEY). Works with OpenAI or any OpenAI-compatible service: set aiBaseUrl and aiModel in Config.\n3. Add a Reminders tab to the sheet (any header). Always read the first few AI emails before enabling this for real customers.\n4. Check local rules on marketing emails and consent before sending.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "b56e9157-2933-5615-85e3-3bd3d240be9f",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Normalize",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalize": {
+   "main": [
+    [
+     {
+      "node": "AI: Write reminder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "AI: Write reminder": {
+   "main": [
+    [
+     {
+      "node": "Parse: Write reminder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Parse: Write reminder": {
+   "main": [
+    [
+     {
+      "node": "Build email",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build email": {
+   "main": [
+    [
+     {
+      "node": "Send reminder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send reminder": {
+   "main": [
+    [
+     {
+      "node": "Log reminder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

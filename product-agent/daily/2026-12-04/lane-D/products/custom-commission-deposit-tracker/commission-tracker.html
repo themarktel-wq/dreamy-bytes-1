@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Commission and Deposit Tracker</title>
+<style>
+:root{--a:#7c3aed;--bg:#faf8ff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:var(--ok)}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.stop:last-child{border:0}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+.printonly{display:none}
+
+#pr{display:none;padding:20px;font-size:13px}#pr h1{font-size:20px;margin:0 0 6px}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block!important}}
+</style></head><body>
+<header><h1>Custom Commission and Deposit Tracker</h1><small>Custom pieces and repairs from enquiry to delivery, with your deposit rules set up front. Stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div><div id="pr"></div>
+<script>
+'use strict';
+var KEY='commissionTracker.v1';
+var STATUSES=['enquiry','quoted','deposit paid','making','awaiting client','ready','delivered','cancelled'];
+var DEF={today:null,depPct:50,cancelKeepPct:100,rounds:2,waitDays:7,business:'[Your business name]',terms:'Work starts when the deposit is received. The balance is due before the piece is handed over. [Write your own cancellation and revision terms here.]'};
+var S={jobs:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};
+var tab='dash',openId=null;
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function todayStr(){return S.settings.today||iso(new Date())}
+function daysBetween(a,b){return Math.round((pd(b)-pd(a))/86400000)}
+function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(o&&o.jobs){S=o;S.settings=Object.assign(JSON.parse(JSON.stringify(DEF)),o.settings||{})}}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2600)}
+/* ---------- pure logic ---------- */
+function job(id){return S.jobs.filter(function(j){return j.id===id})[0]}
+function quote(j){return r2((+j.materials||0)+(+j.labor||0)+(+j.design||0))}
+function depositDue(j){return r2(quote(j)*(+j.depPct)/100)}
+function paidOf(j,kind){var n=0;j.payments.forEach(function(p){if(!kind||p.kind===kind)n+=+p.amount});return r2(n)}
+function balance(j){return r2(quote(j)-paidOf(j))}
+function addJob(o){S.lastId++;var j={id:S.lastId,client:o.client||'',contact:o.contact||'',brief:o.brief||'',materials:+o.materials||0,labor:+o.labor||0,design:+o.design||0,due:o.due||'',depPct:o.depPct==null||o.depPct===''?S.settings.depPct:+o.depPct,status:'enquiry',statusDate:todayStr(),payments:[],kept:null,refund:null};S.jobs.push(j);save();return j}
+function recordPayment(id,kind,amount,date){var j=job(id);j.payments.push({kind:kind,amount:r2(+amount),date:date||todayStr()});
+  if(kind==='deposit'&&paidOf(j,'deposit')>=depositDue(j)-0.005&&(j.status==='enquiry'||j.status==='quoted')){j.status='deposit paid';j.statusDate=todayStr()}
+  save();return j}
+function setStatus(id,s,force){
+  var j=job(id);if(STATUSES.indexOf(s)<0)return {ok:false,msg:'Unknown status'};
+  var depOk=paidOf(j,'deposit')>=depositDue(j)-0.005;
+  if(!force&&['deposit paid','making','ready','delivered'].indexOf(s)>=0&&!depOk)return {ok:false,msg:'Deposit not received ('+money(paidOf(j,'deposit'))+' of '+money(depositDue(j))+'): do not start work yet'};
+  if(!force&&s==='delivered'&&balance(j)>0.005)return {ok:false,msg:'Balance of '+money(balance(j))+' still due: collect it before handing over'};
+  j.status=s;j.statusDate=todayStr();
+  if(s==='cancelled'){var dep=paidOf(j,'deposit');j.kept=r2(dep*S.settings.cancelKeepPct/100);j.refund=r2(dep-j.kept)}
+  save();return {ok:true,msg:''};
+}
+var OPEN={'deposit paid':1,'making':1,'awaiting client':1,'ready':1};
+var WIP={'making':1,'awaiting client':1,'ready':1};
+function summary(){
+  var o={balanceDue:0,wipQuote:0,wipMaterials:0,depositsHeld:0,overdue:[],waiting:[],kept:0,refund:0,counts:{}};
+  STATUSES.forEach(function(s){o.counts[s]=0});
+  S.jobs.forEach(function(j){o.counts[j.status]++;
+    if(OPEN[j.status]){o.balanceDue+=balance(j);o.depositsHeld+=paidOf(j,'deposit')}
+    if(WIP[j.status]){o.wipQuote+=quote(j);o.wipMaterials+=+j.materials||0}
+    if(OPEN[j.status]&&j.due&&j.due<todayStr())o.overdue.push(j.id);
+    if(j.status==='awaiting client'&&daysBetween(j.statusDate,todayStr())>S.settings.waitDays)o.waiting.push({id:j.id,days:daysBetween(j.statusDate,todayStr())});
+    if(j.status==='cancelled'){o.kept+=j.kept||0;o.refund+=j.refund||0}});
+  ['balanceDue','wipQuote','wipMaterials','depositsHeld','kept','refund'].forEach(function(k){o[k]=r2(o[k])});return o;
+}
+function quoteHtml(j){var s=S.settings;return '<h1>Quote: '+esc(s.business)+'</h1><p>Date: '+todayStr()+'<br>For: '+esc(j.client)+(j.contact?' ('+esc(j.contact)+')':'')+'</p><p><b>Brief:</b> '+esc(j.brief)+'</p><table><tr><th>Item</th><th class="n">Amount</th></tr><tr><td>Materials</td><td class="n">'+money(j.materials)+'</td></tr><tr><td>Labor</td><td class="n">'+money(j.labor)+'</td></tr><tr><td>Design fee</td><td class="n">'+money(j.design)+'</td></tr><tr><td><b>Total</b></td><td class="n"><b>'+money(quote(j))+'</b></td></tr></table><p><b>Deposit required to start ('+j.depPct+'%): '+money(depositDue(j))+'</b><br>Balance on completion: '+money(quote(j)-depositDue(j))+'<br>Due date: '+(j.due||'to be agreed')+'<br>Revision rounds included: '+s.rounds+'</p><p><b>Terms:</b> '+esc(s.terms)+'<br>On cancellation after the deposit is paid, '+s.cancelKeepPct+'% of the deposit is kept.</p><p style="font-size:11px;color:#666">Refunds and deposits depend on local law and your written terms. This quote records the rules you chose; it is not legal advice.</p>'}
+function receiptHtml(j){var s=S.settings;var rows=j.payments.map(function(p){return '<tr><td>'+p.date+'</td><td>'+p.kind+'</td><td class="n">'+money(p.amount)+'</td></tr>'}).join('');return '<h1>Receipt: '+esc(s.business)+'</h1><p>Date: '+todayStr()+'<br>Client: '+esc(j.client)+'<br>Job: '+esc(j.brief)+'</p><table><tr><th>Date</th><th>Payment</th><th class="n">Amount</th></tr>'+(rows||'<tr><td colspan="3">No payments recorded</td></tr>')+'</table><p>Total price: '+money(quote(j))+'<br>Paid so far: '+money(paidOf(j))+'<br><b>Balance due: '+money(balance(j))+'</b></p>'}
+function csvq(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(){var L=['id,client,contact,brief,status,quote,deposit_due,deposit_paid,balance_paid,balance,due_date'];S.jobs.forEach(function(j){L.push([j.id,j.client,j.contact,j.brief,j.status,quote(j),depositDue(j),paidOf(j,'deposit'),paidOf(j,'balance'),balance(j),j.due].map(csvq).join(','))});return L.join('\n')}
+/* ---------- UI ---------- */
+function nav(){var t=[['dash','Dashboard'],['jobs','Jobs'],['new','New job'],['rules','Rules']];
+  document.getElementById('nav').innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function val(id){return document.getElementById(id).value}
+function render(){nav();var m=document.getElementById('main');m.innerHTML=tab==='dash'?vDash():tab==='jobs'?vJobs():tab==='new'?vNew():vRules()}
+function jname(id){var j=job(id);return esc(j.client||('Job '+j.id))}
+function vDash(){var s=summary(),h='<div class="card"><h2>Today ('+todayStr()+')</h2><div class="row"><div><b>'+money(s.balanceDue)+'</b><br><span class="mut">balance due on open jobs</span></div><div><b>'+money(s.wipQuote)+'</b><br><span class="mut">work in progress (quoted value)</span></div><div><b>'+money(s.wipMaterials)+'</b><br><span class="mut">materials committed in WIP</span></div><div><b>'+money(s.depositsHeld)+'</b><br><span class="mut">deposits held on open jobs</span></div></div></div>';
+  h+='<div class="card"><h2>Overdue ('+s.overdue.length+')</h2>'+(s.overdue.length?s.overdue.map(function(id){var j=job(id);return '<div class="stop"><span>'+jname(id)+' <span class="pill bad">due '+j.due+'</span></span><span class="mut">'+esc(j.status)+'</span></div>'}).join(''):'<p class="mut">Nothing overdue.</p>')+'</div>';
+  h+='<div class="card"><h2>Nudge list: waiting on client more than '+S.settings.waitDays+' days ('+s.waiting.length+')</h2>'+(s.waiting.length?s.waiting.map(function(w){return '<div class="stop"><span>'+jname(w.id)+' <span class="pill warn">'+w.days+' days</span></span><span class="mut">'+esc(job(w.id).contact)+'</span></div>'}).join(''):'<p class="mut">No one to chase.</p>')+'</div>';
+  h+='<div class="card"><h2>Pipeline</h2><div class="row">'+STATUSES.map(function(x){return '<div><b>'+s.counts[x]+'</b><br><span class="mut">'+x+'</span></div>'}).join('')+'</div></div>';
+  if(s.kept||s.refund)h+='<div class="card"><h2>Cancelled jobs</h2><p>Deposits kept: '+money(s.kept)+' | to refund: '+money(s.refund)+'</p></div>';
+  if(!S.jobs.length)h+='<div class="card"><button class="b" onclick="uiSample()">Load sample jobs (fictional)</button></div>';
+  return h+'<p class="mut">Deposit and cancellation outcomes follow the rules you wrote in Rules. They depend on local law and your written terms; this tool is not legal advice.</p>'}
+function vJobs(){
+  if(!S.jobs.length)return '<div class="card mut">No jobs yet. Use New job.</div>';
+  return S.jobs.slice().reverse().map(function(j){var op=openId===j.id;
+    var h='<div class="card"><div class="stop"><span><b>'+esc(j.client||('Job '+j.id))+'</b> <span class="pill '+(j.status==='cancelled'?'bad':j.status==='delivered'?'ok':'warn')+'">'+j.status+'</span><br><span class="mut">'+esc(j.brief)+'</span></span><span class="n">'+money(quote(j))+'<br><span class="mut">balance '+money(balance(j))+'</span></span></div>';
+    if(!op)return h+'<button class="b g" onclick="openId='+j.id+';render()">Open</button></div>';
+    h+='<div class="row"><div><label>Status</label><select id="st'+j.id+'" onchange="uiStatus('+j.id+',this.value)">'+STATUSES.map(function(s){return '<option'+(s===j.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><div><label>Due</label><input type="date" id="du'+j.id+'" value="'+j.due+'" onchange="uiDue('+j.id+',this.value)"></div></div>';
+    h+='<p class="mut">Quote '+money(quote(j))+' (materials '+money(j.materials)+', labor '+money(j.labor)+', design '+money(j.design)+'). Deposit '+j.depPct+'% = '+money(depositDue(j))+', received '+money(paidOf(j,'deposit'))+'. '+(paidOf(j,'deposit')>=depositDue(j)-0.005?'<span class="pill ok">deposit in</span>':'<span class="pill bad">no start: deposit missing</span>')+'</p>';
+    if(j.status==='cancelled')h+='<p>Cancelled. Deposit kept '+money(j.kept)+', refund '+money(j.refund)+' (your rule: keep '+S.settings.cancelKeepPct+'%).</p>';
+    h+='<div class="row"><div><label>Payment amount $</label><input type="number" step="0.01" id="pa'+j.id+'"></div><div><button class="b" onclick="uiPay('+j.id+',\'deposit\')">Deposit received</button></div><div><button class="b g" onclick="uiPay('+j.id+',\'balance\')">Balance received</button></div></div>';
+    h+='<div class="row"><div><button class="b g" onclick="uiPrint('+j.id+',\'q\')">Print quote</button></div><div><button class="b g" onclick="uiPrint('+j.id+',\'r\')">Print receipt</button></div><div><button class="b g" onclick="openId=null;render()">Close</button></div><div><button class="b d" onclick="uiDel('+j.id+')">Delete</button></div></div></div>';return h}).join('')+'<p><button class="b" onclick="uiCsv()">Download CSV</button></p>'}
+function vNew(){return '<div class="card"><h2>New job</h2><div class="row"><div><label>Client</label><input id="nc"></div><div><label>Contact</label><input id="nct"></div></div><div><label>Brief (what are you making or repairing)</label><textarea id="nb" rows="2"></textarea></div><div class="row"><div><label>Materials $</label><input id="nm" type="number" step="0.01" value="0"></div><div><label>Labor $</label><input id="nl" type="number" step="0.01" value="0"></div><div><label>Design fee $</label><input id="nd" type="number" step="0.01" value="0"></div><div><label>Deposit % (blank = rule)</label><input id="np" type="number" placeholder="'+S.settings.depPct+'"></div><div><label>Due date</label><input id="ndu" type="date"></div></div><p><button class="b" onclick="uiNew()">Save job</button></p></div>'}
+function vRules(){var s=S.settings;return '<div class="card"><h2>Your rules (printed on every quote)</h2><div class="row"><div><label>Business name</label><input id="r_b" value="'+esc(s.business)+'"></div><div><label>Deposit % to start work</label><input id="r_d" type="number" value="'+s.depPct+'"></div><div><label>% of deposit kept if client cancels</label><input id="r_k" type="number" value="'+s.cancelKeepPct+'"></div><div><label>Revision rounds included</label><input id="r_r" type="number" value="'+s.rounds+'"></div><div><label>Nudge when waiting on client more than (days)</label><input id="r_w" type="number" value="'+s.waitDays+'"></div></div><div><label>Terms text</label><textarea id="r_t" rows="4">'+esc(s.terms)+'</textarea></div><p>Test date override: <input id="r_today" type="date" value="'+(s.today||'')+'" style="width:auto"></p><p><button class="b" onclick="uiRules()">Save rules</button></p><p class="mut">These are your own terms. Refunds and deposits depend on local law and your written terms. This tool records the rule you choose, not legal advice.</p></div>'}
+function uiNew(){if(!val('nc')){toast('Enter a client name');return}var j=addJob({client:val('nc'),contact:val('nct'),brief:val('nb'),materials:val('nm'),labor:val('nl'),design:val('nd'),depPct:val('np'),due:val('ndu')});openId=j.id;tab='jobs';render();toast('Job saved')}
+function uiStatus(id,s){var r=setStatus(id,s);if(!r.ok)toast(r.msg);render()}
+function uiDue(id,v){job(id).due=v;save()}
+function uiPay(id,k){var a=+val('pa'+id);if(!(a>0)){toast('Enter an amount');return}recordPayment(id,k,a);render();toast('Payment recorded')}
+function uiDel(id){if(!confirm('Delete this job?'))return;S.jobs=S.jobs.filter(function(j){return j.id!==id});openId=null;save();render()}
+function uiPrint(id,w){var j=job(id);document.getElementById('pr').innerHTML=(w==='q'?quoteHtml(j):receiptHtml(j));window.print()}
+function uiRules(){var s=S.settings;s.business=val('r_b');s.depPct=+val('r_d');s.cancelKeepPct=+val('r_k');s.rounds=+val('r_r');s.waitDays=+val('r_w');s.terms=val('r_t');s.today=val('r_today')||null;save();toast('Rules saved')}
+function uiSample(){var a=addJob({client:'Sample client A (fictional)',brief:'Custom ring',materials:100,labor:150,design:50,due:addD(30)});var b=addJob({client:'Sample client B (fictional)',brief:'Resize and repair',materials:10,labor:60,design:0,due:addD(10)});render()}
+function addD(n){var d=pd(todayStr());d.setDate(d.getDate()+n);return iso(d)}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
+function uiCsv(){dl('commissions.csv',csv(),'text/csv')}
+window.JobApp={S:function(){return S},reset:function(){S={jobs:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};save()},setToday:function(d){S.settings.today=d},addJob:addJob,recordPayment:recordPayment,setStatus:setStatus,quote:quote,depositDue:depositDue,paid:paidOf,balance:balance,summary:summary,quoteHtml:quoteHtml,receiptHtml:receiptHtml,csv:csv,render:render};
+load();render();
+</script></body></html>

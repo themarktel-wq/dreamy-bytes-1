@@ -1,0 +1,244 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dropship Tycoon: the 30-day practice sandbox</title><meta name="description" content="Run a virtual dropshipping store for 30 days with $1,000 of pretend money. Learn margins, ad costs, cash flow, refunds and scaling without losing a rupee. Offline, one file."><style>:root{--accent:#22c55e;--accent2:#eab308}
+:root{--accent:#6d5efc;--accent2:#22d3ee;--bg:#0b0e17;--bg2:#121726;--card:#161c2e;--line:#27304a;--ink:#eef1fb;--mut:#9aa6c4;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--r:14px;--font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{--bg:#f4f6fb;--bg2:#fff;--card:#fff;--line:#dfe4f1;--ink:#121829;--mut:#55607d}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:radial-gradient(1200px 500px at 10% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),var(--bg);color:var(--ink);font:15px/1.55 var(--font);min-height:100vh}
+a{color:var(--accent2)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff;box-shadow:0 6px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+.brand b{font-size:18px;letter-spacing:-.02em;display:block;line-height:1.1}.brand small{color:var(--mut);font-size:12.5px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;transition:.15s transform,.15s border-color,.15s background}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.p{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--accent2)));border-color:transparent;color:#fff}.btn.d{color:var(--bad)}.btn.s{padding:5px 9px;font-size:13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-width:0}input[type=range]{padding:0;accent-color:var(--accent)}input[type=checkbox]{width:auto;accent-color:var(--accent)}textarea{resize:vertical;min-height:80px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin}.tab{border:0;background:none;padding:9px 14px;border-radius:10px;cursor:pointer;color:var(--mut);font-weight:600;white-space:nowrap}.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);border:1px solid var(--line)}
+main{padding:22px 0 70px}.pane[hidden]{display:none}
+h2{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}h3{font-size:16px;margin-bottom:8px}.sub{color:var(--mut);margin-bottom:16px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.gA{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}.card.hi{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 14px 40px rgba(0,0,0,.25)}
+.f{display:grid;gap:5px;font-size:13px;color:var(--mut)}.f>span{font-weight:600}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.sp{justify-content:space-between}.row>.grow{flex:1;min-width:160px}
+.stat{padding:14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}.stat small{display:block;color:var(--mut);font-size:12.5px}.stat b{font-size:24px;letter-spacing:-.02em;display:block;margin-top:2px}.stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}.stat.warn b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);position:sticky;top:0;background:var(--card)}td input,td select{padding:5px 7px}.tw{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line)}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}.chip.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);border-color:var(--ok)}.chip.bad{background:color-mix(in srgb,var(--bad) 20%,transparent);border-color:var(--bad)}.chip.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);border-color:var(--warn)}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--accent);padding:6px 11px;background:var(--bg2);border-radius:0 8px 8px 0}.note.w{border-color:var(--warn)}
+.bar{height:9px;border-radius:9px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mut);font:11px var(--font)}svg.ch .g{stroke:var(--line);stroke-width:1}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:var(--bg2);padding:5px 11px;border-radius:99px;cursor:pointer;font-size:13px}.pill[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.out{white-space:pre-wrap;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--card);border:1px solid var(--accent);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:99;pointer-events:none}.toast.on{opacity:1;transform:translateX(-50%)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:60;padding:16px}.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+.disc{font-size:12.5px;color:var(--mut);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+.pane>.grid{margin-bottom:14px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}.top-in{gap:8px}.brand small{display:none}}
+@media print{.top,.tabs,.noprint,.toast{display:none!important}body{background:#fff;color:#000}.card,.stat{border-color:#bbb;background:#fff}.pane[hidden]{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div id="app"><noscript>This tool needs JavaScript.</noscript></div><script>
+/* Shared kit for the AI-dropship product family. No network, no tracking. */
+const K = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, a = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(a || {})) {
+      if (v === false || v == null) continue;
+      if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'value') e.value = v; else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const num = (v, d = 0) => { const n = parseFloat(String(v).replace(/,/g, '')); return Number.isFinite(n) ? n : d; };
+  let CUR = '$';
+  const money = (n, dec) => { if (!Number.isFinite(n)) return '-'; const d = dec ?? (Math.abs(n) >= 100 ? 0 : 2); return (n < 0 ? '-' : '') + CUR + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  const fx = (n, d = 1) => Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-';
+  const pct = (n, d = 1) => Number.isFinite(n) ? fx(n * 100, d) + '%' : '-';
+  let toastT;
+  const toast = (m) => { let t = $('.toast'); if (!t) { t = h('div', { class: 'toast', role: 'status' }); document.body.append(t); } t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); };
+  const copy = async (text, msg = 'Copied') => { try { await navigator.clipboard.writeText(text); } catch (e) { const t = h('textarea', { value: text }); document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); } toast(msg); };
+  const download = (name, text, mime = 'text/plain') => { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: mime })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  const csv = (rows) => rows.map((r) => r.map((c) => { c = String(c ?? ''); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(',')).join('\n');
+  const modal = (title, body, buttons = []) => {
+    const bg = h('div', { class: 'modal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
+    const close = () => bg.remove();
+    const m = h('div', { class: 'modal' }, h('div', { class: 'row sp' }, h('h2', {}, title), h('button', { class: 'btn s', onclick: close, 'aria-label': 'Close' }, 'Close')), body, h('div', { class: 'row', style: 'margin-top:14px' }, buttons.map((b) => h('button', { class: 'btn ' + (b.p ? 'p' : ''), onclick: () => { b.fn && b.fn(); if (!b.keep) close(); } }, b.label))));
+    bg.addEventListener('click', (e) => { if (e.target === bg) close(); });
+    document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc_); } });
+    document.body.append(bg); return { close, el: m };
+  };
+  const confirmBox = (msg, fn) => modal('Please confirm', h('p', {}, msg), [{ label: 'Yes', p: true, fn }, { label: 'Cancel' }]);
+
+  /* ---- charts (inline SVG) ---- */
+  const svg = (w, hgt, inner) => `<svg class="ch" viewBox="0 0 ${w} ${hgt}" role="img" aria-label="chart" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+  const palette = ['#6d5efc', '#22d3ee', '#34d399', '#fbbf24', '#fb7185', '#a78bfa', '#f97316'];
+  const bars = (data, o = {}) => {
+    const w = 640, hgt = o.h || 220, pad = 30, max = Math.max(1e-9, ...data.map((d) => Math.abs(d.v))), n = data.length, bw = (w - pad * 2) / n;
+    const zero = o.neg ? hgt - pad - (hgt - pad * 2) / 2 : hgt - pad, scale = o.neg ? (hgt - pad * 2) / 2 / max : (hgt - pad * 2) / max;
+    let s = `<line class="g" x1="${pad}" x2="${w - pad}" y1="${zero}" y2="${zero}"/>`;
+    data.forEach((d, i) => { const bh = Math.abs(d.v) * scale, x = pad + i * bw + bw * .15, y = d.v >= 0 ? zero - bh : zero; s += `<rect x="${x}" y="${y}" width="${bw * .7}" height="${Math.max(1, bh)}" rx="4" fill="${d.c || (d.v < 0 ? '#fb7185' : palette[0])}"><title>${esc(d.l)}: ${d.t ?? d.v}</title></rect><text x="${x + bw * .35}" y="${hgt - 10}" text-anchor="middle">${esc(String(d.l).slice(0, 10))}</text>`; });
+    return svg(w, hgt, s);
+  };
+  const line = (series, o = {}) => {
+    const w = 640, hgt = o.h || 240, pad = 38, all = series.flatMap((s) => s.p), mx = Math.max(1e-9, ...all), mn = Math.min(0, ...all), n = Math.max(...series.map((s) => s.p.length));
+    const X = (i) => pad + (n <= 1 ? 0 : i * (w - pad * 2) / (n - 1)), Y = (v) => hgt - pad - ((v - mn) / (mx - mn || 1)) * (hgt - pad * 2);
+    let s = '';
+    for (let k = 0; k <= 4; k++) { const v = mn + (mx - mn) * k / 4, y = Y(v); s += `<line class="g" x1="${pad}" x2="${w - pad}" y1="${y}" y2="${y}"/><text x="4" y="${y + 4}">${o.fmt ? o.fmt(v) : Math.round(v)}</text>`; }
+    if (mn < 0) s += `<line x1="${pad}" x2="${w - pad}" y1="${Y(0)}" y2="${Y(0)}" stroke="#fb7185" stroke-dasharray="4 4"/>`;
+    series.forEach((se, k) => { const c = se.c || palette[k % palette.length]; s += `<polyline fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" points="${se.p.map((v, i) => X(i) + ',' + Y(v)).join(' ')}"/>`; });
+    s += `<text x="${pad}" y="${hgt - 8}">${esc(o.x0 || '')}</text><text x="${w - pad}" y="${hgt - 8}" text-anchor="end">${esc(o.x1 || '')}</text>`;
+    return svg(w, hgt, s);
+  };
+  const radar = (axes, series, o = {}) => {
+    const w = 360, c = w / 2, R = c - 52, n = axes.length, ang = (i) => -Math.PI / 2 + i * 2 * Math.PI / n;
+    let s = '';
+    for (let ring = 1; ring <= 5; ring++) s += `<polygon fill="none" class="g" points="${axes.map((_, i) => (c + R * ring / 5 * Math.cos(ang(i))) + ',' + (c + R * ring / 5 * Math.sin(ang(i)))).join(' ')}"/>`;
+    axes.forEach((a, i) => { s += `<line class="g" x1="${c}" y1="${c}" x2="${c + R * Math.cos(ang(i))}" y2="${c + R * Math.sin(ang(i))}"/><text x="${c + (R + 24) * Math.cos(ang(i))}" y="${c + (R + 18) * Math.sin(ang(i)) + 4}" text-anchor="middle">${esc(a)}</text>`; });
+    series.forEach((se, k) => { const col = se.c || palette[k % palette.length]; s += `<polygon fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2" points="${se.v.map((v, i) => (c + R * clamp(v, 0, 5) / 5 * Math.cos(ang(i))) + ',' + (c + R * clamp(v, 0, 5) / 5 * Math.sin(ang(i)))).join(' ')}"><title>${esc(se.l || '')}</title></polygon>`; });
+    return svg(w, w, s);
+  };
+  const donut = (parts, o = {}) => {
+    const tot = parts.reduce((a, p) => a + Math.max(0, p.v), 0) || 1; let a0 = -Math.PI / 2, s = ''; const R = 80, r = 52, c = 110;
+    parts.forEach((p, i) => { const a1 = a0 + Math.max(0, p.v) / tot * Math.PI * 2 - 1e-4, big = a1 - a0 > Math.PI ? 1 : 0, col = p.c || palette[i % palette.length]; s += `<path fill="${col}" d="M${c + R * Math.cos(a0)} ${c + R * Math.sin(a0)} A${R} ${R} 0 ${big} 1 ${c + R * Math.cos(a1)} ${c + R * Math.sin(a1)} L${c + r * Math.cos(a1)} ${c + r * Math.sin(a1)} A${r} ${r} 0 ${big} 0 ${c + r * Math.cos(a0)} ${c + r * Math.sin(a0)}Z"><title>${esc(p.l)}</title></path>`; a0 = a1; });
+    s += `<text x="${c}" y="${c + 5}" text-anchor="middle" style="font-size:15px;font-weight:700;fill:var(--ink)">${esc(o.center || '')}</text>`;
+    return svg(220, 220, s);
+  };
+  const meter = (v, max = 100) => h('div', { class: 'bar' }, h('i', { style: `width:${clamp(v / max * 100, 0, 100)}%` }));
+
+  /* ---- form helpers ---- */
+  const field = (label, input, hint) => h('label', { class: 'f' }, h('span', {}, label), input, hint ? h('small', {}, hint) : null);
+  const numIn = (get, set, o = {}) => { const i = h('input', { type: 'number', step: o.step ?? 'any', min: o.min, max: o.max, inputmode: 'decimal', value: get() }); i.addEventListener('input', () => { set(num(i.value, 0)); o.on && o.on(); }); return i; };
+  const txtIn = (get, set, o = {}) => { const i = h('input', { type: 'text', value: get(), placeholder: o.ph || '' }); i.addEventListener('input', () => { set(i.value); o.on && o.on(); }); return i; };
+  const selIn = (opts, get, set, o = {}) => { const s = h('select', {}, opts.map((x) => { const [v, l] = Array.isArray(x) ? x : [x, x]; return h('option', { value: v, selected: String(v) === String(get()) }, l); })); s.addEventListener('change', () => { set(s.value); o.on && o.on(); }); return s; };
+  const rangeIn = (get, set, o = {}) => { const out = h('output', { style: 'font-weight:700;color:var(--ink)' }, get()); const i = h('input', { type: 'range', min: o.min ?? 0, max: o.max ?? 5, step: o.step ?? 1, value: get() }); i.addEventListener('input', () => { out.textContent = i.value; set(num(i.value)); o.on && o.on(); }); return h('div', { class: 'row', style: 'flex-wrap:nowrap' }, i, out); };
+  const pills = (opts, get, set, on) => { const box = h('div', { class: 'pill-row' }); const draw = () => { box.replaceChildren(...opts.map((o) => h('button', { class: 'pill', type: 'button', 'aria-pressed': String(get() === o), onclick: () => { set(o); draw(); on && on(); } }, o))); }; draw(); return box; };
+
+  /* ---- app shell ---- */
+  function app(def) {
+    const KEY = 'dsp_' + def.id;
+    let S; try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { S = null; }
+    S = Object.assign(def.init(), S || {});
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Storage full or blocked: export your data'); } };
+    const ctx = { S, save, $, $$, h, rerender: () => draw(), toast };
+    CUR = S.cur || '$';
+    const root = $('#app');
+    const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Sections' });
+    const main = h('main', { class: 'wrap' });
+    let active = (def.tabs[0] || {}).id, built = {};
+    const panes = {};
+    def.tabs.forEach((t) => { panes[t.id] = h('section', { class: 'pane', id: 'pane-' + t.id, role: 'tabpanel', hidden: true }); main.append(panes[t.id]); });
+    const show = (id) => { active = id; $$('.tab', tabs).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.id === id))); def.tabs.forEach((t) => { panes[t.id].hidden = t.id !== id; }); draw(); try { history.replaceState(null, '', '#' + id); } catch (e) {} };
+    const draw = () => { const t = def.tabs.find((x) => x.id === active); if (!t) return; const p = panes[active]; const y = scrollY; p.replaceChildren(); t.render(p, ctx); scrollTo(0, y); };
+    def.tabs.forEach((t) => tabs.append(h('button', { class: 'tab', role: 'tab', 'data-id': t.id, 'aria-selected': 'false', onclick: () => show(t.id) }, t.label)));
+    tabs.addEventListener('keydown', (e) => { const ids = def.tabs.map((t) => t.id), i = ids.indexOf(active); if (e.key === 'ArrowRight') { show(ids[(i + 1) % ids.length]); $(`.tab[data-id="${active}"]`, tabs).focus(); } if (e.key === 'ArrowLeft') { show(ids[(i + ids.length - 1) % ids.length]); $(`.tab[data-id="${active}"]`, tabs).focus(); } });
+    const curSel = selIn(['$', '€', '£', 'Rs', 'AED', 'C$', 'A$'], () => S.cur || '$', (v) => { S.cur = v; CUR = v; save(); draw(); });
+    const imp = h('input', { type: 'file', accept: '.json,application/json', hidden: true });
+    imp.addEventListener('change', () => { const f = imp.files[0]; if (!f) return; f.text().then((t) => { try { const o = JSON.parse(t); if (o.__app !== def.id) throw new Error('This file belongs to another product'); delete o.__app; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init(), o); save(); CUR = S.cur || '$'; draw(); toast('Imported'); } catch (e) { toast('Import failed: ' + e.message); } }); });
+    const top = h('header', { class: 'top' }, h('div', { class: 'wrap top-in' },
+      h('div', { class: 'brand' }, h('div', { class: 'mark' }, def.mark || def.name[0]), h('div', {}, h('b', {}, def.name), h('small', {}, def.tag))),
+      h('div', { class: 'tools noprint' }, h('div', { style: 'width:78px' }, curSel),
+        h('button', { class: 'btn s', onclick: () => download(def.id + '-data.json', JSON.stringify(Object.assign({ __app: def.id }, S), null, 1), 'application/json') }, 'Export'),
+        h('button', { class: 'btn s', onclick: () => imp.click() }, 'Import'), imp,
+        h('button', { class: 'btn s', onclick: () => { const r = document.documentElement; const n = r.dataset.theme === 'light' ? 'dark' : 'light'; r.dataset.theme = n; try { localStorage.setItem('dsp_theme', n); } catch (e) {} } }, 'Theme'),
+        def.sample ? h('button', { class: 'btn s', onclick: () => confirmBox('Load the SAMPLE data? This replaces what you have now.', () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init(), def.sample()); save(); draw(); toast('Sample data loaded'); }) }, 'Load sample') : null,
+        h('button', { class: 'btn s d', onclick: () => confirmBox('Erase all data of this tool from this browser?', () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, def.init()); save(); draw(); toast('Cleared'); }) }, 'Reset'))),
+      h('div', { class: 'wrap' }, tabs));
+    root.replaceChildren(top, main, h('div', { class: 'wrap' }, h('p', { class: 'disc' }, def.disclaimer || 'Your data stays in this browser. Nothing is sent anywhere. Figures are estimates from the numbers you enter; they are not financial, legal or tax advice and no income is promised.')));
+    try { const th = localStorage.getItem('dsp_theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+    if (def.sample && def.autoSample !== false && !localStorage.getItem(KEY)) { Object.assign(S, def.sample()); S.__sample = true; save(); }
+    show((location.hash || '').slice(1) && def.tabs.some((t) => t.id === location.hash.slice(1)) ? location.hash.slice(1) : active);
+    return ctx;
+  }
+  return { $, $$, h, esc, uid, clamp, num, money, fx, pct, toast, copy, download, csv, modal, confirmBox, bars, line, radar, donut, meter, field, numIn, txtIn, selIn, rangeIn, pills, app, setCur: (c) => { CUR = c; }, palette };
+})();
+
+</script><script>
+/*META
+title=Dropship Tycoon: the 30-day practice sandbox
+desc=Run a virtual dropshipping store for 30 days with $1,000 of pretend money. Learn margins, ad costs, cash flow, refunds and scaling without losing a rupee. Offline, one file.
+accent=#22c55e
+accent2=#eab308
+*/
+const { h, field, numIn, txtIn, selIn, money, fx, pct, bars, line, meter, copy, download, toast, uid, esc, clamp } = K;
+const START = 1000, DAYS = 30, PAYOUT = 3, REFUND_DELAY = 5;
+const mulberry = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const PRODS = [
+  { id: 'p0', name: 'Foldable pet bottle', cost: 4.8, ship: 3.2, base: 24.9, lo: 17, hi: 34, demand: 1.9, ret: 5, desc: 'Solves a daily annoyance, easy to demo.', cre: [['Problem opener', 0.7], ['Plain product shot', 0.3], ['Customer-style demo', 0.85]] },
+  { id: 'p1', name: 'LED sunrise alarm lamp', cost: 17.5, ship: 5.5, base: 49.9, lo: 35, hi: 70, demand: 1.5, ret: 8, desc: 'Higher price, higher cost, strong gift angle.', cre: [['Before and after morning', 0.8], ['Feature list', 0.35], ['Gift angle', 0.6]] },
+  { id: 'p2', name: 'Magnetic cable organiser', cost: 1.6, ship: 1.8, base: 14.9, lo: 9, hi: 22, demand: 2.2, ret: 3, desc: 'Cheap, easy to buy, thin profit per order.', cre: [['Messy desk fix', 0.55], ['Satisfying demo', 0.8], ['Static photo', 0.25]] },
+  { id: 'p3', name: 'Posture reminder clip', cost: 5.9, ship: 3.0, base: 29.9, lo: 20, hi: 42, demand: 1.4, ret: 9, desc: 'Needs careful claims. Good hook, moderate returns.', cre: [['Desk worker story', 0.65], ['Honest test', 0.7], ['Big health claims', 0.9]] },
+  { id: 'p4', name: 'Rechargeable lint remover', cost: 3.9, ship: 2.6, base: 19.9, lo: 13, hi: 28, demand: 1.7, ret: 7, desc: 'Crowded. Everyone sells it; angle matters.', cre: [['Pet hair demo', 0.8], ['Price drop', 0.4], ['Laundry hack', 0.6]] },
+  { id: 'p5', name: 'Silicone lunch box', cost: 4.2, ship: 3.4, base: 22.9, lo: 15, hi: 32, demand: 1.1, ret: 6, desc: 'Low excitement, steady need, small audience.', cre: [['Commuter routine', 0.45], ['Colour options', 0.35], ['Leak test', 0.7]] },
+];
+const HANDBOOK = [['Profit per order', 'Price minus product cost, shipping, payment fees and the share lost to refunds. Know this number before you run ads.'], ['Break-even CPA', 'The most you can pay for one order without losing money. It equals your profit per order before ads.'], ['Break-even ROAS', 'Price divided by profit per order before ads. If it is 2x, you need to earn at least 2 for every 1 spent on ads.'], ['CPM, CTR, CVR', 'CPM is the price of 1,000 views. CTR is the share who click. CVR is the share of clickers who buy. CPA = CPM / 1000 / CTR / CVR.'], ['Creative matters most', 'The same product and budget can give very different results with a different opening. Test several, kill the weak.'], ['Scaling is not free', 'More budget raises CPM and usually lowers conversion. Scale in steps and watch the CPA.'], ['Cash flow', 'You pay for ads and supplier up front. Customer money arrives days later. Many profitable stores run out of cash first.'], ['Refunds arrive late', 'Refunds hit after the sale, so a good-looking week can turn bad. Keep a buffer.'], ['Price changes conversion', 'Higher prices reduce conversion but raise profit per order. Find the price that earns most in total.'], ['Events happen', 'Suppliers delay, costs spike, a post goes viral. Plan for surprises with spare cash and a calm routine.']];
+const newGame = (seed) => ({ seed, day: 1, cash: START, queue: [], refunds: [], pid: 'p0', cre: 0, budget: 50, price: PRODS[0].base, store: 0, known: {}, log: [], hist: [{ d: 0, cash: START }], orders: 0, rev: 0, spend: 0, refundsTot: 0, over: false, ev: '' });
+const stepDay = (G) => {
+  const rnd = mulberry(G.seed * 7919 + G.day * 104729), p = PRODS.find((x) => x.id === G.pid), cr = p.cre[G.cre], budget = clamp(G.budget, 0, 300);
+  const cpm = (9 + 3.5 * Math.sin(G.day / 4.5)) * (1 + Math.max(0, (budget - 60) / 380)) * (1 + (rnd() - 0.5) * 0.2);
+  let ev = '', evm = { cpm: 1, cvr: 1, ship: 0 };
+  const r = rnd();
+  if (r < 0.06) { ev = 'A post about your product went viral: extra traffic today.'; evm.cvr = 1.5; } else if (r < 0.12) { ev = 'Ad costs spiked today (CPM +40%).'; evm.cpm = 1.4; } else if (r < 0.17) { ev = 'Supplier delay: some customers will ask for refunds.'; evm.ship = 1; } else if (r < 0.2) { ev = 'Payment processor held part of your balance for review (delay +2 days on today\'s payout).'; evm.hold = 2; }
+  const imps = budget / (cpm * evm.cpm) * 1000, ctr = (0.008 + cr[1] * 0.012) * (1 + (rnd() - 0.5) * 0.3), clicks = imps * ctr;
+  const cvr = p.demand / 100 * Math.pow(p.base / Math.max(1, G.price), 1.6) * (1 + 0.1 * G.store) * Math.max(0.5, 1 - 0.006 * G.day) * evm.cvr * (1 + (rnd() - 0.5) * 0.3);
+  const exp = clicks * cvr, orders = budget > 0 ? Math.max(0, Math.round(exp + (rnd() - 0.5) * Math.sqrt(Math.max(exp, 0.5)) * 1.6)) : 0;
+  const rev = orders * G.price, cogs = orders * (p.cost + p.ship), fees = rev * 0.029 + orders * 0.3;
+  G.cash -= budget + cogs + fees; G.spend += budget; G.orders += orders; G.rev += rev;
+  G.queue.push({ d: G.day + PAYOUT + (evm.hold || 0), v: rev }); const rr = (p.ret + (evm.ship ? 8 : 0)) / 100; G.refunds.push({ d: G.day + REFUND_DELAY, v: rev * rr, n: orders * rr });
+  const cpa = orders ? budget / orders : null, unit = G.price - p.cost - p.ship - (G.price * 0.029 + 0.3) - G.price * p.ret / 100;
+  let tip = '';
+  if (budget === 0) tip = 'No ad budget: no traffic, no sales. Fixed costs are zero here, but nothing grows either.';
+  else if (!orders) tip = 'No orders today. With small budgets this is normal: judge over several days, not one.';
+  else if (cpa > unit) tip = `You paid ${money(cpa)} per order but each order earns only ${money(unit)} before ads. That loses money: raise price, improve the creative, or cut the budget.`;
+  else tip = `CPA ${money(cpa)} is under your ${money(unit)} profit per order: this day was profitable on paper.`;
+  const bits = [`Day ${G.day}: spent ${money(budget)}, ${orders} orders, revenue ${money(rev)}.`, tip]; if (ev) bits.push('Event: ' + ev);
+  G.ev = ev; G.log.unshift({ d: G.day, text: bits.join(' '), orders, budget, rev, cpa });
+  // payouts and refunds due today
+  G.queue = G.queue.filter((x) => { if (x.d <= G.day) { G.cash += x.v; return false; } return true; });
+  G.refunds = G.refunds.filter((x) => { if (x.d <= G.day) { G.cash -= x.v; G.refundsTot += x.v; return false; } return true; });
+  G.hist.push({ d: G.day, cash: G.cash }); G.day++;
+  if (G.day > DAYS) { G.queue.forEach((x) => { G.cash += x.v; }); G.refunds.forEach((x) => { G.cash -= x.v; G.refundsTot += x.v; }); G.queue = []; G.refunds = []; G.over = true; G.hist.push({ d: DAYS + 1, cash: G.cash }); }
+};
+const gradeOf = (profit) => profit >= 1500 ? ['A', 'Excellent: strong, steady scaling'] : profit >= 600 ? ['B', 'Good: you found something that works'] : profit >= 100 ? ['C', 'Okay: a small profit'] : profit >= -300 ? ['D', 'Break-even-ish: tighten your numbers'] : ['F', 'Lost money: check CPA against profit per order'];
+const stat = (l, v, cls = '') => h('div', { class: 'stat ' + cls }, h('small', {}, l), h('b', {}, v));
+K.app({
+  id: 'dropship-tycoon', name: 'Dropship Tycoon', tag: '30 days. Pretend money. Real lessons.', mark: 'T', disclaimer: 'This is a game for learning. The numbers are simulated and simplified; real results depend on your product, market and execution. No income is promised.',
+  init: () => ({ cur: '$', seed: 2026, g: newGame(2026), scores: [] }),
+  tabs: [
+    { id: 'play', label: 'Play', render(el, c) {
+      const S = c.S, G = S.g; if (!G.log) S.g = newGame(S.seed);
+      const p = PRODS.find((x) => x.id === G.pid), unit = G.price - p.cost - p.ship - (G.price * 0.029 + 0.3) - G.price * p.ret / 100;
+      const pend = G.queue.reduce((a, x) => a + x.v, 0) - G.refunds.reduce((a, x) => a + x.v, 0);
+      el.append(h('div', { class: 'row sp' }, h('div', {}, h('h2', {}, G.over ? 'Game over' : 'Day ' + G.day + ' of ' + DAYS), h('p', { class: 'sub' }, G.over ? 'Here is how you did.' : 'Choose a product, creative, price and budget. Then press Next day. Seed ' + S.seed + ' always gives the same world, so you can replay and improve.'))));
+      el.append(h('div', { class: 'grid g4', style: 'margin-bottom:12px' }, stat('Cash', money(G.cash, 0), G.cash >= START ? 'ok' : 'warn'), stat('Money on its way (net)', money(pend, 0)), stat('Orders so far', G.orders), stat('Net profit so far', money(G.cash + pend - START, 0), G.cash + pend - START >= 0 ? 'ok' : 'bad')));
+      if (G.over) {
+        const profit = G.cash - START, gr = gradeOf(profit);
+        el.append(h('div', { class: 'card hi', style: 'text-align:center' }, h('div', { style: 'font-size:64px;font-weight:800;color:var(--accent)', id: 'grade' }, gr[0]), h('h3', {}, gr[1]), h('p', {}, 'Final cash ' + money(G.cash, 0) + ' (' + (profit >= 0 ? '+' : '') + money(profit, 0) + '). Orders ' + G.orders + ', ad spend ' + money(G.spend, 0) + ', revenue ' + money(G.rev, 0) + ', refunds ' + money(G.refundsTot, 0) + '.'), h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'btn p', id: 'again', onclick: () => { S.scores.unshift({ seed: S.seed, profit: Math.round(profit), grade: gr[0], date: new Date().toISOString().slice(0, 10) }); S.scores = S.scores.slice(0, 20); S.g = newGame(S.seed); c.save(); c.rerender(); } }, 'Save score and play again (same seed)'), h('button', { class: 'btn', onclick: () => { S.scores.unshift({ seed: S.seed, profit: Math.round(profit), grade: gr[0], date: new Date().toISOString().slice(0, 10) }); S.seed = Math.floor(Math.random() * 9000) + 1000; S.g = newGame(S.seed); c.save(); c.rerender(); } }, 'Save score, new world'))), h('div', { class: 'card', style: 'margin-top:12px', html: line([{ p: G.hist.map((x) => x.cash), c: '#34d399' }], { fmt: (v) => money(v, 0), x0: 'Start', x1: 'End' }) }));
+        el.append(h('div', { class: 'card', style: 'margin-top:12px' }, h('h3', {}, 'What to learn from this run'), h('ul', { style: 'padding-left:18px;display:grid;gap:6px;color:var(--mut)' }, [G.spend > 0 && G.orders === 0 ? 'You spent on ads but got no orders: product, creative or price did not work. Test two products briefly next time.' : null, G.refundsTot > G.rev * 0.1 ? 'Refunds were over 10% of revenue: pick products with lower return risk and check supplier delays.' : null, G.cash < START ? 'You ended below your starting cash. Check each day\'s tip: was CPA above profit per order?' : 'You ended above starting cash. Try the same seed with a higher budget on your best day and see where scaling breaks.', 'Replay this seed with a different product to compare.'].filter(Boolean).map((t) => h('li', {}, t)))));
+        return;
+      }
+      el.append(h('div', { class: 'grid g2' }, h('div', { class: 'card' }, h('h3', {}, 'Your decisions'), h('div', { class: 'grid' },
+        field('Product', selIn(PRODS.map((x) => [x.id, x.name]), () => G.pid, (v) => { G.pid = v; const q = PRODS.find((x) => x.id === v); G.cre = 0; G.price = q.base; c.save(); c.rerender(); })),
+        field('Creative (the ad)', selIn(p.cre.map((x, i) => [i, x[0]]), () => G.cre, (v) => { G.cre = +v; c.save(); })),
+        field('Daily ad budget ($0-300)', K.rangeIn(() => G.budget, (v) => { G.budget = v; c.save(); }, { min: 0, max: 300, step: 5, on: () => {} })),
+        field('Selling price ($' + p.lo + '-' + p.hi + ')', K.rangeIn(() => G.price, (v) => { G.price = v; c.save(); }, { min: p.lo, max: p.hi, step: 0.5, on: () => c.rerender() }))),
+        h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn p', id: 'next', style: 'font-size:16px;padding:10px 22px', onclick: () => { stepDay(G); c.save(); c.rerender(); } }, 'Next day'), h('button', { class: 'btn', id: 'upgrade', disabled: G.store >= 3 || G.cash < 150, onclick: () => { G.cash -= 150; G.store++; G.log.unshift({ d: G.day, text: 'You spent $150 improving the store (better photos, trust pages). Store level ' + G.store + '. Conversion is now higher.' }); c.save(); c.rerender(); } }, 'Improve store $150 (level ' + G.store + '/3)'))), h('div', { class: 'card' }, h('h3', {}, p.name), h('p', { class: 'sub' }, p.desc), h('div', { class: 'grid g2' }, stat('Product + shipping cost', money(p.cost + p.ship)), stat('Profit per order before ads', money(unit), unit > 0 ? 'ok' : 'bad'), stat('Break-even CPA', money(Math.max(0, unit))), stat('Break-even ROAS', unit > 0 ? fx(G.price / unit, 2) + 'x' : 'never')), h('p', { class: 'note', style: 'margin-top:10px' }, 'Profit per order includes payment fees and the average refund rate. Customer money reaches you ' + PAYOUT + ' days after the sale; refunds hit ' + REFUND_DELAY + ' days after.'))));
+      if (G.ev) el.append(h('p', { class: 'note w', style: 'margin-top:10px' }, 'Yesterday: ' + G.ev));
+      el.append(h('div', { class: 'grid g2', style: 'margin-top:12px' }, h('div', { class: 'card' }, h('h3', {}, 'Cash'), h('div', { html: line([{ p: G.hist.map((x) => x.cash), c: '#34d399' }], { fmt: (v) => money(v, 0), x0: 'Day 0', x1: 'Day ' + (G.day - 1) }) })), h('div', { class: 'card' }, h('h3', {}, 'Daily log'), h('div', { style: 'max-height:260px;overflow:auto', id: 'dlog' }, G.log.length ? G.log.map((l) => h('p', { class: 'sub', style: 'margin:0 0 8px' }, l.text)) : h('p', { class: 'sub' }, 'Press Next day to begin.')))));
+    } },
+    { id: 'book', label: 'Handbook', render(el) { el.append(h('h2', {}, 'Handbook'), h('p', { class: 'sub' }, 'Ten ideas the game teaches. Read one, play a few days, read the next.'), h('div', { class: 'grid g2' }, HANDBOOK.map(([t, b], i) => h('div', { class: 'card' }, h('span', { class: 'chip' }, i + 1), ' ', h('b', {}, t), h('p', { class: 'sub', style: 'margin:6px 0 0' }, b))))); } },
+    { id: 'scores', label: 'Scores', render(el, c) {
+      const S = c.S; el.append(h('h2', {}, 'Your scores'), h('p', { class: 'sub' }, 'Saved on this device only.'));
+      if (!S.scores.length) { el.append(h('div', { class: 'card empty' }, 'No finished games yet.')); return; }
+      el.append(h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Date', 'Seed', 'Profit', 'Grade'].map((t) => h('th', {}, t)))), h('tbody', {}, [...S.scores].sort((a, b) => b.profit - a.profit).map((s) => h('tr', {}, h('td', {}, s.date), h('td', {}, s.seed), h('td', {}, money(s.profit, 0)), h('td', {}, h('b', {}, s.grade))))))));
+    } },
+    { id: 'set', label: 'World', render(el, c) {
+      const S = c.S; el.append(h('h2', {}, 'World seed'), h('p', { class: 'sub' }, 'The same number always creates the same ad prices, luck and events. Share a seed with a friend and compare scores.'));
+      el.append(h('div', { class: 'row' }, h('div', { style: 'width:200px' }, field('Seed', numIn(() => S.seed, (v) => { S.seed = Math.floor(v) || 1; }))), h('button', { class: 'btn p', style: 'align-self:end', onclick: () => { S.g = newGame(S.seed); c.save(); toast('New game started'); } }, 'Start new game with this seed'), h('button', { class: 'btn', style: 'align-self:end', onclick: () => { S.seed = Math.floor(Math.random() * 9000) + 1000; S.g = newGame(S.seed); c.save(); c.rerender(); } }, 'Random world')));
+    } },
+  ],
+});
+
+</script></body></html>

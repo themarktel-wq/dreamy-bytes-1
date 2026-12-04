@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remake and Lab Scorecard</title>
+<style>
+:root{--a:#4338ca;--bg:#f7f7fe;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+.banner{background:#fef3c7;border-bottom:1px solid #fcd34d;padding:8px 14px;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:1000px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.bar{height:8px;background:#e0e7ff;border-radius:4px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--a)}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast,.banner{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Remake and Lab Scorecard</h1><small>Which lab, which person and which reason cost you the most remakes, and what the lab should credit.</small></header>
+<div class="banner"><b>Order numbers only.</b> Do not enter patient names or prescription (Rx) details. This tool records order and remake counts and costs. Data stays in this browser on this device.</div>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='remakeLabScorecard.v1';
+function defS(){return {orders:[],remakes:[],labs:[{name:'Lab A',fullDays:60,halfDays:90},{name:'Lab B',fullDays:60,halfDays:90}],reasons:['Measurement','Transcription','Warranty','Lab error','Non-adapt'],set:{warn:8},lastId:0}}
+var S=defS(),tab='over';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=new Date(utc(s)+n*86400000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function order(no){return S.orders.filter(function(o){return String(o.no)===String(no)})[0]}
+function lab(name){return S.labs.filter(function(l){return l.name===name})[0]}
+function addOrder(o){var x={id:nid(),no:String(o.no),date:o.date,lab:o.lab,staff:o.staff||'',frame:o.frame||'',lens:o.lens||'',value:+o.value||0};S.orders.push(x);if(x.lab&&!lab(x.lab))S.labs.push({name:x.lab,fullDays:60,halfDays:90});return x}
+function addRemake(o){var ord=order(o.orderNo),x={id:nid(),date:o.date,orderNo:String(o.orderNo),reason:o.reason,cost:+o.cost||0,lab:ord?ord.lab:(o.lab||''),staff:ord?ord.staff:(o.staff||''),known:!!ord};S.remakes.push(x);return x}
+function creditPct(r){var ord=order(r.orderNo);if(!ord)return null;var l=lab(ord.lab);if(!l)return null;var d=daysBetween(ord.date,r.date);if(d<0)return null;return d<=+l.fullDays?100:d<=+l.halfDays?50:0}
+function credit(r){var p=creditPct(r);return p==null?0:r2(r.cost*p/100)}
+function rateBy(key){var m={};
+  S.orders.forEach(function(o){var k=o[key]||'(none)',e=m[k]||(m[k]={name:k,orders:0,remakes:0,cost:0});e.orders++});
+  S.remakes.forEach(function(r){var k=r[key]||'(none)',e=m[k]||(m[k]={name:k,orders:0,remakes:0,cost:0});e.remakes++;e.cost=r2(e.cost+r.cost)});
+  return Object.keys(m).sort().map(function(k){var e=m[k];e.rate=e.orders>0?e.remakes/e.orders*100:null;e.warn=e.rate!=null&&e.rate>+S.set.warn;return e})}
+function reasonBreakdown(){var tot=S.remakes.length,m={};S.reasons.forEach(function(r){m[r]={name:r,count:0,cost:0}});S.remakes.forEach(function(r){var e=m[r.reason]||(m[r.reason]={name:r.reason,count:0,cost:0});e.count++;e.cost=r2(e.cost+r.cost)});
+  return Object.keys(m).map(function(k){var e=m[k];e.share=tot?e.count/tot*100:0;return e}).sort(function(a,b){return b.count-a.count||b.cost-a.cost})}
+function monthly(){var m={};S.orders.forEach(function(o){var k=o.date.slice(0,7);(m[k]=m[k]||{month:k,orders:0,remakes:0}).orders++});
+  S.remakes.forEach(function(r){var ord=order(r.orderNo);if(!ord)return;m[ord.date.slice(0,7)].remakes++});   /* remake counted in the month its order was placed */
+  return Object.keys(m).sort().map(function(k){var e=m[k];e.rate=e.orders?e.remakes/e.orders*100:null;return e})}
+function totals(){var c=0,cr=0;S.remakes.forEach(function(r){c+=r.cost;cr+=credit(r)});var rate=S.orders.length?S.remakes.length/S.orders.length*100:null;
+  var ov=S.orders.reduce(function(a,o){return a+o.value},0);return {orders:S.orders.length,remakes:S.remakes.length,rate:rate,cost:r2(c),credit:r2(cr),net:r2(c-cr),orderValue:r2(ov),warn:rate!=null&&rate>+S.set.warn}}
+function sample(){S=defS();S.labs=[{name:'Lab A',fullDays:60,halfDays:90},{name:'Lab B',fullDays:60,halfDays:90}];
+  for(var i=1;i<=30;i++)addOrder({no:i,date:addDays('2026-09-01',i-1),lab:i<=20?'Lab A':'Lab B',staff:i%2?'Staff X':'Staff Y',frame:'F'+i,lens:i%3?'Single vision':'Progressive',value:150+i});
+  [[3,30,'Lab error',80],[8,60,'Measurement',60],[25,90,'Transcription',100],[30,91,'Non-adapt',120]].forEach(function(r){var o=order(r[0]);addRemake({date:addDays(o.date,r[1]),orderNo:r[0],reason:r[2],cost:r[3]})})}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function parseCsv(t){var rows=[],row=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);rows.push(row);row=[];c=''}else c+=ch}
+  if(c!==''||row.length){row.push(c);rows.push(row)}return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})})}
+function importOrders(text){var rows=parseCsv(text);if(!rows.length)return 0;var h=rows[0].map(function(x){return x.trim().toLowerCase()}),n=0;function ix(k){return h.indexOf(k)}
+  rows.slice(1).forEach(function(r){var no=(r[ix('order_no')]||'').trim();if(!no||!/^\d{4}-\d{2}-\d{2}$/.test((r[ix('date')]||'').trim()))return;addOrder({no:no,date:r[ix('date')].trim(),lab:(r[ix('lab')]||'').trim(),staff:(r[ix('staff')]||'').trim(),frame:r[ix('frame')],lens:r[ix('lens')],value:r[ix('value')]});n++});return n}
+function remakeCsv(){return [['date','order_no','lab','staff','reason','cost','suggested_credit_pct','suggested_credit','net_cost']].concat(S.remakes.map(function(r){var p=creditPct(r);return [r.date,r.orderNo,r.lab,r.staff,r.reason,r.cost,p==null?'':p,credit(r),r2(r.cost-credit(r))]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['over','Scorecard'],['orders','Orders'],['remakes','Remakes'],['set','Labs and settings'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function pr(x){return x==null?'-':r2(x)+'%'}
+function rateTable(title,rows){var h='<div class="card wrap"><h2>'+title+'</h2><table><tr><th>Name</th><th class="n">Orders</th><th class="n">Remakes</th><th class="n">Rate</th><th class="n">Remake cost</th></tr>';
+  rows.forEach(function(e){h+='<tr><td>'+esc(e.name)+'</td><td class="n">'+e.orders+'</td><td class="n">'+e.remakes+'</td><td class="n">'+(e.warn?'<span class="pill bad">'+pr(e.rate)+'</span>':pr(e.rate))+'</td><td class="n">'+money(e.cost)+'</td></tr>'});
+  return h+(rows.length?'':'<tr><td colspan=5 class="mut">No data</td></tr>')+'</table></div>'}
+function vOver(){var t=totals();if(!t.orders)return '<div class="card"><h2>Start here</h2><p>Add orders on the Orders tab (or import a CSV), log remakes on the Remakes tab, then read the scorecard here. Or load sample data on the Data tab.</p></div>';
+  var h='<div class="card"><div class="row"><div><b>'+t.orders+' orders</b>, <b>'+t.remakes+' remakes</b></div><div>Remake rate '+(t.warn?'<span class="pill bad">':'<span class="pill ok">')+pr(t.rate)+'</span><br><span class="mut">Warn above '+S.set.warn+'% (example default; set yours)</span></div><div>Remake cost <b>'+money(t.cost)+'</b><br><span class="mut">Suggested lab credit '+money(t.credit)+' &middot; net '+money(t.net)+'</span></div></div></div>';
+  h+=rateTable('By lab',rateBy('lab'))+rateTable('By staff member',rateBy('staff'));
+  h+='<div class="card wrap"><h2>By reason</h2><table><tr><th>Reason</th><th class="n">Remakes</th><th>Share</th><th class="n">Cost</th></tr>'+reasonBreakdown().map(function(e){return '<tr><td>'+esc(e.name)+'</td><td class="n">'+e.count+'</td><td><div class="bar"><i style="width:'+r2(e.share)+'%"></i></div>'+pr(e.share)+'</td><td class="n">'+money(e.cost)+'</td></tr>'}).join('')+'</table></div>';
+  h+='<div class="card wrap"><h2>Trend by order month</h2><table><tr><th>Month</th><th class="n">Orders</th><th class="n">Remakes</th><th class="n">Rate</th></tr>'+monthly().map(function(e){return '<tr><td>'+e.month+'</td><td class="n">'+e.orders+'</td><td class="n">'+e.remakes+'</td><td class="n">'+pr(e.rate)+'</td></tr>'}).join('')+'</table><p class="mut">A remake is counted in the month its original order was placed.</p></div>';return h}
+function f(id,label,val,type,extra,list){return '<div><label>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'" '+(extra||'')+(list?' list="'+list+'"':'')+'></div>'}
+function vOrders(){var dl='<datalist id="labs">'+S.labs.map(function(l){return '<option value="'+esc(l.name)+'">'}).join('')+'</datalist>';
+  var h='<div class="card"><h2>Add an order</h2><div class="row">'+f('o_no','Order number','')+f('o_date','Order date',iso(new Date()),'date')+f('o_lab','Lab','','text','','labs')+f('o_staff','Staff member','')+'</div><div class="row" style="margin-top:6px">'+f('o_frame','Frame (code)','')+f('o_lens','Lens type','')+f('o_val','Order value ($)','','number','min="0" step="0.01"')+'</div>'+dl+'<p><button class="b" data-act="addorder">Add order</button></p><p class="mut">Order numbers only: no names, no Rx values.</p></div>';
+  h+='<div class="card wrap"><h2>Orders ('+S.orders.length+', latest 40 shown)</h2><table><tr><th>No.</th><th>Date</th><th>Lab</th><th>Staff</th><th class="n">Value</th></tr>'+S.orders.slice(-40).reverse().map(function(o){return '<tr><td>'+esc(o.no)+'</td><td>'+o.date+'</td><td>'+esc(o.lab)+'</td><td>'+esc(o.staff)+'</td><td class="n">'+money(o.value)+'</td></tr>'}).join('')+'</table></div>';return h}
+function vRemakes(){var h='<div class="card"><h2>Log a remake</h2><div class="row">'+f('r_no','Original order number','')+f('r_date','Remake date',iso(new Date()),'date')+'<div><label>Reason</label><select id="r_reason">'+S.reasons.map(function(r){return '<option>'+esc(r)+'</option>'}).join('')+'</select></div>'+f('r_cost','Cost of the remake ($)','','number','min="0" step="0.01"')+'</div><p><button class="b" data-act="addremake">Log remake</button></p><p class="mut">The lab and staff member come from the order. The suggested credit uses the lab\'s windows on the Labs tab.</p></div>';
+  h+='<div class="card wrap"><h2>Remakes ('+S.remakes.length+')</h2><table><tr><th>Date</th><th>Order</th><th>Lab / staff</th><th>Reason</th><th class="n">Cost</th><th class="n">Suggested credit</th><th></th></tr>'+S.remakes.slice().reverse().map(function(r){var p=creditPct(r);return '<tr><td>'+r.date+'</td><td>'+esc(r.orderNo)+(r.known?'':' <span class="pill bad">order not found</span>')+'</td><td>'+esc(r.lab)+'<br><span class="mut">'+esc(r.staff)+'</span></td><td>'+esc(r.reason)+'</td><td class="n">'+money(r.cost)+'</td><td class="n">'+(p==null?'-':p+'% = '+money(credit(r)))+'</td><td><button class="b g" data-act="delremake" data-id="'+r.id+'">x</button></td></tr>'}).join('')+'</table></div>';return h}
+function vSet(){var h='<div class="card"><h2>Warning threshold</h2><div class="row"><div><label>Warn when a remake rate is above (%)</label><input data-set="warn" type="number" min="0" step="0.5" value="'+S.set.warn+'"></div></div><p class="mut">8% is only an example default. Choose the rate you are willing to accept.</p></div>';
+  h+='<div class="card"><h2>Lab credit windows</h2><p class="mut">Days from the order date. A remake within the first window earns 100% credit, within the second window 50%, later 0%. Use your own lab agreement.</p>';
+  S.labs.forEach(function(l,i){h+='<div class="row" style="margin-bottom:6px"><div style="flex:2 1 140px"><b>'+esc(l.name)+'</b></div><div><label>100% credit up to (days)</label><input data-lab="'+i+'" data-f="fullDays" type="number" min="0" value="'+l.fullDays+'"></div><div><label>50% credit up to (days)</label><input data-lab="'+i+'" data-f="halfDays" type="number" min="0" value="'+l.halfDays+'"></div></div>'});
+  h+='</div><div class="card"><h2>Reason codes</h2><div class="row"><div><label>Comma separated</label><input id="reasons" value="'+esc(S.reasons.join(', '))+'"></div><div><button class="b g" data-act="savereasons">Save</button></div></div></div>';return h}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser on this device. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Remakes CSV</button></p><div class="row"><div><label>Import orders (CSV columns: order_no, date YYYY-MM-DD, lab, staff, frame, lens, value)</label><input type="file" id="fc" accept=".csv"></div><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">Records counts and costs only. Not a compliance tool; keep patient names and prescriptions out of it.</p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={over:vOver,orders:vOrders,remakes:vRemakes,set:vSet,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='addorder'){if(!val('o_no').trim()||!val('o_date')||!val('o_lab').trim()){toast('Order number, date and lab are required');return}if(order(val('o_no').trim())){toast('That order number already exists');return}addOrder({no:val('o_no').trim(),date:val('o_date'),lab:val('o_lab').trim(),staff:val('o_staff').trim(),frame:val('o_frame'),lens:val('o_lens'),value:val('o_val')});toast('Order added')}
+  else if(a==='addremake'){if(!val('r_no').trim()||!val('r_date')){toast('Enter the order number and date');return}var r=addRemake({date:val('r_date'),orderNo:val('r_no').trim(),reason:val('r_reason'),cost:val('r_cost')});toast(r.known?'Remake logged':'Logged, but the order number was not found')}
+  else if(a==='delremake'){S.remakes=S.remakes.filter(function(r){return r.id!==id})}
+  else if(a==='savereasons'){var rs=val('reasons').split(',').map(function(x){return x.trim()}).filter(Boolean);if(rs.length)S.reasons=rs;toast('Saved')}
+  else if(a==='sample'){if(!S.orders.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('scorecard-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='expcsv'){download('remakes.csv',remakeCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target,k;
+  if((k=t.getAttribute('data-set'))){S.set[k]=Math.max(0,+t.value||0);save();return}
+  if(t.hasAttribute('data-lab')){S.labs[+t.getAttribute('data-lab')][t.getAttribute('data-f')]=Math.max(0,+t.value||0);save();return}
+  if(t.id==='fc'&&t.files[0]){var r=new FileReader();r.onload=function(){var n=importOrders(r.result);save();render();toast(n+' orders imported')};r.readAsText(t.files[0]);return}
+  if(t.id==='fj'&&t.files[0]){var r2_=new FileReader();r2_.onload=function(){try{var o=JSON.parse(r2_.result);if(!o.orders)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r2_.readAsText(t.files[0])}});
+window.ScoreApp={S:function(){return S},reset:function(){S=defS()},addOrder:addOrder,addRemake:addRemake,creditPct:creditPct,credit:credit,rateBy:rateBy,reasonBreakdown:reasonBreakdown,monthly:monthly,totals:totals,importOrders:importOrders,remakeCsv:remakeCsv,sample:sample,render:render,addDays:addDays};
+load();render();
+</script></body></html>

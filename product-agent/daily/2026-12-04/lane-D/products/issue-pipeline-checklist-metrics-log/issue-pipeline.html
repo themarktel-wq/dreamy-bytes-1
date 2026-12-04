@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issue Pipeline, Checklist and Metrics Log</title>
+<style>
+:root{--a:#0f766e;--bg:#f5fdfc;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:var(--ok)}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.stop:last-child{border:0}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0}main{max-width:none}.printonly{display:block!important}}
+.printonly{display:none}
+
+</style></head><body>
+<header><h1>Issue Pipeline, Checklist and Metrics Log</h1><small>Plan each newsletter issue, tick the pre-send checklist and watch clicks and unsubscribes against your own thresholds. Stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='issuePipeline.v1';
+var STATUSES=['idea','drafting','proofing','scheduled','sent'];
+var DEF={today:null,checklist:['Links tested','Subject line final','Preview text set','UTM / SubID tag added','Unsubscribe link present','Sponsor and disclosure checked'],minClick:2,maxUnsub:0.5,perWeek:1,minWeeks:2,riskDays:2,trendN:3};
+var S={issues:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};
+var tab='cal',openId=null;
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function todayStr(){return S.settings.today||iso(new Date())}
+function daysBetween(a,b){return Math.round((pd(b)-pd(a))/86400000)}
+function r2(x){return Math.round(x*100)/100}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(o&&o.issues){S=o;S.settings=Object.assign(JSON.parse(JSON.stringify(DEF)),o.settings||{})}}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function issue(id){return S.issues.filter(function(i){return i.id===id})[0]}
+function sorted(){return S.issues.slice().sort(function(a,b){var x=a.send||'9999-99-99',y=b.send||'9999-99-99';return x<y?-1:x>y?1:a.id-b.id})}
+function addIssue(o){S.lastId++;var i={id:S.lastId,topic:o.topic||'',draft:o.draft||'',proof:o.proof||'',send:o.send||'',status:o.status||'idea',owner:o.owner||'',checks:{},delivered:o.delivered==null?'':o.delivered,clicks:o.clicks==null?'':o.clicks,unsubs:o.unsubs==null?'':o.unsubs,paid:o.paid==null?'':o.paid};S.issues.push(i);save();return i}
+function setCheck(id,item,on){issue(id).checks[item]=!!on;save()}
+function checklistDone(i){return S.settings.checklist.every(function(c){return i.checks[c]})}
+function hasMetrics(i){return +i.delivered>0&&i.clicks!==''&&i.unsubs!==''}
+function rates(i){var d=+i.delivered;if(!(d>0))return null;return {click:(+i.clicks||0)/d*100,unsub:(+i.unsubs||0)/d*100,paid:(+i.paid||0)/d*100}}
+function flags(i){var r=rates(i),f=[];if(!r||i.clicks===''||i.unsubs==='')return f;if(r.click<S.settings.minClick)f.push('low clicks');if(r.unsub>S.settings.maxUnsub)f.push('unsub spike');return f}
+function sentWithMetrics(){return sorted().filter(function(i){return i.status==='sent'&&hasMetrics(i)})}
+function pooled(list){var d=0,c=0,u=0,p=0;list.forEach(function(i){d+=+i.delivered;c+=+i.clicks||0;u+=+i.unsubs||0;p+=+i.paid||0});return d?{click:c/d*100,unsub:u/d*100,paid:p/d*100,delivered:d}:null}
+function trend(){
+  var L=sentWithMetrics(),n=S.settings.trendN;if(L.length<2*n)return {ok:false,need:2*n,have:L.length};
+  var rec=pooled(L.slice(-n)),pri=pooled(L.slice(-2*n,-n));
+  function dir(a,b){return a<b*0.9?'falling':a>b*1.1?'rising':'steady'}
+  return {ok:true,recent:rec,prior:pri,click:dir(rec.click,pri.click),unsub:dir(rec.unsub,pri.unsub),paid:dir(rec.paid,pri.paid)};
+}
+function cadence(){var ideas=S.issues.filter(function(i){return i.status==='idea'}).length,w=S.settings.perWeek>0?ideas/S.settings.perWeek:0;return {ideas:ideas,weeks:r2(w),low:w<S.settings.minWeeks}}
+function sendRisk(){var t=todayStr();return sorted().filter(function(i){return i.send&&i.status!=='sent'&&daysBetween(t,i.send)<=S.settings.riskDays&&daysBetween(t,i.send)>=0&&!checklistDone(i)})}
+function csvq(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(){var L=['topic,draft,proof,send,status,owner,delivered,clicks,unsubs,paid'];S.issues.forEach(function(i){L.push([i.topic,i.draft,i.proof,i.send,i.status,i.owner,i.delivered,i.clicks,i.unsubs,i.paid].map(csvq).join(','))});return L.join('\n')}
+function parseCsv(t){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);f='';rows.push(row);row=[]}else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(function(r){return r.join('')!==''})}
+function importCsv(t){var r=parseCsv(t),n=0;for(var k=1;k<r.length;k++){var x=r[k];if(!x[0])continue;var st=STATUSES.indexOf(x[4])>=0?x[4]:'idea';addIssue({topic:x[0],draft:x[1],proof:x[2],send:x[3],status:st,owner:x[5],delivered:x[6]||'',clicks:x[7]||'',unsubs:x[8]||'',paid:x[9]||''});n++}save();return n}
+/* ---------- UI ---------- */
+function nav(){var t=[['cal','Calendar'],['met','Metrics'],['set','Settings']];
+  document.getElementById('nav').innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function val(id){return document.getElementById(id).value}
+function render(){nav();var m=document.getElementById('main');m.innerHTML=tab==='cal'?vCal():tab==='met'?vMet():vSet()}
+function pct(x){return x==null?'-':x.toFixed(2)+'%'}
+function vCal(){
+  var cd=cadence(),risk=sendRisk();
+  var h='<div class="card"><h2>Cadence check</h2><p>'+cd.ideas+' ideas banked = <b>'+cd.weeks+' weeks</b> of issues at '+S.settings.perWeek+' per week. '+(cd.low?'<span class="pill bad">below your '+S.settings.minWeeks+'-week cushion: bank more ideas</span>':'<span class="pill ok">ok</span>')+'</p>'+(risk.length?'<div class="warn"><b>Send risk:</b> '+risk.map(function(i){return esc(i.topic)+' ('+i.send+')'}).join(', ')+' goes out within '+S.settings.riskDays+' days with the checklist unfinished.</div>':'')+'</div>';
+  h+='<div class="card"><h2>Add an issue</h2><div class="row"><div><label>Topic</label><input id="at"></div><div><label>Draft by</label><input id="ad" type="date"></div><div><label>Proof by</label><input id="ap" type="date"></div><div><label>Send on</label><input id="as" type="date"></div><div><label>Owner</label><input id="ao"></div></div><p><button class="b" onclick="uiAdd()">Add issue</button> <button class="b g" onclick="uiSample()">Load sample issues</button></p></div>';
+  if(!S.issues.length)return h;
+  sorted().forEach(function(i){var op=openId===i.id,done=checklistDone(i),fl=flags(i);
+    h+='<div class="card"><div class="stop"><span><b>'+esc(i.topic||'(no topic)')+'</b> <span class="pill '+(i.status==='sent'?'ok':i.status==='idea'?'':'warn')+'">'+i.status+'</span> '+fl.map(function(f){return '<span class="pill bad">'+f+'</span>'}).join(' ')+'<br><span class="mut">draft '+(i.draft||'-')+' | proof '+(i.proof||'-')+' | send '+(i.send||'-')+(i.owner?' | '+esc(i.owner):'')+'</span></span><span class="mut">'+S.settings.checklist.filter(function(c){return i.checks[c]}).length+'/'+S.settings.checklist.length+' checks</span></div>';
+    if(op){h+='<div class="row"><div><label>Status</label><select onchange="uiStatus('+i.id+',this.value)">'+STATUSES.map(function(s){return '<option'+(s===i.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><div><label>Send on</label><input type="date" value="'+i.send+'" onchange="uiField('+i.id+',\'send\',this.value)"></div></div>';
+      h+=S.settings.checklist.map(function(c,k){return '<label style="display:block;font-size:14px;color:inherit"><input type="checkbox" style="width:auto" id="ck'+i.id+'_'+k+'"'+(i.checks[c]?' checked':'')+' onchange="uiCheck('+i.id+','+k+',this.checked)"> '+esc(c)+'</label>'}).join('');
+      h+='<p><button class="b g" onclick="openId=null;render()">Close</button> <button class="b d" onclick="uiDel('+i.id+')">Delete</button></p>'}
+    else h+='<button class="b g" onclick="openId='+i.id+';render()">Open checklist</button>';h+='</div>'});
+  return h+'<p><button class="b" onclick="uiCsv()">Download CSV</button> <label style="display:inline">Import CSV <input type="file" accept=".csv" style="width:auto" onchange="uiImport(this)"></label></p>'}
+function vMet(){
+  var h='<div class="card"><h2>Log results per sent issue</h2><p class="mut">Opens are not tracked: open rates are unreliable since Apple Mail Privacy Protection, so this log works on clicks, unsubscribes and paid conversions. Thresholds in Settings are examples: set your own.</p>';
+  var L=sorted().filter(function(i){return i.status==='sent'});
+  if(!L.length)return h+'<p>No sent issues yet. Set an issue to "sent" on the Calendar tab.</p></div>';
+  h+='<div class="wrap"><table><tr><th>Issue</th><th class="n">Delivered</th><th class="n">Clicks</th><th class="n">Unsubs</th><th class="n">Paid</th><th class="n">Click %</th><th class="n">Unsub %</th><th class="n">Paid %</th><th>Flags</th></tr>';
+  L.forEach(function(i){var r=rates(i);h+='<tr><td>'+esc(i.topic)+'<br><span class="mut">'+(i.send||'')+'</span></td>'+['delivered','clicks','unsubs','paid'].map(function(k){return '<td class="n"><input type="number" min="0" style="width:72px" value="'+i[k]+'" onchange="uiField('+i.id+',\''+k+'\',this.value,true)"></td>'}).join('')+'<td class="n">'+pct(r&&r.click)+'</td><td class="n">'+pct(r&&r.unsub)+'</td><td class="n">'+pct(r&&r.paid)+'</td><td>'+flags(i).map(function(f){return '<span class="pill bad">'+f+'</span>'}).join(' ')+'</td></tr>'});
+  h+='</table></div></div>';var t=trend();
+  h+='<div class="card"><h2>Trend (last '+S.settings.trendN+' sent vs the '+S.settings.trendN+' before)</h2>'+(t.ok?'<p>Click rate <b>'+t.click+'</b> ('+pct(t.prior.click)+' to '+pct(t.recent.click)+')<br>Unsubscribe rate <b>'+t.unsub+'</b> ('+pct(t.prior.unsub)+' to '+pct(t.recent.unsub)+')<br>Paid conversion <b>'+t.paid+'</b> ('+pct(t.prior.paid)+' to '+pct(t.recent.paid)+')</p><p class="mut">Rates are pooled (total clicks over total delivered). A change of more than 10% counts as rising or falling.</p>':'<p class="mut">Needs '+t.need+' sent issues with results; you have '+t.have+'.</p>')+'</div>';
+  return h}
+function vSet(){var s=S.settings;return '<div class="card"><h2>Pre-send checklist (one item per line)</h2><textarea id="s_c" rows="7">'+esc(s.checklist.join('\n'))+'</textarea></div><div class="card"><h2>Your thresholds (defaults are examples, not benchmarks)</h2><div class="row"><div><label>Flag click rate below %</label><input id="s_mc" type="number" step="0.01" value="'+s.minClick+'"></div><div><label>Flag unsubscribe rate above %</label><input id="s_mu" type="number" step="0.01" value="'+s.maxUnsub+'"></div><div><label>Issues per week</label><input id="s_pw" type="number" step="0.25" value="'+s.perWeek+'"></div><div><label>Keep at least this many weeks of ideas</label><input id="s_mw" type="number" step="0.5" value="'+s.minWeeks+'"></div><div><label>Send risk window (days)</label><input id="s_rd" type="number" value="'+s.riskDays+'"></div></div><p>Test date override: <input id="s_today" type="date" value="'+(s.today||'')+'" style="width:auto"></p><p><button class="b" onclick="uiSet()">Save settings</button></p></div>'}
+function uiAdd(){if(!val('at')){toast('Enter a topic');return}addIssue({topic:val('at'),draft:val('ad'),proof:val('ap'),send:val('as'),owner:val('ao')});render()}
+function uiStatus(id,s){issue(id).status=s;save();render()}
+function uiField(id,k,v,num){issue(id)[k]=num&&v===''?'':v;save();if(num||k==='send')render()}
+function uiCheck(id,k,on){setCheck(id,S.settings.checklist[k],on);render()}
+function uiDel(id){S.issues=S.issues.filter(function(i){return i.id!==id});openId=null;save();render()}
+function uiSet(){var s=S.settings;s.checklist=val('s_c').split('\n').map(function(x){return x.trim()}).filter(Boolean);s.minClick=+val('s_mc');s.maxUnsub=+val('s_mu');s.perWeek=+val('s_pw');s.minWeeks=+val('s_mw');s.riskDays=+val('s_rd');s.today=val('s_today')||null;save();toast('Saved')}
+function uiSample(){var t=todayStr();function a(n){var d=pd(t);d.setDate(d.getDate()+n);return iso(d)}addIssue({topic:'Sample issue 1 (fictional)',draft:a(-3),proof:a(-1),send:a(1),status:'proofing'});addIssue({topic:'Sample idea A (fictional)',status:'idea'});addIssue({topic:'Sample idea B (fictional)',status:'idea'});render()}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
+function uiCsv(){dl('issues.csv',csv(),'text/csv')}
+function uiImport(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){toast(importCsv(r.result)+' issues imported');render()};r.readAsText(f)}
+window.NewsApp={S:function(){return S},reset:function(){S={issues:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};save()},setToday:function(d){S.settings.today=d},addIssue:addIssue,setCheck:setCheck,rates:rates,flags:flags,trend:trend,cadence:cadence,sendRisk:sendRisk,sorted:sorted,checklistDone:checklistDone,importCsv:importCsv,csv:csv,render:render};
+load();render();
+</script></body></html>

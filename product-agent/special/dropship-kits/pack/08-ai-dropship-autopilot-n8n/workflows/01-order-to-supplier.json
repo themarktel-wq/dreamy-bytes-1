@@ -1,0 +1,308 @@
+{
+ "name": "01 Order to supplier: log, brief the supplier, confirm to the customer",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "dropship-order",
+    "options": {}
+   },
+   "id": "f1349c95-6bc0-5e3c-a6ac-d9d3ad2b3549",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "webhookId": "19e4cfd9-43e0-5643-a1f4-e07e6848d82c"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Store",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "236ec01d-32b4-5a0e-b41b-807e257c2558",
+       "name": "supplierEmail",
+       "value": "orders@your-supplier.com",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourstore.com",
+       "type": "string"
+      },
+      {
+       "id": "f04dc5cf-7778-5d44-9642-9a8cdf645048",
+       "name": "deliveryDays",
+       "value": "7-15",
+       "type": "string"
+      },
+      {
+       "id": "5d46558b-b344-509f-ac1b-9dc79ba95a36",
+       "name": "trackingUrl",
+       "value": "https://t.17track.net/en#nums=",
+       "type": "string"
+      },
+      {
+       "id": "60493463-eebc-5c42-affa-f74073fe12da",
+       "name": "reviewLink",
+       "value": "https://yourstore.com/review",
+       "type": "string"
+      },
+      {
+       "id": "459eeb6b-e4ea-57cd-a17c-91f287c724ba",
+       "name": "reviewAfterDays",
+       "value": "10",
+       "type": "string"
+      },
+      {
+       "id": "a8517c5b-446c-5b72-b8c6-c056f9869158",
+       "name": "promisedDays",
+       "value": "15",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "fcd17bff-0779-5a8a-84e0-a2febfd69958",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\nconst o = b;\nconst items = (o.line_items || []).map(l => l.quantity + ' x ' + l.title + (l.sku ? ' [' + l.sku + ']' : ''));\nconst a = o.shipping_address || {};\nif (!o.name || !o.email || !items.length || !a.address1) throw new Error('Order is missing name, email, items or address');\nreturn [{ json: { order: String(o.name), email: String(o.email), first: (o.customer && o.customer.first_name) || a.name || 'there', items: items.join('; '), itemsList: items.join('\\n'), address: [a.name, a.address1, a.city, a.zip, a.country].filter(Boolean).join(', '), phone: a.phone || '', total: o.currency + ' ' + o.total_price, date: String(o.created_at || '').slice(0, 10) } }];"
+   },
+   "id": "3a3fd3e7-a226-50ed-8dcb-3fb97ef0ac66",
+   "name": "Normalize",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    680,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Orders",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "7b5adcf7-19c4-5343-9c7a-950364311c72",
+   "name": "Log order",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $('Config').first().json.supplierEmail }}",
+    "subject": "={{ 'New order ' + $json.order + ' to fulfil' }}",
+    "emailFormat": "text",
+    "text": "={{ 'Please fulfil this order and reply with the tracking number.\\n\\nOrder: ' + $json.order + '\\nItems:\\n' + $json.itemsList + '\\n\\nShip to: ' + $json.address + '\\nPhone: ' + $json.phone }}",
+    "options": {}
+   },
+   "id": "f1ac034c-9e75-51b7-9f90-f9234b22b990",
+   "name": "Brief supplier",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1120,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.email }}",
+    "subject": "={{ 'Your order ' + $json.order + ' is confirmed' }}",
+    "emailFormat": "text",
+    "text": "={{ 'Hi ' + $json.first + ',\\n\\nThank you for your order ' + $json.order + ' (' + $json.items + ').\\nWe are preparing it now. Delivery usually takes ' + $('Config').first().json.deliveryDays + ' days after dispatch, and we will email your tracking number as soon as it ships.\\n\\nQuestions? Just reply to this email.\\n\\n' + $('Config').first().json.businessName }}",
+    "options": {}
+   },
+   "id": "7f8e9405-0698-52bc-8700-8610d8b77bc2",
+   "name": "Confirm to customer",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Order to supplier: log, brief the supplier, confirm to the customer\nWhen a Shopify order arrives, logs it in your Orders sheet, emails your supplier a clean fulfilment brief (items and address), and sends the customer an honest confirmation with the delivery window you set. Stops with an error instead of sending a half-filled order.\n\n**Setup**\n1. Shopify admin > Settings > Notifications > Webhooks > Create webhook: event Order creation, format JSON, URL = the Production URL of the Webhook node.\n2. Google Sheet: add a tab called Orders with header row: order, email, first, items, address, phone, total, date, tracking, status, ship_date, review_asked, delay_noticed. Put the sheet ID in Config (sheetId).\n3. Set supplierEmail, emailFrom and deliveryDays (be honest about real delivery times) in Config.\n4. Attach credentials: Google Sheets OAuth2 and your SMTP account. Send a test order first.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "9be2c15a-13fa-5ea9-91f4-1a3ee19e4562",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Normalize",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalize": {
+   "main": [
+    [
+     {
+      "node": "Log order",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Log order": {
+   "main": [
+    [
+     {
+      "node": "Brief supplier",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Brief supplier": {
+   "main": [
+    [
+     {
+      "node": "Confirm to customer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

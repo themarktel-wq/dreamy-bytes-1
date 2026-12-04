@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEO Report Builder with AI-Visibility Section</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+@page{size:A4;margin:10mm}
+#report{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font-size:13px}
+#report h2{font-size:14px;margin:12px 0 4px;color:var(--bc,#1f6f5c);border-bottom:2px solid var(--bc,#1f6f5c);padding-bottom:2px}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px solid var(--bc,#1f6f5c);padding-bottom:8px}.rh img{max-height:46px;max-width:140px}.rh h1{margin:0;font-size:20px}
+.head{background:var(--bg);border-left:4px solid var(--bc,#1f6f5c);padding:8px 10px;font-size:15px;font-weight:600;margin:10px 0}
+.m{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.m div{border:1px solid var(--line);border-radius:6px;padding:5px 8px}.m b{font-size:16px;display:block}.m small{color:var(--mut)}
+.up{color:#1f7a3d}.dn{color:#b3261e}.fl{color:#5d6b67}.flag{background:#fbdcda;border-radius:4px;padding:0 4px;font-size:11px;font-weight:700;color:#b3261e}
+#report table{table-layout:fixed;width:100%}#report table td,#report table th{padding:2px 6px;font-size:12px;white-space:normal;word-break:break-word}#report ul{margin:2px 0 2px 18px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sp{display:flex;gap:10px;flex-wrap:wrap}.sp div{border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.ed textarea{width:100%;min-height:70px}.ed .grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+@media print{#editor{display:none!important}header{display:none!important}#report{border:0;padding:0;font-size:11px}.m b{font-size:13px}}
+@media(max-width:600px){.two{grid-template-columns:1fr}}</style></head><body>
+<header><h1>SEO Report Builder with AI-Visibility Section</h1><p>Type the month's numbers once. Get a client-ready report with honest explanations.</p></header>
+<main>
+<section class="card" id="editor"><h2>1. Client and month</h2>
+<div class="row"><div><label>Client</label><select id="cl"></select></div><div><label>Month</label><select id="mo"></select></div><button id="addc">Add client</button><button class="sec" id="delc">Delete client</button><button class="sec" id="addm">Add next month</button><button class="sec" id="reset">Reset sample</button><button class="sec" id="exp">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"></div>
+<h2 style="margin-top:12px">2. Branding</h2><div class="row"><div><label>Your name or agency</label><input id="ag"></div><div><label>Client name</label><input id="cn"></div><div><label>Brand colour</label><input type="color" id="bc"></div><div><label>Logo</label><input type="file" id="logo" accept="image/*"></div><button class="sec" id="rlogo">Remove logo</button></div>
+<h2 style="margin-top:12px">3. Numbers for this month <span class="note">(copy from Search Console, GA4, your CRM. Leave optional fields empty to hide them.)</span></h2><div class="grid" id="nums"></div>
+<h2 style="margin-top:12px">4. Top 5 keywords (average position)</h2><div class="tw"><table id="kw"><thead><tr><th>Keyword</th><th>Now</th><th>Last month</th><th>Year ago</th></tr></thead><tbody></tbody></table></div>
+<div class="ed"><div class="two"><div><label>Work done (one item per line)</label><textarea id="work"></textarea></div><div><label>Next steps (one item per line)</label><textarea id="next"></textarea></div></div>
+<label style="margin-top:8px"><input type="checkbox" id="why" checked> Include the "why traffic changed" note when clicks fell and impressions rose</label>
+<div class="row" style="margin-top:8px"><button id="print">Print / Save as PDF (A4)</button></div></div></section>
+<section id="report" aria-label="Report"></section>
+</main>
+<script>
+const KEY='seoreport.v1';
+const METRICS=[['clicks','Organic clicks',0],['impr','Impressions',0],['pos','Average position',1],['leads','Organic leads / conversions',0],['rev','Revenue from organic (optional)',0],['links','Links earned',0],['gbpc','Google Business Profile calls (optional)',0],['gbpd','GBP direction requests (optional)',0],['ais','AI assistant sessions (from GA4)',0],['aic','AI Overview citations (manual)',0]];
+const mkey=(y,m)=>y+'-'+String(m).padStart(2,'0');
+const shift=(k,n)=>{let [y,m]=k.split('-').map(Number);m+=n;while(m>12){m-=12;y++}while(m<1){m+=12;y--}return mkey(y,m)};
+function sample(){const mk=[];let k='2025-09';for(let i=0;i<15;i++){mk.push(k);k=shift(k,1)}
+ const S={clicks:[1200,1250,1180,1100,1150,1300,1350,1400,1450,1500,1480,1520,1600,1580,1420],impr:[30000,31000,29500,28000,29000,33000,36000,38000,40000,42000,43000,45000,46000,47000,52000],pos:[14.2,13.9,14.5,14.8,14.1,12.5,11.8,11.2,10.6,10.1,9.8,9.5,9.2,9.0,8.4],leads:[14,15,13,12,14,17,19,20,21,22,22,24,25,25,28],rev:[4900,5250,4550,4200,4900,5950,6650,7000,7350,7700,7700,8400,8750,8750,9800],links:[3,4,2,3,5,4,6,5,7,6,8,7,9,6,5],gbpc:[40,42,38,35,37,44,48,50,53,55,54,58,60,59,64],gbpd:[22,23,20,19,21,25,27,28,30,31,30,33,34,33,36],ais:[8,9,10,12,15,20,24,29,34,40,46,52,58,60,85],aic:[1,1,2,2,3,4,5,6,7,8,9,10,11,9,12]};
+ const months={};mk.forEach((k,i)=>{const o={};for(const m in S)o[m]=S[m][i];o.kw=[['emergency plumber springfield',3,4,6],['boiler repair near me',7,8,12],['water heater installation cost',11,12,15],['plumber springfield il',5,5,9],['blocked drain cleaning',9,10,14]].map(r=>({k:r[0],n:r[1],l:r[2],y:r[3]}));o.work='Fixed 14 broken internal links\nRefreshed 3 service pages\nPublished 2 location pages';o.next='Add FAQ schema to top 5 pages\nOutreach to 8 local suppliers\nRefresh GBP photos';months[k]=o});
+ return {ag:'Example SEO Studio',color:'#1f6f5c',clients:[{id:1,name:'Springfield Plumbing (EXAMPLE)',months}],cur:0,mo:'2026-11'}}
+let S=load();function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.clients))return j}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const num=v=>(v===''||v==null)?null:(isFinite(parseFloat(v))?parseFloat(v):null);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C=()=>S.clients[S.cur];
+function delta(cur,ref,lowerBetter){cur=num(cur);ref=num(ref);if(cur==null||ref==null||ref===0)return null;const p=(cur-ref)/Math.abs(ref)*100;const good=lowerBetter?p<0:p>0;const bad=lowerBetter?p>10:p<-10;return {p,good,flat:Math.abs(p)<0.05,drop:bad}}
+window.delta=delta;
+function headline(c,p){const lc=p?delta(c.leads,p.leads):null,cc=p?delta(c.clicks,p.clicks):null;const f=x=>Math.abs(Math.round(x));
+ if(!lc||!cc)return cc?(cc.p>=0?'Organic clicks up '+f(cc.p)+'% on last month':'Organic clicks down '+f(cc.p)+'% on last month'):'Add last month\'s numbers to get a month-on-month headline';
+ if(lc.p>=5&&Math.abs(cc.p)<5)return 'Organic leads up '+f(lc.p)+'% on flat clicks';
+ if(lc.p>=5&&cc.p>=5)return 'Organic leads up '+f(lc.p)+'% and clicks up '+f(cc.p)+'%';
+ if(lc.p>=5&&cc.p<=-5)return 'Organic leads up '+f(lc.p)+'% even though clicks fell '+f(cc.p)+'%';
+ if(lc.p<=-5&&cc.p<=-5)return 'Organic clicks down '+f(cc.p)+'% and leads down '+f(lc.p)+'%: here is the plan';
+ if(lc.p<=-5)return 'Organic leads down '+f(lc.p)+'% on '+(Math.abs(cc.p)<5?'flat':cc.p>0?'higher':'lower')+' clicks';
+ return 'Organic performance steady: clicks '+(cc.p>=0?'+':'-')+f(cc.p)+'%, leads '+(lc.p>=0?'+':'-')+f(lc.p)+'%'}
+window.headline=headline;
+function whyText(c,p){const cc=p?delta(c.clicks,p.clicks):null,ic=p?delta(c.impr,p.impr):null;if(!cc||!ic||cc.p>-5||ic.p<5)return '';
+ return 'Impressions rose '+Math.round(ic.p)+'% while clicks fell '+Math.abs(Math.round(cc.p))+'%. One possible factor is that more searches are now answered directly on the results page (for example by AI-generated summaries), so fewer people click through. This is a possibility, not a confirmed cause for this site. We are checking which queries lost clicks and strengthening the pages that are being cited.'}
+window.whyText=whyText;
+function cur(){const c=C();return c&&c.months[S.mo]}
+function fmt(v,d){return v==null?'-':Number(v).toLocaleString('en-US',{maximumFractionDigits:d?1:0})}
+function arrow(d){if(!d)return '<span class="fl">-</span>';const cl=d.flat?'fl':d.good?'up':'dn';const a=d.flat?'&#9644;':(d.p>0?'&#9650;':'&#9660;');return '<span class="'+cl+'">'+a+' '+(d.p>0?'+':'')+d.p.toFixed(1)+'%</span>'+(d.drop?' <span class="flag">DROP &gt;10%</span>':'')}
+function spark(key){const c=C();const ks=Object.keys(c.months).sort();const i=ks.indexOf(S.mo);const w=ks.slice(Math.max(0,i-5),i+1);const v=w.map(k=>num(c.months[k][key])).map(x=>x==null?0:x);if(v.length<2)return '';
+ const mx=Math.max(...v),mn=Math.min(...v),W=110,H=28;const pts=v.map((y,j)=>(3+j*(W-6)/(v.length-1)).toFixed(1)+','+(H-3-(mx===mn?0.5:(y-mn)/(mx-mn))*(H-6)).toFixed(1)).join(' ');
+ return '<svg width="'+W+'" height="'+H+'" role="img" aria-label="6 month trend"><polyline points="'+pts+'" fill="none" stroke="'+S.color+'" stroke-width="2"/></svg>'}
+function metricBox(key,label,lower){const c=C(),m=cur();const v=m[key];if(num(v)==null)return '';const pm=c.months[shift(S.mo,-1)],py=c.months[shift(S.mo,-12)];
+ return '<div><small>'+esc(label)+'</small><b>'+fmt(num(v),lower)+'</b><small>vs last month '+arrow(pm?delta(v,pm[key],lower):null)+'</small><br><small>vs last year '+arrow(py?delta(v,py[key],lower):null)+'</small></div>'}
+function render(){save();const c=C();document.documentElement.style.setProperty('--bc',S.color);
+ const cl=document.getElementById('cl');cl.innerHTML=S.clients.map((x,i)=>'<option value="'+i+'">'+esc(x.name)+'</option>').join('');cl.value=S.cur;
+ const ks=Object.keys(c.months).sort();if(!c.months[S.mo])S.mo=ks[ks.length-1];const mo=document.getElementById('mo');mo.innerHTML=ks.map(k=>'<option>'+k+'</option>').join('');mo.value=S.mo;
+ document.getElementById('ag').value=S.ag;document.getElementById('cn').value=c.name;document.getElementById('bc').value=S.color;
+ const m=cur();const nums=document.getElementById('nums');if(!nums.dataset.k||nums.dataset.k!==S.cur+S.mo){nums.dataset.k=S.cur+S.mo;nums.innerHTML=METRICS.map(([k,l])=>'<div><label>'+l+'</label><input type="number" step="any" data-m="'+k+'" value="'+(m[k]==null?'':m[k])+'"></div>').join('');
+  nums.querySelectorAll('input').forEach(i=>i.oninput=()=>{m[i.dataset.m]=num(i.value);renderReport();save()});
+  document.querySelector('#kw tbody').innerHTML=m.kw.map((r,j)=>'<tr>'+['k','n','l','y'].map(f=>'<td><input data-j="'+j+'" data-f="'+f+'" '+(f==='k'?'style="width:240px"':'type="number" step="any"')+' value="'+esc(r[f]==null?'':r[f])+'"></td>').join('')+'</tr>').join('');
+  document.querySelectorAll('#kw input').forEach(i=>i.oninput=()=>{m.kw[+i.dataset.j][i.dataset.f]=i.dataset.f==='k'?i.value:num(i.value);renderReport();save()});
+  document.getElementById('work').value=m.work||'';document.getElementById('next').value=m.next||''}
+ renderReport()}
+function renderReport(){const c=C(),m=cur();if(!m)return;const p=c.months[shift(S.mo,-1)];const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+ const mb=(k,l,lw)=>metricBox(k,l,lw);const H=headline(m,p);const why=document.getElementById('why').checked?whyText(m,p):'';
+ const kw=m.kw.filter(r=>r.k).map(r=>'<tr><td>'+esc(r.k)+'</td><td><b>'+fmt(r.n,1)+'</b></td><td>'+fmt(r.l,1)+' '+(r.n!=null&&r.l!=null?arrow(delta(r.n,r.l,true)):'')+'</td><td>'+fmt(r.y,1)+' '+(r.n!=null&&r.y!=null?arrow(delta(r.n,r.y,true)):'')+'</td></tr>').join('');
+ const hasLocal=num(m.gbpc)!=null||num(m.gbpd)!=null;
+ document.getElementById('report').innerHTML='<div class="rh"><div><h1>SEO report: '+esc(c.name)+'</h1><div class="note">'+esc(S.mo)+' &middot; prepared by '+esc(S.ag)+'</div></div>'+(S.logo?'<img alt="logo" src="'+S.logo+'">':'')+'</div>'+
+ '<h2>1. Summary</h2><div class="head" id="headline">'+esc(H)+'</div>'+
+ '<h2>2. Visibility</h2><div class="m">'+mb('impr','Impressions')+mb('pos','Average position',true)+'</div><table><thead><tr><th>Top keyword</th><th>Position now</th><th>Last month</th><th>Year ago</th></tr></thead><tbody>'+kw+'</tbody></table>'+
+ '<h2>3. Traffic</h2><div class="m">'+mb('clicks','Organic clicks')+'</div><div class="sp"><div><small>Clicks, last 6 months</small><br>'+spark('clicks')+'</div><div><small>Impressions, last 6 months</small><br>'+spark('impr')+'</div></div>'+(why?'<p class="note" id="whyp"><b>Why traffic changed:</b> '+esc(why)+'</p>':'')+
+ '<h2>4. Conversions</h2><div class="m">'+mb('leads','Organic leads / conversions')+mb('rev','Revenue from organic')+'</div><div class="sp"><div><small>Leads, last 6 months</small><br>'+spark('leads')+'</div></div>'+
+ '<h2>5. Links</h2><div class="m">'+mb('links','Links earned')+'</div>'+
+ (hasLocal?'<h2>6. Local</h2><div class="m">'+mb('gbpc','Profile calls')+mb('gbpd','Direction requests')+'</div>':'<h2>6. Local</h2><p class="note">No local profile data entered this month.</p>')+
+ '<h2>7. AI visibility</h2><div class="m">'+mb('ais','AI assistant sessions')+mb('aic','AI Overview citations')+'</div><div class="sp"><div><small>AI sessions, last 6 months</small><br>'+spark('ais')+'</div></div><p class="note">AI visibility figures are entered by hand from analytics and search tools, and measurement methods differ between tools. Treat them as a trend, not an exact count.</p>'+
+ '<div class="two"><div><h2>Work done</h2><ul>'+lines(m.work).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div><h2>8. Next steps</h2><ul>'+lines(m.next).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'}
+const ev=(id,fn)=>document.getElementById(id).addEventListener('input',fn);
+ev('ag',e=>{S.ag=e.target.value;renderReport();save()});ev('cn',e=>{C().name=e.target.value;renderReport();save()});ev('bc',e=>{S.color=e.target.value;render()});
+ev('work',e=>{cur().work=e.target.value;renderReport();save()});ev('next',e=>{cur().next=e.target.value;renderReport();save()});ev('why',renderReport);
+document.getElementById('why').onchange=renderReport;
+document.getElementById('cl').onchange=e=>{S.cur=+e.target.value;S.mo=Object.keys(C().months).sort().pop();document.getElementById('nums').dataset.k='';render()};
+document.getElementById('mo').onchange=e=>{S.mo=e.target.value;document.getElementById('nums').dataset.k='';render()};
+document.getElementById('addm').onclick=()=>{const c=C();const ks=Object.keys(c.months).sort();const nk=shift(ks[ks.length-1],1);c.months[nk]={kw:[0,1,2,3,4].map(()=>({k:'',n:null,l:null,y:null})),work:'',next:''};S.mo=nk;document.getElementById('nums').dataset.k='';render()};
+document.getElementById('addc').onclick=()=>{const k=mkey(new Date().getFullYear(),new Date().getMonth()+1);S.clients.push({id:Date.now(),name:'New client',months:{[k]:{kw:[0,1,2,3,4].map(()=>({k:'',n:null,l:null,y:null})),work:'',next:''}}});S.cur=S.clients.length-1;S.mo=k;document.getElementById('nums').dataset.k='';render()};
+document.getElementById('delc').onclick=()=>{if(S.clients.length<2){alert('Keep at least one client.');return}if(!confirm('Delete this client?'))return;S.clients.splice(S.cur,1);S.cur=0;document.getElementById('nums').dataset.k='';render()};
+document.getElementById('reset').onclick=()=>{S=sample();document.getElementById('nums').dataset.k='';render()};
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('logo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.logo=r.result;renderReport();save()};r.readAsDataURL(f)};
+document.getElementById('rlogo').onclick=()=>{delete S.logo;renderReport();save()};
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='seo-report-data.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.clients)||!j.clients.length)throw 0;S=j;document.getElementById('nums').dataset.k='';render()}catch(x){alert('That file is not an export from this tool.')}};r.readAsText(f)};
+render();
+</script></body></html>

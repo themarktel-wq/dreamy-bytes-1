@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Break-Even ROAS Pitch Sheet</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--ok);font-weight:700}code{background:#eef2f0;padding:1px 4px;border-radius:4px}
+#onepager{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}#onepager h2{margin-top:14px;border-bottom:2px solid var(--a);padding-bottom:2px}#onepager td,#onepager th{white-space:normal}
+.warn{background:#fff1cc;border-left:4px solid #9a6700;padding:8px 10px;border-radius:4px}.bad{background:#fbdcda;border-left:4px solid #b3261e;padding:8px 10px;border-radius:4px}
+@media print{#edit{display:none!important}header{display:none!important}#onepager{border:0;padding:0}}</style></head><body>
+<header><h1>Break-Even ROAS Pitch Sheet</h1><p>Work out the ROAS and CPA the margin can really support, then hand the client a one-page expectations brief.</p></header>
+<main>
+<div id="edit">
+<section class="card"><h2>1. Products (all values are EXAMPLES)</h2><div class="row"><div><label>Currency symbol</label><select id="cur"><option>$</option><option>&pound;</option><option>EUR</option><option>Rs</option><option>AED</option></select></div></div>
+<div class="tw"><table id="pt"><thead><tr><th>Product</th><th>Price</th><th>COGS</th><th>Shipping</th><th>Payment fee %</th><th>Returns %</th><th>Other costs %</th><th>Target profit %</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button id="add">Add product</button><button class="sec" id="reset">Reset to sample data</button><button class="sec" id="exp">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"></div></section>
+<section class="card"><h2>2. Results per product</h2><div class="tw"><table id="res"><thead><tr><th>Product</th><th>Contribution margin</th><th>Break-even ROAS</th><th>Target ROAS</th><th>Break-even CPA</th><th>Target CPA</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+<details style="margin-top:8px"><summary><b>How it is worked out</b></summary><p>Contribution margin = <code>(price - COGS - shipping - price x payment fee %) / price - returns % - other costs %</code>. Break-even ROAS = <code>1 / margin</code>. Target ROAS = <code>1 / (margin - target profit %)</code>. Break-even CPA = <code>price x margin</code>. Target CPA = <code>price x (margin - target profit %)</code>. This is the standard pattern used by public break-even ROAS calculators. ROAS here means revenue divided by ad spend.</p></details></section>
+<section class="card"><h2>3. Client brief settings</h2><div class="grid"><div><label>Product for the brief</label><select id="sp"></select></div><div><label>Client name</label><input id="cn"></div><div><label>Your name</label><input id="me"></div><div><label>Monthly ad budget</label><input type="number" id="bud"></div><div><label>Start date</label><input type="date" id="sd"></div><div><label>Learning phase: days</label><input type="number" id="nd"></div><div><label>Learning phase: conversions</label><input type="number" id="nc"></div></div>
+<label style="margin-top:8px">What the client provides (one per line)</label><textarea id="prov" style="width:100%;min-height:80px"></textarea><div class="row" style="margin-top:8px"><button id="print">Print client one-pager</button></div></section>
+</div>
+<section id="onepager" aria-label="Client one-pager"></section>
+</main>
+<script>
+const KEY='roas.v1';
+const SAMPLE=()=>({cur:'$',cn:'Example Client Ltd',me:'Your Name',bud:3000,sd:'2026-12-14',nd:14,nc:30,sp:0,
+ prov:'Access to the ad account and website tracking\nProduct photos and videos within 3 days\nFast replies to questions (within 1 working day)\nSales and refund data every week',
+ items:[{n:'Premium widget (EXAMPLE, 40% gross margin)',price:100,cogs:60,ship:0,fee:0,ret:0,oth:8,tp:10},
+ {n:'Skin cream (EXAMPLE)',price:50,cogs:12,ship:5,fee:2.9,ret:5,oth:3,tp:15},
+ {n:'Cheap gadget (EXAMPLE, no margin)',price:40,cogs:30,ship:8,fee:3,ret:10,oth:0,tp:10},
+ {n:'Online course (EXAMPLE)',price:200,cogs:10,ship:0,fee:3,ret:8,oth:5,tp:30},
+ {n:'Tight margin item (EXAMPLE)',price:80,cogs:40,ship:6,fee:3,ret:5,oth:10,tp:30}]});
+let S=load();function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.items))return j}catch(e){}return SAMPLE()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function calc(p){const price=num(p.price);if(price<=0)return {margin:0,status:'invalid'};
+ const margin=(price-num(p.cogs)-num(p.ship)-price*num(p.fee)/100)/price-num(p.ret)/100-num(p.oth)/100;const tp=num(p.tp)/100;
+ const r={margin,tp};if(margin<=0){r.status='no';return r}
+ r.beRoas=1/margin;r.beCpa=price*margin;
+ if(margin-tp<=0){r.status='notarget';return r}
+ r.status='ok';r.tRoas=1/(margin-tp);r.tCpa=price*(margin-tp);return r}
+window.calc=calc;
+const money=x=>S.cur+(Math.round(x*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const x2=x=>x.toFixed(2)+'x';
+function drawItems(){const tb=document.querySelector('#pt tbody');tb.innerHTML='';S.items.forEach((p,i)=>{const tr=document.createElement('tr');
+ [['n','text'],['price'],['cogs'],['ship'],['fee'],['ret'],['oth'],['tp']].forEach(([k,t])=>{const td=document.createElement('td');const inp=document.createElement('input');inp.type=t||'number';inp.step='any';inp.value=p[k];inp.setAttribute('data-i',i);inp.setAttribute('data-k',k);if(t)inp.style.width='220px';
+  inp.oninput=()=>{p[k]=t?inp.value:num(inp.value);upd()};td.appendChild(inp);tr.appendChild(td)});
+ const td=document.createElement('td');const b=document.createElement('button');b.className='del';b.textContent='Remove';b.onclick=()=>{S.items.splice(i,1);if(S.sp>=S.items.length)S.sp=0;drawItems();upd()};td.appendChild(b);tr.appendChild(td);tb.appendChild(tr)});
+ const sp=document.getElementById('sp');sp.innerHTML=S.items.map((p,i)=>'<option value="'+i+'">'+esc(p.n)+'</option>').join('');sp.value=S.sp}
+function upd(){save();const tb=document.querySelector('#res tbody');tb.innerHTML='';
+ S.items.forEach(p=>{const r=calc(p);const tr=document.createElement('tr');let v;
+  if(r.status==='invalid')v='<span class="tag t-gray">Enter a price</span>';else if(r.status==='no')v='<span class="tag t-bad">Not advertisable at this price</span>';else if(r.status==='notarget')v='<span class="tag t-warn">Target profit not reachable</span>';else v='<span class="tag t-ok">OK to advertise</span>';
+  tr.innerHTML='<td>'+esc(p.n)+'</td><td class="'+(r.margin<=0?'neg':'')+'">'+(r.margin*100).toFixed(1)+'%</td><td>'+(r.beRoas?x2(r.beRoas):'-')+'</td><td>'+(r.tRoas?x2(r.tRoas):'-')+'</td><td>'+(r.beCpa?money(r.beCpa):'-')+'</td><td>'+(r.tCpa?money(r.tCpa):'-')+'</td><td>'+v+'</td>';tb.appendChild(tr)});
+ drawOne()}
+function addDays(s,n){if(!s)return '';return new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10)}
+function drawOne(){const p=S.items[S.sp],o=document.getElementById('onepager');if(!p){o.innerHTML='';return}const r=calc(p);const bud=num(S.bud);
+ let body='';
+ if(r.status==='no'||r.status==='invalid')body='<div class="bad"><b>Not advertisable at this price.</b> After product cost, shipping, fees, returns and other costs, each sale leaves no margin ('+(r.margin*100).toFixed(1)+'%), so no ROAS can make this profitable. Fix the price, cost or returns first.</div>';
+ else{body='<table><thead><tr><th></th><th>Break-even</th><th>Target profit ('+num(p.tp)+'%)</th></tr></thead><tbody><tr><td>Return on ad spend (ROAS)</td><td><b>'+x2(r.beRoas)+'</b></td><td><b>'+(r.tRoas?x2(r.tRoas):'not reachable')+'</b></td></tr><tr><td>Cost per order (CPA)</td><td><b>'+money(r.beCpa)+'</b></td><td><b>'+(r.tCpa?money(r.tCpa):'not reachable')+'</b></td></tr>'+
+  '<tr><td>Orders needed on '+money(bud)+' budget per month</td><td><b>'+Math.ceil(bud/r.beCpa)+'</b> ('+money(Math.ceil(bud/r.beCpa)*num(p.price))+' revenue)</td><td><b>'+(r.tCpa?Math.ceil(bud/r.tCpa)+'</b> ('+money(Math.ceil(bud/r.tCpa)*num(p.price))+' revenue)':'-')+'</td></tr></tbody></table>';
+  if(r.status==='notarget')body+='<div class="warn" style="margin-top:8px"><b>The target profit of '+num(p.tp)+'% is not reachable</b> at this price and cost. The best this offer can do is break even at '+x2(r.beRoas)+'. Raise the price, cut costs or lower the target.</div>'}
+ const nd=num(S.nd),nc=num(S.nc);
+ o.innerHTML='<h1 style="margin:0;font-size:20px">Paid ads: numbers and expectations</h1><div class="note">'+esc(S.cn)+' &middot; prepared by '+esc(S.me)+(S.sd?' &middot; start '+esc(S.sd):'')+'</div><h2>1. What the numbers say: '+esc(p.n)+'</h2><p>Price '+money(num(p.price))+', contribution margin <b>'+(r.margin*100).toFixed(1)+'%</b> after product cost, shipping, payment fees, returns and other costs.</p>'+body+
+ '<h2>2. The first 30 days</h2><ul><li>The first <b>'+nd+' days</b> or about <b>'+nc+' conversions</b> are the learning phase: results move a lot and early ROAS is often below the final level. That is normal.</li><li>We judge performance after '+nd+' days or '+nc+' conversions, whichever comes later, and not on single days.</li><li>Break-even ROAS is the line between losing and making money on each sale'+(r.beRoas?' ('+x2(r.beRoas)+' for this product)':'')+'. Anything above it pays for the ads; the target is where the profit you asked for starts.</li><li>These are planning numbers based on the costs listed here, not a guarantee of results.</li></ul>'+
+ '<h2>3. What I need from you</h2><ul>'+String(S.prov||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+ '<h2>4. Review dates</h2><ul><li>Day '+Math.ceil(nd/2)+': quick check (no big changes yet)'+(S.sd?' - '+addDays(S.sd,Math.ceil(nd/2)):'')+'</li><li>Day '+nd+': first review'+(S.sd?' - '+addDays(S.sd,nd):'')+'</li><li>Day 30: full review and decision'+(S.sd?' - '+addDays(S.sd,30):'')+'</li></ul>'+
+ '<p style="margin-top:18px">Agreed by client: ______________________ Date: ____________</p>'}
+const F=[['cn','cn'],['me','me'],['bud','bud'],['sd','sd'],['nd','nd'],['nc','nc'],['prov','prov']];
+F.forEach(([id,k])=>{const el=document.getElementById(id);el.value=S[k];el.oninput=()=>{S[k]=(el.type==='number')?num(el.value):el.value;upd()}});
+document.getElementById('sp').onchange=e=>{S.sp=+e.target.value;upd()};
+document.getElementById('cur').value=S.cur;document.getElementById('cur').onchange=e=>{S.cur=e.target.value;upd()};
+document.getElementById('add').onclick=()=>{S.items.push({n:'New product',price:60,cogs:20,ship:4,fee:3,ret:5,oth:5,tp:15});drawItems();upd()};
+document.getElementById('reset').onclick=()=>{S=SAMPLE();F.forEach(([id,k])=>document.getElementById(id).value=S[k]);document.getElementById('cur').value=S.cur;drawItems();upd()};
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='roas-data.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.items))throw 0;S=j;F.forEach(([id,k])=>document.getElementById(id).value=S[k]==null?'':S[k]);document.getElementById('cur').value=S.cur||'$';drawItems();upd()}catch(x){alert('That file is not an export from this tool.')}};r.readAsText(f)};
+drawItems();upd();
+</script></body></html>

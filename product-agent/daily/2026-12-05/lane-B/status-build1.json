@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261205-B01",
+  "name": "SEO Report Builder with AI-Visibility Section",
+  "slug": "seo-report-builder-with-ai-visibility-section",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261205-B02",
+  "name": "SEO Retainer Scope and Price Sheet",
+  "slug": "seo-retainer-scope-and-price-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261205-B03",
+  "name": "Break-Even ROAS Pitch Sheet for Ad Freelancers",
+  "slug": "break-even-roas-pitch-sheet-for-ad-freelancers",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261205-B04",
+  "name": "Ads Fee Model Compare Calculator",
+  "slug": "ads-fee-model-compare-calculator",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261205-B05",
+  "name": "Care Plan Pricer and Recurring Revenue Forecaster",
+  "slug": "care-plan-pricer-and-recurring-revenue-forecaster",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ }
+]

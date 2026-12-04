@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SizeRun: Broken Size and Markdown Tracker</title><style>:root{--a:#2f4b9b;--bg:#f5f6fb;--card:#fff;--ink:#1d2236;--mut:#5f6680;--line:#dde0ee;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.92;font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:80px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.a-REORDER{background:#dff3e5;color:var(--ok)}.a-HOLD{background:#e8eaf3;color:var(--mut)}.a-MD{background:#fff1cc;color:var(--warn)}.a-CLEAR{background:#fbdcda;color:var(--bad)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+tr.sel td{background:#eef1fb}.lnk{cursor:pointer;text-decoration:underline;color:var(--a)}</style></head><body>
+<header><h1>SizeRun</h1><p>Find the styles that sold well but are stuck with a broken size run, so you mark down the leftovers, not the whole store.</p></header>
+<main>
+<section class="card"><h2>Summary</h2><div class="kpi" id="kpi"></div><p class="note" id="sampleNote"></p></section>
+<section class="card"><h2>Styles and recommended action</h2><div class="tw"><table id="st"><thead><tr><th>Style</th><th>Bought</th><th>Sold</th><th>Sell-through</th><th>Weeks on floor</th><th>Weeks of cover</th><th>Run health</th><th>Leftover sizes</th><th>GMROI</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button class="sec" id="addS">Add style</button><button class="sec" id="exp">Export CSV</button><label class="sec" style="margin:0;display:inline-block;padding:6px 12px;border:1px solid var(--a);border-radius:6px;color:var(--a);cursor:pointer">Import CSV<input id="imp" type="file" accept=".csv,text/csv" style="display:none"></label><button class="sec" id="reset">Reset to sample</button></div></section>
+<section class="card"><h2>Edit style</h2><div id="ed"></div></section>
+<section class="card"><h2>Rules (editable)</h2><div class="grid" id="rules"></div>
+<p class="note">Action rules, first match wins: REORDER if sell-through is at least the reorder % within the reorder weeks and the size run is intact. CLEAR if sell-through is under the clear % at or after the clear weeks (whole style is slow). MARK DOWN LEFTOVERS if the run is broken and the style is older than the markdown weeks. Otherwise HOLD. Run health = share of your core sizes that still have stock; the run is intact when it is at least the "run intact" %. GMROI = gross margin on units sold divided by average inventory at cost (average of opening and current stock). Sample data below is made up (all names start with EXAMPLE). These are rules of thumb, not advice on your specific business.</p></section>
+</main>
+<script>
+var KEY='sizeRun.v1';
+var DEFR={asOf:'2026-12-04',core:'S,M,L',reorderST:70,reorderWeeks:6,markdownWeeks:8,clearST:30,clearWeeks:12,runMin:75};
+function mk(name,cost,price,rec,cols){var lines=[];cols.forEach(function(c){Object.keys(c[1]).forEach(function(sz){lines.push({colour:c[0],size:sz,bought:c[1][sz][0],sold:c[1][sz][1]})})});return{name:name,cost:cost,price:price,received:rec,lines:lines}}
+function sample(){return{rules:Object.assign({},DEFR),sample:true,styles:[
+ mk('EXAMPLE Wrap Dress',20,60,'2026-10-01',[['Black',{XS:[2,2],S:[4,4],M:[6,6],L:[6,5],XL:[2,0]}],['Rose',{S:[3,3],M:[4,4],L:[3,1]}]]),
+ mk('EXAMPLE Linen Shirt',15,45,'2026-11-10',[['White',{S:[4,4],M:[6,5],L:[5,4],XL:[3,2]}],['Blue',{S:[3,2],M:[5,4],L:[4,3]}]]),
+ mk('EXAMPLE Printed Scarf',8,25,'2026-09-01',[['Red',{S:[8,2],M:[6,1],L:[6,1]}]]),
+ mk('EXAMPLE Denim Jacket',30,90,'2026-10-20',[['Indigo',{S:[3,1],M:[5,2],L:[4,1],XL:[2,0]}]]),
+ mk('EXAMPLE Silk Blouse',18,55,'2026-11-25',[['Ivory',{S:[3,1],M:[4,2],L:[3,1]}]]),
+ mk('EXAMPLE Cotton Kurta',12,38,'2026-10-10',[['Teal',{S:[5,5],M:[6,6],L:[6,6],XL:[3,1]}],['Mustard',{S:[4,4],M:[5,5],L:[4,3]}]]),
+ mk('EXAMPLE Palazzo Pants',10,32,'2026-09-15',[['Black',{S:[4,3],M:[6,4],L:[5,3],XL:[3,1]}]]),
+ mk('EXAMPLE Winter Shawl',14,48,'2026-08-20',[['Grey',{S:[6,2],M:[8,2],L:[6,1]}]]),
+ mk('EXAMPLE Maxi Dress',25,75,'2026-09-25',[['Navy',{XS:[2,2],S:[4,4],M:[5,5],L:[4,1],XL:[2,0]}]]),
+ mk('EXAMPLE Crop Top',6,22,'2026-11-28',[['Black',{S:[4,3],M:[6,5],L:[4,3]}],['Pink',{S:[3,3],M:[4,3],L:[3,2]}]])]}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.styles)return s}catch(e){}return sample()}
+var D=load(),SEL=0;function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function days(a,b){var x=Date.parse(a),y=Date.parse(b);return isNaN(x)||isNaN(y)?NaN:Math.round((x-y)/864e5)}
+function coreList(){return String(D.rules.core||'').split(',').map(function(s){return s.trim().toUpperCase()}).filter(Boolean)}
+var ORDER=['XXS','XS','S','M','L','XL','XXL','3XL'];function sortSizes(a,b){var i=ORDER.indexOf(a),j=ORDER.indexOf(b);return(i<0?99:i)-(j<0?99:j)||(a<b?-1:a>b?1:0)}
+function calc(s){var R=D.rules,B=0,So=0,bySize={};s.lines.forEach(function(l){var b=+l.bought||0,x=+l.sold||0;B+=b;So+=x;var k=String(l.size).trim().toUpperCase();bySize[k]=(bySize[k]||0)+b-x});
+ var st=B?So/B*100:0,d=days(R.asOf,s.received),wk=isNaN(d)?0:Math.max(d,0)/7,rate=wk>0?So/wk:So,cover=rate>0?(B-So)/rate:null;
+ var core=coreList(),inStock=core.filter(function(k){return(bySize[k]||0)>0}).length,health=core.length?inStock/core.length*100:100,intact=health>=Number(R.runMin);
+ var margin=So*((+s.price||0)-(+s.cost||0)),avgInv=(+s.cost||0)*(B+(B-So))/2,gm=avgInv>0?margin/avgInv:0,invCost=(B-So)*(+s.cost||0);
+ var left=Object.keys(bySize).filter(function(k){return bySize[k]>0}).sort(sortSizes).map(function(k){return k+':'+bySize[k]});
+ var act;if(st>=Number(R.reorderST)&&wk<=Number(R.reorderWeeks)&&intact)act='REORDER';else if(st<Number(R.clearST)&&wk>=Number(R.clearWeeks))act='CLEAR';else if(!intact&&wk>Number(R.markdownWeeks))act='MARK DOWN LEFTOVERS';else act='HOLD';
+ return{B:B,So:So,st:st,wk:wk,cover:cover,health:health,intact:intact,gm:gm,margin:margin,avgInv:avgInv,invCost:invCost,left:left,act:act}}
+var PRI={'MARK DOWN LEFTOVERS':0,'CLEAR':1,'REORDER':2,'HOLD':3};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cls(a){return a==='REORDER'?'a-REORDER':a==='CLEAR'?'a-CLEAR':a==='HOLD'?'a-HOLD':'a-MD'}
+function draw(){var rows=D.styles.map(function(s,i){return{i:i,s:s,c:calc(s)}}),tot=0,brk=0,nb=0,cnt={};
+ rows.forEach(function(r){tot+=r.c.invCost;if(!r.c.intact&&r.c.invCost>0){brk+=r.c.invCost;nb++}cnt[r.c.act]=(cnt[r.c.act]||0)+1});
+ document.getElementById('kpi').innerHTML='<div><b id="k_brk">'+Math.round(brk).toLocaleString('en-US')+'</b>stock at cost on broken runs ('+nb+' styles)</div><div><b id="k_tot">'+Math.round(tot).toLocaleString('en-US')+'</b>total stock at cost</div><div><b id="k_md">'+(cnt['MARK DOWN LEFTOVERS']||0)+'</b>mark down leftovers</div><div><b id="k_re">'+(cnt['REORDER']||0)+'</b>reorder</div><div><b id="k_cl">'+(cnt['CLEAR']||0)+'</b>clear</div>';
+ document.getElementById('sampleNote').textContent=D.sample?'You are looking at made-up sample data (EXAMPLE styles). Replace it with your own styles, or import a CSV.':'';
+ var h='';rows.slice().sort(function(a,b){return PRI[a.c.act]-PRI[b.c.act]||b.c.invCost-a.c.invCost}).forEach(function(r){var c=r.c;
+  h+='<tr data-i="'+r.i+'" class="'+(r.i===SEL?'sel':'')+'"><td><span class="lnk" data-pick="'+r.i+'">'+esc(r.s.name)+'</span></td><td>'+c.B+'</td><td>'+c.So+'</td><td class="st">'+c.st.toFixed(1)+'%</td><td class="wk">'+c.wk.toFixed(1)+'</td><td class="cv">'+(c.cover===null?'no sales':c.cover.toFixed(1))+'</td><td class="hl">'+Math.round(c.health)+'%</td><td class="lo">'+esc(c.left.join(' '))+'</td><td class="gm">'+c.gm.toFixed(2)+'</td><td><span class="tag '+cls(c.act)+'">'+c.act+'</span></td></tr>'});
+ document.querySelector('#st tbody').innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('[data-pick]'),function(a){a.onclick=function(){SEL=+a.dataset.pick;draw()}});
+ var R=D.rules,rf=[['asOf','As-of date','date'],['core','Core sizes (comma separated)','text'],['reorderST','Reorder: sell-through at least %','number'],['reorderWeeks','Reorder: within weeks','number'],['markdownWeeks','Mark down leftovers: older than weeks','number'],['clearST','Clear: sell-through under %','number'],['clearWeeks','Clear: at or after weeks','number'],['runMin','Run intact if core sizes in stock at least %','number']];
+ if(!document.getElementById('rules').children.length||document.getElementById('rules').dataset.k!==JSON.stringify(R)){document.getElementById('rules').innerHTML=rf.map(function(f){return'<div><label>'+f[1]+'</label><input data-r="'+f[0]+'" type="'+f[2]+'" value="'+esc(R[f[0]])+'"></div>'}).join('');document.getElementById('rules').dataset.k=JSON.stringify(R);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-r]'),function(i){i.onchange=function(){D.rules[i.dataset.r]=i.type==='number'?(+i.value||0):i.value;save();document.getElementById('rules').dataset.k='';draw()}})}
+ drawEd()}
+function drawEd(){var s=D.styles[SEL];if(!s){document.getElementById('ed').innerHTML='<p class="note">No styles yet. Add one.</p>';return}
+ var h='<div class="grid"><div><label>Style name</label><input data-s="name" value="'+esc(s.name)+'"></div><div><label>Cost per unit</label><input data-s="cost" type="number" value="'+s.cost+'"></div><div><label>Price per unit</label><input data-s="price" type="number" value="'+s.price+'"></div><div><label>Received date</label><input data-s="received" type="date" value="'+esc(s.received)+'"></div></div>';
+ h+='<div class="tw"><table id="lt"><thead><tr><th>Colour</th><th>Size</th><th>Bought</th><th>Sold</th><th>In stock</th><th></th></tr></thead><tbody>'+s.lines.map(function(l,i){return'<tr data-l="'+i+'"><td><input data-lf="colour" value="'+esc(l.colour)+'"></td><td><input data-lf="size" value="'+esc(l.size)+'" style="width:60px"></td><td><input data-lf="bought" type="number" min="0" value="'+l.bought+'"></td><td><input data-lf="sold" type="number" min="0" value="'+l.sold+'"></td><td>'+((+l.bought||0)-(+l.sold||0))+'</td><td><button class="del" data-dl="'+i+'">x</button></td></tr>'}).join('')+'</tbody></table></div><div class="row" style="margin-top:8px"><button class="sec" id="addL">Add size line</button><button class="del" id="delS">Delete style</button></div>';
+ document.getElementById('ed').innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('[data-s]'),function(i){i.onchange=function(){s[i.dataset.s]=i.type==='number'?(+i.value||0):i.value;D.sample=false;save();draw()}});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-lf]'),function(i){i.onchange=function(){var l=s.lines[+i.closest('tr').dataset.l];l[i.dataset.lf]=i.type==='number'?(+i.value||0):i.value;D.sample=false;save();draw()}});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-dl]'),function(b){b.onclick=function(){s.lines.splice(+b.dataset.dl,1);save();draw()}});
+ document.getElementById('addL').onclick=function(){s.lines.push({colour:'Colour',size:'M',bought:0,sold:0});save();draw()};
+ document.getElementById('delS').onclick=function(){if(!confirm('Delete this style?'))return;D.styles.splice(SEL,1);SEL=0;save();draw()}}
+document.getElementById('addS').onclick=function(){D.styles.push({name:'New style',cost:0,price:0,received:D.rules.asOf,lines:[{colour:'Colour',size:'S',bought:0,sold:0},{colour:'Colour',size:'M',bought:0,sold:0},{colour:'Colour',size:'L',bought:0,sold:0}]});SEL=D.styles.length-1;D.sample=false;save();draw()};
+function q(s){s=String(s==null?'':s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function csvText(){var L=['style,cost,price,received,colour,size,bought,sold'];D.styles.forEach(function(s){s.lines.forEach(function(l){L.push([s.name,s.cost,s.price,s.received,l.colour,l.size,l.bought,l.sold].map(q).join(','))})});return L.join('\n')}
+function parseCSV(t){var rows=[],row=[],f='',qt=false;t=String(t||'').replace(/\r/g,'');for(var i=0;i<t.length;i++){var ch=t[i];if(qt){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else qt=false}else f+=ch}else if(ch==='"')qt=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'){row.push(f);rows.push(row);row=[];f=''}else f+=ch}if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})})}
+function importCSV(t){var rows=parseCSV(t);if(!rows.length)return 0;if(/^style$/i.test((rows[0][0]||'').trim()))rows.shift();var by={},order=[];
+ rows.forEach(function(r){var n=(r[0]||'').trim();if(!n)return;if(!by[n]){by[n]={name:n,cost:+r[1]||0,price:+r[2]||0,received:(r[3]||'').trim(),lines:[]};order.push(n)}by[n].lines.push({colour:(r[4]||'').trim(),size:(r[5]||'').trim(),bought:+r[6]||0,sold:+r[7]||0})});
+ if(!order.length)return 0;D.styles=order.map(function(n){return by[n]});D.sample=false;SEL=0;save();draw();return order.length}
+document.getElementById('exp').onclick=function(){var b=new Blob([csvText()],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sizerun-styles.csv';document.body.appendChild(a);a.click();a.remove()};
+document.getElementById('imp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importCSV(r.result)};r.readAsText(f);this.value=''};
+document.getElementById('reset').onclick=function(){if(!confirm('Reset to the sample data? Your styles will be replaced.'))return;D=sample();SEL=0;save();document.getElementById('rules').dataset.k='';draw()};
+draw();
+</script></body></html>

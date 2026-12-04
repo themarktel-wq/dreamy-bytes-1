@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261205-A01",
+  "name": "PlatformMath: Course Platform Fee and Break-Even Compare",
+  "slug": "platformmath-course-platform-fee-break-even",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261205-A02",
+  "name": "Course Launch Math Sheet: List, Conversion, Ads, Refunds and Profit",
+  "slug": "course-launch-math-sheet",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261205-A06",
+  "name": "MemberMath: Paid Community Churn, Lifetime Value and Break-Even",
+  "slug": "membermath-paid-community-churn-ltv-break-even",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261205-A09",
+  "name": "Moderation Log and Escalation Sheet",
+  "slug": "moderation-log-escalation-sheet",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ },
+ {
+  "id": "d20261205-A11",
+  "name": "ApprovalBoard: Client Content Approval and Deadline Tracker",
+  "slug": "approvalboard-client-content-approval-tracker",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built and QA passed (core/browser tests for html; LibreOffice recalc + expected values for xlsx). See qa-report.md."
+ }
+]
