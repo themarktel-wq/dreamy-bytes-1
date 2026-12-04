@@ -1,0 +1,961 @@
+[
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "unpaid all the way: event stored, three emails, final notice marked",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [
+   "Store event",
+   "Send email 1",
+   "Send email 2",
+   "Send email 3",
+   "Mark final notice sent"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email 1",
+    "ana@example.com"
+   ],
+   [
+    "Send email 1",
+    "Hi Ana"
+   ],
+   [
+    "Send email 1",
+    "https://billing.example.com/update/abc"
+   ],
+   [
+    "Send email 1",
+    "29.00 USD"
+   ],
+   [
+    "Send email 1",
+    "Monthly Tea Box"
+   ],
+   [
+    "Send email 3",
+    "will be paused on"
+   ],
+   [
+    "Mark final notice sent",
+    "evt_100"
+   ]
+  ],
+  "waits": {
+   "Wait (step 1)": 1,
+   "Wait (step 2)": 2,
+   "Wait (step 3)": 4
+  },
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "paid before the first email: nothing sent",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [
+   "Store event"
+  ],
+  "notexpect": [
+   "Send email 1",
+   "Send email 2",
+   "Send email 3",
+   "Mark final notice sent"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "paid after email 1: only email 1 sent",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [
+   "Send email 1"
+  ],
+  "notexpect": [
+   "Send email 2",
+   "Send email 3",
+   "Mark final notice sent"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "paid after email 2: emails 1 and 2 sent, no final notice",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [
+   "Send email 1",
+   "Send email 2"
+  ],
+  "notexpect": [
+   "Send email 3",
+   "Mark final notice sent"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "row not found in the sheet counts as unpaid (emails still go)",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {}
+   ],
+   "Read Recoveries (2)": [
+    {}
+   ],
+   "Read Recoveries (3)": [
+    {}
+   ]
+  },
+  "expect": [
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "paid flag for another event does not stop this one",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_OTHER",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_OTHER",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_OTHER",
+     "subscription_id": "sub_100",
+     "paid": "yes",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "status = paid also stops the sequence",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "paid": "",
+     "status": "Paid"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {}
+   ],
+   "Read Recoveries (3)": [
+    {}
+   ]
+  },
+  "expect": [
+   "Store event"
+  ],
+  "notexpect": [
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "missing email: ignored, nothing stored or sent",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Store event",
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "not a valid email: ignored",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana at example",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Store event",
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "update link not https: ignored (no unsafe links in emails)",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "http://billing.example.com/u"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Store event",
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "javascript link ignored",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "javascript:alert(1)"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Store event",
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "no subscription id: ignored",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Store event",
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "amount 0 or text: ignored",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": "abc",
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Store event",
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "empty body: ignored",
+  "sample": {},
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Store event",
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "missing name and plan fall back to friendly defaults",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "",
+   "plan": "",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email 1",
+    "Hi there"
+   ],
+   [
+    "Send email 1",
+    "for subscription"
+   ]
+  ],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "line breaks in the name cannot inject mail headers",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana\r\nBcc: x@evil.com",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Send email 1",
+    "Hi Ana,"
+   ]
+  ],
+  "waits": {},
+  "cfgset": {},
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "custom days 2, 5, 10 and pause on day 14",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [
+   "Send email 1",
+   "Send email 2",
+   "Send email 3"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "waits": {
+   "Wait (step 1)": 2,
+   "Wait (step 2)": 3,
+   "Wait (step 3)": 5
+  },
+  "cfgset": {
+   "step1Days": 2,
+   "step2Days": 5,
+   "step3Days": 10,
+   "pauseAfterDays": 14
+  },
+  "trigger": "webhook"
+ },
+ {
+  "file": "failed-payment-nudge.json",
+  "title": "bad day order (step2 before step1) is rejected with a clear error",
+  "sample": {
+   "event_id": "evt_100",
+   "subscription_id": "sub_100",
+   "customer_email": "ana@example.com",
+   "customer_name": "Ana Silva",
+   "plan": "Monthly Tea Box",
+   "amount": 29,
+   "currency": "usd",
+   "update_url": "https://billing.example.com/update/abc"
+  },
+  "query": {},
+  "mocks": {
+   "Read Recoveries (1)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (2)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ],
+   "Read Recoveries (3)": [
+    {
+     "event_id": "evt_100",
+     "subscription_id": "sub_100",
+     "paid": "",
+     "status": "open"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Store event"
+  ],
+  "contains": [],
+  "waits": {},
+  "cfgset": {
+   "step1Days": 5,
+   "step2Days": 3
+  },
+  "trigger": "webhook",
+  "expectError": "day numbers must satisfy"
+ }
+]
