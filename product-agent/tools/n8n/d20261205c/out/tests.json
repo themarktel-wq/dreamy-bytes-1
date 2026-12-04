@@ -1,0 +1,1109 @@
+[
+ {
+  "file": "change-request-triage.json",
+  "title": "bug inside warranty: free fix acknowledgement, logged",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "The signup form is broken and the confirmation email is not sending"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: bug in warranty",
+   "Log request (fix)"
+  ],
+  "notexpect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "contains": [
+   [
+    "Reply: bug in warranty",
+    "at no charge"
+   ],
+   [
+    "Reply: bug in warranty",
+    "[DRAFT for dana@example.com]"
+   ],
+   [
+    "Log request (fix)",
+    "fix at no charge"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "bug outside warranty: estimate email, not a free fix",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P2",
+   "subject": "",
+   "message": "The signup form is broken"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [
+   "Reply: bug in warranty",
+   "Log request (fix)"
+  ],
+  "contains": [
+   [
+    "Reply: estimate",
+    "outside the warranty period"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "feature request inside warranty is still quoted",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "Can we add a new report with an export button?"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [
+   "Reply: bug in warranty",
+   "Log request (fix)"
+  ],
+  "contains": [
+   [
+    "Reply: estimate",
+    "a change or new feature"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "no keywords: defaults to feature with default hours (3h -> 3 to 4)",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "Please look at this"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: estimate",
+    "3 to 4 hours"
+   ],
+   [
+    "Reply: estimate",
+    "$225.00 to $300.00"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "estimate lookup: dashboard = 8h -> 8 to 11 hours at $75",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "We would like a dashboard"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: estimate",
+    "8 to 11 hours"
+   ],
+   [
+    "Reply: estimate",
+    "$600.00 to $825.00"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "estimate lookup adds matches: report 4 + export 3 = 7h",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "add a report and an export"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: estimate",
+    "7 to 10 hours"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "word boundary: \"address\" does not trigger the add keyword, \"dashboards\" does not match dashboard",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "Our address changed"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: estimate",
+    "3 to 4 hours"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "more bug words than feature words: bug",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "The page is broken, the export fails and it crashed"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: bug in warranty",
+   "Log request (fix)"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "tie goes to feature (default)",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "It is broken and we would like a new look"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "warranty last day is inclusive",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P3",
+   "subject": "",
+   "message": "It crashed"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: bug in warranty",
+   "Log request (fix)"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "warranty ended yesterday",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P4",
+   "subject": "",
+   "message": "It crashed"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "unknown project id: treated as outside warranty with a note",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "NOPE",
+   "subject": "",
+   "message": "It crashed"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: estimate",
+    "project id not found"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "project without a warranty date: outside warranty with a note",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P5",
+   "subject": "",
+   "message": "It crashed"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: estimate",
+    "no valid warranty_end"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "invalid client email: draft goes to the owner with a note",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "not-an-email",
+   "project_id": "P1",
+   "subject": "",
+   "message": "It crashed"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: bug in warranty",
+   "Log request (fix)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: bug in warranty",
+    "you@yourdomain.com"
+   ],
+   [
+    "Reply: bug in warranty",
+    "client email missing or invalid"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "autoReply yes with a valid email: reply goes to the client, no DRAFT prefix",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "It crashed"
+  },
+  "query": {},
+  "cfg": {
+   "autoReply": "yes"
+  },
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: bug in warranty",
+   "Log request (fix)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: bug in warranty",
+    "dana@example.com"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "autoReply yes but invalid email: still a draft to the owner",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "x",
+   "project_id": "P1",
+   "subject": "",
+   "message": "It crashed"
+  },
+  "query": {},
+  "cfg": {
+   "autoReply": "yes"
+  },
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: bug in warranty",
+   "Log request (fix)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: bug in warranty",
+    "DRAFT reply"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "empty message: alert to the owner, nothing logged, no client reply",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "   "
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Alert owner"
+  ],
+  "notexpect": [
+   "Reply: bug in warranty",
+   "Log request (fix)",
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "custom keyword lists and estimate table",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "zorp needed"
+  },
+  "query": {},
+  "cfg": {
+   "featureKeywords": "zorp",
+   "estimateTable": "zorp:10",
+   "hourlyRate": "100"
+  },
+  "mocks": {
+   "Read Projects": [
+    {
+     "project_id": "P1",
+     "client": "Acme",
+     "project": "Portal",
+     "warranty_end": "2026-12-14"
+    },
+    {
+     "project_id": "P2",
+     "client": "Beta",
+     "project": "Site",
+     "warranty_end": "2026-11-29"
+    },
+    {
+     "project_id": "P3",
+     "client": "Gamma",
+     "project": "App",
+     "warranty_end": "2026-12-04"
+    },
+    {
+     "project_id": "P4",
+     "client": "Delta",
+     "project": "CRM",
+     "warranty_end": "2026-12-03"
+    },
+    {
+     "project_id": "P5",
+     "client": "Eps",
+     "project": "Hub",
+     "warranty_end": ""
+    }
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Reply: estimate",
+    "10 to 13 hours"
+   ],
+   [
+    "Reply: estimate",
+    "$1000.00 to $1300.00"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "change-request-triage.json",
+  "title": "empty projects sheet",
+  "sample": {
+   "client_name": "Dana Smith",
+   "client_email": "dana@example.com",
+   "project_id": "P1",
+   "subject": "",
+   "message": "It crashed"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Projects": [
+    {}
+   ]
+  },
+  "expect": [
+   "Reply: estimate",
+   "Log request (quote)"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "webhook"
+ }
+]
