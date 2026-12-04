@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StackCost: Client Monthly Tool Cost Estimator</title>
+<style>
+:root{--ink:#14272e;--mut:#56686f;--bg:#eef4f5;--line:#cfdde0;--acc:#0c8599;--bad:#c92a2a;--warn:#e8890c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{margin:0;font-size:20px;flex:1 1 240px}
+header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1200px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:16px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}
+input,select,button,textarea{font:inherit}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.warn{background:#fff8ec;border:1px solid #f0cf94;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:5px 7px;font-size:13px;text-align:left;vertical-align:top}th{background:#e1f1f4}td.n{text-align:right;font-variant-numeric:tabular-nums}
+td input,td select,td textarea{padding:5px 6px}td textarea{min-height:62px;font-size:12px}
+.tw{overflow-x:auto}
+.dim{color:var(--mut);font-size:12.5px}.err{color:var(--bad);font-size:13px;min-height:18px}
+.total td{font-weight:700;background:#f1fafb}
+.miss{color:#9a5a00;font-weight:600}
+#printarea{display:none}
+@media print{body{background:#fff}header,main{display:none!important}#printarea{display:block!important;color:#000;font-family:Georgia,serif}#printarea table{margin:8px 0}#printarea th,#printarea td{border:1px solid #444}}
+</style>
+</head>
+<body>
+<header><h1>StackCost</h1><button id="b-print" type="button">Print estimate</button><button id="b-export" type="button">Export JSON</button><button id="b-import" type="button">Import JSON</button><button id="b-reset" type="button">Reset to defaults</button><input type="file" id="f-import" accept=".json,application/json" hidden></header>
+<main>
+<div class="warn">The price table starts with a few figures taken from public pages and blog comparisons while researching, and they conflict between sources and change often. <b>Verify every price on the vendor's own pricing page before you quote a client.</b> Rows with no price are left blank on purpose: enter the current figure yourself. This is an estimator, not a price list.</div>
+<section>
+  <h2>Client scenarios</h2>
+  <div class="tw"><table id="t-scn"><thead><tr><th>Scenario name</th><th>Editors (people who build / edit)</th><th>Members (everyone with a seat, editors included)</th><th>Operations or tasks per month</th></tr></thead><tbody></tbody></table></div>
+  <div class="grid" style="display:flex;gap:16px;flex-wrap:wrap;align-items:end">
+    <div style="width:230px"><label for="s-billing">Billing</label><select id="s-billing"><option value="annual">Annual billing prices</option><option value="monthly">Monthly billing prices</option></select></div>
+    <div style="width:120px"><label for="s-cur">Currency symbol</label><input type="text" id="s-cur" maxlength="4"></div>
+    <div style="width:260px"><label for="s-client">Client / project (printed)</label><input type="text" id="s-client"></div>
+  </div>
+  <div class="dim">Editors-only tools (for example Airtable) charge for the people who edit, not for viewers. Per-member tools charge every member. Operation-based tools charge by tier of monthly operations or tasks.</div>
+</section>
+<section>
+  <h2>Cost by tool</h2>
+  <div class="tw"><table id="t-res"><thead></thead><tbody></tbody></table></div>
+  <div class="err" id="note"></div>
+</section>
+<section>
+  <h2>Price table (edit it)</h2>
+  <div class="tw"><table id="t-tools"><thead><tr><th>In stack</th><th>Tool and plan</th><th>Charged by</th><th>Price per seat / month (annual billing)</th><th>Price per seat / month (monthly billing)</th><th>Operation tiers (one per line: up to ops, price per month)</th><th>Source note</th><th></th></tr></thead><tbody></tbody></table></div>
+  <button type="button" id="b-add" style="margin-top:8px">Add tool</button>
+  <div class="dim">Operation tiers: write "1000, 0" for up to 1,000 operations at 0, then for example "10000, 29.50". Leave the price empty if you have not entered it yet: the estimate then shows "enter price" instead of a wrong number. "Flat" tools use the first price as a fixed monthly fee.</div>
+</section>
+</main>
+<div id="printarea"></div>
+<script>
+(function(){
+'use strict';
+var KEY='stackcost.v1';
+function def(){return {v:1,s:{billing:'annual',cur:'$',client:''},
+ scn:[{n:'Lean launch',ed:2,mem:5,ops:800},{n:'Growing team',ed:4,mem:12,ops:5000},{n:'Scaled',ed:8,mem:30,ops:25000}],
+ tools:[{on:true,n:'Airtable Team',by:'editor',pa:20,pm:24,tiers:'',src:'Per editor; viewers free. Figures from public comparisons: verify on the vendor page.'},
+        {on:false,n:'Airtable Business',by:'editor',pa:45,pm:54,tiers:'',src:'Per editor. Figures from public comparisons: verify on the vendor page.'},
+        {on:true,n:'Notion Plus',by:'member',pa:10,pm:12,tiers:'',src:'Per member. Figures from public comparisons: verify on the vendor page.'},
+        {on:true,n:'Make (operations)',by:'ops',pa:'',pm:'',tiers:'1000, 0\n10000, \n40000, ',src:'Free plan is reported as 1,000 operations a month. Enter the paid tier prices from the vendor page.'},
+        {on:false,n:'Zapier (tasks)',by:'ops',pa:'',pm:'',tiers:'100, \n750, \n2000, \n50000, ',src:'No price entered: take tiers and prices from the vendor page.'}]};}
+var S=load();
+function load(){try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&o.s&&Array.isArray(o.scn)&&Array.isArray(o.tools))return o;}}catch(e){}return def();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function nz(v){var x=parseFloat(v);return isNaN(x)?0:x;}
+function num(v){if(v===''||v==null)return null;var x=parseFloat(v);return isNaN(x)?null:x;}
+function r2(x){return Math.round(x*100)/100;}
+function m(x){return S.s.cur+r2(x).toFixed(2);}
+function tiers(txt){return String(txt||'').split('\n').map(function(l){var p=l.split(',');var up=num(p[0]);if(up===null)return null;return {up:up,price:num(p.slice(1).join(','))};}).filter(Boolean).sort(function(a,b){return a.up-b.up;});}
+// cost of one tool for one scenario: {v:number|null, why:''}
+function cost(t,sc){var ann=S.s.billing==='annual';var unit=num(ann?t.pa:t.pm);if(t.by==='editor'||t.by==='member'){if(unit===null)return {v:null,why:'enter price'};var seats=t.by==='editor'?sc.ed:sc.mem;return {v:unit*seats};}
+  if(t.by==='flat'){if(unit===null)return {v:null,why:'enter price'};return {v:unit};}
+  var ts=tiers(t.tiers);if(!ts.length)return {v:null,why:'enter tiers'};for(var i=0;i<ts.length;i++){if(sc.ops<=ts[i].up){if(ts[i].price===null)return {v:null,why:'enter price for the '+ts[i].up+' tier'};return {v:ts[i].price};}}return {v:null,why:'above the last tier you entered'};}
+function renderTools(){$('t-tools').querySelector('tbody').innerHTML=S.tools.map(function(t,i){var isOps=t.by==='ops';return '<tr><td><input type="checkbox" data-i="'+i+'" data-k="on"'+(t.on?' checked':'')+' style="width:auto"></td><td><input type="text" data-i="'+i+'" data-k="n" value="'+esc(t.n)+'"></td><td><select data-i="'+i+'" data-k="by">'+[['editor','Editors only'],['member','Every member'],['ops','Operations (tiers)'],['flat','Flat monthly fee']].map(function(o){return '<option value="'+o[0]+'"'+(t.by===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></td><td><input type="number" min="0" step="0.01" data-i="'+i+'" data-k="pa" value="'+(t.pa===''||t.pa==null?'':t.pa)+'"'+(isOps?' disabled':'')+'></td><td><input type="number" min="0" step="0.01" data-i="'+i+'" data-k="pm" value="'+(t.pm===''||t.pm==null?'':t.pm)+'"'+(isOps?' disabled':'')+'></td><td><textarea data-i="'+i+'" data-k="tiers"'+(isOps?'':' disabled')+'>'+esc(t.tiers)+'</textarea></td><td><textarea data-i="'+i+'" data-k="src">'+esc(t.src)+'</textarea></td><td><button type="button" data-rm="'+i+'">Remove</button></td></tr>';}).join('');}
+function renderScn(){$('t-scn').querySelector('tbody').innerHTML=S.scn.map(function(s,i){return '<tr><td><input type="text" data-si="'+i+'" data-sk="n" value="'+esc(s.n)+'"></td><td><input type="number" min="0" step="1" data-si="'+i+'" data-sk="ed" value="'+s.ed+'"></td><td><input type="number" min="0" step="1" data-si="'+i+'" data-sk="mem" value="'+s.mem+'"></td><td><input type="number" min="0" step="1" data-si="'+i+'" data-sk="ops" value="'+s.ops+'"></td></tr>';}).join('');}
+function results(){var on=S.tools.filter(function(t){return t.on;});var tot=S.scn.map(function(){return {sum:0,miss:0};});var rows=on.map(function(t){return {t:t,c:S.scn.map(function(sc,j){var c=cost(t,sc);if(c.v===null)tot[j].miss++;else tot[j].sum+=c.v;return c;})};});return {rows:rows,tot:tot};}
+function update(){var R=results();
+  $('t-res').querySelector('thead').innerHTML='<tr><th>Tool</th>'+S.scn.map(function(s){return '<th>'+esc(s.n)+'</th>';}).join('')+'</tr>';
+  var h=R.rows.map(function(r){return '<tr><td>'+esc(r.t.n)+'</td>'+r.c.map(function(c){return c.v===null?'<td class="n miss">'+esc(c.why)+'</td>':'<td class="n">'+m(c.v)+'</td>';}).join('')+'</tr>';}).join('');
+  h+='<tr class="total"><td>Monthly total'+'</td>'+R.tot.map(function(t){return '<td class="n">'+m(t.sum)+(t.miss?' + '+t.miss+' tool'+(t.miss===1?'':'s')+' not priced':'')+'</td>';}).join('')+'</tr>';
+  h+='<tr class="total"><td>Annual total (x12)</td>'+R.tot.map(function(t){return '<td class="n">'+m(t.sum*12)+(t.miss?' (incomplete)':'')+'</td>';}).join('')+'</tr>';
+  $('t-res').querySelector('tbody').innerHTML=R.rows.length?h:'<tr><td colspan="'+(1+S.scn.length)+'" class="dim">Tick at least one tool in the price table.</td></tr>';
+  var inc=R.tot.some(function(t){return t.miss>0;});$('note').textContent=inc?'Some tools have no price for a scenario (see the amber cells). The totals leave them out, so they are too low until you enter the prices.':'';save();}
+$('t-tools').addEventListener('input',function(e){var t=e.target,i=t.getAttribute('data-i');if(i===null)return;var k=t.getAttribute('data-k');var o=S.tools[+i];if(k==='on')o.on=t.checked;else if(k==='pa'||k==='pm')o[k]=t.value===''?'':nz(t.value);else o[k]=t.value;update();});
+$('t-tools').addEventListener('change',function(e){if(e.target.getAttribute('data-k')==='by'){renderTools();update();}});
+$('t-tools').addEventListener('click',function(e){var b=e.target.closest('button[data-rm]');if(!b)return;S.tools.splice(+b.getAttribute('data-rm'),1);renderTools();update();});
+$('b-add').onclick=function(){S.tools.push({on:true,n:'New tool',by:'member',pa:'',pm:'',tiers:'',src:''});renderTools();update();};
+$('t-scn').addEventListener('input',function(e){var i=e.target.getAttribute('data-si');if(i===null)return;var k=e.target.getAttribute('data-sk');S.scn[+i][k]=k==='n'?e.target.value:Math.max(0,Math.round(nz(e.target.value)));update();});
+$('s-billing').addEventListener('change',function(){S.s.billing=$('s-billing').value;update();});$('s-cur').addEventListener('input',function(){S.s.cur=$('s-cur').value.trim()||'$';update();});$('s-client').addEventListener('input',function(){S.s.client=$('s-client').value;save();});
+$('b-print').onclick=function(){var R=results();var h='<h1>Monthly tool cost estimate</h1><div>'+esc(S.s.client||'[Client / project]')+' | '+(S.s.billing==='annual'?'annual billing prices':'monthly billing prices')+'</div><table><thead><tr><th>Tool</th>'+S.scn.map(function(s){return '<th>'+esc(s.n)+'<br><small>'+s.ed+' editors, '+s.mem+' members, '+s.ops+' ops</small></th>';}).join('')+'</tr></thead><tbody>'+R.rows.map(function(r){return '<tr><td>'+esc(r.t.n)+'</td>'+r.c.map(function(c){return '<td>'+(c.v===null?esc(c.why):m(c.v))+'</td>';}).join('')+'</tr>';}).join('')+'<tr><th>Monthly total</th>'+R.tot.map(function(t){return '<th>'+m(t.sum)+(t.miss?' (+ '+t.miss+' not priced)':'')+'</th>';}).join('')+'</tr><tr><th>Annual total</th>'+R.tot.map(function(t){return '<th>'+m(t.sum*12)+'</th>';}).join('')+'</tr></tbody></table><p style="font-size:12px">Estimate only. Vendor prices change: confirm current prices on each vendor page before signing up. Taxes, add-ons and overage charges are not included.</p>';$('printarea').innerHTML=h;window.print();};
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+$('b-export').onclick=function(){dl('stackcost-estimate.json',JSON.stringify(S,null,2),'application/json');};
+$('b-import').onclick=function(){$('f-import').click();};
+$('f-import').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.s||!Array.isArray(o.scn)||!Array.isArray(o.tools))throw 0;if(!confirm('Import replaces everything on screen. Continue?'))return;S=o;fill();}catch(e){alert('That file is not a StackCost export.');}};r.readAsText(f);this.value='';});
+$('b-reset').onclick=function(){if(confirm('Reset the price table and scenarios to the defaults?')){S=def();fill();}};
+function fill(){$('s-billing').value=S.s.billing;$('s-cur').value=S.s.cur;$('s-client').value=S.s.client;renderScn();renderTools();update();}
+fill();
+})();
+</script>
+</body>
+</html>
