@@ -13,6 +13,18 @@ for lane in 'ABCD':
     for f in sorted(glob.glob(f'{base}/lane-{lane}/status-*.json')):
         for p in json.load(open(f)):
             if p.get('state') == 'delivered': delivered[p['slug']] = dict(p, lane=lane)
+    # products built and QA-passed but whose status file was never written (session hit the usage limit)
+    listed = set()
+    for f in glob.glob(f'{base}/lane-{lane}/status-*.json'):
+        listed |= {p['slug'] for p in json.load(open(f))}
+    pdir = f'{base}/lane-{lane}/products'
+    for slug in (sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []):
+        qa = f'{pdir}/{slug}/qa-report.md'
+        if slug not in listed and os.path.exists(qa):
+            t = open(qa, encoding='utf-8', errors='ignore').read().lower()
+            if 'result: pass' in t or ('pass' in t and 'fail' not in t.split('not tested')[0]):
+                delivered[slug] = {'name': slug.replace('-', ' ').title(), 'slug': slug, 'state': 'delivered', 'lane': lane, 'unlisted': True}
+                print('UNLISTED but QA pass:', lane, slug)
     for slug, p in delivered.items():
         src = f'{base}/lane-{lane}/products/{slug}'
         if not os.path.isdir(src): print('MISSING folder', lane, slug); continue
