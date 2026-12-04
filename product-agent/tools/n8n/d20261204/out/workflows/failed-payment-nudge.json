@@ -1,0 +1,663 @@
+{
+ "name": "01 Failed Payment Nudge: recovery email sequence",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "failed-payment",
+    "options": {}
+   },
+   "id": "77de0e14-17a4-584a-851e-4da2f68ca61e",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    240,
+    300
+   ],
+   "webhookId": "22481e1a-d65b-5476-b5e1-4372872a5544"
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "hello@yourbox.example",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Box Co",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "6737fe8b-59c0-5341-a7e3-f277af7872f1",
+       "name": "supportEmail",
+       "value": "hello@yourbox.example",
+       "type": "string"
+      },
+      {
+       "id": "7494f5a1-7ed0-53df-95ae-22d6dc30fcbb",
+       "name": "step1Days",
+       "value": "1",
+       "type": "string"
+      },
+      {
+       "id": "d05e9e52-5ade-5c90-bc4b-80aecee02313",
+       "name": "step2Days",
+       "value": "3",
+       "type": "string"
+      },
+      {
+       "id": "fb9f70ea-0539-5bbc-b8c4-664f6cb6a2cb",
+       "name": "step3Days",
+       "value": "7",
+       "type": "string"
+      },
+      {
+       "id": "123fd52d-2c44-5674-9e43-13b9d148e936",
+       "name": "pauseAfterDays",
+       "value": "10",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "299c6142-79ff-5d00-a3f9-acfad5bf35c5",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const b = $input.first().json.body || {};\n\nconst c = $('Config').first().json;\nconst s1 = Number(c.step1Days), s2 = Number(c.step2Days), s3 = Number(c.step3Days), pa = Number(c.pauseAfterDays);\nif (!(s1 > 0 && s2 > s1 && s3 > s2 && pa >= s3)) throw new Error('Config: day numbers must satisfy 0 < step1Days < step2Days < step3Days <= pauseAfterDays');\nconst clean = (v, n) => String(v == null ? '' : v).replace(/[\\r\\n\\t]+/g, ' ').trim().slice(0, n);\nconst email = clean(b.customer_email, 200), url = clean(b.update_url, 500), sub = clean(b.subscription_id, 120);\nconst amount = Number(b.amount);\nif (!/^[^\\s@,;]+@[^\\s@,;]+\\.[^\\s@,;]+$/.test(email) || !/^https:\\/\\/[^\\s]+$/i.test(url) || !sub || !(amount > 0)) return [];\nconst now = new Date(); const pause = new Date(now.getTime() + pa * 864e5);\nconst cur = clean(b.currency || 'USD', 5).toUpperCase();\nreturn [{ json: {\n  event_id: clean(b.event_id, 120) || (sub + '-' + now.toISOString().slice(0, 10)),\n  subscription_id: sub, customer_email: email, customer_name: clean(b.customer_name, 80) || 'there', plan: clean(b.plan, 80) || 'subscription',\n  amount_text: amount.toFixed(2) + ' ' + cur, update_url: url, received_at: now.toISOString(), pause_date: pause.toISOString().slice(0, 10), status: 'open', paid: ''\n} }];"
+   },
+   "id": "953f279a-0b21-5891-a628-e3e73ce3f883",
+   "name": "Normalize",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    680,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Recoveries",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "ba29b3be-ea1d-5900-8ba7-c7e05dc04e00",
+   "name": "Store event",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resume": "timeInterval",
+    "amount": "={{ Number($('Config').first().json.step1Days) }}",
+    "unit": "days"
+   },
+   "id": "29aaf31c-71fe-5661-9fa4-447c2be17ccc",
+   "name": "Wait (step 1)",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Recoveries",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "20da9913-5460-5ab8-a6c8-04bfa58bc063",
+   "name": "Read Recoveries (1)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1340,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const n = $('Normalize').first().json; const c = $('Config').first().json;\nconst rows = $input.all().map(i => i.json);\nconst r = rows.find(x => String(x.event_id) === n.event_id);\nconst paid = r && (['yes', 'true', 'paid', '1'].includes(String(r.paid).trim().toLowerCase()) || String(r.status).trim().toLowerCase() === 'paid');\nif (paid) return [];\nconst first = String(n.customer_name).split(/\\s+/)[0];\nconst sign = '\\n\\nThank you,\\n' + c.businessName + '\\n' + c.supportEmail;\nconst T = {\n  1: ['Your ' + n.plan + ' payment did not go through', 'Hi ' + first + ',\\n\\nWe tried to take your payment of ' + n.amount_text + ' for ' + n.plan + ' but it was declined. This happens often (an expired card or a bank check) and is easy to fix.\\n\\nPlease update your payment details here: ' + n.update_url + '\\n\\nIf you already did, thank you and you can ignore this message.' + sign],\n  2: ['Reminder: please update your payment method', 'Hi ' + first + ',\\n\\nJust a friendly reminder that your payment of ' + n.amount_text + ' for ' + n.plan + ' has still not gone through.\\n\\nUpdate your payment details here: ' + n.update_url + '\\n\\nIf something else is going on, reply to this email and we will help.' + sign],\n  3: ['Final notice: your ' + n.plan + ' will be paused on ' + n.pause_date, 'Hi ' + first + ',\\n\\nWe have not been able to take your payment of ' + n.amount_text + ' for ' + n.plan + '. If it is not resolved by ' + n.pause_date + ', your subscription will be paused so that you are not charged unexpectedly.\\n\\nYou can fix it in a minute here: ' + n.update_url + '\\n\\nIf you would rather pause or cancel, just reply and we will do it for you.' + sign]\n}[1];\nreturn [{ json: { ...n, step: 1, subject: T[0], text: T[1] } }];"
+   },
+   "id": "4c33f6c2-5a56-59eb-ad05-55d065df64c5",
+   "name": "Still unpaid? (1)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1560,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.customer_email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "0b9f8ffb-41ca-5e13-8e3c-2872b683b4e1",
+   "name": "Send email 1",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resume": "timeInterval",
+    "amount": "={{ Number($('Config').first().json.step2Days) - Number($('Config').first().json.step1Days) }}",
+    "unit": "days"
+   },
+   "id": "6b6cdfbd-9b48-5a4e-a325-dae4518ce9ba",
+   "name": "Wait (step 2)",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    2000,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Recoveries",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "63e127c0-e3fc-50f6-83e6-6c569d7632c2",
+   "name": "Read Recoveries (2)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2220,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const n = $('Normalize').first().json; const c = $('Config').first().json;\nconst rows = $input.all().map(i => i.json);\nconst r = rows.find(x => String(x.event_id) === n.event_id);\nconst paid = r && (['yes', 'true', 'paid', '1'].includes(String(r.paid).trim().toLowerCase()) || String(r.status).trim().toLowerCase() === 'paid');\nif (paid) return [];\nconst first = String(n.customer_name).split(/\\s+/)[0];\nconst sign = '\\n\\nThank you,\\n' + c.businessName + '\\n' + c.supportEmail;\nconst T = {\n  1: ['Your ' + n.plan + ' payment did not go through', 'Hi ' + first + ',\\n\\nWe tried to take your payment of ' + n.amount_text + ' for ' + n.plan + ' but it was declined. This happens often (an expired card or a bank check) and is easy to fix.\\n\\nPlease update your payment details here: ' + n.update_url + '\\n\\nIf you already did, thank you and you can ignore this message.' + sign],\n  2: ['Reminder: please update your payment method', 'Hi ' + first + ',\\n\\nJust a friendly reminder that your payment of ' + n.amount_text + ' for ' + n.plan + ' has still not gone through.\\n\\nUpdate your payment details here: ' + n.update_url + '\\n\\nIf something else is going on, reply to this email and we will help.' + sign],\n  3: ['Final notice: your ' + n.plan + ' will be paused on ' + n.pause_date, 'Hi ' + first + ',\\n\\nWe have not been able to take your payment of ' + n.amount_text + ' for ' + n.plan + '. If it is not resolved by ' + n.pause_date + ', your subscription will be paused so that you are not charged unexpectedly.\\n\\nYou can fix it in a minute here: ' + n.update_url + '\\n\\nIf you would rather pause or cancel, just reply and we will do it for you.' + sign]\n}[2];\nreturn [{ json: { ...n, step: 2, subject: T[0], text: T[1] } }];"
+   },
+   "id": "faaf9ca8-72ec-5527-aa01-491e8bde1c25",
+   "name": "Still unpaid? (2)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2440,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.customer_email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "5aa9ddf0-1984-5b33-874d-ae1227c13294",
+   "name": "Send email 2",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    2660,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resume": "timeInterval",
+    "amount": "={{ Number($('Config').first().json.step3Days) - Number($('Config').first().json.step2Days) }}",
+    "unit": "days"
+   },
+   "id": "e732993f-2be3-5eb8-ba01-d1ccc1aa437a",
+   "name": "Wait (step 3)",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    2880,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Recoveries",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "fc9099cb-925e-54b6-aac3-5c0f69646c8d",
+   "name": "Read Recoveries (3)",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    3100,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const n = $('Normalize').first().json; const c = $('Config').first().json;\nconst rows = $input.all().map(i => i.json);\nconst r = rows.find(x => String(x.event_id) === n.event_id);\nconst paid = r && (['yes', 'true', 'paid', '1'].includes(String(r.paid).trim().toLowerCase()) || String(r.status).trim().toLowerCase() === 'paid');\nif (paid) return [];\nconst first = String(n.customer_name).split(/\\s+/)[0];\nconst sign = '\\n\\nThank you,\\n' + c.businessName + '\\n' + c.supportEmail;\nconst T = {\n  1: ['Your ' + n.plan + ' payment did not go through', 'Hi ' + first + ',\\n\\nWe tried to take your payment of ' + n.amount_text + ' for ' + n.plan + ' but it was declined. This happens often (an expired card or a bank check) and is easy to fix.\\n\\nPlease update your payment details here: ' + n.update_url + '\\n\\nIf you already did, thank you and you can ignore this message.' + sign],\n  2: ['Reminder: please update your payment method', 'Hi ' + first + ',\\n\\nJust a friendly reminder that your payment of ' + n.amount_text + ' for ' + n.plan + ' has still not gone through.\\n\\nUpdate your payment details here: ' + n.update_url + '\\n\\nIf something else is going on, reply to this email and we will help.' + sign],\n  3: ['Final notice: your ' + n.plan + ' will be paused on ' + n.pause_date, 'Hi ' + first + ',\\n\\nWe have not been able to take your payment of ' + n.amount_text + ' for ' + n.plan + '. If it is not resolved by ' + n.pause_date + ', your subscription will be paused so that you are not charged unexpectedly.\\n\\nYou can fix it in a minute here: ' + n.update_url + '\\n\\nIf you would rather pause or cancel, just reply and we will do it for you.' + sign]\n}[3];\nreturn [{ json: { ...n, step: 3, subject: T[0], text: T[1] } }];"
+   },
+   "id": "b167d827-75ad-52f5-9f5a-59690b78e83f",
+   "name": "Still unpaid? (3)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3320,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.customer_email }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "c23c9591-82bb-5056-bf89-09f146e8b224",
+   "name": "Send email 3",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    3540,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Recoveries",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "event_id": "={{ $json.event_id }}",
+      "status": "final-notice-sent"
+     },
+     "matchingColumns": [
+      "event_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "9b0e4df9-80c4-5b87-b956-35dcdd99518f",
+   "name": "Mark final notice sent",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    3760,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Failed Payment Nudge: recovery email sequence\nReceives a failed-payment event, logs it to a Google Sheet, then waits and sends up to three friendly reminder emails with the update-payment link (default day 1, 3 and 7). Before each email it checks the sheet and stops when the customer has paid. The last email says the subscription will be paused on a date you set.\n\n**Setup**\n1. Create a Google Sheet with a tab named Recoveries and this header row: event_id, subscription_id, customer_email, customer_name, plan, amount_text, update_url, received_at, pause_date, status, paid. Copy the sheet ID from its URL into the Config node (sheetId).\n2. In Config set businessName, supportEmail, emailFrom and the three email days (step1Days 1, step2Days 3, step3Days 7 are days after the failed payment) plus pauseAfterDays (the day you pause the subscription, default 10, must be at least step3Days).\n3. Attach credentials on nodes that show a warning icon: Google Sheets OAuth2 and your SMTP account.\n4. Copy the Production URL of the Webhook node into your billing tool, a Zapier or Make step, or an n8n flow, and POST the JSON shown in sample/failed-payment-event.json when a payment fails (fields: event_id, subscription_id, customer_email, customer_name, plan, amount, currency, update_url).\n5. STOP RULE: before each email the workflow reads the Recoveries sheet and stops if the row for that event_id has paid = yes (or status = paid). Make sure something sets that cell when the customer pays: you can type it by hand, or use a second flow from your billing tool. Without it the emails keep coming until the sequence ends.\n6. Invalid events (no valid email, no https update link, no subscription_id or an amount of 0) are ignored and nothing is sent. Test with your own email first, then activate. Only email customers who have a billing relationship with you, and keep the messages accurate to your own terms.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "e3513445-46e5-5ef1-a454-1662609933e7",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Normalize",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normalize": {
+   "main": [
+    [
+     {
+      "node": "Store event",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Store event": {
+   "main": [
+    [
+     {
+      "node": "Wait (step 1)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait (step 1)": {
+   "main": [
+    [
+     {
+      "node": "Read Recoveries (1)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Recoveries (1)": {
+   "main": [
+    [
+     {
+      "node": "Still unpaid? (1)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Still unpaid? (1)": {
+   "main": [
+    [
+     {
+      "node": "Send email 1",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send email 1": {
+   "main": [
+    [
+     {
+      "node": "Wait (step 2)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait (step 2)": {
+   "main": [
+    [
+     {
+      "node": "Read Recoveries (2)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Recoveries (2)": {
+   "main": [
+    [
+     {
+      "node": "Still unpaid? (2)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Still unpaid? (2)": {
+   "main": [
+    [
+     {
+      "node": "Send email 2",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send email 2": {
+   "main": [
+    [
+     {
+      "node": "Wait (step 3)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Wait (step 3)": {
+   "main": [
+    [
+     {
+      "node": "Read Recoveries (3)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Recoveries (3)": {
+   "main": [
+    [
+     {
+      "node": "Still unpaid? (3)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Still unpaid? (3)": {
+   "main": [
+    [
+     {
+      "node": "Send email 3",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send email 3": {
+   "main": [
+    [
+     {
+      "node": "Mark final notice sent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

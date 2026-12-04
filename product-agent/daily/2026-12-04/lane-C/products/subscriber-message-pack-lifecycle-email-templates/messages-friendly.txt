@@ -1,0 +1,172 @@
+SUBSCRIBER MESSAGE PACK: FRIENDLY TONE
+Templates only. Edit every message so it is true for your business. Check consumer, privacy and email rules where you sell.
+
+============================================================
+1. Welcome
+When to use: Right after a new subscriber signs up.
+
+Subject: Welcome to [Box brand], [First name]!
+
+Hi [First name],
+
+We are so glad you joined! Your first box, [Box name], is being packed and will ship on or around [Ship date]. You will get a tracking link when it is on its way.
+
+A few things to know:
+- You can skip a month or pause any time from [Account link].
+- Questions? Just reply to this email.
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+2. Shipping notice
+When to use: When the box leaves your hands.
+
+Subject: Your [Box name] box is on its way
+
+Hi [First name],
+
+Good news: your [Box name] box has shipped! Track it here: [Tracking link]. Delivery is usually [Delivery estimate].
+
+We would love to see it when it arrives. Tag us with [Hashtag or handle] if you like.
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+3. Delayed box apology
+When to use: When a box will ship or arrive later than promised. State the real new date. Do not promise what you cannot control.
+
+Subject: A small delay with your [Box name] box
+
+Hi [First name],
+
+We owe you an honest update: your [Box name] box is running late because [Short, true reason]. We now expect it to ship on [New ship date].
+
+We are sorry for the wait. [Optional: what you are doing for subscribers, only if you really will do it.]
+
+If you would rather skip this box, reply and we will sort it out.
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+4. Skip a month confirmation
+When to use: When a subscriber skips one box.
+
+Subject: Skipped: see you next month, [First name]
+
+Hi [First name],
+
+No problem at all! We have skipped your [Skipped month] box and you will not be charged for it. Your next box will be [Next box name], billed on [Next billing date].
+
+Changed your mind? You can undo the skip at [Account link] until [Cut-off date].
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+5. Pause confirmation
+When to use: When a subscriber pauses for more than one box.
+
+Subject: Your subscription is paused
+
+Hi [First name],
+
+Your subscription is now paused. We will not charge you or ship boxes until you are ready. To restart whenever you like, go to [Account link] or reply here and we will do it for you.
+
+Thank you for being part of [Box brand].
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+6. Cancel-save, offer A: pause or skip instead
+When to use: When someone starts to cancel. Offers flexibility, costs you nothing.
+
+Subject: Before you go, [First name]
+
+Hi [First name],
+
+We are sorry to see you thinking of leaving. If life is just busy or your shelf is full, you do not have to cancel: you can skip a month or pause for as long as you like, and pick up again when it suits you.
+
+[Skip or pause link]
+
+If you do want to cancel, no hard feelings, and it takes one click here: [Cancel link]. We would be grateful to hear what we could do better.
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+7. Cancel-save, offer B: a concession you can afford
+When to use: Only use an offer that fits your margins (check it with a calculator first). Replace the offer text with what you really offer.
+
+Subject: Would this help, [First name]?
+
+Hi [First name],
+
+We would love to keep you. If cost is part of it, we can offer [Your offer, for example one box at a reduced price or a free add-on item in your next box], valid until [Offer expiry].
+
+To take it up, click here: [Accept offer link]. If you would still rather cancel, that is okay: [Cancel link].
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+8. Payment failed
+When to use: First message after a failed payment. (The three-step n8n sequence in this lane uses similar copy.)
+
+Subject: Your payment did not go through
+
+Hi [First name],
+
+We tried to take your payment of [Amount] for [Box name] but it was declined. This usually just means an expired card or a bank check.
+
+You can update your details in a minute here: [Update payment link].
+
+If you already did, thank you and please ignore this message.
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+9. Win-back
+When to use: To someone who cancelled some time ago. Send it rarely.
+
+Subject: We saved you a spot, [First name]
+
+Hi [First name],
+
+It has been a while since your last [Box brand] box. This month's theme is [Box name], and we think you might like it: [One honest sentence about what is in it].
+
+If you would like to come back, you can restart here: [Restart link]. If not, no worries, and thank you for having been with us.
+
+Warmly,
+[Your name]
+[Box brand]
+
+============================================================
+10. Review request
+When to use: About a week after a box arrives. Ask for honest feedback, never for a specific rating, and do not offer rewards for positive reviews only.
+
+Subject: How was your [Box name] box?
+
+Hi [First name],
+
+Your [Box name] box should have arrived by now. We would really like to know what you thought: what you loved, and what you would change. Honest feedback helps us make better boxes.
+
+Share it here (it takes about a minute): [Review link].
+
+Thank you!
+
+Warmly,
+[Your name]
+[Box brand]
