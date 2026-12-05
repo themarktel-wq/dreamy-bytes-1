@@ -1,0 +1,318 @@
+[
+ {
+  "id": "d20261206-C01",
+  "niche": "travel agents",
+  "type": "excel-google-sheets-template",
+  "name": "CommissionChase: Booking-Level Commission and Overdue Tracker",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Tracks expected vs received commission per booking with supplier pay-timing, host-agency split and an overdue chase list.",
+  "persona": "Independent advisor or small agency chasing supplier commissions.",
+  "pain_points": [
+   "Commissions arrive weeks or months late (Travel Market Report, Travel Weekly)",
+   "Spreadsheet entries missed (Travefy)"
+  ],
+  "pitch_points": [
+   "Know what is owed",
+   "Chase list by supplier",
+   "Cancelled-no-commission flag"
+  ],
+  "spec": "Sheets: Bookings (client ref, supplier, travel start/end, booking value, commission %, host split %, expected commission, expected pay date = travel end + supplier days from table, status), Suppliers (name, typical pay days, editable), Chase (overdue where today>expected and unpaid; default 30-day mark editable as ASTA cites 30 days), Summary (expected vs received by month and supplier). 25 sample rows.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C02",
+  "niche": "travel agents",
+  "type": "single-file-html-app-or-builder",
+  "name": "TripPay Scheduler: Client Deposit, Instalment and Final Payment Schedule",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "One row per payment with its own due date, plus supplier final-payment deadlines, printable as a client payment schedule.",
+  "persona": "Advisors selling custom trips with staged payments.",
+  "pain_points": [
+   "Deposit, interim and final payments have independent timing (Zenatta); one-off trip-level dates miss them"
+  ],
+  "pitch_points": [
+   "Client-ready schedule",
+   "Supplier deadline warnings",
+   "Works offline"
+  ],
+  "spec": "Single HTML file. Inputs: client, trip total, travel date, deposit % (default shown as example 50%), instalments count, final due days before travel (default example 30), supplier deadline days. Output: schedule table with amounts and due dates, status checkboxes, warnings for overdue, print page, JSON save/load, localStorage. Tests: date math, rounding to cents sum equals total.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C03",
+  "niche": "travel agents",
+  "type": "single-file-html-app-or-builder",
+  "name": "FeeFinder: Planning Fee and Trip Quote Calculator",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Compares flat, percentage and hourly planning fees against expected commission to show effective hourly pay and when to charge a fee.",
+  "persona": "Advisors deciding whether and how much to charge.",
+  "pain_points": [
+   "Fees vary $150 to $1,500; low or no commission bookings (sources)"
+  ],
+  "pitch_points": [
+   "Effective hourly rate",
+   "Fee credit toward booking option"
+  ],
+  "spec": "Single HTML file. Inputs: trip value, commission %, hours estimated, hourly target, fee model, credit toward booking toggle, non-commissionable portion. Output: total revenue by model, effective hourly rate, recommended fee for target hourly, client-facing quote text. Defaults illustrative (e.g. 78% of advisors charge, average ~$350 are source claims labelled). localStorage. Tests.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C04",
+  "niche": "travel agents",
+  "type": "n8n-workflows",
+  "name": "Payment Due Reminder: Client Chase n8n Flow",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Daily flow reads a payments sheet and emails clients before due dates and agent a chase list for overdue.",
+  "persona": "Advisors tracking many staged payments.",
+  "pain_points": [
+   "Manual chasing of balances"
+  ],
+  "pitch_points": [
+   "Automatic reminders",
+   "Editable copy"
+  ],
+  "spec": "n8n JSON: Schedule -> Sheets read (client, email, amount, due date, paid) -> Function days-to-due -> IF 7/3/0 days (editable) -> email client; overdue -> daily digest to agent -> mark reminded. Sample csv, README, simulator test only (tools/n8n/sim.js).",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C05",
+  "niche": "travel agents",
+  "type": "docx-pdf-doc-template",
+  "name": "Travel Advisor Client Pack: Agreement, Trip Brief and Itinerary Templates",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Fill-in docx templates for service agreement, trip brief questionnaire, itinerary and payment terms. Templates only, not legal advice.",
+  "persona": "New independent advisors.",
+  "pain_points": [
+   "Agreements and payment terms vary per agent; template examples show 50% deposit and 30-day final payment only as samples"
+  ],
+  "pitch_points": [
+   "Professional look",
+   "Bracketed placeholders"
+  ],
+  "spec": "python-docx: service agreement (fee, payment terms placeholders, cancellation placeholder), trip brief questionnaire, day-by-day itinerary template, payment schedule table, documents checklist. 'Template, not legal advice; check local law and supplier terms'.",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261206-C06",
+  "niche": "tour guides",
+  "type": "single-file-html-app-or-builder",
+  "name": "TourBreakEven: Guided Tour Break-Even and Commission Calculator",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Break-even group size per departure, direct vs OTA net after commission, and tip-model per-head fee scenarios.",
+  "persona": "Freelance guides and small walking-tour companies.",
+  "pain_points": [
+   "Sold-out tours may net less than ticket revenue (Beancount source)",
+   "OTA commission 20-30% claimed"
+  ],
+  "pitch_points": [
+   "Min group size per departure",
+   "Net per guest by channel"
+  ],
+  "spec": "Single HTML file. Inputs: capacity, price, fixed costs per departure, variable cost per guest, channel commission % (editable, default blank hint 'GetYourGuide says 20-30% by country; check'), tips per guest, per-head fee for tip-based model. Output: break-even guests (rounded up), 2/3 capacity target price, net per guest by channel, table of scenarios. localStorage. Tests.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C07",
+  "niche": "tour guides",
+  "type": "excel-google-sheets-template",
+  "name": "Departure Ledger: Headcount, Channel and Net per Seat",
+  "price_usd": 22,
+  "price_pkr": 6160,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "One row per departure with headcount, channel, commission and tips so direct and OTA revenue stay separate.",
+  "persona": "Small tour operators and guides.",
+  "pain_points": [
+   "Do not blend OTA and direct revenue (accounting guidance source)",
+   "Headcount disputes in tip-based tours"
+  ],
+  "pitch_points": [
+   "Net per seat",
+   "Channel split",
+   "Guide payout column"
+  ],
+  "spec": "Sheets: Departures (date, tour, capacity, guests direct, guests OTA, price, commission %, costs, tips), Summary (net per seat, margin, utilisation by tour and month), Guide payouts. Sample 20 rows.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C08",
+  "niche": "tour guides",
+  "type": "excel-google-sheets-template",
+  "name": "Seasonal Cash Planner for Guides",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "12-month income and expense planner with a set-aside rule to smooth off-season months. Planning tool, not tax advice.",
+  "persona": "Guides with seasonal work.",
+  "pain_points": [
+   "Work is seasonal (BLS)"
+  ],
+  "pitch_points": [
+   "Off-season cash view",
+   "Set-aside %"
+  ],
+  "spec": "Sheets: Months (expected departures, price, costs), Cash (running balance), Smoothing (set-aside % editable, target buffer months), Chart. Sample data.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C09",
+  "niche": "tour guides",
+  "type": "single-file-html-app-or-builder",
+  "name": "StopPlanner: Walking Tour Route and Timing Builder",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Build a route of stops with minutes, distances and story notes; checks total timing against promised duration and prints guide notes.",
+  "persona": "Guides designing or refreshing tours.",
+  "pain_points": [
+   "Tours overrun or under-deliver; needs a timing check"
+  ],
+  "pitch_points": [
+   "Printable guide cards",
+   "Timing check"
+  ],
+  "spec": "Single HTML file. Stops table (name, story notes, minutes at stop, walk minutes to next, accessibility note), drag reorder, total duration vs promised, warnings, print guide cards, JSON save, localStorage. Tests: reorder, timing sums, print CSS.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C10",
+  "niche": "tour guides",
+  "type": "n8n-workflows",
+  "name": "Departure Capacity Check: Booking Request n8n Flow",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Booking request form or sheet row is checked against departure capacity; confirms, waitlists and logs automatically.",
+  "persona": "Small operators without booking software.",
+  "pain_points": [
+   "Booking software fees (Rezdy plus booking fee, others quote-only)"
+  ],
+  "pitch_points": [
+   "Avoid overbooking",
+   "No platform fee"
+  ],
+  "spec": "n8n JSON: Webhook (form) -> Sheets lookup of departure (capacity, booked) -> IF seats available -> confirm email, increment booked; else waitlist row and email. Sample sheet, README, simulator test only.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C11",
+  "niche": "hostel and guesthouse owners",
+  "type": "excel-google-sheets-template",
+  "name": "BedMetrics: Occupancy, ADR, RevPAR and Channel Cost Sheet",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Daily or monthly dorm and private-room metrics with channel mix and effective commission after fees.",
+  "persona": "Hostel and guesthouse owners.",
+  "pain_points": [
+   "Dorm ADR fell 8.2% while private rooms held (Cloudbeds report)",
+   "Effective OTA cost 15% + 2% = about 17% (Hostfully)"
+  ],
+  "pitch_points": [
+   "See which room type earns",
+   "True channel cost"
+  ],
+  "spec": "Sheets: Inventory (beds, rooms), Daily (date, beds sold, rooms sold, revenue by type, channel), Metrics (occupancy, ADR, RevPAR per type and total), Channels (commission %, processing %, effective cost, editable). Sample 60 days.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C12",
+  "niche": "hostel and guesthouse owners",
+  "type": "excel-google-sheets-template",
+  "name": "LinenPar Planner: Linen Sets, Laundry Cost per Guest Night",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Computes linen par stock (editable sets per bed, default 3 as a source suggestion), replacement cycle and laundry cost per guest night.",
+  "persona": "Small hostels managing linen.",
+  "pain_points": [
+   "No per-guest-night laundry cost figure found; must be self-calculated"
+  ],
+  "pitch_points": [
+   "Know linen needed",
+   "Cost per guest night"
+  ],
+  "spec": "Sheets: Inputs (beds, sets per bed, wash cost per kg or per set, in-house vs contract, replacement months, avg stay nights), Calc (stock to buy, monthly cost, per guest night), Scenarios. Sample data.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C13",
+  "niche": "hostel and guesthouse owners",
+  "type": "single-file-html-app-or-builder",
+  "name": "DirectVsOTA: Channel Rate and Net Revenue Calculator",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Sets channel-specific markups so net revenue matches direct, showing net after commission and processing for each channel.",
+  "persona": "Owners trying to push direct bookings.",
+  "pain_points": [
+   "OTA commissions 10-25%, hidden processing 1-3% (sources)",
+   "Channel-specific markup is the common fix"
+  ],
+  "pitch_points": [
+   "Rate to charge per channel",
+   "Direct discount headroom"
+  ],
+  "spec": "Single HTML file. Inputs: base net rate wanted, channels (name, commission %, processing %), direct booking cost %, nights. Output: rate to list per channel, net per night, direct discount possible, table plus print. localStorage. Tests.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-C14",
+  "niche": "hostel and guesthouse owners",
+  "type": "single-file-html-app-or-builder",
+  "name": "Turnover Board: Room Status and Housekeeping Checklist",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Board of rooms/dorms with dirty, cleaning, inspected, ready states and per-room checklist, so rooms are not marked ready on word alone.",
+  "persona": "Hostel and guesthouse staff.",
+  "pain_points": [
+   "Checklist should match room-status system (Mews)"
+  ],
+  "pitch_points": [
+   "Clear status",
+   "Printable checklist"
+  ],
+  "spec": "Single HTML file. Rooms list editable, states with timestamps, per-room checklist items editable (linen change, bins, bathroom, inspect), inspected-by name, day summary, print. localStorage, JSON backup. Tests.",
+  "score_40": 26,
+  "confidence": "medium"
+ }
+]
