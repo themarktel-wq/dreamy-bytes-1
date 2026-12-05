@@ -1,0 +1,38 @@
+[
+  {
+    "id": "d20261206-D04",
+    "name": "Guest Message Timeline Pack",
+    "slug": "guest-message-timeline-pack",
+    "state": "delivered",
+    "type": "docx",
+    "software": false,
+    "note": "QA passed (11-page PDF render checked); not printed or opened in Word; see qa-report.md"
+  },
+  {
+    "id": "d20261206-D10",
+    "name": "Seasonal Staff Onboarding and Shift Pack",
+    "slug": "seasonal-staff-onboarding-shift-pack",
+    "state": "delivered",
+    "type": "docx",
+    "software": false,
+    "note": "QA passed (9-page PDF render checked); safety sheet blank by design; see qa-report.md"
+  },
+  {
+    "id": "d20261206-D12",
+    "name": "Fee Separation and Receipt Ledger",
+    "slug": "fee-separation-receipt-ledger",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "QA passed (LibreOffice recalc, 90 hand-computed checks, variant test); see qa-report.md"
+  },
+  {
+    "id": "d20261206-D14",
+    "name": "Client Intake, Scope and No-Guarantee Terms Pack",
+    "slug": "client-intake-scope-terms-pack",
+    "state": "delivered",
+    "type": "docx",
+    "software": false,
+    "note": "QA passed (8-page PDF render checked); not reviewed by a lawyer; see qa-report.md"
+  }
+]
