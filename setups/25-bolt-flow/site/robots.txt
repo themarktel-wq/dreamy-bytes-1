@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://boltflow.store/sitemap.xml
