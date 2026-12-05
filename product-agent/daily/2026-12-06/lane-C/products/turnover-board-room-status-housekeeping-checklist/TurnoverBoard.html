@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turnover Board: Room Status and Housekeeping Checklist</title>
+<style>
+:root{--ink:#1f2a37;--mut:#5b6673;--bg:#f1f3f6;--card:#fff;--line:#d3d9e1;--acc:#374151;--bad:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px}header h1{font-size:20px;margin:0}header .sub{font-size:12px;opacity:.9}
+main{padding:12px 14px 40px;max-width:1250px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 8px}
+button,input,select,textarea{font:inherit}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1 1 160px}
+label{display:block;margin:4px 0 2px;font-weight:600;font-size:13px}
+input[type=text],select,textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.dim{color:var(--mut);font-size:12px}.err{color:var(--bad);font-size:13px;min-height:18px}
+.counts{display:flex;gap:8px;flex-wrap:wrap}.cnt{padding:6px 12px;border-radius:10px;border:1px solid var(--line);font-weight:700}
+.s-Dirty{background:#fde8e6}.s-Cleaning{background:#fff1cc}.s-Inspected{background:#dbeafe}.s-Ready{background:#d9f3dd}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}.room h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;gap:6px}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-weight:700}
+.chk{display:block;margin:2px 0;font-weight:400;font-size:14px}.chk input{margin-right:6px}
+.room .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;font-size:13px}th{background:#e8ecf1}td input,td select{min-width:70px}.wrap{overflow-x:auto}
+#print-area{display:none}
+@media print{body{background:#fff}header,main{display:none!important}#print-area{display:block}#print-area h1{font-size:18pt;margin:0 0 6px}#print-area table{width:100%}#print-area th,#print-area td{border:1px solid #000;padding:5px 7px;font-size:11pt}#print-area .sheet{page-break-inside:avoid;break-inside:avoid;margin-bottom:14px;border:1px solid #000;padding:8px}#print-area .box{display:inline-block;width:14px;height:14px;border:2px solid #000;margin-right:6px;vertical-align:middle}}
+</style>
+</head>
+<body>
+<header><h1 id="title">Turnover Board</h1><div class="sub">Room status and housekeeping checklist for hostels and guesthouses. Works offline. Data stays in this browser.</div></header>
+<main>
+<div class="card"><h2>Today</h2><div class="counts" id="counts"></div><div class="dim" id="day-summary" style="margin-top:6px"></div></div>
+<div class="card"><div class="bar"><button class="pri" id="btn-demo">Load sample hostel</button><button id="btn-print-board">Print board</button><button id="btn-print-sheets">Print checklists</button><button id="btn-export">Backup (JSON)</button><label class="dim" style="display:inline;margin:0">Restore: <input type="file" id="f-import" accept=".json,application/json"></label></div><div class="err" id="msg"></div></div>
+<div class="grid" id="board"></div>
+<div class="card" style="margin-top:12px"><h2>Set up rooms and checklist</h2>
+<div class="row"><div><label for="s-name">Property name</label><input type="text" id="s-name"></div></div>
+<div class="wrap"><table><thead><tr><th>Room or dorm</th><th>Type</th><th></th></tr></thead><tbody id="r-body"></tbody></table></div>
+<div class="bar"><button id="btn-addroom">+ Add room</button></div>
+<label for="s-items">Housekeeping checklist (one item per line). It is copied to a room each time the room is marked dirty.</label><textarea id="s-items" rows="7"></textarea>
+<div class="dim">Rule built in: a room can only be marked Inspected when every checklist item is ticked and an inspector name is entered, and only an Inspected room can be marked Ready. Anyone can mark a room Dirty. The tool records who and when; it does not replace your own cleaning standards or any health and safety rules.</div></div>
+</main>
+<div id="print-area"></div>
+<script>
+(function(){
+'use strict';
+var KEY='turnoverboard_v1',qs=new URLSearchParams(location.search),forced=null,STATES=['Dirty','Cleaning','Inspected','Ready'];
+var DEF_ITEMS=['Strip and change linen','Empty bins','Clean bathroom and toilet','Sweep and mop floor','Restock towels and amenities','Check lights, lock and windows'];
+function $(id){return document.getElementById(id)}
+function pad(n){return (n<10?'0':'')+n}
+function nowMs(){if(forced!=null)return forced;var q=qs.get('now');if(q){var t=new Date(q).getTime();if(isFinite(t))return t}return Date.now()}
+function dayKey(ms){var d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function hhmm(ms){var d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function defaults(){return {v:1,name:'My Hostel',items:DEF_ITEMS.slice(),rooms:[],nid:1}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function valid(o){return o&&typeof o==='object'&&Array.isArray(o.items)&&Array.isArray(o.rooms)&&o.items.every(function(i){return typeof i==='string'})&&o.rooms.every(function(r){return r&&typeof r.name==='string'&&STATES.indexOf(r.state)>=0&&Array.isArray(r.checks)&&Array.isArray(r.log)})}
+function freshChecks(){return S.items.filter(function(t){return t.trim()}).map(function(t){return {t:t.trim(),d:false}})}
+function newRoom(name,type){return {id:S.nid++,name:name,type:type||'Dorm',state:'Dirty',checks:freshChecks(),by:'',log:[{s:'Dirty',ts:nowMs()}]}}
+function room(id){for(var i=0;i<S.rooms.length;i++)if(S.rooms[i].id===id)return S.rooms[i];return null}
+// ---- state machine (exposed for tests)
+function act(id,a,who){var r=room(id);if(!r)return {ok:false,reason:'No such room'};var t=nowMs();
+  function go(s){r.state=s;r.log.push({s:s,ts:t});save();render();return {ok:true,state:s}}
+  if(a==='start'){if(r.state!=='Dirty')return {ok:false,reason:'Only a dirty room can start cleaning'};return go('Cleaning')}
+  if(a==='pass'){if(r.state!=='Cleaning')return {ok:false,reason:'Only a room being cleaned can be inspected'};
+    var by=(who!=null?who:r.by||'').trim();if(!by)return {ok:false,reason:'Enter the inspector name first'};
+    var left=r.checks.filter(function(c){return !c.d}).length;if(left)return {ok:false,reason:left+' checklist item(s) not ticked'};r.by=by;return go('Inspected')}
+  if(a==='ready'){if(r.state!=='Inspected')return {ok:false,reason:'Only an inspected room can be marked ready'};return go('Ready')}
+  if(a==='fail'){if(r.state!=='Inspected')return {ok:false,reason:'Only an inspected room can be sent back'};return go('Cleaning')}
+  if(a==='dirty'){if(r.state==='Dirty')return {ok:false,reason:'Already dirty'};r.checks=freshChecks();r.by='';return go('Dirty')}
+  return {ok:false,reason:'Unknown action'}}
+function summary(){var t=nowMs(),day=dayKey(t),c={Dirty:0,Cleaning:0,Inspected:0,Ready:0},readyToday=0,mins=[],insp={};
+  S.rooms.forEach(function(r){c[r.state]++;
+    var start=null;r.log.forEach(function(e,i){if(e.s==='Cleaning'&&start==null)start=e.ts;
+      if(e.s==='Inspected'){if(dayKey(e.ts)===day){if(start!=null)mins.push((e.ts-start)/60000)}start=null}
+      if(e.s==='Dirty')start=null;
+      if(e.s==='Ready'&&dayKey(e.ts)===day)readyToday++});
+    var li=null;r.log.forEach(function(e){if(e.s==='Inspected'&&dayKey(e.ts)===day)li=e});if(li&&r.by)insp[r.by]=(insp[r.by]||0)+1});
+  return {counts:c,readyToday:readyToday,avgClean:mins.length?mins.reduce(function(a,b){return a+b},0)/mins.length:null,cleanN:mins.length,inspectors:insp,waiting:S.rooms.filter(function(r){return r.state==='Cleaning'&&r.checks.length&&r.checks.every(function(x){return x.d})}).length}}
+// ---- render
+function render(){$('title').textContent=(S.name||'My Hostel')+' - Turnover Board';
+  var sm=summary();$('counts').innerHTML=STATES.map(function(s){return '<div class="cnt s-'+s+'" id="c-'+s+'">'+s+': '+sm.counts[s]+'</div>'}).join('');
+  $('day-summary').textContent='Rooms marked ready today: '+sm.readyToday+'. '+(sm.avgClean==null?'No finished cleans today yet.':'Average time from start of cleaning to inspection today: '+Math.round(sm.avgClean)+' min over '+sm.cleanN+' room(s).')+(sm.waiting?' '+sm.waiting+' room(s) fully ticked and waiting for inspection.':'')+(Object.keys(sm.inspectors).length?' Inspected by: '+Object.keys(sm.inspectors).map(function(k){return k+' ('+sm.inspectors[k]+')'}).join(', ')+'.':'');
+  $('board').innerHTML=S.rooms.map(function(r){var last=r.log[r.log.length-1],ed=r.state==='Cleaning';
+    return '<div class="room s-'+r.state+'" data-id="'+r.id+'"><h3><span>'+esc(r.name)+' <span class="dim">'+esc(r.type)+'</span></span><span class="badge">'+r.state+'</span></h3><div class="dim">Since '+hhmm(last.ts)+(r.by&&r.state!=='Dirty'?' &middot; inspected by '+esc(r.by):'')+'</div>'+
+      r.checks.map(function(c,i){return '<label class="chk"><input type="checkbox" data-room="'+r.id+'" data-ci="'+i+'"'+(c.d?' checked':'')+(ed?'':' disabled')+'>'+esc(c.t)+'</label>'}).join('')+
+      (ed?'<input type="text" placeholder="Inspector name" data-by="'+r.id+'" value="'+esc(r.by)+'">':'')+
+      '<div class="acts">'+(r.state==='Dirty'?'<button class="pri" data-act="start" data-id="'+r.id+'">Start cleaning</button>':'')+(ed?'<button class="pri" data-act="pass" data-id="'+r.id+'">Pass inspection</button><button data-act="dirty" data-id="'+r.id+'">Back to dirty</button>':'')+(r.state==='Inspected'?'<button class="pri" data-act="ready" data-id="'+r.id+'">Mark ready</button><button data-act="fail" data-id="'+r.id+'">Failed: back to cleaning</button>':'')+(r.state==='Ready'?'<button data-act="dirty" data-id="'+r.id+'">Guest left: mark dirty</button>':'')+'</div></div>'}).join('')||'<div class="dim">No rooms yet. Add rooms below or load the sample hostel.</div>';
+  $('s-name').value=S.name;if(document.activeElement!==$('s-items'))$('s-items').value=S.items.join('\n');
+  $('r-body').innerHTML=S.rooms.map(function(r,i){return '<tr><td><input type="text" data-rn="'+r.id+'" value="'+esc(r.name)+'"></td><td><select data-rt="'+r.id+'"><option'+(r.type==='Dorm'?' selected':'')+'>Dorm</option><option'+(r.type==='Private'?' selected':'')+'>Private</option></select></td><td><button data-delroom="'+r.id+'">Delete</button></td></tr>'}).join('')}
+function msg(t){$('msg').textContent=t||''}
+document.addEventListener('click',function(e){var b=e.target instanceof Element&&e.target.closest('button');if(!b)return;
+  if(b.dataset.act){var id=Number(b.dataset.id),inp=document.querySelector('[data-by="'+id+'"]');var res=act(id,b.dataset.act,inp?inp.value:undefined);msg(res.ok?'':res.reason);if(!res.ok)render();return}
+  if(b.dataset.delroom){var r=room(Number(b.dataset.delroom));if(r&&confirm('Delete '+r.name+'?')){S.rooms=S.rooms.filter(function(x){return x!==r});save();render()}}});
+document.addEventListener('change',function(e){var t=e.target;if(!(t instanceof Element))return;
+  if(t.dataset.ci!==undefined){var r=room(Number(t.dataset.room));if(r&&r.state==='Cleaning'){r.checks[+t.dataset.ci].d=t.checked;save();render()}return}
+  if(t.dataset.rt){var r2=room(Number(t.dataset.rt));if(r2){r2.type=t.value;save();render()}}});
+document.addEventListener('input',function(e){var t=e.target;if(!(t instanceof Element))return;
+  if(t.dataset.by){var r=room(Number(t.dataset.by));if(r){r.by=t.value;save()}return}
+  if(t.dataset.rn){var r3=room(Number(t.dataset.rn));if(r3){r3.name=t.value;save();$('board').querySelector('[data-id="'+r3.id+'"] h3 span').firstChild.textContent=t.value+' '}return}
+  if(t.id==='s-name'){S.name=t.value;save();$('title').textContent=(t.value||'My Hostel')+' - Turnover Board'}
+  if(t.id==='s-items'){S.items=t.value.split('\n');save()}});
+$('btn-addroom').onclick=function(){S.rooms.push(newRoom('Room '+(S.rooms.length+1),'Private'));save();render()};
+$('btn-demo').onclick=function(){if(S.rooms.length&&!confirm('Replace the rooms with the sample hostel?'))return;S=defaults();S.name='Sample Hostel (made-up)';var t=nowMs();
+  [['Dorm A (8 beds)','Dorm'],['Dorm B (6 beds)','Dorm'],['Private 1','Private'],['Private 2','Private'],['Private 3','Private'],['Dorm C (10 beds)','Dorm']].forEach(function(a){S.rooms.push(newRoom(a[0],a[1]))});
+  S.rooms.forEach(function(r){r.log=[{s:'Dirty',ts:t-180*60000}]});
+  var r=S.rooms;r[1].state='Cleaning';r[1].log.push({s:'Cleaning',ts:t-40*60000});r[1].checks.forEach(function(c,i){c.d=i<3});
+  r[2].state='Ready';r[2].by='Sam';r[2].checks.forEach(function(c){c.d=true});r[2].log.push({s:'Cleaning',ts:t-120*60000},{s:'Inspected',ts:t-90*60000},{s:'Ready',ts:t-85*60000});
+  r[3].state='Inspected';r[3].by='Sam';r[3].checks.forEach(function(c){c.d=true});r[3].log.push({s:'Cleaning',ts:t-75*60000},{s:'Inspected',ts:t-30*60000});
+  save();render()};
+$('btn-export').onclick=function(){var b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='turnover-board-backup.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+$('f-import').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!valid(o))throw 0;o.name=String(o.name||'My Hostel');o.nid=Math.max(Number(o.nid)||1,1+o.rooms.reduce(function(m,x){return Math.max(m,Number(x.id)||0)},0));S=o;save();render();msg('Backup restored.')}catch(x){msg('That file is not a Turnover Board backup. Nothing was changed.')}};r.readAsText(f);ev.target.value=''};
+function pr(html){$('print-area').innerHTML=html;try{window.print()}catch(e){}}
+$('btn-print-board').onclick=function(){var t=nowMs();pr('<h1>'+esc(S.name)+' - room board</h1><div>'+esc(dayKey(t))+' '+hhmm(t)+'</div><table><thead><tr><th>Room</th><th>Type</th><th>Status</th><th>Since</th><th>Inspected by</th></tr></thead><tbody>'+S.rooms.map(function(r){var l=r.log[r.log.length-1];return '<tr><td>'+esc(r.name)+'</td><td>'+esc(r.type)+'</td><td><b>'+r.state+'</b></td><td>'+hhmm(l.ts)+'</td><td>'+(r.state==='Inspected'||r.state==='Ready'?esc(r.by):'')+'</td></tr>'}).join('')+'</tbody></table>')};
+$('btn-print-sheets').onclick=function(){var t=nowMs();pr('<h1>'+esc(S.name)+' - housekeeping checklists</h1><div>'+esc(dayKey(t))+'</div>'+S.rooms.map(function(r){return '<div class="sheet"><b>'+esc(r.name)+'</b> ('+esc(r.type)+') &nbsp; Cleaner: ____________ &nbsp; Inspected by: ____________ &nbsp; Time: ______'+S.items.filter(function(x){return x.trim()}).map(function(x){return '<div><span class="box"></span>'+esc(x.trim())+'</div>'}).join('')+'</div>'}).join(''))};
+window.__tb={state:function(){return JSON.parse(JSON.stringify(S))},act:act,setNow:function(ms){forced=ms;render()},summary:summary};
+render();
+})();
+</script>
+</body>
+</html>
