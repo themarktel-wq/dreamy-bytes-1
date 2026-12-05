@@ -1,0 +1,4 @@
+name,email,active,last_nudge_date,start_date
+SAMPLE Ana Lee,ana@sample.example,Y,,2026-09-01
+SAMPLE Ben Ray,ben@sample.example,Y,,
+SAMPLE Cy Moss,cy@sample.example,N,,
