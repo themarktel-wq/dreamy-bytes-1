@@ -92,3 +92,6 @@ Owner feedback on batch 1: the creatives all use **the same concept** (fanned pr
 ## Batch 2 schedule
 - Build sessions: trigger `trig_01VATuU6hz5xSxNhqe1uGXr7` (hourly, see trigger). Each session: take the first batch-2 row `in-progress` or `todo`, build it fully (concept module first), QA (sites, sheets, **look at every image**), research.md, copy zip+video to `setups/dist/`, update this table, commit, push. Don't send files.
 - Final delivery (trigger `trig_0197ftmWftpdNs9QzYKz6EVw`): build one compressed `setups/All-Batch2-Setups.zip` (quantise PNGs, re-encode videos, like batch 1), plus a short summary PDF, and send them together with a Roman Urdu summary.
+
+## Final delivery — batch 2 (done 5 Dec)
+All 10 batch-2 setups were done; all zips verified. Sent in chat: `setups/All-Batch2-Setups.zip` (43 MB — 356 PNGs quantised to 256 colours, videos re-encoded crf 30, zip -9) + `setups/BATCH2-SUMMARY.pdf` (niche, brand, concept, 12 products & prices per setup).
