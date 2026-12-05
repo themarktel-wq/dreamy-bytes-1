@@ -1,0 +1,38 @@
+[
+ {
+  "id": "d20261206-A05",
+  "name": "Vet Team Retention Kit: Stay Interviews and Turnover Cost Tracker (admin only)",
+  "slug": "vet-team-retention-kit-stay-interviews-turnover",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "37 unit + 17 Chromium 390px checks pass. Chromium only; print and CSV download not tested. Evidence low."
+ },
+ {
+  "id": "d20261206-A10",
+  "name": "CareRate: Private-Pay Bill Rate and Margin Calculator (admin only)",
+  "slug": "carerate-private-pay-bill-rate-margin",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "30 unit + 18 Chromium 390px checks pass. Chromium only; no market rates asserted. Evidence low."
+ },
+ {
+  "id": "d20261206-A13",
+  "name": "Coach Intake, Scope-of-Practice Notice and Referral Template Pack",
+  "slug": "coach-intake-scope-referral-template-pack",
+  "state": "delivered",
+  "type": "docx-pdf-doc-template",
+  "software": false,
+  "note": "7 DOCX + 7 PDF, 55 checks pass (footer on every page, no medical-advice wording, 10 routed health questions). Not opened in real Word; no lawyer review. Evidence medium."
+ },
+ {
+  "id": "d20261206-A14",
+  "name": "Missed Check-In Alert Flow",
+  "slug": "missed-checkin-alert-n8n-flow",
+  "state": "delivered",
+  "type": "n8n-workflows",
+  "software": true,
+  "note": "Simulator pass + 46 unit assertions on the Code node. Not run on real n8n, Gmail or Sheets. Evidence low."
+ }
+]
