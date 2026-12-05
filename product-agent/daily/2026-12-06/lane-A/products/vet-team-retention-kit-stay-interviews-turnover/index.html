@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vet Team Retention Kit</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--acc:#2f6f4f;--bad:#b3261e;--amb:#9a6700;--line:#dde2ea}
+*{box-sizing:border-box}body{margin:0 auto;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:12px;max-width:980px}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}input[type=range]{padding:0}
+button{padding:8px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer;margin:2px 4px 2px 0}button.sec{background:#fff;color:var(--acc)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:4px 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row>div{min-width:0}.mut{color:var(--mut);font-size:13px}.note{font-size:12px;color:var(--mut)}
+.item{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:#e4f1ea}.badge.o{background:#fde7e5;color:var(--bad)}.badge.s{background:#fff2cc;color:var(--amb)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.stat{background:#eaf3ee;border-radius:8px;padding:8px;text-align:center}.stat b{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;text-align:left;border-bottom:1px solid var(--line)}
+@media print{body{background:#fff}.noprint{display:none!important}.card{border:0}}
+</style></head><body>
+<h1>Vet Team Retention Kit</h1>
+<p class="mut noprint">For practice managers: schedule stay interviews, log what you hear, track follow-up actions, and see your 12-month turnover rate and what each departure costs, from your own numbers. HR admin only; not employment, legal or clinical advice. Data stays in this browser.</p>
+<div class="card noprint"><button class="sec" data-tab="team">Team</button><button class="sec" data-tab="stay">Stay interviews</button><button class="sec" data-tab="act">Actions</button><button class="sec" data-tab="turn">Turnover and cost</button><button class="sec" data-tab="onb">Onboarding</button><button class="sec" data-tab="data">Settings and data</button></div>
+
+<div id="t-team"><div class="card"><h2>Team</h2><div id="staff"></div></div>
+<div class="card noprint"><h2>Add team member</h2><div class="row"><div><label for="sName">Name</label><input id="sName"></div><div><label for="sRole">Role label (for example nurse, reception)</label><input id="sRole"></div><div><label for="sStart">Start date</label><input id="sStart" type="date"></div></div><p><button id="addStaff">Add</button></p></div></div>
+
+<div id="t-stay" hidden><div class="card"><h2>Stay-interview schedule</h2><p class="mut">Next due = last interview + the number of months in Settings (or the start date if there has not been one). Active team only.</p><div id="sched"></div></div>
+<div class="card noprint"><h2>Record a stay interview</h2><div class="row"><div><label for="iStaff">Who</label><select id="iStaff"></select></div><div><label for="iDate">Date</label><input id="iDate" type="date"></div></div>
+<label for="iKeep">What keeps you here?</label><textarea id="iKeep" rows="2"></textarea><label for="iLeave">What would make you leave?</label><textarea id="iLeave" rows="2"></textarea>
+<div class="row"><div><label for="rWork">Workload (1 poor, 5 great): <span id="vWork">3</span></label><input id="rWork" type="range" min="1" max="5" value="3"></div><div><label for="rLearn">Learning and growth: <span id="vLearn">3</span></label><input id="rLearn" type="range" min="1" max="5" value="3"></div><div><label for="rSched">Scheduling: <span id="vSched">3</span></label><input id="rSched" type="range" min="1" max="5" value="3"></div><div><label for="rTeam">Team and manager: <span id="vTeam">3</span></label><input id="rTeam" type="range" min="1" max="5" value="3"></div></div>
+<label for="iAct">Follow-up action (optional)</label><input id="iAct"><p><button id="addInt">Save interview</button></p></div>
+<div class="card"><h2>Interview log</h2><div id="ilog"></div></div></div>
+
+<div id="t-act" hidden><div class="card"><h2>Open actions</h2><div id="actions"></div></div><div class="card noprint"><h2>Add action</h2><div class="row"><div><label for="aText">Action</label><input id="aText"></div><div><label for="aStaff">About</label><select id="aStaff"></select></div><div><label for="aOwner">Owner</label><input id="aOwner"></div><div><label for="aDue">Due</label><input id="aDue" type="date"></div></div><p><button id="addAct">Add action</button></p></div></div>
+
+<div id="t-turn" hidden><div class="card"><h2>Turnover, last 12 months</h2><div id="turn"></div></div><div class="card noprint"><h2>What one departure costs (your numbers)</h2><div class="row"><div><label for="cRec">Recruiting and advertising</label><input id="cRec" type="number" min="0" step="any"></div><div><label for="cTrain">Training hours spent on a new hire</label><input id="cTrain" type="number" min="0" step="any"></div><div><label for="cWage">Average hourly cost of the people training</label><input id="cWage" type="number" min="0" step="any"></div><div><label for="cRamp">Weeks until the new hire is fully productive</label><input id="cRamp" type="number" min="0" step="any"></div><div><label for="cWeek">Weekly productivity cost during that ramp</label><input id="cWeek" type="number" min="0" step="any"></div></div></div><div class="card"><h2>Cost</h2><div id="cost"></div></div><div class="card"><h2>Retention trend (trailing 12 months, every quarter)</h2><div id="trend"></div></div></div>
+
+<div id="t-onb" hidden><div class="card"><h2>90-day onboarding checklist</h2><p class="mut noprint">Edit the items (day number from start date). Dates for each new starter appear below.</p><div id="onbItems"></div><div class="row noprint"><div><label for="oText">New item</label><input id="oText"></div><div><label for="oDay">Day</label><input id="oDay" type="number" min="0" max="365"></div></div><p class="noprint"><button id="addOnb">Add item</button></p></div><div class="card"><h2>New starters (first 90 days)</h2><div id="onbStarters"></div></div></div>
+
+<div id="t-data" hidden><div class="card"><h2>Settings</h2><div class="row"><div><label for="months">Stay interview every N months</label><input id="months" type="number" min="1" max="24" value="6"></div><div><label for="soon">"Due soon" window (days)</label><input id="soon" type="number" min="0" value="14"></div><div><label for="asof">As-of date (leave empty for today)</label><input id="asof" type="date"></div></div><p><button class="sec" id="csv">Export CSV</button> <button class="sec" id="sample">Load sample data</button> <button class="sec" id="prn">Print</button> <button class="del" id="clr">Clear all</button></p><p class="note">Sample data is made-up illustration only. Stay interviews are conversations, not performance reviews; keep the notes confidential and follow your local employment rules.</p></div></div>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+function num(v, d) { var n = Number(String(v === null || v === undefined ? '' : v).replace(/,/g, '')); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+function pd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); if (!m) return null; var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return (d.getUTCMonth() === +m[2] - 1) ? d : null; }
+function fd(d) { return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
+// add months, clamping to the last day of the target month (31 Aug + 6 months = 28 Feb)
+function addMonths(s, n) { var d = pd(s); if (!d) return ''; var y = d.getUTCFullYear(), m = d.getUTCMonth() + Math.round(n), day = d.getUTCDate(); var ty = y + Math.floor(m / 12), tm = ((m % 12) + 12) % 12; var last = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate(); return fd(new Date(Date.UTC(ty, tm, Math.min(day, last)))); }
+function addDays(s, n) { var d = pd(s); if (!d) return ''; return fd(new Date(d.getTime() + n * 86400000)); }
+function daysBetween(a, b) { var x = pd(a), y = pd(b); return (x && y) ? Math.round((y - x) / 86400000) : null; }
+function lastInterview(S, staffId) { var l = S.interviews.filter(function (i) { return i.staffId === staffId && pd(i.date); }).map(function (i) { return i.date; }).sort(); return l.length ? l[l.length - 1] : ''; }
+// next stay interview = last interview (or start date if none yet) + N months; only active staff
+function nextDue(S, st, months) { if (st.status === 'left') return ''; var base = lastInterview(S, st.id) || st.start; return base ? addMonths(base, months) : ''; }
+function dueStatus(due, asOf, soonDays) { if (!due) return ''; var d = daysBetween(asOf, due); if (d === null) return ''; return d < 0 ? 'overdue' : (d <= (soonDays === undefined ? 14 : soonDays) ? 'due soon' : 'ok'); }
+function activeOn(st, date) { return !!st.start && st.start <= date && (st.status !== 'left' || !st.leave || st.leave > date); }
+function headcount(S, date) { return S.staff.filter(function (s) { return activeOn(s, date); }).length; }
+// 12 months ending asOf: separations / average of headcount at start and end
+function turnover(S, asOf) {
+  var from = addMonths(asOf, -12), seps = S.staff.filter(function (s) { return s.status === 'left' && s.leave && s.leave > from && s.leave <= asOf; });
+  var h0 = headcount(S, from), h1 = headcount(S, asOf), avg = (h0 + h1) / 2;
+  return { separations: seps.length, startHeadcount: h0, endHeadcount: h1, avgHeadcount: avg, ratePct: avg > 0 ? r2(seps.length / avg * 100) : null, leavers: seps };
+}
+function departureCost(c) { var rec = Math.max(0, num(c.recruiting)), train = Math.max(0, num(c.trainingHours)) * Math.max(0, num(c.wage)), ramp = Math.max(0, num(c.rampWeeks)) * Math.max(0, num(c.weeklyCost)); return { recruiting: r2(rec), training: r2(train), ramp: r2(ramp), total: r2(rec + train + ramp) }; }
+function annualCost(S, asOf, c) { var t = turnover(S, asOf), d = departureCost(c); return { separations: t.separations, perDeparture: d.total, total: r2(t.separations * d.total) }; }
+// trailing-12-month retention at the last N quarter points ending at asOf
+function trend(S, asOf, points) { var out = []; for (var k = (points || 4) - 1; k >= 0; k--) { var d = addMonths(asOf, -3 * k), t = turnover(S, d); out.push({ date: d, turnoverPct: t.ratePct, retentionPct: t.ratePct === null ? null : r2(100 - t.ratePct), separations: t.separations }); } return out; }
+function openActions(S, asOf) { return S.actions.filter(function (a) { return !a.done; }).map(function (a) { var d = a.due ? daysBetween(asOf, a.due) : null; return { action: a, overdue: d !== null && d < 0, daysLeft: d }; }).sort(function (x, y) { return (x.action.due || '9999') < (y.action.due || '9999') ? -1 : 1; }); }
+// onboarding checklist items (day offsets from start) with due dates and whether they fall in the past
+function onboarding(st, items, asOf) { return items.map(function (it) { var due = addDays(st.start, Math.round(num(it.day))); return { text: it.text, day: num(it.day), due: due, late: !!due && due < asOf }; }).sort(function (a, b) { return a.day - b.day; }); }
+function csvCell(v) { var s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function toCsv(S, months) { var L = [['Name', 'Role', 'Start', 'Status', 'Leave date', 'Reason', 'Last stay interview', 'Next due'].join(',')];
+  S.staff.forEach(function (s) { L.push([s.name, s.role, s.start, s.status, s.leave, s.reason, lastInterview(S, s.id), nextDue(S, s, months)].map(csvCell).join(',')); });
+  L.push(''); L.push('Action,Staff,Owner,Due,Done'); var nm = {}; S.staff.forEach(function (s) { nm[s.id] = s.name; });
+  S.actions.forEach(function (a) { L.push([a.text, nm[a.staffId], a.owner, a.due, a.done ? 'yes' : 'no'].map(csvCell).join(',')); }); return L.join('\r\n'); }
+if (false && typeof module !== 'undefined') module.exports = { addMonths: addMonths, addDays: addDays, daysBetween: daysBetween, lastInterview: lastInterview, nextDue: nextDue, dueStatus: dueStatus, headcount: headcount, turnover: turnover, departureCost: departureCost, annualCost: annualCost, trend: trend, openActions: openActions, onboarding: onboarding, csvCell: csvCell, toCsv: toCsv, num: num };
+
+var KEY='vetretain1',DEF_ONB=[{day:1,text:'Welcome, tour, team introductions'},{day:7,text:'Week 1 check-in'},{day:30,text:'30-day check-in'},{day:60,text:'60-day check-in'},{day:90,text:'90-day review'}];
+var S={staff:[],interviews:[],actions:[],onb:DEF_ONB.slice(),cfg:{months:6,soon:14,asof:'',cRec:'',cTrain:'',cWage:'',cRamp:'',cWeek:''}},tab='team';
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.staff)S=o}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){var d=new Date();function p(n){return(n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function asOf(){return S.cfg.asof||today()}
+function nm(id){var s=S.staff.filter(function(x){return x.id===id})[0];return s?s.name:''}
+function sel(el,list,blank){var v=$(el).value;$(el).innerHTML=(blank?'<option value="">'+blank+'</option>':'')+list.map(function(s){return'<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('');if(v)$(el).value=v}
+function render(){
+ ['team','stay','act','turn','onb','data'].forEach(function(t){$('t-'+t).hidden=(t!==tab)});var A=asOf(),m=num(S.cfg.months,6)||6,soon=num(S.cfg.soon,14);
+ $('months').value=S.cfg.months;$('soon').value=S.cfg.soon;$('asof').value=S.cfg.asof;['cRec','cTrain','cWage','cRamp','cWeek'].forEach(function(k){$(k).value=S.cfg[k]});
+ $('staff').innerHTML=S.staff.map(function(s){return'<div class="item"><b>'+esc(s.name)+'</b> · '+esc(s.role)+' <span class="badge'+(s.status==='left'?' o':'')+'">'+s.status+'</span><div class="mut">Started '+esc(s.start)+(s.status==='left'?' · left '+esc(s.leave)+' '+esc(s.reason):'')+'</div>'+(s.status==='left'?'':'<div class="row noprint"><div><label>Leave date (to mark as left)</label><input type="date" data-leave="'+s.id+'"></div><div><label>Reason (optional)</label><input data-reason="'+s.id+'"></div></div><button class="sec noprint" data-markleft="'+s.id+'">Mark as left</button>')+'<button class="del noprint" data-delstaff="'+s.id+'">Delete</button></div>'}).join('')||'<p class="mut">No team members yet.</p>';
+ var act=S.staff.filter(function(s){return s.status!=='left'});sel('iStaff',act);sel('aStaff',S.staff,'(general)');
+ $('sched').innerHTML=act.map(function(s){var d=nextDue(S,s,m),st=dueStatus(d,A,soon);return{s:s,d:d,st:st}}).sort(function(a,b){return(a.d||'9')<(b.d||'9')?-1:1}).map(function(x){return'<div class="item"><b>'+esc(x.s.name)+'</b> · next due '+esc(x.d)+' <span class="badge '+(x.st==='overdue'?'o':x.st==='due soon'?'s':'')+'">'+x.st+'</span><div class="mut">Last: '+esc(lastInterview(S,x.s.id)||'none yet')+'</div></div>'}).join('')||'<p class="mut">No active team members.</p>';
+ $('ilog').innerHTML=S.interviews.slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(i){return'<div class="item"><b>'+esc(nm(i.staffId))+'</b> · '+esc(i.date)+'<div class="mut">Workload '+i.work+' · Learning '+i.learn+' · Scheduling '+i.sched+' · Team '+i.team+'</div>'+(i.keep?'<div>Keeps them: '+esc(i.keep)+'</div>':'')+(i.leave?'<div>Would make them leave: '+esc(i.leave)+'</div>':'')+'<button class="del noprint" data-delint="'+i.id+'">Delete</button></div>'}).join('')||'<p class="mut">No interviews recorded.</p>';
+ $('actions').innerHTML=openActions(S,A).map(function(o){var a=o.action;return'<div class="item"><b>'+esc(a.text)+'</b> '+(a.staffId?'· '+esc(nm(a.staffId)):'')+' · owner '+esc(a.owner)+' · due '+esc(a.due||'no date')+(o.overdue?' <span class="badge o">overdue</span>':'')+'<div class="noprint"><button class="sec" data-done="'+a.id+'">Done</button><button class="del" data-dela="'+a.id+'">Delete</button></div></div>'}).join('')||'<p class="mut">No open actions.</p>';
+ var t=turnover(S,A),c={recruiting:S.cfg.cRec,trainingHours:S.cfg.cTrain,wage:S.cfg.cWage,rampWeeks:S.cfg.cRamp,weeklyCost:S.cfg.cWeek},dc=departureCost(c),ac=annualCost(S,A,c);
+ $('turn').innerHTML=t.ratePct===null?'<p class="mut">Add team members with start dates to see turnover.</p>':'<div class="stats"><div class="stat"><b>'+t.ratePct.toFixed(2)+'%</b>turnover</div><div class="stat"><b>'+t.separations+'</b>separations</div><div class="stat"><b>'+t.avgHeadcount.toFixed(1)+'</b>average headcount</div><div class="stat"><b>'+(100-t.ratePct).toFixed(2)+'%</b>retention</div></div><p class="note">Turnover = separations in the 12 months to '+esc(A)+' divided by the average of the headcount at the start ('+t.startHeadcount+') and end ('+t.endHeadcount+').</p>'+(t.leavers.length?'<p>Left: '+t.leavers.map(function(s){return esc(s.name)+' ('+esc(s.leave)+')'}).join(', ')+'</p>':'');
+ $('cost').innerHTML='<div class="stats"><div class="stat"><b>'+dc.total.toLocaleString('en-US',{maximumFractionDigits:2})+'</b>per departure</div><div class="stat"><b>'+ac.total.toLocaleString('en-US',{maximumFractionDigits:2})+'</b>last 12 months</div></div><p class="note">Recruiting '+dc.recruiting+' + training '+dc.training+' + ramp '+dc.ramp+' = '+dc.total+'. All from numbers you entered; the tool does not estimate any of them.</p>';
+ $('trend').innerHTML=S.staff.length?'<table><tr><th>To</th><th>Turnover</th><th>Retention</th><th>Separations</th></tr>'+trend(S,A,4).map(function(x){return'<tr><td>'+esc(x.date)+'</td><td>'+(x.turnoverPct===null?'n/a':x.turnoverPct.toFixed(2)+'%')+'</td><td>'+(x.retentionPct===null?'n/a':x.retentionPct.toFixed(2)+'%')+'</td><td>'+x.separations+'</td></tr>'}).join('')+'</table>':'<p class="mut">No data.</p>';
+ $('onbItems').innerHTML=S.onb.slice().sort(function(a,b){return a.day-b.day}).map(function(o,i){return'<div class="item">Day '+o.day+': '+esc(o.text)+' <button class="del noprint" data-delonb="'+S.onb.indexOf(o)+'">Remove</button></div>'}).join('')||'<p class="mut">No items.</p>';
+ var starters=S.staff.filter(function(s){var d=daysBetween(s.start,A);return s.status!=='left'&&d!==null&&d>=0&&d<=90});
+ $('onbStarters').innerHTML=starters.map(function(s){return'<div class="item"><b>'+esc(s.name)+'</b> (started '+esc(s.start)+')<table>'+onboarding(s,S.onb,A).map(function(o){return'<tr><td>Day '+o.day+'</td><td>'+esc(o.text)+'</td><td>'+esc(o.due)+(o.late?' <span class="badge">past</span>':'')+'</td></tr>'}).join('')+'</table></div>'}).join('')||'<p class="mut">No one has started in the last 90 days.</p>';
+ save()}
+document.addEventListener('click',function(e){var d=e.target.dataset||{};
+ if(d.tab){tab=d.tab;render()}
+ if(d.markleft){var lv=document.querySelector('[data-leave="'+d.markleft+'"]').value,rs=document.querySelector('[data-reason="'+d.markleft+'"]').value;if(!lv)return;S.staff.forEach(function(s){if(s.id===d.markleft){s.status='left';s.leave=lv;s.reason=rs}});render()}
+ if(d.delstaff&&confirm('Delete this person and their interviews and actions?')){S.staff=S.staff.filter(function(s){return s.id!==d.delstaff});S.interviews=S.interviews.filter(function(s){return s.staffId!==d.delstaff});S.actions=S.actions.filter(function(s){return s.staffId!==d.delstaff});render()}
+ if(d.delint){S.interviews=S.interviews.filter(function(i){return i.id!==d.delint});render()}
+ if(d.done){S.actions.forEach(function(a){if(a.id===d.done)a.done=true});render()}
+ if(d.dela){S.actions=S.actions.filter(function(a){return a.id!==d.dela});render()}
+ if(d.delonb!==undefined){S.onb.splice(+d.delonb,1);render()}});
+['months','soon','asof','cRec','cTrain','cWage','cRamp','cWeek'].forEach(function(k){$(k).addEventListener('input',function(){S.cfg[k]=$(k).value;render()})});
+[['rWork','vWork'],['rLearn','vLearn'],['rSched','vSched'],['rTeam','vTeam']].forEach(function(p){$(p[0]).addEventListener('input',function(){$(p[1]).textContent=$(p[0]).value})});
+$('addStaff').onclick=function(){if(!$('sName').value.trim()||!$('sStart').value)return;S.staff.push({id:uid(),name:$('sName').value.trim(),role:$('sRole').value.trim(),start:$('sStart').value,status:'active',leave:'',reason:''});['sName','sRole','sStart'].forEach(function(i){$(i).value=''});render()};
+$('addInt').onclick=function(){if(!$('iStaff').value||!$('iDate').value)return;var id=uid();S.interviews.push({id:id,staffId:$('iStaff').value,date:$('iDate').value,keep:$('iKeep').value,leave:$('iLeave').value,work:+$('rWork').value,learn:+$('rLearn').value,sched:+$('rSched').value,team:+$('rTeam').value});if($('iAct').value.trim())S.actions.push({id:uid(),staffId:$('iStaff').value,text:$('iAct').value.trim(),owner:'',due:'',done:false});['iKeep','iLeave','iAct'].forEach(function(i){$(i).value=''});render()};
+$('addAct').onclick=function(){if(!$('aText').value.trim())return;S.actions.push({id:uid(),staffId:$('aStaff').value,text:$('aText').value.trim(),owner:$('aOwner').value.trim(),due:$('aDue').value,done:false});['aText','aOwner','aDue'].forEach(function(i){$(i).value=''});render()};
+$('addOnb').onclick=function(){if(!$('oText').value.trim())return;S.onb.push({day:num($('oDay').value),text:$('oText').value.trim()});$('oText').value='';$('oDay').value='';render()};
+$('prn').onclick=function(){window.print()};
+$('csv').onclick=function(){var b=new Blob([toCsv(S,num(S.cfg.months,6)||6)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vet-retention.csv';a.click()};
+$('clr').onclick=function(){if(confirm('Delete everything?')){S={staff:[],interviews:[],actions:[],onb:DEF_ONB.slice(),cfg:S.cfg};render()}};
+$('sample').onclick=function(){var P=function(id,n,st,sd,lv){return{id:id,name:'Sample '+n,role:'Sample role',start:sd,status:st,leave:lv||'',reason:lv?'sample':''}};
+ S.staff=[P('A','A','active','2020-01-01'),P('B','B','active','2021-03-01'),P('C','C','active','2022-05-10'),P('D','D','left','2023-02-01','2026-03-15'),P('E','E','left','2024-06-01','2026-09-30'),P('F','F','active','2019-09-01'),P('G','G','left','2025-01-15','2025-11-30'),P('H','H','active','2026-02-01'),P('I','I','active','2026-07-01'),P('J','J','left','2022-11-01','2026-12-01')];
+ S.interviews=[{id:'i1',staffId:'A',date:'2026-06-20',keep:'Sample: team',leave:'Sample: workload',work:3,learn:4,sched:3,team:5},{id:'i2',staffId:'B',date:'2026-01-10',keep:'',leave:'',work:2,learn:3,sched:2,team:4},{id:'i3',staffId:'F',date:'2026-11-01',keep:'',leave:'',work:4,learn:3,sched:4,team:4}];
+ S.actions=[{id:'a1',staffId:'B',text:'Sample: review rota for B',owner:'Manager',due:'2026-12-01',done:false},{id:'a2',staffId:'',text:'Sample: plan CE budget',owner:'Owner',due:'2026-12-20',done:false}];
+ S.cfg.asof='2026-12-06';S.cfg.cRec=4000;S.cfg.cTrain=20;S.cfg.cWage=18;S.cfg.cRamp=4;S.cfg.cWeek=800;tab='team';render()};
+load();render();
+</script></body></html>
