@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');const path=require('path');let bad=0,n=0;
+function ok(c,m){n++;if(!c){bad++;console.log('FAIL',m)}}
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+await p.goto('file://'+path.resolve('index.html'));
+ok((await p.textContent('#staff')).includes('No team members'),'empty state');ok(!(await p.textContent('body')).includes('NaN'),'no NaN empty');
+await p.click('[data-tab="data"]');await p.click('#sample');
+await p.click('[data-tab="turn"]');let tn=(await p.textContent('#turn')).replace(/\s/g,'');ok(tn.includes('46.15%')&&tn.includes('6.5'),'turnover 46.15% and avg headcount 6.5');
+ok((await p.textContent('#cost')).replace(/\s/g,'').includes('7,560')&&(await p.textContent('#cost')).replace(/\s/g,'').includes('22,680'),'cost per departure 7,560, annual 22,680');
+ok((await p.textContent('#trend')).includes('2026-03-06'),'trend table');
+await p.click('[data-tab="stay"]');let sc=await p.textContent('#sched');ok(sc.includes('overdue')&&sc.includes('due soon'),'schedule shows overdue and due soon');
+ok((await p.innerHTML('#sched')).indexOf('Sample C')<(await p.innerHTML('#sched')).indexOf('Sample F'),'sorted by due date (C overdue before F)');
+await p.selectOption('#iStaff',{label:'Sample C'});await p.fill('#iDate','2026-12-05');await p.fill('#iKeep','the team');await p.fill('#iAct','Talk about hours');await p.fill('#rWork','2').catch(()=>{});await p.click('#addInt');
+ok((await p.textContent('#ilog')).includes('Sample C'),'interview logged');
+sc=await p.innerHTML('#sched');ok(!/Sample C<\/b> · next due 2022-11-10/.test(sc),'C no longer overdue after interview');
+await p.click('[data-tab="act"]');ok((await p.textContent('#actions')).includes('Talk about hours')&&(await p.textContent('#actions')).includes('overdue'),'follow-up action added; sample overdue action flagged');
+await p.click('[data-done]');await p.click('[data-tab="team"]');await p.fill('#sName','New Nurse');await p.fill('#sStart','2026-11-15');await p.click('#addStaff');
+await p.click('[data-tab="onb"]');ok((await p.textContent('#onbStarters')).includes('New Nurse')&&(await p.textContent('#onbStarters')).includes('2026-12-15'),'onboarding dates for a new starter (day 30 = 2026-12-15)');
+await p.fill('#oText','Buddy assigned');await p.fill('#oDay','3');await p.click('#addOnb');ok((await p.textContent('#onbItems')).includes('Buddy assigned'),'checklist editable');
+await p.click('[data-tab="team"]');await p.fill('[data-leave]','2026-12-05');await p.click('[data-markleft]');ok((await p.textContent('#staff')).includes('left 2026-12-05'),'mark as left');
+await p.click('[data-tab="turn"]');ok((await p.textContent('#turn')).includes('Separations')||(await p.textContent('#turn')).replace(/\s/g,'').includes('4separations'),'turnover updates to 4 separations');
+await p.reload();await p.click('[data-tab="team"]');ok((await p.textContent('#staff')).includes('New Nurse'),'persists after reload');
+const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=392,'no horizontal scroll ('+sw+')');
+await p.click('[data-tab="data"]');await p.click('#sample');await p.click('[data-tab="turn"]');await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:'shot-phone.png'});
+ok(errs.length===0,'no page errors '+errs.join('|'));console.log(n+' UI checks, '+bad+' failed');await b.close();process.exit(bad?1:0)})();
