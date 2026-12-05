@@ -1,0 +1,352 @@
+[
+ {
+  "id": "d20261206-A01",
+  "niche": "veterinary clinic admin",
+  "type": "single-file-html-app-or-builder",
+  "name": "RecallBoard: Overdue Service Recall and Reminder List (admin only)",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Recall list for a clinic's own service types (names and intervals entered by the clinic, no clinical content built in) that shows who is due, overdue and unreachable, with reminder message templates and a weekly outreach list sized to the front desk's capacity.",
+  "persona": "Practice manager of a small independent vet clinic.",
+  "pain_points": [
+   "Overdue recalls pile up in the practice system",
+   "Client communication tools not integrated",
+   "No weekly outreach routine"
+  ],
+  "pitch_points": [
+   "Overdue list by days",
+   "Weekly outreach quota",
+   "Message templates"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV import/export). Entities: clients (name, phone, email, preferred channel), pets (name, species label free text, client), service types (name, interval days: ALL entered by the clinic; none preloaded except one illustrative 'Annual visit - 365' labelled EXAMPLE), recall items (pet, service type, last done date, next due = last + interval, status due/overdue/contacted/booked/declined/unreachable, contact log with date, channel, outcome). Views: overdue list sorted by days overdue, due in next N days, outreach list: top K per week (K user-set capacity) rotating, stats (contacted %, booked %, declined). Templates (copy): friendly reminder, second reminder, 'can we help with cost?' (no pricing claims). CSV import mapping. Tests: next-due and overdue computation, capacity picking, status transitions. Phone-width check. README: administrative tool only, not clinical guidance. Evidence V2, V4.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-A02",
+  "niche": "veterinary clinic admin",
+  "type": "single-file-html-app-or-builder",
+  "name": "EstimateDesk: Treatment Estimate, Deposit and Approval Record (admin only)",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Front-desk tool for building an itemised estimate with low-high ranges, optional deposit, line-by-line client approval/decline with time and method, and a 'declined items to revisit' list, so cost conversations are documented and not lost.",
+  "persona": "Practice manager or receptionist at an independent clinic.",
+  "pain_points": [
+   "Cost concerns lead owners to decline or delay care",
+   "Phone approvals not recorded",
+   "Declined items never revisited"
+  ],
+  "pitch_points": [
+   "Itemised estimate with ranges",
+   "Approval record",
+   "Revisit list"
+  ],
+  "spec": "Single-file HTML. Estimate: client, pet, date, lines (description entered by staff, low price, high price, optional/required flag, approved Y/N/pending per line with approver, time, method phone/in person/text), deposit % or amount (clinic-set), totals low/high/approved. Statuses: draft, presented, approved, partly approved, declined. Declined-items list with revisit date (default blank) and note. Print estimate (A4) with signature line and editable terms text box (no default legal wording). Client search, CSV export, localStorage. Stats: approval rate by line count and by value (own data). Tests: totals with partial approvals, deposit math, revisit list. Phone-width + print check. README: administrative tool; no clinical content; pricing is the clinic's. Evidence V4 (AAHA cost-concern findings).",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-A03",
+  "niche": "veterinary clinic admin",
+  "type": "excel-google-sheets-template",
+  "name": "Clinic Supply Inventory Turns and Expiry Sheet (admin only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Sheet for the clinic's pharmacy and retail shelves showing inventory value, turns per year, days on hand, reorder points and an expiry watch list from the clinic's own purchase and usage numbers, with vendor benchmark ranges shown only as unverified context.",
+  "persona": "Practice manager or owner-vet.",
+  "pain_points": [
+   "Cash tied up in slow stock",
+   "Expired items found late",
+   "No turnover view"
+  ],
+  "pitch_points": [
+   "Turns and days on hand per category",
+   "Expiry watch list",
+   "Reorder list"
+  ],
+  "spec": "Sheets: Items (SKU, name, category pharmacy/retail food/supplies, unit cost, unit price, on hand, monthly usage input, reorder point, order qty, expiry date), Calc (inventory value = on hand x cost; annual COGS from monthly usage x 12 x cost; turns = annual COGS / average inventory value; days on hand = on hand / (usage/30); reorder flag if on hand <= reorder point; expiry flag within N days (editable default blank)), Categories (SUMIFS: value, turns, days), Watch (helper-rank lists of expiring and overstocked items without dynamic arrays), Instructions (benchmark note: vendor blog quotes 4-6 turns pharmacy and 6-8 retail food, unverified). 30 sample items labelled SAMPLE. Verify recalc, expected values (value 400, annual COGS 2,400 -> turns 6). Evidence V3 (Low).",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-A04",
+  "niche": "veterinary clinic admin",
+  "type": "excel-google-sheets-template",
+  "name": "Clinic Revenue per Vet and per Visit Dashboard (admin only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Monthly dashboard of the clinic's own numbers (revenue, visits, new clients, vets' FTE, floor area) that computes revenue per vet, per visit and per square foot, the average transaction, trend vs last year and an 'against my own target' view, with published benchmarks listed as context only.",
+  "persona": "Owner-vet or practice manager.",
+  "pain_points": [
+   "Numbers scattered in practice reports",
+   "No simple monthly KPI view",
+   "Benchmarks vary by source"
+  ],
+  "pitch_points": [
+   "Own KPIs in one sheet",
+   "Trend vs prior year",
+   "Own targets"
+  ],
+  "spec": "Sheets: Inputs (month, total revenue, visits/invoices count, new clients, vet FTE, support staff FTE, floor area, hours open), Calc (revenue per FTE vet annualised, average transaction, revenue per visit, revenue per sq ft annualised, new clients per month, YoY %), Targets (user-set), Dashboard (latest month vs target colour, 12-month trend table, rolling 3-month average), Context notes (AVMA 2024: $424 per sq ft for companion-animal-only practices; revenue per DVM sources vary $300k-1.0M: unverified, not targets). 24 months sample labelled SAMPLE. Verify recalc and expected values. Evidence V3.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261206-A05",
+  "niche": "veterinary clinic admin",
+  "type": "single-file-html-app-or-builder",
+  "name": "Vet Team Retention Kit: Stay Interviews and Turnover Cost Tracker (admin only)",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Tracker for the clinic's team that schedules stay interviews, logs retention risks and follow-ups, and calculates annual turnover rate and the cost of a departure from the clinic's own recruiting and training numbers.",
+  "persona": "Practice manager or owner-vet.",
+  "pain_points": [
+   "Technician and support-staff retention is a challenge",
+   "No stay-interview routine",
+   "Turnover cost unknown"
+  ],
+  "pitch_points": [
+   "Stay-interview schedule",
+   "Turnover rate and cost",
+   "Action log"
+  ],
+  "spec": "Single-file HTML. Staff list (name, role label, start date, status active/left, leave date, reason), interview schedule (next due = last + N months, user-set), stay-interview form (what keeps you, what would make you leave, workload, learning, scheduling: free text + 1-5 sliders), action items (owner, due, done), 90-day onboarding checklist editor. Calcs: turnover rate = separations in 12 months / average headcount; cost per departure = recruiting + training hours x wage + productivity ramp weeks x weekly cost (all user-entered); annual cost; retention trend. CSV export, localStorage. Tests: 10 staff fixture -> turnover %, cost; due dates. Phone-width check. README: HR admin only; not employment advice. Evidence V2 (Instinct, AVMA via Digitail).",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261206-A06",
+  "niche": "elderly-care agencies (admin only)",
+  "type": "single-file-html-app-or-builder",
+  "name": "First90: New Caregiver Onboarding and Early-Exit Tracker (admin only)",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Tracks each new caregiver through the agency's first-90-days milestones (paperwork, shadow shifts, first solo shift, check-ins at day 7, 30, 60, 90) and flags who has stalled or gone quiet, with the agency's own turnover rate and cost of replacing a caregiver.",
+  "persona": "Owner or office coordinator of a private-pay home-care agency.",
+  "pain_points": [
+   "Many caregivers leave within the first 90 days (vendor-reported)",
+   "No structured check-ins",
+   "Turnover cost not visible"
+  ],
+  "pitch_points": [
+   "Milestone board",
+   "Quiet-caregiver flags",
+   "Turnover rate and cost"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Caregiver list (name, phone, start date, status, notes), milestone editor (default editable list: paperwork complete, orientation, shadow shift 1-2, first solo shift, check-in day 7/30/60/90 with due = start + N), per-caregiver checklist with dates, stall flag = overdue by N days, last contact date and 'no contact in N days' flag. Reports: early-exit count by week of tenure (histogram table), turnover rate = separations/average headcount for chosen period; cost per departure from user-entered recruiting, training and overtime cost. Message templates for check-ins (copy). Tests: fixture of 12 caregivers -> due/stall flags, turnover rate. Phone-width check. README: administrative only; employment/labour rules vary by state. Evidence H2 (figures are vendor/secondary; not targets).",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-A07",
+  "niche": "elderly-care agencies (admin only)",
+  "type": "single-file-html-app-or-builder",
+  "name": "CoverBoard: Open Shift and Call-Out Replacement Log (admin only)",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Simple board for open or called-out shifts: who was contacted, who accepted, time to fill, and which caregivers reliably say yes, plus a list of shifts still uncovered with the hours to start.",
+  "persona": "Scheduling coordinator at a small home-care agency.",
+  "pain_points": [
+   "Last-minute call-outs handled by phone tag",
+   "No record of who was asked",
+   "Unfilled shifts found late"
+  ],
+  "pitch_points": [
+   "Fill status at a glance",
+   "Time-to-fill stats",
+   "Caregiver availability notes"
+  ],
+  "spec": "Single-file HTML. Entities: caregivers (name, phone, availability notes, preferred hours, max weekly hours (user-set)), clients as initials/labels only (no medical data), shifts (date, start, end, client label, area, status open/offered/filled/uncovered, original caregiver, reason category: call-out/new/holiday, filled by, time offered, time filled). Offer log per shift (caregiver, time, response yes/no/no answer). Calcs: hours to shift start, time-to-fill minutes, fill rate, per-caregiver acceptance rate, uncovered list sorted by start time; weekly hours per caregiver (warn above user-set max, not an overtime rule). CSV export, localStorage. Tests: fixture of 15 shifts, fill metrics. Phone-width check. README: no care or medical info; privacy rules vary, keep labels minimal. Evidence H2 (staffing shortage, turned-down cases), H4 (call-outs).",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261206-A08",
+  "niche": "elderly-care agencies (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Caregiver Payroll Week Check Sheet (admin only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Sheet that reconciles each caregiver's visit hours to the correct workweek, flags weeks above the overtime threshold the agency sets and visits recorded in the wrong week or missing a clock-out, and totals billable hours against payroll hours.",
+  "persona": "Office coordinator doing payroll prep.",
+  "pain_points": [
+   "Hours recorded in the wrong week create overtime errors",
+   "Missing clock-outs found late",
+   "Billable vs payroll hours mismatch"
+  ],
+  "pitch_points": [
+   "Weekly check before payroll",
+   "Overtime flags",
+   "Billable vs paid reconciliation"
+  ],
+  "spec": "Sheets: Settings (workweek start day, overtime threshold hours user-set, pay period), Visits (visit id, date, caregiver, client label, clock in, clock out, billed hours, paid hours, notes; formulas: duration, week number by workweek start via date arithmetic, missing clock-out flag, cross-midnight handling), Weekly (SUMIFS per caregiver per week: worked hours, overtime hours above threshold, flag), Reconciliation (billed vs paid per client label and caregiver, differences), Instructions (state rules vary; not legal or payroll advice). 40 sample visits labelled SAMPLE. Verify recalc and expected values (week assignment, overtime 4h over 40). Evidence H4 (Low-Med).",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-A09",
+  "niche": "elderly-care agencies (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Client Retention and Referral Capacity Sheet (admin only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Sheet that tracks client start and end dates and reasons, computes the agency's client turnover rate and average length of service, logs referral sources and referrals declined for lack of caregivers, and compares weekly hours sold with caregiver hours available.",
+  "persona": "Agency owner or intake coordinator.",
+  "pain_points": [
+   "Client attrition not tracked",
+   "Referrals turned down for staffing without a record",
+   "Capacity unclear"
+  ],
+  "pitch_points": [
+   "Client turnover rate",
+   "Declined-referral log",
+   "Capacity gap"
+  ],
+  "spec": "Sheets: Clients (label, start, end, weekly hours sold, referral source, end reason category user-defined), Referrals (date, source, hours requested, accepted/declined, decline reason, caregivers available Y/N), Capacity (weekly: caregiver hours available input, hours sold from Clients active in week via SUMIFS, gap), Summary (client turnover = ended in period / average active clients; average tenure months; declines by reason; sources ranked by accepted hours). No medical data; client labels only. 25 sample clients labelled SAMPLE. Verify recalc and expected values. Evidence H2 (client turnover 26.8% older report as context; declined cases 63.3% in 2023), H3.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261206-A10",
+  "niche": "elderly-care agencies (admin only)",
+  "type": "single-file-html-app-or-builder",
+  "name": "CareRate: Private-Pay Bill Rate and Margin Calculator (admin only)",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Calculator that builds a non-medical private-pay hourly bill rate from caregiver wage, payroll burden, insurance, mileage, office overhead and target margin, with shift minimums, weekend/holiday rates and the margin at each current rate.",
+  "persona": "Owner of a small home-care agency setting or reviewing rates.",
+  "pain_points": [
+   "Bill rates set by competitors' ads",
+   "Burden and overhead not allocated per hour",
+   "Minimum shifts and holiday rates unclear"
+  ],
+  "pitch_points": [
+   "Rate from your costs",
+   "Margin per hour",
+   "Shift minimum impact"
+  ],
+  "spec": "Single-file HTML. Inputs: caregiver hourly wage, payroll burden % (employer taxes, workers' comp: user-entered), insurance and bonding per hour, mileage per shift cost, recruiting/training per hour allocation, office overhead per hour (monthly overhead / billable hours), target gross margin. Calc: loaded cost per hour; rate = loaded cost/(1 - margin); margin at a user-entered current rate; shift minimum: effective hourly for a 2h shift with minimum 4h billing; weekend/holiday uplift percent; table of rates by wage. No market rates asserted (none found). Print rate sheet. Tests: wage 18, burden 20% = 3.6, other costs -> rate with margin; minimum effect. Phone-width check. README: no clinical services; labour law varies by state. Evidence H1/H3 weak (Low).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261206-A11",
+  "niche": "fitness nutrition coaches (no medical advice)",
+  "type": "single-file-html-app-or-builder",
+  "name": "CoachMath: Packages, Retention and Platform Fee Planner",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Planner for online coaches that turns package price, client months and platform fees (including per-client plans such as the tiers listed by coaching platforms) into lifetime value, monthly income at different client counts and the client count where a paid platform pays for itself.",
+  "persona": "Online fitness or habit coach with 10-50 clients.",
+  "pain_points": [
+   "Platform pricing is per client and keeps changing",
+   "Retention not translated into income",
+   "Unclear client capacity"
+  ],
+  "pitch_points": [
+   "LTV from your retention",
+   "Platform break-even",
+   "Income at N clients"
+  ],
+  "spec": "Single-file HTML (localStorage). Packages (name, monthly price or 12-week price, included check-ins per month, minutes per check-in), expected months per client (user-entered; or from churn %), platform options (editable table: name, monthly fee, per-client fee, transaction %; examples from N1 labelled 'verify current price': Practice Better tiers $35/69/99/155, Nutrium $28-35, Healthie $19.99-49.99 etc), tool costs. Calcs: LTV = monthly price x months x (1 - transaction %); monthly profit at N clients = N x price x (1-fee) - platform cost(N) - tools; coaching hours = N x check-ins x minutes/60; effective hourly; platform break-even clients between two options; capacity at a weekly hour limit. Tests: 20 clients x $120, platform $69 + 2.9% -> expected; crossover between per-client and flat plans. Phone-width check. README: business planning only; no health advice; no retention benchmarks asserted (N2 unverified). Evidence N1, N2.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-A12",
+  "niche": "fitness nutrition coaches (no medical advice)",
+  "type": "single-file-html-app-or-builder",
+  "name": "CheckIn Tracker: Weekly Habit Check-Ins and Missed-Check-In Flags",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Coach-side tracker where each client agrees their own habits (e.g. steps, bedtime, water, workouts done: client-chosen, no diet targets) and the coach records or imports weekly check-ins, with adherence trends, missed-check-in flags and a talking-points list, in scope for non-dietitian coaches.",
+  "persona": "Online habit/fitness coach, non-dietitian.",
+  "pain_points": [
+   "Check-ins tracked in chats",
+   "No view of adherence trend",
+   "Clients go quiet"
+  ],
+  "pitch_points": [
+   "Adherence trend per client",
+   "Missed check-in flags",
+   "Weekly talking points"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV import/export). Clients (name, start date, goals as free text, agreed habits list with weekly target counts entered per client), check-ins (week, per habit done count, mood/energy 1-5 optional, notes, submitted Y/N). Calcs: adherence % per habit = done/target capped 100; 4-week moving average; missed check-in count and flag after N missed (user-set); clients needing attention list (dropping adherence for 2 consecutive weeks or missed). Scope notice banner (editable): 'This tool records client-agreed habits; it does not provide medical or nutrition prescriptions; refer clients with health conditions to licensed professionals.' No calorie/macro fields, no supplement fields (by design). Coach notes template. Tests: fixture of 6 clients x 8 weeks -> adherence, flags. Phone-width check. Evidence N3 (scope).",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261206-A13",
+  "niche": "fitness nutrition coaches (no medical advice)",
+  "type": "docx-pdf-doc-template",
+  "name": "Coach Intake, Scope-of-Practice Notice and Referral Template Pack",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Template set for non-dietitian coaches: client intake with a plain-language scope notice, a health-readiness questionnaire that routes 'yes' answers to 'please check with your doctor/licensed professional' rather than advice, informed consent and photo/data consent, and a referral letter template. Templates only, not legal advice.",
+  "persona": "Online or in-person fitness/habit coach.",
+  "pain_points": [
+   "Unsure what to say about scope",
+   "Intake forms copied from unclear sources",
+   "No referral routine"
+  ],
+  "pitch_points": [
+   "Scope notice in plain language",
+   "Referral routing",
+   "Editable DOCX and PDF"
+  ],
+  "spec": "python-docx + PDF (reportlab) pack: 1) Welcome and scope notice (what coaching is/is not, no diagnosis/treatment/diet prescriptions, titles caution: check state rules, 47 states regulate dietitian titles per sources), 2) Intake form (contact, goals, schedule, preferences; health-readiness questions as checkboxes with routing text: any yes -> advise consulting licensed professional before starting; no medical advice), 3) Consent and data/photo release, 4) Referral letter template (to doctor/dietitian: fields only), 5) Check-in session note template, 6) Disclaimer text block (editable, 'have a lawyer review'). Footer on every page: 'Template only, not legal or medical advice; laws vary; review locally'. Tests: files open, page counts, fillable bracket fields, no medical advice text. Evidence N3.",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261206-A14",
+  "niche": "fitness nutrition coaches (no medical advice)",
+  "type": "n8n-workflows",
+  "name": "Missed Check-In Alert Flow",
+  "price_usd": 39,
+  "price_pkr": 10920,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "n8n workflow that reads a Sheet of weekly check-in submissions (for example from a form) and drafts a friendly message to clients who have not submitted by the cut-off, with a coach digest of who is quiet and a cooldown to avoid repeats.",
+  "persona": "Online coach using Google Forms/Sheets for check-ins.",
+  "pain_points": [
+   "Chasing check-ins manually",
+   "Quiet clients unnoticed",
+   "No log of nudges"
+  ],
+  "pitch_points": [
+   "Draft nudges automatically",
+   "Digest to the coach",
+   "Repeat protection"
+  ],
+  "spec": "tools/n8n workflow JSON validated with sim.js. Schedule weekly (cut-off day/time as variable) -> Google Sheets read Clients (name, email, check-in day, active Y/N, last nudge date) and Responses (timestamp, client email) -> Code node: clients with no response in current week window -> IF cooldown -> Gmail drafts (not auto-send) with template (no health content) -> update last nudge -> digest email to coach (list of quiet clients, count of consecutive misses from a helper column). Credentials placeholders. Tests (sim.js): fixtures produce expected drafts, cooldown, digest. README: simulator only, not run on live Gmail/Sheets; consent rules vary. Differs from d20261126-06 Comeback Nudge (session-gap based) as it is check-in-form based. Evidence N3 context (Low).",
+  "score_40": 24,
+  "confidence": "low"
+ }
+]
