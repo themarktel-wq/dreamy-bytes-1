@@ -45,7 +45,7 @@ d.conditional_formatting.add('E8:E13', FormulaRule(formula=['E8="On target"'], f
 d['A16'] = 'Last 12 months'; d['A16'].font = Font(bold=True)
 header(d, 17, ['Month', 'Revenue', 'Revenue per vet FTE (annualised)', 'Average transaction', 'YoY %', '3-month average'], None)
 for k in range(12):
-    r = 18 + k; d.cell(r, 1, f'=EDATE($B$4,-{11-k})'); d.cell(r, 1).number_format = 'yyyy-mm'
+    r = 18 + k; d.cell(r, 1, f'=IF($B$4="","",EDATE($B$4,-{11-k}))'); d.cell(r, 1).number_format = 'yyyy-mm'
     d.cell(r, 7, f'=IFERROR(MATCH(A{r},{IR("A")},0),"")')
     for col, src, fmt in ((2, 'B', '#,##0'), (3, 'J', '#,##0'), (4, 'K', '#,##0.00'), (5, 'Q', '0.0%'), (6, 'R', '#,##0')): d.cell(r, col, f'=IF($G{r}="","",INDEX({IR(src)},$G{r}))'); d.cell(r, col).number_format = fmt
 d['G17'] = '(row)'; style_calc(d, 18, 29, 1, 7)
