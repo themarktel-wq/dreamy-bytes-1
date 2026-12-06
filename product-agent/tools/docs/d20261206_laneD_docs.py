@@ -233,4 +233,39 @@ def d14():
         'The wording is generic and contains no jurisdiction-specific legal statements. Fill in every blank honestly. Remove anything that is not true for your desk.',
         'Nothing here guarantees compliance, approvals or the outcome of any application or dispute.'])
     ST['d'].save(os.path.join(OUT, 'client-intake-scope-terms-pack.docx'))
-d04(); d10(); d14(); print('built 3 docx')
+# ============================ D17 SEASON OPENING, CLOSING AND MAINTENANCE PLANNER ============================
+def d17():
+    begin('166534')
+    para('Season Opening, Closing and Maintenance Planner', 22, True, ST['acc'], after=2)
+    para('Countdown checklists, a closing and winterizing record and a maintenance log for campground owners', 11, color=GREY, after=10)
+    h2('What is in this pack')
+    for t in ['Opening countdown from about 6 weeks out to opening day, with owners and done dates (page 2)', 'Closing checklist and winterizing record (page 3)', 'Maintenance log by area, with date, issue, fix, cost and who did it (page 4)', 'Permits, insurance and certificates tracker (page 5)', 'Annual repair and replacement list (page 6)', 'Disclaimer (page 7)']: bullet(t)
+    h2('How to use it')
+    for t in ['Write your opening date on page 2 and fill in the target date for each line. Reverse your own closing list for opening: power on, water and sewage tested, restrooms cleaned, winter damage fixed.', 'Add steps that are specific to your park. These are generic examples, not a complete list.', 'Keep the logs from year to year: they show what failed last season and what you spent.']: bullet(t)
+    para('')
+    para('Templates and checklists only. Not safety, engineering, insurance or legal advice. Follow your own rules, your equipment makers\' instructions and what your authorities and insurer require.', 10, True)
+    newpage(); h1('Opening countdown')
+    para('Opening date: ____ / ____ / ______      Prepared by: ____________________', 10, after=6)
+    OP = [('About 6 weeks out', ['Review last season\'s closing notes and maintenance log', 'Check insurance, permits and certificates are valid for the season (page 6)', 'Order supplies: cleaning, store stock, fuel, ice and firewood supply', 'Book seasonal staff and training dates', 'Contact contractors for jobs you cannot do yourself']),
+          ('4 weeks out', ['Walk the park: roads, sites, trees, signs and fences; list damage', 'Inspect buildings, restrooms and shower houses for winter damage', 'Test the water system, heaters and fixtures; plan any repairs', 'Check electrical pedestals and hookups', 'Check playground and shared equipment']),
+          ('2 weeks out', ['Turn on power and water as your procedure says; test and flush', 'Test sewage / dump station', 'Service mowers and tools; refuel and test', 'Update the website, rates and reservation system', 'Stock the store; set the till float']),
+          ('Week of opening', ['Final clean of restrooms, cabins and common areas', 'Safety walk with the new staff and fire equipment check', 'Post signs, maps and park rules', 'Test the phones, radios, card reader and internet', 'Walk the sites that are booked first'])]
+    for nm, steps in OP:
+        h2(nm); table(len(steps) + 1, [0.4, 4.6, 1.3, 0.9], ['', 'Task', 'Owner', 'Done / date'], rowh=0.24, font=9, texts=[('☐', s_, None, None) for s_ in steps])
+    newpage(); h1('Closing checklist and winterizing record')
+    para('Closing date: ____ / ____ / ______   Winterize water systems about 1 to 2 weeks after closing, as your own plan says: write your own dates below.', 10, color=GREY, after=6)
+    CL = ['Last guest out; final site walk and note damage', 'Empty and clean restrooms, showers and cabins', 'Drain, blow out or protect water lines and fixtures as your plan says', 'Winterize pumps, heaters and the dump station as the makers require', 'Shut off and secure power, gas and propane as required', 'Remove or store docks, signs, picnic tables and equipment', 'Secure doors, windows and gates; remove food and trash', 'Take final meter readings; record in the maintenance log', 'Write season notes: what worked, what failed, what to buy']
+    table(len(CL) + 1, [0.4, 4.6, 1.3, 0.9], ['', 'Task', 'Owner', 'Done / date'], rowh=0.3, font=9.5, texts=[('☐', s_, None, None) for s_ in CL])
+    h2('Winterizing record'); table(7, [2.0, 1.2, 1.2, 1.2, 1.6], ['System', 'Date done', 'Done by', 'Method', 'Notes'], rowh=0.35, font=9, texts=[(x, None, None, None, None) for x in ['Water supply', 'Restrooms and showers', 'Dump station', 'Cabins / rentals', 'Pumps and heaters', 'Power and propane']])
+    newpage(); h1('Maintenance log')
+    para('Write every repair so you can spot repeat problems and plan spending.', 10, color=GREY, after=6)
+    table(19, [0.9, 1.4, 2.2, 1.6, 0.8, 0.9], ['Date', 'Area / site', 'Issue', 'Fix and by whom', 'Cost', 'Done?'], rowh=0.36, font=9)
+    newpage(); h1('Permits, insurance and certificates')
+    para('List what applies to your park (ask your authorities and your insurer). Write the renewal dates so you can plan ahead.', 10, color=GREY, after=6)
+    table(11, [2.4, 1.6, 1.2, 1.2, 0.8], ['Item', 'Issued by / contact', 'Expires', 'Renew by', 'Done'], rowh=0.42, font=9, texts=[(x, None, None, None, None) for x in ['Business licence', 'Insurance policy', 'Health / water certificate', 'Fire safety inspection', 'Electrical inspection', 'Septic or sewage permit', 'Food or store licence (if any)', 'Propane / fuel permit (if any)', 'Other: ____________']])
+    newpage(); h1('Annual repair and replacement list')
+    para('Write what needs repairing or replacing before next season, with a rough cost and priority.', 10, color=GREY, after=6)
+    table(15, [3.0, 1.3, 1.2, 1.2, 0.8], ['Item', 'Priority (1-3)', 'Rough cost', 'Target month', 'Done'], rowh=0.4, font=9)
+    newpage(); disclaimer(['This pack is a set of templates and checklists. It is not safety, engineering, insurance, legal or employment advice.', 'The checklists are generic examples. Your park, equipment and local rules decide what you must do. Follow the instructions of equipment makers and the requirements of your authorities and insurer.', 'Nothing here guarantees safety, compliance or that nothing will go wrong.'])
+    ST['d'].save(os.path.join(OUT, 'season-opening-closing-maintenance-planner.docx'))
+d04(); d10(); d14(); d17(); print('built 4 docx')
