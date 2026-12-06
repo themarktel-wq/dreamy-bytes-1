@@ -1,0 +1,443 @@
+{
+ "date": "2026-12-07",
+ "lane": "D",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "sign makers",
+  "locksmiths",
+  "glass and window installers"
+ ],
+ "niche_pool_index": [
+  165,
+  166,
+  167
+ ],
+ "total": 14,
+ "software_count": 7,
+ "software_share": 0.5,
+ "stage_counts": {
+  "build1": 5,
+  "build2": 5,
+  "build3": 4
+ },
+ "products": [
+  {
+   "id": "d20261207-D01",
+   "niche": "sign makers",
+   "name": "Sign Quote Builder with Shop Rate",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Line-item sign quote builder (face, substrate, illumination, design, installation, permit, waste) driven by your own shop rate and markup rules that shows the effective price per square foot and flags quotes below your floor.",
+   "persona": "Owner of a 1-10 person sign or banner shop",
+   "pain_points": "Sources disagree on markup (30%, 40% true, 100%) and per-sq-ft prices ($6-$16); sq-ft pricing hides labor",
+   "pitch_points": "Quote any sign in 3 minutes; effective $/sq ft and margin shown; floor price warning; printable quote",
+   "features": [
+    "Settings: shop hourly rate, material markup %, waste %, design rate, minimum charge",
+    "Quote lines: material area/qty, labor hours, outsourced items, install hours/travel, permit fee",
+    "Outputs: total, price per sq ft, gross margin, floor warning; wholesale-check field (their quote x 2 / sq ft)",
+    "Saved quotes and templates (banner, channel letters, vehicle lettering, A-frame)",
+    "Print/PDF quote with terms text; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Price = (materials*(1+waste)*(1+markup) + labor_h*rate + outsourced + permit)*(1+overhead). Tests: 5 quote scenarios hand-computed (3x6 banner, 12 ft channel letters, install), minimum charge, floor flag, 390px width. Default markups labelled examples from public advice, user sets own.",
+   "evidence_refs": [
+    "S1",
+    "S4",
+    "S7"
+   ],
+   "score": 27,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D02",
+   "niche": "sign makers",
+   "name": "Proof Approval and Revision Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Tracks each proof version, how the customer approved it (email, signature, reply text), who approved and when, counts revisions against the free allowance in your policy and starts the turnaround clock only at approval.",
+   "persona": "Sign or print shop owner and counter staff",
+   "pain_points": "Customers dispute errors after approval; revisions run for weeks; turnaround defined as days after approval",
+   "pitch_points": "Approval evidence in one place; revision charge flag; due date from approval; customer reminder list",
+   "features": [
+    "Job: customer, description, proof versions with date, file name/note",
+    "Approval record: method, approved by, timestamp, wording pasted",
+    "Policy fields: free revision rounds, revision rate, turnaround days after approval, 'errors after approval' clause text",
+    "Alerts: revisions over allowance, proofs waiting for customer more than N days",
+    "Due-date calculator; print approval form; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 6 jobs, revision counts and charge flags, due date from approval (skip weekends option), waiting-N-days list, 390px width. Clause text is editable and not legal advice.",
+   "evidence_refs": [
+    "S3",
+    "S2"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D03",
+   "niche": "sign makers",
+   "name": "Vehicle Wrap and Fleet Quote Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Workbook that quotes vehicle graphics by area, install hours and design hours with removal and fleet-discount options and an itemized per-vehicle quote, so wraps are priced from hours not guesses.",
+   "persona": "Sign shop doing vehicle lettering, wraps and fleets",
+   "pain_points": "Wrap hours vary 20-40; pricing mixes per-hour and per-sq-ft; fleet discounts unverified",
+   "pitch_points": "Itemized quote; install hours calculator by vehicle type; fleet discount tester; margin per vehicle",
+   "features": [
+    "Vehicle table: type, surface area, curve factor, install hours (user editable)",
+    "Cost lines: film (cast vs calendared uplift), laminate, design hours, install hours, removal hourly",
+    "Fleet: number of vehicles, discount %, total and margin",
+    "Quote sheet per vehicle; margin check vs user target",
+    "Reference panel with source ranges labelled examples"
+   ],
+   "build_spec": "openpyxl live formulas, validation; LibreOffice recalc with hand-computed 3-vehicle fleet. Ranges ($12-$16/sq ft, 10-25% fleet discount) shown only as labelled examples.",
+   "evidence_refs": [
+    "S6",
+    "S1"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D04",
+   "niche": "sign makers",
+   "name": "Material Waste and Yield Log",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Job-level scrap log by material that turns your actual yield into a waste factor for quotes and shows monthly dollars lost to offcuts.",
+   "persona": "Sign shop owner who suspects scrap is eating margin",
+   "pain_points": "Waste quoted at 5-10% by rule of thumb; sources say track your own for a month",
+   "pitch_points": "Real waste % by material; $ lost per month; quote factor to paste into your calculator",
+   "features": [
+    "Log: job, material, sheet/roll size, used area, scrap area, reusable offcut flag",
+    "Yield % and waste % by material and by month",
+    "Dollar value of unusable scrap; reusable drop inventory list",
+    "Recommended quote waste factor (rolling 30/90 day)",
+    "Sample data and charts"
+   ],
+   "build_spec": "openpyxl live formulas (SUMIFS), charts; LibreOffice recalc with 20 hand-computed jobs.",
+   "evidence_refs": [
+    "S7"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D05",
+   "niche": "sign makers",
+   "name": "Sign Permit and Install Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Tracks each sign job's permit status (fee, submitted, approved, electrical contractor needed, inspection, expiry) and install booking so no sign goes up without a permit or after one lapses.",
+   "persona": "Sign shop handling permits and installs",
+   "pain_points": "Permit fees and rules vary by city; installing without a permit can double fees; permits expire",
+   "pitch_points": "One list of permits by city; due-dates; install calendar; fee pass-through to quotes",
+   "features": [
+    "Job and city, permit type, fee, submitted, approved, expiry (user entered rule, e.g. 6 months)",
+    "Flags: electrical contractor required, inspection requested/passed, no permit but install booked",
+    "Install schedule with crew and equipment (bucket truck) fields",
+    "City rule notes (user-entered fee, lead time)",
+    "CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 8 jobs, expiry and no-permit flags, date maths, 390px width. Banner: rules vary, confirm with the city.",
+   "evidence_refs": [
+    "S5"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D06",
+   "niche": "locksmiths",
+   "name": "Upfront Written Quote and Job Ticket",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Phone-first itemized quote (service call, labor, parts, after-hours, travel) with a customer approval timestamp, a lock on the price unless the customer re-approves any change, and a printable invoice.",
+   "persona": "Independent mobile locksmith competing with fake listings",
+   "pain_points": "Bait-and-switch scams damage trust; customers want the full price in writing before work",
+   "pitch_points": "Itemized quote in 60 seconds; price lock; approval record; invoice",
+   "features": [
+    "Quote lines from your own price list; after-hours and travel rules",
+    "Customer approval: typed name/tap and timestamp; price lock",
+    "Change flow: new line needs re-approval before total changes",
+    "Invoice/receipt print; job history; CSV",
+    "Business trust block: licence number field, insurance statement fields"
+   ],
+   "build_spec": "Single-file HTML. Tests: 5 jobs, itemized totals hand-computed, after-hours uplift, change requires re-approval, 390px width. No technical or bypass content.",
+   "evidence_refs": [
+    "L3",
+    "L1"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin only: quoting, work orders and records. No lock-bypass or technical entry content. Record rules vary by state/locality: user enters them; not legal advice."
+  },
+  {
+   "id": "d20261207-D07",
+   "niche": "locksmiths",
+   "name": "Locksmith Price List and Annual Increase Planner",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Spreadsheet to build your price list from cost per job (drive time, fuel, parts, overhead), compare it to consumer price ranges and plan a 3-5% annual increase without losing margin.",
+   "persona": "Solo or small-team locksmith setting prices",
+   "pain_points": "Public ranges ($35-$100 service call, $50-$100/h) are consumer guides not margins; quick lockouts hide drive-time cost",
+   "pitch_points": "True cost per job; service call fee that covers travel; after-hours uplift; price increase scenario",
+   "features": [
+    "Inputs: vehicle cost per km, hourly cost, average drive time, insurance, tools, subscriptions",
+    "Job types: lockout, rekey, install, key programming with parts cost",
+    "Price list builder with target margin; compare to your market column",
+    "Annual increase scenario (3-5% example) and break-even jobs per week",
+    "Printable price sheet"
+   ],
+   "build_spec": "openpyxl live formulas, validation; LibreOffice recalc with hand-computed lockout example (35 min drive + 20 min work). Ranges are labelled references.",
+   "evidence_refs": [
+    "L1",
+    "L7"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin only: quoting, work orders and records. No lock-bypass or technical entry content. Record rules vary by state/locality: user enters them; not legal advice."
+  },
+  {
+   "id": "d20261207-D08",
+   "niche": "locksmiths",
+   "name": "Work Order and ID Record Log",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Work order log that records the type of ID checked, the service performed and signatures, with fields set up by you for your state's record rules and a retention reminder.",
+   "persona": "Licensed locksmith or shop owner needing clean records",
+   "pain_points": "Rules differ by state; records can be requested by licensing bodies or police; paper logs get lost",
+   "pitch_points": "Complete work orders; searchable history; export for inspection; retention reminders",
+   "features": [
+    "Fields (editable): date, customer name, address, service, ID type checked and last 4 characters only, vehicle VIN if applicable (user toggle), technician, signature line",
+    "Rules panel: user types the local requirement, source and date checked",
+    "Search/filter by date, technician, service type; CSV export",
+    "Retention reminder with user-set years",
+    "Print work order"
+   ],
+   "build_spec": "Single-file HTML. Tests: 10 records, search filters, export, retention due-date maths, 390px width. Stores minimal ID data by design; banner: check local law; not legal advice.",
+   "evidence_refs": [
+    "L5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin only: quoting, work orders and records. No lock-bypass or technical entry content. Record rules vary by state/locality: user enters them; not legal advice."
+  },
+  {
+   "id": "d20261207-D09",
+   "niche": "locksmiths",
+   "name": "Key Control Register and Records Ownership Pack",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Register for commercial key control (who holds which key, issued and returned dates, audits) plus a fill-in clause sheet that settles who owns key records and where bitting schedules are stored.",
+   "persona": "Commercial locksmith or property manager running key control",
+   "pain_points": "Ownership of bitting lists is disputed; insider destroyed registers; records must be secure and off-site",
+   "pitch_points": "Issue/return log; audit sheet; ownership clause; records storage checklist",
+   "features": [
+    "Key register: key ID/stamp, door/area group, holder, issued, returned, status",
+    "Audit sheet: expected vs found, discrepancy log",
+    "Records ownership and storage clause sheet with blanks (who holds records, backups, transfer on contract end)",
+    "Storage checklist: off-site, encrypted/password, access list, update on change",
+    "No bitting data included: a note to keep such data in the customer's secured system"
+   ],
+   "build_spec": "openpyxl live formulas, conditional formatting; LibreOffice recalc with 30 keys; clause sheet as docx-style sheet in workbook. Not legal advice.",
+   "evidence_refs": [
+    "L6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin only: quoting, work orders and records. No lock-bypass or technical entry content. Record rules vary by state/locality: user enters them; not legal advice."
+  },
+  {
+   "id": "d20261207-D10",
+   "niche": "glass and window installers",
+   "name": "Window Job Quote and Margin Calculator",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Per-opening workbook that prices glass, units, labor, setup and permit, shows job margin versus your bid margin and penalizes small jobs automatically.",
+   "persona": "Replacement window installer or glazier",
+   "pain_points": "Small jobs cost the same to estimate and set up; no window-specific margin benchmark; estimates miss details like wall thickness",
+   "pitch_points": "Margin visible at quote time; small-job surcharge; bid vs actual comparison",
+   "features": [
+    "Openings table: size, type, glass spec, unit cost, install hours, extras (trim, wall depth factor)",
+    "Job costs: setup/travel fixed, permit, disposal, overhead %",
+    "Margin vs target; recommended price; small-job surcharge suggestion",
+    "Actuals sheet: post-job costs and margin variance",
+    "Customer quote page"
+   ],
+   "build_spec": "openpyxl live formulas; LibreOffice recalc with hand-computed 2-window and 12-window jobs. NREL $600 average shown only as labelled reference.",
+   "evidence_refs": [
+    "G2",
+    "G1"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D11",
+   "niche": "glass and window installers",
+   "name": "Special-Order and Lead-Time Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Tracks every special-order unit from order to delivery with the lead time confirmed in writing, a buffer you set, backup supplier notes and customer update messages when dates slip.",
+   "persona": "Window installer or glass shop ordering custom units",
+   "pain_points": "Custom windows take 6-16 weeks; reorders take as long as originals; customers call for updates",
+   "pitch_points": "Never promise an install date you cannot hold; delay alerts; customer message drafts",
+   "features": [
+    "Order: job, supplier, order date, written lead time quote (weeks), confirmation reference, buffer days",
+    "Computed promise date; status (ordered, in production, shipped, received, inspected)",
+    "Delay alerts and update message templates",
+    "Received inspection checklist (damage, size, spec); remake/reorder record",
+    "CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 8 orders, promise-date maths with buffers, delay flags, remake record, 390px width.",
+   "evidence_refs": [
+    "G3"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D12",
+   "niche": "glass and window installers",
+   "name": "Warranty and IGU Claim Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Tracks sealed-unit and glass breakage claims with the supplier's terms (period, exclusions, labor not covered), photo checklist, claim steps, outcome and the cost you absorbed.",
+   "persona": "Installer handling callbacks and manufacturer claims",
+   "pain_points": "Warranties exclude labor, lifts, tempered glass; claims rejected for installation error; costs absorbed unseen",
+   "pitch_points": "Claim steps never missed; cost of callbacks visible; supplier comparison",
+   "features": [
+    "Job and unit details: order number, install date, supplier, warranty period (user)",
+    "Claim: date reported, fault, photos list, inspection/return required, status",
+    "Exclusion checklist (labor, lift, tempered, breakage, installation error) and decision",
+    "Cost absorbed and recovered; report by supplier",
+    "Customer letter drafts; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 8 claims, warranty-expiry logic, cost absorbed totals by supplier, 390px width. Supplier terms are entered by the user, not asserted.",
+   "evidence_refs": [
+    "G4"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D13",
+   "niche": "glass and window installers",
+   "name": "Site Measure and Survey Checklist Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Printable per-opening measure sheet and survey checklist (sizes, wall depth, existing frame, access, hidden damage notes, photos list) with a hidden-damage change-order form.",
+   "persona": "Estimator or installer doing site surveys",
+   "pain_points": "Mismeasure causes remakes; hidden damage requires written change orders",
+   "pitch_points": "One sheet per opening; photo list; change-order form; sign-off",
+   "features": [
+    "Measure sheet: width/height at 3 points, squareness, wall depth, sill and trim notes",
+    "Survey checklist: access, parking, protection, existing glass type, safety glass requirements note (check local code)",
+    "Hidden damage and change-order form with price and approval",
+    "Photo checklist; customer sign-off page",
+    "Remake-prevention double-check box"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. No code-compliance claims.",
+   "evidence_refs": [
+    "G7",
+    "G5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261207-D14",
+   "niche": "glass and window installers",
+   "name": "Deposit, Progress Payment and Change Order Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Fill-in pack with a payment schedule builder, change order form, final inspection sign-off and a jurisdiction notes page where you record your own deposit and cancellation rules.",
+   "persona": "Small window and glass contractor writing contracts",
+   "pain_points": "Deposit advice conflicts (10% vs 25-40%); change orders handled verbally; cancellation rules vary",
+   "pitch_points": "Payment schedule in minutes; written change orders; sign-off at completion",
+   "features": [
+    "Payment schedule builder (deposit, on order, on delivery, on completion) with blanks",
+    "Change order form and hidden-damage clause",
+    "Final inspection and completion sign-off",
+    "Jurisdiction page: deposit limits, cancellation period, licence rules entered by contractor with source/date",
+    "Disclaimer: not legal advice; have local requirements checked"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. No jurisdiction-specific legal claims.",
+   "evidence_refs": [
+    "G5"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no sign, locksmith or glazing products). Nearest generic: LocalPro local trades site builder, FlatRate Builder (HVAC/plumbing pricebook), Estimate Chaser. Other lanes' plans for today not pushed at planning time."
+  }
+ ]
+}
