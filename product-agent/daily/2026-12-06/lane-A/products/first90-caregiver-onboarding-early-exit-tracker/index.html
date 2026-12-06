@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First90 - Caregiver Onboarding and Early-Exit Tracker</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#7c3aed;--acc2:#ede9fe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:22px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+textarea.out{min-height:130px}.log{font-size:13px;margin:4px 0}
+.bar{display:inline-block;height:12px;background:var(--acc);border-radius:3px;vertical-align:middle}
+.ck{display:grid;grid-template-columns:minmax(120px,1.4fr) auto minmax(130px,1fr) auto;gap:6px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (max-width:600px){.ck{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="top"><h1>First90</h1><p>Administrative tracker for the first 90 days of a new caregiver: onboarding steps, who is stalling, who has gone quiet, early exits and what a departure costs. Steps and numbers are yours. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="dash" class="on">Needs attention</button><button data-t="cg">Caregivers</button><button data-t="ms">Onboarding steps</button><button data-t="rep">Turnover and cost</button><button data-t="msg">Messages</button><button data-t="data">Import / export</button><button data-t="help">How it works</button></div>
+
+<section id="t-dash">
+ <div class="card"><div class="kpi" id="kpi"></div><p class="note" id="sampleNote"></p></div>
+ <div class="card"><h2>Flagged caregivers</h2><p class="mut" id="flagNote"></p><div class="tw"><table id="flagTbl"></table></div></div>
+ <div class="card"><h2>All active caregivers</h2><div class="tw"><table id="actTbl"></table></div></div>
+</section>
+
+<section id="t-cg" class="hidden">
+ <div class="card"><h2>Add a caregiver</h2><div id="draftForm"></div><div class="row"><button class="btn" id="addCg">Add caregiver</button><span class="mut" id="n_msg"></span></div></div>
+ <div class="card" id="editCard" style="display:none"></div>
+ <div class="card"><h2>All caregivers</h2><div class="grid"><div><label>Search name</label><input id="q"></div><div><label>Show</label><select id="f_st"><option value="all">Active and separated</option><option value="active">Active only</option><option value="separated">Separated only</option></select></div></div><div class="tw"><table id="allTbl"></table></div></div>
+</section>
+
+<section id="t-ms" class="hidden">
+ <div class="card"><h2>Onboarding steps (yours)</h2><p class="note">Each step is due a number of days after the caregiver's start date. The starting list is an EXAMPLE: rename, remove or add steps to match your own process.</p><div class="tw"><table id="msTbl"></table></div><div class="row"><input id="ms_new" placeholder="New step name" style="max-width:240px"><input id="ms_days" type="number" min="0" placeholder="Due day" style="max-width:110px"><button class="btn" id="addMs">Add step</button></div></div>
+ <div class="card"><h2>Flag settings</h2><div class="grid"><div><label>Agency name (for messages)</label><input id="s_agency"></div><div><label>Stalled when overdue by more than (days)</label><input type="number" min="0" id="s_stall"></div><div><label>No-contact flag after (days)</label><input type="number" min="1" id="s_noc"></div><div><label>Early exit means left within (days)</label><input type="number" min="1" id="s_early"></div></div></div>
+</section>
+
+<section id="t-rep" class="hidden">
+ <div class="card"><h2>Turnover for a period</h2><div class="grid"><div><label>Period start</label><input type="date" id="s_ps"></div><div><label>Period end</label><input type="date" id="s_pe"></div><div><label>Recruiting cost per hire (your figure)</label><input type="number" min="0" id="s_rec"></div><div><label>Training cost per hire (your figure)</label><input type="number" min="0" id="s_trn"></div><div><label>Overtime / cover cost per departure (your figure)</label><input type="number" min="0" id="s_ot"></div></div><div class="kpi" id="repKpi" style="margin-top:10px"></div><p class="mut" id="repNote"></p></div>
+ <div class="card"><h2 id="earlyTitle">Early exits by week of tenure</h2><div class="tw"><table id="earlyTbl"></table></div></div>
+</section>
+
+<section id="t-msg" class="hidden">
+ <div class="card"><h2>Check-in message</h2><div class="grid"><div><label>Caregiver</label><select id="m_cg"></select></div><div><label>Message</label><select id="m_type"><option value="chk">Friendly check-in</option><option value="step">Reminder for an outstanding step</option><option value="wel">Welcome</option></select></div></div><label style="margin-top:8px">Message (edit before sending)</label><textarea class="out" id="m_out"></textarea><div class="row"><button class="btn" id="copyMsg">Copy message</button><span class="mut" id="m_note"></span></div></div>
+ <div class="card"><h2>Templates (edit freely)</h2><p class="mut">Placeholders: {name} {milestone} {due} {agency}. Write your own wording.</p><div id="tplForm"></div></div>
+</section>
+
+<section id="t-data" class="hidden"><div class="card"><h2>Import and export</h2><p class="mut">CSV columns: name, phone, start, status, end_date, notes. Status is active or separated. Step completions are kept in the JSON backup, not the CSV.</p><div class="row"><button class="btn" id="expcsv">Export CSV</button><label class="btn">Import CSV<input type="file" id="impcsv" accept=".csv,text/csv" style="display:none"></label><button class="btn sec" id="expjson">Backup JSON</button><label class="btn">Restore JSON<input type="file" id="impjson" accept=".json,application/json" style="display:none"></label><button class="btn sec" id="clearSample">Remove sample data</button></div><p class="mut" id="d_msg"></p></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How First90 works</h2>
+<p><b>Administrative tool only.</b> First90 tracks onboarding steps, contact dates and departures that you enter. It gives no employment, labour-law, safety or care guidance: rules differ by state and country, so check yours.</p>
+<p><b>Step due date</b> = start date + the step's due day. A step is <b>overdue</b> when today is after its due date and it is not done, and <b>stalled</b> when it is overdue by more than your grace days.</p>
+<p><b>No-contact flag:</b> an active caregiver whose last logged contact (or start date, if none) is more than your set number of days ago.</p>
+<p><b>Turnover rate</b> = separations in the period / average headcount, where average headcount = (headcount on the first day + headcount still on the roster after the last day) / 2. Separated caregivers need an end date to be counted. <b>Cost per departure</b> = recruiting + training + overtime figures you type in; First90 contains no cost figures of its own.</p>
+<p><b>Early exits</b> are separations within your "early exit" number of days of the start date, grouped by week of tenure (days 0-6 = week 1).</p>
+<p><b>Honest notes.</b> Industry turnover figures you may see elsewhere come from vendors and surveys of varying quality: they are not targets and none are built in. Names and phone numbers are personal data stored in this browser: protect the device and back up with Backup JSON. Sample data is fictional.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function pd(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&new Date(pd(s)).toISOString().slice(0,10)===s;}
+function dayDiff(a,b){return Math.round((pd(b)-pd(a))/86400000);}
+function addDays(s,n){var d=new Date(pd(s));d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function byId(a,id){return (a||[]).filter(function(x){return x.id===id;})[0];}
+function isActive(c){return c.status!=='separated';}
+function dueOf(c,m){return validDate(c.start)?addDays(c.start,Math.round(num(m.days))):'';}
+function steps(D,c,today){return (D.milestones||[]).map(function(m){var due=dueOf(c,m),done=(c.done&&validDate(c.done[m.id]))?c.done[m.id]:'',st,over=null;
+  if(done)st='done';else if(!due)st='nodate';else{over=dayDiff(due,today);st=over>num(D.S.stall)?'stalled':(over>0?'overdue':'pending');}
+  return {m:m,due:due,done:done,state:st,over:over};});}
+function lastContact(c){var l=(c.contacts||[]).filter(function(x){return validDate(x.date);}).map(function(x){return x.date;}).sort();return l.length?l[l.length-1]:'';}
+function gap(c,today){var l=lastContact(c)||(validDate(c.start)?c.start:'');return l?dayDiff(l,today):null;}
+function info(D,c,today){var s=steps(D,c,today),act=isActive(c),g=gap(c,today),od=s.filter(function(x){return x.state==='overdue'||x.state==='stalled';}),st=s.filter(function(x){return x.state==='stalled';}),pend=s.filter(function(x){return x.state!=='done';}).sort(function(a,b){return (a.due||'9999').localeCompare(b.due||'9999');});
+  return {c:c,steps:s,active:act,doneCount:s.filter(function(x){return x.state==='done';}).length,total:s.length,overdue:act?od.length:0,stalled:act?st.length:0,gap:g,noContact:act&&g!==null&&g>num(D.S.noc),next:pend[0]||null,lastContact:lastContact(c),flagged:act&&(st.length>0||(g!==null&&g>num(D.S.noc)))};}
+function allInfo(D,today){return (D.caregivers||[]).map(function(c){return info(D,c,today);});}
+function flagged(D,today){return allInfo(D,today).filter(function(i){return i.flagged;}).sort(function(a,b){return (b.stalled-a.stalled)||((b.gap||0)-(a.gap||0));});}
+function summary(D,today){var L=allInfo(D,today).filter(function(i){return i.active;});return {active:L.length,withStalled:L.filter(function(i){return i.stalled>0;}).length,noContact:L.filter(function(i){return i.noContact;}).length,overdueSteps:L.reduce(function(a,i){return a+i.overdue;},0),stalledSteps:L.reduce(function(a,i){return a+i.stalled;},0),flagged:L.filter(function(i){return i.flagged;}).length};}
+function tenureDays(c){return (c.status==='separated'&&validDate(c.start)&&validDate(c.end))?dayDiff(c.start,c.end):null;}
+function earlyByWeek(D){var e=Math.max(1,Math.round(num(D.S.early,90))),n=Math.floor(e/7)+1,w=[],i;for(i=0;i<n;i++)w.push(0);var tot=0;(D.caregivers||[]).forEach(function(c){var t=tenureDays(c);if(t!==null&&t>=0&&t<=e){w[Math.floor(t/7)]++;tot++;}});return {weeks:w,total:tot};}
+function headStart(D,ps){return (D.caregivers||[]).filter(function(c){if(!validDate(c.start)||c.start>ps)return false;if(c.status==='separated'){if(!validDate(c.end))return false;return c.end>=ps;}return true;}).length;}
+function headEnd(D,pe){return (D.caregivers||[]).filter(function(c){if(!validDate(c.start)||c.start>pe)return false;if(c.status==='separated'){if(!validDate(c.end))return false;return c.end>pe;}return true;}).length;}
+function turnover(D,ps,pe){if(!validDate(ps)||!validDate(pe)||pe<ps)return {error:'Choose a valid period (end on or after start).'};var seps=(D.caregivers||[]).filter(function(c){return c.status==='separated'&&validDate(c.end)&&c.end>=ps&&c.end<=pe;}),hs=headStart(D,ps),he=headEnd(D,pe),avg=(hs+he)/2,early=Math.max(1,Math.round(num(D.S.early,90))),ec=seps.filter(function(c){var t=tenureDays(c);return t!==null&&t<=early;}).length,cpd=num(D.S.rec)+num(D.S.trn)+num(D.S.ot);
+  return {seps:seps.length,headStart:hs,headEnd:he,avg:avg,rate:avg>0?seps.length/avg:null,earlyInPeriod:ec,costPer:cpd,total:seps.length*cpd,missingEnd:(D.caregivers||[]).filter(function(c){return c.status==='separated'&&!validDate(c.end);}).length};}
+function addContact(c,date,note){c.contacts=c.contacts||[];c.contacts.push({date:date,note:note||''});return c;}
+function fill(tpl,i,D){var n=i.next,c=i.c;return String(tpl||'').replace(/\{name\}/g,c.name||'').replace(/\{milestone\}/g,n?n.m.name:'').replace(/\{due\}/g,n&&n.due?n.due:'').replace(/\{agency\}/g,(D.S&&D.S.agency)||'');}
+function csvQ(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function parseCSV(text){var rows=[],row=[],f='',q=false,i=0;text=String(text||'').replace(/^﻿/,'');for(;i<text.length;i++){var ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch==='"')q=true;else if(ch===','){row.push(f);f='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';rows.push(row);row=[];}else f+=ch;}if(f!==''||row.length){row.push(f);rows.push(row);}return rows.filter(function(r){return r.some(function(x){return x.trim()!=='';});});}
+function cgCSV(D){var out=[['name','phone','start','status','end_date','notes']];(D.caregivers||[]).forEach(function(c){out.push([c.name,c.phone,c.start,c.status||'active',c.end||'',c.notes||'']);});return out.map(function(r){return r.map(csvQ).join(',');}).join('\n');}
+function importCG(D,text,newId){var rows=parseCSV(text);if(rows.length<2)return {added:0,skipped:0,dupes:0,error:'No rows found'};var h=rows[0].map(function(x){return x.trim().toLowerCase();}),ix=function(n){return h.indexOf(n);};if(ix('name')<0||ix('start')<0)return {added:0,skipped:0,dupes:0,error:'Needs name and start columns'};
+ var added=0,skipped=0,dupes=0,g=function(r,n){return ix(n)>=0?(r[ix(n)]||'').trim():'';};rows.slice(1).forEach(function(r){var nm=g(r,'name'),st=g(r,'start'),stat=(g(r,'status')||'active').toLowerCase(),en=g(r,'end_date');if(!nm||!validDate(st)||(stat!=='active'&&stat!=='separated')||(en&&!validDate(en))||(stat==='separated'&&en&&en<st)){skipped++;return;}
+  if((D.caregivers||[]).some(function(c){return c.name.toLowerCase()===nm.toLowerCase()&&c.start===st;})){dupes++;return;}
+  D.caregivers.push({id:newId(),name:nm,phone:g(r,'phone'),start:st,status:stat,end:stat==='separated'?en:'',notes:g(r,'notes'),done:{},contacts:[]});added++;});return {added:added,skipped:skipped,dupes:dupes};}
+//ENDCORE
+var KEY='first90.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var TPL={chk:'Hi {name},\n\nThis is {agency}. Just checking in to see how your first weeks are going. Is there anything you need from us? Reply here or call when you have a minute.\n\nThank you',step:'Hi {name},\n\nThis is {agency}. We still need "{milestone}" (it was due {due}). Can we help get it done this week?\n\nThank you',wel:'Hi {name},\n\nWelcome to {agency}. We are glad you are joining us. Your next step is "{milestone}" (due {due}). Call us any time with questions.\n\nThank you'};
+var MS0=[['Paperwork complete',2],['Orientation',3],['Shadow shift 1',5],['Shadow shift 2',7],['First solo shift',10],['Check-in day 7',7],['Check-in day 30',30],['Check-in day 60',60],['Check-in day 90',90]];
+function sample(){var ms=MS0.map(function(m,i){return {id:'m'+i,sample:1,name:m[0]+' (EXAMPLE)',days:m[1]};});
+ // [name,start offset,end offset|null,steps done count,contact offset|null]
+ var S=[['Alex Kim',-2,null,0,null],['Pat Lee',-10,null,0,-5],['Sam Ortiz',-10,null,2,-2],['Kim Duarte',-20,null,4,-20],['Jo Nguyen',-121,null,8,null],['Dee Shaw',-121,null,9,-5],['Ali Khan',-3,null,0,null],['Ravi Patel',-121,-107,5,-110],['Eva Stone',-90,-87,1,null],['Tom Clark',-81,-41,5,-60],['Nia Brooks',-171,-20,9,-25],['Lee Chan',-29,-22,3,-23]];
+ var cg=S.map(function(s,i){var start=addDays(TODAY,s[1]);var done={};ms.slice(0,s[3]).forEach(function(m){done[m.id]=addDays(start,m.days);});if(s[4]===null&&s[3]===0&&i===6)s[4]=null;
+  return {id:'c'+i,sample:1,name:s[0]+' (sample)',phone:'555-02'+pad(i),start:start,status:s[2]===null?'active':'separated',end:s[2]===null?'':addDays(TODAY,s[2]),notes:'',done:done,contacts:s[4]===null?[]:[{date:addDays(TODAY,s[4]),note:'Check-in call'}]};});
+ return {S:{agency:'Sample Agency (EXAMPLE)',stall:3,noc:14,early:90,ps:addDays(TODAY,-90),pe:TODAY,rec:'',trn:'',ot:'',tpl:JSON.parse(JSON.stringify(TPL))},milestones:ms,caregivers:cg};}
+var D=ld()||sample();if(!D.S)D.S={agency:'',stall:3,noc:14,early:90,ps:addDays(TODAY,-90),pe:TODAY,rec:'',trn:'',ot:''};if(!D.S.tpl)D.S.tpl={};Object.keys(TPL).forEach(function(k){if(typeof D.S.tpl[k]!=='string')D.S.tpl[k]=TPL[k];});['milestones','caregivers'].forEach(function(k){if(!D[k])D[k]=[];});
+var DRAFT={name:'',phone:'',start:TODAY},EDIT=null;
+var STL={done:'Done',pending:'Pending',overdue:'Overdue',stalled:'Stalled',nodate:'No date'},STC={done:'g',pending:'g',overdue:'a',stalled:'r',nodate:'a'};
+function spill(s){return '<span class="pill '+STC[s.state]+'">'+STL[s.state]+(s.state==='overdue'||s.state==='stalled'?' '+s.over+' d':'')+'</span>';}
+function nextTxt(i){return i.next?esc(i.next.m.name)+' <span class="mut">'+esc(i.next.due)+'</span>':'<span class="mut">all done</span>';}
+function flagsTxt(i){var f=[];if(i.stalled)f.push('<span class="pill r">'+i.stalled+' stalled</span>');else if(i.overdue)f.push('<span class="pill a">'+i.overdue+' overdue</span>');if(i.noContact)f.push('<span class="pill r">No contact '+i.gap+' d</span>');return f.join(' ')||'<span class="pill g">On track</span>';}
+function renderDash(){var S=summary(D,TODAY);$('kpi').innerHTML='<div><span class="mut">Active caregivers</span><b>'+S.active+'</b></div><div><span class="mut">With a stalled step</span><b style="color:'+(S.withStalled?'var(--bad)':'inherit')+'">'+S.withStalled+'</b></div><div><span class="mut">No recent contact</span><b style="color:'+(S.noContact?'var(--bad)':'inherit')+'">'+S.noContact+'</b></div><div><span class="mut">Overdue steps</span><b>'+S.overdueSteps+'</b></div>';
+ $('sampleNote').textContent=D.caregivers.some(function(c){return c.sample;})?'Fictional sample caregivers are loaded so you can see how it works. Remove them on the Import / export tab.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ var F=flagged(D,TODAY);$('flagNote').textContent='Stalled = a step overdue by more than '+num(D.S.stall)+' days. No contact = nothing logged for more than '+num(D.S.noc)+' days.';
+ var btns=function(i){return '<button class="btn sec" data-ctoday="'+i.c.id+'">Contacted today</button> <button class="btn sec" data-ed="'+i.c.id+'">Open</button>';};
+ $('flagTbl').innerHTML='<tr><th>Caregiver</th><th>Start</th><th>Flags</th><th>Next step</th><th>Last contact</th><th></th></tr>'+(F.length?F.map(function(i){return '<tr><td>'+esc(i.c.name)+'<div class="mut">'+esc(i.c.phone)+'</div></td><td>'+esc(i.c.start)+'</td><td>'+flagsTxt(i)+'</td><td>'+nextTxt(i)+'</td><td>'+(i.lastContact?esc(i.lastContact):'<span class="mut">none</span>')+'</td><td>'+btns(i)+'</td></tr>';}).join(''):'<tr><td colspan="6" class="mut">Nobody is flagged.</td></tr>');
+ var A=allInfo(D,TODAY).filter(function(i){return i.active;}).sort(function(a,b){return (b.c.start||'').localeCompare(a.c.start||'');});
+ $('actTbl').innerHTML='<tr><th>Caregiver</th><th>Start</th><th>Day</th><th>Steps done</th><th>Status</th><th></th></tr>'+(A.length?A.map(function(i){return '<tr><td>'+esc(i.c.name)+'</td><td>'+esc(i.c.start)+'</td><td>'+(validDate(i.c.start)?dayDiff(i.c.start,TODAY):'')+'</td><td>'+i.doneCount+' / '+i.total+'</td><td>'+flagsTxt(i)+'</td><td><button class="btn sec" data-ed="'+i.c.id+'">Open</button></td></tr>';}).join(''):'<tr><td colspan="6" class="mut">No active caregivers.</td></tr>');}
+function draftForm(){var a='data-w="draft" data-k="';return '<div class="grid"><div><label>Caregiver name</label><input '+a+'name" value="'+esc(DRAFT.name)+'"></div><div><label>Phone</label><input '+a+'phone" value="'+esc(DRAFT.phone)+'"></div><div><label>Start date</label><input type="date" '+a+'start" value="'+esc(DRAFT.start)+'"></div></div>';}
+function stepRows(c){return steps(D,c,TODAY).map(function(s){return '<div class="ck"><div>'+esc(s.m.name)+'</div><div class="mut">due '+esc(s.due||'-')+'</div><div><input type="date" data-done="'+s.m.id+'" value="'+esc(s.done)+'"></div><div><span data-st="'+s.m.id+'">'+spill(s)+'</span> <button class="btn sec" data-today="'+s.m.id+'">Done today</button></div></div>';}).join('')||'<p class="mut">No onboarding steps yet. Add some on the Onboarding steps tab.</p>';}
+function logHtml(c){var l=(c.contacts||[]).slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});return l.length?l.map(function(x){return '<div class="log">'+esc(x.date)+' - '+esc(x.note)+'</div>';}).join(''):'<div class="mut">No contact logged yet.</div>';}
+function renderEdit(){var c=$('editCard');if(!EDIT){c.style.display='none';c.innerHTML='';return;}var cg=byId(D.caregivers,EDIT);if(!cg){EDIT=null;c.style.display='none';return;}c.style.display='';
+ if(c.dataset.id!==cg.id){c.dataset.id=cg.id;c.innerHTML='<h2>'+esc(cg.name)+'</h2><div class="grid"><div><label>Name</label><input data-e="name" value="'+esc(cg.name)+'"></div><div><label>Phone</label><input data-e="phone" value="'+esc(cg.phone)+'"></div><div><label>Start date</label><input type="date" data-e="start" value="'+esc(cg.start)+'"></div><div><label>Status</label><select data-e="status"><option value="active"'+(isActive(cg)?' selected':'')+'>Active</option><option value="separated"'+(isActive(cg)?'':' selected')+'>Separated</option></select></div><div><label>End date (if separated)</label><input type="date" data-e="end" value="'+esc(cg.end||'')+'"></div></div><label style="margin-top:8px">Notes (administrative only)</label><textarea data-e="notes">'+esc(cg.notes||'')+'</textarea><h3>Onboarding checklist</h3><div id="ed_steps">'+stepRows(cg)+'</div><h3>Contact log</h3><div class="row"><input type="date" id="cl_date" value="'+TODAY+'" style="max-width:170px"><input id="cl_note" placeholder="Note (optional)" style="max-width:300px"><button class="btn" id="cl_add">Log contact</button></div><div id="ed_log">'+logHtml(cg)+'</div><div class="row"><button class="btn sec" id="closeEd">Close</button><button class="btn del" data-delcg="'+cg.id+'">Delete caregiver</button></div>';}
+ else{var sp=c.querySelectorAll('[data-st]');Array.prototype.forEach.call(sp,function(e){var s=steps(D,cg,TODAY).filter(function(x){return x.m.id===e.dataset.st;})[0];if(s)e.innerHTML=spill(s);});}}
+function renderAllTbl(){var q=$('q').value.trim().toLowerCase(),f=$('f_st').value;var L=allInfo(D,TODAY).filter(function(i){return (!q||i.c.name.toLowerCase().indexOf(q)>=0)&&(f==='all'||(f==='active')===i.active);}).sort(function(a,b){return (b.c.start||'').localeCompare(a.c.start||'');});
+ $('allTbl').innerHTML='<tr><th>Caregiver</th><th>Start</th><th>Status</th><th>End / tenure</th><th>Steps</th><th></th></tr>'+(L.length?L.map(function(i){var t=tenureDays(i.c);return '<tr><td>'+esc(i.c.name)+'</td><td>'+esc(i.c.start)+'</td><td>'+(i.active?'Active':'Separated')+'</td><td>'+(i.active?'':(esc(i.c.end||'no end date')+(t!==null?' ('+t+' d)':'')))+'</td><td>'+i.doneCount+' / '+i.total+'</td><td><button class="btn sec" data-ed="'+i.c.id+'">Open</button></td></tr>';}).join(''):'<tr><td colspan="6" class="mut">No caregivers match.</td></tr>');}
+function renderMs(){var t=$('msTbl');if(!(t.contains(document.activeElement)&&t.dataset.n===String(D.milestones.length))){t.dataset.n=D.milestones.length;t.innerHTML='<tr><th>Step</th><th>Due day (after start)</th><th></th></tr>'+(D.milestones.length?D.milestones.map(function(m){return '<tr><td><input data-m="'+m.id+'" data-f="name" value="'+esc(m.name)+'"></td><td><input type="number" min="0" data-m="'+m.id+'" data-f="days" value="'+esc(m.days)+'"></td><td><button class="btn del" data-dm="'+m.id+'">Remove</button></td></tr>';}).join(''):'<tr><td colspan="3" class="mut">No steps.</td></tr>');}
+ ['agency','stall','noc','early'].forEach(function(k){var e=$('s_'+k);if(document.activeElement!==e)e.value=D.S[k]==null?'':D.S[k];});}
+function renderRep(){['ps','pe','rec','trn','ot'].forEach(function(k){var e=$('s_'+k);if(document.activeElement!==e)e.value=D.S[k]==null?'':D.S[k];});
+ var T=turnover(D,D.S.ps,D.S.pe),k=$('repKpi');if(T.error){k.innerHTML='';$('repNote').textContent=T.error;}else{
+  var pct=T.rate===null?'-':(Math.round(T.rate*1000)/10)+'%';k.innerHTML='<div><span class="mut">Separations</span><b>'+T.seps+'</b></div><div><span class="mut">Average headcount</span><b>'+(Math.round(T.avg*10)/10)+'</b></div><div><span class="mut">Turnover rate</span><b>'+pct+'</b></div><div><span class="mut">Early exits in period</span><b>'+T.earlyInPeriod+'</b></div><div><span class="mut">Cost per departure</span><b>'+(Math.round(T.costPer*100)/100)+'</b></div><div><span class="mut">Total departure cost</span><b>'+(Math.round(T.total*100)/100)+'</b></div>';
+  $('repNote').textContent='Headcount: '+T.headStart+' on the first day, '+T.headEnd+' still on the roster after the last day.'+(T.missingEnd?' '+T.missingEnd+' separated caregiver'+(T.missingEnd===1?' has':'s have')+' no end date and are not counted.':'')+(T.costPer===0?' Enter your own recruiting, training and overtime figures to see a cost.':'');}
+ var E=earlyByWeek(D),mx=Math.max.apply(null,E.weeks.concat([1]));$('earlyTitle').textContent='Early exits by week of tenure (left within '+num(D.S.early)+' days: '+E.total+' in total, all dates)';
+ $('earlyTbl').innerHTML='<tr><th>Week of tenure</th><th>Exits</th><th></th></tr>'+E.weeks.map(function(n,i){return '<tr><td>Week '+(i+1)+'</td><td>'+n+'</td><td><span class="bar" style="width:'+Math.round(n/mx*180)+'px"></span></td></tr>';}).join('');}
+function renderMsg(){var s=$('m_cg'),cv=s.value,A=allInfo(D,TODAY).sort(function(a,b){return (a.active===b.active?0:(a.active?-1:1))||a.c.name.localeCompare(b.c.name);});s.innerHTML=A.map(function(i){return '<option value="'+i.c.id+'">'+esc(i.c.name)+(i.active?'':' (separated)')+'</option>';}).join('');if(cv&&byId(D.caregivers,cv))s.value=cv;genMsg();
+ var t=$('tplForm');if(!t.contains(document.activeElement)&&!t.innerHTML){t.innerHTML=[['chk','Friendly check-in'],['step','Outstanding step'],['wel','Welcome']].map(function(x){return '<label>'+x[1]+'</label><textarea data-tpl="'+x[0]+'">'+esc(D.S.tpl[x[0]])+'</textarea>';}).join('');}}
+function genMsg(){var c=byId(D.caregivers,$('m_cg').value);$('m_out').value=c?fill(D.S.tpl[$('m_type').value],info(D,c,TODAY),D):'';}
+function renderAll(){renderDash();renderAllTbl();renderMs();renderRep();renderMsg();renderEdit();}
+function renderDraft(){$('draftForm').innerHTML=draftForm();}
+function touch(){sv();renderDash();renderAllTbl();renderRep();renderEdit();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.w){DRAFT[d.k]=t.value;return;}
+ if(d.e){var c=byId(D.caregivers,EDIT);c[d.e]=t.value;if(d.e==='status'&&t.value==='active')c.end=c.end;sv();renderDash();renderAllTbl();renderRep();return;}
+ if(d.done){var c2=byId(D.caregivers,EDIT);if(!c2.done)c2.done={};if(t.value)c2.done[d.done]=t.value;else delete c2.done[d.done];touch();return;}
+ if(d.m){var m=byId(D.milestones,d.m);m[d.f]=d.f==='days'?(t.value===''?'':num(t.value)):t.value;sv();renderDash();renderAllTbl();renderEdit();return;}
+ if(d.tpl){D.S.tpl[d.tpl]=t.value;sv();genMsg();return;}
+ if(t.id==='q'){renderAllTbl();return;}
+ if(t.id&&t.id.indexOf('s_')===0){var k=t.id.slice(2);D.S[k]=(k==='agency'||k==='ps'||k==='pe')?t.value:(t.value===''?'':num(t.value));sv();renderDash();renderRep();genMsg();}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='m_cg'||t.id==='m_type')genMsg();if(t.id==='f_st')renderAllTbl();if(t.dataset.e==='status'){renderAllTbl();}});
+function logC(id,date,note){var c=byId(D.caregivers,id);addContact(c,date,note);sv();renderAll();if(EDIT===id){var l=$('ed_log');if(l)l.innerHTML=logHtml(c);}}
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['dash','cg','ms','rep','msg','data','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.ctoday){logC(d.ctoday,TODAY,'Contacted');return;}
+ if(d.ed){EDIT=d.ed;$('editCard').dataset.id='';document.querySelector('#tabs [data-t=cg]').click();renderEdit();return;}
+ if(d.today){var c=byId(D.caregivers,EDIT);if(!c.done)c.done={};c.done[d.today]=TODAY;var inp=document.querySelector('#editCard [data-done="'+d.today+'"]');if(inp)inp.value=TODAY;touch();return;}
+ if(d.delcg){if(confirm('Delete this caregiver?')){D.caregivers=D.caregivers.filter(function(x){return x.id!==d.delcg;});EDIT=null;sv();renderAll();}return;}
+ if(d.dm){D.milestones=D.milestones.filter(function(x){return x.id!==d.dm;});$('msTbl').dataset.n='';sv();renderAll();return;}
+ if(t.id==='closeEd'){EDIT=null;renderEdit();return;}
+ if(t.id==='cl_add'){var dt=$('cl_date').value;if(!validDate(dt))return;logC(EDIT,dt,$('cl_note').value.trim());$('cl_note').value='';return;}
+ if(t.id==='addMs'){var n=$('ms_new').value.trim();if(!n)return;D.milestones.push({id:uid(),name:n,days:num($('ms_days').value)});$('ms_new').value='';$('ms_days').value='';$('msTbl').dataset.n='';sv();renderAll();return;}
+ if(t.id==='addCg'){var nm=DRAFT.name.trim();if(!nm){$('n_msg').textContent='Enter the caregiver name.';return;}if(!validDate(DRAFT.start)){$('n_msg').textContent='Choose the start date.';return;}
+  D.caregivers.push({id:uid(),name:nm,phone:DRAFT.phone,start:DRAFT.start,status:'active',end:'',notes:'',done:{},contacts:[]});DRAFT={name:'',phone:'',start:TODAY};$('n_msg').textContent='Caregiver added.';sv();renderDraft();renderAll();return;}
+ if(t.id==='clearSample'){D.caregivers=D.caregivers.filter(function(x){return !x.sample;});D.milestones=D.milestones.filter(function(x){return !x.sample;});EDIT=null;$('msTbl').dataset.n='';$('d_msg').textContent='Sample data removed.';sv();renderAll();return;}
+ if(t.id==='copyMsg'){var el=$('m_out');el.select();var done=function(){$('m_note').textContent='Copied.';};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).then(done,function(){document.execCommand('copy');done();});else{document.execCommand('copy');done();}}catch(err){$('m_note').textContent='Select the text and copy it manually.';}return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c2=t.id==='expcsv',b=new Blob([c2?cgCSV(D):JSON.stringify(D,null,1)],{type:c2?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c2?'first90-caregivers.csv':'first90-backup.json';a.click();}});
+$('impcsv').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var res=importCG(D,r.result,uid);if(res.error)$('d_msg').textContent=res.error;else{$('d_msg').textContent='Imported '+res.added+' caregiver'+(res.added===1?'':'s')+(res.skipped?', skipped '+res.skipped+' invalid row'+(res.skipped===1?'':'s'):'')+(res.dupes?', '+res.dupes+' already present':'')+'.';sv();renderAll();}};r.readAsText(f);e.target.value='';});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.caregivers&&x.milestones){D=x;if(!D.S)D.S={agency:'',stall:3,noc:14,early:90,ps:addDays(TODAY,-90),pe:TODAY};if(!D.S.tpl)D.S.tpl={};Object.keys(TPL).forEach(function(k){if(typeof D.S.tpl[k]!=='string')D.S.tpl[k]=TPL[k];});EDIT=null;sv();$('msTbl').dataset.n='';$('tplForm').innerHTML='';renderAll();$('d_msg').textContent='Backup restored.';}else $('d_msg').textContent='That file is not a First90 backup.';}catch(err){$('d_msg').textContent='Could not read that file.';}};r.readAsText(f);e.target.value='';});
+renderDraft();renderAll();
+</script></body></html>
