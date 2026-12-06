@@ -1,0 +1,1 @@
+These four products were built by the S2 (build 1) session for 2026-12-06 after the backfill session had already delivered products with the same names. They are NOT in products/ and are not counted. Kept only so the work is not lost. Do not package.

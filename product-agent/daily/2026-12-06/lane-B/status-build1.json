@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261206-B01",
+  "name": "Retreat Pricing and Fill-Scenario Planner",
+  "slug": "retreat-pricing-and-fill-scenario-planner",
+  "state": "unbuilt",
+  "type": "xlsx",
+  "software": false,
+  "note": "Built by S2 but a backfill session had already delivered the same product (same slug) on the branch; the S2 copy is kept in s2-duplicates/ and is NOT delivered (remove at S5 if not needed)."
+ },
+ {
+  "id": "d20261206-B02",
+  "name": "Counselling Practice Fee and Break-Even Calculator",
+  "slug": "counselling-practice-fee-and-break-even-calculator",
+  "state": "unbuilt",
+  "type": "xlsx",
+  "software": false,
+  "note": "Built by S2 but a backfill session had already delivered the same product (same slug) on the branch; the S2 copy is kept in s2-duplicates/ and is NOT delivered (remove at S5 if not needed)."
+ },
+ {
+  "id": "d20261206-B03",
+  "name": "Lab Unit Cost and Margin Sheet",
+  "slug": "lab-unit-cost-and-margin-sheet",
+  "state": "unbuilt",
+  "type": "xlsx",
+  "software": false,
+  "note": "Built by S2 but a backfill session had already delivered the same product (same slug) on the branch; the S2 copy is kept in s2-duplicates/ and is NOT delivered (remove at S5 if not needed)."
+ },
+ {
+  "id": "d20261206-B04",
+  "name": "Retreat Cash-Flow and Instalment Planner",
+  "slug": "retreat-cash-flow-and-instalment-planner",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B05",
+  "name": "Enquiry to First Session Tracker",
+  "slug": "enquiry-to-first-session-tracker",
+  "state": "unbuilt",
+  "type": "html tool",
+  "software": true,
+  "note": "Built by S2 but a backfill session had already delivered the same product (same slug) on the branch; the S2 copy is kept in s2-duplicates/ and is NOT delivered (remove at S5 if not needed)."
+ }
+]

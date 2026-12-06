@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retreat Cash-Flow and Instalment Planner</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--ok)}.legend span{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 12px;vertical-align:-1px}
+textarea{width:100%;min-height:90px}.sm input{width:84px}.sm input[type=date]{width:140px}.sm input[type=text]{width:150px}
+@media print{.noprint{display:none!important}header{display:none!important}}</style></head><body>
+<header><h1>Retreat Cash-Flow and Instalment Planner</h1><p>See the month your cash runs lowest before you pay the venue deposit. All sample numbers are EXAMPLES.</p></header>
+<main>
+<section class="card noprint"><h2>1. Retreat and guest payment plan</h2><div class="grid" id="set"></div></section>
+<section class="card noprint sm"><h2>2. Venue payment schedule</h2><div class="row"><div><label>Venue total cost</label><input type="number" id="vt"></div></div><div class="tw"><table id="vs"><thead><tr><th>Label</th><th>Type</th><th>Value</th><th>Days before start</th><th>Amount</th><th>Due date</th><th></th></tr></thead><tbody></tbody></table></div><button class="sec" id="addv">Add venue payment</button>
+<h2 style="margin-top:14px">Other costs</h2><div class="tw"><table id="oc"><thead><tr><th>Label</th><th>Amount</th><th>Days before start</th><th>Due date</th><th></th></tr></thead><tbody></tbody></table></div><button class="sec" id="addo">Add cost</button></section>
+<section class="card noprint sm"><h2>3. Guests</h2><div class="tw"><table id="gt"><thead><tr><th>Guest (initials or code)</th><th>Booking date</th><th>Plan</th><th>Paid to date</th><th>Due so far</th><th>Next payment</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button id="addg">Add guest</button><button class="sec" id="rem">Build reminder text for overdue guests</button><button class="sec" id="reset">Reset to sample data</button><button class="sec" id="exp">Export JSON</button><button class="sec" id="csv">Export guest CSV</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"><button class="sec" onclick="window.print()">Print</button></div><textarea id="remtxt" class="hide" style="margin-top:8px"></textarea></section>
+<section class="card"><h2>4. Cash by month (planned payments in, costs out)</h2><div class="kpi" id="kpi"></div><div class="legend noprint"><span style="background:#1f7a3d"></span>Cash in<span style="background:#b3261e"></span>Cash out</div><div id="chart" class="tw"></div><div class="tw"><table id="mt"><thead><tr><th>Month</th><th>Cash in</th><th>Cash out</th><th>Net</th><th>Cash balance</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card"><h2>5. What if?</h2><div class="grid noprint"><div><label>Guests paying late (%)</label><input type="number" id="latep"></div><div><label>Late by (days)</label><input type="number" id="lated"></div><div><label>Guests who cancel (last booked)</label><input type="number" id="canc"></div><div><label>Cancel how many days before start</label><input type="number" id="cd"></div><div><label>Non-refundable deposit (% of price)</label><input type="number" id="nr"></div><div><label>Full refund window (days before start)</label><input type="number" id="rw"></div></div>
+<div class="tw"><table id="sc"><thead><tr><th>Scenario</th><th>Lowest cash month</th><th>Lowest cash</th><th>Cash after the retreat</th><th>Change vs base (lowest)</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Late payers: the chosen share of every guest payment arrives the stated number of days late. Cancellations: guests keep paying until they cancel, then get back what they paid minus the non-refundable deposit, but only if they cancel at least the refund-window days before the start; later cancellations get no refund. These are planning rules, not legal terms: write your own booking terms.</p></section>
+</main>
+<script>
+const KEY='retreatcash.v1';
+const today=()=>{const t=window.__TODAY||new URLSearchParams(location.search).get('today');if(t)return t;const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};const r2=x=>Math.round(x*100)/100;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function sample(){const g=[];for(let i=0;i<12;i++)g.push({n:'G'+String(i+1).padStart(2,'0'),b:addDays('2026-12-01',i*7),plan:i<9?'inst':'full',paid:0});
+ g[0].paid=450;g[1].paid=450;g[2].paid=1800;
+ return {cur:'$',name:'Spring Yoga Retreat (EXAMPLE)',start:'2027-05-10',price:1800,dep:25,depOff:0,n:3,sp:30,bal:30,open:0,vt:9000,
+ venue:[{l:'Venue deposit',m:'pct',v:30,d:160},{l:'Second payment',m:'pct',v:50,d:90},{l:'Venue balance',m:'pct',v:20,d:30}],
+ costs:[{l:'Marketing and ads',a:1500,d:120},{l:'Insurance',a:400,d:60},{l:'Teachers',a:2400,d:14},{l:'Food and supplies',a:2000,d:0}],
+ late:{p:20,d:30},canc:{k:2,d:75,nr:25,w:60},guests:g}}
+let S=load();function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.guests))return j}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function sched(g,s){s=s||S;const price=num(s.price);if(g.plan==='full')return [{d:g.b,a:price}];
+ const dep=r2(price*num(s.dep)/100),n=Math.max(1,Math.round(num(s.n))),rem=r2(price-dep),per=r2(rem/n);const out=[{d:addDays(g.b,num(s.depOff)),a:dep}];let used=0;
+ for(let k=0;k<n;k++){let d=addDays(s.start,-(num(s.bal)+(n-1-k)*num(s.sp)));if(d<g.b)d=g.b;const a=k===n-1?r2(rem-used):per;used=r2(used+a);out.push({d,a})}return out}
+window.sched=sched;
+function venue(s){return s.venue.map(v=>({d:addDays(s.start,-num(v.d)),a:v.m==='pct'?r2(num(s.vt)*num(v.v)/100):num(v.v),l:v.l}))}
+function others(s){return s.costs.map(c=>({d:addDays(s.start,-num(c.d)),a:num(c.a),l:c.l}))}
+function events(s,mode){const ev=[];
+ const late=mode==='late'?{p:num(s.late.p)/100,d:num(s.late.d)}:null;
+ const cancelK=mode==='cancel'?Math.max(0,Math.round(num(s.canc.k))):0;const cdate=addDays(s.start,-num(s.canc.d));
+ s.guests.forEach((g,i)=>{const sc=sched(g,s);const cancels=i>=s.guests.length-cancelK;let paid=0;
+  sc.forEach(p=>{if(cancels&&p.d>cdate)return;paid+=p.a;if(late){ev.push({d:p.d,a:r2(p.a*(1-late.p)),k:'in'});if(late.p>0)ev.push({d:addDays(p.d,late.d),a:r2(p.a*late.p),k:'in'})}else ev.push({d:p.d,a:p.a,k:'in'})});
+  if(cancels){const refund=num(s.canc.d)>=num(s.canc.w)?Math.max(0,paid-num(s.price)*num(s.canc.nr)/100):0;if(refund>0)ev.push({d:cdate,a:r2(refund),k:'out'})}});
+ venue(s).forEach(v=>ev.push({d:v.d,a:v.a,k:'out'}));others(s).forEach(c=>ev.push({d:c.d,a:c.a,k:'out'}));return ev}
+function monthly(ev,open){if(!ev.length)return [];const keys=ev.map(e=>e.d.slice(0,7)).sort();let [y,m]=keys[0].split('-').map(Number);const [y2,m2]=keys[keys.length-1].split('-').map(Number);const rows=[];let cum=num(open);
+ while(y<y2||(y===y2&&m<=m2)){const k=y+'-'+String(m).padStart(2,'0');const i=ev.filter(e=>e.d.slice(0,7)===k&&e.k==='in').reduce((a,e)=>a+e.a,0),o=ev.filter(e=>e.d.slice(0,7)===k&&e.k==='out').reduce((a,e)=>a+e.a,0);cum=r2(cum+i-o);rows.push({k,i:r2(i),o:r2(o),net:r2(i-o),cum});m++;if(m>12){m=1;y++}}return rows}
+window.monthly=monthly;window.events=events;
+function lowest(rows){return rows.reduce((b,r)=>r.cum<b.cum?r:b,rows[0])}
+const money=x=>(x<0?'-':'')+S.cur+Math.abs(Math.round(x)).toLocaleString('en-US');
+function setField(id,label,key,type){const d=document.createElement('div');d.innerHTML='<label>'+label+'</label>';const i=document.createElement('input');i.id=id;i.type=type||'number';i.step='any';i.value=S[key];i.oninput=()=>{S[key]=type==='text'||type==='date'?i.value:num(i.value);upd()};d.appendChild(i);return d}
+function drawSet(){const g=document.getElementById('set');g.innerHTML='';[['f_name','Retreat name','name','text'],['f_start','Retreat start date','start','date'],['f_price','Price per guest','price'],['f_dep','Deposit (% of price)','dep'],['f_depoff','Deposit due (days after booking)','depOff'],['f_n','Number of instalments','n'],['f_sp','Days between instalments','sp'],['f_bal','Last instalment due (days before start)','bal'],['f_open','Opening cash','open']].forEach(a=>g.appendChild(setField(...a)));
+ const c=document.createElement('div');c.innerHTML='<label>Currency</label><select id="f_cur"><option>$</option><option>&pound;</option><option>EUR</option><option>Rs</option></select>';g.appendChild(c);const sel=c.querySelector('select');sel.value=S.cur;sel.onchange=()=>{S.cur=sel.value;upd()}}
+function drawVenue(){document.getElementById('vt').value=S.vt;document.getElementById('vt').oninput=e=>{S.vt=num(e.target.value);upd()};
+ const tb=document.querySelector('#vs tbody');tb.innerHTML='';S.venue.forEach((v,i)=>{const tr=document.createElement('tr');const ven=venue(S)[i];
+  tr.innerHTML='<td><input type="text" data-k="l" value="'+esc(v.l)+'"></td><td><select data-k="m"><option value="pct">% of venue total</option><option value="amt">amount</option></select></td><td><input type="number" step="any" data-k="v" value="'+v.v+'"></td><td><input type="number" data-k="d" value="'+v.d+'"></td><td class="amt">'+money(ven.a)+'</td><td class="dd">'+ven.d+'</td><td><button class="del">Remove</button></td>';
+  tr.querySelector('select').value=v.m;tr.querySelectorAll('[data-k]').forEach(el=>el.oninput=el.onchange=()=>{v[el.dataset.k]=el.type==='number'?num(el.value):el.value;upd(true)});tr.querySelector('.del').onclick=()=>{S.venue.splice(i,1);drawVenue();upd()};tb.appendChild(tr)});
+ const tb2=document.querySelector('#oc tbody');tb2.innerHTML='';S.costs.forEach((c,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td><input type="text" data-k="l" value="'+esc(c.l)+'"></td><td><input type="number" step="any" data-k="a" value="'+c.a+'"></td><td><input type="number" data-k="d" value="'+c.d+'"></td><td class="dd">'+addDays(S.start,-num(c.d))+'</td><td><button class="del">Remove</button></td>';
+  tr.querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{c[el.dataset.k]=el.type==='number'?num(el.value):el.value;upd(true)});tr.querySelector('.del').onclick=()=>{S.costs.splice(i,1);drawVenue();upd()};tb2.appendChild(tr)})}
+function drawGuests(){const t=today(),tb=document.querySelector('#gt tbody');tb.innerHTML='';
+ S.guests.forEach((g,i)=>{const sc=sched(g);const due=sc.filter(p=>p.d<=t).reduce((a,p)=>a+p.a,0);let cum=0,next=null;for(const p of sc){cum+=p.a;if(cum>num(g.paid)+0.005){next=p;break}}
+  const over=r2(due-num(g.paid));const st=over>0.005?'<span class="tag t-bad">Overdue '+money(over)+'</span>':(num(g.paid)>=num(S.price)-0.005?'<span class="tag t-ok">Paid in full</span>':'<span class="tag t-gray">Up to date</span>');
+  const tr=document.createElement('tr');tr.setAttribute('data-i',i);tr.innerHTML='<td><input type="text" data-k="n" value="'+esc(g.n)+'"></td><td><input type="date" data-k="b" value="'+g.b+'"></td><td><select data-k="plan"><option value="inst">Instalments</option><option value="full">Pay in full</option></select></td><td><input type="number" step="any" data-k="paid" value="'+g.paid+'"></td><td class="due">'+money(due)+'</td><td>'+(next?money(next.a)+' on '+next.d:'-')+'</td><td class="st">'+st+'</td><td><button class="del">Remove</button></td>';
+  tr.querySelector('select').value=g.plan;tr.querySelectorAll('[data-k]').forEach(el=>{const h=ev=>{g[el.dataset.k]=el.type==='number'?num(el.value):el.value;save();if(ev.type==='change'&&(el.dataset.k==='b'||el.dataset.k==='plan'||el.dataset.k==='paid'))drawGuests();updCash()};el.onchange=h;el.oninput=h});
+  tr.querySelector('.del').onclick=()=>{S.guests.splice(i,1);upd(true)};tb.appendChild(tr)})}
+function updCash(){save();const base=monthly(events(S),S.open);const lo=base.length?lowest(base):null;
+ const tin=base.reduce((a,r)=>a+r.i,0),tout=base.reduce((a,r)=>a+r.o,0);
+ document.getElementById('kpi').innerHTML='<div>Guests<b>'+S.guests.length+'</b></div><div>Cash in (plan)<b>'+money(tin)+'</b></div><div>Cash out<b>'+money(tout)+'</b></div><div>Lowest cash<b id="k_low" class="'+(lo&&lo.cum<0?'neg':'')+'">'+(lo?money(lo.cum)+' in '+lo.k:'-')+'</b></div><div>Cash after the retreat<b>'+money(base.length?base[base.length-1].cum:0)+'</b></div>';
+ document.querySelector('#mt tbody').innerHTML=base.map(r=>'<tr><td>'+r.k+'</td><td>'+money(r.i)+'</td><td>'+money(r.o)+'</td><td class="'+(r.net<0?'neg':'')+'">'+money(r.net)+'</td><td class="'+(r.cum<0?'neg':'')+'"><b>'+money(r.cum)+'</b></td></tr>').join('');
+ const mx=Math.max(1,...base.map(r=>Math.max(r.i,r.o)));const W=base.length*70+20,H=140;
+ document.getElementById('chart').innerHTML='<svg width="'+W+'" height="'+(H+24)+'" role="img" aria-label="cash by month">'+base.map((r,j)=>{const x=10+j*70;const hi=r.i/mx*H,ho=r.o/mx*H;return '<rect x="'+x+'" y="'+(H-hi)+'" width="26" height="'+hi+'" fill="#1f7a3d"/><rect x="'+(x+28)+'" y="'+(H-ho)+'" width="26" height="'+ho+'" fill="#b3261e"/><text x="'+x+'" y="'+(H+16)+'" font-size="11">'+r.k.slice(2)+'</text>'}).join('')+'</svg>';
+ const sc=[['Base plan',base],['Late payers',monthly(events(S,'late'),S.open)],['Cancellations',monthly(events(S,'cancel'),S.open)]];const bl=lo?lo.cum:0;
+ document.querySelector('#sc tbody').innerHTML=sc.map(([n,rows])=>{if(!rows.length)return '';const l=lowest(rows);return '<tr><td>'+n+'</td><td>'+l.k+'</td><td class="'+(l.cum<0?'neg':'')+'"><b>'+money(l.cum)+'</b></td><td>'+money(rows[rows.length-1].cum)+'</td><td>'+(n==='Base plan'?'-':money(l.cum-bl))+'</td></tr>'}).join('')}
+function upd(redraw){if(redraw){drawVenue();drawGuests()}else{document.querySelectorAll('#vs tbody tr').forEach((tr,i)=>{const v=venue(S)[i];if(v){tr.querySelector('.amt').textContent=money(v.a);tr.querySelector('.dd').textContent=v.d}});document.querySelectorAll('#oc tbody tr').forEach((tr,i)=>{if(S.costs[i])tr.querySelector('.dd').textContent=addDays(S.start,-num(S.costs[i].d))});drawGuests()}updCash()}
+[['latep','late','p'],['lated','late','d'],['canc','canc','k'],['cd','canc','d'],['nr','canc','nr'],['rw','canc','w']].forEach(([id,a,b])=>{const el=document.getElementById(id);el.value=S[a][b];el.oninput=()=>{S[a][b]=num(el.value);updCash()}});
+document.getElementById('addv').onclick=()=>{S.venue.push({l:'Venue payment',m:'pct',v:10,d:60});upd(true)};document.getElementById('addo').onclick=()=>{S.costs.push({l:'New cost',a:500,d:30});upd(true)};
+document.getElementById('addg').onclick=()=>{S.guests.push({n:'G'+String(S.guests.length+1).padStart(2,'0'),b:today(),plan:'inst',paid:0});upd(true)};
+document.getElementById('reset').onclick=()=>{S=sample();init()};
+document.getElementById('rem').onclick=()=>{const t=today();const lines=[];S.guests.forEach(g=>{const due=sched(g).filter(p=>p.d<=t).reduce((a,p)=>a+p.a,0);const o=r2(due-num(g.paid));if(o>0.005)lines.push('Hi '+g.n+', a friendly reminder that a payment of '+S.cur+o+' for '+S.name+' was due. Please send it when you can, or reply if you need to talk about your plan. Thank you!')});
+ const el=document.getElementById('remtxt');el.classList.remove('hide');el.value=lines.length?lines.join('\n\n'):'No overdue guests today.'};
+const dl=(n,t,ty)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()};
+document.getElementById('exp').onclick=()=>dl('retreat-cash.json',JSON.stringify(S,null,1),'application/json');
+document.getElementById('csv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const t=today();dl('guests.csv',['guest,booking_date,plan,paid,due_so_far'].concat(S.guests.map(g=>[g.n,g.b,g.plan,g.paid,sched(g).filter(p=>p.d<=t).reduce((a,p)=>a+p.a,0)].map(q).join(','))).join('\n'),'text/csv')};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.guests)||!Array.isArray(j.venue))throw 0;S=j;init()}catch(x){alert('That file is not an export from this tool.')}};r.readAsText(f)};
+function init(){drawSet();drawVenue();drawGuests();[['latep','late','p'],['lated','late','d'],['canc','canc','k'],['cd','canc','d'],['nr','canc','nr'],['rw','canc','w']].forEach(([id,a,b])=>document.getElementById(id).value=S[a][b]);updCash()}
+init();
+</script></body></html>
