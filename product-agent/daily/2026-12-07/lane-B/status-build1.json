@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261207-B01",
+  "name": "TransferFare: Minimum Fare and Margin Calculator",
+  "slug": "transferfare-minimum-fare-and-margin-calculator",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261207-B02",
+  "name": "GuardRate: Margin-Correct Guard Contract Pricing Sheet",
+  "slug": "guardrate-margin-correct-guard-contract-pricing-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261207-B03",
+  "name": "JaniBid: Commercial Cleaning Bid Calculator",
+  "slug": "janibid-commercial-cleaning-bid-calculator",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261207-B04",
+  "name": "Cleaning Contract Profit and Churn Warning Sheet",
+  "slug": "cleaning-contract-profit-and-churn-warning-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261207-B05",
+  "name": "Airport Pickup Wait, No-Show and Confirmation Policy Pack",
+  "slug": "airport-pickup-wait-no-show-and-confirmation-policy-pack",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ }
+]

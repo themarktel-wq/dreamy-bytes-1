@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JaniBid: Commercial Cleaning Bid Calculator</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--ok);font-weight:700}.sm input{width:90px}.sm input[type=text]{width:150px}
+#prop{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}#prop td,#prop th{white-space:normal}
+@media print{.noprint{display:none!important}header{display:none!important}#prop{border:0}}</style></head><body>
+<header><h1>JaniBid: Commercial Cleaning Bid Calculator</h1><p>Bid from area, production rate and frequency, then check the price per sq ft. EXAMPLE numbers: replace with your own.</p></header>
+<main>
+<section class="card noprint"><h2>1. Your costs and target</h2><div class="grid" id="inp"></div></section>
+<section class="card noprint sm"><h2>2. Areas</h2><div class="tw"><table id="at"><thead><tr><th>Include</th><th>Area type</th><th>Sq ft</th><th>Production rate (sq ft per hour)</th><th>Tasks per visit</th><th>Times per week</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button id="add">Add area</button><button class="sec" id="reset">Reset to sample building</button><button class="sec" id="exp">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"></div>
+<p class="note">Production rates are EXAMPLES you must set from your own timed jobs. Public guides quote rates such as about 250 sq ft per hour including setup for some work and 1,500 to 2,500 sq ft per hour for schools: use them only as a cross-check.</p></section>
+<section class="card"><h2>3. The bid</h2><div class="kpi" id="kpi"></div><div id="flag" style="margin:8px 0"></div><div class="tw"><table id="cost"><tbody></tbody></table></div></section>
+<section class="card noprint"><h2>4. What if?</h2><div class="tw"><table id="wi"><thead><tr><th>Scenario</th><th>Monthly price</th><th>Change</th><th>Price per sq ft per month</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card"><div class="row noprint"><div><label>Client</label><input id="cn"></div><div><label>Site</label><input id="sn"></div><button id="print">Print proposal</button></div><div id="prop"></div></section>
+</main>
+<script>
+const KEY='janibid.v1';
+const SAMPLE=()=>({cur:'$',lab:12,sup:10,supplies:80,equip:40,tmin:20,tcost:5,oh:12,margin:20,setup:15,wpm:52/12,blo:0.10,bhi:0.20,basis:'month',cn:'',sn:'',
+ areas:[{on:true,t:'Open office',sf:5000,rate:2000,tasks:1,f:2},{on:true,t:'Restrooms',sf:300,rate:300,tasks:1,f:2},{on:true,t:'Lobby',sf:700,rate:1000,tasks:1,f:2}]});
+let S=load();function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.areas))return j}catch(e){}return SAMPLE()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function bid(s,areas,marginOverride){areas=areas.filter(a=>a.on&&num(a.sf)>0&&num(a.rate)>0);const wpm=num(s.wpm);
+ const rows=areas.map(a=>({a,hv:num(a.sf)/num(a.rate)*num(a.tasks||1),hw:num(a.sf)/num(a.rate)*num(a.tasks||1)*num(a.f)}));
+ const visits=areas.reduce((m,a)=>Math.max(m,num(a.f)),0);const hoursW=rows.reduce((t,r)=>t+r.hw,0)+num(s.setup)/60*visits;const hoursM=hoursW*wpm;
+ const labour=hoursM*num(s.lab),sup=labour*num(s.sup)/100,visitsM=visits*wpm,travel=visitsM*(num(s.tmin)/60*num(s.lab)+num(s.tcost));
+ const sub=labour+sup+num(s.supplies)+num(s.equip)+travel,oh=sub*num(s.oh)/100,cost=sub+oh;const m=(marginOverride==null?num(s.margin):marginOverride)/100;
+ const price=m<1?cost/(1-m):0;const sf=areas.reduce((t,a)=>t+num(a.sf),0);
+ return {rows,visits,hoursW,hoursM,labour,sup,travel,sub,oh,cost,price,sf,perMonth:sf?price/sf:0,perVisit:visitsM?price/visitsM:0,perSfVisit:sf&&visitsM?price/visitsM/sf:0,visitsM}}
+window.bid=bid;
+const money=(x,d)=>S.cur+' '+x.toLocaleString('en-US',{minimumFractionDigits:d==null?0:d,maximumFractionDigits:d==null?0:d});
+function drawInputs(){const g=document.getElementById('inp');g.innerHTML='';
+ [['Currency symbol','cur','text'],['Labour cost per hour incl. burden','lab'],['Supervisor (% of labour)','sup'],['Supplies per month','supplies'],['Equipment depreciation per month','equip'],['Travel time per visit (min)','tmin'],['Travel cost per visit','tcost'],['Insurance and overhead (% of cost)','oh'],['Target margin %','margin'],['Setup minutes per visit','setup'],['Public range low (per sq ft)','blo'],['Public range high (per sq ft)','bhi']].forEach(([l,k,t])=>{const d=document.createElement('div');d.innerHTML='<label>'+l+'</label>';const i=document.createElement('input');i.type=t||'number';i.step='any';i.value=S[k];i.id='f_'+k;if(t)i.style.width='70px';i.oninput=()=>{S[k]=t?i.value:num(i.value);upd()};d.appendChild(i);g.appendChild(d)});
+ const d=document.createElement('div');d.innerHTML='<label>Range is per sq ft per</label><select id="f_basis"><option value="month">month</option><option value="visit">visit</option></select>';g.appendChild(d);const s=d.querySelector('select');s.value=S.basis;s.onchange=()=>{S.basis=s.value;upd()}}
+function drawAreas(){const tb=document.querySelector('#at tbody');tb.innerHTML='';S.areas.forEach((a,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td><input type="checkbox" data-k="on" '+(a.on?'checked':'')+'></td>'+[['t','text'],['sf'],['rate'],['tasks'],['f']].map(([k,t])=>'<td><input '+(t?'type="text"':'type="number" step="any"')+' data-k="'+k+'" value="'+esc(a[k])+'"></td>').join('')+'<td><button class="del">Remove</button></td>';
+ tr.querySelectorAll('[data-k]').forEach(el=>el.oninput=el.onchange=()=>{const k=el.dataset.k;a[k]=k==='on'?el.checked:(k==='t'?el.value:num(el.value));upd()});tr.querySelector('.del').onclick=()=>{S.areas.splice(i,1);drawAreas();upd()};tb.appendChild(tr)})}
+function upd(){save();const b=bid(S,S.areas);const per=S.basis==='visit'?b.perSfVisit:b.perMonth;
+ document.getElementById('kpi').innerHTML='<div>Monthly price<b id="k_price">'+money(b.price)+'</b></div><div>Monthly cost<b id="k_cost">'+money(b.cost)+'</b></div><div>Hours per month<b id="k_hours">'+b.hoursM.toFixed(1)+'</b></div><div>Per visit<b id="k_visit">'+money(b.perVisit,2)+'</b></div><div>Per sq ft per '+S.basis+'<b id="k_sf">'+S.cur+' '+per.toFixed(3)+'</b></div>';
+ const lo=num(S.blo),hi=num(S.bhi);document.getElementById('flag').innerHTML=b.sf>0&&b.price>0?(per<lo?'<span class="tag t-warn">Below the public range ('+lo+' to '+hi+' per sq ft per '+S.basis+'): check your production rates and costs</span>':per>hi?'<span class="tag t-warn">Above the public range ('+lo+' to '+hi+'): fine if your scope or costs justify it, but expect price questions</span>':'<span class="tag t-ok">Inside the public range ('+lo+' to '+hi+')</span>')+' <span class="note">Public guide values, not a rule. Check which basis your source uses.</span>':'<span class="note">Add an area to see a bid.</span>';
+ const rows=[['Weekly cleaning hours (incl. setup)',b.hoursW.toFixed(2)+' h'],['Monthly hours (x '+num(S.wpm).toFixed(3)+' weeks)',b.hoursM.toFixed(2)+' h'],['Labour',money(b.labour,2)],['Supervision',money(b.sup,2)],['Supplies',money(num(S.supplies),2)],['Equipment',money(num(S.equip),2)],['Travel',money(b.travel,2)],['Insurance and overhead',money(b.oh,2)],['Total cost',money(b.cost,2)],['Price = cost / (1 - margin '+num(S.margin)+'%)',money(b.price,2)],['Profit',money(b.price-b.cost,2)]];
+ document.querySelector('#cost tbody').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td></tr>').join('');
+ const sc=[['Base bid',b.price]];[5,10].forEach(p=>sc.push(['Margin +'+p+' points ('+(num(S.margin)+p)+'%)',bid(S,S.areas,num(S.margin)+p).price]));
+ S.areas.filter(a=>a.on).forEach(a=>sc.push(['Drop: '+a.t,bid(S,S.areas.map(x=>x===a?Object.assign({},x,{on:false}):x)).price]));
+ document.querySelector('#wi tbody').innerHTML=sc.map(([n,p])=>'<tr><td>'+esc(n)+'</td><td>'+money(p)+'</td><td class="'+(p<b.price?'neg':'')+'">'+(p-b.price>=0?'+':'-')+money(Math.abs(p-b.price))+'</td><td>'+S.cur+' '+(b.sf?(S.basis==='visit'?p/b.visitsM/b.sf:p/b.sf):0).toFixed(3)+'</td></tr>').join('');
+ const tot=b.rows.reduce((t,r)=>t+r.hw,0);
+ document.getElementById('prop').innerHTML='<h2 style="margin:0">Cleaning proposal</h2><p class="note">'+(S.cn?'Client: '+esc(S.cn)+'. ':'')+(S.sn?'Site: '+esc(S.sn)+'. ':'')+b.visits+' visit'+(b.visits===1?'':'s')+' per week.</p><table><thead><tr><th>Area</th><th>Sq ft</th><th>Times per week</th><th>Monthly price</th></tr></thead><tbody>'+b.rows.map(r=>'<tr><td>'+esc(r.a.t)+'</td><td>'+num(r.a.sf).toLocaleString('en-US')+'</td><td>'+num(r.a.f)+'</td><td>'+money(tot?b.price*r.hw/tot:0)+'</td></tr>').join('')+'</tbody></table><p><b>Total per month: '+money(b.price)+'</b> ('+money(b.perVisit,2)+' per visit)</p><p class="note">Scope: the areas above at the stated frequency. Supplies and equipment are included. Extra areas or visits are quoted separately.</p>'}
+document.getElementById('cn').oninput=e=>{S.cn=e.target.value;upd()};document.getElementById('sn').oninput=e=>{S.sn=e.target.value;upd()};document.getElementById('print').onclick=()=>window.print();
+document.getElementById('add').onclick=()=>{S.areas.push({on:true,t:'New area',sf:1000,rate:1500,tasks:1,f:2});drawAreas();upd()};
+document.getElementById('reset').onclick=()=>{S=SAMPLE();drawInputs();drawAreas();upd()};
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='janibid-data.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.areas))throw 0;S=j;drawInputs();drawAreas();upd()}catch(x){alert('That file is not an export from this tool.')}};r.readAsText(f)};
+drawInputs();drawAreas();upd();
+</script></body></html>

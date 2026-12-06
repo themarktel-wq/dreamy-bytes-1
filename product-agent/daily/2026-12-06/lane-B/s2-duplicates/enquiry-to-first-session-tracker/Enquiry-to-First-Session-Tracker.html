@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiry to First Session Tracker</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.fun{display:grid;gap:6px;margin:6px 0}.fr{display:grid;grid-template-columns:200px 1fr 90px;gap:8px;align-items:center}.fr .bar{height:18px;background:var(--a);border-radius:4px;min-width:2px}
+.priv{background:#fff1cc;border-left:4px solid #9a6700;padding:8px 10px;border-radius:4px}.sm input{width:120px}.sm input[type=datetime-local]{width:190px}.sm input[type=date]{width:140px}.sm input.r{width:100px}
+@media print{.noprint{display:none!important}header{display:none!important}}</style></head><body>
+<header><h1>Enquiry to First Session Tracker</h1><p>Measure where enquiries are lost, from first message to an attended first session. Your own numbers, no benchmarks guessed.</p></header>
+<main>
+<section class="card noprint"><div class="priv"><b>Privacy by design.</b> Enter initials or a reference code only (for example AB-12). Do not enter names, contact details, or anything about a person's reasons for seeking help. There is no notes field on purpose. Data stays in this browser. This is an admin tool, not a clinical record.</div></section>
+<section class="card"><h2>Dashboard</h2><div class="kpi" id="kpi"></div><h3>Funnel</h3><div class="fun" id="fun"></div>
+<h3>Conversion by source (enquiry to attended first session)</h3><div class="tw"><table id="src"><thead><tr><th>Source</th><th>Enquiries</th><th>Attended</th><th>Rate</th></tr></thead><tbody></tbody></table></div>
+<h3>Reply speed</h3><div id="speed"></div><div id="bench" class="note" style="margin-top:8px"></div>
+<h3>Waitlist</h3><ol id="wl"></ol></section>
+<section class="card noprint sm"><h2>Enquiries</h2><div class="tw"><table id="et"><thead><tr><th>Ref</th><th>Enquiry received</th><th>Source</th><th>Replied</th><th>Reply hours</th><th>Fit screen done</th><th>Offered slot</th><th>First session booked</th><th>Attended</th><th>Outcome</th><th>Waitlist #</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button id="add">Add enquiry</button><button class="sec" id="reset">Reset to sample data</button><button class="sec" id="empty">Clear all</button><button class="sec" id="csv">Export CSV</button><button class="sec" id="exp">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"><button class="sec" onclick="window.print()">Print dashboard</button></div></section>
+</main>
+<script>
+const KEY='enquiry.v1';const OUTC=['open','started','declined','waitlist','not a fit','lost'];const SRC=['Referral','Directory','Website','Other'];
+const today=()=>{const t=window.__TODAY||new URLSearchParams(location.search).get('today');if(t)return t;const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pad=n=>String(n).padStart(2,'0');
+const addH=(s,h)=>{const d=new Date(Date.parse(s+':00Z')+h*36e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+function sample(){const hrs=[2,5,30,8,50,3,12,26,4,72,6,20];const rows=[];let wl=0;
+ for(let i=0;i<32;i++){const day=new Date(Date.parse('2026-10-01T00:00:00Z')+i*2*864e5).toISOString().slice(0,10);const enq=day+'T09:00';const replied=i%11!==10;const rep=replied?addH(enq,hrs[i%12]):'';
+  const fit=replied&&i%7!==3?'Y':'N';const booked=fit==='Y'&&i%5!==2?'Y':'N';const att=booked==='Y'&&i%6!==1?'Y':booked==='Y'?'N':'';
+  let out='open';if(!replied)out='lost';else if(fit==='N')out='not a fit';else if(att==='Y')out=i%4!==3?'started':'declined';else if(booked==='Y')out='lost';else if(i%9===4){out='waitlist';wl++}else out='lost';
+  rows.push({ref:'EX-'+pad(i+1),enq,src:SRC[i%4],rep,fit,slot:booked==='Y'?addH(enq,hrs[i%12]+96).slice(0,10):'',booked,att,out,wl:out==='waitlist'?wl:''})}return rows}
+let S=load();function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(j))return j}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hours=r=>(r.rep&&r.enq)?(Date.parse(r.rep+':00Z')-Date.parse(r.enq+':00Z'))/36e5:null;
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function stats(rows){const rep=rows.filter(r=>r.rep),hh=rep.map(hours).filter(h=>h!=null&&h>=0);
+ const f={enq:rows.length,rep:rep.length,fit:rows.filter(r=>r.fit==='Y').length,booked:rows.filter(r=>r.booked==='Y').length,att:rows.filter(r=>r.att==='Y').length,started:rows.filter(r=>r.out==='started').length};
+ const by={};rows.forEach(r=>{const o=by[r.src]=by[r.src]||{n:0,a:0};o.n++;if(r.att==='Y')o.a++});
+ const fast=rep.filter(r=>hours(r)<24),slow=rep.filter(r=>hours(r)>=24);
+ return {f,by,median:median(hh),fast:{n:fast.length,a:fast.filter(r=>r.att==='Y').length},slow:{n:slow.length,a:slow.filter(r=>r.att==='Y').length}}}
+window.stats=stats;window.median=median;
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'-';
+function render(){save();const st=stats(S),f=st.f;
+ document.getElementById('kpi').innerHTML='<div>Enquiries<b id="k_n">'+f.enq+'</b></div><div>Attended first session<b id="k_att">'+f.att+'</b></div><div>Enquiry to attended<b id="k_rate">'+pct(f.att,f.enq)+'</b></div><div>Median reply time<b id="k_med">'+(st.median==null?'-':st.median.toFixed(1)+' h')+'</b></div>';
+ const steps=[['Enquiries',f.enq],['Replied',f.rep],['Fit screen done',f.fit],['First session booked',f.booked],['Attended',f.att],['Started working together',f.started]];
+ document.getElementById('fun').innerHTML=steps.map(([l,n])=>'<div class="fr"><span>'+l+'</span><div><div class="bar" style="width:'+(f.enq?n/f.enq*100:0)+'%"></div></div><b>'+n+' ('+pct(n,f.enq)+')</b></div>').join('');
+ document.querySelector('#src tbody').innerHTML=Object.keys(st.by).sort().map(k=>'<tr><td>'+esc(k)+'</td><td>'+st.by[k].n+'</td><td>'+st.by[k].a+'</td><td>'+pct(st.by[k].a,st.by[k].n)+'</td></tr>').join('');
+ const sp=document.getElementById('speed');if(f.rep>=10)sp.innerHTML='<table><thead><tr><th></th><th>Replied</th><th>Attended</th><th>Rate</th></tr></thead><tbody><tr><td>Reply within 24 hours</td><td>'+st.fast.n+'</td><td>'+st.fast.a+'</td><td id="r_fast">'+pct(st.fast.a,st.fast.n)+'</td></tr><tr><td>Reply after 24 hours</td><td>'+st.slow.n+'</td><td>'+st.slow.a+'</td><td id="r_slow">'+pct(st.slow.a,st.slow.n)+'</td></tr></tbody></table><p class="note">Small groups can mislead: look at the trend as your numbers grow.</p>';else sp.innerHTML='<p class="note">The reply-speed comparison appears once you have 10 replied enquiries (you have '+f.rep+').</p>';
+ document.getElementById('bench').textContent=f.enq>=30?'Your own benchmark: out of '+f.enq+' enquiries, '+pct(f.att,f.enq)+' attended a first session. Use this as your baseline, not an industry figure.':'Own benchmark after 30 enquiries (you have '+f.enq+').';
+ const w=S.filter(r=>r.out==='waitlist').sort((a,b)=>(+a.wl||999)-(+b.wl||999)||a.enq.localeCompare(b.enq));
+ document.getElementById('wl').innerHTML=w.length?w.map(r=>'<li>'+esc(r.ref)+' (waitlist '+esc(r.wl||'-')+', enquired '+esc(r.enq.slice(0,10))+')</li>').join(''):'<li class="note">No one on the waitlist.</li>';
+ const tb=document.querySelector('#et tbody');tb.innerHTML='';
+ S.forEach((r,i)=>{const h=hours(r);const tr=document.createElement('tr');tr.setAttribute('data-i',i);
+  tr.innerHTML='<td><input class="r" data-k="ref" maxlength="12" placeholder="AB-12" value="'+esc(r.ref)+'"></td><td><input type="datetime-local" data-k="enq" value="'+esc(r.enq)+'"></td><td><select data-k="src">'+SRC.map(s=>'<option'+(s===r.src?' selected':'')+'>'+s+'</option>').join('')+'</select></td><td><input type="datetime-local" data-k="rep" value="'+esc(r.rep)+'"></td><td class="h">'+(h==null?'-':h.toFixed(1))+'</td>'+
+  ['fit','booked','att'].map(k=>'<td><select data-k="'+k+'"><option value="">-</option><option value="Y"'+(r[k]==='Y'?' selected':'')+'>Yes</option><option value="N"'+(r[k]==='N'?' selected':'')+'>No</option></select></td>').join('').replace('<td><select data-k="booked">','<td><input type="date" data-k="slot" value="'+esc(r.slot)+'"></td><td><select data-k="booked">')+
+  '<td><select data-k="out">'+OUTC.map(o=>'<option'+(o===r.out?' selected':'')+'>'+o+'</option>').join('')+'</select></td><td><input class="r" type="number" data-k="wl" value="'+esc(r.wl)+'" style="width:60px"></td><td><button class="del">Remove</button></td>';
+  tr.querySelectorAll('[data-k]').forEach(el=>{const h=ev=>{r[el.dataset.k]=el.value;save();if(ev.type==='change')render();else{document.querySelector('tr[data-i="'+i+'"] .h').textContent=hours(r)==null?'-':hours(r).toFixed(1)}};el.onchange=h;el.oninput=h});
+  tr.querySelector('.del').onclick=()=>{S.splice(i,1);render()};tb.appendChild(tr)})}
+document.getElementById('add').onclick=()=>{S.unshift({ref:'',enq:today()+'T09:00',src:'Website',rep:'',fit:'',slot:'',booked:'',att:'',out:'open',wl:''});render()};
+document.getElementById('reset').onclick=()=>{S=sample();render()};document.getElementById('empty').onclick=()=>{if(confirm('Delete all rows?')){S=[];render()}};
+const dl=(n,t,ty)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()};
+document.getElementById('exp').onclick=()=>dl('enquiries.json',JSON.stringify(S,null,1),'application/json');
+document.getElementById('csv').onclick=()=>{const H=['ref','enquiry_received','source','replied','reply_hours','fit_screen_done','offered_slot','first_session_booked','attended','outcome','waitlist_position'];const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ dl('enquiries.csv',[H.join(',')].concat(S.map(r=>[r.ref,r.enq,r.src,r.rep,hours(r)==null?'':hours(r).toFixed(1),r.fit,r.slot,r.booked,r.att,r.out,r.wl].map(q).join(','))).join('\n'),'text/csv')};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j))throw 0;S=j;render()}catch(x){alert('That file is not an export from this tool.')}};r.readAsText(f)};
+render();
+</script></body></html>
