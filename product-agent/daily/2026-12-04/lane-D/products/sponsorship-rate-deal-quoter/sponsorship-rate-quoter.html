@@ -16,7 +16,7 @@ button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 1
 .pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
 .mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.kit{border:2px solid var(--a);border-radius:12px;padding:16px;background:#fff}.kit h3{margin:0 0 6px;color:var(--a);font-size:22px}
-#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+#toast{pointer-events:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
 @media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
 </style></head><body>
 <header><h1>Sponsorship Rate and Deal Quoter</h1><small>Your number in a minute, with the math shown. Ranges vary by source: set your own.</small></header>
@@ -106,8 +106,8 @@ function applyField(t){var v=t.type==='checkbox'?t.checked:t.value,k;
   else return false;
   save();if(tab==='quote')renderOut();return true}   /* only the results area is redrawn, so typing and tabbing between fields keep focus */
 document.addEventListener('input',function(e){var t=e.target;if(t.type==='checkbox'||t.tagName==='SELECT')return;applyField(t)});
-document.addEventListener('change',function(e){var t=e.target;
-  if(applyField(t))return;
+document.addEventListener('change',function(e){var t=e.target;   /* text and number fields are applied on input only: re-rendering on change would swallow the first click on a button */
+  if(t.type==='checkbox'||t.tagName==='SELECT'){if(applyField(t))return}else if(t.type!=='file')return;
   if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.formats)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
 window.QuoterApp={S:function(){return S},reset:function(){S=defS()},basisViews:basisViews,addonPct:addonPct,quote:quote,quotes:quotes,rateCard:rateCard,saveQuote:saveQuote,savedCsv:savedCsv,sample:sample,render:render};
 load();render();

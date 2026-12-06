@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof Approval and Revision Tracker</title>
+<style>
+:root{--a:#7c3aed;--bg:#faf7ff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:960px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}input[type=checkbox]{width:auto}textarea{min-height:80px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin:4px 0}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.doc{border:2px solid var(--a);border-radius:12px;padding:16px;background:#fff}.doc h3{margin:0 0 8px;color:var(--a)}
+#toast{pointer-events:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Proof Approval and Revision Tracker</h1><small>Who approved which proof, when, and whether the revisions are still free.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='proofApprovalTracker.v1';
+function defS(){return {jobs:[],pol:{free:2,rate:25,turn:5,skipWeekends:true,wait:3,clause:'Once you approve the proof, you are responsible for any errors in the approved text, spelling, colours and dimensions. Changes after approval are a new job and may be charged.'},today:null,sel:null,lastId:0}}
+var S=defS(),tab='board';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function today(){return S.today||iso(new Date())}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=new Date(utc(s)+n*86400000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function dow(s){return new Date(utc(s)).getUTCDay()}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return '$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function job(id){return S.jobs.filter(function(j){return j.id===id})[0]}
+function addWorkdays(date,n,skip){if(!skip)return addDays(date,n);var d=date,left=n;while(left>0){d=addDays(d,1);var w=dow(d);if(w!==0&&w!==6)left--}return d}
+function addJob(o){var j={id:nid(),ref:o.ref||'',customer:o.customer||'',desc:o.desc||'',proofs:[],approval:null};S.jobs.push(j);return j}
+function sendProof(id,date,note){var j=job(id);if(!j)return null;var v=j.proofs.length+1,p={id:nid(),ver:v,date:date,note:note||'',status:'sent'};j.proofs.push(p);return p}
+function requestChanges(id,ver,date,note){var j=job(id),p=j&&j.proofs.filter(function(x){return x.ver===ver})[0];if(!p||p.status!=='sent')return false;p.status='changes';p.answered=date;p.changeNote=note||'';return true}
+function approve(id,ver,o){var j=job(id),p=j&&j.proofs.filter(function(x){return x.ver===ver})[0];if(!p||!o||!o.by||!o.method||!o.at)return false;if(p.status==='approved')return false;p.status='approved';p.answered=o.at.slice(0,10);j.approval={ver:ver,method:o.method,by:o.by,at:o.at,wording:o.wording||''};return true}
+function rounds(j){return j.proofs.filter(function(p){return p.status==='changes'}).length}
+function revCharge(j){var extra=Math.max(0,rounds(j)-(+S.pol.free||0));return {rounds:rounds(j),free:+S.pol.free||0,extra:extra,charge:r2(extra*(+S.pol.rate||0))}}
+function dueDate(j){return j.approval?addWorkdays(j.approval.at.slice(0,10),+S.pol.turn||0,S.pol.skipWeekends):null}
+function staleApproval(j){return !!j.approval&&j.proofs.some(function(p){return p.ver>j.approval.ver})}   /* a newer proof was sent after the approval */
+function waitingDays(j,t){var last=j.proofs[j.proofs.length-1];if(!last||last.status!=='sent')return null;return daysBetween(last.date,t)}
+function waitingList(t){return S.jobs.filter(function(j){var w=waitingDays(j,t);return w!=null&&w>=(+S.pol.wait||0)})}
+function status(j){if(!j.proofs.length)return 'no proof yet';if(j.approval&&!staleApproval(j))return 'approved';var last=j.proofs[j.proofs.length-1];return last.status==='sent'?'waiting for customer':last.status==='changes'?'changes requested':'approved'}
+function summary(t){return {over:S.jobs.filter(function(j){return revCharge(j).extra>0}),waiting:waitingList(t),stale:S.jobs.filter(staleApproval),inProd:S.jobs.filter(function(j){return j.approval&&!staleApproval(j)})}}
+function sample(){S=defS();S.today='2026-12-01';
+  var a=addJob({ref:'J-101',customer:'Cafe Rosa',desc:'Window vinyl 4 x 2 ft'});sendProof(a.id,'2026-11-20');requestChanges(a.id,1,'2026-11-21','Bigger logo');sendProof(a.id,'2026-11-22');approve(a.id,2,{by:'M. Rosa',method:'email',at:'2026-11-23T10:15',wording:'Looks good, approved.'});
+  var b=addJob({ref:'J-102',customer:'Hill Dental',desc:'Wall sign'});sendProof(b.id,'2026-11-10');requestChanges(b.id,1,'2026-11-11');sendProof(b.id,'2026-11-12');requestChanges(b.id,2,'2026-11-13');sendProof(b.id,'2026-11-14');requestChanges(b.id,3,'2026-11-15');sendProof(b.id,'2026-11-16');requestChanges(b.id,4,'2026-11-17');sendProof(b.id,'2026-11-18');
+  var c=addJob({ref:'J-103',customer:'Joe Plumbing',desc:'Van decals'});sendProof(c.id,'2026-11-28');
+  var d=addJob({ref:'J-104',customer:'Kay Salon',desc:'A-frame'});sendProof(d.id,'2026-11-29');
+  var e=addJob({ref:'J-105',customer:'Lee Gym',desc:'Banner'});sendProof(e.id,'2026-11-24');approve(e.id,1,{by:'Lee',method:'signature',at:'2026-11-25T09:00'});sendProof(e.id,'2026-11-27','Colour tweak sent after approval');
+  addJob({ref:'J-106',customer:'New Customer',desc:'Quote stage'})}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function jobsCsv(){var t=today();return [['ref','customer','description','status','proofs','change_rounds','free_rounds','extra_rounds','revision_charge','approved_by','approved_at','method','approved_version','due_date']].concat(S.jobs.map(function(j){var r=revCharge(j);return [j.ref,j.customer,j.desc,status(j),j.proofs.length,r.rounds,r.free,r.extra,r.charge,j.approval?j.approval.by:'',j.approval?j.approval.at:'',j.approval?j.approval.method:'',j.approval?j.approval.ver:'',dueDate(j)||'']})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['board','Board'],['job','Job'],['add','New job'],['pol','Policy'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function jline(j,extra){return '<div style="border-bottom:1px solid var(--line);padding:6px 0"><b>'+esc(j.ref)+'</b> '+esc(j.customer)+' <span class="mut">'+esc(j.desc)+'</span> <button class="b g noprint" data-act="open" data-id="'+j.id+'">Open</button>'+(extra?'<br><span class="mut">'+extra+'</span>':'')+'</div>'}
+function vBoard(){var t=today(),R=summary(t);function sec(title,list,fn){return '<div class="card"><h2>'+title+' ('+list.length+')</h2>'+(list.length?list.map(fn).join(''):'<p class="mut">None.</p>')+'</div>'}
+  var h='<div class="card"><div class="row"><div><label>Today is</label><input type="date" id="today" value="'+t+'"></div><div class="mut">Free revision rounds: '+S.pol.free+' &middot; then '+money(S.pol.rate)+' per round. Turnaround: '+S.pol.turn+(S.pol.skipWeekends?' working':' calendar')+' days after approval. Waiting alert after '+S.pol.wait+' days.</div></div></div>';
+  if(!S.jobs.length)return h+'<div class="card">No jobs yet. Add one on the New job tab or load sample data on the Data tab.</div>';
+  h+=sec('Proofs waiting for the customer',R.waiting,function(j){return jline(j,'sent '+j.proofs[j.proofs.length-1].date+', waiting '+waitingDays(j,t)+' days')});
+  h+=sec('Over the free revisions',R.over,function(j){var r=revCharge(j);return jline(j,r.rounds+' change rounds, '+r.free+' free: '+r.extra+' extra = '+money(r.charge))});
+  h+=sec('Approval is for an older proof',R.stale,function(j){return jline(j,'approved version '+j.approval.ver+' but version '+j.proofs.length+' was sent later: confirm which one the customer approved')});
+  h+=sec('Approved, due dates',R.inProd,function(j){return jline(j,'approved '+j.approval.at.replace('T',' ')+' by '+esc(j.approval.by)+' ('+esc(j.approval.method)+'): due '+dueDate(j))});
+  return h}
+function vJob(){var j=job(S.sel)||S.jobs[0];if(!j)return '<div class="card">No jobs yet.</div>';S.sel=j.id;var t=today(),r=revCharge(j),last=j.proofs[j.proofs.length-1];
+  var h='<div class="card"><div class="row"><div><label>Job</label><select id="seljob">'+S.jobs.map(function(x){return '<option value="'+x.id+'"'+(x.id===j.id?' selected':'')+'>'+esc(x.ref)+' '+esc(x.customer)+'</option>'}).join('')+'</select></div><div><span class="pill '+(status(j)==='approved'?'ok':'warn')+'">'+status(j)+'</span><br><span class="mut">'+esc(j.desc)+'</span></div></div><p>Revisions: <b>'+r.rounds+'</b> change round'+(r.rounds===1?'':'s')+' (free: '+r.free+')'+(r.extra>0?' <span class="pill bad">'+r.extra+' over: '+money(r.charge)+'</span>':'')+'</p></div>';
+  h+='<div class="card wrap"><h2>Proof versions</h2><table><tr><th>Ver</th><th>Sent</th><th>Status</th><th>Note</th></tr>'+j.proofs.map(function(p){return '<tr><td>'+p.ver+'</td><td>'+p.date+'</td><td>'+p.status+(p.answered?' ('+p.answered+')':'')+'</td><td>'+esc(p.note||p.changeNote||'')+'</td></tr>'}).join('')+(j.proofs.length?'':'<tr><td colspan=4 class="mut">No proofs yet</td></tr>')+'</table>';
+  h+='<div class="row noprint" style="margin-top:8px"><div><label>Date sent</label><input type="date" id="p_date" value="'+t+'"></div><div><label>File name or note</label><input id="p_note"></div><div><button class="b" data-act="sendproof" data-id="'+j.id+'">Send new proof</button></div></div>';
+  if(last&&last.status==='sent')h+='<div class="row noprint" style="margin-top:8px"><div><label>Customer asked for changes (note)</label><input id="p_cn"></div><div><button class="b g" data-act="changes" data-id="'+j.id+'">Changes requested</button></div></div>';h+='</div>';
+  if(j.approval&&staleApproval(j))h+='<div class="card"><span class="pill bad">The approval below is for version '+j.approval.ver+', but version '+j.proofs.length+' was sent after it.</span></div>';
+  if(last&&last.status==='sent'&&!(j.approval&&j.approval.ver===last.ver))h+='<div class="card noprint"><h2>Record the approval of version '+last.ver+'</h2><div class="row"><div><label>Approved by</label><input id="a_by"></div><div><label>How</label><select id="a_m"><option>email</option><option>signature</option><option>reply text</option><option>verbal, confirmed in writing</option></select></div><div><label>Date and time</label><input id="a_at" type="datetime-local"></div></div><div style="margin-top:6px"><label>Paste the approval wording</label><textarea id="a_w"></textarea></div><p><button class="b" data-act="approve" data-id="'+j.id+'">Record approval</button></p></div>';
+  if(j.approval)h+='<div class="card"><h2>Approval record</h2><p>Version '+j.approval.ver+' approved by <b>'+esc(j.approval.by)+'</b> by '+esc(j.approval.method)+' on '+j.approval.at.replace('T',' at ')+'.</p>'+(j.approval.wording?'<blockquote style="margin:0;padding-left:10px;border-left:3px solid var(--line)">'+esc(j.approval.wording)+'</blockquote>':'')+'<p>Turnaround clock started at approval: due <b>'+dueDate(j)+'</b> ('+S.pol.turn+(S.pol.skipWeekends?' working':' calendar')+' days).</p><p class="noprint"><button class="b g" data-act="printform">Print approval form</button></p></div>';
+  else h+='<div class="card"><span class="pill">Turnaround clock has not started: it starts when the customer approves.</span></div>';
+  return h}
+function vForm(){var j=job(S.sel);if(!j||!j.approval)return '';return '<div class="doc"><h3>Proof approval form</h3><p><b>'+esc(j.ref)+'</b> '+esc(j.customer)+'<br>'+esc(j.desc)+'</p><p>Proof version: '+j.approval.ver+'<br>Approved by: '+esc(j.approval.by)+'<br>Method: '+esc(j.approval.method)+'<br>Date and time: '+j.approval.at.replace('T',' ')+'<br>Turnaround: due '+dueDate(j)+'</p><p>'+esc(S.pol.clause)+'</p><p>Signature: ______________________ &nbsp; Date: ______________</p></div>'}
+function f(id,label,val,type,extra){return '<div><label>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'" '+(extra||'')+'></div>'}
+function vAdd(){return '<div class="card"><h2>New job</h2><div class="row">'+f('n_ref','Job reference','')+f('n_cust','Customer','')+f('n_desc','Description','')+'</div><p><button class="b" data-act="addjob">Add job</button></p></div>'}
+function vPol(){var P=S.pol;return '<div class="card"><h2>Your policy (examples, set your own)</h2><div class="row"><div><label>Free revision rounds</label><input data-p="free" type="number" min="0" value="'+P.free+'"></div><div><label>Charge per extra round ($)</label><input data-p="rate" type="number" min="0" step="1" value="'+P.rate+'"></div><div><label>Turnaround after approval (days)</label><input data-p="turn" type="number" min="0" value="'+P.turn+'"></div><div><label>Waiting alert after (days)</label><input data-p="wait" type="number" min="0" value="'+P.wait+'"></div></div><label class="ck"><input type="checkbox" data-p="skipWeekends"'+(P.skipWeekends?' checked':'')+'> Count working days only (skip Saturday and Sunday; holidays are not skipped)</label><div style="margin-top:6px"><label>Clause on the approval form (edit freely)</label><textarea data-p="clause">'+esc(P.clause)+'</textarea></div><p class="mut">A change round is counted each time you mark a proof as "changes requested". This clause is sample wording only, not legal advice: check what applies where you work.</p></div>'}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Jobs CSV</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={board:vBoard,job:function(){return vJob()+vForm()},add:vAdd,pol:vPol,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id'),t0=today();
+  if(a==='open'){S.sel=id;tab='job'}
+  else if(a==='addjob'){if(!val('n_ref').trim()&&!val('n_cust').trim()){toast('Enter a reference or customer');return}var j=addJob({ref:val('n_ref').trim(),customer:val('n_cust').trim(),desc:val('n_desc').trim()});S.sel=j.id;tab='job';toast('Job added')}
+  else if(a==='sendproof'){sendProof(id,val('p_date')||t0,val('p_note'));toast('Proof logged')}
+  else if(a==='changes'){var j2=job(id);requestChanges(id,j2.proofs.length,t0,val('p_cn'));toast('Change round logged')}
+  else if(a==='approve'){var j3=job(id),ok=approve(id,j3.proofs.length,{by:val('a_by').trim(),method:val('a_m'),at:val('a_at'),wording:val('a_w')});if(!ok){toast('Enter who approved, how, and the date and time');return}toast('Approval recorded')}
+  else if(a==='printform'){window.print();return}
+  else if(a==='sample'){if(!S.jobs.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('proof-tracker-backup.json',JSON.stringify(S),'application/json');return}else if(a==='expcsv'){download('jobs.csv',jobsCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('input',function(e){var t=e.target,k=t.getAttribute('data-p');if(k&&t.type!=='checkbox'){S.pol[k]=k==='clause'?t.value:Math.max(0,+t.value||0);save()}});
+document.addEventListener('change',function(e){var t=e.target,k;
+  if(t.id==='today'){S.today=t.value||null;save();render();return}if(t.id==='seljob'){S.sel=+t.value;render();return}
+  if((k=t.getAttribute('data-p'))&&t.type==='checkbox'){S.pol[k]=t.checked;save();return}
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.jobs)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.ProofApp={S:function(){return S},reset:function(){S=defS()},addJob:addJob,sendProof:sendProof,requestChanges:requestChanges,approve:approve,rounds:rounds,revCharge:revCharge,dueDate:dueDate,addWorkdays:addWorkdays,staleApproval:staleApproval,waitingDays:waitingDays,waitingList:waitingList,status:status,summary:summary,jobsCsv:jobsCsv,sample:sample,render:render};
+load();render();
+</script></body></html>

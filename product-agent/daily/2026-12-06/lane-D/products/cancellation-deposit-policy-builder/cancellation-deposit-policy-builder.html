@@ -16,7 +16,7 @@ button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 1
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
 .mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.big{font-size:26px;font-weight:700}
 .doc{border:2px solid var(--a);border-radius:12px;padding:16px;background:#fff}.doc h3{margin:0 0 8px;color:var(--a)}.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px;font-size:14px}
-#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+#toast{pointer-events:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
 @media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
 </style></head><body>
 <header><h1>Cancellation and Deposit Policy Builder</h1><small>Set your rules once. Type any booking and cancellation date to see the exact fee.</small></header>
@@ -113,7 +113,8 @@ function applyField(t){var k,v=t.type==='checkbox'?t.checked:t.value;
   if((k=t.getAttribute('data-wh'))){S.pol.whole[k]=k==='on'?t.checked:Math.max(0,+v||0);save();return true}
   return false}
 document.addEventListener('input',function(e){var t=e.target;if(t.type==='checkbox'||t.tagName==='SELECT'||t.type==='file')return;applyField(t)});
-document.addEventListener('change',function(e){var t=e.target;if(applyField(t))return;
+document.addEventListener('change',function(e){var t=e.target;   /* text and number fields are applied on input only: re-rendering on change would swallow the first click on a button */
+  if(t.type==='checkbox'||t.tagName==='SELECT'){if(applyField(t))return}else if(t.type!=='file')return;
   if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.pol)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
 window.PolicyApp={S:function(){return S},reset:function(){S=defS()},cancelFee:cancelFee,tierFor:tierFor,charge:charge,depositDue:depositDue,settle:settle,addLedger:addLedger,held:held,heldByRef:heldByRef,wording:wording,ledgerCsv:ledgerCsv,sample:sample,render:render};
 load();render();
