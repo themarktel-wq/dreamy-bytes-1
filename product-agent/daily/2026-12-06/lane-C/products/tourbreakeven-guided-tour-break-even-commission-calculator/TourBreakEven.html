@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TourBreakEven: Guided Tour Break-Even and Commission Calculator</title>
+<style>
+:root{--ink:#2a2118;--mut:#6b5f52;--bg:#f6f1ea;--card:#fff;--line:#dccfbf;--acc:#7c2d12;--bad:#b3261e;--good:#2d6a2d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px}header h1{font-size:20px;margin:0}header .sub{font-size:12px;opacity:.9}
+main{padding:12px 14px 40px;max-width:1150px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 8px}
+button,input,select{font:inherit}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1 1 150px}
+label{display:block;margin:4px 0 2px;font-weight:600;font-size:13px}
+input[type=text],input[type=number]{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;font-size:13px}th{background:#efe4d6;white-space:nowrap}
+.wrap{overflow-x:auto}.num{text-align:right}.dim{color:var(--mut);font-size:12px}.err{color:var(--bad);font-size:13px;min-height:18px}
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--good);font-weight:700}tr.be td{background:#fff3cf;font-weight:700}
+.sum{background:#fbf5ec;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+#print-area{display:none}
+@media print{body{background:#fff}header,main{display:none!important}#print-area{display:block}#print-area h1{font-size:18pt;margin:0 0 6px}#print-area table{width:100%}#print-area th,#print-area td{border:1px solid #000;padding:4px 6px;font-size:10.5pt}}
+</style>
+</head>
+<body>
+<header><h1 id="title">TourBreakEven</h1><div class="sub">Guided tour break-even and commission calculator. Works offline. Data stays in this browser.</div></header>
+<main>
+<div class="card"><h2>1. One departure</h2>
+<div class="row"><div><label for="in-name">Tour name</label><input type="text" id="in-name"></div><div><label for="in-cur">Currency symbol</label><input type="text" id="in-cur" maxlength="3"></div><div><label for="in-cap">Capacity (guests)</label><input type="number" id="in-cap" min="1" step="1"></div><div><label for="in-price">Price per guest</label><input type="number" id="in-price" min="0" step="0.01"></div><div><label for="in-fixed">Fixed cost per departure (guide pay, permits, insurance share, transport)</label><input type="number" id="in-fixed" min="0" step="0.01"></div><div><label for="in-var">Variable cost per guest (headset, water, entry ticket)</label><input type="number" id="in-var" min="0" step="0.01"></div></div></div>
+
+<div class="card"><h2>2. Booking channels and their commission</h2>
+<div class="wrap"><table><thead><tr><th>Channel</th><th>Commission % of the price</th><th></th></tr></thead><tbody id="ch-body"></tbody></table></div>
+<div class="bar"><button id="btn-addch">+ Add channel</button><button id="btn-reset">Reset to sample</button></div>
+<div class="dim">Enter the commission from your own contract. Marketplaces often charge roughly 20-30% depending on platform and country: check yours. Leave a rate blank and it is treated as 0% and flagged, so you notice it is missing.</div></div>
+
+<div class="card"><h2>3. Paid tour: break-even and net per guest</h2>
+<div class="sum" id="summary">Fill in the numbers above.</div>
+<div class="wrap" style="margin-top:8px"><table><thead><tr><th>Channel</th><th class="num">Net per guest after commission</th><th class="num">Contribution per guest (net - variable cost)</th><th class="num">Break-even guests</th><th class="num">Break-even % of capacity</th><th class="num">Profit at full capacity</th><th class="num">Price for break-even at 2/3 capacity</th></tr></thead><tbody id="out-body"></tbody></table></div>
+<div class="err" id="msg"></div></div>
+
+<div class="card"><h2>4. Scenarios: profit by number of guests</h2>
+<div class="wrap" style="max-height:340px;overflow:auto"><table><thead id="sc-head"></thead><tbody id="sc-body"></tbody></table></div>
+<div class="bar"><button class="pri" id="btn-print">Print</button><button id="btn-csv">Export scenarios (CSV)</button></div></div>
+
+<div class="card"><h2>5. Tip-based tour (free or pay-what-you-want)</h2>
+<div class="row"><div><label for="in-tg">Expected guests</label><input type="number" id="in-tg" min="0" step="1"></div><div><label for="in-tr">Guests who tip (%)</label><input type="number" id="in-tr" min="0" max="100" step="1"></div><div><label for="in-ta">Average tip per tipping guest</label><input type="number" id="in-ta" min="0" step="0.01"></div><div><label for="in-fee">Per-head booking fee (optional)</label><input type="number" id="in-fee" min="0" step="0.01"></div></div>
+<div class="sum" id="tip-out" style="margin-top:8px">Enter expected guests.</div>
+<div class="dim">Uses the fixed and variable costs from section 1. Tips are income to whoever receives them: check local rules on tips and tax. Sample numbers are made up.</div></div>
+</main>
+<div id="print-area"></div>
+<script>
+(function(){
+'use strict';
+var KEY='tourbreakeven_v1';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function r2(x){return (x<0?-1:1)*Math.round(Math.abs(x)*100+1e-7)/100}
+function num(v){if(v===''||v==null)return NaN;var n=Number(v);return isFinite(n)?n:NaN}
+function sample(){return {v:1,name:'Old Town Walk',cur:'$',cap:12,price:40,fixed:120,vc:4,tg:10,tr:70,ta:8,fee:0,ch:[{name:'Direct',c:'0'},{name:'Marketplace',c:'25'},{name:'Agent',c:''}]}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function valid(o){return o&&typeof o==='object'&&Array.isArray(o.ch)&&o.ch.every(function(c){return c&&typeof c.name==='string'})}
+// ---- core (exposed for tests)
+function calc(s){var cap=num(s.cap),price=num(s.price),fixed=num(s.fixed),vc=num(s.vc);
+  if(isNaN(cap)||cap<1||Math.floor(cap)!==cap)return {error:'Capacity must be a whole number of 1 or more.'};
+  if(isNaN(price)||price<0)return {error:'Enter a price per guest of zero or more.'};
+  if(isNaN(fixed)||fixed<0)return {error:'Enter the fixed cost per departure (zero or more).'};
+  if(isNaN(vc)||vc<0)return {error:'Enter the variable cost per guest (zero or more).'};
+  var n23=Math.ceil(2*cap/3-1e-9),errs=[],rows=[];
+  s.ch.forEach(function(c){var raw=String(c.c==null?'':c.c).trim(),cm=raw===''?0:num(raw),blank=raw==='';
+    if(!c.name.trim()&&blank)return;
+    if(isNaN(cm)||cm<0||cm>=100){errs.push((c.name||'(unnamed)')+': commission must be from 0 to under 100%.');return}
+    var net=r2(price*(1-cm/100)),contrib=r2(net-vc),be=contrib>0?Math.ceil(fixed/contrib-1e-9):null;if(be!=null&&be<1)be=fixed===0?0:1;
+    var tp=Math.ceil(((fixed/n23+vc)/(1-cm/100))*100-1e-7)/100;
+    rows.push({name:c.name||'(unnamed)',comm:cm,blank:blank,net:net,contrib:contrib,be:be,beReach:be!=null&&be<=cap,bePct:be!=null?be/cap*100:null,full:r2(cap*contrib-fixed),target:tp})});
+  return {cap:cap,rows:rows,errors:errs,n23:n23}}
+function scen(s,R){var out=[];for(var g=1;g<=Math.min(R.cap,60);g++){out.push({g:g,util:g/R.cap*100,profit:R.rows.map(function(r){return r2(g*r.contrib-num(s.fixed))})})}return out}
+function tipCalc(s){var g=num(s.tg),tr=num(s.tr),ta=num(s.ta),fee=num(s.fee||0),fixed=num(s.fixed),vc=num(s.vc);
+  if(isNaN(g)||g<0||isNaN(tr)||tr<0||tr>100||isNaN(ta)||ta<0||isNaN(fee)||fee<0||isNaN(fixed)||isNaN(vc))return {error:'Enter expected guests, tip rate (0-100) and average tip.'};
+  var inc=r2(g*fee+g*(tr/100)*ta),cost=r2(fixed+g*vc),net=r2(inc-cost),need=(g>0&&tr>0)?Math.max(0,r2((cost-g*fee)/(g*tr/100))):null;
+  return {income:inc,cost:cost,net:net,needTip:need,perGuest:g>0?r2(net/g):null}}
+function money(x){return (x<0?'-':'')+(S.cur||'')+Math.abs(x).toFixed(2)}
+function pct(x){return x==null?'':x.toFixed(0)+'%'}
+function cls(x){return x<0?'neg':x>0?'pos':''}
+// ---- render
+function renderInputs(){$('in-name').value=S.name;$('in-cur').value=S.cur;$('in-cap').value=S.cap;$('in-price').value=S.price;$('in-fixed').value=S.fixed;$('in-var').value=S.vc;$('in-tg').value=S.tg;$('in-tr').value=S.tr;$('in-ta').value=S.ta;$('in-fee').value=S.fee;
+  $('title').textContent=(S.name||'Tour')+' - TourBreakEven';
+  $('ch-body').innerHTML=S.ch.map(function(c,i){return '<tr><td><input type="text" data-i="'+i+'" data-f="name" value="'+esc(c.name)+'"></td><td><input type="number" step="0.1" min="0" data-i="'+i+'" data-f="c" placeholder="enter your rate" value="'+esc(c.c)+'"></td><td><button data-del="'+i+'">Delete</button></td></tr>'}).join('')}
+function renderOut(){var R=calc(S),T=tipCalc(S);
+  if(R.error){$('summary').textContent=R.error;$('out-body').innerHTML='';$('sc-head').innerHTML='';$('sc-body').innerHTML='';$('msg').textContent=''}
+  else{
+    $('out-body').innerHTML=R.rows.map(function(r){return '<tr><td>'+esc(r.name)+(r.blank?' <span class="neg">(commission not entered: counted as 0%)</span>':'')+'</td><td class="num">'+money(r.net)+'</td><td class="num '+cls(r.contrib)+'">'+money(r.contrib)+'</td><td class="num">'+(r.be==null?'never':r.be+(r.beReach?'':' (over capacity)'))+'</td><td class="num">'+(r.bePct==null?'':pct(r.bePct))+'</td><td class="num '+cls(r.full)+'">'+money(r.full)+'</td><td class="num">'+money(r.target)+'</td></tr>'}).join('');
+    var worst=R.rows.filter(function(r){return !r.blank}).sort(function(a,b){return b.comm-a.comm})[0];
+    $('summary').innerHTML=R.rows.length?'With '+esc(String(S.cap))+' seats, fixed cost '+money(num(S.fixed))+' and '+money(num(S.vc))+' a guest: '+R.rows.map(function(r){return esc(r.name)+' breaks even at <b>'+(r.be==null?'never':r.be+' guest'+(r.be===1?'':'s'))+'</b>'}).join('; ')+'.'+(worst&&worst.comm>0?' The '+esc(worst.name)+' channel keeps '+money(r2(num(S.price)*worst.comm/100))+' of each '+money(num(S.price))+' ticket.':''):'Add a channel to see results.';
+    var sc=scen(S,R);$('sc-head').innerHTML='<tr><th>Guests</th><th class="num">Full</th>'+R.rows.map(function(r){return '<th class="num">'+esc(r.name)+'</th>'}).join('')+'</tr>';
+    $('sc-body').innerHTML=sc.map(function(x){var be=R.rows.length&&R.rows.some(function(r){return r.be===x.g});return '<tr'+(be?' class="be"':'')+'><td>'+x.g+'</td><td class="num">'+pct(x.util)+'</td>'+x.profit.map(function(p){return '<td class="num '+cls(p)+'">'+money(p)+'</td>'}).join('')+'</tr>'}).join('');
+    $('msg').textContent=R.errors.join(' ')}
+  $('tip-out').innerHTML=T.error?esc(T.error):'Income '+money(T.income)+' (fees plus expected tips) against costs '+money(T.cost)+': <b class="'+cls(T.net)+'">'+(T.net>=0?'profit ':'loss ')+money(Math.abs(T.net))+'</b>'+(T.needTip==null?'':'. To cover costs the average tip per tipping guest must be at least <b>'+money(T.needTip)+'</b>')+'.'}
+document.addEventListener('input',function(e){var t=e.target;if(!(t instanceof Element))return;
+  if(t.dataset.i!==undefined){var c=S.ch[+t.dataset.i];if(c){c[t.dataset.f]=t.value;save();renderOut()}return}
+  var map={'in-name':'name','in-cur':'cur','in-cap':'cap','in-price':'price','in-fixed':'fixed','in-var':'vc','in-tg':'tg','in-tr':'tr','in-ta':'ta','in-fee':'fee'};
+  if(map[t.id]){S[map[t.id]]=t.value;save();if(t.id==='in-name')$('title').textContent=(t.value||'Tour')+' - TourBreakEven';renderOut()}});
+document.addEventListener('click',function(e){var b=e.target instanceof Element&&e.target.closest('button');if(b&&b.dataset.del!==undefined){S.ch.splice(+b.dataset.del,1);save();renderInputs();renderOut()}});
+$('btn-addch').onclick=function(){S.ch.push({name:'',c:''});save();renderInputs();var i=$('ch-body').querySelectorAll('input[data-f=name]');if(i.length)i[i.length-1].focus()};
+$('btn-reset').onclick=function(){if(confirm('Replace your settings with the sample?')){S=sample();save();renderInputs();renderOut()}};
+function csvCell(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+$('btn-csv').onclick=function(){var R=calc(S);if(R.error){$('msg').textContent=R.error;return}var sc=scen(S,R),rows=[['guests','utilisation_pct'].concat(R.rows.map(function(r){return 'profit_'+r.name}))];
+  sc.forEach(function(x){rows.push([x.g,x.util.toFixed(1)].concat(x.profit.map(function(p){return p.toFixed(2)})))});
+  var b=new Blob([rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')+'\r\n'],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tourbreakeven-scenarios.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+$('btn-print').onclick=function(){var R=calc(S);if(R.error){$('msg').textContent=R.error;return}
+  $('print-area').innerHTML='<h1>'+esc(S.name||'Tour')+' - break-even</h1><div>Capacity '+esc(String(S.cap))+' &nbsp; Price '+money(num(S.price))+' &nbsp; Fixed cost '+money(num(S.fixed))+' &nbsp; Variable cost per guest '+money(num(S.vc))+'</div><table><thead><tr><th>Channel</th><th>Commission</th><th>Net per guest</th><th>Contribution</th><th>Break-even guests</th><th>Profit at full</th><th>Price for 2/3 break-even</th></tr></thead><tbody>'+R.rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+r.comm+'%'+(r.blank?' (not entered)':'')+'</td><td>'+money(r.net)+'</td><td>'+money(r.contrib)+'</td><td>'+(r.be==null?'never':r.be)+'</td><td>'+money(r.full)+'</td><td>'+money(r.target)+'</td></tr>'}).join('')+'</tbody></table><p style="font-size:9pt">Arithmetic only: it does not include taxes, licences or demand. Check marketplace contracts for the real commission.</p>';
+  try{window.print()}catch(x){}};
+window.__tb={state:function(){return JSON.parse(JSON.stringify(S))},calc:calc,scen:function(s){var R=calc(s);return R.error?[]:scen(s,R)},tip:tipCalc};
+renderInputs();renderOut();
+})();
+</script>
+</body>
+</html>
