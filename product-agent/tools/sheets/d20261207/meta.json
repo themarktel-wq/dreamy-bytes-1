@@ -1,0 +1,723 @@
+[
+ {
+  "id": "d20261207-D07",
+  "file": "out/d20261207-D07.xlsx",
+  "checks": [
+   [
+    "Inputs",
+    "C16",
+    2.6,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Inputs",
+    "C17",
+    260,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "H6",
+    34.466667,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "I6",
+    13.75,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "J6",
+    48.216667,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "K6",
+    85,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "L6",
+    0.464259,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "M6",
+    0.432745,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "N6",
+    0,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Price List",
+    "D6",
+    85,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Print Sheet",
+    "C6",
+    85,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "H7",
+    40.733333,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "I7",
+    13.75,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "J7",
+    66.483333,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "K7",
+    115,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "L7",
+    0.395606,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "M7",
+    0.421884,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "N7",
+    10,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Price List",
+    "D7",
+    115,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Print Sheet",
+    "C7",
+    115,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "H8",
+    50.133333,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "I8",
+    13.75,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "J8",
+    118.883333,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "K8",
+    200,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "L8",
+    0.339537,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "M8",
+    0.405583,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "N8",
+    30,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Price List",
+    "D8",
+    200,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Print Sheet",
+    "C8",
+    200,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "H9",
+    47.0,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "I9",
+    13.75,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "J9",
+    95.75,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "K9",
+    160,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "L9",
+    0.361667,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "M9",
+    0.401562,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "N9",
+    20,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Price List",
+    "D9",
+    160,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Print Sheet",
+    "C9",
+    160,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C10",
+    125.5,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C11",
+    76.666667,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C12",
+    0.38911,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C13",
+    130.52,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C14",
+    78.966667,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C15",
+    0.394984,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C16",
+    3614.4,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C17",
+    1656.0,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C18",
+    1958.4,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C19",
+    0.03,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C21",
+    72.333333,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C22",
+    53.166667,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C23",
+    4.890282,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Increase",
+    "C24",
+    1.128527,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ],
+   [
+    "Job Types",
+    "C19",
+    1.0,
+    0.001,
+    "hand-computed in Python: lockout = (35 + 20) min x (35 + overhead 2.6) + 25 km x 0.55"
+   ]
+  ],
+  "na_ok": []
+ },
+ {
+  "id": "d20261207-D10",
+  "file": "out/d20261207-D10.xlsx",
+  "checks": [
+   [
+    "Job",
+    "C10",
+    12,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C11",
+    3150,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C12",
+    1004.0625,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C13",
+    372,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C14",
+    265,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C15",
+    4791.0625,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C16",
+    718.659375,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C17",
+    5509.721875,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C18",
+    8476.495192,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C20",
+    0,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C21",
+    8476.495192,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C22",
+    706.374599,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C25",
+    -0.899904,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C26",
+    -5576.495192,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C27",
+    "Below your target margin",
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Job",
+    "C19",
+    "No",
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Openings",
+    "J6",
+    10.0,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Openings",
+    "K6",
+    84.375,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Openings",
+    "L6",
+    284.375,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Quote",
+    "E6",
+    532.582862,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Quote",
+    "E37",
+    8476.495192,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Actuals",
+    "C11",
+    5509.721875,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Actuals",
+    "D10",
+    630.75,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Actuals",
+    "D11",
+    4835.75,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Actuals",
+    "E11",
+    -673.971875,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ],
+   [
+    "Actuals",
+    "D13",
+    -0.6675,
+    0.001,
+    "hand-computed in Python (12 openings)"
+   ]
+  ],
+  "na_ok": []
+ },
+ {
+  "id": "d20261207-D10T2",
+  "file": "out/test2/d20261207-D10T2.xlsx",
+  "checks": [
+   [
+    "Job",
+    "C10",
+    2,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C11",
+    470,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C12",
+    230.625,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C13",
+    55,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C14",
+    265,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C15",
+    1020.625,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C16",
+    153.09375,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C17",
+    1173.71875,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C18",
+    1805.721154,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C20",
+    216.686538,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C21",
+    2022.407692,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C22",
+    1011.203846,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C25",
+    -0.956198,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C26",
+    -1422.407692,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C27",
+    "Below your target margin",
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Job",
+    "C19",
+    "Yes: fewer than 4 openings",
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Openings",
+    "J6",
+    15.0,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Openings",
+    "K6",
+    90.0,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Openings",
+    "L6",
+    325.0,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Quote",
+    "E6",
+    869.852771,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ],
+   [
+    "Quote",
+    "E37",
+    2022.407692,
+    0.001,
+    "hand-computed in Python (2 openings)"
+   ]
+  ],
+  "na_ok": []
+ }
+]

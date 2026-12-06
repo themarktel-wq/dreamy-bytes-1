@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site Grid and No-Show Release Board</title>
+<style>
+:root{--a:#166534;--bg:#f6fbf7;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:1100px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}
+table.grid td,table.grid th{border:1px solid var(--line);padding:2px 3px;text-align:center;font-size:11px;min-width:48px;height:34px;vertical-align:middle}table.grid td.s{text-align:left;font-weight:600;min-width:90px;position:sticky;left:0;background:#fff}
+.c-booked{background:#dbeafe}.c-arrived{background:#bbf7d0}.c-due{background:#fecaca}.c-over{background:#fde68a}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Site Grid and No-Show Release Board</h1><small>Which sites are free tonight, who has not arrived, and what a cancellation costs.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='siteGridBoard.v1';
+function defS(){return {sites:[],bk:[],tiers:[{min:7,pct:0},{min:3,pct:50},{min:0,pct:100}],hold:1,today:null,start:null,lastId:0,edit:null}}
+var S=defS(),tab='grid';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function today(){return S.today||iso(new Date())}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=new Date(utc(s)+n*86400000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2600)}
+/* ---------- pure logic ---------- */
+var ACTIVE=['booked','arrived'];
+function site(id){return S.sites.filter(function(s){return s.id===id})[0]}
+function bk(id){return S.bk.filter(function(b){return b.id===id})[0]}
+function nights(b){return Math.max(0,daysBetween(b.arrive,b.depart))}
+function overlaps(a,b){return a.arrive<b.depart&&b.arrive<a.depart}     /* depart day is free for the next guest */
+function effDepart(b){return b.status==='arrived'&&b.depart<today()?addDays(today(),1):b.depart}   /* a guest who has not checked out still holds the site through today */
+function conflict(siteId,arrive,depart,ignoreId){return S.bk.filter(function(b){return b.id!==ignoreId&&b.site===siteId&&ACTIVE.indexOf(b.status)>=0&&overlaps({arrive:arrive,depart:depart},{arrive:b.arrive,depart:effDepart(b)})})}
+function addBooking(o){
+  if(!o.guest||!o.site||!o.arrive||!o.depart)return {ok:false,error:'Guest, site, arrival and departure are required.'};
+  if(!(o.depart>o.arrive))return {ok:false,error:'Departure must be after arrival.'};
+  var c=conflict(o.site,o.arrive,o.depart,o.id);if(c.length)return {ok:false,error:'Overlaps the booking for '+c[0].guest+' ('+c[0].arrive+' to '+c[0].depart+').'};
+  var b={id:nid(),guest:o.guest,phone:o.phone||'',site:o.site,arrive:o.arrive,depart:o.depart,deposit:+o.deposit||0,rate:+o.rate||0,status:'booked',fee:0,note:''};S.bk.push(b);return {ok:true,booking:b}}
+function cellFor(siteId,date){return S.bk.filter(function(b){return b.site===siteId&&ACTIVE.indexOf(b.status)>=0&&b.arrive<=date&&date<effDepart(b)})[0]||null}
+function releaseDue(b,t){return b.status==='booked'&&daysBetween(b.arrive,t)>(+S.hold||0)}   /* more than N days after arrival and still not checked in */
+function releaseList(t){return S.bk.filter(function(b){return releaseDue(b,t)})}
+function arrivalsOn(d){return S.bk.filter(function(b){return b.status==='booked'&&b.arrive===d})}
+function departuresOn(d){return S.bk.filter(function(b){return b.status==='arrived'&&b.depart===d})}
+function overstays(t){return S.bk.filter(function(b){return b.status==='arrived'&&b.depart<t}).map(function(b){return {b:b,days:daysBetween(b.depart,t)}})}
+function occupiedOn(d){return S.sites.filter(function(s){return cellFor(s.id,d)}).length}
+function freeSites(d){return S.sites.filter(function(s){return !cellFor(s.id,d)})}
+function feeFor(b,cancelDate){var days=daysBetween(cancelDate,b.arrive),ts=S.tiers.slice().sort(function(a,c){return c.min-a.min}),t=ts[ts.length-1];for(var i=0;i<ts.length;i++){if(days>=ts[i].min){t=ts[i];break}}
+  var total=b.rate*nights(b);return {days:days,pct:t.pct,total:r2(total),fee:r2(total*t.pct/100)}}
+function cancel(id,date){var b=bk(id);if(!b)return null;var f=feeFor(b,date);b.status='cancelled';b.fee=f.fee;b.cancelDate=date;return f}
+function release(id,date){var b=bk(id);if(b&&b.status==='booked'){b.status='released';b.releaseDate=date;return true}return false}
+function checkIn(id){var b=bk(id);if(b&&b.status==='booked'){b.status='arrived';return true}return false}
+function checkOut(id){var b=bk(id);if(b&&b.status==='arrived'){b.status='departed';return true}return false}
+function addSite(name,type){var s={id:nid(),name:name,type:type||''};S.sites.push(s);return s}
+function sample(){S=defS();S.today='2026-07-10';S.start='2026-07-08';
+  var ss=[];['Tent 1','Tent 2','RV 1','RV 2','Cabin 1','Cabin 2'].forEach(function(n,i){ss.push(addSite(n,i<2?'Tent':i<4?'RV':'Cabin'))});var id=function(i){return ss[i].id};
+  var add=function(g,si,a,d,rate,dep,st){var r=addBooking({guest:g,phone:'555-01'+(10+S.bk.length),site:id(si),arrive:a,depart:d,deposit:dep,rate:rate});if(st)r.booking.status=st;return r.booking};
+  add('Guest A',0,'2026-07-08','2026-07-12',30,30,'arrived');add('Guest B',0,'2026-07-12','2026-07-15',30,30);add('Guest C',1,'2026-07-10','2026-07-13',30,30);add('Guest D',2,'2026-07-05','2026-07-09',45,45,'arrived');
+  add('Guest E',3,'2026-07-08','2026-07-11',45,45);add('Guest F',3,'2026-07-11','2026-07-14',45,0);add('Guest G',4,'2026-07-09','2026-07-12',90,90);add('Guest H',4,'2026-07-14','2026-07-16',90,0);add('Guest I',5,'2026-07-08','2026-07-10',90,0,'arrived');add('Guest J',5,'2026-07-20','2026-07-25',90,90)}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function parseCsv(t){var rows=[],row=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);rows.push(row);row=[];c=''}else c+=ch}
+  if(c!==''||row.length){row.push(c);rows.push(row)}return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})})}
+function importCsv(text){var rows=parseCsv(text),res={ok:0,rejected:[]};if(!rows.length)return res;var h=rows[0].map(function(x){return x.trim().toLowerCase()});function ix(k){return h.indexOf(k)}
+  rows.slice(1).forEach(function(r,i){var sn=(r[ix('site')]||'').trim(),s=S.sites.filter(function(x){return x.name===sn})[0];if(!s){res.rejected.push('row '+(i+2)+': unknown site '+sn);return}
+    var o=addBooking({guest:(r[ix('guest')]||'').trim(),phone:r[ix('phone')],site:s.id,arrive:(r[ix('arrive')]||'').trim(),depart:(r[ix('depart')]||'').trim(),deposit:r[ix('deposit')],rate:r[ix('rate')]});if(o.ok)res.ok++;else res.rejected.push('row '+(i+2)+': '+o.error)});return res}
+function bookingsCsv(){return [['guest','phone','site','arrive','depart','nights','rate','deposit','status','cancellation_fee']].concat(S.bk.map(function(b){var s=site(b.site);return [b.guest,b.phone,s?s.name:'',b.arrive,b.depart,nights(b),b.rate,b.deposit,b.status,b.fee]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['grid','Grid'],['today','Today'],['add','Book'],['list','Bookings'],['set','Sites and rules'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function vGrid(){var t=today(),st=S.start||t,days=[];for(var i=0;i<14;i++)days.push(addDays(st,i));
+  var h='<div class="card"><div class="row"><div><label>Today is</label><input type="date" id="today" value="'+t+'"></div><div><label>Grid starts</label><input type="date" id="gstart" value="'+st+'"></div><div><b>'+occupiedOn(t)+' of '+S.sites.length+' sites occupied tonight</b><br><span class="mut">'+freeSites(t).length+' free</span></div></div></div>';
+  if(!S.sites.length)return h+'<div class="card">Add your sites on the "Sites and rules" tab, or load sample data on the Data tab.</div>';
+  h+='<div class="card wrap"><table class="grid"><tr><th>Site</th>'+days.map(function(d){return '<th'+(d===t?' style="background:#dcfce7"':'')+'>'+d.slice(5)+'</th>'}).join('')+'</tr>';
+  S.sites.forEach(function(s){h+='<tr><td class="s">'+esc(s.name)+'</td>';days.forEach(function(d){var b=cellFor(s.id,d),cls='',txt='';if(b){cls='c-'+b.status;if(releaseDue(b,t)&&d===t)cls='c-due';if(b.status==='arrived'&&b.depart<t&&d>=b.depart)cls='c-over';txt=esc(b.guest.slice(0,8))}h+='<td class="'+cls+'" title="'+(b?esc(b.guest)+' '+b.arrive+' to '+b.depart:'')+'">'+txt+'</td>'});h+='</tr>'});
+  return h+'</table><p class="mut">Blue = booked, green = arrived, red = past the no-show hold (release it), yellow = overstay. A booking covers the nights from arrival up to, but not including, the departure date.</p></div>'}
+function vToday(){var t=today(),A=arrivalsOn(t),Dp=departuresOn(t),Rl=releaseList(t),Ov=overstays(t),fr=freeSites(t);
+  function line(b,acts){var s=site(b.site);return '<div style="border-bottom:1px solid var(--line);padding:6px 0"><b>'+esc(s?s.name:'?')+'</b> '+esc(b.guest)+' <span class="mut">'+esc(b.phone)+' &middot; '+b.arrive+' to '+b.depart+' ('+nights(b)+' nights) &middot; deposit '+money(b.deposit)+'</span><br><span class="noprint">'+acts+'</span></div>'}
+  var h='<div class="card"><div class="row"><div><label>Today is</label><input type="date" id="today" value="'+t+'"></div><div><button class="b g noprint" data-act="print">Print arrivals sheet</button></div></div></div>';
+  h+='<div class="card"><h2>Arrivals today ('+A.length+')</h2>'+A.map(function(b){return line(b,'<button class="b" data-act="checkin" data-id="'+b.id+'">Checked in</button>')}).join('')+(A.length?'':'<p class="mut">None.</p>')+'</div>';
+  h+='<div class="card"><h2>Departures today ('+Dp.length+')</h2>'+Dp.map(function(b){return line(b,'<button class="b" data-act="checkout" data-id="'+b.id+'">Checked out</button>')}).join('')+(Dp.length?'':'<p class="mut">None.</p>')+'</div>';
+  h+='<div class="card"><h2>Overstays ('+Ov.length+')</h2>'+Ov.map(function(o){return line(o.b,'<span class="pill bad">'+o.days+' day'+(o.days===1?'':'s')+' past departure</span> <button class="b g" data-act="checkout" data-id="'+o.b.id+'">Checked out</button>')}).join('')+(Ov.length?'':'<p class="mut">None.</p>')+'</div>';
+  h+='<div class="card"><h2>No-shows to release ('+Rl.length+')</h2><p class="mut">Held until '+S.hold+' day'+(S.hold==1?'':'s')+' after arrival; released after that if the guest has not checked in.</p>'+Rl.map(function(b){return line(b,'<button class="b" data-act="release" data-id="'+b.id+'">Release site</button> <button class="b g" data-act="checkin" data-id="'+b.id+'">They arrived</button>')}).join('')+(Rl.length?'':'<p class="mut">None.</p>')+'</div>';
+  h+='<div class="card"><h2>Free tonight ('+fr.length+')</h2><p>'+fr.map(function(s){return '<span class="pill ok">'+esc(s.name)+'</span>'}).join(' ')+'</p></div>';return h}
+function f(id,label,val,type,extra){return '<div><label>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'" '+(extra||'')+'></div>'}
+function vAdd(){var so=S.sites.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('');
+  return '<div class="card"><h2>New booking</h2><div class="row">'+f('b_guest','Guest name','')+f('b_phone','Phone','')+'<div><label>Site</label><select id="b_site">'+so+'</select></div></div><div class="row" style="margin-top:6px">'+f('b_arr','Arrival',today(),'date')+f('b_dep','Departure',addDays(today(),2),'date')+f('b_rate','Rate per night ($)','','number','min="0" step="0.5"')+f('b_dep$','Deposit paid ($)','','number','min="0" step="0.5"')+'</div><p><button class="b" data-act="addbooking">Add booking</button></p><p class="mut">Only a name and phone are kept. Overlapping dates on the same site are blocked; the day a guest leaves is free for the next one.</p></div>'}
+function vList(){var h='<div class="card wrap"><h2>Bookings ('+S.bk.length+')</h2><table><tr><th>Site</th><th>Guest</th><th>Dates</th><th>Status</th><th class="n">Deposit</th><th></th></tr>';
+  S.bk.slice().sort(function(a,b){return a.arrive<b.arrive?-1:1}).forEach(function(b){var s=site(b.site);h+='<tr><td>'+esc(s?s.name:'?')+'</td><td>'+esc(b.guest)+'<br><span class="mut">'+esc(b.phone)+'</span></td><td>'+b.arrive+' to '+b.depart+'<br><span class="mut">'+nights(b)+' nights</span></td><td>'+b.status+(b.status==='cancelled'?' <span class="pill warn">fee '+money(b.fee)+'</span>':'')+'</td><td class="n">'+money(b.deposit)+'</td><td>'+(ACTIVE.indexOf(b.status)>=0?'<button class="b g" data-act="cancel" data-id="'+b.id+'">Cancel</button>':'')+'</td></tr>'});return h+'</table></div>'}
+function vSet(){var h='<div class="card"><h2>Add a site</h2><div class="row">'+f('s_name','Site name','')+f('s_type','Type (tent, RV, cabin)','')+'<div><button class="b" data-act="addsite">Add site</button></div></div></div>';
+  h+='<div class="card"><h2>Sites ('+S.sites.length+')</h2>'+S.sites.map(function(s){return '<span class="pill">'+esc(s.name)+' '+esc(s.type)+' <a href="#" data-act="delsite" data-id="'+s.id+'">x</a></span>'}).join(' ')+'</div>';
+  h+='<div class="card"><h2>No-show release rule</h2><div class="row"><div><label>Hold a booked site for this many days after the arrival date, then release it</label><input data-hold type="number" min="0" value="'+S.hold+'"></div></div><p class="mut">With 1 day: a guest due on the 8th who has not checked in is flagged from the 10th. Example default; set your own.</p></div>';
+  h+='<div class="card"><h2>Cancellation fee tiers (example values)</h2>'+S.tiers.map(function(t,i){return '<div class="row" style="margin-bottom:6px"><div><label>At least this many days before arrival</label><input data-tier="'+i+'" data-f="min" type="number" min="0" value="'+t.min+'"></div><div><label>Fee (% of the stay)</label><input data-tier="'+i+'" data-f="pct" type="number" min="0" max="100" value="'+t.pct+'"></div></div>'}).join('')+'<p class="mut">Used when you press Cancel on a booking. Set the tiers from your own policy.</p></div>';return h}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data. Only guest name and phone are kept.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Bookings CSV</button></p><div class="row"><div><label>Import bookings (CSV columns: guest, phone, site, arrive, depart, rate, deposit; site must match a site name)</label><input type="file" id="fc" accept=".csv"></div><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={grid:vGrid,today:vToday,add:vAdd,list:vList,set:vSet,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}e.preventDefault&&b.tagName==='A'&&e.preventDefault();
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id'),t0=today();
+  if(a==='addbooking'){var r=addBooking({guest:val('b_guest').trim(),phone:val('b_phone'),site:+val('b_site'),arrive:val('b_arr'),depart:val('b_dep'),rate:val('b_rate'),deposit:val('b_dep$')});if(!r.ok){toast(r.error);return}toast('Booked')}
+  else if(a==='checkin'){checkIn(id)}else if(a==='checkout'){checkOut(id)}else if(a==='release'){release(id,t0);toast('Site released')}
+  else if(a==='cancel'){var f=cancel(id,t0);toast('Cancelled: fee '+money(f.fee)+' ('+f.pct+'% of '+money(f.total)+', '+f.days+' days before arrival)')}
+  else if(a==='addsite'){if(!val('s_name').trim()){toast('Enter a site name');return}addSite(val('s_name').trim(),val('s_type').trim())}
+  else if(a==='delsite'){if(S.bk.some(function(x){return x.site===id&&ACTIVE.indexOf(x.status)>=0})){toast('This site has active bookings');return}S.sites=S.sites.filter(function(s){return s.id!==id})}
+  else if(a==='print'){window.print();return}
+  else if(a==='sample'){if(!S.sites.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('site-grid-backup.json',JSON.stringify(S),'application/json');return}else if(a==='expcsv'){download('bookings.csv',bookingsCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.id==='today'){S.today=t.value||null;save();render();return}if(t.id==='gstart'){S.start=t.value||null;save();render();return}
+  if(t.hasAttribute('data-hold')){S.hold=Math.max(0,+t.value||0);save();return}
+  if(t.hasAttribute('data-tier')){S.tiers[+t.getAttribute('data-tier')][t.getAttribute('data-f')]=Math.max(0,+t.value||0);save();return}
+  if(t.id==='fc'&&t.files[0]){var r=new FileReader();r.onload=function(){var res=importCsv(r.result);save();render();toast(res.ok+' imported, '+res.rejected.length+' rejected')};r.readAsText(t.files[0]);return}
+  if(t.id==='fj'&&t.files[0]){var r2_=new FileReader();r2_.onload=function(){try{var o=JSON.parse(r2_.result);if(!o.sites)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r2_.readAsText(t.files[0])}});
+window.GridApp={S:function(){return S},reset:function(){S=defS()},addSite:addSite,addBooking:addBooking,cellFor:cellFor,releaseDue:releaseDue,releaseList:releaseList,arrivalsOn:arrivalsOn,departuresOn:departuresOn,overstays:overstays,occupiedOn:occupiedOn,freeSites:freeSites,feeFor:feeFor,cancel:cancel,release:release,checkIn:checkIn,importCsv:importCsv,bookingsCsv:bookingsCsv,nights:nights,sample:sample,render:render};
+load();render();
+</script></body></html>
