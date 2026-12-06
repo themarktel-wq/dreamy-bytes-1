@@ -1,0 +1,5 @@
+payment_id,client,email,phone,trip,amount,due_date,paid,reminders_sent,last_reminded
+PAY001,Dana Smith,dana@example.com,+15550000001,Italy 2027,1250,2026-12-10,,,
+PAY002,Lee Wong,lee@example.com,+15550000002,Japan spring,800,2026-11-20,,"7,3,0",2026-11-20
+PAY003,Sam Ortiz,sam@example.com,,Greece cruise,2500,2027-01-15,,,
+PAY004,Ana Silva,ana@example.com,,Kenya safari,3000,2026-11-01,yes,"7,3,0",2026-11-01

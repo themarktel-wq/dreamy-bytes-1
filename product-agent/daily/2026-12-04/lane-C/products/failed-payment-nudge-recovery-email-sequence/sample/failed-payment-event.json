@@ -1,0 +1,10 @@
+{
+ "event_id": "evt_1001",
+ "subscription_id": "sub_1001",
+ "customer_email": "ana@example.com",
+ "customer_name": "Ana Silva",
+ "plan": "Monthly Tea Box",
+ "amount": 29.0,
+ "currency": "USD",
+ "update_url": "https://billing.example.com/update/abc123"
+}

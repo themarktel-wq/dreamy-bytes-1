@@ -1,0 +1,73 @@
+[
+ {
+  "file": "01-missed-checkin-alert.json",
+  "title": "Missed check-in alert: nudge drafts and coach digest",
+  "sample": {},
+  "mocks": {
+   "Read clients": [
+    {
+     "name": "Sample Ana",
+     "email": "ana@sample.example",
+     "active": "Y",
+     "last_nudge_date": "",
+     "start_date": ""
+    },
+    {
+     "name": "Sample Ben",
+     "email": "ben@sample.example",
+     "active": "Y",
+     "last_nudge_date": "",
+     "start_date": ""
+    },
+    {
+     "name": "Sample Cy",
+     "email": "cy@sample.example",
+     "active": "Y",
+     "last_nudge_date": "2026-12-03",
+     "start_date": ""
+    },
+    {
+     "name": "Sample Dee",
+     "email": "dee@sample.example",
+     "active": "N",
+     "last_nudge_date": "",
+     "start_date": ""
+    },
+    {
+     "name": "Sample Eli",
+     "email": "not-an-email",
+     "active": "Y",
+     "last_nudge_date": "",
+     "start_date": ""
+    }
+   ],
+   "Read responses": [
+    {
+     "timestamp": "2026-12-04 09:30:00",
+     "client_email": "ben@sample.example"
+    },
+    {
+     "timestamp": "2026-11-26 09:30:00",
+     "client_email": "ana@sample.example"
+    },
+    {
+     "timestamp": "2026-11-15 09:30:00",
+     "client_email": "cy@sample.example"
+    },
+    {
+     "timestamp": "2026-12-02 09:30:00",
+     "client_email": "eli@sample.example"
+    }
+   ]
+  },
+  "expect": [
+   "Create Gmail draft",
+   "Row: last nudge",
+   "Update last nudge",
+   "Append nudge log",
+   "Email digest to coach"
+  ],
+  "notexpect": [],
+  "trigger": "cron"
+ }
+]

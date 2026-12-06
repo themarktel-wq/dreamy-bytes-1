@@ -1,0 +1,397 @@
+{
+ "name": "01 Payment Due Reminder: client reminders and overdue chase list",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "daysInterval": 1,
+       "triggerAtHour": 8,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "id": "6f448d79-9d03-5150-ae23-45c80ccc579f",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Travel Agency",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE-YOUR-GOOGLE-SHEET-ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "1fb5e0a4-9253-56ed-8f56-099e1baf09a2",
+       "name": "agentName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "fb6d55bf-de84-5445-9f1b-1f13941fe971",
+       "name": "agentEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "7efb0f1d-2485-5fa4-a7a9-c313d37710ca",
+       "name": "reminderDays",
+       "value": "7,3,0",
+       "type": "string"
+      },
+      {
+       "id": "4ee3666d-f08d-5047-bde5-4dd4c6c6c822",
+       "name": "currency",
+       "value": "$",
+       "type": "string"
+      },
+      {
+       "id": "fd015371-327b-5f96-bb9d-76bba5ab055a",
+       "name": "paymentInstructions",
+       "value": "You can pay by [bank transfer / card link / other]. Please reply if you have already paid or need to change the date.",
+       "type": "string"
+      },
+      {
+       "id": "dd4b44ee-8d6c-5168-8deb-ca01644b0466",
+       "name": "sendToClients",
+       "value": "yes",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "013f8cf5-f321-5fdc-8116-12a5557156f3",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Payments",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "f55a124c-0295-5202-ab00-19d3cf79c740",
+   "name": "Read Payments",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json; const cur = String(c.currency || '$'); const DAY = 864e5;\nconst stages = String(c.reminderDays || '').split(',').map(s => Number(s.trim())).filter(n => Number.isInteger(n) && n >= 0).sort((a, b) => a - b);\nconst parse = s => { const m = String(s || '').trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})/); if (!m) return null; const t = Date.UTC(+m[1], +m[2] - 1, +m[3]); return isNaN(t) ? null : t; };\nconst now = new Date(); const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()); const todayStr = new Date(today).toISOString().slice(0, 10);\nconst money = x => cur + (Math.round(x * 100) / 100).toFixed(2);\nconst first = s => String(s || '').trim().split(/\\s+/)[0] || 'there';\nconst out = []; const overdue = [];\nfor (const r of $input.all().map(i => i.json)) {\n  if (!r || !r.payment_id) continue;\n  if (/^(y|yes|paid|true|1)$/i.test(String(r.paid || '').trim())) continue;\n  const due = parse(r.due_date), amt = Number(r.amount);\n  if (due === null || !(amt > 0)) continue;\n  const days = Math.round((due - today) / DAY);\n  const email = String(r.email || '').trim(); const ok = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n  if (days < 0) { overdue.push({ days: -days, r, amt, email: ok ? email : '(no valid email)' }); continue; }\n  if (String(c.sendToClients).toLowerCase() !== 'yes' || !ok) continue;\n  const sent = String(r.reminders_sent || '').split(',').map(s => s.trim()).filter(s => s !== '');\n  const cand = stages.filter(s => s >= days && !sent.includes(String(s)));\n  if (!cand.length) continue;\n  const stage = cand[0];\n  const all = Array.from(new Set(sent.concat(stages.filter(s => s >= stage).map(String))));\n  const when = days === 0 ? 'today' : (days === 1 ? 'tomorrow' : 'in ' + days + ' days (' + String(r.due_date).slice(0, 10) + ')');\n  out.push({ json: { kind: 'client', payment_id: String(r.payment_id), to: email, stage, days, subject: 'Payment reminder: ' + (r.trip || 'your trip') + ' (' + (days === 0 ? 'due today' : 'due ' + String(r.due_date).slice(0, 10)) + ')',\n    text: 'Hi ' + first(r.client) + ', a friendly reminder that your payment of ' + money(amt) + ' for ' + (r.trip || 'your trip') + ' is due ' + when + '.\\n\\n' + c.paymentInstructions + '\\n\\nThank you,\\n' + c.agentName + ', ' + c.businessName, reminders_sent: all.join(','), today: todayStr } });\n}\nif (overdue.length) {\n  overdue.sort((a, b) => b.days - a.days);\n  const lines = overdue.map(o => '- ' + (o.r.client || '?') + ' | ' + (o.r.trip || '') + ' | ' + money(o.amt) + ' | due ' + String(o.r.due_date).slice(0, 10) + ' | ' + o.days + ' day' + (o.days === 1 ? '' : 's') + ' overdue | ' + o.email);\n  const total = overdue.reduce((s, o) => s + o.amt, 0);\n  out.push({ json: { kind: 'digest', count: overdue.length, total, to: c.agentEmail, subject: 'Overdue client payments: ' + overdue.length + ' (' + money(total) + ')', text: 'Overdue payments as of ' + todayStr + ' (' + overdue.length + ', total ' + money(total) + '):\\n\\n' + lines.join('\\n') + '\\n\\nContact these clients yourself. Mark a payment as paid in the sheet (paid = yes) to remove it from this list.' } });\n}\nreturn out;"
+   },
+   "id": "bd572b5a-a682-5e11-b2a6-1ed9ffe1da64",
+   "name": "Evaluate payments",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    900,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "481f62d8-932d-58b8-afeb-65fff7fe3437",
+       "leftValue": "={{ !!($json.kind === 'digest') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "e226358c-ee55-5b6d-a866-a5d684d86cdc",
+   "name": "IF jsonkind  digest",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "904a6e9b-655f-5e24-b7d8-6ef3e3480d61",
+   "name": "Email overdue list to agent",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    180
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.text }}",
+    "options": {}
+   },
+   "id": "6fa9a678-5c19-596f-a200-5403c3351722",
+   "name": "Email client reminder",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1340,
+    420
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Payments",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "payment_id": "={{ $('Evaluate payments').item.json.payment_id }}",
+      "reminders_sent": "={{ $('Evaluate payments').item.json.reminders_sent }}",
+      "last_reminded": "={{ $('Evaluate payments').item.json.today }}"
+     },
+     "matchingColumns": [
+      "payment_id"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "af880505-c3c2-5834-9d07-deca8430fba6",
+   "name": "Mark reminded",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    1560,
+    420
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Payment Due Reminder: client reminders and overdue chase list\nRuns every day at 08:00. Reads your Payments sheet, emails each client a reminder 7, 3 and 0 days before a payment is due (editable, never the same stage twice) and emails you one list of overdue payments. Writes the reminder stages back to the sheet.\n\n**Setup**\n1. Create a Google Sheet with a tab named Payments using the header row in sample/payments-sample.csv (or import payments-sample.xlsx). Copy the sheet ID from its URL into the Config node (sheetId). Dates are YYYY-MM-DD (format the column as plain text). Mark a payment paid by typing yes in the paid column.\n2. Columns: payment_id (unique), client, email, phone, trip, amount, due_date, paid, reminders_sent and last_reminded (the last two are filled in by the workflow).\n3. In Config set your agency and agent name, agentEmail (where the overdue list goes), emailFrom, reminderDays (days before the due date, default 7,3,0), currency and paymentInstructions (the text clients see).\n4. Attach credentials on nodes with a warning icon: Google Sheets OAuth2 and your SMTP account.\n5. Set sendToClients to no while you test: you then receive only the overdue digest. Run once with Execute workflow, check the emails and only then activate. Clients must have agreed to receive payment reminders; rules vary by country. Reminders are not a legal demand for payment.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "19f0a080-b471-58aa-92ca-7b2ef02dc6e0",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read Payments",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read Payments": {
+   "main": [
+    [
+     {
+      "node": "Evaluate payments",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Evaluate payments": {
+   "main": [
+    [
+     {
+      "node": "IF jsonkind  digest",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonkind  digest": {
+   "main": [
+    [
+     {
+      "node": "Email overdue list to agent",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Email client reminder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Email client reminder": {
+   "main": [
+    [
+     {
+      "node": "Mark reminded",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

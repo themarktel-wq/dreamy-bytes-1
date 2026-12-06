@@ -1,0 +1,74 @@
+[
+ {
+  "id": "d20261206-B01",
+  "name": "Retreat Pricing and Fill-Scenario Planner",
+  "slug": "retreat-pricing-and-fill-scenario-planner",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B02",
+  "name": "Counselling Practice Fee and Break-Even Calculator",
+  "slug": "counselling-practice-fee-and-break-even-calculator",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B03",
+  "name": "Lab Unit Cost and Margin Sheet",
+  "slug": "lab-unit-cost-and-margin-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B09",
+  "name": "Records Retention and Data Admin Register",
+  "slug": "records-retention-and-data-admin-register",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B08",
+  "name": "Retreat Guest Registration and Policies Pack",
+  "slug": "retreat-guest-registration-and-policies-pack",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B05",
+  "name": "Enquiry to First Session Tracker",
+  "slug": "enquiry-to-first-session-tracker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B10",
+  "name": "Retreat Run-of-Show Builder",
+  "slug": "retreat-run-of-show-builder",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B07",
+  "name": "Rx Completeness Gate and Remake Log",
+  "slug": "rx-completeness-gate-and-remake-log",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ }
+]

@@ -1,0 +1,1066 @@
+[
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "awaiting ticket 3 days: digest and sheet update",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Find stale tickets",
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email office reminder",
+    "R1"
+   ],
+   [
+    "Email office reminder",
+    "3 days ago"
+   ],
+   [
+    "Mark reminded",
+    "R1"
+   ],
+   [
+    "Email office reminder",
+    "office@yourdomain.com"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "exactly staleDays (2): included",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R2",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-27",
+     "pickup_date": "2026-12-04",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Find stale tickets",
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "1 day: too early",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R3",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-28",
+     "pickup_date": "2026-12-05",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "other statuses ignored",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R4",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-24",
+     "pickup_date": "2026-12-01",
+     "status": "out",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    },
+    {
+     "rental_id": "R5",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-24",
+     "pickup_date": "2026-12-01",
+     "status": "ticket received",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    },
+    {
+     "rental_id": "R6",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-24",
+     "pickup_date": "2026-12-01",
+     "status": "invoiced",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "status match is case-insensitive and partial",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R7",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-25",
+     "pickup_date": "2026-12-02",
+     "status": "Awaiting Ticket (landfill)",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Find stale tickets",
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "reminded yesterday: cooldown blocks",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R8",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-24",
+     "pickup_date": "2026-12-01",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": "2026-12-05"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "reminded 3 days ago: reminded again",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R9",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-24",
+     "pickup_date": "2026-12-01",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": "2026-12-03"
+    }
+   ]
+  },
+  "expect": [
+   "Find stale tickets",
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "bad pickup date or missing id ignored",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R10",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-24",
+     "pickup_date": "soon",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    },
+    {
+     "customer": "x",
+     "status": "awaiting",
+     "pickup_date": "2026-12-01"
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "digest lists the oldest first and counts rentals",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R11",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    },
+    {
+     "rental_id": "R12",
+     "customer": "Bright Builders",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-20",
+     "pickup_date": "2026-11-27",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Find stale tickets",
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email office reminder",
+    "2 rentals"
+   ],
+   [
+    "Email office reminder",
+    "- R12"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "custom staleDays 5",
+  "sample": {},
+  "query": {},
+  "cfg": {
+   "staleDays": "5"
+  },
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R13",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-25",
+     "pickup_date": "2026-12-02",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    },
+    {
+     "rental_id": "R14",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-23",
+     "pickup_date": "2026-11-30",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Find stale tickets",
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email office reminder",
+    "R14"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-01-ticket-reminder.json",
+  "title": "empty sheet",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {}
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Mark reminded",
+   "Build digest",
+   "Email office reminder"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "on time, 1.4 tons over at 80: overage 112.00, total 562.00",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 3.4,
+   "ticket_no": "T-77"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Compute overage",
+   "Update rental row",
+   "Email invoice draft"
+  ],
+  "notexpect": [
+   "Alert office (problem)"
+  ],
+  "contains": [
+   [
+    "Email invoice draft",
+    "1.4 tons over"
+   ],
+   [
+    "Email invoice draft",
+    "$112.00"
+   ],
+   [
+    "Email invoice draft",
+    "TOTAL: $562.00"
+   ],
+   [
+    "Email invoice draft",
+    "within included days"
+   ],
+   [
+    "Update rental row",
+    "ticket received"
+   ],
+   [
+    "Email invoice draft",
+    "DRAFT"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "within included tons: no overage line charge",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 2,
+   "ticket_no": "T-1"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Compute overage",
+   "Update rental row",
+   "Email invoice draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email invoice draft",
+    "within included tons"
+   ],
+   [
+    "Email invoice draft",
+    "TOTAL: $450.00"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "overdue 5 days x 20 plus overage",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 3.4,
+   "ticket_no": "T-77"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-21",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Compute overage",
+   "Update rental row",
+   "Email invoice draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email invoice draft",
+    "5 overdue days x $20.00 = $100.00"
+   ],
+   [
+    "Email invoice draft",
+    "TOTAL: $662.00"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "exactly the included days: no overdue",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 3.4,
+   "ticket_no": "T-77"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Compute overage",
+   "Update rental row",
+   "Email invoice draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email invoice draft",
+    "within included days"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "zero tons is valid",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 0
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Compute overage",
+   "Update rental row",
+   "Email invoice draft"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "unknown rental: alert, no sheet change",
+  "sample": {
+   "rental_id": "NOPE",
+   "tons": 1
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Alert office (problem)"
+  ],
+  "notexpect": [
+   "Update rental row",
+   "Email invoice draft"
+  ],
+  "contains": [
+   [
+    "Alert office (problem)",
+    "was not found"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "missing tons: alert",
+  "sample": {
+   "rental_id": "R1"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Alert office (problem)"
+  ],
+  "notexpect": [
+   "Update rental row"
+  ],
+  "contains": [
+   [
+    "Alert office (problem)",
+    "tons is missing"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "non-numeric tons: alert",
+  "sample": {
+   "rental_id": "R1",
+   "tons": "heavy"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Alert office (problem)"
+  ],
+  "notexpect": [
+   "Update rental row"
+  ],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "negative tons: alert",
+  "sample": {
+   "rental_id": "R1",
+   "tons": -1
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Alert office (problem)"
+  ],
+  "notexpect": [
+   "Update rental row"
+  ],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "missing rental id: alert",
+  "sample": {
+   "tons": 2
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Alert office (problem)"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Alert office (problem)",
+    "rental_id is missing"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "rental without a pickup date: alert",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 3.4,
+   "ticket_no": "T-77"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Alert office (problem)"
+  ],
+  "notexpect": [
+   "Update rental row"
+  ],
+  "contains": [
+   [
+    "Alert office (problem)",
+    "valid delivery_date and pickup_date"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "pickup before delivery: alert",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 3.4,
+   "ticket_no": "T-77"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-12-05",
+     "pickup_date": "2026-12-01",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Alert office (problem)"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "blank contract columns default sensibly (7 days, 0 tons)",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 1
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": "",
+     "daily_fee": "",
+     "included_tons": "",
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Compute overage",
+   "Update rental row",
+   "Email invoice draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email invoice draft",
+    "1 tons over x $80.00 = $80.00"
+   ]
+  ],
+  "trigger": "webhook"
+ },
+ {
+  "file": "weight-ticket-chase-02-ticket-invoice.json",
+  "title": "the customer is never emailed: only the office address is used",
+  "sample": {
+   "rental_id": "R1",
+   "tons": 3.4,
+   "ticket_no": "T-77"
+  },
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Rentals": [
+    {
+     "rental_id": "R1",
+     "customer": "Alvarez Roofing",
+     "email": "a@example.com",
+     "size": "20 yard",
+     "delivery_date": "2026-11-26",
+     "pickup_date": "2026-12-03",
+     "status": "awaiting ticket",
+     "included_days": 7,
+     "daily_fee": 20,
+     "included_tons": 2,
+     "overage_rate": 80,
+     "base_price": 450,
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Compute overage",
+   "Update rental row",
+   "Email invoice draft"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email invoice draft",
+    "office@yourdomain.com"
+   ]
+  ],
+  "trigger": "webhook"
+ }
+]

@@ -1,0 +1,796 @@
+[
+ {
+  "file": "payment-due-reminder.json",
+  "title": "due in 7 days: stage 7 reminder, sheet updated with only 7 marked",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "A1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-12",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "notexpect": [
+   "Email overdue list to agent"
+  ],
+  "contains": [
+   [
+    "Email client reminder",
+    "in 7 days"
+   ],
+   [
+    "Email client reminder",
+    "$500.00"
+   ],
+   [
+    "Mark reminded",
+    "A1"
+   ],
+   [
+    "Mark reminded",
+    "\"reminders_sent\":\"7\""
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "due in 8 days: too early",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "A2",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-13",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded",
+   "Email overdue list to agent"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "due in 3 days with 7 already sent: stage 3",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "A3",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-08",
+     "paid": "",
+     "reminders_sent": "7",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email client reminder",
+    "in 3 days"
+   ],
+   [
+    "Mark reminded",
+    "\"reminders_sent\":\"7,3\""
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "due in 3 days, stage 3 already sent: nothing",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "A4",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-08",
+     "paid": "",
+     "reminders_sent": "7,3,0",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "due today: stage 0 says today",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "A5",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-05",
+     "paid": "",
+     "reminders_sent": "7,3",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Mark reminded",
+    "\"reminders_sent\":\"7,3,0\""
+   ],
+   [
+    "Email client reminder",
+    "is due today"
+   ],
+   [
+    "Email client reminder",
+    "due today)"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "due tomorrow wording",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "A6",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-06",
+     "paid": "",
+     "reminders_sent": "7",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email client reminder",
+    "tomorrow"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "missed days: due in 6 days and nothing sent yet gets the 7-day reminder once",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "A7",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-11",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Mark reminded",
+    "\"reminders_sent\":\"7\""
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "missed days: due in 2 days, 7 sent, gets stage 3 and stage 3 is marked",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "A8",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-07",
+     "paid": "",
+     "reminders_sent": "7",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Mark reminded",
+    "\"reminders_sent\":\"7,3\""
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "paid rows ignored (yes / paid / true)",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "B1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-08",
+     "paid": "yes",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "B2",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-08",
+     "paid": "Paid",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "B3",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-05",
+     "paid": "TRUE",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded",
+   "Email overdue list to agent"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "overdue: digest to the agent, no client email",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "C1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-11-30",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "C2",
+     "client": "Lee Wong",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 1200,
+     "due_date": "2026-10-26",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email overdue list to agent"
+  ],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "contains": [
+   [
+    "Email overdue list to agent",
+    "2 ("
+   ],
+   [
+    "Email overdue list to agent",
+    "$1700.00"
+   ],
+   [
+    "Email overdue list to agent",
+    "40 days overdue"
+   ],
+   [
+    "Email overdue list to agent",
+    "you@yourdomain.com"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "digest lists the most overdue first",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "C3",
+     "client": "Zed",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-03",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "C4",
+     "client": "Amy",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-11-15",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email overdue list to agent"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Email overdue list to agent",
+    "- Amy"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "overdue with invalid email is still listed with a note",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "C5",
+     "client": "Dana Smith",
+     "email": "nope",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-02",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email overdue list to agent"
+  ],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "contains": [
+   [
+    "Email overdue list to agent",
+    "no valid email"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "upcoming payment with invalid email: no client email",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "D1",
+     "client": "Dana Smith",
+     "email": "",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-08",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "bad date, zero amount, missing id ignored",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "E1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "soon",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "E2",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 0,
+     "due_date": "2026-12-08",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "client": "x",
+     "email": "x@y.com",
+     "due_date": "2026-12-08",
+     "amount": 5
+    }
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded",
+   "Email overdue list to agent"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "mixed sheet: client reminder and digest in one run",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "F1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-08",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "F2",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-11-25",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "F3",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-25",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "F4",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-05",
+     "paid": "yes",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded",
+   "Email overdue list to agent"
+  ],
+  "notexpect": [],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "sendToClients no: only the digest",
+  "sample": {},
+  "query": {},
+  "cfg": {
+   "sendToClients": "no"
+  },
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "G1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-08",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "G2",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-11-25",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email overdue list to agent"
+  ],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "custom reminderDays 14,2",
+  "sample": {},
+  "query": {},
+  "cfg": {
+   "reminderDays": "14,2"
+  },
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "H1",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-19",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    },
+    {
+     "payment_id": "H2",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-15",
+     "paid": "",
+     "reminders_sent": "14",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Mark reminded",
+    "14"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "custom reminderDays: 10 days left, 14 not yet sent -> stage 14",
+  "sample": {},
+  "query": {},
+  "cfg": {
+   "reminderDays": "14,2"
+  },
+  "mocks": {
+   "Read Payments": [
+    {
+     "payment_id": "H3",
+     "client": "Dana Smith",
+     "email": "dana@example.com",
+     "phone": "+15550001",
+     "trip": "Italy 2027",
+     "amount": 500,
+     "due_date": "2026-12-15",
+     "paid": "",
+     "reminders_sent": "",
+     "last_reminded": ""
+    }
+   ]
+  },
+  "expect": [
+   "Email client reminder",
+   "Mark reminded"
+  ],
+  "notexpect": [],
+  "contains": [
+   [
+    "Mark reminded",
+    "14"
+   ]
+  ],
+  "trigger": "cron"
+ },
+ {
+  "file": "payment-due-reminder.json",
+  "title": "empty sheet",
+  "sample": {},
+  "query": {},
+  "cfg": null,
+  "mocks": {
+   "Read Payments": [
+    {}
+   ]
+  },
+  "expect": [],
+  "notexpect": [
+   "Email client reminder",
+   "Mark reminded",
+   "Email overdue list to agent"
+  ],
+  "contains": [],
+  "trigger": "cron"
+ }
+]

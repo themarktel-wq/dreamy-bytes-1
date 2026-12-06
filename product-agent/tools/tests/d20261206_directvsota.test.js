@@ -1,0 +1,46 @@
+// Playwright (Chromium) test for DirectVsOTA. usage: node d20261206_directvsota.test.js <path-to-html>
+const { chromium } = require('playwright'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const file = path.resolve(process.argv[2]); let fails = 0, n = 0;
+const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
+const near = (a, b, t = 0.0051) => Math.abs(a - b) <= t;
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1200, height: 900 } }); const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('dialog', d => d.accept());
+  const U = 'file://' + file; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dv-'));
+  await p.goto(U); await p.evaluate(() => localStorage.clear()); await p.goto(U);
+  const calc = s => p.evaluate(s => window.__dv.calc(s), s);
+  const base = { net: 20, direct: 3, nights: 3, round: '0.01', ch: [{ name: 'A', c: 15, p: 2 }] };
+  let r = await calc(base); ok(near(r.channels[0].list, 24.10, 0.001) && near(r.channels[0].net, 20.00, 0.01) && near(r.direct.list, 20.62, 0.001), 'exact rounding: A lists 24.10 and nets 20.00; direct lists 20.62');
+  ok(near(r.channels[0].fees, 24.10 - r.channels[0].net, 0.001) && near(r.channels[0].stay, r.channels[0].net * 3, 0.011), 'fees = list - net, stay total = 3 nights');
+  ok(near(r.channels[0].headroom, (24.10 - 20.62) / 24.10 * 100, 0.01) && near(r.channels[0].extra, 24.10 * 0.97 - 20, 0.011), 'direct headroom and extra net');
+  r = await calc({ ...base, round: '0.5' }); ok(r.channels[0].list === 24.5 && r.direct.list === 21 && near(r.channels[0].net, 20.335, 0.006), 'round up to 0.50: A 24.50, direct 21.00');
+  r = await calc({ ...base, round: '1' }); ok(r.channels[0].list === 25 && r.direct.list === 21, 'round up to 1: 25 and 21');
+  r = await calc({ ...base, round: '5' }); ok(r.channels[0].list === 25 && r.direct.list === 25, 'round up to 5: 25 and 25');
+  ok((await p.evaluate(() => [window.__dv.ceilTo(21, 0.5), window.__dv.ceilTo(21.0000000001, 0.5), window.__dv.ceilTo(21.01, 0.5)])).join() === '21,21,21.5', 'ceilTo does not round an exact multiple up');
+  r = await calc({ ...base, net: 0 }); ok(!!r.error, 'zero net is an error'); r = await calc({ ...base, net: -5 }); ok(!!r.error, 'negative net is an error'); r = await calc({ ...base, net: '' }); ok(!!r.error, 'blank net is an error');
+  r = await calc({ ...base, direct: 100 }); ok(!!r.error, 'direct cost 100% is an error'); r = await calc({ ...base, direct: -1 }); ok(!!r.error, 'negative direct cost is an error');
+  r = await calc({ ...base, ch: [{ name: 'Bad', c: 90, p: 10 }, { name: 'Good', c: 10, p: 0 }] }); ok(r.channels.length === 1 && r.channels[0].name === 'Good' && r.errors.length === 1 && r.errors[0].includes('Bad'), 'a channel with fees >= 100% is rejected, others still computed');
+  r = await calc({ ...base, ch: [{ name: 'X', c: 'abc', p: 2 }, { name: '', c: '', p: '' }] }); ok(r.channels.length === 0 && r.errors.length === 1, 'non-numeric fee rejected, fully blank row ignored');
+  r = await calc({ ...base, nights: '' }); ok(r.nights === 1, 'blank nights treated as 1'); r = await calc({ ...base, ch: [{ name: 'Free', c: 0, p: 0 }] }); ok(near(r.channels[0].list, 20, 0.001) && r.channels[0].fees === 0, 'zero-fee channel lists the net rate');
+  // UI
+  await p.goto(U); ok(await p.locator('#out-body tr').count() === 4 && await p.locator('#ch-body tr').count() === 3, 'sample: direct + 3 channels shown');
+  const t1 = await p.locator('#out-body tr').nth(1).textContent(); ok(t1.includes('Booking marketplace') && t1.includes('17.0%') && t1.includes('$24.50') && t1.includes('$20.34'), 'sample row: Booking 17.0%, list $24.50, net $20.34 (' + t1 + ')');
+  ok((await p.textContent('#summary')).includes('list $21.00 direct') && (await p.textContent('#summary')).includes('$27.00 on Wholesaler'), 'summary sentence');
+  await p.fill('#in-net', '30'); ok((await p.locator('#out-body tr').nth(0).textContent()).includes('$31.00'), 'changing net to 30 updates direct list to $31.00');
+  await p.fill('#in-net', '0'); ok((await p.textContent('#summary')).includes('above zero') && await p.locator('#out-body tr').count() === 0, 'invalid net shows message, no table');
+  await p.fill('#in-net', '20'); await p.selectOption('#in-round', '0.01'); ok((await p.locator('#out-body tr').nth(1).textContent()).includes('$24.10'), 'rounding select');
+  await p.fill('#in-cur', '€'); ok((await p.locator('#out-body tr').nth(1).textContent()).includes('€24.10'), 'currency symbol');
+  await p.click('#btn-addch'); ok(await p.locator('#ch-body tr').count() === 4 && await p.locator('#out-body tr').count() === 4, 'blank added channel is ignored in output');
+  const nr = p.locator('#ch-body tr').nth(3); await nr.locator('[data-f=name]').fill('<b>OTA</b>'); await nr.locator('[data-f=c]').fill('18'); await nr.locator('[data-f=p]').fill('1.5');
+  ok(await p.locator('#out-body tr').count() === 5 && !(await p.innerHTML('#out-body')).includes('<b>OTA'), 'new channel appears and name is escaped');
+  await p.locator('#ch-body tr').nth(0).locator('button').click(); ok(await p.locator('#ch-body tr').count() === 3 && await p.locator('#out-body tr').count() === 4, 'delete a channel');
+  await p.locator('#ch-body tr').nth(2).locator('[data-f=name]').fill('=cmd|x'); const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#btn-csv')]); const cp = path.join(tmp, 'r.csv'); await dl.saveAs(cp); const csv = fs.readFileSync(cp, 'utf8');
+  ok(csv.split('\r\n')[0].startsWith('channel,total_fee_pct,list_rate') && csv.includes("'=cmd|x"), 'csv header and formula-looking name neutralised');
+  await p.click('#btn-print'); await p.emulateMedia({ media: 'print' }); ok(await p.isVisible('#print-area') && !(await p.isVisible('main')), 'print media shows only the print area');
+  const pt = await p.textContent('#print-area'); ok(pt.includes('Direct booking') && pt.includes('rate-parity') && pt.includes('Net for stay'), 'printout has table and parity note'); await p.emulateMedia({ media: 'screen' });
+  await p.goto(U); ok(await p.locator('#ch-body tr').count() === 3 && (await p.inputValue('#in-cur')) === '€', 'settings persist after reload');
+  await p.click('#btn-reset'); ok(await p.locator('#ch-body tr').count() === 3 && (await p.inputValue('#in-cur')) === '$' && (await p.inputValue('#in-net')) === '20', 'reset to sample');
+  await p.setViewportSize({ width: 390, height: 800 }); const w = await p.evaluate(() => document.documentElement.scrollWidth); ok(w <= 391, 'no horizontal page overflow at 390 px (' + w + ')'); await p.screenshot({ path: path.join(tmp, 'phone.png'), fullPage: true });
+  ok(errs.length === 0, 'no console errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
+  console.log('screens in', tmp); console.log(fails ? fails + ' FAILED of ' + n : 'ALL ' + n + ' PASSED'); await b.close(); process.exit(fails ? 1 : 0);
+})();

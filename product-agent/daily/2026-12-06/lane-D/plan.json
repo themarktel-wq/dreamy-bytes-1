@@ -1,0 +1,446 @@
+{
+ "date": "2026-12-06",
+ "lane": "D",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "bed-and-breakfast hosts",
+  "camping site owners",
+  "visa-help desks (admin only)"
+ ],
+ "niche_pool_index": [
+  153,
+  154,
+  155
+ ],
+ "total": 14,
+ "software_count": 7,
+ "software_share": 0.5,
+ "stage_counts": {
+  "build1": 5,
+  "build2": 5,
+  "build3": 4
+ },
+ "products": [
+  {
+   "id": "d20261206-D01",
+   "niche": "bed-and-breakfast hosts",
+   "name": "Room Revenue and Channel Take-Home Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Monthly workbook that computes occupancy, ADR and RevPAR for your rooms and shows what each booking channel (direct, OTA, directory) really leaves after commission, with a direct-booking shift what-if.",
+   "persona": "B&B owner with 2-10 rooms",
+   "pain_points": "Tools built for vacation rentals/hotels; OTA commissions 15-30% (vendor claim); generic benchmarks of 20% to 80% occupancy conflict",
+   "pitch_points": "See true take-home by channel; RevPAR by month; what a 10-point shift to direct is worth; own numbers, no benchmark needed",
+   "features": [
+    "Rooms and rates sheet; monthly bookings log by channel with commission % (user entered)",
+    "Occupancy, ADR, RevPAR by month and room",
+    "Take-home per channel; blended commission rate",
+    "What-if: shift X% of OTA nights to direct",
+    "Benchmark panel with sources/dates, 'reference not target'; charts"
+   ],
+   "build_spec": "openpyxl live formulas, validation, charts. LibreOffice recalc test: 4 rooms, 3 months, hand-computed ADR/RevPAR (ADR = room revenue/occupied nights; RevPAR = ADR x occupancy).",
+   "evidence_refs": [
+    "B1",
+    "B2"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D02",
+   "niche": "bed-and-breakfast hosts",
+   "name": "Cancellation and Deposit Policy Builder",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Build your cancellation, deposit and no-show rules as tiers, then type any booking and cancellation date to see the exact fee, and keep a ledger of deposits held, kept and refunded.",
+   "persona": "B&B owner who loses a room-night to late cancellations",
+   "pain_points": "Small properties are most exposed; policies written ad hoc; guests who prepay cancel less",
+   "pitch_points": "Policy in 10 minutes; instant fee calculator; printable policy text; deposit ledger",
+   "features": [
+    "Tier builder: days before arrival -> % of stay or nights charged; no-show rule; whole-house longer notice rule",
+    "Deposit rule (% or nights) and due date",
+    "Fee calculator for a booking and cancellation date; shows wording for the guest",
+    "Ledger: deposit received, kept, refunded; balance held",
+    "Printable policy and email text; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 8 cancellation scenarios with hand-computed fees incl. boundary days, no-show, whole-house tier, deposit refund math, 390px width. Not legal advice: check local consumer rules.",
+   "evidence_refs": [
+    "B3"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D03",
+   "niche": "bed-and-breakfast hosts",
+   "name": "Breakfast Cost and Dietary Planner",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Enter guest count and each guest's dietary flags and get tomorrow's prep list, breakfast cost per guest and per night, and breakfast cost as a percentage of the room rate.",
+   "persona": "Innkeeper cooking breakfast for 2-16 guests",
+   "pain_points": "Special diets cost more (gluten-free 2-3x per one source); allergy notes live on sticky notes; no per-guest breakfast cost",
+   "pitch_points": "Prep counts by diet; cost per guest; menu cost table; allergen notes per guest (free text)",
+   "features": [
+    "Menu items with cost per portion; diet tags (user list)",
+    "Daily guests: name or room, diet flags, notes, arrival/departure",
+    "Prep list: portions per item incl. alternatives; shopping total",
+    "Cost per guest/night and % of room rate (user enters rate); spoilage allowance %",
+    "CSV; localStorage; print prep card"
+   ],
+   "build_spec": "Single-file HTML. Tests: 6 guests with mixed diets, hand-computed counts and costs, spoilage allowance, 390px width. Safety note: allergen info is owner-entered; tool does not verify ingredients.",
+   "evidence_refs": [
+    "B5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D04",
+   "niche": "bed-and-breakfast hosts",
+   "name": "Guest Message Timeline Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Fill-in pack of pre-arrival messages (confirmation, planning message about a week out, access instructions 2-3 days out, day-before, post-stay) with a timing sheet and a one-page FAQ answering the questions guests repeat.",
+   "persona": "B&B owner with direct bookings",
+   "pain_points": "Direct bookings have no platform mediation; chargebacks check whether guests got instructions; guests ask the same things",
+   "pitch_points": "Ready messages; schedule sheet; FAQ sheet; check-in card",
+   "features": [
+    "6 message templates with blanks and tone options",
+    "Timing sheet: send-by dates relative to arrival (editable)",
+    "FAQ page: bags, early check-in, parking, breakfast times (fill-in)",
+    "Printable check-in card and house rules page",
+    "Notes on keeping records of what was sent"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. No legal claims; timings shown as examples because sources differ.",
+   "evidence_refs": [
+    "B6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D05",
+   "niche": "bed-and-breakfast hosts",
+   "name": "Lodging Tax and License Calendar",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Rule-neutral tracker where you enter your own tax rate, filing frequency and licence dates; it totals taxable receipts per period, shows due dates and keeps a booking-to-return audit trail.",
+   "persona": "B&B owner filing local occupancy or room taxes",
+   "pain_points": "Rules differ by city/county; records kept 3 years in some places; unpaid tax can block renewal",
+   "pitch_points": "Never miss a filing; period totals from your own bookings; record retention reminders",
+   "features": [
+    "Settings: tax name, rate(s), filing frequency, due-day rule, licence expiry dates (all user entered)",
+    "Bookings: date, nights, room revenue, exempt flag with reason",
+    "Period summary: taxable receipts, tax due, filed/paid status, confirmation number",
+    "Reminders list: filings and renewals in next 60 days; retention-years field",
+    "Export to CSV for the accountant; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: monthly and quarterly periods, hand-computed tax due, exempt nights, 30+ night flag (user threshold), due dates across month ends, 390px width. Banner: not tax or legal advice; check your local authority.",
+   "evidence_refs": [
+    "B4"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D06",
+   "niche": "camping site owners",
+   "name": "Site Rate Card and Seasonal Pricing Planner",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Workbook that builds a rate card by site type and season with weekend uplift, holiday minimum stays and weekly discount, then projects revenue for each pricing change before you publish it.",
+   "persona": "Small private campground or RV park owner",
+   "pain_points": "Rate layers are set by feel; marketing estimates of +50-80% holiday surcharges are unverified; start with one change",
+   "pitch_points": "One rate card from your own base rates; test one change at a time; printable rate sheet",
+   "features": [
+    "Site types with base rate, count, hookups",
+    "Season table: multiplier (examples 1.0 peak, 0.75 shoulder), dates",
+    "Weekend uplift %, holiday dates and minimum nights, weekly discount at N nights",
+    "Revenue scenario by occupancy assumption; compare current vs new",
+    "Printable rate card"
+   ],
+   "build_spec": "openpyxl live formulas, validation, conditional formatting; LibreOffice recalc with hand-computed example (10 sites, 3 seasons). Multipliers shown only as labelled examples.",
+   "evidence_refs": [
+    "C5",
+    "C2"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D07",
+   "niche": "camping site owners",
+   "name": "Camp Store Margin and Reorder Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Store sheet for ice, firewood, propane and snacks showing margin per item, sales per occupied site-night, reorder points and a season-end keep/drop list.",
+   "persona": "Campground owner running a camp store",
+   "pain_points": "Ice and firewood sell most (POS data); no benchmark audited; owners lack ancillary-per-site view",
+   "pitch_points": "Ancillary revenue per occupied site; reorder list; drop list at season end",
+   "features": [
+    "Item sheet: cost, price, margin, on hand, reorder point, supplier",
+    "Sales log by week; occupied site-nights input",
+    "Ancillary revenue per occupied site-night; share of total revenue (user enters site revenue)",
+    "Reorder list; season-end keep/drop ranking",
+    "Reference panel with the analysts' ranges labelled 'directional'"
+   ],
+   "build_spec": "openpyxl live formulas (SUMIFS), conditional formatting; LibreOffice recalc with hand-computed ancillary per site-night.",
+   "evidence_refs": [
+    "C6",
+    "C2"
+   ],
+   "score": 24,
+   "confidence": "low-medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D08",
+   "niche": "camping site owners",
+   "name": "Site Grid and No-Show Release Board",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Visual site-by-night grid with arrivals, departures and overstays, a no-show release rule you set (release after N days), and a cancellation-fee calculator based on your policy.",
+   "persona": "Campground owner or camp host using paper or spreadsheets",
+   "pain_points": "State audit found staff leave no-show sites empty; paper ledgers fail; last-minute cancellations sting",
+   "pitch_points": "See free sites tonight; release no-shows on schedule; overstay flags; one-time price",
+   "features": [
+    "Sites list with type; bookings: guest, dates, site, deposit, status",
+    "Grid by night with drag-free edit forms (phone friendly)",
+    "No-show rule: hold until check-in time + N days, then release; log release",
+    "Overstay and departure-today lists; cancellation fee per user tiers",
+    "CSV import/export; localStorage; print arrivals sheet"
+   ],
+   "build_spec": "Single-file HTML. Tests: 6 sites, 10 bookings incl. overlap prevention, release after N days, overstay detection, fee math, 390px width. Guest data minimal (name, phone).",
+   "evidence_refs": [
+    "C4",
+    "C1"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D09",
+   "niche": "camping site owners",
+   "name": "Season Opening, Closing and Maintenance Planner",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Asset-by-asset maintenance log with frequency, owner and next-due date plus editable opening and closing checklists with a countdown to season start.",
+   "persona": "Campground owner and maintenance lead",
+   "pain_points": "Opening is the reverse of closing; annual items (septic, extinguishers, playground, roof) forgotten; staff turnover",
+   "pitch_points": "Everything due this month on one list; checklists that persist year to year; history for insurance",
+   "features": [
+    "Assets: name, location, frequency, last done, responsible, next due",
+    "Checklists: pre-season (starts about 6 weeks out), opening day, closing, winterization (editable defaults labelled examples)",
+    "Countdown to opening date; overdue list; completion log with notes",
+    "Annual items reminder: insurance, permits, certifications dates entered by user",
+    "CSV; print checklist; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 12 assets with hand-computed next-due dates by frequency, checklist progress persisted, countdown maths, 390px width. Local rules vary note.",
+   "evidence_refs": [
+    "C7"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D10",
+   "niche": "camping site owners",
+   "name": "Seasonal Staff Onboarding and Shift Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Printable pack for seasonal staff with a cross-training matrix (front desk, grounds, store, housekeeping), day-one checklist, shift handover sheet and opening/closing duties.",
+   "persona": "Campground owner hiring seasonal help with little training time",
+   "pain_points": "Little time to train seasonal staff; cross-training advised; late hiring hurts",
+   "pitch_points": "Train in a day; handover sheet; skills matrix; returning-staff tracker",
+   "features": [
+    "Day-one checklist and safety walk-through (blank, owner fills local rules)",
+    "Cross-training matrix",
+    "Shift handover and incident note sheet",
+    "Opening and closing duty cards",
+    "Returning staff list with notes and dates"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. No legal/HR claims.",
+   "evidence_refs": [
+    "C4"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time."
+  },
+  {
+   "id": "d20261206-D11",
+   "niche": "visa-help desks (admin only)",
+   "name": "Case Document Checklist and Status Board",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Per-case checklist board where you paste the official document list for a visa category once, then tick items, flag missing or mismatched details (name, passport number, date of birth) and see which files are stuck or near their deadline.",
+   "persona": "Visa-help desk or travel agent assembling client files",
+   "pain_points": "Incomplete files are the top rejection cause; missed documents; mismatched details",
+   "pitch_points": "Never submit with a missing item; deadline list; per-category checklist you own; passport-validity flag with your own rule",
+   "features": [
+    "Category templates: blank by default, items entered by user from the official source, source URL and date checked fields",
+    "Case card: client ID/initials, category, destination, submission deadline, items with status (needed, received, checked, translated/certified, submitted)",
+    "Mismatch checker: compare name/passport number/DOB across entered documents",
+    "Passport validity flag using a rule the user sets per destination (default compares to planned return date, labelled example)",
+    "Stuck and due-soon lists; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 6 cases, hand-computed deadline flags, mismatch detection, validity flag boundary (exactly N months), 390px width. Banner: admin tool only, not legal advice, no outcome claims.",
+   "evidence_refs": [
+    "V2",
+    "V4",
+    "V5",
+    "V1"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY: no immigration/legal advice, no eligibility or outcome claims, no 'guaranteed approval' wording; checklists are blank or marked 'copy from the official source'; not legal advice."
+  },
+  {
+   "id": "d20261206-D12",
+   "niche": "visa-help desks (admin only)",
+   "name": "Fee Separation and Receipt Ledger",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Ledger that keeps official or embassy fees, your service fee and optional add-ons on separate lines per client, issues a numbered receipt and tracks installments, balances and any refund under the policy you wrote.",
+   "persona": "Visa-help desk wanting transparent fees",
+   "pain_points": "Scam warning signs include hidden extra fees; norm is exact fee plus formal receipt; optional services do not imply faster processing",
+   "pitch_points": "Clear fee split; receipt numbers; installment tracker; day-end cash-up",
+   "features": [
+    "Clients and cases; fee lines: official fee (pass-through), service fee, optional add-ons (courier, photos, translation)",
+    "Receipt number counter and printable receipt sheet",
+    "Installment schedule, balance due, overdue list",
+    "Refund log per your written policy field (policy text entered by user)",
+    "Day-end cash-up and monthly summary"
+   ],
+   "build_spec": "openpyxl live formulas, protected receipt layout; LibreOffice recalc test with 5 clients, hand-computed balances. No claim about legality of fees; notes to check local rules.",
+   "evidence_refs": [
+    "V3",
+    "V1"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY: no immigration/legal advice, no eligibility or outcome claims, no 'guaranteed approval' wording; checklists are blank or marked 'copy from the official source'; not legal advice."
+  },
+  {
+   "id": "d20261206-D13",
+   "niche": "visa-help desks (admin only)",
+   "name": "Passport and Document Custody Log",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Check-in/check-out log for original documents held for clients with location, who received and returned, signature lines to print and an overdue-held alert so nothing is lost or kept too long.",
+   "persona": "Visa-help desk or travel agency holding client passports/documents",
+   "pain_points": "Holding originals creates risk and trust problems; no simple log",
+   "pitch_points": "Know exactly where each original is; printable receipt for the client; overdue alert",
+   "features": [
+    "Entry: client ID/initials, document type, received date/by, storage location, purpose",
+    "Return: date/by, signed-by field (printed receipt), notes",
+    "Held longer than N days alert (user sets); in-office list",
+    "Printable receipt and return slip",
+    "No scans or numbers stored (last 4 characters optional); CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 10 documents, in/out transitions, overdue logic, receipt print layout, 390px width. Privacy banner: minimal data, device-local storage, not a security product.",
+   "evidence_refs": [
+    "V1",
+    "V6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY: no immigration/legal advice, no eligibility or outcome claims, no 'guaranteed approval' wording; checklists are blank or marked 'copy from the official source'; not legal advice."
+  },
+  {
+   "id": "d20261206-D14",
+   "niche": "visa-help desks (admin only)",
+   "name": "Client Intake, Scope and No-Guarantee Terms Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Fill-in pack with a client intake sheet, plain-language scope of services (what the desk does and does not do, when to refer to a licensed attorney), fee disclosure, no-guarantee statement and a complaint/refund policy page for you to complete.",
+   "persona": "Visa-help desk or travel agent setting up transparent terms",
+   "pain_points": "Consultants cannot practice law; scams use guarantees and hidden fees; terms are unwritten",
+   "pitch_points": "Clear scope to protect you and the client; fee disclosure page; referral script; receipt rules",
+   "features": [
+    "Intake sheet (admin fields only)",
+    "Scope of services page with 'we do / we do not' lists and referral wording",
+    "Fee disclosure and receipt policy; no-guarantee statement",
+    "Refund and complaint policy page with blanks",
+    "Disclaimer page: not legal advice; have local law checked; verify licensing requirements"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. Wording purely informational with blanks; no jurisdiction-specific legal assertions.",
+   "evidence_refs": [
+    "V1",
+    "V3",
+    "V4"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no B&B, camping or visa-desk products). Nearest generic: rental analyzer, inventory tracker, CRM. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "ADMIN ONLY: no immigration/legal advice, no eligibility or outcome claims, no 'guaranteed approval' wording; checklists are blank or marked 'copy from the official source'; not legal advice."
+  }
+ ]
+}

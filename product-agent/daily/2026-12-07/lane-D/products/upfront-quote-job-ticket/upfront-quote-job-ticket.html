@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upfront Written Quote and Job Ticket</title>
+<style>
+:root{--a:#334155;--bg:#f7f8fa;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+.banner{background:#fef3c7;border-bottom:1px solid #fcd34d;padding:8px 14px;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}input[type=checkbox]{width:auto}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}.ck{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--ink);margin:4px 0}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.big{font-size:26px;font-weight:700}.doc{border:2px solid var(--a);border-radius:12px;padding:16px;background:#fff}.doc h3{margin:0 0 6px}
+#toast{pointer-events:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast,.banner{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Upfront Written Quote and Job Ticket</h1><small>An itemized price the customer approves before work starts, and a locked total unless they approve a change.</small></header>
+<div class="banner"><b>Quotes, work orders and records only.</b> This tool contains no technical or lock-entry information. Licensing, record-keeping and consumer-protection rules differ by state and locality: enter the details your area requires. Not legal advice. Data stays in this browser on this device.</div>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='upfrontQuoteTicket.v1';
+function defS(){return {biz:{name:'Your Locksmith Business',phone:'',licence:'',insurance:''},list:[],rules:{ahPct:25,freeKm:10,kmRate:0.8,tax:0},jobs:[],sel:null,lastId:0}}
+var S=defS(),tab='jobs';
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100+1e-6)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function stamp(){var d=new Date(),p=function(n){return (n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2600)}
+/* ---------- pure logic ---------- */
+function job(id){return S.jobs.filter(function(j){return j.id===id})[0]}
+function lineTotal(l){return r2((+l.qty||0)*(+l.price||0))}
+function calc(j,withPending){var lines=j.lines.filter(function(l){return withPending||!l.pending}),sub=r2(lines.reduce(function(s,l){return s+lineTotal(l)},0)),up=j.afterHours?r2(sub*S.rules.ahPct/100):0,tr=r2(Math.max(0,(+j.km||0)-S.rules.freeKm)*S.rules.kmRate),taxable=r2(sub+up+tr),tax=r2(taxable*S.rules.tax/100);return {subtotal:sub,uplift:up,travel:tr,taxable:taxable,tax:tax,total:r2(taxable+tax)}}
+function locked(j){return j.approvals.length>0}
+function pending(j){return j.lines.filter(function(l){return l.pending})}
+function approvedTotal(j){return j.approvals.length?j.approvals[j.approvals.length-1].total:null}
+function status(j){if(!locked(j))return 'draft';return pending(j).length?'change awaiting approval':'approved'}
+function addJob(o){var j={id:nid(),ref:o.ref||('JOB-'+(S.jobs.length+101)),customer:o.customer||'',phone:o.phone||'',desc:o.desc||'',afterHours:!!o.afterHours,km:+o.km||0,lines:[],approvals:[],created:stamp()};S.jobs.push(j);return j}
+function addLine(id,name,qty,price){var j=job(id);if(!j||!name||!(+qty>0))return null;var l={id:nid(),name:name,qty:+qty,price:+price||0,pending:locked(j)};j.lines.push(l);return l}
+function addFromList(id,itemId,qty){var it=S.list.filter(function(x){return x.id===itemId})[0];return it?addLine(id,it.name,qty,it.price):null}
+function removeLine(id,lineId){var j=job(id),l=j&&j.lines.filter(function(x){return x.id===lineId})[0];if(!l)return false;if(locked(j)&&!l.pending)return false;j.lines=j.lines.filter(function(x){return x.id!==lineId});return true}
+function setAfterHours(id,v){var j=job(id);if(!j||locked(j))return false;j.afterHours=!!v;return true}
+function setKm(id,km){var j=job(id);if(!j||locked(j))return false;j.km=Math.max(0,+km||0);return true}
+function approve(id,by,at){var j=job(id);if(!j||!by||!by.trim()||!j.lines.length)return false;if(locked(j)&&!pending(j).length)return false;
+  j.lines.forEach(function(l){l.pending=false});var c=calc(j,true);j.approvals.push({seq:j.approvals.length+1,by:by.trim(),at:at||stamp(),total:c.total});return true}
+function sample(){S=defS();S.biz={name:'Sample Lock and Key',phone:'555-0100',licence:'(enter your licence number if your area requires one)',insurance:'(enter your insurance statement)'};
+  [['Service call',49],['Labor per hour',85],['Rekey cylinder (part)',18],['Deadbolt (part)',62],['Key copy',4]].forEach(function(x){S.list.push({id:nid(),name:x[0],price:x[1]})});
+  var a=addJob({ref:'JOB-101',customer:'Sample Customer'});addFromList(a.id,S.list[0].id,1);addFromList(a.id,S.list[1].id,1);addFromList(a.id,S.list[3].id,1);approve(a.id,'Sample Customer','2026-12-01 10:00')}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function jobsCsv(){return [['ref','customer','description','status','after_hours','km','approved_total','proposed_total','approved_by','approved_at','created']].concat(S.jobs.map(function(j){var ap=j.approvals[j.approvals.length-1];return [j.ref,j.customer,j.desc,status(j),j.afterHours?'yes':'',j.km,approvedTotal(j)==null?'':approvedTotal(j),calc(j,true).total,ap?ap.by:'',ap?ap.at:'',j.created]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['jobs','Jobs'],['quote','Quote'],['invoice','Invoice'],['list','Price list'],['set','Business and rules'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function vJobs(){var h='<div class="card"><h2>New job</h2><div class="row"><div><label>Reference (optional)</label><input id="n_ref"></div><div><label>Customer name</label><input id="n_cust"></div><div><label>Phone</label><input id="n_ph" type="tel"></div></div><div style="margin-top:6px"><label>Description of the work</label><input id="n_desc"></div><p><button class="b" data-act="addjob">Start quote</button></p></div>';
+  h+='<div class="card wrap"><h2>Job history ('+S.jobs.length+')</h2><table><tr><th>Ref</th><th>Customer</th><th>Status</th><th class="n">Total</th><th></th></tr>'+S.jobs.slice().reverse().map(function(j){var at=approvedTotal(j);return '<tr><td>'+esc(j.ref)+'<br><span class="mut">'+j.created+'</span></td><td>'+esc(j.customer)+'<br><span class="mut">'+esc(j.desc)+'</span></td><td><span class="pill '+(status(j)==='approved'?'ok':'warn')+'">'+status(j)+'</span></td><td class="n">'+money(at==null?calc(j,true).total:at)+'</td><td><button class="b g" data-act="open" data-id="'+j.id+'">Open</button></td></tr>'}).join('')+'</table><p><button class="b g" data-act="expcsv">Jobs CSV</button></p></div>';return h}
+function vQuote(){var j=job(S.sel)||S.jobs[S.jobs.length-1];if(!j)return '<div class="card">Start a job on the Jobs tab.</div>';S.sel=j.id;var c=calc(j,false),cp=calc(j,true),lk=locked(j),pn=pending(j);
+  var opts=S.list.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+' ('+money(x.price)+')</option>'}).join('');
+  var h='<div class="card"><div class="row"><div><b>'+esc(j.ref)+'</b> '+esc(j.customer)+'<br><span class="mut">'+esc(j.desc)+'</span></div><div><span class="pill '+(status(j)==='approved'?'ok':'warn')+'">'+status(j)+'</span>'+(lk?'<br><span class="mut">Price locked at '+money(approvedTotal(j))+'</span>':'')+'</div></div></div>';
+  h+='<div class="card"><h2>Items</h2><div class="wrap"><table><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Total</th><th></th></tr>'+j.lines.map(function(l){return '<tr><td>'+esc(l.name)+(l.pending?' <span class="pill warn">awaiting approval</span>':'')+'</td><td class="n">'+l.qty+'</td><td class="n">'+money(l.price)+'</td><td class="n">'+money(lineTotal(l))+'</td><td>'+(lk&&!l.pending?'':'<button class="b g" data-act="dell" data-id="'+l.id+'">x</button>')+'</td></tr>'}).join('')+(j.lines.length?'':'<tr><td colspan=5 class="mut">No items yet</td></tr>')+'</table></div>';
+  h+='<div class="row noprint" style="margin-top:8px"><div style="flex:3 1 180px"><label>'+(lk?'Add a change (needs the customer to approve again)':'Add from your price list')+'</label><select id="q_item">'+opts+'</select></div><div><label>Qty</label><input id="q_qty" type="number" min="0" step="0.25" value="1"></div><div><button class="b" data-act="addlist">Add</button></div></div>';
+  h+='<div class="row noprint" style="margin-top:6px"><div style="flex:3 1 180px"><input id="q_cn" placeholder="Or a custom item"></div><div><input id="q_cq" type="number" min="0" step="0.25" placeholder="Qty" value="1"></div><div><input id="q_cp" type="number" min="0" step="0.01" placeholder="Price"></div><div><button class="b g" data-act="addcustom">Add</button></div></div></div>';
+  h+='<div class="card"><h2>Rules for this job</h2><div class="row"><label class="ck"><input type="checkbox" data-aft="'+j.id+'"'+(j.afterHours?' checked':'')+(lk?' disabled':'')+'> After-hours job (+'+S.rules.ahPct+'%)</label><div><label>Distance travelled (km)</label><input data-km="'+j.id+'" type="number" min="0" step="1" value="'+j.km+'"'+(lk?' disabled':'')+'></div></div>'+(lk?'<p class="mut">The approved price is locked. Extra work must be added as a change and approved again.</p>':'')+'</div>';
+  h+='<div class="card"><h2>Total</h2><table><tr><td>Subtotal</td><td class="n">'+money(c.subtotal)+'</td></tr>'+(c.uplift?'<tr><td>After-hours ('+S.rules.ahPct+'%)</td><td class="n">'+money(c.uplift)+'</td></tr>':'')+(c.travel?'<tr><td>Travel ('+j.km+' km, first '+S.rules.freeKm+' km free)</td><td class="n">'+money(c.travel)+'</td></tr>':'')+(c.tax?'<tr><td>Tax ('+S.rules.tax+'%)</td><td class="n">'+money(c.tax)+'</td></tr>':'')+'<tr><td><b>Total'+(lk?' (approved)':'')+'</b></td><td class="n big">'+money(lk?approvedTotal(j):c.total)+'</td></tr></table>'+(pn.length?'<p><span class="pill warn">Proposed new total with the change: '+money(cp.total)+'</span></p>':'')+'</div>';
+  if(!lk||pn.length)h+='<div class="card noprint"><h2>'+(lk?'Customer approves the change':'Customer approves the price')+'</h2><div class="row"><div><label>Customer types their name to approve '+money(cp.total)+'</label><input id="ap_name"></div><div><button class="b" data-act="approve" data-id="'+j.id+'">Approve</button></div></div><p class="mut">The date and time are recorded automatically when you press Approve.</p></div>';
+  h+=(j.approvals.length?'<div class="card"><h2>Approvals</h2>'+j.approvals.map(function(a){return '<p>#'+a.seq+': <b>'+esc(a.by)+'</b> approved '+money(a.total)+' on '+a.at+'</p>'}).join('')+'</div>':'');return h}
+function bizBlock(){var b=S.biz;return '<p><b>'+esc(b.name)+'</b>'+(b.phone?'<br>'+esc(b.phone):'')+(b.licence?'<br>Licence: '+esc(b.licence):'')+(b.insurance?'<br>'+esc(b.insurance):'')+'</p>'}
+function vInvoice(){var j=job(S.sel);if(!j||!locked(j))return '<div class="card">Open an approved job first: the invoice shows the approved price.</div>';var c=calc(j,false);
+  return '<div class="card noprint"><p><button class="b" data-act="print">Print invoice or receipt</button></p></div><div class="doc"><h3>Invoice</h3>'+bizBlock()+'<p><b>'+esc(j.ref)+'</b> for '+esc(j.customer)+'<br>'+esc(j.desc)+'</p><table><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Total</th></tr>'+j.lines.filter(function(l){return !l.pending}).map(function(l){return '<tr><td>'+esc(l.name)+'</td><td class="n">'+l.qty+'</td><td class="n">'+money(l.price)+'</td><td class="n">'+money(lineTotal(l))+'</td></tr>'}).join('')+'<tr><td colspan=3>Subtotal</td><td class="n">'+money(c.subtotal)+'</td></tr>'+(c.uplift?'<tr><td colspan=3>After-hours</td><td class="n">'+money(c.uplift)+'</td></tr>':'')+(c.travel?'<tr><td colspan=3>Travel</td><td class="n">'+money(c.travel)+'</td></tr>':'')+(c.tax?'<tr><td colspan=3>Tax</td><td class="n">'+money(c.tax)+'</td></tr>':'')+'<tr><td colspan=3><b>Total</b></td><td class="n"><b>'+money(c.total)+'</b></td></tr></table>'+(pending(j).length?'<p class="mut">A change of '+money(calc(j,true).total-c.total)+' is awaiting customer approval and is not included.</p>':'')+'<p class="mut">Approved by '+j.approvals.map(function(a){return esc(a.by)+' ('+a.at+')'}).join('; ')+'</p></div>'}
+function vList(){var h='<div class="card"><h2>Add to your price list</h2><div class="row"><div style="flex:3 1 180px"><input id="pl_n" placeholder="Item or service"></div><div><input id="pl_p" type="number" min="0" step="0.01" placeholder="Price"></div><div><button class="b" data-act="addpl">Add</button></div></div></div><div class="card wrap"><table><tr><th>Item</th><th class="n">Price</th><th></th></tr>'+S.list.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td class="n">'+money(x.price)+'</td><td><button class="b g" data-act="delpl" data-id="'+x.id+'">x</button></td></tr>'}).join('')+'</table><p class="mut">Prices on a quote are copied when you add the item, so changing this list never changes an approved quote.</p></div>';return h}
+function vSet(){var b=S.biz,r=S.rules;return '<div class="card"><h2>Your business details (shown on invoices)</h2><div class="row"><div><label>Business name</label><input data-b="name" value="'+esc(b.name)+'"></div><div><label>Phone</label><input data-b="phone" value="'+esc(b.phone)+'"></div></div><div class="row" style="margin-top:6px"><div><label>Licence number (as your area requires)</label><input data-b="licence" value="'+esc(b.licence)+'"></div><div><label>Insurance statement</label><input data-b="insurance" value="'+esc(b.insurance)+'"></div></div></div><div class="card"><h2>Pricing rules (examples, set your own)</h2><div class="row"><div><label>After-hours uplift (%)</label><input data-r="ahPct" type="number" min="0" value="'+r.ahPct+'"></div><div><label>Free distance (km)</label><input data-r="freeKm" type="number" min="0" value="'+r.freeKm+'"></div><div><label>Travel per km beyond that ($)</label><input data-r="kmRate" type="number" min="0" step="0.05" value="'+r.kmRate+'"></div><div><label>Tax (%)</label><input data-r="tax" type="number" min="0" step="0.1" value="'+r.tax+'"></div></div><p class="mut">Rules apply to new totals. Approved totals stay as approved.</p></div>'}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data or changing phones.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={jobs:vJobs,quote:vQuote,invoice:vInvoice,list:vList,set:vSet,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='addjob'){if(!val('n_cust').trim()){toast('Enter the customer name');return}var j=addJob({ref:val('n_ref').trim(),customer:val('n_cust').trim(),phone:val('n_ph'),desc:val('n_desc').trim()});S.sel=j.id;tab='quote'}
+  else if(a==='open'){S.sel=id;tab='quote'}
+  else if(a==='addlist'){if(!addFromList(S.sel,+val('q_item'),val('q_qty'))){toast('Choose an item and a quantity');return}if(locked(job(S.sel)))toast('Added as a change: the customer must approve it')}
+  else if(a==='addcustom'){if(!addLine(S.sel,val('q_cn').trim(),val('q_cq'),val('q_cp'))){toast('Enter an item, quantity and price');return}}
+  else if(a==='dell'){if(!removeLine(S.sel,id))toast('Approved items cannot be removed')}
+  else if(a==='approve'){if(!approve(id,val('ap_name'))){toast('Add at least one item and have the customer type their name');return}toast('Approved and locked')}
+  else if(a==='addpl'){if(!val('pl_n').trim()){toast('Enter an item');return}S.list.push({id:nid(),name:val('pl_n').trim(),price:+val('pl_p')||0})}
+  else if(a==='delpl'){S.list=S.list.filter(function(x){return x.id!==id})}
+  else if(a==='print'){window.print();return}
+  else if(a==='expcsv'){download('jobs.csv',jobsCsv(),'text/csv');return}
+  else if(a==='sample'){if(!S.jobs.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('quotes-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('input',function(e){var t=e.target,k;
+  if((k=t.getAttribute('data-b'))){S.biz[k]=t.value;save();return}
+  if((k=t.getAttribute('data-r'))){S.rules[k]=Math.max(0,+t.value||0);save();return}
+  if(t.hasAttribute('data-km')){setKm(+t.getAttribute('data-km'),t.value);save()}});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.hasAttribute('data-aft')){setAfterHours(+t.getAttribute('data-aft'),t.checked);save();render();return}
+  if(t.hasAttribute('data-km')){render();return}
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.jobs)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.TicketApp={S:function(){return S},reset:function(){S=defS()},addJob:addJob,addLine:addLine,addFromList:addFromList,removeLine:removeLine,setAfterHours:setAfterHours,setKm:setKm,calc:calc,approve:approve,status:status,approvedTotal:approvedTotal,pending:pending,locked:locked,jobsCsv:jobsCsv,sample:sample,render:render};
+load();render();
+</script></body></html>

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransferFare: Minimum Fare and Margin Calculator</title><style>:root{--a:#1f6f5c;--bg:#f6f8f7;--card:#fff;--ink:#1d2a27;--mut:#5d6b67;--line:#d9e1de;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input{width:90px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#dff3e5;color:var(--ok)}.t-warn{background:#fff1cc;color:var(--warn)}.t-bad{background:#fbdcda;color:var(--bad)}.t-gray{background:#e8ecea;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}
+.tabs button{background:#fff;color:var(--a)}.tabs button.on{background:var(--a);color:#fff}.hide{display:none!important}
+@media print{header button,.noprint,.tabs{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0;break-inside:avoid}}
+
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--ok);font-weight:700}.ref{background:#eef2f0;border-left:4px solid var(--a);padding:8px 10px;border-radius:4px;font-size:13px}
+#quote{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}#quote td,#quote th{white-space:normal}.sm input{width:92px}.sm input[type=text]{width:190px}
+@media print{.noprint{display:none!important}header{display:none!important}#quote{border:0}}</style></head><body>
+<header><h1>TransferFare: Minimum Fare and Margin Calculator</h1><p>Your own cost per km, empty return legs, waiting and commission: the lowest fare that is still safe.</p></header>
+<main>
+<section class="card noprint"><h2>1. Your costs (no built-in prices: enter your own; the sample is an EXAMPLE in Rs)</h2><div class="grid" id="inp"></div>
+<div class="kpi" id="ckm" style="margin-top:10px"></div></section>
+<section class="card noprint sm"><h2>2. Routes and fares</h2><div class="tw"><table id="rt"><thead><tr><th>Route</th><th>km one way</th><th>Empty return share (%)</th><th>Drive minutes one way</th><th>Expected wait (min)</th><th>Your current fare</th><th>Meter: km rate x km</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button id="add">Add route</button><button class="sec" id="reset">Reset to sample data</button><button class="sec" id="exp">Export JSON</button><button class="sec" onclick="document.getElementById('imp').click()">Import JSON</button><input type="file" id="imp" accept=".json" class="hide"></div></section>
+<section class="card"><h2>3. Results per route</h2><div class="tw"><table id="res"><thead><tr><th>Route</th><th>Km driven</th><th>Cost per trip</th><th>Break-even fare</th><th>Minimum fare (target margin)</th><th>Your fare</th><th>Margin at your fare</th><th>Fixed fare vs meter</th><th>Wait charge</th><th>Per person</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Break-even fare = cost / (1 - commission). Minimum fare = cost / ((1 - commission) - target margin). Margin = (fare x (1 - commission) - cost) / fare. Empty return: km driven = km one way x (1 + empty return share). Waiting: free minutes are included, extra minutes are charged pro rata per 15 minutes.</p>
+<div class="ref noprint"><b>Reference only, not a default:</b> UK private-hire examples of GBP 0.21 to 0.34 per mile were published in a public article. They apply to the UK only and are not a rule for your market. Use your own cost per km.</div></section>
+<section class="card"><div class="row noprint"><div><label>Quote for route</label><select id="qr"></select></div><div><label>Customer name</label><input id="qn"></div><button id="print">Print quote</button></div><div id="quote"></div></section>
+</main>
+<script>
+const KEY='transferfare.v1';
+const SAMPLE=()=>({cur:'Rs',fuel:280,kmpl:11,maint:12,fixed:60000,kmpm:5000,drv:'trip',drvv:800,hr:0,comm:10,fees:300,free:30,wrate:500,margin:25,pax:3,qr:0,qn:'',
+ routes:[{n:'Airport to city centre',km:18,dh:100,min:30,wait:20,fare:4000,meter:70},{n:'Airport to suburb',km:32,dh:100,min:45,wait:35,fare:6500,meter:70},{n:'Airport to nearby hotel',km:8,dh:50,min:15,wait:20,fare:1800,meter:70},{n:'Airport to nearby town',km:70,dh:100,min:80,wait:30,fare:11500,meter:70}]});
+let S=load();function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.routes))return j}catch(e){}return SAMPLE()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const costKm=s=>(num(s.kmpl)>0?num(s.fuel)/num(s.kmpl):0)+num(s.maint)+(num(s.kmpm)>0?num(s.fixed)/num(s.kmpm):0);
+function route(s,r){const ck=costKm(s),dh=num(r.dh)/100,km=num(r.km);const kmd=km*(1+dh);const hours=num(r.min)*(1+dh)/60;
+ const drv=s.drv==='trip'?num(s.drvv):num(s.drvv)*hours;const cost=kmd*ck+drv+num(s.fees);const comm=num(s.comm)/100,tm=num(s.margin)/100;
+ const be=comm<1?cost/(1-comm):null;const den=(1-comm)-tm;const minFare=den>0?cost/den:null;
+ const extra=Math.max(0,num(r.wait)-num(s.free));const waitCharge=extra/15*num(s.wrate);
+ const fare=num(r.fare);const margin=fare>0?(fare*(1-comm)-cost)/fare:null;
+ const meter=num(r.meter)*km+waitCharge;const mm=meter>0?(meter*(1-comm)-cost)/meter:null;
+ return {kmd,cost,be,minFare,waitCharge,fare,margin,meter,mm,pp:minFare!=null&&num(s.pax)>0?minFare/num(s.pax):null,ck}}
+window.route=route;window.costKm=costKm;
+const money=x=>x==null?'n/a':S.cur+' '+Math.round(x).toLocaleString('en-US');
+function drawInputs(){const g=document.getElementById('inp');g.innerHTML='';
+ const f=(label,key,type)=>{const d=document.createElement('div');d.innerHTML='<label>'+label+'</label>';let i;if(type==='drv'){i=document.createElement('select');i.innerHTML='<option value="trip">Flat pay per trip</option><option value="hour">Hourly pay</option>';i.value=S.drv;i.onchange=()=>{S.drv=i.value;upd()}}else if(type==='cur'){i=document.createElement('input');i.type='text';i.value=S.cur;i.style.width='70px';i.oninput=()=>{S.cur=i.value;upd()}}else{i=document.createElement('input');i.type='number';i.step='any';i.value=S[key];i.oninput=()=>{S[key]=num(i.value);upd()}}i.id='f_'+key;d.appendChild(i);g.appendChild(d)};
+ [['Currency symbol','cur','cur'],['Fuel price per litre','fuel'],['Km per litre','kmpl'],['Maintenance and tyres per km','maint'],['Insurance, registration, depreciation per month','fixed'],['Expected km per month','kmpm'],['Driver pay type','drv','drv'],['Driver pay (per trip, or per hour)','drvv'],['Platform / agent commission %','comm'],['Toll, parking, airport fees per trip','fees'],['Free wait minutes included','free'],['Extra wait rate per 15 min','wrate'],['Target margin %','margin'],['Passengers sharing a van (for per-person price)','pax']].forEach(a=>f(...a))}
+function drawRoutes(){const tb=document.querySelector('#rt tbody');tb.innerHTML='';S.routes.forEach((r,i)=>{const tr=document.createElement('tr');
+ [['n','text'],['km'],['dh'],['min'],['wait'],['fare'],['meter']].forEach(([k,t])=>{const td=document.createElement('td');const inp=document.createElement('input');inp.type=t||'number';inp.step='any';inp.value=r[k];inp.setAttribute('data-i',i);inp.setAttribute('data-k',k);inp.oninput=()=>{r[k]=t?inp.value:num(inp.value);upd(true)};td.appendChild(inp);tr.appendChild(td)});
+ const td=document.createElement('td');const b=document.createElement('button');b.className='del';b.textContent='Remove';b.onclick=()=>{S.routes.splice(i,1);S.qr=0;drawRoutes();upd()};td.appendChild(b);tr.appendChild(td);tb.appendChild(tr)});
+ const q=document.getElementById('qr');q.innerHTML=S.routes.map((r,i)=>'<option value="'+i+'">'+esc(r.n)+'</option>').join('');q.value=Math.min(S.qr,S.routes.length-1)}
+function upd(){save();const ck=costKm(S);document.getElementById('ckm').innerHTML='<div>Vehicle cost per km<b id="ck">'+S.cur+' '+ck.toFixed(2)+'</b></div><div>Fuel per km<b>'+S.cur+' '+(num(S.kmpl)>0?(num(S.fuel)/num(S.kmpl)).toFixed(2):'n/a')+'</b></div><div>Fixed cost per km<b>'+S.cur+' '+(num(S.kmpm)>0?(num(S.fixed)/num(S.kmpm)).toFixed(2):'n/a')+'</b></div>';
+ const tb=document.querySelector('#res tbody');tb.innerHTML='';S.routes.forEach(r=>{const o=route(S,r);const tr=document.createElement('tr');
+  const fixedVsMeter=o.fare>0&&o.meter>0?(o.margin>=o.mm?'Fixed fare earns more':'Meter earns more')+' ('+(o.mm*100).toFixed(1)+'% on meter, meter fare '+money(o.meter)+')':'-';
+  tr.innerHTML='<td>'+esc(r.n)+'</td><td>'+o.kmd.toFixed(0)+'</td><td>'+money(o.cost)+'</td><td>'+money(o.be)+'</td><td><b>'+money(o.minFare)+'</b></td><td>'+money(o.fare)+'</td><td class="'+(o.margin!=null&&o.margin<0?'neg':(o.margin!=null&&o.margin<num(S.margin)/100?'neg':'pos'))+'">'+(o.margin==null?'n/a':(o.margin*100).toFixed(1)+'%')+'</td><td>'+fixedVsMeter+'</td><td>'+money(o.waitCharge)+'</td><td>'+money(o.pp)+'</td>';tb.appendChild(tr)});
+ drawQuote()}
+function drawQuote(){const r=S.routes[Math.min(S.qr,S.routes.length-1)],q=document.getElementById('quote');if(!r){q.innerHTML='';return}const o=route(S,r);const fare=o.fare>0?o.fare:o.minFare;
+ q.innerHTML='<h2 style="margin:0">Transfer quote</h2><p class="note">'+(S.qn?'For '+esc(S.qn)+'. ':'')+'Route: <b>'+esc(r.n)+'</b> ('+num(r.km)+' km)</p><table><tbody><tr><td>Fare</td><td><b>'+money(fare)+'</b></td></tr><tr><td>Waiting included</td><td>'+num(S.free)+' minutes after the guest is ready</td></tr><tr><td>Extra waiting</td><td>'+money(num(S.wrate))+' per 15 minutes, charged pro rata</td></tr><tr><td>Tolls and airport fees</td><td>'+(num(S.fees)>0?'included':'-')+'</td></tr></tbody></table><p class="note">Quote valid for 7 days. Prices are set by the operator.</p>'}
+document.getElementById('qn').oninput=e=>{S.qn=e.target.value;drawQuote();save()};document.getElementById('qr').onchange=e=>{S.qr=+e.target.value;drawQuote();save()};
+document.getElementById('add').onclick=()=>{S.routes.push({n:'New route',km:20,dh:100,min:30,wait:20,fare:0,meter:70});drawRoutes();upd()};
+document.getElementById('reset').onclick=()=>{S=SAMPLE();drawInputs();drawRoutes();upd()};document.getElementById('print').onclick=()=>window.print();
+document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='transferfare-data.json';a.click()};
+document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.routes))throw 0;S=j;drawInputs();drawRoutes();upd()}catch(x){alert('That file is not an export from this tool.')}};r.readAsText(f)};
+drawInputs();drawRoutes();upd();
+</script></body></html>

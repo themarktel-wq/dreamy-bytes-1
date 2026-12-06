@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261204-D03",
+  "name": "Custom Commission and Deposit Tracker",
+  "slug": "custom-commission-deposit-tracker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261204-D04",
+  "name": "Component Stock and Piece Cost Sheet",
+  "slug": "component-stock-piece-cost-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261204-D08",
+  "name": "Per-Video Profit and Outsourcing Sheet",
+  "slug": "per-video-profit-outsourcing-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261204-D09",
+  "name": "Video Pipeline Board and Idea Runway",
+  "slug": "video-pipeline-board-idea-runway",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261204-D12",
+  "name": "Issue Pipeline, Checklist and Metrics Log",
+  "slug": "issue-pipeline-checklist-metrics-log",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ }
+]

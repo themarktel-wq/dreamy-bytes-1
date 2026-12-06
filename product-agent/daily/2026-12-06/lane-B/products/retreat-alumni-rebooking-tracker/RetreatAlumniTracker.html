@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retreat Alumni Rebooking Tracker</title><style>:root{--a:#7a4e9b;--bg:#f8f5fb;--card:#fff;--ink:#271f30;--mut:#6a5e75;--line:#e1d9ea;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1150px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap;vertical-align:top}th{font-size:12px;color:var(--mut)}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}.note{font-size:12px;color:var(--mut)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:#eee7f4;color:var(--a)}textarea{width:100%;min-height:90px}.sc{width:54px}
+@media print{.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}}</style></head><body>
+<header><h1>Retreat Alumni Rebooking Tracker</h1><p>Know your repeat-guest rate, hear what guests said, and fill the next retreat from people who already know you.</p></header>
+<main>
+<section class="card noprint"><b>Privacy first.</b> Keep only what you need: a name and one contact. Only message guests who agreed to hear from you (the Consent box). Data stays in this browser: use Export CSV as your backup. Repeat-rate figures differ widely between retreats, so this tool measures YOUR own, not an industry average.</section>
+<section class="card"><div class="kpi" id="kpi"></div></section>
+<section class="card noprint"><h2>Retreats</h2><div class="row"><div><label>Retreat name</label><input id="rname" placeholder="e.g. Spring Yoga Week 2026"></div><button type="button" id="addret">Add retreat</button></div><div id="retlist" style="margin-top:8px"></div>
+<div class="tw" style="margin-top:8px"><table id="ret"><thead><tr><th>Retreat</th><th>Guests</th><th>Scores given</th><th>Average score (1-5)</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card noprint"><h2>Add or edit guest</h2><form id="f" class="grid">
+<div><label>Name</label><input id="gname" required></div><div><label>Email or phone</label><input id="gcontact"></div>
+<div><label>Retreats attended (hold Ctrl or Cmd for several)</label><select id="gret" multiple size="3"></select></div>
+<div id="scores" style="grid-column:span 2"><label>Feedback score per retreat (1-5)</label><div class="row" id="scorebox"></div></div>
+<div><label>Rebook interest</label><select id="grebook"><option value="yes">Yes</option><option value="maybe" selected>Maybe</option><option value="no">No</option></select></div>
+<div><label>Preferred months</label><input id="gmonths" placeholder="e.g. Mar, Apr"></div><div><label>Tags (comma separated)</label><input id="gtags" placeholder="yoga, vegan"></div>
+<div><label>Best thing</label><input id="gbest"></div><div><label>Could improve</label><input id="gimp"></div>
+<div><label>Consent to marketing messages</label><select id="gconsent"><option value="Y">Yes</option><option value="N" selected>No</option></select></div><div><label>On waitlist?</label><select id="gwait"><option value="N">No</option><option value="Y">Yes</option></select></div>
+<div class="row"><button type="submit" id="save">Save guest</button><button type="button" class="sec" id="clear">Clear form</button></div></form></section>
+<section class="card"><h2>Guests</h2><div class="tw"><table id="t"><thead><tr><th>Name</th><th>Contact</th><th>Retreats</th><th>Avg score</th><th>Rebook</th><th>Months</th><th>Consent</th><th>Waitlist</th><th>Last contacted</th><th>Next touch</th><th class="noprint"></th></tr></thead><tbody></tbody></table></div></section>
+<section class="card noprint"><h2>Invite list for the next retreat</h2>
+<div class="grid"><div><label>Retreat you are inviting to</label><input id="inv_ret" placeholder="Autumn Silence Retreat 2027"></div><div><label>Rebook interest</label><select id="f_rebook"><option value="yes+maybe">Yes or maybe</option><option value="yes">Yes only</option><option value="all">Any</option></select></div>
+<div><label>Minimum average score</label><input type="number" id="f_min" min="0" max="5" step="0.5" value="0"></div><div><label>Preferred month contains</label><input id="f_month"></div><div><label>Tag contains</label><input id="f_tag"></div>
+<div><label>Waitlist only</label><select id="f_wait"><option value="N">No</option><option value="Y">Yes</option></select></div><div><label>Message language</label><select id="lang"><option value="en">English</option><option value="ur">Roman Urdu</option></select></div><div><label>Days until next touch</label><input type="number" id="gap" min="1" value="30"></div></div>
+<p class="note">Only guests with marketing consent appear in the invite list.</p><div class="kpi"><div><b id="inv_n">0</b>Guests on the invite list</div></div>
+<div class="tw" style="margin-top:8px"><table id="inv"><thead><tr><th>Name</th><th>Contact</th><th>Avg score</th><th>Rebook</th><th>Months</th><th></th></tr></thead><tbody></tbody></table></div>
+<label style="margin-top:10px">Message (edit before sending; you send it yourself)</label><textarea id="msg"></textarea><div class="row"><button class="sec" id="cp" type="button">Copy message</button></div>
+<h2 style="margin-top:14px">Next-touch reminders (due today or earlier)</h2><div id="due"></div></section>
+<section class="card noprint"><div class="row"><button class="sec" id="csv" type="button">Export CSV</button><label class="note" style="margin:0">Import CSV <input type="file" id="imp" accept=".csv"></label><button class="sec" id="reset" type="button">Reset to example</button></div></section>
+</main>
+<script>
+const KEY='retreat_alumni_v1';
+const today=()=>window.__TODAY||new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function sample(){return{nid:20,gap:30,retreats:['Spring Yoga Week 2025','Autumn Silence 2025','Spring Yoga Week 2026'],guests:[
+ {id:1,name:'Guest A (example)',contact:'a@example.com',ret:['Spring Yoga Week 2025','Autumn Silence 2025','Spring Yoga Week 2026'],sc:{'Spring Yoga Week 2025':5,'Autumn Silence 2025':5,'Spring Yoga Week 2026':4},rebook:'yes',months:'Mar, Apr',tags:'yoga',best:'The morning sessions',imp:'More vegetarian options',consent:'Y',wait:'N',last:'2026-10-01',next:'2026-10-31'},
+ {id:2,name:'Guest B (example)',contact:'+10000000002',ret:['Spring Yoga Week 2025','Spring Yoga Week 2026'],sc:{'Spring Yoga Week 2025':4,'Spring Yoga Week 2026':5},rebook:'yes',months:'Apr',tags:'yoga,vegan',best:'The group',imp:'',consent:'Y',wait:'Y',last:'',next:''},
+ {id:3,name:'Guest C (example)',contact:'c@example.com',ret:['Autumn Silence 2025'],sc:{'Autumn Silence 2025':3},rebook:'maybe',months:'Oct',tags:'silence',best:'The setting',imp:'Rooms were cold',consent:'Y',wait:'N',last:'2026-11-20',next:'2026-12-20'},
+ {id:4,name:'Guest D (example)',contact:'d@example.com',ret:['Spring Yoga Week 2026'],sc:{'Spring Yoga Week 2026':5},rebook:'maybe',months:'Mar',tags:'yoga',best:'The teacher',imp:'',consent:'N',wait:'N',last:'',next:''},
+ {id:5,name:'Guest E (example)',contact:'e@example.com',ret:['Spring Yoga Week 2025'],sc:{'Spring Yoga Week 2025':2},rebook:'no',months:'',tags:'',best:'',imp:'Too crowded',consent:'Y',wait:'N',last:'',next:''},
+ {id:6,name:'Guest F (example)',contact:'f@example.com',ret:['Autumn Silence 2025','Spring Yoga Week 2026'],sc:{'Autumn Silence 2025':4,'Spring Yoga Week 2026':4},rebook:'yes',months:'Mar,Oct',tags:'silence,yoga',best:'The food',imp:'',consent:'Y',wait:'N',last:'2026-11-25',next:'2026-12-05'}]}}
+let S=load();function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.guests&&x.retreats)return x}catch(e){}return sample()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const avg=g=>{const v=g.ret.map(r=>+g.sc[r]).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const f1=n=>n==null?'-':(Math.round(n*10)/10).toString();
+function metrics(){const att=S.guests.filter(g=>g.ret.length>0),rep=att.filter(g=>g.ret.length>=2);const all=S.guests.map(avg).filter(x=>x!=null);
+ return{unique:att.length,repeat:rep.length,rate:att.length?rep.length/att.length*100:0,yes:S.guests.filter(g=>g.rebook==='yes').length,maybe:S.guests.filter(g=>g.rebook==='maybe').length,avg:all.length?all.reduce((a,b)=>a+b,0)/all.length:null,wait:S.guests.filter(g=>g.wait==='Y').length}}
+function invites(){const f=$('f_rebook').value,min=+$('f_min').value||0,mo=$('f_month').value.trim().toLowerCase(),tg=$('f_tag').value.trim().toLowerCase(),w=$('f_wait').value;
+ return S.guests.filter(g=>g.consent==='Y'&&(f==='all'||(f==='yes'?g.rebook==='yes':(g.rebook==='yes'||g.rebook==='maybe')))&&(avg(g)||0)>=min&&(!mo||g.months.toLowerCase().includes(mo))&&(!tg||g.tags.toLowerCase().includes(tg))&&(w==='N'||g.wait==='Y'))}
+const $=id=>document.getElementById(id);
+let editId=null,selInv=null;
+function msg(g){const r=$('inv_ret').value.trim()||'our next retreat',b=g.best?g.best:'your time with us';
+ if($('lang').value==='ur')return `Assalam o Alaikum ${g.name}! Umeed hai aap khairiyat se hain. Hum ${r} ki tayyari kar rahe hain aur aap ko yaad kar rahe hain. Aap ko pichli dafa "${b}" pasand aaya tha. Agar aap dobara shamil hona chahein to mujhe bata dein, aap ke liye jagah rakh dein ge. Shukriya!`;
+ return `Hi ${g.name}, I hope you are well! We are planning ${r} and thought of you. Last time you told us you loved "${b}". If you would like to join us again, reply and I will hold a place for you. Thank you!`}
+function render(){const m=metrics(),T=today();
+ $('kpi').innerHTML=[['Unique guests',m.unique,'k_unique'],['Repeat guests (2+ retreats)',m.repeat,'k_repeat'],['Repeat rate',f1(m.rate)+'%','k_rate'],['Average score',f1(m.avg),'k_avg'],['Rebook: yes',m.yes,'k_yes'],['Rebook: maybe',m.maybe,'k_maybe'],['On waitlist',m.wait,'k_wait']].map(x=>`<div><b id="${x[2]}">${x[1]}</b>${x[0]}</div>`).join('');
+ $('retlist').innerHTML=S.retreats.map((r,i)=>`<span class="tag">${esc(r)} <button class="del" data-delret="${i}">x</button></span> `).join('');
+ $('gret').innerHTML=S.retreats.map(r=>`<option>${esc(r)}</option>`).join('');
+ $('ret').querySelector('tbody').innerHTML=S.retreats.map(r=>{const gs=S.guests.filter(g=>g.ret.includes(r)),sc=gs.map(g=>+g.sc[r]).filter(x=>x>0);return `<tr><td>${esc(r)}</td><td>${gs.length}</td><td>${sc.length}</td><td>${f1(sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null)}</td></tr>`}).join('');
+ $('t').querySelector('tbody').innerHTML=S.guests.map(g=>`<tr data-id="${g.id}"><td>${esc(g.name)}</td><td>${esc(g.contact)}</td><td>${g.ret.length}</td><td>${f1(avg(g))}</td><td>${g.rebook}</td><td>${esc(g.months)}</td><td>${g.consent}</td><td>${g.wait}</td><td>${g.last}</td><td>${g.next}</td><td class="noprint"><button class="sec" data-edit="${g.id}">Edit</button> <button class="del" data-del="${g.id}">x</button></td></tr>`).join('');
+ const inv=invites();$('inv_n').textContent=inv.length;
+ $('inv').querySelector('tbody').innerHTML=inv.map(g=>`<tr data-inv="${g.id}"><td>${esc(g.name)}</td><td>${esc(g.contact)}</td><td>${f1(avg(g))}</td><td>${g.rebook}</td><td>${esc(g.months)}</td><td><button class="sec" data-msg="${g.id}">Write message</button> <button class="sec" data-contacted="${g.id}">Mark contacted</button></td></tr>`).join('');
+ const due=S.guests.filter(g=>g.next&&g.next<=T&&g.consent==='Y');$('due').innerHTML=due.length?due.map(g=>`<div>${esc(g.name)} (next touch ${g.next})</div>`).join(''):'<span class="note">Nothing due.</span>';
+ $('k_due')&&0}
+function form(g){$('gname').value=g?g.name:'';$('gcontact').value=g?g.contact:'';[...$('gret').options].forEach(o=>o.selected=g?g.ret.includes(o.value):false);sbox(g);$('grebook').value=g?g.rebook:'maybe';$('gmonths').value=g?g.months:'';$('gtags').value=g?g.tags:'';$('gbest').value=g?g.best:'';$('gimp').value=g?g.imp:'';$('gconsent').value=g?g.consent:'N';$('gwait').value=g?g.wait:'N';editId=g?g.id:null}
+function sbox(g){const sel=[...$('gret').selectedOptions].map(o=>o.value);$('scorebox').innerHTML=sel.map(r=>`<div><label>${esc(r)}</label><input type="number" class="sc" min="1" max="5" data-sc="${esc(r)}" value="${g&&g.sc[r]||''}"></div>`).join('')||'<span class="note">Pick retreats first.</span>'}
+$('gret').onchange=()=>{const cur={};document.querySelectorAll('[data-sc]').forEach(i=>cur[i.dataset.sc]=i.value);sbox({sc:cur})};
+$('f').onsubmit=e=>{e.preventDefault();const ret=[...$('gret').selectedOptions].map(o=>o.value),sc={};document.querySelectorAll('[data-sc]').forEach(i=>{const v=Math.round(+i.value);if(v>=1&&v<=5)sc[i.dataset.sc]=v});
+ const g={id:editId||S.nid++,name:$('gname').value.trim(),contact:$('gcontact').value.trim(),ret,sc,rebook:$('grebook').value,months:$('gmonths').value.trim(),tags:$('gtags').value.trim(),best:$('gbest').value.trim(),imp:$('gimp').value.trim(),consent:$('gconsent').value,wait:$('gwait').value,last:'',next:''};
+ if(editId){const o=S.guests.find(x=>x.id===editId);g.last=o.last;g.next=o.next;S.guests[S.guests.indexOf(o)]=g}else S.guests.push(g);save();form(null);render()};
+$('clear').onclick=()=>form(null);
+$('addret').onclick=()=>{const n=$('rname').value.trim();if(!n||S.retreats.includes(n))return;S.retreats.push(n);$('rname').value='';save();render();form(null)};
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.delret!==undefined){const r=S.retreats[+t.dataset.delret];if(!confirm('Remove retreat "'+r+'" from all guests?'))return;S.retreats.splice(+t.dataset.delret,1);S.guests.forEach(g=>{g.ret=g.ret.filter(x=>x!==r);delete g.sc[r]});save();render();form(null)}
+ if(t.dataset.del){if(!confirm('Delete this guest?'))return;S.guests=S.guests.filter(g=>g.id!==+t.dataset.del);save();render()}
+ if(t.dataset.edit){form(S.guests.find(g=>g.id===+t.dataset.edit));window.scrollTo(0,0)}
+ if(t.dataset.msg){selInv=+t.dataset.msg;$('msg').value=msg(S.guests.find(g=>g.id===selInv))}
+ if(t.dataset.contacted){const g=S.guests.find(x=>x.id===+t.dataset.contacted);g.last=today();g.next=addDays(today(),Math.max(1,+$('gap').value||30));save();render()}});
+['f_rebook','f_min','f_month','f_tag','f_wait'].forEach(i=>{$(i).oninput=render;$(i).onchange=render});$('inv_ret').oninput=()=>{if(selInv)$('msg').value=msg(S.guests.find(g=>g.id===selInv))};
+$('lang').onchange=()=>{if(selInv)$('msg').value=msg(S.guests.find(g=>g.id===selInv))};
+$('cp').onclick=()=>{const m=$('msg');window.__copied=m.value;m.select();try{navigator.clipboard.writeText(m.value).catch(()=>{})}catch(e){}try{document.execCommand('copy')}catch(e){}};
+$('reset').onclick=()=>{if(confirm('Replace everything with the example data?')){S=sample();save();render();form(null)}};
+// CSV
+const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+function toCSV(){const h=['name','contact','retreats','scores','rebook','months','tags','best','improve','consent','waitlist','last_contacted','next_touch'];
+ return [h.join(',')].concat(S.guests.map(g=>[g.name,g.contact,g.ret.join(';'),g.ret.map(r=>r+'='+(g.sc[r]||'')).join(';'),g.rebook,g.months,g.tags,g.best,g.imp,g.consent,g.wait,g.last,g.next].map(q).join(','))).join('\n')}
+function parseCSV(t){const rows=[];let r=[],c='',inq=false;for(let i=0;i<t.length;i++){const ch=t[i];if(inq){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else inq=false}else c+=ch}else if(ch==='"')inq=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else c+=ch}
+ if(c!==''||r.length){r.push(c);rows.push(r)}return rows}
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([toCSV()],{type:'text/csv'}));a.download='retreat-alumni.csv';a.click()};
+$('imp').onchange=e=>{const fr=new FileReader();fr.onload=()=>{try{const rows=parseCSV(fr.result);const h=rows[0].map(x=>x.trim().toLowerCase());if(h[0]!=='name'||!h.includes('retreats'))throw 0;const ix=n=>h.indexOf(n);const rets=new Set(),guests=[];let id=1;
+ for(const r of rows.slice(1)){if(!r[0])continue;const ret=(r[ix('retreats')]||'').split(';').map(x=>x.trim()).filter(Boolean),sc={};(r[ix('scores')]||'').split(';').forEach(p=>{const [k,v]=p.split('=');if(k&&+v>=1&&+v<=5)sc[k.trim()]=+v});ret.forEach(x=>rets.add(x));
+  guests.push({id:id++,name:r[0],contact:r[ix('contact')]||'',ret,sc,rebook:['yes','maybe','no'].includes(r[ix('rebook')])?r[ix('rebook')]:'maybe',months:r[ix('months')]||'',tags:r[ix('tags')]||'',best:r[ix('best')]||'',imp:r[ix('improve')]||'',consent:r[ix('consent')]==='Y'?'Y':'N',wait:r[ix('waitlist')]==='Y'?'Y':'N',last:r[ix('last_contacted')]||'',next:r[ix('next_touch')]||''})}
+ S={nid:id+10,gap:30,retreats:[...rets],guests};save();render();form(null)}catch(err){alert('That file is not a Retreat Alumni Tracker CSV export.')}};fr.readAsText(e.target.files[0])};
+render();form(null);
+</script></body></html>
