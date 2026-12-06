@@ -25,6 +25,7 @@ run(f,async(p)=>{
  ok(!/YES/.test(en),'incomplete address message does not ask for YES');
  await p.fill('#addr',good.address);await p.fill('#name','Ali');await p.fill('#phone','0300-1234567');await p.fill('#city','Karachi');await p.click('#check');
  ok(await t('#score')==='100'&&/reply YES/.test(await t('#msgEn'))&&/YES likh/.test(await t('#msgUr')),'complete address -> confirm-with-YES messages');
+ await p.click('[data-copy="msgEn"]');await p.waitForTimeout(300);ok((await p.evaluate(()=>window.__lastCopy))===(await t('#msgEn')),'Copy button prepares the English message text');ok(/Copied|Select and copy manually/.test(await t('[data-copy="msgEn"]')),'Copy button shows an honest result');
  // batch with quoted comma
  await p.click('#runBatch');const rows=await p.$$('#bt tbody tr');ok(rows.length===3,'batch default has 3 rows (got '+rows.length+')');
  const txt=await t('#bt tbody');ok(/100/.test(await t('#bt tbody tr:nth-child(1)')),'row1 (quoted commas) scores 100');
