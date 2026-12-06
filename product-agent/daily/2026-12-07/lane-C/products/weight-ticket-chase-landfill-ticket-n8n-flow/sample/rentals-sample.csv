@@ -1,0 +1,4 @@
+rental_id,customer,email,size,delivery_date,pickup_date,status,base_price,included_days,daily_fee,included_tons,overage_rate,tons,overage_charge,overdue_fee,total,ticket_no,last_reminded
+R001,Alvarez Roofing,ops@example.com,20 yard,2026-11-10,2026-11-20,awaiting ticket,450,7,20,2,80,,,,,,
+R002,Bright Builders,bb@example.com,30 yard,2026-11-15,,out,560,7,25,3,85,,,,,,
+R003,M. Okafor,mo@example.com,10 yard,2026-11-01,2026-11-06,ticket received,340,7,15,1,75,1.4,30,0,370,T-1001,
