@@ -1,0 +1,8 @@
+# Research: waste and recycling collectors (searched 2026-12-07, 4 searches, snippets only)
+Format: claim | URL | date | quant/qual | confidence
+- Junk removal priced by truck fraction; minimum load about 60 cu ft; single vendor national average $234 per load; labor, fuel and dump fees per job needed for true margin; quote price = cost / (1 - margin) | https://www.housecallpro.com/resources/junk-removal-pricing/ , https://getjobber.com/academy/junk-removal/how-to-price-a-junk-removal-job/ , https://www.method.me/pricing-guides/how-much-to-charge-for-junk-removal/ | 2026-12-07 | quant | low-medium
+- Junk removal software from about $29.99/month (QuoteIQ listing); route density 3-8 pickups per truck | https://myquoteiq.com/best-software-for-junk-removal-businesses/ | 2026-12-07 | quant (vendor) | low
+- Dumpster fees: overage $50-$250 per ton by source; overdue example $15/day after 10 days; billing can take up to 120 days when weight ticket is late | https://dumpsters.com/resources/dumpster-fees , https://trashdaddydumpsters.com/dumpster-tips/dumpster-rental-weight-limits-overage-fees | 2026-12-07 | quant | medium-low
+- Scrap: index price differs from paid price, so track differentials; Excel/Access common at small yards; tracker templates $5 and $16.95; yard system once $21,000 (older ISRI) | https://scrapmetalforum.gumroad.com/l/scrap-spreadsheet , https://isri.org/scrap-articles/exploring-scrap-software | 2026-12-07 | quant | medium-low
+- No profit-per-haul economics found | search gap | 2026-12-07 | qual | high (that none found)
+Gate: 3+ sources yes; quant yes; gap: per-rental overdue/overage/ticket tracker and scrap differential tracker at low price. Caveat: vendor sources; all fees are user-entered, never defaults asserted as facts.

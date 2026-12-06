@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DirectVsOTA: Channel Rate and Net Revenue Calculator</title>
+<style>
+:root{--ink:#16273b;--mut:#5a6878;--bg:#eef3f8;--card:#fff;--line:#cdd8e4;--acc:#1d4ed8;--bad:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px}header h1{font-size:20px;margin:0}header .sub{font-size:12px;opacity:.9}
+main{padding:12px 14px 40px;max-width:1150px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 8px}
+button,input,select{font:inherit}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1 1 150px}
+label{display:block;margin:4px 0 2px;font-weight:600;font-size:13px}
+input[type=text],input[type=number],select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;font-size:13px}th{background:#e3ebf5;white-space:nowrap}
+.wrap{overflow-x:auto}.num{text-align:right}.dim{color:var(--mut);font-size:12px}.err{color:var(--bad);font-size:13px;min-height:18px}
+.big{font-size:17px;font-weight:700}.sum{background:#f2f7ff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+#print-area{display:none}
+@media print{body{background:#fff}header,main{display:none!important}#print-area{display:block}#print-area h1{font-size:20pt;margin:0 0 6px}#print-area table{width:100%}#print-area th,#print-area td{border:1px solid #000;padding:5px 7px;font-size:11pt}#print-area .foot{margin-top:10px;font-size:10pt}}
+</style>
+</head>
+<body>
+<header><h1 id="title">DirectVsOTA</h1><div class="sub">Channel rate and net revenue calculator for hostels and guesthouses. Works offline. Data stays in this browser.</div></header>
+<main>
+<div class="card"><h2>1. What you want to keep</h2>
+<div class="row"><div><label for="in-name">Property name (for the printout)</label><input type="text" id="in-name"></div><div><label for="in-cur">Currency symbol</label><input type="text" id="in-cur" maxlength="3"></div><div><label for="in-net">Net rate you want per night, after all fees</label><input type="number" id="in-net" step="0.01" min="0"></div><div><label for="in-direct">Cost of a direct booking (% of price: card fees, booking-engine fee)</label><input type="number" id="in-direct" step="0.1" min="0"></div><div><label for="in-nights">Nights (for the stay total)</label><input type="number" id="in-nights" step="1" min="1"></div><div><label for="in-round">Round list prices up to</label><select id="in-round"><option value="0.01">0.01 (exact)</option><option value="0.5">0.50</option><option value="1">1</option><option value="5">5</option></select></div></div></div>
+
+<div class="card"><h2>2. Your booking channels</h2>
+<div class="wrap"><table><thead><tr><th>Channel</th><th>Commission %</th><th>Payment processing %</th><th></th></tr></thead><tbody id="ch-body"></tbody></table></div>
+<div class="bar"><button id="btn-addch">+ Add channel</button><button id="btn-reset">Reset to sample</button></div>
+<div class="dim">Use the rates in your own contracts. The sample channels and rates are made up. Some channels charge commission on the booking including taxes or fees: if so, enter the rate that matches what you actually pay.</div></div>
+
+<div class="card"><h2>3. What to list on each channel</h2>
+<div class="sum" id="summary">Enter a net rate above zero.</div>
+<div class="wrap" style="margin-top:8px"><table id="out"><thead><tr><th>Channel</th><th class="num">Total fee %</th><th class="num">List this rate</th><th class="num">Fees per night</th><th class="num">Net per night</th><th class="num">Net for the stay</th><th class="num">Direct can be cheaper by</th><th class="num">Extra net if a guest books direct at this price</th></tr></thead><tbody id="out-body"></tbody></table></div>
+<div class="err" id="msg"></div>
+<div class="bar"><button class="pri" id="btn-print">Print</button><button id="btn-csv">Export CSV</button></div>
+<div class="dim"><b>Read this before changing prices.</b> Many OTA contracts require rate parity (you may not list a lower price elsewhere, sometimes including your own website). Check your agreements and local rules before you list a lower direct rate: this tool only does the arithmetic. "List this rate" grows the net rate to cover fees (net / (1 - fees)); it is not a market price and does not know your demand or competitors. Taxes and city fees are not included.</div></div>
+</main>
+<div id="print-area"></div>
+<script>
+(function(){
+'use strict';
+var KEY='directvsota_v1';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function r2(x){return (x<0?-1:1)*Math.round(Math.abs(x)*100+1e-7)/100}
+function num(v){if(v===''||v==null)return NaN;var n=Number(v);return isFinite(n)?n:NaN}
+function sample(){return {v:1,name:'My Hostel',cur:'$',net:20,direct:3,nights:3,round:'0.5',ch:[{name:'Booking marketplace',c:15,p:2},{name:'Hostel marketplace',c:12,p:2},{name:'Wholesaler',c:25,p:0}]}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function valid(o){return o&&typeof o==='object'&&Array.isArray(o.ch)&&o.ch.every(function(c){return c&&typeof c.name==='string'})}
+// ---- core (exposed for tests)
+function ceilTo(x,step){step=Number(step)||0.01;return r2(Math.ceil(x/step-1e-9)*step)}
+function calc(s){var net=num(s.net),dc=num(s.direct),n=num(s.nights),errs=[];
+  if(isNaN(net)||net<=0)return {error:'Enter a net rate above zero.'};
+  if(isNaN(dc)||dc<0||dc>=100)return {error:'Direct booking cost must be from 0 to under 100%.'};
+  if(isNaN(n)||n<1)n=1;
+  var out=[],step=Number(s.round)||0.01;
+  var dl=ceilTo(net/(1-dc/100),step),dn=r2(dl*(1-dc/100));
+  var direct={name:'Direct booking',fee:dc,list:dl,fees:r2(dl-dn),net:dn,stay:r2(dn*Math.round(n)),headroom:null,extra:null};
+  s.ch.forEach(function(c){var cm=num(c.c),pr=num(c.p);
+    if(!c.name.trim()&&isNaN(cm)&&isNaN(pr))return;
+    if(isNaN(cm)||isNaN(pr)||cm<0||pr<0){errs.push((c.name||'(unnamed)')+': enter commission and processing as numbers, zero or more.');return}
+    var f=cm+pr;if(f>=100){errs.push((c.name||'(unnamed)')+': fees of '+f+'% or more leave nothing to keep.');return}
+    var l=ceilTo(net/(1-f/100),step),nt=r2(l*(1-f/100));
+    out.push({name:c.name||'(unnamed)',fee:f,list:l,fees:r2(l-nt),net:nt,stay:r2(nt*Math.round(n)),headroom:l>0?(l-dl)/l*100:null,extra:r2(l*(1-dc/100)-net)})});
+  return {direct:direct,channels:out,errors:errs,nights:Math.round(n)}}
+function money(x){return (x<0?'-':'')+(S.cur||'')+Math.abs(x).toFixed(2)}
+function pct(x,d){return x==null?'':x.toFixed(d==null?1:d)+'%'}
+// ---- render
+function renderInputs(){$('in-name').value=S.name;$('in-cur').value=S.cur;$('in-net').value=S.net;$('in-direct').value=S.direct;$('in-nights').value=S.nights;$('in-round').value=S.round;$('title').textContent=(S.name||'My Hostel')+' - DirectVsOTA';
+  $('ch-body').innerHTML=S.ch.map(function(c,i){return '<tr><td><input type="text" data-i="'+i+'" data-f="name" value="'+esc(c.name)+'"></td><td><input type="number" step="0.1" min="0" data-i="'+i+'" data-f="c" value="'+esc(c.c)+'"></td><td><input type="number" step="0.1" min="0" data-i="'+i+'" data-f="p" value="'+esc(c.p)+'"></td><td><button data-del="'+i+'">Delete</button></td></tr>'}).join('')}
+function renderOut(){var R=calc(S);
+  if(R.error){$('summary').textContent=R.error;$('out-body').innerHTML='';$('msg').textContent='';return R}
+  var rows=[R.direct].concat(R.channels);
+  $('out-body').innerHTML=rows.map(function(r,i){return '<tr><td>'+esc(r.name)+'</td><td class="num">'+pct(r.fee)+'</td><td class="num big">'+money(r.list)+'</td><td class="num">'+money(r.fees)+'</td><td class="num">'+money(r.net)+'</td><td class="num">'+money(r.stay)+'</td><td class="num">'+(r.headroom==null?'':pct(r.headroom))+'</td><td class="num">'+(r.extra==null?'':money(r.extra))+'</td></tr>'}).join('');
+  var top=R.channels.slice().sort(function(a,b){return b.fee-a.fee})[0];
+  $('summary').innerHTML='To keep <b>'+money(num(S.net))+'</b> a night, list <b>'+money(R.direct.list)+'</b> direct'+R.channels.map(function(c){return ', <b>'+money(c.list)+'</b> on '+esc(c.name)}).join('')+'.'+(top?' The dearest channel ('+esc(top.name)+', '+pct(top.fee)+' in fees) costs '+money(r2(top.list-top.net))+' a night, '+money(r2(top.list-R.direct.list))+' more than your direct list price.':'');
+  $('msg').textContent=R.errors.join(' ');return R}
+function renderAll(){renderInputs();renderOut()}
+document.addEventListener('input',function(e){var t=e.target;if(!(t instanceof Element))return;
+  if(t.dataset.i!==undefined){var c=S.ch[+t.dataset.i];if(c){c[t.dataset.f]=t.value;save();renderOut()}return}
+  var map={'in-name':'name','in-cur':'cur','in-net':'net','in-direct':'direct','in-nights':'nights'};
+  if(map[t.id]){S[map[t.id]]=t.value;save();if(t.id==='in-name')$('title').textContent=(t.value||'My Hostel')+' - DirectVsOTA';renderOut()}});
+$('in-round').onchange=function(){S.round=$('in-round').value;save();renderOut()};
+document.addEventListener('click',function(e){var b=e.target instanceof Element&&e.target.closest('button');if(b&&b.dataset.del!==undefined){S.ch.splice(+b.dataset.del,1);save();renderAll()}});
+$('btn-addch').onclick=function(){S.ch.push({name:'',c:'',p:''});save();renderInputs();var i=$('ch-body').querySelectorAll('input[data-f=name]');if(i.length)i[i.length-1].focus()};
+$('btn-reset').onclick=function(){if(confirm('Replace your settings with the sample?')){S=sample();save();renderAll()}};
+function csvCell(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+$('btn-csv').onclick=function(){var R=calc(S);if(R.error){$('msg').textContent=R.error;return}
+  var rows=[['channel','total_fee_pct','list_rate','fees_per_night','net_per_night','net_for_stay','direct_can_be_cheaper_by_pct','extra_net_if_booked_direct_at_this_price']];
+  [R.direct].concat(R.channels).forEach(function(r){rows.push([r.name,r.fee,r.list.toFixed(2),r.fees.toFixed(2),r.net.toFixed(2),r.stay.toFixed(2),r.headroom==null?'':r.headroom.toFixed(2),r.extra==null?'':r.extra.toFixed(2)])});
+  var b=new Blob([rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')+'\r\n'],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='directvsota-rates.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+$('btn-print').onclick=function(){var R=calc(S);if(R.error){$('msg').textContent=R.error;return}
+  var rows=[R.direct].concat(R.channels);
+  $('print-area').innerHTML='<h1>'+esc(S.name||'My Hostel')+' - channel rates</h1><div>Target net per night: '+esc(money(num(S.net)))+' &nbsp; Stay: '+R.nights+' night(s)</div><table><thead><tr><th>Channel</th><th>Fee %</th><th>List rate</th><th>Fees / night</th><th>Net / night</th><th>Net for stay</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td>'+pct(r.fee)+'</td><td><b>'+money(r.list)+'</b></td><td>'+money(r.fees)+'</td><td>'+money(r.net)+'</td><td>'+money(r.stay)+'</td></tr>'}).join('')+'</tbody></table><div class="foot">Arithmetic only: list rate = net / (1 - fees), rounded up to '+esc(S.round)+'. Check channel contracts for rate-parity rules. Taxes and city fees not included.</div>';
+  window.__dvPrinted=true;try{window.print()}catch(x){}};
+window.__dv={state:function(){return JSON.parse(JSON.stringify(S))},calc:calc,ceilTo:ceilTo};
+renderAll();
+})();
+</script>
+</body>
+</html>

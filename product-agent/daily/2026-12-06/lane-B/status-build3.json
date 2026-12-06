@@ -1,0 +1,38 @@
+[
+ {
+  "id": "d20261206-B11",
+  "name": "Dentist Account Statements and Aging Sheet",
+  "slug": "dentist-account-statements-and-aging-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B12",
+  "name": "No-Show Policy Builder and Cost Calculator",
+  "slug": "no-show-policy-builder-and-cost-calculator",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B13",
+  "name": "Private-Pay Fee Ledger and Monthly Income Sheet",
+  "slug": "private-pay-fee-ledger-and-monthly-income-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B14",
+  "name": "Retreat Alumni Rebooking Tracker",
+  "slug": "retreat-alumni-rebooking-tracker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass; see qa-report.md"
+ }
+]

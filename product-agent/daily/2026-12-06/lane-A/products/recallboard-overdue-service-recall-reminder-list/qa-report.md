@@ -1,0 +1,10 @@
+# QA report: RecallBoard (2026-12-06, lane A)
+Result: PASS (tested items below).
+
+## Tested (automated, run on this build)
+- `qa/test-core.js` (node, 17 tests, fixed fixture of 13 recall items with today = 2026-06-30): next due = last done + interval (and none without a date, interval or service); buckets (overdue, due soon including today, upcoming, booked, declined, unreachable, no date) and the due-window boundary (14 days in, 15 out); the overdue list (60, 45, 33, 25, 12 days, excluding booked / declined / unreachable); the due-soon list; the outreach list for capacities 5, 2, 10, 0 and 3.9 and for cooldowns of 2, 7 and 30 days; contact log and status changes; visit done today starting a new cycle; stats on the worked list (8 items; 3 contacted, 1 booked, 1 declined, 1 unreachable); last contact and days since; template filling; CSV export and import round trip; CSV import with quotes, case-insensitive client / pet / service matching, invalid rows and missing columns.
+- `qa/test-browser.js` (Playwright Chromium, 375 px and 1280 px, clock fixed to 2026-06-30): no horizontal overflow, no "undefined"/"NaN"/"Infinity"; the sample counters, overdue order and due-soon lists; the weekly outreach list and its rotation after a contact; contacted, booked, reopened and unreachable buttons and their effect on the counters; typing digit by digit in capacity, window, interval, client, pet, phone, edit-panel and template fields keeps focus (regression); adding a recall item (client and pet created) and validation; search, edit, status change, visit done and delete; message generation and copy feedback; CSV export and a real CSV import through the file input; persistence after reload; sample removal; zero console errors.
+
+## Not tested
+- Safari, Firefox, real phones; JSON restore with a real file; clipboard behaviour beyond the on-screen feedback.
+- Any practice management system or real clinic: nothing is connected and no clinic has used it; sample data is fictional. Clinical correctness of any interval is the clinic's own responsibility: the tool contains none.

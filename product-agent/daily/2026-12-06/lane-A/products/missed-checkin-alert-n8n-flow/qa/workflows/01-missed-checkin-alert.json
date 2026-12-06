@@ -1,0 +1,584 @@
+{
+ "name": "01 Missed check-in alert: nudge drafts and coach digest",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "weeksInterval": 1,
+       "triggerAtDay": [
+        1
+       ],
+       "triggerAtHour": 9,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "id": "30f10ad3-21dc-54a9-a508-41d791f07bcf",
+   "name": "Schedule",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a8b0567c-09f4-56ac-96ea-175740d3bd1f",
+       "name": "aiBaseUrl",
+       "value": "https://api.openai.com/v1/chat/completions",
+       "type": "string"
+      },
+      {
+       "id": "79abeb6f-0470-5207-9bb6-9ac272aff595",
+       "name": "aiModel",
+       "value": "gpt-4o-mini",
+       "type": "string"
+      },
+      {
+       "id": "19478bee-50df-5cab-b97a-3db65d6cfd26",
+       "name": "slackWebhook",
+       "value": "https://hooks.slack.com/services/XXX/YYY/ZZZ",
+       "type": "string"
+      },
+      {
+       "id": "2e0ad58c-6c11-5171-8dff-d13e2abb47d5",
+       "name": "emailFrom",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "cf75b612-806b-52a5-9604-9a42fe8cf0c3",
+       "name": "emailTo",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "444d3c25-f983-52f3-a9c2-dc5178cd5f95",
+       "name": "businessName",
+       "value": "Your Coaching",
+       "type": "string"
+      },
+      {
+       "id": "dc1e3829-9213-5c73-b579-5e6c75d02053",
+       "name": "sheetId",
+       "value": "PASTE_GOOGLE_SHEET_ID",
+       "type": "string"
+      },
+      {
+       "id": "fab79b33-c40c-5e91-8d1f-ff5a89495dcc",
+       "name": "twilioFrom",
+       "value": "+15550000000",
+       "type": "string"
+      },
+      {
+       "id": "c7b81c65-132c-50f4-bfe0-1b13e11d12ec",
+       "name": "ownerEmail",
+       "value": "you@yourdomain.com",
+       "type": "string"
+      },
+      {
+       "id": "3479e207-1109-5da9-b6fb-36f8b0604a6c",
+       "name": "coachName",
+       "value": "Your Name",
+       "type": "string"
+      },
+      {
+       "id": "44665d1f-5081-5726-bf54-2abe96df3212",
+       "name": "formLink",
+       "value": "",
+       "type": "string"
+      },
+      {
+       "id": "2ed1bca7-7eec-5f47-9f83-0e490fd07973",
+       "name": "cooldownDays",
+       "value": "5",
+       "type": "string"
+      },
+      {
+       "id": "98f0dbb0-89b6-55a1-b156-54f3b8ec07b2",
+       "name": "lookbackWeeks",
+       "value": "8",
+       "type": "string"
+      },
+      {
+       "id": "7e9bf5dc-3579-5735-9e70-a8c1cfa4fbbb",
+       "name": "testToday",
+       "value": "",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   },
+   "id": "9b2d89bc-530c-5254-9774-c6e8b742fd3d",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Clients",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "7f3700b7-d831-5528-8b1a-6d2922a6eb22",
+   "name": "Read clients",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    680,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "read",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Responses",
+     "mode": "name"
+    },
+    "options": {}
+   },
+   "id": "05bef6ab-41da-557b-8136-a81908585d7d",
+   "name": "Read responses",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    900,
+    300
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   },
+   "alwaysOutputData": true,
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const c = $('Config').first().json, DAY = 864e5;\nconst num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\\-]/g, '')); return isFinite(n) ? n : null; };\n// accepts 2026-12-01, 2026-12-01 09:30:00, 2026-12-01T09:30:00Z and US sheet dates like 12/1/2026 9:30:00; returns a day number or null\nconst toDay = s => {\n  s = String(s == null ? '' : s).trim(); let m = /^(\\d{4})-(\\d{1,2})-(\\d{1,2})/.exec(s);\n  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY;\n  m = /^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/.exec(s); if (m) return Date.UTC(+m[3], +m[1] - 1, +m[2]) / DAY;\n  return null;\n};\nlet T = toDay(c.testToday); if (T === null) { const n = new Date(); T = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / DAY; }\nconst iso = d => new Date(d * DAY).toISOString().slice(0, 10), todayStr = iso(T);\nconst cooldown = num(c.cooldownDays) === null ? 5 : num(c.cooldownDays), look = Math.max(1, Math.min(26, Math.round(num(c.lookbackWeeks) || 8)));\nconst me = c.coachName || '', link = String(c.formLink || '').trim(), biz = c.businessName || '';\nconst yes = v => /^(y|yes|true|1|active)$/i.test(String(v == null ? '' : v).trim());\nconst clients = $('Read clients').all().map(i => i.json).filter(r => r && (r.email || r.name));\nconst resp = $('Read responses').all().map(i => i.json).filter(r => r && (r.client_email || r.email));\nconst got = {}; // email -> Set of week index k (0 = the 7 days ending today)\nfor (const r of resp) {\n  const e = String(r.client_email || r.email).trim().toLowerCase(), d = toDay(r.timestamp || r.Timestamp);\n  if (d === null || d > T) continue; const k = Math.floor((T - d) / 7); if (k >= look) continue; (got[e] = got[e] || new Set()).add(k);\n}\nconst quiet = [], drafts = [], issues = [], recent = []; let active = 0, answered = 0;\nfor (const r of clients) {\n  if (!yes(r.active)) continue;\n  const start = toDay(r.start_date); if (start !== null && start > T) continue; // not started yet\n  active++;\n  const email = String(r.email || '').trim(), key = email.toLowerCase(), name = String(r.name || '').trim() || email;\n  const has = got[key] || new Set();\n  if (has.has(0)) { answered++; continue; }\n  let misses = 0; for (let k = 0; k < look; k++) { if (start !== null && T - 7 * k < start) break; if (has.has(k)) break; misses++; }\n  const label = name + ' (' + misses + (misses >= look ? '+' : '') + ' week' + (misses === 1 ? '' : 's') + ' in a row)';\n  quiet.push({ name, misses, label });\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { issues.push(name + ': no valid email in the Clients tab'); continue; }\n  const ln = toDay(r.last_nudge_date);\n  if (ln !== null && T - ln < cooldown) { recent.push(name + ' (nudged ' + iso(ln) + ')'); continue; }\n  const first = name.split(/\\s+/)[0], ask = link ? ' You can send it here: ' + link : '';\n  let body;\n  if (misses <= 1) body = 'Hi ' + first + ',\\n\\nI have not seen your check-in for this week yet. When you have a minute, could you send it over? Even a short one helps me plan.' + ask + '\\n\\nThanks,\\n' + me;\n  else if (misses === 2) body = 'Hi ' + first + ',\\n\\nI am still missing your check-in for this week and last week. No stress at all, I would just like to hear how things are going. Could you send it over or reply with a quick update?' + ask + '\\n\\nThanks,\\n' + me;\n  else body = 'Hi ' + first + ',\\n\\nIt has been ' + misses + (misses >= look ? ' or more' : '') + ' weeks since your last check-in. I just want to make sure you have what you need from me. If now is not a good time, tell me and we can adjust the schedule.' + ask + '\\n\\nTalk soon,\\n' + me;\n  drafts.push({ json: { kind: 'draft', to: email, name, misses, subject: misses >= 3 ? 'Checking in' : 'Quick check-in?', body, updateRow: { email, last_nudge_date: todayStr }, logRow: { logged_at: todayStr, client: name, email, consecutive_misses: misses, note: 'Gmail draft created' } } });\n}\nconst out = drafts.slice();\nif (quiet.length || issues.length) {\n  const L = ['Check-in summary for ' + todayStr, 'Active clients: ' + active + ', checked in this week: ' + answered + ', quiet: ' + quiet.length, ''];\n  if (quiet.length) L.push('Quiet clients:', ...quiet.sort((a, b) => b.misses - a.misses).map(q => '- ' + q.label), '');\n  if (drafts.length) L.push('Gmail drafts created (review and send them from Gmail): ' + drafts.length, ...drafts.map(d => '- ' + d.json.name), '');\n  if (recent.length) L.push('Nudged recently, no new draft:', ...recent.map(x => '- ' + x), '');\n  if (issues.length) L.push('Needs attention:', ...issues.map(x => '- ' + x), '');\n  out.push({ json: { kind: 'digest', to: c.ownerEmail, subject: 'Check-in summary ' + todayStr + ': ' + quiet.length + ' quiet', body: L.join('\\n').trim() } });\n}\nreturn out.length ? out : [{ json: { none: true } }];"
+   },
+   "id": "e414cf0b-3b78-5921-9759-2ffb205fb6bd",
+   "name": "Classify",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1120,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "4a0fb8ca-0414-540a-8ed0-46b46f312208",
+       "leftValue": "={{ !!(!$json.none) }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "7914ec1d-135d-55bc-98a5-e569ccd65979",
+   "name": "IF jsonnone",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1340,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "dd2f2c2a-096c-585a-94a7-83d30b9ea4cd",
+       "leftValue": "={{ !!($json.kind === 'draft') }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "0e90339a-4e06-5469-a0d5-97adcdc74759",
+   "name": "IF jsonkind  draft",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1560,
+    180
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $json.subject }}",
+    "message": "={{ $json.body }}",
+    "emailType": "text",
+    "options": {
+     "toList": "={{ [$json.to] }}"
+    }
+   },
+   "id": "eeda93f3-8662-530b-a60c-dff6ebe26b24",
+   "name": "Create Gmail draft",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.1,
+   "position": [
+    1780,
+    60
+   ],
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "",
+     "name": "Gmail account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "return $('Classify').all().filter(i => i.json.kind === 'draft').map(i => ({ json: i.json.updateRow }));"
+   },
+   "id": "5ea44037-f162-56ee-ba7b-80e115f65617",
+   "name": "Row: last nudge",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2000,
+    60
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "update",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Clients",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "matchingColumns": [
+      "email"
+     ],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "b78f3890-b947-5421-9e55-330e0c1852f3",
+   "name": "Update last nudge",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2220,
+    60
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "return $('Classify').all().filter(i => i.json.kind === 'draft').map(i => ({ json: i.json.logRow }));"
+   },
+   "id": "8f154f92-bb4b-5762-be80-46548dce99b0",
+   "name": "Row: nudge log",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2440,
+    60
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "value": "={{ $('Config').first().json.sheetId }}",
+     "mode": "id"
+    },
+    "sheetName": {
+     "__rl": true,
+     "value": "Nudge Log",
+     "mode": "name"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "matchingColumns": [],
+     "schema": []
+    },
+    "options": {}
+   },
+   "id": "ad164412-c199-5bd2-832f-be88c342e96f",
+   "name": "Append nudge log",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    2660,
+    60
+   ],
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "",
+     "name": "Google Sheets account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "fromEmail": "={{ $('Config').first().json.emailFrom }}",
+    "toEmail": "={{ $json.to }}",
+    "subject": "={{ $json.subject }}",
+    "emailFormat": "text",
+    "text": "={{ $json.body }}",
+    "options": {}
+   },
+   "id": "48e9e0c0-1a40-537b-babb-39d87feeeaa9",
+   "name": "Email digest to coach",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1780,
+    300
+   ],
+   "credentials": {
+    "smtp": {
+     "id": "",
+     "name": "SMTP account"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## Missed check-in alert: nudge drafts and coach digest\nOnce a week, at your check-in cut-off, reads your Clients and Responses tabs, finds active clients with no check-in in the last 7 days, counts how many weeks in a row they have been quiet and creates one friendly Gmail DRAFT per quiet client (it never sends). A cooldown stops repeat nudges, each nudge is logged in a Nudge Log tab and Last Nudge is updated. You get a digest email listing who is quiet. The messages contain no health or nutrition content.\n\n**Setup**\n1. Clients tab columns: name, email, active (Y/N), last_nudge_date (leave blank), start_date (optional). Responses tab columns: timestamp, client_email (a Google Form linked to the sheet writes the timestamp for you; use ISO dates like 2026-12-01 or US dates like 12/1/2026). Nudge Log tab columns: logged_at, client, email, consecutive_misses, note.\n2. The cut-off day and time are set on the Schedule node (default Monday 09:00). The workflow looks at the 7 days ending on the day it runs.\n3. Open the Config node and fill in your values; connect the credentials shown on each node.\n4. Activate the workflow.",
+    "height": 300,
+    "width": 420
+   },
+   "id": "90e1e109-3f4e-5f93-9f27-1aba1cd1afcd",
+   "name": "Read me",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    240,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Schedule": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Read clients",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read clients": {
+   "main": [
+    [
+     {
+      "node": "Read responses",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read responses": {
+   "main": [
+    [
+     {
+      "node": "Classify",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Classify": {
+   "main": [
+    [
+     {
+      "node": "IF jsonnone",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonnone": {
+   "main": [
+    [
+     {
+      "node": "IF jsonkind  draft",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF jsonkind  draft": {
+   "main": [
+    [
+     {
+      "node": "Create Gmail draft",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Email digest to coach",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Create Gmail draft": {
+   "main": [
+    [
+     {
+      "node": "Row: last nudge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Row: last nudge": {
+   "main": [
+    [
+     {
+      "node": "Update last nudge",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Update last nudge": {
+   "main": [
+    [
+     {
+      "node": "Row: nudge log",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Row: nudge log": {
+   "main": [
+    [
+     {
+      "node": "Append nudge log",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {},
+ "tags": [],
+ "meta": {
+  "templateCredsSetupCompleted": false
+ }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareRate</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--acc:#0e7490;--bad:#b3261e;--line:#dde2ea}
+*{box-sizing:border-box}body{margin:0 auto;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:12px;max-width:980px}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+button{padding:8px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer;margin:2px 4px 2px 0}button.sec{background:#fff;color:var(--acc)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row>div{min-width:0}.mut{color:var(--mut);font-size:13px}.note{font-size:12px;color:var(--mut)}
+.big{font-size:26px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.stat{background:#e6f3f6;border-radius:8px;padding:8px;text-align:center}.stat.bad{background:#fde7e5}.stat b{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;text-align:left;border-bottom:1px solid var(--line)}.warn{color:var(--bad);font-size:13px}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#fff;border:1px dashed #999;padding:10px;overflow-wrap:anywhere}
+@media print{body{background:#fff}.noprint{display:none!important}.card{border:0}}
+</style></head><body>
+<h1>CareRate</h1>
+<p class="mut noprint">Build a private-pay hourly bill rate for non-medical home care from your own costs: caregiver wage, payroll burden, insurance, mileage, recruiting and office overhead, then your target margin. See the margin at your current rate, what a short shift with a minimum does, and weekend or holiday rates. Admin and pricing only: no clinical services, no market rates asserted. Data stays in this browser.</p>
+<div class="card noprint"><h2>Your costs</h2><div class="row">
+<div><label for="wage">Caregiver hourly wage</label><input id="wage" type="number" min="0" step="any"></div>
+<div><label for="burdenPct">Payroll burden % (employer taxes, workers' comp; you enter it)</label><input id="burdenPct" type="number" min="0" step="any"></div>
+<div><label for="insurancePerHour">Insurance and bonding per hour</label><input id="insurancePerHour" type="number" min="0" step="any"></div>
+<div><label for="recruitPerHour">Recruiting and training per billed hour</label><input id="recruitPerHour" type="number" min="0" step="any"></div>
+<div><label for="mileagePerShift">Mileage cost per shift</label><input id="mileagePerShift" type="number" min="0" step="any"></div>
+<div><label for="avgShiftHours">Average shift length (hours)</label><input id="avgShiftHours" type="number" min="0" step="any"></div>
+<div><label for="monthlyOverhead">Office overhead per month</label><input id="monthlyOverhead" type="number" min="0" step="any"></div>
+<div><label for="billableHoursMonth">Billable hours per month</label><input id="billableHoursMonth" type="number" min="0" step="any"></div>
+<div><label for="targetMargin">Target gross margin %</label><input id="targetMargin" type="number" min="0" max="99" step="any"></div>
+<div><label for="currentRate">Your current hourly bill rate</label><input id="currentRate" type="number" min="0" step="any"></div>
+<div><label for="cur">Currency label</label><input id="cur" value="USD"></div></div>
+<p><button id="example" class="sec">Fill with example numbers</button> <button id="clr" class="sec">Clear</button></p><p class="note">The example numbers are made up to show how the tool works. They are not market rates or advice.</p></div>
+<div class="card"><h2>Result</h2><div id="warn" class="warn"></div><div id="result"></div></div>
+<div class="card"><h2>Cost per billed hour</h2><div id="items"></div></div>
+<div class="card noprint"><h2>Short shift with a minimum</h2><div class="row"><div><label for="worked">Hours actually worked</label><input id="worked" type="number" min="0" step="any" value="2"></div><div><label for="minH">Minimum billed hours</label><input id="minH" type="number" min="0" step="any" value="4"></div><div><label for="payMin">Do you pay the caregiver for the minimum?</label><select id="payMin"><option value="0">No, only hours worked</option><option value="1">Yes, the full minimum</option></select></div></div><div id="shift"></div></div>
+<div class="card noprint"><h2>Weekend and holiday rate</h2><div class="row"><div><label for="premium">Caregiver pay premium %</label><input id="premium" type="number" min="0" step="any" value="25"></div><div><label for="uplift">Client rate uplift %</label><input id="uplift" type="number" min="0" step="any" value="20"></div></div><div id="prem"></div></div>
+<div class="card"><h2>Rates by caregiver wage</h2><div class="row noprint"><div><label for="tStart">Start wage</label><input id="tStart" type="number" min="0" step="any"></div><div><label for="tStep">Step</label><input id="tStep" type="number" min="0" step="any" value="1"></div></div><div id="table"></div></div>
+<div class="card"><h2>Printable rate sheet</h2><pre id="sheet"></pre><p class="noprint"><button id="prn">Print</button> <button id="csv" class="sec">Export CSV</button></p></div>
+<p class="note">Not legal, tax or employment advice. Labour law, licensing and insurance rules vary by state. This tool does no clinical or care-planning work.</p>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+function num(v, d) { var n = Number(String(v === null || v === undefined ? '' : v).replace(/,/g, '')); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+function pos(v) { return Math.max(0, num(v)); }
+// cost per billed hour, itemised
+function costs(i, wageOverride) {
+  var wage = wageOverride === undefined ? pos(i.wage) : Math.max(0, wageOverride);
+  var burden = wage * pos(i.burdenPct) / 100;
+  var shiftH = pos(i.avgShiftHours), mileage = shiftH > 0 ? pos(i.mileagePerShift) / shiftH : 0;
+  var billable = pos(i.billableHoursMonth), overhead = billable > 0 ? pos(i.monthlyOverhead) / billable : 0;
+  var ins = pos(i.insurancePerHour), rec = pos(i.recruitPerHour);
+  var items = { wage: wage, burden: burden, insurance: ins, mileage: mileage, recruiting: rec, overhead: overhead };
+  var loaded = wage + burden + ins + mileage + rec + overhead;
+  return { items: items, loaded: loaded, warnings: (shiftH <= 0 && pos(i.mileagePerShift) > 0 ? ['Average shift hours is 0, so mileage is not spread over hours.'] : []).concat(billable <= 0 && pos(i.monthlyOverhead) > 0 ? ['Billable hours per month is 0, so overhead is not spread over hours.'] : []) };
+}
+function rateForMargin(loaded, marginPct) { var m = num(marginPct) / 100; if (m >= 1 || m < 0) return null; return loaded / (1 - m); }
+function marginAt(loaded, rate) { rate = num(rate); return rate > 0 ? (rate - loaded) / rate * 100 : null; }
+// one shift: revenue = rate x max(worked, minimum billed hours); caregiver pay follows worked hours unless payMinimum
+function shiftResult(i, rate, workedHours, minHours, payMinimum) {
+  var c = costs(i).items, worked = pos(workedHours), minH = pos(minHours), billed = Math.max(worked, minH), paid = payMinimum ? billed : worked;
+  var variable = (c.wage + c.burden + c.insurance + c.recruiting) * paid, overhead = c.overhead * billed, mileage = pos(i.mileagePerShift);
+  var revenue = pos(rate) * billed, cost = variable + overhead + mileage;
+  return { billed: billed, revenue: r2(revenue), cost: r2(cost), profit: r2(revenue - cost), marginPct: revenue > 0 ? r2((revenue - cost) / revenue * 100) : null, effectivePerWorkedHour: worked > 0 ? r2(revenue / worked) : null };
+}
+// weekend/holiday: caregiver premium raises wage (and burden), client uplift raises the rate
+function premiumRate(i, premiumPct, upliftPct, baseRate) {
+  var c = costs(i, pos(i.wage) * (1 + pos(premiumPct) / 100)), rate = pos(baseRate) * (1 + pos(upliftPct) / 100);
+  return { loaded: r2(c.loaded), rate: r2(rate), marginPct: marginAt(c.loaded, rate) === null ? null : r2(marginAt(c.loaded, rate)) };
+}
+function rateTable(i, start, step, count, marginPct) { var rows = []; for (var k = 0; k < Math.min(25, Math.max(1, count)); k++) { var w = pos(start) + k * pos(step), c = costs(i, w), rt = rateForMargin(c.loaded, marginPct); rows.push({ wage: r2(w), loaded: r2(c.loaded), rate: rt === null ? null : r2(rt) }); } return rows; }
+function sheetText(i, o, cur) {
+  var c = costs(i), rt = rateForMargin(c.loaded, i.targetMargin), f = function (n) { return cur + ' ' + (n === null ? 'n/a' : r2(n).toFixed(2)); };
+  var L = ['PRIVATE-PAY RATE SHEET (non-medical home care)', '', 'Caregiver wage: ' + f(c.items.wage), 'Payroll burden: ' + f(c.items.burden), 'Insurance and bonding: ' + f(c.items.insurance), 'Mileage per hour: ' + f(c.items.mileage), 'Recruiting and training: ' + f(c.items.recruiting), 'Office overhead: ' + f(c.items.overhead), 'Loaded cost per hour: ' + f(c.loaded), '', 'Target gross margin: ' + num(i.targetMargin) + '%', 'Rate that reaches the target: ' + f(rt)];
+  if (num(i.currentRate) > 0) L.push('Current rate: ' + f(num(i.currentRate)) + ' gives a margin of ' + (marginAt(c.loaded, i.currentRate) === null ? 'n/a' : r2(marginAt(c.loaded, i.currentRate)) + '%'));
+  L.push('', 'Figures come from the costs you entered. No market rates are asserted. Labour and licensing rules vary by state.'); return L.join('\n'); }
+function csvCell(v) { var s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function toCsv(i, start, step, count) { var L = ['Caregiver wage,Loaded cost per hour,Rate at target margin']; rateTable(i, start, step, count, i.targetMargin).forEach(function (r) { L.push([r.wage, r.loaded, r.rate === null ? '' : r.rate].map(csvCell).join(',')); }); return L.join('\r\n'); }
+if (false && typeof module !== 'undefined') module.exports = { costs: costs, rateForMargin: rateForMargin, marginAt: marginAt, shiftResult: shiftResult, premiumRate: premiumRate, rateTable: rateTable, sheetText: sheetText, csvCell: csvCell, toCsv: toCsv };
+
+var KEY='carerate1',IDS=['wage','burdenPct','insurancePerHour','recruitPerHour','mileagePerShift','avgShiftHours','monthlyOverhead','billableHoursMonth','targetMargin','currentRate','cur','worked','minH','payMin','premium','uplift','tStart','tStep'];
+function $(i){return document.getElementById(i)}
+function inp(){var o={};IDS.forEach(function(i){o[i]=$(i).value});return o}
+function F(n){return n===null||n===undefined?'n/a':$('cur').value+' '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function render(){var i=inp(),c=costs(i),rt=rateForMargin(c.loaded,i.targetMargin),cr=num(i.currentRate),m=cr>0?marginAt(c.loaded,cr):null;
+ $('warn').innerHTML=c.warnings.concat(rt===null&&i.targetMargin!==''?['Target margin must be 0 to 99%.']:[]).join('<br>');
+ $('result').innerHTML='<div class="stats"><div class="stat"><b>'+F(c.loaded)+'</b>loaded cost per hour</div><div class="stat"><b>'+F(rt===null?null:rt)+'</b>rate for '+(num(i.targetMargin))+'% margin</div><div class="stat'+(m!==null&&m<0?' bad':'')+'"><b>'+(m===null?'n/a':m.toFixed(1)+'%')+'</b>margin at current rate</div><div class="stat"><b>'+(cr>0?F(cr-c.loaded):'n/a')+'</b>profit per hour now</div></div>'+(rt!==null&&cr>0&&cr<rt?'<p>Your current rate is '+F(rt-cr)+' per hour below the rate that reaches your target margin.</p>':'');
+ var it=c.items;$('items').innerHTML='<table>'+[['Caregiver wage',it.wage],['Payroll burden',it.burden],['Insurance and bonding',it.insurance],['Mileage per hour',it.mileage],['Recruiting and training',it.recruiting],['Office overhead',it.overhead]].map(function(r){return'<tr><td>'+r[0]+'</td><td>'+F(r[1])+'</td></tr>'}).join('')+'<tr><td><b>Loaded cost</b></td><td><b>'+F(c.loaded)+'</b></td></tr></table>';
+ var rate=cr>0?cr:(rt||0),s=shiftResult(i,rate,i.worked,i.minH,i.payMin==='1');
+ $('shift').innerHTML=s.revenue>0||s.cost>0?'<p>At '+F(rate)+' an hour (your current rate, or the target rate if none): billed '+s.billed+' h, revenue '+F(s.revenue)+', cost '+F(s.cost)+', profit <b>'+F(s.profit)+'</b>, margin <b>'+(s.marginPct===null?'n/a':s.marginPct.toFixed(1)+'%')+'</b>. Effective '+F(s.effectivePerWorkedHour)+' per hour worked.</p>':'<p class="mut">Enter costs and hours.</p>';
+ var p=premiumRate(i,i.premium,i.uplift,rate);$('prem').innerHTML=p.rate>0?'<p>Weekend or holiday: loaded cost '+F(p.loaded)+', rate '+F(p.rate)+', margin <b>'+(p.marginPct===null?'n/a':p.marginPct.toFixed(1)+'%')+'</b>.</p>':'<p class="mut">Enter costs.</p>';
+ var start=i.tStart!==''?i.tStart:i.wage,rows=rateTable(i,start,i.tStep,8,i.targetMargin);$('table').innerHTML=num(start)>0?'<table><tr><th>Wage</th><th>Loaded cost</th><th>Rate at target</th></tr>'+rows.map(function(r){return'<tr><td>'+F(r.wage)+'</td><td>'+F(r.loaded)+'</td><td>'+F(r.rate)+'</td></tr>'}).join('')+'</table>':'<p class="mut">Enter a wage.</p>';
+ $('sheet').textContent=c.loaded>0?sheetText(i,{},$('cur').value):'';
+ try{localStorage.setItem(KEY,JSON.stringify(i))}catch(e){}}
+IDS.forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
+$('example').onclick=function(){var e={wage:18,burdenPct:20,insurancePerHour:0.5,recruitPerHour:0.4,mileagePerShift:4,avgShiftHours:4,monthlyOverhead:6000,billableHoursMonth:1200,targetMargin:30,currentRate:38};Object.keys(e).forEach(function(k){$(k).value=e[k]});render()};
+$('clr').onclick=function(){IDS.forEach(function(i){if(i!=='cur'&&i!=='worked'&&i!=='minH'&&i!=='payMin'&&i!=='premium'&&i!=='uplift'&&i!=='tStep')$(i).value=''});render()};
+$('prn').onclick=function(){window.print()};
+$('csv').onclick=function(){var i=inp(),b=new Blob([toCsv(i,i.tStart!==''?i.tStart:i.wage,i.tStep,8)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='carerate-table.csv';a.click()};
+try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);IDS.forEach(function(k){if(o[k]!==undefined)$(k).value=o[k]})}}catch(e){}
+render();
+</script></body></html>
