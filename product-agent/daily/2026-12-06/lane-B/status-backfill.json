@@ -43,5 +43,32 @@
   "type": "docx",
   "software": false,
   "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B05",
+  "name": "Enquiry to First Session Tracker",
+  "slug": "enquiry-to-first-session-tracker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B10",
+  "name": "Retreat Run-of-Show Builder",
+  "slug": "retreat-run-of-show-builder",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "S4b backfill; QA pass; see qa-report.md"
+ },
+ {
+  "id": "d20261206-B07",
+  "name": "Rx Completeness Gate and Remake Log",
+  "slug": "rx-completeness-gate-and-remake-log",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "S4b backfill; QA pass; see qa-report.md"
  }
 ]

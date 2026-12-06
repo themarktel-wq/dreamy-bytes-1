@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiry to First Session Tracker</title><style>:root{--a:#2f6f8f;--bg:#f3f7fa;--card:#fff;--ink:#1d2a33;--mut:#5a6b78;--line:#d7e2ea;--bad:#b3261e;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1150px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:120px}.kpi b{display:block;font-size:20px}.note{font-size:12px;color:var(--mut)}.warn{background:#fff6dd;border:1px solid #ecd48a;border-radius:8px;padding:8px 10px}
+@media print{.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}}</style></head><body>
+<header><h1>Enquiry to First Session Tracker</h1><p>See how many enquiries become first sessions, which sources work, and whether a fast reply helps.</p></header>
+<main>
+<section class="card noprint warn"><b>Privacy by design.</b> Use initials or your own reference code only. There is no notes box on purpose: <b>do not enter clinical details, names or anything about why someone contacted you.</b> This tool counts enquiries and dates. Data stays in this browser: export CSV for a backup.</section>
+<section class="card"><div class="kpi" id="funnel"></div></section>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+<section class="card"><h2>Conversion by source</h2><div class="tw"><table id="bysrc"><thead><tr><th>Source</th><th>Enquiries</th><th>Started</th><th>Conversion</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card"><h2>Reply time</h2><p>Median reply time: <b id="median">-</b></p><div id="speed"></div></section></div>
+<section class="card noprint"><h2>Add or edit an enquiry</h2><form id="f" class="grid">
+<div><label>Reference code or initials</label><input id="ref" required placeholder="e.g. A.B. or E-014"></div>
+<div><label>Source</label><select id="src"></select></div>
+<div><label>Enquiry date and time</label><input type="datetime-local" id="enq" required></div>
+<div><label>Reply date and time</label><input type="datetime-local" id="rep"></div>
+<div><label>Fit screen done?</label><select id="fit"><option>N</option><option>Y</option></select></div>
+<div><label>Slot offered (date)</label><input type="date" id="off"></div>
+<div><label>First session booked (date)</label><input type="date" id="book"></div>
+<div><label>Attended?</label><select id="att"><option>N</option><option>Y</option></select></div>
+<div><label>Outcome</label><select id="out"><option>Open</option><option>Started</option><option>Declined</option><option>Waitlist</option><option>Not a fit</option><option>Lost</option></select></div>
+<div><label>Waitlist position</label><input type="number" id="wl" min="1"></div>
+<div class="row"><button type="submit" id="save">Save</button><button type="button" class="sec" id="clear">Clear</button></div></form></section>
+<section class="card"><h2>Enquiries</h2><div class="tw"><table id="t"><thead><tr><th>Ref</th><th>Source</th><th>Enquiry</th><th>Reply (hours)</th><th>Fit</th><th>Offered</th><th>Booked</th><th>Attended</th><th>Outcome</th><th>Waitlist</th><th class="noprint"></th></tr></thead><tbody></tbody></table></div></section>
+<section class="card"><h2>Waitlist</h2><div id="wlist"></div></section>
+<section class="card noprint"><div class="row"><button class="sec" id="csv" type="button">Export CSV</button><label class="note" style="margin:0">Import CSV <input type="file" id="imp" accept=".csv"></label><button class="sec" id="reset" type="button">Reset to example</button></div></section>
+</main>
+<script>
+const KEY='enquiry_v1',SRC=['Referral','Directory','Website','Social media','Other'];
+const $=id=>document.getElementById(id);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function sample(){const R=(ref,src,enq,rep,fit,off,book,att,out,wl)=>({ref,src,enq,rep,fit,off,book,att,out,wl:wl||''});
+ return {nid:100,rows:[R('A.B.','Referral','2026-11-02T09:00','2026-11-02T11:00','Y','2026-11-05','2026-11-09','Y','Started'),R('C.D.','Directory','2026-11-03T10:00','2026-11-04T16:00','Y','2026-11-08','2026-11-12','Y','Started'),R('E.F.','Website','2026-11-04T08:30','2026-11-04T09:30','Y','2026-11-07','2026-11-10','N','Lost'),R('G.H.','Website','2026-11-05T12:00','2026-11-07T12:00','Y','','','N','Not a fit'),R('I.J.','Referral','2026-11-06T09:00','2026-11-06T10:30','Y','2026-11-10','2026-11-14','Y','Started'),R('K.L.','Directory','2026-11-08T20:00','','N','','','N','Lost'),R('M.N.','Social media','2026-11-09T09:00','2026-11-09T10:00','Y','','','N','Waitlist',1),R('O.P.','Website','2026-11-10T14:00','2026-11-12T14:00','Y','2026-11-15','2026-11-17','Y','Started'),R('Q.R.','Referral','2026-11-11T09:00','2026-11-11T09:30','Y','2026-11-14','2026-11-16','Y','Started'),R('S.T.','Social media','2026-11-12T10:00','2026-11-13T10:00','Y','','','N','Waitlist',2),R('U.V.','Directory','2026-11-13T10:00','2026-11-13T12:00','Y','2026-11-16','2026-11-18','Y','Started'),R('W.X.','Website','2026-11-14T09:00','2026-11-14T10:00','Y','','','N','Declined')].map((r,i)=>Object.assign(r,{id:i+1}))}}
+let S=load();function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.rows)return x}catch(e){}return sample()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const hrs=r=>r.rep&&r.enq?(new Date(r.rep)-new Date(r.enq))/36e5:null;
+const f1=n=>n==null?'-':(Math.round(n*10)/10).toString();const pct=(a,b)=>b?(Math.round(a/b*1000)/10)+'%':'-';
+function median(a){if(!a.length)return null;a=a.slice().sort((x,y)=>x-y);const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function render(){const R=S.rows,n=R.length,rep=R.filter(r=>r.rep),fit=R.filter(r=>r.fit==='Y'),off=R.filter(r=>r.off),book=R.filter(r=>r.book),att=R.filter(r=>r.att==='Y'),st=R.filter(r=>r.out==='Started');
+ $('funnel').innerHTML=[['Enquiries',n,'f_enq'],['Replied',rep.length,'f_rep'],['Fit screen done',fit.length,'f_fit'],['Slot offered',off.length,'f_off'],['Booked',book.length,'f_book'],['Attended',att.length,'f_att'],['Started',st.length,'f_start'],['Enquiry to started',pct(st.length,n),'conv']].map(x=>`<div><b id="${x[2]}">${x[1]}</b>${x[0]}</div>`).join('');
+ $('bysrc').querySelector('tbody').innerHTML=SRC.map(s=>{const a=R.filter(r=>r.src===s),b=a.filter(r=>r.out==='Started');return a.length?`<tr data-src="${esc(s)}"><td>${esc(s)}</td><td>${a.length}</td><td>${b.length}</td><td>${pct(b.length,a.length)}</td></tr>`:''}).join('');
+ const hs=rep.map(hrs).filter(x=>x!=null);$('median').textContent=hs.length?f1(median(hs))+' hours':'-';
+ if(rep.length>=10){const fast=rep.filter(r=>hrs(r)<24),slow=rep.filter(r=>hrs(r)>=24),sf=fast.filter(r=>r.out==='Started').length,ss=slow.filter(r=>r.out==='Started').length;
+  $('speed').innerHTML=`<table><thead><tr><th>Reply speed</th><th>Enquiries</th><th>Started</th><th>Conversion</th></tr></thead><tbody><tr id="sp_fast"><td>Under 24 hours</td><td>${fast.length}</td><td>${sf}</td><td>${pct(sf,fast.length)}</td></tr><tr id="sp_slow"><td>24 hours or more</td><td>${slow.length}</td><td>${ss}</td><td>${pct(ss,slow.length)}</td></tr></tbody></table><p class="note">Small numbers prove little. This shows your own data only.</p>`}
+ else $('speed').innerHTML=`<p class="note" id="sp_hidden">The reply-speed comparison appears once you have at least 10 replied enquiries (you have ${rep.length}).</p>`;
+ $('t').querySelector('tbody').innerHTML=R.map(r=>`<tr data-id="${r.id}"><td>${esc(r.ref)}</td><td>${esc(r.src)}</td><td>${r.enq.replace('T',' ')}</td><td>${f1(hrs(r))}</td><td>${r.fit}</td><td>${r.off}</td><td>${r.book}</td><td>${r.att}</td><td>${r.out}</td><td>${r.wl}</td><td class="noprint"><button class="sec" data-edit="${r.id}">Edit</button> <button class="del" data-del="${r.id}">x</button></td></tr>`).join('');
+ const wl=R.filter(r=>r.out==='Waitlist').sort((a,b)=>(+a.wl||999)-(+b.wl||999));$('wlist').innerHTML=wl.length?'<ol>'+wl.map(r=>`<li>${esc(r.ref)} (${esc(r.src)}, enquired ${r.enq.slice(0,10)})</li>`).join('')+'</ol>':'<span class="note">Nobody on the waitlist.</span>'}
+$('src').innerHTML=SRC.map(s=>`<option>${s}</option>`).join('');let editId=null;
+function form(r){$('ref').value=r?r.ref:'';$('src').value=r?r.src:SRC[0];$('enq').value=r?r.enq:'';$('rep').value=r?r.rep:'';$('fit').value=r?r.fit:'N';$('off').value=r?r.off:'';$('book').value=r?r.book:'';$('att').value=r?r.att:'N';$('out').value=r?r.out:'Open';$('wl').value=r?r.wl:'';editId=r?r.id:null}
+$('f').onsubmit=e=>{e.preventDefault();if($('rep').value&&$('rep').value<$('enq').value){alert('Reply is before the enquiry.');return}const r={id:editId||S.nid++,ref:$('ref').value.trim(),src:$('src').value,enq:$('enq').value,rep:$('rep').value,fit:$('fit').value,off:$('off').value,book:$('book').value,att:$('att').value,out:$('out').value,wl:$('wl').value};
+ if(editId){S.rows[S.rows.findIndex(x=>x.id===editId)]=r}else S.rows.push(r);save();form(null);render()};
+$('clear').onclick=()=>form(null);
+document.addEventListener('click',e=>{const t=e.target;if(t.dataset.del){if(!confirm('Delete this enquiry?'))return;S.rows=S.rows.filter(r=>r.id!==+t.dataset.del);save();render()}if(t.dataset.edit)form(S.rows.find(r=>r.id===+t.dataset.edit))});
+$('reset').onclick=()=>{if(confirm('Replace everything with the example data?')){S=sample();save();render();form(null)}};
+const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const H=['ref','source','enquiry','reply','fit_screen_done','slot_offered','first_session_booked','attended','outcome','waitlist_position','reply_hours'];
+$('csv').onclick=()=>{const txt=[H.join(',')].concat(S.rows.map(r=>[r.ref,r.src,r.enq,r.rep,r.fit,r.off,r.book,r.att,r.out,r.wl,hrs(r)==null?'':Math.round(hrs(r)*100)/100].map(q).join(','))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='enquiries.csv';a.click()};
+function parseCSV(t){const rows=[];let r=[],c='',inq=false;for(let i=0;i<t.length;i++){const ch=t[i];if(inq){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else inq=false}else c+=ch}else if(ch==='"')inq=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else c+=ch}if(c!==''||r.length){r.push(c);rows.push(r)}return rows}
+$('imp').onchange=e=>{const fr=new FileReader();fr.onload=()=>{try{const rows=parseCSV(fr.result);if(rows[0][0]!=='ref'||rows[0][1]!=='source')throw 0;S={nid:rows.length+100,rows:rows.slice(1).filter(r=>r[0]).map((r,i)=>({id:i+1,ref:r[0],src:SRC.includes(r[1])?r[1]:'Other',enq:r[2]||'',rep:r[3]||'',fit:r[4]==='Y'?'Y':'N',off:r[5]||'',book:r[6]||'',att:r[7]==='Y'?'Y':'N',out:r[8]||'Open',wl:r[9]||''}))};save();render();form(null)}catch(err){alert('That file is not an Enquiry Tracker CSV export.')}};fr.readAsText(e.target.files[0])};
+render();form(null);
+</script></body></html>
