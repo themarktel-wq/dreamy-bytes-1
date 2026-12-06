@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoachMath</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--acc:#2a6f8f;--bad:#b3261e;--line:#dde2ea}
+*{box-sizing:border-box}body{margin:0 auto;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:12px;max-width:980px}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;overflow-x:auto}
+label{display:block;font-size:12px;color:var(--mut);margin:6px 0 2px}input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+button{padding:8px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer;margin:2px 4px 2px 0}button.sec{background:#fff;color:var(--acc)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row>div,.row3>div{min-width:0}.mut{color:var(--mut);font-size:13px}.note{font-size:12px;color:var(--mut)}
+.plan{border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.stat{background:#e6f1f6;border-radius:8px;padding:8px;text-align:center}.stat b{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;text-align:left;border-bottom:1px solid var(--line)}tr.best td{background:#e7f5ec;font-weight:600}
+@media print{body{background:#fff}.noprint{display:none!important}.card{border:0}}
+</style></head><body>
+<h1>CoachMath</h1>
+<p class="mut noprint">Business planning for online coaches: turn your package price, how long clients stay and your platform fees into lifetime value, monthly profit at different client counts, coaching hours, capacity and the client count where one platform plan becomes cheaper than another. Your own numbers only; no health or nutrition content. Data stays in this browser.</p>
+<div class="card noprint"><h2>Your package</h2><div class="row"><div><label for="pName">Package name</label><input id="pName" value="Monthly coaching"></div><div><label for="pKind">Priced as</label><select id="pKind"><option value="monthly">per month</option><option value="program">a fixed program</option></select></div><div><label for="pPrice">Price (per month, or for the whole program)</label><input id="pPrice" type="number" min="0" step="any"></div><div><label for="pWeeks">Program length in weeks (programs only)</label><input id="pWeeks" type="number" min="0" step="any"></div><div><label for="pCheck">Check-ins per month</label><input id="pCheck" type="number" min="0" step="any"></div><div><label for="pMin">Minutes per check-in (include prep and notes)</label><input id="pMin" type="number" min="0" step="any"></div><div><label for="months">Expected months a client stays</label><input id="months" type="number" min="0" step="any"></div><div><label for="churn">...or monthly churn % (used if months is blank)</label><input id="churn" type="number" min="0" step="any"></div><div><label for="tools">Other tool costs per month (forms, email, video...)</label><input id="tools" type="number" min="0" step="any"></div><div><label for="hours">Weekly hours you want to coach</label><input id="hours" type="number" min="0" step="any"></div><div><label for="cur">Currency label</label><input id="cur" value="USD"></div></div></div>
+<div class="card noprint"><h2>Platform options (up to 4)</h2><div id="plans"></div><p><button id="addPlan" class="sec">Add option</button> <button id="example" class="sec">Load editable examples</button> <button id="example2" class="sec">Fill the package example</button></p><p class="note">Fees = monthly fee + fee per client + transaction % of your revenue. The examples are placeholders based on public pricing pages seen during research; plans change, so verify current prices before relying on them. Add a free option with all zeros to compare against a spreadsheet.</p></div>
+<div class="card"><h2>Lifetime value and per-client numbers</h2><div id="ltv"></div></div>
+<div class="card noprint"><h2>Monthly profit at different client counts</h2><label for="counts">Client counts to compare (comma separated)</label><input id="counts" value="5,10,15,20,30,40"><label for="pick">Platform for this table</label><select id="pick"></select><div id="table"></div><p><button id="csv" class="sec">Export CSV</button> <button id="prn" class="sec">Print</button></p></div>
+<div class="card"><h2>Which platform is cheapest, and where plans cross</h2><div id="cheap"></div></div>
+<div class="card"><h2>Capacity</h2><div id="cap"></div></div>
+<p class="note">Business planning only. Not financial, tax or health advice. Coach-client outcomes and retention are not predicted: months per client is your own input.</p>
+<script>
+// ---- CORE (pure functions, unit-tested in Node) ----
+var WPM = 52 / 12; // weeks per month
+function num(v, d) { var n = Number(String(v === null || v === undefined ? '' : v).replace(/,/g, '')); return (v === '' || v === null || v === undefined || !isFinite(n)) ? (d === undefined ? 0 : d) : n; }
+function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+function pos(v) { return Math.max(0, num(v)); }
+// monthly price of a package: monthly packages as entered; programs of W weeks spread over W/WPM months
+function monthlyPrice(p) { if (p.kind === 'program') { var w = pos(p.weeks); return w > 0 ? pos(p.price) / (w / WPM) : 0; } return pos(p.price); }
+// expected months a client stays: entered months, or 1 / monthly churn % when months is blank
+function expectedMonths(months, churnPct) { var m = pos(months); if (m > 0) return m; var c = pos(churnPct); return c > 0 ? 100 / c : 0; }
+function platformCost(pf, n, price) { n = Math.max(0, num(n)); return pos(pf.monthly) + pos(pf.perClient) * n + pos(pf.txnPct) / 100 * n * price; }
+function ltv(price, months, txnPct) { return pos(price) * pos(months) * (1 - Math.min(100, pos(txnPct)) / 100); }
+function plan(pkg, pf, n, tools) {
+  var price = monthlyPrice(pkg), rev = price * Math.max(0, num(n)), cost = platformCost(pf, n, price), profit = rev - cost - pos(tools);
+  var hours = Math.max(0, num(n)) * pos(pkg.checkins) * pos(pkg.minutes) / 60, weekly = hours / WPM;
+  return { price: r2(price), revenue: r2(rev), platformCost: r2(cost), tools: r2(pos(tools)), profit: r2(profit), hoursMonth: r2(hours), hoursWeek: r2(weekly), hourly: hours > 0 ? r2(profit / hours) : null };
+}
+// number of clients at which platform a and b cost the same; null if costs never cross for n > 0 (up to max)
+function crossover(a, b, price, max) { var sa = pos(a.perClient) + pos(a.txnPct) / 100 * price, sb = pos(b.perClient) + pos(b.txnPct) / 100 * price, ds = sa - sb; if (Math.abs(ds) < 1e-12) return null; var n = (pos(b.monthly) - pos(a.monthly)) / ds; return (n > 0 && n <= (max || 1000)) ? r2(n) : null; }
+function cheapest(pfs, n, price) { var best = null; pfs.forEach(function (p, i) { var c = platformCost(p, n, price); if (best === null || c < best.cost - 1e-9) best = { index: i, name: p.name, cost: r2(c) }; }); return best; }
+// largest whole number of clients whose coaching time fits in the weekly hours you set aside
+function capacity(pkg, weeklyHours) { var per = pos(pkg.checkins) * pos(pkg.minutes) / 60 / WPM; return per > 0 ? Math.floor(pos(weeklyHours) / per + 1e-9) : null; }
+function table(pkg, pf, counts, tools) { return counts.map(function (n) { var p = plan(pkg, pf, n, tools); p.clients = n; return p; }); }
+function csvCell(v) { var s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function toCsv(pkg, pf, counts, tools) { var L = ['Clients,Revenue,Platform cost,Tools,Profit,Coaching hours per month,Profit per coaching hour']; table(pkg, pf, counts, tools).forEach(function (r) { L.push([r.clients, r.revenue, r.platformCost, r.tools, r.profit, r.hoursMonth, r.hourly === null ? '' : r.hourly].map(csvCell).join(',')); }); return L.join('\r\n'); }
+if (false && typeof module !== 'undefined') module.exports = { WPM: WPM, monthlyPrice: monthlyPrice, expectedMonths: expectedMonths, platformCost: platformCost, ltv: ltv, plan: plan, crossover: crossover, cheapest: cheapest, capacity: capacity, table: table, csvCell: csvCell, toCsv: toCsv };
+
+var KEY='coachmath1',IDS=['pName','pKind','pPrice','pWeeks','pCheck','pMin','months','churn','tools','hours','cur','counts','pick'],S={plans:[]};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function F(n){return n===null||n===undefined?'n/a':$('cur').value+' '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pkg(){return{name:$('pName').value,kind:$('pKind').value,price:$('pPrice').value,weeks:$('pWeeks').value,checkins:$('pCheck').value,minutes:$('pMin').value}}
+function counts(){return $('counts').value.split(',').map(function(x){return Math.round(num(x.trim()))}).filter(function(n){return n>0}).slice(0,12)}
+function save(){try{var o={};IDS.forEach(function(i){o[i]=$(i).value});o.plans=S.plans;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function renderPlans(){$('plans').innerHTML=S.plans.map(function(p,i){return'<div class="plan"><label for="n'+i+'">Name</label><input id="n'+i+'" data-i="'+i+'" data-f="name" value="'+esc(p.name)+'"><div class="row3">'+[['monthly','Monthly fee'],['perClient','Fee per client'],['txnPct','Transaction %']].map(function(f){return'<div><label for="f'+f[0]+i+'">'+f[1]+'</label><input id="f'+f[0]+i+'" type="number" min="0" step="any" data-i="'+i+'" data-f="'+f[0]+'" value="'+esc(p[f[0]]||'')+'"></div>'}).join('')+'</div><button class="sec" data-del="'+i+'">Remove</button></div>'}).join('')||'<p class="mut">No platforms yet.</p>';$('addPlan').disabled=S.plans.length>=4;
+ var cur=$('pick').value;$('pick').innerHTML=S.plans.map(function(p,i){return'<option value="'+i+'">'+esc(p.name)+'</option>'}).join('');if(cur&&S.plans[cur])$('pick').value=cur}
+function render(){var k=pkg(),price=monthlyPrice(k),m=expectedMonths($('months').value,$('churn').value),tools=$('tools').value,pf=S.plans[num($('pick').value)]||S.plans[0],cs=counts();
+ $('ltv').innerHTML='<div class="stats"><div class="stat"><b>'+F(price)+'</b>monthly price</div><div class="stat"><b>'+(m>0?m.toFixed(1):'n/a')+'</b>months a client stays</div><div class="stat"><b>'+(m>0&&price>0?F(ltv(price,m,pf?pf.txnPct:0)):'n/a')+'</b>lifetime value'+(pf?' after '+num(pf.txnPct)+'% fees':'')+'</div><div class="stat"><b>'+F(num(k.checkins)*num(k.minutes)/60>0?price/(num(k.checkins)*num(k.minutes)/60):null)+'</b>price per coaching hour</div></div>'+(m<=0?'<p class="mut">Enter the months a client stays, or a monthly churn %, to see lifetime value. No default is assumed.</p>':'');
+ $('table').innerHTML=pf&&price>0?'<table><tr><th>Clients</th><th>Revenue</th><th>Platform</th><th>Profit</th><th>Hours/mo</th><th>Profit/hr</th></tr>'+table(k,pf,cs,tools).map(function(r){return'<tr><td>'+r.clients+'</td><td>'+F(r.revenue)+'</td><td>'+F(r.platformCost)+'</td><td><b>'+F(r.profit)+'</b></td><td>'+r.hoursMonth+'</td><td>'+F(r.hourly)+'</td></tr>'}).join('')+'</table>':'<p class="mut">Enter a package price and add a platform option.</p>';
+ var ch='';if(S.plans.length&&price>0){ch='<table><tr><th>Clients</th><th>Cheapest platform</th><th>Monthly fee total</th></tr>'+cs.map(function(n){var b=cheapest(S.plans,n,price);return'<tr><td>'+n+'</td><td>'+esc(b.name)+'</td><td>'+F(b.cost)+'</td></tr>'}).join('')+'</table>';var x=[];for(var i=0;i<S.plans.length;i++)for(var j=i+1;j<S.plans.length;j++){var c=crossover(S.plans[i],S.plans[j],price,500);if(c!==null)x.push('<li>'+esc(S.plans[i].name)+' and '+esc(S.plans[j].name)+' cost the same at about <b>'+c+'</b> clients</li>')}ch+=x.length?'<ul>'+x.join('')+'</ul>':'<p class="mut">No crossover up to 500 clients: one option is always cheaper.</p>'}else ch='<p class="mut">Enter a package price and at least two platform options.</p>';$('cheap').innerHTML=ch;
+ var cap=capacity(k,$('hours').value);$('cap').innerHTML=cap===null?'<p class="mut">Enter check-ins and minutes per check-in.</p>':'<p>With <b>'+num($('hours').value)+'</b> hours a week you can coach about <b>'+cap+'</b> clients on this package ('+(num(k.checkins)*num(k.minutes)/60).toFixed(2)+' coaching hours per client per month).</p>';save()}
+document.addEventListener('input',function(e){var d=e.target.dataset||{};if(d.f!==undefined){S.plans[+d.i][d.f]=e.target.value;renderPlans2();}render()});
+function renderPlans2(){var a=document.activeElement.id;var pk=$('pick').value;$('pick').innerHTML=S.plans.map(function(p,i){return'<option value="'+i+'">'+esc(p.name)+'</option>'}).join('');if(pk&&S.plans[pk])$('pick').value=pk}
+document.addEventListener('click',function(e){var d=e.target.dataset||{};if(d.del!==undefined){S.plans.splice(+d.del,1);renderPlans();render()}});
+$('addPlan').onclick=function(){if(S.plans.length<4){S.plans.push({name:'Option '+(S.plans.length+1)});renderPlans();render()}};
+$('example').onclick=function(){S.plans=[{name:'Example: free or spreadsheet',monthly:0,perClient:0,txnPct:0},{name:'Example: mid tier (verify current price)',monthly:69,perClient:0,txnPct:2.9},{name:'Example: higher tier (verify current price)',monthly:99,perClient:0,txnPct:0},{name:'Example: per-client plan (verify current price)',monthly:0,perClient:5,txnPct:0}];renderPlans();render()};
+$('example2').onclick=function(){var e={pName:'Monthly coaching',pKind:'monthly',pPrice:120,pCheck:4,pMin:15,months:6,tools:0,hours:10};Object.keys(e).forEach(function(k){$(k).value=e[k]});if(!S.plans.length)$('example').onclick();else render()};
+['pKind','pick'].forEach(function(i){$(i).addEventListener('change',render)});
+$('prn').onclick=function(){window.print()};
+$('csv').onclick=function(){var pf=S.plans[num($('pick').value)]||S.plans[0];if(!pf)return;var b=new Blob([toCsv(pkg(),pf,counts(),$('tools').value)],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='coachmath.csv';a.click()};
+try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);IDS.forEach(function(k){if(o[k]!==undefined)$(k).value=o[k]});S.plans=o.plans||[]}}catch(e){}
+renderPlans();render();
+</script></body></html>
