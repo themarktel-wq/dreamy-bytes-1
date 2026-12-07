@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261207-A03",
+  "name": "RentQuote: Daily Rate, Mileage, Fuel and Extras Quote Builder",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261207-A05",
+  "name": "Vehicle Buy, Hold or Sell Sheet (rental-fleet break-even per car)",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261207-A07",
+  "name": "RainCheck: Cancellation, Weather and Refund Policy Builder and Calculator",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261207-A12",
+  "name": "LessonProfit: Lesson Price, Instructor Cost and Booking Fee Calculator",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261207-A13",
+  "name": "Weather Cancellation Credit and Rebooking Tracker",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ }
+]
