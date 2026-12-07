@@ -1,0 +1,8 @@
+# QA report: VerifyDesk (d20261204-A12)
+Test file: `tools/tests/d20261204a_verifydesk.test.js` (24 checks, all pass).
+
+**Logic (node), 20 sample orders with hand-counted expectations:** 11 delivered, 7 RTO, 1 cancelled, 1 pending; RTO rate 7/18 = 38.9% (dispatched = delivered + RTO); by city (Karachi 1/7, Lahore 2/5, Islamabad 1/3, Quetta 2/2, Peshawar 1/1); by courier (A 1/9, B 6/9); by method (none 5/7, call 2/6, WhatsApp 0/2, OTP 0/3); verified 0/9 vs not verified 7/9; cost per RTO (order 2 = 890) and total loss 6,710; back-test counts for four rules (not verified, city list, new customer, ALL mode); date and week filters; CSV round trip including commas, quotes, newlines and formula-looking cells; empty and junk inputs without NaN.
+
+**Browser (Playwright, Chromium only, 390 px):** no horizontal overflow on 5 tabs; app values equal the model; group and period controls; rule builder numbers; add an order and mark RTO (rate becomes 8/19 = 42.1%); weekly report and print (PDF generated); settings change loss; Urdu label toggle; CSV export and import (and rejection of a CSV without date and city); JSON backup/restore and invalid-file rejection; persistence after reload; localStorage blocked; zero console errors. Phone screenshot viewed (a KPI font-size styling bug was found and fixed).
+
+**Not tested:** Firefox and Safari; real phones; real printers; Urdu text rendering on devices without an Urdu font (labels are plain browser text); large order volumes (thousands of rows); real store data. The back-test only describes past orders; with few orders the percentages are noisy. The RTO and loss definitions are documented in the app; they may differ from a courier's own definition.
