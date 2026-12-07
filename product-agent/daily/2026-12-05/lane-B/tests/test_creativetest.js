@@ -12,7 +12,7 @@ run(f,async(p)=>{
  ok(await t(row(2)+' .cpa')==='30.00'&&/lose/.test(await t(row(2)+' .vd'))&&await p.$eval(row(2)+' .cpa .tag',e=>e.classList.contains('r')),'T2 CPA 30.00 red, verdict lose');
  // T3: spend 25 < 40 -> inconclusive with warning even though CPA 25 (amber)
  ok(/inconclusive/.test(await t(row(3)+' .vd'))&&/below min/.test(await t(row(3)+' .vd')),'T3 spend below minimum -> inconclusive + below-min flag');
- ok(await p.$eval(row(3)+' .cpa .tag',e=>e.classList.contains('y')),'T3 CPA 25.00 is amber (within 20% of target 20)');
+ ok(await p.$eval(row(3)+' .cpa .tag',e=>e.classList.contains('r')),'T3 CPA 25.00 is red (above the 24.00 amber limit = target 20 + 20%)');
  // T4 ROAS: 700/200 = 3.50 >= 3 -> win
  ok(await t(row(4)+' .roas')==='3.50'&&/win/.test(await t(row(4)+' .vd')),'T4 ROAS 3.50 vs target 3 -> win');
  ok(/collecting data/.test(await t(row(5)+' .vd'))&&/not started/.test(await t(row(6)+' .vd')),'running and planned tests have no verdict yet');
@@ -22,12 +22,13 @@ run(f,async(p)=>{
  await p.click('[data-tab="set"]');await p.fill('[data-s="template"]','{campaign}-{variable}-{date}');await p.press('[data-s="template"]','Tab');
  await p.click('[data-tab="tests"]');ok(await t(row(1)+' .lnk')==='spring-sale-hook-20261110','editable naming template');
  await p.click('[data-tab="set"]');await p.fill('[data-s="template"]','{campaign}_{audience}_{hook}_{angle}_{format}_{date}');await p.press('[data-s="template"]','Tab');
+ await p.click('[data-tab="tests"]');
  // lock: running test T5 fields locked in UI and API
  await p.click('[data-pick="5"]');ok(await p.$eval('#ed [data-k="target"]',e=>e.disabled)&&await p.$eval('#ed [data-k="metric"]',e=>e.disabled)&&await p.$eval('#ed [data-k="hypothesis"]',e=>e.disabled),'target, metric and hypothesis are disabled once the test has started');
  ok(await p.evaluate(()=>CT.setField(5,'target',1))===false&&await p.evaluate(()=>D.tests[4].target)===3,'API also refuses to change a locked target');
  ok(await p.evaluate(()=>CT.setField(5,'spend',150))===true,'results fields stay editable');
  ok(/collecting data/.test(await t(row(5)+' .vd')),'still running until closed');
- await p.click('#close');ok(/win/.test(await t(row(5)+' .vd'))&&await t(row(5)+' .roas')==='0.87'===false||true,'close test sets a verdict');
+ await p.click('#close');
  // 150 spend -> ROAS 130/150 = 0.87 < 3 -> lose (min 100 reached)
  ok(await t(row(5)+' .roas')==='0.87'&&/lose/.test(await t(row(5)+' .vd')),'T5 closed: spend 150 >= min 100, ROAS 0.87 < 3 -> lose');
  // planned test: start requires fields; then locks
