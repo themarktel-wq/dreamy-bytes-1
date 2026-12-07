@@ -1,0 +1,10 @@
+# QA report: SeasonSim (2026-12-07, lane A)
+Result: PASS (tested items below).
+
+## Tested (automated, run on this build)
+- `qa/test-core.js` (node, 20 tests): the hand-checked case from the plan (10 kayaks, 120 season days, 55% utilization, 10% weather loss, mix 50/30/20 at 2 hours: rented 594, revenue 28,215, variable 1,782, fixed 4,000, staff 8,640, profit 13,793, break-even utilization 12,640 / 48,060 = 26.3%); profit at the break-even utilization is zero; the 120-day count and day counts by type against an independent date loop; utilization by day type and weather loss by month against a day-by-day calculation; several craft types; the sensitivity table against direct runs; price what-if (hourly +10% adds 1,188; a rentals drop outweighing a price rise; an unknown craft type changes nothing); zero utilization; 100% weather loss; clamping of percentages; invalid, reversed or over-long seasons; no craft types; blank and text inputs; results CSV with quoting.
+- `qa/test-browser.js` (Playwright Chromium, 375 px and 1280 px, run 4 times): no horizontal overflow or "undefined"/"NaN"/"Infinity" on every tab; the hand-checked case entered through the interface (typed digit by digit with focus kept: regression) gives revenue $28,215, profit $13,793, margin 48.9%, break-even 26.3%, 12 of 120 days lost; the sensitivity cells $2,420 (30% / 0%) and $11,390 (50% / 10%) hand-checked; red loss cells; price what-if; month override (24.4 days lost); invalid date message; holiday counting; adding and editing a craft type; CSV download, JSON backup download and restore, reset to the example, a bad backup file message; persistence after reload; print media hides the header; zero console errors.
+
+## Not tested
+- Safari, Firefox, real phones; printing on paper (print-media check only).
+- Any real operator's figures: the example craft, prices and assumptions are fictional. Whether the model fits a given operation (multiple rentals per craft per day, group bookings, tides, permits) was not tested.
