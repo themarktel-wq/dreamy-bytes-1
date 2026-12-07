@@ -1,0 +1,29 @@
+[
+ {
+  "id": "d20261206-C06",
+  "name": "TourBreakEven: Guided Tour Break-Even and Commission Calculator",
+  "slug": "tourbreakeven-guided-tour-break-even-commission-calculator",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261206_tourbreakeven.test.js: 32 checks pass (break-even rounding up and exact division, zero fixed cost, price at or"
+ },
+ {
+  "id": "d20261206-C07",
+  "name": "Departure Ledger: Headcount, Channel and Net per Seat",
+  "slug": "departure-ledger-headcount-channel-net-per-seat",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261206c4/lanec4.py). Recalculated with LibreOffice headless: 4,234 formulas, zero errors, 88 value checks computed independ"
+ },
+ {
+  "id": "d20261206-C08",
+  "name": "Seasonal Cash Planner for Guides",
+  "slug": "seasonal-cash-planner-for-guides",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261206c4/lanec4.py). Recalculated with LibreOffice headless: 162 formulas, zero errors, 58 value checks computed independen"
+ }
+]

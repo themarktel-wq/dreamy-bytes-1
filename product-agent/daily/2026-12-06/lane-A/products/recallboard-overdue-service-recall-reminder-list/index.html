@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecallBoard - Overdue Service Recall List</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#0f766e;--acc2:#ccfbf1}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:22px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+textarea.out{min-height:150px}.log{font-size:13px;margin:4px 0}
+</style></head><body>
+<header class="top"><h1>RecallBoard</h1><p>Administrative recall list for a clinic: who is overdue, who has been contacted, who booked, and a weekly outreach list sized to your front desk. Service names and intervals are yours. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="today" class="on">Overdue and due</button><button data-t="out">Weekly outreach</button><button data-t="rec">Recall items</button><button data-t="set">Setup</button><button data-t="msg">Messages</button><button data-t="data">Import / export</button><button data-t="help">How it works</button></div>
+
+<section id="t-today">
+ <div class="card"><div class="kpi" id="kpi"></div><p class="note" id="sampleNote"></p></div>
+ <div class="card"><h2>Overdue, longest first</h2><div class="tw"><table id="overTbl"></table></div></div>
+ <div class="card"><h2 id="dueTitle">Due soon</h2><div class="tw"><table id="dueTbl"></table></div></div>
+ <div class="card"><h2>Booked, declined and unreachable</h2><div class="tw"><table id="doneTbl"></table></div></div>
+</section>
+
+<section id="t-out" class="hidden"><div class="card"><h2 id="outTitle">This week's outreach list</h2><p class="mut" id="outNote"></p><div class="tw"><table id="outTbl"></table></div></div></section>
+
+<section id="t-rec" class="hidden">
+ <div class="card"><h2>Add a recall item</h2><div id="draftForm"></div><div class="row"><button class="btn" id="addItem">Add recall item</button><span class="mut" id="n_msg"></span></div></div>
+ <div class="card" id="editCard" style="display:none"></div>
+ <div class="card"><h2>All recall items</h2><div class="grid"><div><label>Search (client, pet or service)</label><input id="q"></div></div><div class="tw"><table id="allTbl"></table></div></div>
+</section>
+
+<section id="t-set" class="hidden">
+ <div class="card"><h2>Clinic and outreach settings</h2><div class="grid"><div><label>Clinic name (for messages)</label><input id="s_clinic"></div><div><label>Outreach capacity per week (contacts)</label><input type="number" min="0" id="s_cap"></div><div><label>Do not re-contact within (days)</label><input type="number" min="0" id="s_cool"></div><div><label>"Due soon" window (days ahead)</label><input type="number" min="0" id="s_win"></div></div></div>
+ <div class="card"><h2>Service types (yours)</h2><p class="note">Names and intervals are entirely up to the clinic: nothing clinical is built in. The one starting row is an EXAMPLE only.</p><div class="tw"><table id="svcTbl"></table></div><div class="row"><input id="v_new" placeholder="New service type" style="max-width:240px"><button class="btn" id="addSvc">Add service type</button></div></div>
+ <div class="card"><h2>Clients</h2><div class="tw"><table id="cliTbl"></table></div><div class="row"><button class="btn sec" id="clearSample">Remove sample data</button></div></div>
+</section>
+
+<section id="t-msg" class="hidden">
+ <div class="card"><h2>Reminder message</h2><div class="grid"><div><label>Recall item</label><select id="m_item"></select></div><div><label>Message</label><select id="m_type"><option value="rem1">Friendly reminder</option><option value="rem2">Second reminder</option><option value="cost">Can we help with cost?</option></select></div></div><label style="margin-top:8px">Message (edit before sending)</label><textarea id="m_out" class="out"></textarea><div class="row"><button class="btn" id="copyMsg">Copy message</button><span class="mut" id="m_note"></span></div></div>
+ <div class="card"><h2>Templates (edit freely)</h2><p class="mut">Placeholders: {client} {pet} {service} {due} {clinic}. Write your own wording: the starting text makes no pricing or clinical claims.</p><div id="tplForm"></div></div>
+</section>
+
+<section id="t-data" class="hidden"><div class="card"><h2>Import and export</h2><p class="mut">CSV columns: client, phone, email, channel, pet, species, service, interval_days, last_done, status. Status is one of open, contacted, booked, declined, unreachable. Missing clients, pets and service types are created.</p><div class="row"><button class="btn" id="expcsv">Export CSV</button><label class="btn sec">Import CSV<input id="impcsv" type="file" accept=".csv,text/csv" class="hidden"></label><button class="btn sec" id="expjson">Backup JSON</button><label class="btn sec">Restore JSON<input id="impjson" type="file" accept=".json" class="hidden"></label><span class="mut" id="d_msg"></span></div></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How RecallBoard works</h2>
+<p><b>Administrative tool only.</b> RecallBoard keeps a list of when a service was last done and when it is next due, using intervals the clinic enters. It contains no clinical content, schedules or guidance: what is due and when is the clinic's decision.</p>
+<p><b>Next due</b> = last done + the service's interval in days. <b>Overdue</b> = today is after the next due date. <b>Due soon</b> = due within your window. Items marked booked, declined or unreachable leave the overdue list and appear in their own list. Marking a visit done today starts a new cycle.</p>
+<p><b>Weekly outreach list:</b> overdue items first (longest overdue first), then items due soon, leaving out booked, declined and unreachable items and anyone contacted within your "do not re-contact" days, and stopping at your weekly capacity. Contacted items drop out for a while so other items rotate in.</p>
+<p><b>Contact log:</b> each contact records the date, channel and outcome (contacted, booked, declined, unreachable) and sets the item's status. <b>Stats</b> use the "worked list": items that are overdue or have been contacted. Contacted %, booked %, declined % and unreachable % are shares of that list.</p>
+<p><b>Honest notes.</b> Client names, phone numbers and emails are personal data stored in this browser: protect your device and back up. Check your local rules for contacting clients. Sample data is fictional. Use Backup JSON or Export CSV regularly.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function pd(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&new Date(pd(s)).toISOString().slice(0,10)===s;}
+function dayDiff(a,b){return Math.round((pd(b)-pd(a))/86400000);}
+function addDays(s,n){var d=new Date(pd(s));d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+var STATUSES=['open','contacted','booked','declined','unreachable'];
+function byId(a,id){return (a||[]).filter(function(x){return x.id===id;})[0];}
+function nextDue(D,I){var s=byId(D.services,I.service);if(!s||!validDate(I.lastDone)||!(num(s.interval)>0))return '';return addDays(I.lastDone,Math.round(num(s.interval)));}
+function bucket(D,I,today){if(I.status==='booked'||I.status==='declined'||I.status==='unreachable')return I.status;var nd=nextDue(D,I);if(!nd)return 'nodate';var d=dayDiff(today,nd);if(d<0)return 'overdue';if(d<=num(D.S.win))return 'due';return 'upcoming';}
+function lastContact(I){var l=(I.log||[]).filter(function(x){return validDate(x.date);}).map(function(x){return x.date;}).sort();return l.length?l[l.length-1]:'';}
+function row(D,I,today){var nd=nextDue(D,I),b=bucket(D,I,today),lc=lastContact(I);return {item:I,client:byId(D.clients,I.client),pet:byId(D.pets,I.pet),service:byId(D.services,I.service),nextDue:nd,days:nd?dayDiff(nd,today):null,bucket:b,lastContact:lc,sinceContact:lc?dayDiff(lc,today):null};}
+function rows(D,today){return (D.items||[]).map(function(I){return row(D,I,today);});}
+function overdueList(D,today){return rows(D,today).filter(function(r){return r.bucket==='overdue';}).sort(function(a,b){return b.days-a.days;});}
+function dueSoon(D,today){return rows(D,today).filter(function(r){return r.bucket==='due';}).sort(function(a,b){return b.days-a.days;});}
+function outreach(D,today,cap,cooldown){var all=rows(D,today),ok=function(r){return r.sinceContact===null||r.sinceContact>=num(cooldown);},over=all.filter(function(r){return r.bucket==='overdue'&&ok(r);}).sort(function(a,b){return b.days-a.days;}),due=all.filter(function(r){return r.bucket==='due'&&ok(r);}).sort(function(a,b){return b.days-a.days;});return over.concat(due).slice(0,Math.max(0,Math.floor(num(cap))));}
+function addContact(I,date,channel,outcome){I.log=I.log||[];I.log.push({date:date,channel:channel,outcome:outcome});if(STATUSES.indexOf(outcome)>=0)I.status=outcome;return I;}
+function markDone(I,today){I.lastDone=today;I.status='open';return I;}
+function stats(D,today){var worked=rows(D,today).filter(function(r){return r.bucket==='overdue'||(r.item.log||[]).length>0||r.item.status==='booked'||r.item.status==='declined'||r.item.status==='unreachable'||r.item.status==='contacted';}),n=worked.length,c=function(f){return worked.filter(f).length;};var contacted=c(function(r){return (r.item.log||[]).length>0;}),booked=c(function(r){return r.item.status==='booked';}),declined=c(function(r){return r.item.status==='declined';}),unreach=c(function(r){return r.item.status==='unreachable';});return {worked:n,contacted:contacted,booked:booked,declined:declined,unreachable:unreach,contactedPct:n?contacted/n:null,bookedPct:n?booked/n:null,declinedPct:n?declined/n:null,unreachablePct:n?unreach/n:null};}
+function fill(tpl,r,D){return String(tpl||'').replace(/\{client\}/g,r.client?r.client.name:'').replace(/\{pet\}/g,r.pet?r.pet.name:'').replace(/\{service\}/g,r.service?r.service.name:'').replace(/\{due\}/g,r.nextDue||'').replace(/\{clinic\}/g,(D.S&&D.S.clinic)||'');}
+function csvQ(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function parseCSV(text){var rows=[],row=[],f='',q=false,i=0;text=String(text||'').replace(/^﻿/,'');for(;i<text.length;i++){var ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch==='"')q=true;else if(ch===','){row.push(f);f='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';rows.push(row);row=[];}else f+=ch;}if(f!==''||row.length){row.push(f);rows.push(row);}return rows.filter(function(r){return r.some(function(x){return x.trim()!=='';});});}
+function itemsCSV(D){var out=[['client','phone','email','channel','pet','species','service','interval_days','last_done','status']];(D.items||[]).forEach(function(I){var c=byId(D.clients,I.client),p=byId(D.pets,I.pet),s=byId(D.services,I.service);out.push([c?c.name:'',c?c.phone:'',c?c.email:'',c?c.channel:'',p?p.name:'',p?p.species:'',s?s.name:'',s?num(s.interval):'',I.lastDone,I.status]);});return out.map(function(r){return r.map(csvQ).join(',');}).join('\n');}
+function importItems(D,text,newId){var rows=parseCSV(text);if(rows.length<2)return {added:0,skipped:0,error:'No rows found'};var h=rows[0].map(function(x){return x.trim().toLowerCase();}),ix=function(n){return h.indexOf(n);};if(ix('client')<0||ix('pet')<0||ix('service')<0||ix('last_done')<0)return {added:0,skipped:0,error:'Needs client, pet, service and last_done columns'};
+ var added=0,skipped=0,g=function(r,n){return ix(n)>=0?(r[ix(n)]||'').trim():'';};rows.slice(1).forEach(function(r){var cn=g(r,'client'),pn=g(r,'pet'),sn=g(r,'service'),ld=g(r,'last_done'),st=(g(r,'status')||'open').toLowerCase();if(!cn||!pn||!sn||!validDate(ld)||STATUSES.indexOf(st)<0){skipped++;return;}
+  var c=(D.clients||[]).filter(function(x){return x.name.toLowerCase()===cn.toLowerCase();})[0];if(!c){c={id:newId(),name:cn,phone:g(r,'phone'),email:g(r,'email'),channel:g(r,'channel')||'phone'};D.clients.push(c);}
+  var p=(D.pets||[]).filter(function(x){return x.client===c.id&&x.name.toLowerCase()===pn.toLowerCase();})[0];if(!p){p={id:newId(),name:pn,species:g(r,'species'),client:c.id};D.pets.push(p);}
+  var s=(D.services||[]).filter(function(x){return x.name.toLowerCase()===sn.toLowerCase();})[0];if(!s){s={id:newId(),name:sn,interval:num(g(r,'interval_days'),365)};D.services.push(s);}
+  D.items.push({id:newId(),client:c.id,pet:p.id,service:s.id,lastDone:ld,status:st,log:[]});added++;});return {added:added,skipped:skipped};}
+//ENDCORE
+var KEY='recallboard.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TODAY=todayStr();
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var TPL={rem1:'Hi {client},\n\nThis is {clinic}. {pet} is due for {service} (due {due}). Would you like to book a time? Reply here or call us.\n\nThank you',rem2:'Hi {client},\n\nA second reminder from {clinic}: {pet} is overdue for {service} (due {due}). We would be glad to find a time that suits you.\n\nThank you',cost:'Hi {client},\n\nThis is {clinic}. We noticed {pet} is overdue for {service} (due {due}). If cost or timing is a concern, please call us and we can talk through the options.\n\nThank you'};
+function sample(){var S1='sv1';var cl=[['Alex Kim','phone'],['Pat Lee','sms'],['Sam Ortiz','phone'],['Kim Duarte','email'],['Jo Nguyen','sms'],['Dee Shaw','phone'],['Ali Khan','phone'],['Ravi Patel','email'],['Eva Stone','sms'],['Tom Clark','phone'],['Nia Brooks','email'],['Lee Chan','phone']];
+ var pets=['Rex','Mia','Bo','Luna','Coco','Max','Daisy','Rocky','Milo','Zoe','Ruby','Oscar'];var spec=['dog','cat','dog','cat','dog','dog','cat','dog','cat','cat','dog','dog'];
+ var over=[60,45,33,20,12,5,40,-3,-9,-40,-90,25],st=['open','contacted','open','booked','open','declined','unreachable','open','open','open','open','contacted'];
+ var clients=[],petsA=[],items=[];cl.forEach(function(c,i){var cid='c'+i,pid='p'+i;clients.push({id:cid,sample:1,name:c[0]+' (sample)',phone:'555-01'+pad(i),email:'client'+i+'@example.com',channel:c[1]});petsA.push({id:pid,sample:1,name:pets[i],species:spec[i],client:cid});
+  var it={id:'i'+i,sample:1,client:cid,pet:pid,service:S1,lastDone:addDays(TODAY,-365-over[i]),status:st[i],log:[]};if(i===1)it.log.push({date:addDays(TODAY,-3),channel:'sms',outcome:'contacted'});if(i===11)it.log.push({date:addDays(TODAY,-10),channel:'phone',outcome:'contacted'});if(i===3)it.log.push({date:addDays(TODAY,-5),channel:'email',outcome:'booked'});items.push(it);});
+ return {S:{clinic:'Sample Clinic (EXAMPLE)',cap:5,cool:7,win:14,tpl:JSON.parse(JSON.stringify(TPL))},clients:clients,pets:petsA,services:[{id:S1,sample:1,name:'Annual visit (EXAMPLE)',interval:365}],items:items};}
+var D=ld()||sample();if(!D.S)D.S={clinic:'',cap:10,cool:7,win:14,tpl:JSON.parse(JSON.stringify(TPL))};if(!D.S.tpl)D.S.tpl=JSON.parse(JSON.stringify(TPL));['clients','pets','services','items'].forEach(function(k){if(!D[k])D[k]=[];});
+var DRAFT={client:'',phone:'',email:'',channel:'phone',pet:'',species:'',service:D.services[0]?D.services[0].id:'',lastDone:TODAY},EDIT=null;
+var BUCKET={overdue:'Overdue',due:'Due soon',upcoming:'Upcoming',booked:'Booked',declined:'Declined',unreachable:'Unreachable',nodate:'No date'};
+function cn(r){return r.client?r.client.name:'(no client)';}
+function pill(r){var c={overdue:'r',due:'a',upcoming:'g',booked:'g',declined:'a',unreachable:'r',nodate:'a'}[r.bucket];return '<span class="pill '+c+'">'+BUCKET[r.bucket]+(r.bucket==='overdue'?' '+r.days+' d':(r.bucket==='due'?' in '+(-r.days)+' d':''))+'</span>';}
+function contactBtns(r){return '<button class="btn sec" data-cn="'+r.item.id+':contacted">Contacted</button> <button class="btn sec" data-cn="'+r.item.id+':booked">Booked</button> <button class="btn sec" data-cn="'+r.item.id+':declined">Declined</button> <button class="btn sec" data-cn="'+r.item.id+':unreachable">Unreachable</button>';}
+function renderToday(){var O=overdueList(D,TODAY),U=dueSoon(D,TODAY),R=rows(D,TODAY),S=stats(D,TODAY);$('kpi').innerHTML='<div><span class="mut">Overdue</span><b style="color:'+(O.length?'var(--bad)':'inherit')+'">'+O.length+'</b></div><div><span class="mut">Due in '+num(D.S.win)+' days</span><b>'+U.length+'</b></div><div><span class="mut">Contacted</span><b>'+(S.contactedPct===null?'-':Math.round(S.contactedPct*100)+'%')+'</b></div><div><span class="mut">Booked</span><b>'+(S.bookedPct===null?'-':Math.round(S.bookedPct*100)+'%')+'</b></div><div><span class="mut">Declined</span><b>'+(S.declinedPct===null?'-':Math.round(S.declinedPct*100)+'%')+'</b></div><div><span class="mut">Unreachable</span><b>'+(S.unreachablePct===null?'-':Math.round(S.unreachablePct*100)+'%')+'</b></div>';
+ $('sampleNote').textContent=D.items.some(function(i){return i.sample;})?'Fictional sample clients and pets are loaded so you can see how it works. Remove them on the Setup tab.':'';$('sampleNote').style.display=$('sampleNote').textContent?'':'none';
+ var tbl=function(list,empty,btns){return '<tr><th>Client</th><th>Pet</th><th>Service</th><th>Next due</th><th>Status</th><th>Last contact</th>'+(btns?'<th></th>':'')+'</tr>'+(list.length?list.map(function(r){return '<tr><td>'+esc(cn(r))+'<div class="mut">'+esc(r.client?r.client.phone:'')+'</div></td><td>'+esc(r.pet?r.pet.name:'')+'</td><td>'+esc(r.service?r.service.name:'')+'</td><td>'+esc(r.nextDue)+'</td><td>'+pill(r)+'</td><td>'+(r.lastContact?esc(r.lastContact)+' ('+r.sinceContact+' d ago)':'-')+'</td>'+(btns?'<td>'+btns(r)+'</td>':'')+'</tr>';}).join(''):'<tr><td colspan="7" class="mut">'+empty+'</td></tr>');};
+ $('overTbl').innerHTML=tbl(O,'Nothing is overdue.',contactBtns);$('dueTitle').textContent='Due in the next '+num(D.S.win)+' days';$('dueTbl').innerHTML=tbl(U,'Nothing due in this window.',contactBtns);
+ var done=R.filter(function(r){return r.bucket==='booked'||r.bucket==='declined'||r.bucket==='unreachable';});$('doneTbl').innerHTML=tbl(done,'None yet.',function(r){return '<button class="btn sec" data-reopen="'+r.item.id+'">Reopen</button> <button class="btn sec" data-done="'+r.item.id+'">Visit done today</button>';});}
+function renderOut(){var L=outreach(D,TODAY,D.S.cap,D.S.cool);$('outTitle').textContent='This week\'s outreach list ('+L.length+' of '+Math.max(0,Math.floor(num(D.S.cap)))+' contacts)';$('outNote').textContent='Overdue first (longest overdue first), then due soon. Anyone contacted in the last '+num(D.S.cool)+' days, and anyone booked, declined or unreachable, is left out.';
+ $('outTbl').innerHTML='<tr><th>#</th><th>Client</th><th>Preferred</th><th>Pet</th><th>Service</th><th>Status</th><th></th></tr>'+(L.length?L.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(cn(r))+'<div class="mut">'+esc(r.client?r.client.phone:'')+' '+esc(r.client?r.client.email:'')+'</div></td><td>'+esc(r.client?r.client.channel:'')+'</td><td>'+esc(r.pet?r.pet.name:'')+'</td><td>'+esc(r.service?r.service.name:'')+'</td><td>'+pill(r)+'</td><td>'+contactBtns(r)+'</td></tr>';}).join(''):'<tr><td colspan="7" class="mut">Nobody to contact this week.</td></tr>');}
+function draftForm(){var a='data-w="draft" data-k="';var d=DRAFT;return '<div class="grid"><div><label>Client name</label><input '+a+'client" value="'+esc(d.client)+'" list="cliList"></div><div><label>Phone</label><input '+a+'phone" value="'+esc(d.phone)+'"></div><div><label>Email</label><input '+a+'email" value="'+esc(d.email)+'"></div><div><label>Preferred channel</label><select '+a+'channel">'+['phone','sms','email','other'].map(function(c){return '<option'+(d.channel===c?' selected':'')+'>'+c+'</option>';}).join('')+'</select></div><div><label>Pet name</label><input '+a+'pet" value="'+esc(d.pet)+'"></div><div><label>Species (free text)</label><input '+a+'species" value="'+esc(d.species)+'"></div><div><label>Service</label><select '+a+'service">'+D.services.map(function(s){return '<option value="'+esc(s.id)+'"'+(d.service===s.id?' selected':'')+'>'+esc(s.name)+' ('+num(s.interval)+' d)</option>';}).join('')+'</select></div><div><label>Last done</label><input type="date" '+a+'lastDone" value="'+esc(d.lastDone)+'"></div></div><datalist id="cliList">'+D.clients.map(function(c){return '<option value="'+esc(c.name)+'">';}).join('')+'</datalist>';}
+function renderEdit(){var c=$('editCard');if(!EDIT){c.style.display='none';c.innerHTML='';return;}var I=byId(D.items,EDIT);if(!I){EDIT=null;c.style.display='none';return;}c.style.display='';if(c.dataset.id!==I.id||!c.contains(document.activeElement)){c.dataset.id=I.id;var r=row(D,I,TODAY);c.innerHTML='<h2>'+esc(cn(r))+' - '+esc(r.pet?r.pet.name:'')+'</h2><div class="grid"><div><label>Last done</label><input type="date" data-e="lastDone" value="'+esc(I.lastDone)+'"></div><div><label>Status</label><select data-e="status">'+STATUSES.map(function(s){return '<option'+(I.status===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div></div><h3>Contact log</h3>'+((I.log||[]).length?I.log.map(function(l){return '<div class="log">'+esc(l.date)+' · '+esc(l.channel)+' · '+esc(l.outcome)+'</div>';}).join(''):'<p class="mut">No contacts yet.</p>')+'<div class="row"><button class="btn" id="closeEd">Done</button><button class="btn sec" data-done="'+I.id+'">Visit done today</button><button class="btn del" data-delitem="'+I.id+'">Delete</button></div>';}}
+function renderAll_(){renderAllTbl();}
+function renderAllTbl(){var q=$('q').value.trim().toLowerCase();var list=rows(D,TODAY).filter(function(r){return !q||(cn(r)+' '+(r.pet?r.pet.name:'')+' '+(r.service?r.service.name:'')).toLowerCase().indexOf(q)>=0;}).sort(function(a,b){return (b.days===null?-9999:b.days)-(a.days===null?-9999:a.days);});$('allTbl').innerHTML='<tr><th>Client</th><th>Pet</th><th>Service</th><th>Last done</th><th>Next due</th><th>Status</th><th></th></tr>'+(list.length?list.map(function(r){return '<tr><td>'+esc(cn(r))+'</td><td>'+esc(r.pet?r.pet.name:'')+'</td><td>'+esc(r.service?r.service.name:'')+'</td><td>'+esc(r.item.lastDone)+'</td><td>'+esc(r.nextDue)+'</td><td>'+pill(r)+'</td><td><button class="btn sec" data-ed="'+r.item.id+'">Open</button></td></tr>';}).join(''):'<tr><td colspan="7" class="mut">No recall items.</td></tr>');}
+function renderSet(){['clinic','cap','cool','win'].forEach(function(k){var e=$('s_'+k);if(document.activeElement!==e)e.value=D.S[k]==null?'':D.S[k];});
+ var t=$('svcTbl');if(!(t.contains(document.activeElement)&&t.dataset.n===String(D.services.length))){t.dataset.n=D.services.length;t.innerHTML='<tr><th>Service type</th><th>Interval (days)</th><th></th></tr>'+(D.services.length?D.services.map(function(s){return '<tr><td><input data-s="'+s.id+'" data-f="name" value="'+esc(s.name)+'"></td><td><input type="number" min="1" data-s="'+s.id+'" data-f="interval" value="'+esc(s.interval)+'"></td><td><button class="btn del" data-ds="'+s.id+'">x</button></td></tr>';}).join(''):'<tr><td colspan="3" class="mut">Add your service types.</td></tr>');}
+ var c=$('cliTbl');if(!(c.contains(document.activeElement)&&c.dataset.n===String(D.clients.length))){c.dataset.n=D.clients.length;c.innerHTML='<tr><th>Client</th><th>Phone</th><th>Email</th><th>Preferred channel</th></tr>'+(D.clients.length?D.clients.map(function(x){return '<tr><td><input data-c="'+x.id+'" data-f="name" value="'+esc(x.name)+'"></td><td><input data-c="'+x.id+'" data-f="phone" value="'+esc(x.phone)+'"></td><td><input data-c="'+x.id+'" data-f="email" value="'+esc(x.email)+'"></td><td><select data-c="'+x.id+'" data-f="channel">'+['phone','sms','email','other'].map(function(ch){return '<option'+(x.channel===ch?' selected':'')+'>'+ch+'</option>';}).join('')+'</select></td></tr>';}).join(''):'<tr><td colspan="4" class="mut">No clients yet.</td></tr>');}}
+function renderMsg(){var s=$('m_item'),cv=s.value,R=rows(D,TODAY).sort(function(a,b){return (b.days===null?-9999:b.days)-(a.days===null?-9999:a.days);});s.innerHTML=R.map(function(r){return '<option value="'+r.item.id+'">'+esc(cn(r))+' - '+esc(r.pet?r.pet.name:'')+' - '+esc(r.service?r.service.name:'')+'</option>';}).join('');if(cv&&byId(D.items,cv))s.value=cv;genMsg();var t=$('tplForm');if(!t.innerHTML||!t.contains(document.activeElement))t.innerHTML=[['rem1','Friendly reminder'],['rem2','Second reminder'],['cost','Can we help with cost?']].map(function(x){return '<label>'+x[1]+'</label><textarea data-tpl="'+x[0]+'">'+esc(D.S.tpl[x[0]])+'</textarea>';}).join('');}
+function genMsg(){var I=byId(D.items,$('m_item').value);$('m_out').value=I?fill(D.S.tpl[$('m_type').value],row(D,I,TODAY),D):'';}
+function renderAll(){renderToday();renderOut();renderAllTbl();renderSet();renderMsg();renderEdit();}
+function renderDraft(){$('draftForm').innerHTML=draftForm();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.w){DRAFT[d.k]=t.value;return;}
+ if(d.e){var I=byId(D.items,EDIT);I[d.e]=t.value;sv();renderToday();renderOut();renderAllTbl();return;}
+ if(d.s){var s=byId(D.services,d.s);s[d.f]=d.f==='interval'?(t.value===''?'':num(t.value)):t.value;sv();renderToday();renderOut();renderAllTbl();return;}
+ if(d.c){var c2=byId(D.clients,d.c);c2[d.f]=t.value;sv();renderToday();renderOut();renderAllTbl();return;}
+ if(d.tpl){D.S.tpl[d.tpl]=t.value;sv();genMsg();return;}
+ if(t.id==='q'){renderAllTbl();return;}
+ if(t.id&&t.id.indexOf('s_')===0){var k=t.id.slice(2);D.S[k]=k==='clinic'?t.value:(t.value===''?'':num(t.value));sv();renderToday();renderOut();genMsg();}});
+document.addEventListener('change',function(e){var t=e.target;if(t.id==='m_item'||t.id==='m_type')genMsg();if(t.dataset.e==='status'){renderEdit();}});
+function logContact(id,outcome){var I=byId(D.items,id),c=byId(D.clients,I.client);addContact(I,TODAY,c?c.channel:'phone',outcome);sv();renderAll();}
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['today','out','rec','set','msg','data','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.cn){var p=d.cn.split(':');logContact(p[0],p[1]);return;}
+ if(d.reopen){var I=byId(D.items,d.reopen);I.status='open';sv();renderAll();return;}
+ if(d.done){markDone(byId(D.items,d.done),TODAY);sv();$('editCard').dataset.id='';renderAll();return;}
+ if(d.ed){EDIT=d.ed;$('editCard').dataset.id='';document.querySelector('#tabs [data-t=rec]').click();renderEdit();return;}
+ if(d.delitem){if(confirm('Delete this recall item?')){D.items=D.items.filter(function(x){return x.id!==d.delitem;});EDIT=null;sv();renderAll();}return;}
+ if(d.ds){D.services=D.services.filter(function(x){return x.id!==d.ds;});D.items=D.items.filter(function(x){return x.service!==d.ds;});$('svcTbl').dataset.n='';sv();DRAFT.service=D.services[0]?D.services[0].id:'';renderDraft();renderAll();return;}
+ if(t.id==='closeEd'){EDIT=null;renderEdit();return;}
+ if(t.id==='addSvc'){var n=$('v_new').value.trim();if(!n)return;var s={id:uid(),name:n,interval:365};D.services.push(s);$('v_new').value='';$('svcTbl').dataset.n='';if(!DRAFT.service)DRAFT.service=s.id;sv();renderDraft();renderAll();return;}
+ if(t.id==='addItem'){var cname=DRAFT.client.trim();if(!cname||!DRAFT.pet.trim()){$('n_msg').textContent='Enter the client and pet names.';return;}if(!DRAFT.service){$('n_msg').textContent='Add a service type on the Setup tab first.';return;}if(!validDate(DRAFT.lastDone)){$('n_msg').textContent='Choose the date it was last done.';return;}
+  var c=D.clients.filter(function(x){return x.name.toLowerCase()===cname.toLowerCase();})[0];if(!c){c={id:uid(),name:cname,phone:DRAFT.phone,email:DRAFT.email,channel:DRAFT.channel};D.clients.push(c);$('cliTbl').dataset.n='';}
+  var p=D.pets.filter(function(x){return x.client===c.id&&x.name.toLowerCase()===DRAFT.pet.trim().toLowerCase();})[0];if(!p){p={id:uid(),name:DRAFT.pet.trim(),species:DRAFT.species,client:c.id};D.pets.push(p);}
+  D.items.push({id:uid(),client:c.id,pet:p.id,service:DRAFT.service,lastDone:DRAFT.lastDone,status:'open',log:[]});DRAFT={client:'',phone:'',email:'',channel:'phone',pet:'',species:'',service:DRAFT.service,lastDone:TODAY};$('n_msg').textContent='Recall item added.';sv();renderDraft();renderAll();return;}
+ if(t.id==='clearSample'){var ids={};D.clients.forEach(function(c){if(c.sample)ids[c.id]=1;});D.items=D.items.filter(function(x){return !x.sample;});D.pets=D.pets.filter(function(x){return !x.sample;});D.clients=D.clients.filter(function(x){return !x.sample;});D.services=D.services.filter(function(x){return !x.sample;});EDIT=null;DRAFT.service=D.services[0]?D.services[0].id:'';$('svcTbl').dataset.n='';$('cliTbl').dataset.n='';sv();renderDraft();renderAll();return;}
+ if(t.id==='copyMsg'){var el=$('m_out');el.select();var done=function(){$('m_note').textContent='Copied.';};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).then(done,function(){document.execCommand('copy');done();});else{document.execCommand('copy');done();}}catch(err){$('m_note').textContent='Select the text and copy it manually.';}return;}
+ if(t.id==='expcsv'||t.id==='expjson'){var c2=t.id==='expcsv',b=new Blob([c2?itemsCSV(D):JSON.stringify(D,null,1)],{type:c2?'text/csv':'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=c2?'recallboard-items.csv':'recallboard-backup.json';a.click();}});
+$('impcsv').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var res=importItems(D,r.result,uid);if(res.error)$('d_msg').textContent=res.error;else{$('d_msg').textContent='Imported '+res.added+' item'+(res.added===1?'':'s')+(res.skipped?', skipped '+res.skipped+' invalid row'+(res.skipped===1?'':'s'):'')+'.';sv();$('svcTbl').dataset.n='';$('cliTbl').dataset.n='';DRAFT.service=DRAFT.service||(D.services[0]?D.services[0].id:'');renderDraft();renderAll();}};r.readAsText(f);e.target.value='';});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.items&&x.clients&&x.services){D=x;['pets'].forEach(function(k){if(!D[k])D[k]=[];});if(!D.S)D.S={clinic:'',cap:10,cool:7,win:14,tpl:JSON.parse(JSON.stringify(TPL))};EDIT=null;sv();$('svcTbl').dataset.n='';$('cliTbl').dataset.n='';renderDraft();renderAll();}else alert('This file is not a RecallBoard backup.');}catch(err){alert('Could not read that file.');}};r.readAsText(f);});
+renderDraft();renderAll();
+</script></body></html>

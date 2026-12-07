@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FeeFinder: Planning Fee and Trip Quote Calculator</title>
+<style>
+:root{--ink:#2a1d16;--mut:#6b5b52;--bg:#fbf3ee;--line:#e6d3c8;--acc:#e8590c;--ok:#2f9e44;--bad:#c92a2a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:12px 16px}header h1{margin:0;font-size:20px}header div{font-size:13px;opacity:.92}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:16px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}
+input,select,button,textarea{font:inherit}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:150px}
+button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;font-size:13.5px;text-align:left}th{background:#fbe9de}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.warn{background:#fff8ec;border:1px solid #f0cf94;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+.dim{color:var(--mut);font-size:12.5px}.err{color:var(--bad);font-size:13px;min-height:18px}
+tr.sel td{background:#fff3e8;font-weight:600}tr.best td:last-child{color:var(--ok)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}.chk input{width:auto}
+.rec{background:#f1fbf3;border:1px solid #b9e2c1;border-radius:8px;padding:10px 12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>FeeFinder</h1><div>Planning fee vs commission: what you really earn per hour</div></header>
+<main>
+<div class="warn">Everything here is a calculator with your own numbers. Industry surveys quoted in trade articles say a majority of advisors (about 78% in one secondary citation) charge planning fees, with an average direct fee of about $350 and a range of roughly $150 to $1,500: these are secondary, unverified figures, so treat them as context and not as a price list. Fee rules, credits and refunds depend on your agreements and local law. Not legal or tax advice.</div>
+<section>
+  <h2>The trip</h2>
+  <div class="grid">
+    <div><label for="i-val">Trip value (total booked with suppliers)</label><input type="number" id="i-val" min="0" step="1"></div>
+    <div><label for="i-non">Part of it that earns no commission</label><input type="number" id="i-non" min="0" step="1"></div>
+    <div><label for="i-com">Average commission % on the commissionable part</label><input type="number" id="i-com" min="0" max="100" step="0.1"></div>
+    <div><label for="i-hrs">Hours you expect to spend</label><input type="number" id="i-hrs" min="0.5" step="0.5"></div>
+    <div><label for="i-tgt">Your hourly target</label><input type="number" id="i-tgt" min="0" step="1"></div>
+    <div><label for="i-cur">Currency symbol</label><input type="text" id="i-cur" maxlength="4"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="i-credit"> The planning fee is credited toward the trip (the client pays the suppliers that much less, so the commissionable amount falls by the fee)</label>
+</section>
+<section>
+  <h2>Fee options</h2>
+  <div class="grid">
+    <div><label for="f-flat">Flat fee</label><input type="number" id="f-flat" min="0" step="1"></div>
+    <div><label for="f-pct">Fee as % of trip value</label><input type="number" id="f-pct" min="0" max="100" step="0.1"></div>
+    <div><label for="f-hr">Hourly fee rate</label><input type="number" id="f-hr" min="0" step="1"></div>
+    <div><label for="f-model">Fee to quote</label><select id="f-model"><option value="flat">Flat fee</option><option value="pct">% of trip value</option><option value="hourly">Hourly</option><option value="rec">Recommended fee for my target</option></select></div>
+  </div>
+  <div class="err" id="err"></div>
+</section>
+<section>
+  <h2>What each option earns you</h2>
+  <div class="tw"><table id="t-res"><thead><tr><th>Option</th><th>Fee</th><th>Commission</th><th>Total revenue</th><th>Effective rate per hour</th><th>Against your target</th></tr></thead><tbody></tbody></table></div>
+  <div class="rec" id="rec"></div>
+  <div class="dim">Commission = (trip value - non-commissionable part - fee credited, if the credit box is ticked) x commission %. Effective rate = total revenue / hours. Supplier payment timing, host agency splits and refunds are not modelled.</div>
+</section>
+<section>
+  <h2>Client-facing wording for the selected fee</h2>
+  <textarea id="quote" readonly></textarea>
+  <div style="margin-top:8px"><button type="button" id="b-copy">Copy text</button> <span class="dim" id="copied"></span></div>
+  <div class="dim">Edit the words to match your service agreement before sending. This text is a draft, not a contract.</div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='feefinder.v1';
+function def(){return {val:6000,non:0,com:10,hrs:15,tgt:40,cur:'$',credit:false,flat:350,pct:5,hr:60,model:'flat'};}
+var S=load();
+function load(){try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&typeof o==='object')return Object.assign(def(),o);}}catch(e){}return def();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function nz(v){var x=parseFloat(v);return isNaN(x)?0:x;}
+function r2(x){return Math.round(x*100)/100;}
+function m(x){return (x<0?'-':'')+S.cur+Math.abs(r2(x)).toFixed(2);}
+// revenue for a given fee
+function earn(P,fee){var cv=Math.max(0,P.val-P.non-(P.credit?fee:0));var com=cv*P.com/100;var rev=fee+com;return {fee:fee,com:com,rev:rev,rate:P.hrs>0?rev/P.hrs:0};}
+function recommend(P){var need=P.tgt*P.hrs;var base=Math.max(0,P.val-P.non)*P.com/100;var c=P.com/100;
+  if(need<=base)return {fee:0,reached:true,none:true};
+  if(!P.credit)return {fee:need-base,reached:true};
+  // credit: revenue = fee + (cv - fee)*c = base + fee*(1-c)
+  if(c>=1)return {fee:0,reached:false};var f=(need-base)/(1-c);
+  if(f>P.val-P.non)return {fee:P.val-P.non,reached:false};return {fee:f,reached:true};}
+function opts(P){var rec=recommend(P);return [{k:'none',n:'No planning fee (commission only)',fee:0},{k:'flat',n:'Flat fee',fee:P.flat},{k:'pct',n:'% of trip value ('+P.pct+'%)',fee:P.val*P.pct/100},{k:'hourly',n:'Hourly ('+P.hr+' per hour x '+P.hrs+' h)',fee:P.hr*P.hrs},{k:'rec',n:'Recommended for your target',fee:rec.fee,rec:rec}];}
+function render(){var P=S;var err=[];if(P.hrs<=0)err.push('Enter the hours you expect to spend.');if(P.non>P.val)err.push('The non-commissionable part cannot be more than the trip value.');$('err').textContent=err.join(' ');
+  var O=opts(P);var best=-Infinity;O.forEach(function(o){o.e=earn(P,o.fee);if(o.k!=='rec'&&o.e.rate>best)best=o.e.rate;});
+  $('t-res').querySelector('tbody').innerHTML=O.map(function(o){var d=o.e.rate-P.tgt;return '<tr class="'+(o.k===P.model?'sel':'')+(o.k!=='rec'&&o.e.rate===best?' best':'')+'"><td>'+o.n+'</td><td class="n">'+m(o.fee)+'</td><td class="n">'+m(o.e.com)+'</td><td class="n">'+m(o.e.rev)+'</td><td class="n">'+m(o.e.rate)+'</td><td class="n">'+(d>=-0.005?'+'+m(d)+' above':m(-d)+' below')+'</td></tr>';}).join('');
+  var rc=O[4].rec;$('rec').textContent=rc.none?'Commission alone already reaches your target of '+m(P.tgt)+' per hour: a fee is not needed for that goal (it still pays for time if the trip is cancelled or changed).':(rc.reached?'To earn '+m(P.tgt)+' per hour over '+P.hrs+' hours you need a planning fee of about '+m(Math.ceil(rc.fee))+(P.credit?' (credited toward the trip)':'')+'.':'Even a fee equal to the whole commissionable amount does not reach your target with these numbers.');
+  var sel=O.filter(function(o){return o.k===P.model;})[0]||O[1];var fee=Math.ceil(sel.fee*100-1e-9)/100;if(sel.k==='rec')fee=Math.ceil(sel.fee);
+  $('quote').value=fee>0?'Planning fee: '+m(fee)+'\nWhat it covers: researching and designing your itinerary, comparing suppliers, and managing your booking up to departure ([edit to match your service]).\nWhen it is due: [at engagement, before planning starts].\n'+(P.credit?'This fee will be credited toward the cost of your trip if you book through us.':'This fee is separate from the trip price and is [non-refundable once planning has started / refundable until ... edit].')+'\nThe trip itself is priced separately by the suppliers. Please see our service agreement for full terms.':'No planning fee applies to this trip: our service is paid by commission from the suppliers you book through. [Edit if you charge for changes, cancellations or rebooking.]';
+  save();}
+var ids={'i-val':'val','i-non':'non','i-com':'com','i-hrs':'hrs','i-tgt':'tgt','f-flat':'flat','f-pct':'pct','f-hr':'hr'};
+Object.keys(ids).forEach(function(id){$(id).addEventListener('input',function(){S[ids[id]]=Math.max(0,nz($(id).value));render();});});
+$('i-cur').addEventListener('input',function(){S.cur=$('i-cur').value.trim()||'$';render();});
+$('i-credit').addEventListener('change',function(){S.credit=$('i-credit').checked;render();});
+$('f-model').addEventListener('change',function(){S.model=$('f-model').value;render();});
+$('b-copy').onclick=function(){var t=$('quote').value;function ok(){$('copied').textContent='Copied.';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){$('quote').select();document.execCommand('copy');ok();});}else{$('quote').select();document.execCommand('copy');ok();}};
+Object.keys(ids).forEach(function(id){$(id).value=S[ids[id]];});$('i-cur').value=S.cur;$('i-credit').checked=!!S.credit;$('f-model').value=S.model;
+render();
+window.__ff={earn:earn,recommend:recommend};
+})();
+</script>
+</body>
+</html>

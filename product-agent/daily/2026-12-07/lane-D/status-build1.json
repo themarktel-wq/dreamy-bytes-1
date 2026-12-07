@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261207-D01",
+  "name": "Sign Quote Builder with Shop Rate",
+  "slug": "sign-quote-builder",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261207-D02",
+  "name": "Proof Approval and Revision Tracker",
+  "slug": "proof-approval-revision-tracker",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261207-D06",
+  "name": "Upfront Written Quote and Job Ticket",
+  "slug": "upfront-quote-job-ticket",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261207-D07",
+  "name": "Locksmith Price List and Annual Increase Planner",
+  "slug": "locksmith-price-list-increase-planner",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261207-D10",
+  "name": "Window Job Quote and Margin Calculator",
+  "slug": "window-job-quote-margin-calculator",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ }
+]

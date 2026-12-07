@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HaulQuote: Junk Removal Load Quote Builder</title>
+<style>
+:root{--ink:#1d2a22;--mut:#5a6b61;--bg:#eff4f0;--line:#cfdcd2;--acc:#2b8a3e;--bad:#c92a2a;--warn:#e8890c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{margin:0;font-size:20px;flex:1 1 240px}
+header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.45)}
+main{max-width:1150px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+section.wide{grid-column:1/-1}
+h2{margin:0 0 8px;font-size:16px}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}
+input,select,button,textarea{font:inherit}
+input[type=number],input[type=text],select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:5px 8px;font-size:13.5px;text-align:left}th{background:#e3f1e6}td.n{text-align:right;font-variant-numeric:tabular-nums}
+td input{padding:5px 6px}.tw{overflow-x:auto}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:5px 0}.chk input{width:auto}
+.big{font-size:28px;font-weight:700;color:var(--acc)}
+.msg{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13.5px}.msg.warn{background:#fff8ec;border:1px solid #f0cf94}.msg.bad{background:#fff3f3;border:1px solid #f0b4b4;color:#8c1f1f}
+.dim{color:var(--mut);font-size:12.5px}
+.total td{font-weight:700;background:#f1faf3}
+#print{display:none}
+@media print{body{background:#fff}header,main{display:none!important}#print{display:block!important;color:#000;font-family:Georgia,serif;max-width:720px;margin:0 auto}#print table{margin:8px 0}#print th,#print td{border:1px solid #444}}
+</style>
+</head>
+<body>
+<header><h1>HaulQuote</h1><button id="b-print" type="button">Print quote</button><button id="b-export" type="button">Export JSON</button><button id="b-import" type="button">Import JSON</button><button id="b-reset" type="button">Reset settings</button><input type="file" id="f-import" accept=".json,application/json" hidden></header>
+<main>
+<section>
+  <h2>This job</h2>
+  <div class="grid">
+    <div><label for="j-cust">Customer</label><input type="text" id="j-cust"></div>
+    <div><label for="j-addr">Address</label><input type="text" id="j-addr"></div>
+    <div><label for="j-mode">Load size by</label><select id="j-mode"><option value="frac">Fraction of the truck</option><option value="cuyd">Cubic yards</option></select></div>
+    <div id="w-frac"><label for="j-frac">Truck fraction</label><select id="j-frac"><option value="0.125">1/8 truck</option><option value="0.25">1/4 truck</option><option value="0.5">1/2 truck</option><option value="0.75">3/4 truck</option><option value="1">Full truck</option></select></div>
+    <div id="w-cuyd" hidden><label for="j-cuyd">Cubic yards</label><input type="number" id="j-cuyd" min="0" step="0.1"></div>
+    <div><label for="j-hours">Crew hours on the job (on site + loading + drive)</label><input type="number" id="j-hours" min="0" step="0.25"></div>
+    <div><label for="j-miles">Miles driven (round trip incl. dump)</label><input type="number" id="j-miles" min="0" step="1"></div>
+  </div>
+  <label>Surcharges that apply (charged to the customer on top of the price)</label>
+  <div id="sur"></div>
+  <div id="msgs"></div>
+</section>
+<section>
+  <h2>Quote</h2>
+  <div class="big" id="quote">-</div>
+  <div class="tw"><table id="t-cost"><tbody></tbody></table></div>
+  <div class="dim">Price = cost / (1 - target margin), plus surcharges. A job smaller than the minimum load is priced as if it were the minimum load for the dump cost. Treat the figure as an estimate: the final price depends on the load actually taken.</div>
+</section>
+<section class="wide">
+  <h2>Your costs and rules (saved in this browser)</h2>
+  <div class="grid">
+    <div><label for="s-cap">Truck capacity (cubic yards)</label><input type="number" id="s-cap" min="1" step="0.5"></div>
+    <div><label for="s-min">Minimum load (cubic feet)</label><input type="number" id="s-min" min="0" step="1"></div>
+    <div><label for="s-crew">Crew size</label><input type="number" id="s-crew" min="1" step="1"></div>
+    <div><label for="s-rate">Loaded labor rate per person per hour</label><input type="number" id="s-rate" min="0" step="0.5"></div>
+    <div><label for="s-fuel">Fuel and truck cost per mile</label><input type="number" id="s-fuel" min="0" step="0.01"></div>
+    <div><label for="s-dmode">Dump fee charged</label><select id="s-dmode"><option value="ton">per ton</option><option value="load">per full load</option></select></div>
+    <div><label for="s-dfee" id="l-dfee">Dump fee per ton</label><input type="number" id="s-dfee" min="0" step="0.5"></div>
+    <div id="w-tpy"><label for="s-tpy">Estimated tons per cubic yard</label><input type="number" id="s-tpy" min="0" step="0.01"></div>
+    <div><label for="s-margin">Target margin % (of the price)</label><input type="number" id="s-margin" min="0" max="95" step="1"></div>
+    <div><label for="s-cur">Currency symbol</label><input type="text" id="s-cur" maxlength="4"></div>
+  </div>
+  <h2 style="margin-top:14px">Surcharge list</h2>
+  <div class="tw"><table id="t-sur"><thead><tr><th>Name</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table></div>
+  <button type="button" id="b-addsur" style="margin-top:8px">Add surcharge</button>
+  <div class="dim">All defaults are examples (a 60 cubic foot minimum load is a figure seen in public pricing guides; the rest are placeholders). Replace them with your real costs. Dump fees and tons per cubic yard vary a lot with the material: set them for the kind of jobs you do.</div>
+</section>
+</main>
+<div id="print"></div>
+<script>
+(function(){
+'use strict';
+var KEY='haulquote.v1';
+function def(){return {v:1,s:{cap:15,min:60,crew:2,rate:25,fuel:0.9,dmode:'ton',dfee:80,tpy:0.2,margin:40,cur:'$'},sur:[{n:'Stairs / no elevator',a:40},{n:'Heavy items (piano, safe, hot tub)',a:75},{n:'Long carry',a:30}],j:{cust:'',addr:'',mode:'frac',frac:'0.5',cuyd:'',hours:2,miles:20,on:[]}};}
+var S=load();
+function load(){try{var t=localStorage.getItem(KEY);if(t){var o=JSON.parse(t);if(o&&o.s&&Array.isArray(o.sur)&&o.j)return o;}}catch(e){}return def();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function nz(v){var x=parseFloat(v);return isNaN(x)?0:x;}
+function r2(x){return Math.round(x*100)/100;}
+function m(x){return (x<0?'-':'')+S.s.cur+Math.abs(r2(x)).toFixed(2);}
+function calc(){var s=S.s,j=S.j,msgs=[];var vol=j.mode==='frac'?s.cap*parseFloat(j.frac):nz(j.cuyd);
+  if(!(s.cap>0))msgs.push({t:'bad',x:'Truck capacity must be above zero.'});if(!(vol>0))msgs.push({t:'bad',x:'Enter the load size.'});if(vol>s.cap)msgs.push({t:'warn',x:'This load is bigger than one truck ('+s.cap+' cubic yards): you need more than one trip, so check the hours, miles and dump cost.'});
+  if(s.margin>=100||s.margin<0)msgs.push({t:'bad',x:'Target margin must be between 0 and 95%.'});
+  var minYd=s.min/27;var volUsed=Math.max(vol,minYd);var belowMin=vol>0&&vol<minYd;if(belowMin)msgs.push({t:'warn',x:'This is below your minimum load ('+s.min+' cubic feet): the dump cost is worked out on the minimum.'});
+  var labor=nz(j.hours)*s.crew*s.rate;var fuel=nz(j.miles)*s.fuel;var dump=s.dmode==='ton'?volUsed*s.tpy*s.dfee:(s.cap>0?s.dfee*(volUsed/s.cap):0);
+  var cost=labor+fuel+dump;var mg=Math.min(95,Math.max(0,s.margin))/100;var base=cost/(1-mg);var sel=S.sur.filter(function(x,i){return j.on.indexOf(i)>=0;});var sur=sel.reduce(function(a,x){return a+x.a;},0);var quote=base+sur;
+  return {vol:vol,volUsed:volUsed,belowMin:belowMin,labor:labor,fuel:fuel,dump:dump,cost:cost,base:base,sur:sur,sel:sel,quote:quote,profit:quote-cost,margin:quote>0?(quote-cost)/quote:0,perYd:volUsed>0?quote/volUsed:0,msgs:msgs};}
+function render(){var C=calc();$('msgs').innerHTML=C.msgs.map(function(x){return '<div class="msg '+x.t+'">'+esc(x.x)+'</div>';}).join('');
+  var bad=C.msgs.some(function(x){return x.t==='bad';});$('quote').textContent=bad?'-':m(C.quote);
+  var rows=bad?[]:[['Volume (cubic yards)',(Math.round(C.vol*100)/100)+(C.belowMin?' (priced as '+(Math.round(C.volUsed*100)/100)+')':'')],['Labor ('+S.j.hours+' h x '+S.s.crew+' people x '+m(S.s.rate)+')',m(C.labor)],['Fuel and truck ('+S.j.miles+' miles x '+m(S.s.fuel)+')',m(C.fuel)],['Dump fee',m(C.dump)],['<b>Total cost</b>','<b>'+m(C.cost)+'</b>'],['Price at '+S.s.margin+'% margin (cost / (1 - margin))',m(C.base)]].concat(C.sel.map(function(x){return ['Surcharge: '+esc(x.n),m(x.a)];})).concat([['<b>QUOTE</b>','<b>'+m(C.quote)+'</b>'],['Profit on this quote',m(C.profit)],['Margin on this quote',(Math.round(C.margin*1000)/10)+'%'],['Quote per cubic yard',m(C.perYd)]]);
+  $('t-cost').querySelector('tbody').innerHTML=rows.map(function(r,i){return '<tr'+(r[0].indexOf('QUOTE')>=0?' class="total"':'')+'><td>'+(i===0||r[0].indexOf('<b>')===0||r[0].indexOf('Surcharge:')===0?r[0]:esc(r[0]))+'</td><td class="n">'+r[1]+'</td></tr>';}).join('');
+  $('w-frac').hidden=S.j.mode!=='frac';$('w-cuyd').hidden=S.j.mode!=='cuyd';$('l-dfee').textContent=S.s.dmode==='ton'?'Dump fee per ton':'Dump fee per full load';$('w-tpy').hidden=S.s.dmode!=='ton';save();}
+function renderSur(){$('sur').innerHTML=S.sur.map(function(x,i){return '<label class="chk"><input type="checkbox" class="son" data-i="'+i+'"'+(S.j.on.indexOf(i)>=0?' checked':'')+'> '+esc(x.n)+' ('+m(x.a)+')</label>';}).join('')||'<div class="dim">No surcharges defined.</div>';
+  $('t-sur').querySelector('tbody').innerHTML=S.sur.map(function(x,i){return '<tr><td><input type="text" data-i="'+i+'" data-k="n" value="'+esc(x.n)+'"></td><td><input type="number" min="0" step="1" data-i="'+i+'" data-k="a" value="'+x.a+'"></td><td><button type="button" data-rm="'+i+'">Remove</button></td></tr>';}).join('');}
+$('sur').addEventListener('change',function(e){var i=e.target.getAttribute('data-i');if(i===null)return;i=+i;var k=S.j.on.indexOf(i);if(e.target.checked&&k<0)S.j.on.push(i);if(!e.target.checked&&k>=0)S.j.on.splice(k,1);render();});
+$('t-sur').addEventListener('input',function(e){var i=e.target.getAttribute('data-i');if(i===null)return;var k=e.target.getAttribute('data-k');S.sur[+i][k]=k==='n'?e.target.value:Math.max(0,nz(e.target.value));render();});
+$('t-sur').addEventListener('change',function(e){renderSur2();});
+function renderSur2(){var labels=document.querySelectorAll('#sur label.chk');S.sur.forEach(function(x,i){if(labels[i]){labels[i].lastChild.textContent=' '+x.n+' ('+m(x.a)+')';}});}
+$('t-sur').addEventListener('input',function(){renderSur2();});
+$('t-sur').addEventListener('click',function(e){var b=e.target.closest('button[data-rm]');if(!b)return;var i=+b.getAttribute('data-rm');S.sur.splice(i,1);S.j.on=S.j.on.filter(function(x){return x!==i;}).map(function(x){return x>i?x-1:x;});renderSur();render();});
+$('b-addsur').onclick=function(){S.sur.push({n:'New surcharge',a:25});renderSur();render();};
+var sm={'s-cap':'cap','s-min':'min','s-crew':'crew','s-rate':'rate','s-fuel':'fuel','s-dfee':'dfee','s-tpy':'tpy','s-margin':'margin'};
+Object.keys(sm).forEach(function(id){$(id).addEventListener('input',function(){S.s[sm[id]]=Math.max(0,nz($(id).value));render();renderSur2();});});
+$('s-dmode').addEventListener('change',function(){S.s.dmode=$('s-dmode').value;render();});$('s-cur').addEventListener('input',function(){S.s.cur=$('s-cur').value.trim()||'$';render();renderSur2();});
+var jm={'j-cust':'cust','j-addr':'addr','j-cuyd':'cuyd','j-hours':'hours','j-miles':'miles'};
+Object.keys(jm).forEach(function(id){$(id).addEventListener('input',function(){S.j[jm[id]]=(id==='j-cust'||id==='j-addr')?$(id).value:$(id).value;render();});});
+$('j-mode').addEventListener('change',function(){S.j.mode=$('j-mode').value;render();});$('j-frac').addEventListener('change',function(){S.j.frac=$('j-frac').value;render();});
+function fill(){Object.keys(sm).forEach(function(id){$(id).value=S.s[sm[id]];});$('s-dmode').value=S.s.dmode;$('s-cur').value=S.s.cur;Object.keys(jm).forEach(function(id){$(id).value=S.j[jm[id]];});$('j-mode').value=S.j.mode;$('j-frac').value=S.j.frac;renderSur();render();}
+$('b-print').onclick=function(){var C=calc();if(C.msgs.some(function(x){return x.t==='bad';}))return;var d=new Date();var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var h='<h1>Junk removal quote</h1><div>'+esc(S.j.cust||'[Customer]')+(S.j.addr?', '+esc(S.j.addr):'')+'</div><div style="font-size:12px">Quote date: '+ds+'</div><table><tbody><tr><td>Estimated load</td><td>'+(Math.round(C.vol*100)/100)+' cubic yards'+(S.j.mode==='frac'?' ('+S.j.frac+' of a truck)':'')+'</td></tr><tr><td>Junk removal, labor, hauling and disposal</td><td>'+m(C.base)+'</td></tr>'+C.sel.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+m(x.a)+'</td></tr>';}).join('')+'<tr><th>Total estimate</th><th>'+m(C.quote)+'</th></tr></tbody></table><p style="font-size:12px">This is an estimate based on the load as described. The final price depends on the volume and type of material actually removed and any access difficulties found on site. Hazardous materials are not included.</p>';
+  $('print').innerHTML=h;window.print();};
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+$('b-export').onclick=function(){dl('haulquote-settings.json',JSON.stringify(S,null,2),'application/json');};
+$('b-import').onclick=function(){$('f-import').click();};
+$('f-import').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.s||!Array.isArray(o.sur)||!o.j)throw 0;if(!confirm('Import replaces your settings and the current job. Continue?'))return;S=o;fill();}catch(e){alert('That file is not a HaulQuote export.');}};r.readAsText(f);this.value='';});
+$('b-reset').onclick=function(){if(confirm('Reset all costs, surcharges and the job to the example defaults?')){S=def();fill();}};
+fill();
+})();
+</script>
+</body>
+</html>

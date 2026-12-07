@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261206-A01",
+  "name": "RecallBoard: Overdue Service Recall and Reminder List (admin only)",
+  "slug": "recallboard-overdue-service-recall-reminder-list",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "17 unit + browser tests pass at 375px and 1280px (Chromium only). Evidence low; admin only."
+ },
+ {
+  "id": "d20261206-A03",
+  "name": "Clinic Supply Inventory Turns and Expiry Sheet (admin only)",
+  "slug": "clinic-supply-inventory-turns-expiry-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "Built by lane A S4b before this S2 run reached it; this stage did not re-test it (own parallel A03 build discarded to avoid conflict). See its qa-report.md."
+ },
+ {
+  "id": "d20261206-A06",
+  "name": "First90: New Caregiver Onboarding and Early-Exit Tracker (admin only)",
+  "slug": "first90-caregiver-onboarding-early-exit-tracker",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "24 unit + browser tests pass at 375px and 1280px (Chromium only; 8 consecutive green runs). Turnover uses average of first-day and end-of-period headcount. No benchmarks asserted."
+ },
+ {
+  "id": "d20261206-A08",
+  "name": "Caregiver Payroll Week Check Sheet (admin only)",
+  "slug": "caregiver-payroll-week-check-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "Built by lane A S4b before this S2 run reached it; this stage did not re-test it (own parallel A03 build discarded to avoid conflict). See its qa-report.md."
+ },
+ {
+  "id": "d20261206-A11",
+  "name": "CoachMath: Packages, Retention and Platform Fee Planner",
+  "slug": "coachmath-packages-retention-platform-fee-planner",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Built by lane A S4b before this S2 run reached it; this stage did not re-test it (own parallel A03 build discarded to avoid conflict). See its qa-report.md."
+ }
+]

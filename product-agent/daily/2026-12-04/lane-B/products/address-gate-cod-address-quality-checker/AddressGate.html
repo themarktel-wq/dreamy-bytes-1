@@ -83,7 +83,7 @@ document.getElementById('clear').onclick=function(){['name','phone','addr','city
 document.getElementById('runBatch').onclick=runBatch;
 document.getElementById('exp').onclick=function(){var b=new Blob([csvOut()],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='address-gate-results.csv';document.body.appendChild(a);a.click();a.remove()};
 document.getElementById('resetSet').onclick=function(){SET=Object.assign({},DEF);saveSet();drawSet()};
-Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.onclick=function(){var t=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(t)}catch(e){}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.onclick=function(){var t=document.getElementById(b.dataset.copy).textContent;window.__lastCopy=t;var done=function(ok){b.textContent=ok?'Copied':'Select and copy manually';setTimeout(function(){b.textContent='Copy'},1500)};var fb=function(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();done(ok)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fb)}else fb()}});
 document.getElementById('batch').value='name,phone,address,city\nAli Raza,0300-1234567,"House 12, Street 5, Block C, Gulshan-e-Iqbal, near Al-Noor Masjid",Karachi\nSana Malik,+92 321 7654321,Shop 4 main market,Lahore\nHamza,0211234567,Lahore,';
 drawSet();
 </script></body></html>

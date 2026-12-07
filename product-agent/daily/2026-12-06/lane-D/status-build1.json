@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261206-D01",
+  "name": "Room Revenue and Channel Take-Home Sheet",
+  "slug": "room-revenue-channel-take-home-sheet",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261206-D02",
+  "name": "Cancellation and Deposit Policy Builder",
+  "slug": "cancellation-deposit-policy-builder",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261206-D06",
+  "name": "Site Rate Card and Seasonal Pricing Planner",
+  "slug": "site-rate-card-seasonal-pricing-planner",
+  "state": "delivered",
+  "type": "xlsx",
+  "software": false,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261206-D08",
+  "name": "Site Grid and No-Show Release Board",
+  "slug": "site-grid-no-show-release-board",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ },
+ {
+  "id": "d20261206-D11",
+  "name": "Case Document Checklist and Status Board",
+  "slug": "case-document-checklist-board",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA passed; see qa-report.md"
+ }
+]

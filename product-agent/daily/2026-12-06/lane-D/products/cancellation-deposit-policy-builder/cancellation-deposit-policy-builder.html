@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cancellation and Deposit Policy Builder</title>
+<style>
+:root{--a:#9a3412;--bg:#fffaf5;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:960px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}input[type=checkbox]{width:auto}textarea{min-height:140px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin:4px 0}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.big{font-size:26px;font-weight:700}
+.doc{border:2px solid var(--a);border-radius:12px;padding:16px;background:#fff}.doc h3{margin:0 0 8px;color:var(--a)}.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px;font-size:14px}
+#toast{pointer-events:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Cancellation and Deposit Policy Builder</h1><small>Set your rules once. Type any booking and cancellation date to see the exact fee.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='cancelDepositBuilder.v1';
+function defS(){return {pol:{name:'Our B&B',deposit:{unit:'pct',value:30,dueDays:7},tiers:[{min:30,unit:'pct',value:0},{min:14,unit:'pct',value:50},{min:0,unit:'pct',value:100}],noShow:{unit:'pct',value:100},whole:{on:true,extra:14}},
+  calc:{total:600,nights:3,arrive:'',booked:'',cancel:'',whole:false,noshow:false,paid:0},ledger:[],lastId:0}}
+var S=defS(),tab='policy';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=new Date(utc(s)+n*86400000);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function sortedTiers(p){return p.tiers.slice().sort(function(a,b){return b.min-a.min})}
+function charge(unit,value,total,nights){if(unit==='nights'){var per=nights>0?total/nights:0;return r2(Math.min(total,per*Math.min(+value,nights)))}return r2(Math.min(total,total*(+value)/100))}
+function tierFor(p,daysBefore){var ts=sortedTiers(p),pick=null;for(var i=0;i<ts.length;i++){if(daysBefore>=ts[i].min){pick=ts[i];break}}return pick||ts[ts.length-1]}
+function cancelFee(p,c){
+  var total=+c.total||0,nights=+c.nights||0;
+  if(c.noshow){return {fee:charge(p.noShow.unit,p.noShow.value,total,nights),rule:'No-show: '+ruleText(p.noShow),days:null,warn:''}}
+  if(!c.arrive||!c.cancel)return {fee:0,rule:'',days:null,warn:'Enter the arrival and cancellation dates.'};
+  var days=daysBetween(c.cancel,c.arrive),eff=days-(p.whole.on&&c.whole?(+p.whole.extra||0):0),warn='';
+  if(days<0){warn='The cancellation date is after arrival: use the no-show option instead.';eff=Math.min(eff,0)}
+  var t=tierFor(p,Math.max(eff,0));
+  return {fee:charge(t.unit,t.value,total,nights),rule:(eff<0?'Less than the minimum notice: ':'')+tierText(t)+(p.whole.on&&c.whole?' (whole-house: counted as '+eff+' days)':''),days:days,eff:eff,warn:warn,tier:t}}
+function ruleText(r){return r.unit==='nights'?r.value+' night'+(+r.value===1?'':'s'):r.value+'% of the stay'}
+function tierText(t){return t.min+'+ days before arrival: '+(+t.value===0?'no charge':ruleText(t))}
+function depositDue(p,total,nights,booked,arrive){var d=p.deposit,amt=charge(d.unit,d.value,total,nights),due=booked?addDays(booked,+d.dueDays||0):'';if(due&&arrive&&due>arrive)due=arrive;return {amount:amt,due:due}}
+function settle(fee,paid){paid=+paid||0;return {refund:r2(Math.max(0,paid-fee)),owed:r2(Math.max(0,fee-paid))}}
+function addLedger(ref,date,type,amount){var e={id:nid(),ref:ref,date:date,type:type,amount:+amount||0};S.ledger.push(e);return e}
+function held(){var h=0;S.ledger.forEach(function(e){h+=e.type==='received'?e.amount:-e.amount});return r2(h)}
+function heldByRef(){var m={};S.ledger.forEach(function(e){m[e.ref]=r2((m[e.ref]||0)+(e.type==='received'?e.amount:-e.amount))});return m}
+function wording(p){var d=p.deposit,t=sortedTiers(p),L=[];
+  L.push(p.name+' - Booking, Deposit and Cancellation Policy','');
+  L.push('Deposit: a deposit of '+(d.unit==='pct'?d.value+'% of the total stay':d.value+' night'+(+d.value===1?'':"s")+"' charge")+' is due within '+d.dueDays+' days of booking to secure your reservation. The balance is due on arrival unless agreed otherwise.','');
+  L.push('Cancellations (days counted before the arrival date):');t.forEach(function(x,i){var next=t[i-1];L.push('- '+(next?x.min+' to '+(next.min-1)+' days: ':x.min+' or more days: ')+(+x.value===0?'no charge.':ruleText(x)+' is charged.'))});L.push('');
+  L.push('No-show: if you do not arrive and have not told us, '+ruleText(p.noShow)+' is charged.','');
+  if(p.whole.on)L.push('Whole-house bookings: please add '+p.whole.extra+' days to each notice period above.','');
+  L.push('Any deposit paid is applied first to a cancellation charge; the rest is refunded. We may waive charges in emergencies at our discretion.','','This is our policy wording. Rules about deposits and cancellations differ by place, so check local consumer rules.');return L.join('\n')}
+function sample(){S=defS();S.calc={total:600,nights:3,arrive:'2026-09-20',booked:'2026-07-01',cancel:'2026-09-10',whole:false,noshow:false,paid:180};addLedger('REF-101','2026-07-01','received',180);addLedger('REF-102','2026-07-05','received',240);addLedger('REF-101','2026-09-10','kept',150);addLedger('REF-101','2026-09-10','refunded',30)}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function ledgerCsv(){return [['date','booking_ref','type','amount']].concat(S.ledger.map(function(e){return [e.date,e.ref,e.type,e.amount]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['policy','Policy'],['calc','Fee calculator'],['ledger','Deposit ledger'],['word','Wording'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function unitSel(attr,u){return '<select '+attr+'><option value="pct"'+(u==='pct'?' selected':'')+'>% of the stay</option><option value="nights"'+(u==='nights'?' selected':'')+'>nights</option></select>'}
+function vPolicy(){var P=S.pol,h='<div class="card"><h2>Your property</h2><div class="row"><div><label>Name (for the wording)</label><input data-p="name" value="'+esc(P.name)+'"></div></div></div>';
+  h+='<div class="card"><h2>Deposit</h2><div class="row"><div><label>Deposit is</label>'+unitSel('data-dep="unit"',P.deposit.unit)+'</div><div><label>Amount</label><input data-dep="value" type="number" min="0" step="1" value="'+P.deposit.value+'"></div><div><label>Due within (days of booking)</label><input data-dep="dueDays" type="number" min="0" value="'+P.deposit.dueDays+'"></div></div></div>';
+  h+='<div class="card"><h2>Cancellation tiers</h2><p class="mut">The tier with the largest "days before arrival" that is not more than the notice given applies. Example values shown: set your own.</p>';
+  P.tiers.forEach(function(t,i){h+='<div class="row" style="margin-bottom:6px"><div><label>At least this many days before arrival</label><input data-t="'+i+'" data-f="min" type="number" min="0" value="'+t.min+'"></div><div><label>Charge</label>'+unitSel('data-t="'+i+'" data-f="unit"',t.unit)+'</div><div><label>Amount (0 = free)</label><input data-t="'+i+'" data-f="value" type="number" min="0" step="1" value="'+t.value+'"></div><div><button class="b g" data-act="deltier" data-id="'+i+'">Remove</button></div></div>'});
+  h+='<p><button class="b g" data-act="addtier">Add a tier</button></p><div class="row"><div><label>No-show charge</label>'+unitSel('data-ns="unit"',P.noShow.unit)+'</div><div><label>Amount</label><input data-ns="value" type="number" min="0" step="1" value="'+P.noShow.value+'"></div></div>';
+  h+='<label class="ck" style="margin-top:8px"><input type="checkbox" data-wh="on"'+(P.whole.on?' checked':'')+'> Whole-house bookings need longer notice</label><div class="row"><div><label>Extra days of notice for whole-house bookings</label><input data-wh="extra" type="number" min="0" value="'+P.whole.extra+'"></div></div></div>';return h}
+function fld(k,label,type,extra){return '<div><label>'+label+'</label><input data-c="'+k+'" type="'+(type||'number')+'" value="'+esc(S.calc[k])+'" '+(extra||'')+'></div>'}
+function vCalc(){var C=S.calc;return '<div class="card"><h2>Booking</h2><div class="row">'+fld('total','Total stay ($)','number','min="0" step="1"')+fld('nights','Nights','number','min="1" step="1"')+fld('paid','Deposit or payments received ($)','number','min="0" step="1"')+'</div><div class="row" style="margin-top:6px">'+fld('booked','Booking date','date')+fld('arrive','Arrival date','date')+fld('cancel','Cancellation date','date')+'</div><div class="row"><label class="ck"><input type="checkbox" data-c="whole"'+(C.whole?' checked':'')+'> Whole-house booking</label><label class="ck"><input type="checkbox" data-c="noshow"'+(C.noshow?' checked':'')+'> Guest did not arrive (no-show)</label></div></div><div id="out">'+outHtml()+'</div>'}
+function outHtml(){var C=S.calc,P=S.pol,r=cancelFee(P,C),dp=depositDue(P,+C.total,+C.nights,C.booked,C.arrive),st=settle(r.fee,C.paid),h='';
+  h+='<div class="card"><h2>Result</h2>'+(r.warn?'<div class="warn">'+esc(r.warn)+'</div>':'')+'<div class="row"><div><span class="mut">Cancellation charge</span><div class="big">'+money(r.fee)+'</div></div><div><span class="mut">Refund to guest</span><div class="big">'+money(st.refund)+'</div></div><div><span class="mut">Guest still owes</span><div class="big">'+money(st.owed)+'</div></div></div><p class="mut">'+(r.days!=null?r.days+' days before arrival. ':'')+esc(r.rule)+'</p>';
+  h+='<p class="mut">Deposit under your rule: '+money(dp.amount)+(dp.due?' due by '+dp.due:'')+'.</p><p><button class="b" data-act="tolegder">Record in ledger: charge kept and refund</button></p></div>';return h}
+function vLedger(){var hm=heldByRef(),h='<div class="card"><h2>Add an entry</h2><div class="row"><div><label>Booking reference (no guest names needed)</label><input id="l_ref"></div><div><label>Date</label><input type="date" id="l_date" value="'+iso(new Date())+'"></div><div><label>Type</label><select id="l_type"><option value="received">Deposit received</option><option value="kept">Kept (cancellation charge)</option><option value="refunded">Refunded</option></select></div><div><label>Amount ($)</label><input id="l_amt" type="number" min="0" step="0.01"></div></div><p><button class="b" data-act="addledger">Add</button></p></div>';
+  h+='<div class="card"><h2>Held right now: '+money(held())+'</h2><p class="mut">Held = deposits received - kept - refunded.</p><div class="wrap"><table><tr><th>Ref</th><th class="n">Held</th></tr>'+Object.keys(hm).sort().map(function(k){return '<tr><td>'+esc(k)+'</td><td class="n">'+money(hm[k])+'</td></tr>'}).join('')+'</table></div></div>';
+  h+='<div class="card wrap"><h2>Entries</h2><table><tr><th>Date</th><th>Ref</th><th>Type</th><th class="n">Amount</th><th></th></tr>'+S.ledger.slice().reverse().map(function(e){return '<tr><td>'+e.date+'</td><td>'+esc(e.ref)+'</td><td>'+e.type+'</td><td class="n">'+money(e.amount)+'</td><td><button class="b g" data-act="delledger" data-id="'+e.id+'">x</button></td></tr>'}).join('')+'</table><p><button class="b g" data-act="expcsv">Download CSV</button></p></div>';return h}
+function vWord(){var w=wording(S.pol);return '<div class="card noprint"><p><button class="b" data-act="print">Print policy</button></p></div><div class="doc"><h3>'+esc(w.split('\n')[0])+'</h3><pre style="white-space:pre-wrap;font:inherit;margin:0">'+esc(w.split('\n').slice(2).join('\n'))+'</pre></div><div class="card noprint" style="margin-top:10px"><h2>Email text (select and copy)</h2><textarea readonly onclick="this.select()">'+esc('Hello,\n\nThank you for booking with '+S.pol.name+'. Here is our policy:\n\n'+w.split('\n').slice(2).join('\n')+'\n\nBest wishes')+'</textarea></div>'}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="reset">Reset policy to examples</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">This tool applies the rules you enter. It is not legal advice: rules about deposits, cancellation charges and consumer rights differ by place, so check yours. The example tiers are not a recommendation.</p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={policy:vPolicy,calc:vCalc,ledger:vLedger,word:vWord,data:vData}[tab]()}
+function renderOut(){var o=document.getElementById('out');if(o)o.innerHTML=outHtml()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='addtier'){S.pol.tiers.push({min:0,unit:'pct',value:0})}else if(a==='deltier'){if(S.pol.tiers.length>1)S.pol.tiers.splice(id,1)}
+  else if(a==='tolegder'){var r=cancelFee(S.pol,S.calc),st=settle(r.fee,S.calc.paid),d=S.calc.cancel||iso(new Date());addLedger('(this booking)',d,'kept',Math.min(r.fee,+S.calc.paid||0));if(st.refund>0)addLedger('(this booking)',d,'refunded',st.refund);toast('Added to the ledger: rename the reference on your records');}
+  else if(a==='addledger'){if(!val('l_ref').trim()||!(+val('l_amt')>0)){toast('Enter a reference and an amount');return}addLedger(val('l_ref').trim(),val('l_date'),val('l_type'),val('l_amt'));toast('Added')}
+  else if(a==='delledger'){S.ledger=S.ledger.filter(function(x){return x.id!==id})}
+  else if(a==='print'){window.print();return}
+  else if(a==='expcsv'){download('deposit-ledger.csv',ledgerCsv(),'text/csv');return}
+  else if(a==='sample'){if(!S.ledger.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='reset'){if(confirm('Reset the policy to the example rules?'))S.pol=defS().pol}
+  else if(a==='expjson'){download('policy-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+function applyField(t){var k,v=t.type==='checkbox'?t.checked:t.value;
+  if((k=t.getAttribute('data-c'))){S.calc[k]=(t.type==='checkbox'||t.type==='date')?v:(+v||0);if(t.type==='date')S.calc[k]=v;save();renderOut();return true}
+  if((k=t.getAttribute('data-p'))){S.pol[k]=v;save();return true}
+  if((k=t.getAttribute('data-dep'))){S.pol.deposit[k]=k==='unit'?v:Math.max(0,+v||0);save();return true}
+  if(t.hasAttribute('data-t')){var tt=S.pol.tiers[+t.getAttribute('data-t')],f=t.getAttribute('data-f');tt[f]=f==='unit'?v:Math.max(0,+v||0);save();return true}
+  if((k=t.getAttribute('data-ns'))){S.pol.noShow[k]=k==='unit'?v:Math.max(0,+v||0);save();return true}
+  if((k=t.getAttribute('data-wh'))){S.pol.whole[k]=k==='on'?t.checked:Math.max(0,+v||0);save();return true}
+  return false}
+document.addEventListener('input',function(e){var t=e.target;if(t.type==='checkbox'||t.tagName==='SELECT'||t.type==='file')return;applyField(t)});
+document.addEventListener('change',function(e){var t=e.target;   /* text and number fields are applied on input only: re-rendering on change would swallow the first click on a button */
+  if(t.type==='checkbox'||t.tagName==='SELECT'){if(applyField(t))return}else if(t.type!=='file')return;
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.pol)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.PolicyApp={S:function(){return S},reset:function(){S=defS()},cancelFee:cancelFee,tierFor:tierFor,charge:charge,depositDue:depositDue,settle:settle,addLedger:addLedger,held:held,heldByRef:heldByRef,wording:wording,ledgerCsv:ledgerCsv,sample:sample,render:render};
+load();render();
+</script></body></html>

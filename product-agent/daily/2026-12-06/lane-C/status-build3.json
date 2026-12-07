@@ -1,0 +1,38 @@
+[
+ {
+  "id": "d20261206-C11",
+  "name": "BedMetrics: Occupancy, ADR, RevPAR and Channel Cost Sheet",
+  "slug": "bedmetrics-occupancy-adr-revpar-channel-cost-sheet",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261206c3/lanec3.py). Recalculated with LibreOffice headless: 1,922 formulas, zero errors, 56 value checks computed independ"
+ },
+ {
+  "id": "d20261206-C12",
+  "name": "LinenPar Planner: Linen Sets, Laundry Cost per Guest Night",
+  "slug": "linenpar-planner-linen-sets-laundry-cost-per-guest-night",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261206c3/lanec3.py). Recalculated with LibreOffice headless: 50 formulas, zero errors, 27 value checks computed independent"
+ },
+ {
+  "id": "d20261206-C13",
+  "name": "DirectVsOTA: Channel Rate and Net Revenue Calculator",
+  "slug": "directvsota-channel-rate-net-revenue-calculator",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261206_directvsota.test.js: 33 checks pass (list rate = net / (1 - fees) with rounding to 0.01, 0.50, 1 and 5 incl. e"
+ },
+ {
+  "id": "d20261206-C14",
+  "name": "Turnover Board: Room Status and Housekeeping Checklist",
+  "slug": "turnover-board-room-status-housekeeping-checklist",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261206_turnoverboard.test.js: 43 checks pass (state rules: cannot ready a dirty room, cannot inspect without cleaning"
+ }
+]

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Document Checklist and Status Board</title>
+<style>
+:root{--a:#1d4ed8;--bg:#f6f8ff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+.banner{background:#fef3c7;border-bottom:1px solid #fcd34d;padding:8px 14px;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:1000px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}textarea{min-height:110px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.bar{height:8px;background:#dbeafe;border-radius:4px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--a)}
+#toast{pointer-events:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast,.banner{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Case Document Checklist and Status Board</h1><small>Keep every case moving: what is missing, what does not match and what is due.</small></header>
+<div class="banner"><b>Administrative tracking tool only.</b> It is not legal or immigration advice, does not check eligibility and makes no claim about outcomes. It ships with no official checklists: copy each category's document list from the official source and record where and when you checked it. Use client IDs or initials, not full names. Data stays in this browser on this device.</div>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='caseChecklistBoard.v1',STATUS=['needed','received','checked','translated/certified','submitted'];
+function defS(){return {templates:[],cases:[],rules:{def:6,byDest:{}},set:{today:null,dueSoon:7,stuck:5},lastId:0,sel:null}}
+var S=defS(),tab='board';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function today(){return S.set.today||iso(new Date())}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function daysBetween(a,b){return Math.round((utc(b)-utc(a))/86400000)}
+function addMonths(s,n){var p=s.split('-'),y=+p[0],m=+p[1]-1+n,d=+p[2];y+=Math.floor(m/12);m=((m%12)+12)%12;var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return y+'-'+('0'+(m+1)).slice(-2)+'-'+('0'+Math.min(d,last)).slice(-2)}
+function nid(){return ++S.lastId}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2600)}
+/* ---------- pure logic ---------- */
+function cas(id){return S.cases.filter(function(c){return c.id===id})[0]}
+function tpl(cat){return S.templates.filter(function(t){return t.category===cat})[0]}
+function looksLikeName(v){return /\s.*\s/.test(v.trim())||v.trim().length>20}
+function addTemplate(o){var items=(Array.isArray(o.items)?o.items:String(o.items||'').split('\n')).map(function(x){return x.trim()}).filter(Boolean);var t=S.templates.filter(function(x){return x.category===o.category})[0];if(t){t.items=items;t.source=o.source||'';t.checked=o.checked||'';return t}
+  t={id:nid(),category:o.category,source:o.source||'',checked:o.checked||'',items:items};S.templates.push(t);return t}
+function addCase(o){var t=tpl(o.category),d=today();var c={id:nid(),cid:o.cid,category:o.category||'',dest:o.dest||'',deadline:o.deadline||'',planned:o.planned||'',expiry:o.expiry||'',items:(t?t.items:[]).map(function(n){return {name:n,status:'needed',since:d}}),docs:[]};S.cases.push(c);return c}
+function setStatus(cid,idx,status,date){var c=cas(cid);if(!c||!c.items[idx]||STATUS.indexOf(status)<0)return false;c.items[idx].status=status;c.items[idx].since=date||today();return true}
+function progress(c){var n=c.items.length,sub=c.items.filter(function(i){return i.status==='submitted'}).length,rec=c.items.filter(function(i){return i.status!=='needed'}).length;return {total:n,submitted:sub,received:rec,done:n>0&&sub===n,pct:n?Math.round(rec/n*100):0}}
+function deadlineFlag(c,t){if(progress(c).done)return {flag:'done',days:null};if(!c.deadline)return {flag:'none',days:null};var days=daysBetween(t,c.deadline);if(days<0)return {flag:'overdue',days:days};if(days<=+S.set.dueSoon)return {flag:'due soon',days:days};return {flag:'ok',days:days}}
+function stuckItems(c,t){if(progress(c).done)return [];return c.items.filter(function(i){return (i.status==='needed'||i.status==='received')&&daysBetween(i.since,t)>=+S.set.stuck})}
+function validity(c){if(!c.planned||!c.expiry)return null;var key=(c.dest||'').trim().toLowerCase(),months=S.rules.byDest[key]!=null?+S.rules.byDest[key]:+S.rules.def,req=addMonths(c.planned,months);return {months:months,requiredUntil:req,ok:c.expiry>=req}}
+function normName(v){return String(v||'').toLowerCase().replace(/\s+/g,' ').trim()}
+function normPass(v){return String(v||'').toUpperCase().replace(/[\s-]/g,'')}
+function normDob(v){return String(v||'').trim()}
+function mismatches(c){var out=[],F=[['name','Name',normName],['passport','Passport number',normPass],['dob','Date of birth',normDob]];
+  F.forEach(function(f){var vals={},list=[];c.docs.forEach(function(d){var raw=d[f[0]],n=f[2](raw);if(!n)return;(vals[n]=vals[n]||[]).push(d.label);list.push({label:d.label,value:raw})});if(Object.keys(vals).length>1)out.push({field:f[1],values:list})});return out}
+function addDoc(cid,o){var c=cas(cid);if(!c)return null;var d={id:nid(),label:o.label||'Document',name:o.name||'',passport:o.passport||'',dob:o.dob||''};c.docs.push(d);return d}
+function summary(t){t=t||today();var r={overdue:[],soon:[],stuck:[],validity:[],mismatch:[]};S.cases.forEach(function(c){var f=deadlineFlag(c,t).flag;if(f==='overdue')r.overdue.push(c);else if(f==='due soon')r.soon.push(c);if(stuckItems(c,t).length)r.stuck.push(c);var v=validity(c);if(v&&!v.ok)r.validity.push(c);if(mismatches(c).length)r.mismatch.push(c)});return r}
+function sample(){S=defS();S.set.today='2026-12-01';
+  addTemplate({category:'Example category (SAMPLE only: replace with the official list)',source:'(paste the official source URL)',checked:'',items:['Passport copy','Photo','Application form','Proof of funds','Invitation or booking letter']});var cat=S.templates[0].category;
+  var A=addCase({cid:'AK-01',category:cat,dest:'Xland',deadline:'2026-12-01',planned:'2027-03-15',expiry:'2027-09-15'});A.items.forEach(function(i){i.since='2026-11-26'});
+  var B=addCase({cid:'BM-02',category:cat,dest:'Xland',deadline:'2026-11-30',planned:'2027-03-15',expiry:'2027-09-14'});B.items.forEach(function(i){i.status='received';i.since='2026-11-28'});
+  var C=addCase({cid:'CS-03',category:cat,dest:'Yland',deadline:'2026-12-08'});C.items.forEach(function(i){i.since='2026-11-27'});
+  var D=addCase({cid:'DT-04',category:cat,dest:'Yland',deadline:'2026-12-09'});
+  var E=addCase({cid:'EU-05',category:cat,dest:'Xland',deadline:'2026-11-01'});E.items.forEach(function(i){i.status='submitted';i.since='2026-10-20'});
+  addCase({cid:'FV-06',category:cat,dest:'Zland'});
+  addDoc(A.id,{label:'Passport',name:'Ali Khan',passport:'AB1234567',dob:'1990-05-01'});addDoc(A.id,{label:'Bank letter',name:'ali  khan',passport:'ab-1234567',dob:'1990-05-01'});
+  addDoc(B.id,{label:'Passport',name:'Bina Malik',passport:'CD7654321',dob:'1988-02-11'});addDoc(B.id,{label:'Form',name:'Bina Maliik',passport:'CD7654321',dob:'1988-02-12'})}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function parseCsv(t){var rows=[],row=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);rows.push(row);row=[];c=''}else c+=ch}
+  if(c!==''||row.length){row.push(c);rows.push(row)}return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})})}
+function importCsv(text){var rows=parseCsv(text),n=0,bad=[];if(!rows.length)return {ok:0,rejected:bad};var h=rows[0].map(function(x){return x.trim().toLowerCase()});function ix(k){return h.indexOf(k)}
+  rows.slice(1).forEach(function(r,i){var id=(r[ix('client_id')]||'').trim();if(!id){bad.push('row '+(i+2)+': no client id');return}if(looksLikeName(id)){bad.push('row '+(i+2)+': use an ID or initials');return}addCase({cid:id,category:(r[ix('category')]||'').trim(),dest:(r[ix('destination')]||'').trim(),deadline:(r[ix('deadline')]||'').trim(),planned:(r[ix('planned_return')]||'').trim(),expiry:(r[ix('passport_expiry')]||'').trim()});n++});return {ok:n,rejected:bad}}
+function casesCsv(){var t=today();return [['client_id','category','destination','deadline','deadline_status','items_total','items_submitted','stuck_items','passport_valid_until_required','passport_expiry','document_mismatches']].concat(S.cases.map(function(c){var p=progress(c),v=validity(c);return [c.cid,c.category,c.dest,c.deadline,deadlineFlag(c,t).flag,p.total,p.submitted,stuckItems(c,t).length,v?(v.ok?'ok':'FLAG: needs '+v.requiredUntil):'',c.expiry,mismatches(c).map(function(m){return m.field}).join('; ')]})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['board','Board'],['case','Case'],['add','Add case'],['tpl','Checklists'],['data','Settings and data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function flagPill(c,t){var f=deadlineFlag(c,t);return f.flag==='overdue'?'<span class="pill bad">overdue '+(-f.days)+' d</span>':f.flag==='due soon'?'<span class="pill warn">due '+(f.days===0?'today':'in '+f.days+' d')+'</span>':f.flag==='done'?'<span class="pill ok">all submitted</span>':f.flag==='ok'?'<span class="pill">due in '+f.days+' d</span>':'<span class="pill">no deadline</span>'}
+function caseLine(c,t,extra){var p=progress(c);return '<div style="border-bottom:1px solid var(--line);padding:6px 0"><b>'+esc(c.cid)+'</b> <span class="mut">'+esc(c.dest)+'</span> '+flagPill(c,t)+' <button class="b g noprint" data-act="open" data-id="'+c.id+'">Open</button>'+(extra?'<br><span class="mut">'+extra+'</span>':'')+'</div>'}
+function vBoard(){var t=today(),R=summary(t),h='<div class="card"><div class="row"><div><label>Today is</label><input type="date" id="today" value="'+t+'"></div><div><span class="pill bad">'+R.overdue.length+' overdue</span> <span class="pill warn">'+R.soon.length+' due soon</span> <span class="pill warn">'+R.stuck.length+' stuck</span> <span class="pill bad">'+R.validity.length+' passport flags</span> <span class="pill bad">'+R.mismatch.length+' mismatches</span><br><span class="mut">Due soon = within '+S.set.dueSoon+' days. Stuck = an item still needed or received for '+S.set.stuck+' days or more.</span></div></div></div>';
+  if(!S.cases.length)return h+'<div class="card"><p>No cases yet. First add the checklist for a category (Checklists tab, copied from the official source), then add cases. Or load sample data on the last tab.</p></div>';
+  function sec(title,list,fn){return '<div class="card"><h2>'+title+' ('+list.length+')</h2>'+(list.length?list.map(fn).join(''):'<p class="mut">None.</p>')+'</div>'}
+  h+=sec('Overdue',R.overdue,function(c){return caseLine(c,t,'Deadline '+c.deadline)});h+=sec('Due soon',R.soon,function(c){return caseLine(c,t,'Deadline '+c.deadline)});
+  h+=sec('Stuck items',R.stuck,function(c){return caseLine(c,t,stuckItems(c,t).map(function(i){return esc(i.name)+' ('+i.status+' for '+daysBetween(i.since,t)+' d)'}).join('; '))});
+  h+=sec('Passport validity flags',R.validity,function(c){var v=validity(c);return caseLine(c,t,'Passport valid until '+c.expiry+'; your rule ('+v.months+' months after planned return '+c.planned+') needs '+v.requiredUntil)});
+  h+=sec('Document mismatches',R.mismatch,function(c){return caseLine(c,t,mismatches(c).map(function(m){return esc(m.field)}).join(', ')+' differ between documents')});
+  h+='<div class="card wrap"><h2>All cases ('+S.cases.length+')</h2><table><tr><th>Client</th><th>Category</th><th>Progress</th><th>Deadline</th></tr>'+S.cases.map(function(c){var p=progress(c);return '<tr><td><a href="#" data-act="open" data-id="'+c.id+'">'+esc(c.cid)+'</a></td><td>'+esc(c.category)+'</td><td><div class="bar"><i style="width:'+p.pct+'%"></i></div>'+p.submitted+' of '+p.total+' submitted</td><td>'+flagPill(c,t)+'</td></tr>'}).join('')+'</table><p><button class="b g noprint" data-act="print">Print board</button></p></div>';return h}
+function vCase(){var c=cas(S.sel)||S.cases[0];if(!c)return '<div class="card">No cases yet.</div>';S.sel=c.id;var t=today(),p=progress(c),v=validity(c),mm=mismatches(c);
+  var h='<div class="card"><div class="row"><div><label>Case</label><select id="selcase">'+S.cases.map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>'+esc(x.cid)+'</option>'}).join('')+'</select></div><div>'+flagPill(c,t)+'<br><span class="mut">'+esc(c.category)+' &middot; '+esc(c.dest)+'</span></div><div><button class="b d noprint" data-act="delcase" data-id="'+c.id+'">Delete case</button></div></div></div>';
+  h+='<div class="card"><h2>Document checklist ('+p.submitted+' of '+p.total+' submitted)</h2>'+(c.items.length?'<table><tr><th>Item</th><th>Status</th><th>Since</th></tr>'+c.items.map(function(i,k){var st=(i.status==='needed'||i.status==='received')&&daysBetween(i.since,t)>=+S.set.stuck;return '<tr><td>'+esc(i.name)+(st?' <span class="pill warn">stuck</span>':'')+'</td><td><select data-st="'+c.id+'" data-i="'+k+'">'+STATUS.map(function(s){return '<option'+(i.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td>'+i.since+'</td></tr>'}).join('')+'</table>':'<p class="mut">This case has no items: add the category\'s checklist on the Checklists tab, then add the case again.</p>')+'</div>';
+  h+='<div class="card"><h2>Passport validity</h2>'+(v?(v.ok?'<span class="pill ok">meets your rule</span>':'<span class="pill bad">does not meet your rule</span>')+'<p class="mut">Rule used: passport valid for '+v.months+' months after the planned return ('+c.planned+'), i.e. until '+v.requiredUntil+'. Passport expires '+c.expiry+'. Your rule for this destination is set on the last tab; the default is an example only.</p>':'<p class="mut">Enter the planned return and passport expiry dates (Add case tab) to use the validity check.</p>')+'</div>';
+  h+='<div class="card"><h2>Document details check</h2><p class="mut">Type what each document says. Differences are flagged: it does not say which one is right. Use YYYY-MM-DD for dates.</p><div class="row"><div><label>Document</label><input id="d_label" placeholder="Passport"></div><div><label>Name as written</label><input id="d_name"></div><div><label>Passport number</label><input id="d_pass"></div><div><label>Date of birth</label><input id="d_dob" placeholder="YYYY-MM-DD"></div></div><p><button class="b" data-act="adddoc" data-id="'+c.id+'">Add document</button></p>';
+  h+=(c.docs.length?'<div class="wrap"><table><tr><th>Document</th><th>Name</th><th>Passport</th><th>DOB</th><th></th></tr>'+c.docs.map(function(d){return '<tr><td>'+esc(d.label)+'</td><td>'+esc(d.name)+'</td><td>'+esc(d.passport)+'</td><td>'+esc(d.dob)+'</td><td><button class="b g" data-act="deldoc" data-id="'+c.id+'" data-d="'+d.id+'">x</button></td></tr>'}).join('')+'</table></div>':'')+(mm.length?'<div style="margin-top:8px">'+mm.map(function(m){return '<span class="pill bad">'+esc(m.field)+' differs</span> '+m.values.map(function(x){return esc(x.label)+': '+esc(x.value)}).join(' | ')}).join('<br>')+'</div>':(c.docs.length>1?'<p><span class="pill ok">No differences found</span></p>':''))+'</div>';return h}
+function f(id,label,val,type,extra){return '<div><label>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'" '+(extra||'')+'></div>'}
+function vAdd(){return '<div class="card"><h2>Add a case</h2><div class="row">'+f('a_cid','Client ID or initials (no full names)','','text','maxlength="20"')+'<div><label>Category (its checklist is copied in)</label><select id="a_cat"><option value="">(no checklist)</option>'+S.templates.map(function(t){return '<option>'+esc(t.category)+'</option>'}).join('')+'</select></div>'+f('a_dest','Destination','')+'</div><div class="row" style="margin-top:6px">'+f('a_dead','Submission deadline','','date')+f('a_plan','Planned return date','','date')+f('a_exp','Passport expiry date','','date')+'</div><p><button class="b" data-act="addcase">Add case</button></p></div>'}
+function vTpl(){var h='<div class="card"><h2>Add or update a category checklist</h2><p class="mut">Paste the document list from the official source for this visa category. This tool does not supply requirements and they change: record the source and the date you checked.</p><div class="row">'+f('t_cat','Category name','')+f('t_src','Official source (URL or office)','')+f('t_chk','Date checked','','date')+'</div><div style="margin-top:6px"><label>Items, one per line</label><textarea id="t_items"></textarea></div><p><button class="b" data-act="addtpl">Save checklist</button></p></div>';
+  h+=S.templates.map(function(t){return '<div class="card"><b>'+esc(t.category)+'</b><br><span class="mut">Source: '+esc(t.source||'(not recorded)')+' &middot; checked '+esc(t.checked||'(date not recorded)')+'</span><ul>'+t.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul><button class="b g" data-act="deltpl" data-id="'+t.id+'">Delete</button></div>'}).join('');return h}
+function vData(){var s=S.set,bd=Object.keys(S.rules.byDest).map(function(k){return k+'='+S.rules.byDest[k]}).join(', ');return '<div class="card"><h2>Rules and alerts (examples, set your own)</h2><div class="row"><div><label>Due soon: within this many days</label><input data-set="dueSoon" type="number" min="0" value="'+s.dueSoon+'"></div><div><label>Stuck: item unchanged for this many days</label><input data-set="stuck" type="number" min="1" value="'+s.stuck+'"></div><div><label>Default passport validity after planned return (months)</label><input data-rule="def" type="number" min="0" value="'+S.rules.def+'"></div></div><div style="margin-top:6px"><label>Per-destination validity in months, e.g. Xland=3, Yland=6 (overrides the default)</label><input data-rule="byDest" value="'+esc(bd)+'"></div><p class="mut">The 6-month default is an example only: use the rule published for each destination.</p></div><div class="card"><h2>Data</h2><p class="mut">Stored only in this browser on this device. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button> <button class="b g" data-act="expcsv">Cases CSV</button></p><div class="row"><div><label>Import cases (CSV: client_id, category, destination, deadline, planned_return, passport_expiry)</label><input type="file" id="fc" accept=".csv"></div><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={board:vBoard,case:vCase,add:vAdd,tpl:vTpl,data:vData}[tab]()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}b.tagName==='A'&&e.preventDefault();
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id');
+  if(a==='open'){S.sel=id;tab='case'}
+  else if(a==='addcase'){var cid=val('a_cid').trim();if(!cid){toast('Enter a client ID');return}if(looksLikeName(cid)){toast('Use an ID or initials, not a full name');return}var c=addCase({cid:cid,category:val('a_cat'),dest:val('a_dest'),deadline:val('a_dead'),planned:val('a_plan'),expiry:val('a_exp')});S.sel=c.id;tab='case';toast('Case added')}
+  else if(a==='addtpl'){if(!val('t_cat').trim()||!val('t_items').trim()){toast('Enter a category and at least one item');return}addTemplate({category:val('t_cat').trim(),source:val('t_src'),checked:val('t_chk'),items:val('t_items')});toast('Checklist saved')}
+  else if(a==='deltpl'){S.templates=S.templates.filter(function(x){return x.id!==id})}
+  else if(a==='adddoc'){addDoc(id,{label:val('d_label'),name:val('d_name'),passport:val('d_pass'),dob:val('d_dob')})}
+  else if(a==='deldoc'){var c2=cas(id);c2.docs=c2.docs.filter(function(d){return d.id!==+b.getAttribute('data-d')})}
+  else if(a==='delcase'){if(confirm('Delete this case?')){S.cases=S.cases.filter(function(x){return x.id!==id});S.sel=null}}
+  else if(a==='print'){window.print();return}
+  else if(a==='sample'){if(!S.cases.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('case-board-backup.json',JSON.stringify(S),'application/json');return}else if(a==='expcsv'){download('cases.csv',casesCsv(),'text/csv');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+document.addEventListener('change',function(e){var t=e.target,k;
+  if(t.id==='today'){S.set.today=t.value||null;save();render();return}if(t.id==='selcase'){S.sel=+t.value;render();return}
+  if(t.hasAttribute('data-st')){setStatus(+t.getAttribute('data-st'),+t.getAttribute('data-i'),t.value);save();render();return}
+  if((k=t.getAttribute('data-set'))){S.set[k]=Math.max(0,+t.value||0);save();return}
+  if((k=t.getAttribute('data-rule'))){if(k==='def')S.rules.def=Math.max(0,+t.value||0);else{var m={};t.value.split(',').forEach(function(p){var kv=p.split('=');if(kv.length===2&&!isNaN(+kv[1]))m[kv[0].trim().toLowerCase()]=+kv[1]});S.rules.byDest=m}save();return}
+  if(t.id==='fc'&&t.files[0]){var r=new FileReader();r.onload=function(){var res=importCsv(r.result);save();render();toast(res.ok+' imported, '+res.rejected.length+' rejected')};r.readAsText(t.files[0]);return}
+  if(t.id==='fj'&&t.files[0]){var r2=new FileReader();r2.onload=function(){try{var o=JSON.parse(r2.result);if(!o.cases)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r2.readAsText(t.files[0])}});
+window.CaseApp={S:function(){return S},reset:function(){S=defS()},addTemplate:addTemplate,addCase:addCase,setStatus:setStatus,progress:progress,deadlineFlag:deadlineFlag,stuckItems:stuckItems,validity:validity,mismatches:mismatches,addDoc:addDoc,summary:summary,importCsv:importCsv,casesCsv:casesCsv,addMonths:addMonths,looksLikeName:looksLikeName,sample:sample,render:render};
+load();render();
+</script></body></html>
