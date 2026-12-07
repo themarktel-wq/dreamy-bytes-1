@@ -1,0 +1,35 @@
+// Playwright (Chromium) test for WishlistMath. usage: node d20261205_wishlistmath.test.js <path-to-html>
+const { chromium } = require('playwright'); const fs = require('fs'); const os = require('os'); const path = require('path');
+const file = path.resolve(process.argv[2]); let fails = 0, n = 0;
+const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
+const near = (a, b, t = 0.01) => typeof a === 'number' && Math.abs(a - b) <= t;
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1200, height: 900 } }); const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('dialog', d => d.accept());
+  const U = 'file://' + file; await p.goto(U); await p.evaluate(() => localStorage.clear()); await p.goto(U);
+  const C = () => p.evaluate(() => window.__wl.calc());
+  const ref = (W, c, mult, price, d, rf, sh, tx) => { const u = W * c / 100 * mult, g = u * price * (1 - d / 100), a = g * (1 - rf / 100), af = a * (1 - sh / 100); return { u, g, net: af * (1 - tx / 100) }; };
+  let r = await C(); const m = ref(10000, 22, 1.8, 14.99, 15, 8, 30, 25), w = ref(10000, 22, 1, 14.99, 15, 8, 30, 25);
+  ok(near(r.med.month.units, m.u) && near(r.med.week.units, 2200), 'median: 2,200 units in week 1, ' + m.u.toFixed(0) + ' in month 1');
+  ok(near(r.med.month.gross, m.g) && near(r.med.month.net, m.net) && near(r.med.week.net, w.net), 'gross and net match an independent calculation (month net ' + m.net.toFixed(2) + ')');
+  const lo = ref(10000, 6, 1.8, 14.99, 15, 8, 30, 25), hi = ref(10000, 27, 1.8, 14.99, 15, 8, 30, 25); ok(near(r.low.month.net, lo.net) && near(r.high.month.net, hi.net), 'low and high scenarios');
+  ok(near(r.med.month.gross - r.med.month.refunds - r.med.month.platform - r.med.month.tax, r.med.month.net), 'rows add up: gross - refunds - platform - tax = net');
+  ok(near(r.perUnit, 14.99 * .85 * .92 * .7 * .75), 'net per unit sold');
+  const need = await p.evaluate(() => window.__wl.need(22)); ok(near(need, 20000 / (14.99 * .85 * .92 * .7 * .75) / (.22 * 1.8), 0.01), 'wishlists needed for a 20,000 target at median');
+  ok(near(r.med.month.net * 0 + (need * .22 * 1.8 * 14.99 * .85 * .92 * .7 * .75), 20000, 0.01), 'feeding the needed wishlists back gives the target');
+  await p.fill('#tg', '0'); ok((await p.textContent('#tb2')).includes('0'), 'target 0 handled'); await p.fill('#tg', '20000');
+  await p.fill('#f-wishlists', '50000'); r = await C(); ok(near(r.med.week.units, 11000), 'changing wishlists scales units');
+  await p.fill('#f-share', '0'); await p.fill('#f-tax', '0'); await p.fill('#f-refund', '0'); await p.fill('#f-disc', '0'); await p.fill('#f-wishlists', '1000'); await p.fill('#f-price', '10'); r = await C(); ok(near(r.med.week.net, 220 * 10), 'no deductions: net = units x price');
+  await p.fill('#f-disc', '100'); r = await C(); ok(near(r.med.month.net, 0) && near(r.perUnit, 0), '100% discount gives zero net'); ok((await p.textContent('#tb2')).includes('n/a'), 'wishlists needed is n/a when net per unit is zero');
+  await p.fill('#f-disc', '15'); await p.fill('#f-share', '-5'); ok((await p.getAttribute('#f-share', 'class')).includes('bad') && (await p.textContent('#err')).includes('Fix the red'), 'negative share flagged'); ok((await C()) === null && (await p.textContent('#tb')).includes('Fix the red'), 'no results while invalid');
+  await p.fill('#f-share', '30'); await p.fill('#f-refund', '150'); ok((await p.getAttribute('#f-refund', 'class')).includes('bad'), 'refund above 100 flagged'); await p.fill('#f-refund', '8');
+  await p.fill('#f-wishlists', ''); ok((await p.getAttribute('#f-wishlists', 'class')).includes('bad'), 'empty wishlists flagged'); await p.fill('#f-wishlists', '10000');
+  const px = await p.evaluate(() => { const c = document.getElementById('cv'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] !== d[i + 1] || d[i + 1] !== d[i + 2]) k++; return k; }); ok(px > 2000, 'bar chart drawn (' + px + ' coloured px)');
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#btn-csv')]); const cp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wl-')), 'x.csv'); await dl.saveAs(cp); const csv = fs.readFileSync(cp, 'utf8'); ok(csv.startsWith('Input,Value') && csv.includes('Month-1 net'), 'CSV export');
+  await p.fill('#f-price', '19.99'); await p.goto(U); ok((await p.inputValue('#f-price')) === '19.99', 'values persist');
+  await p.click('#btn-reset'); ok((await p.inputValue('#f-price')) === '14.99', 'reset'); await p.evaluate(() => localStorage.setItem('wishlistmath_v1', '{"price":"x"}')); await p.goto(U); ok((await p.inputValue('#f-price')) === '14.99', 'corrupted data falls back');
+  ok((await p.textContent('.note')).includes('not predictions'), 'disclaimer shown');
+  await p.setViewportSize({ width: 390, height: 800 }); ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= 391, 'no horizontal overflow at 390 px');
+  ok(errs.length === 0, 'no console errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
+  console.log(fails ? fails + ' FAILED of ' + n : 'ALL ' + n + ' PASSED'); await b.close(); process.exit(fails ? 1 : 0);
+})();
