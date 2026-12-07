@@ -1,0 +1,807 @@
+[
+ {
+  "id": "d20261206-D01",
+  "file": "out/d20261206-D01.xlsx",
+  "checks": [
+   [
+    "Monthly",
+    "D6",
+    120,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "E6",
+    23,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "F6",
+    2928,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "G6",
+    0.191667,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "H6",
+    127.304348,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "I6",
+    24.4,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "J6",
+    255.9,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "K6",
+    2672.1,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "L6",
+    0.087398,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "D7",
+    124,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "E7",
+    25,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "F7",
+    3167,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "G7",
+    0.201613,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "H7",
+    126.68,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "I7",
+    25.540323,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "J7",
+    214.35,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "K7",
+    2952.65,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "L7",
+    0.067682,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "D8",
+    120,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "E8",
+    29,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "F8",
+    3573,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "G8",
+    0.241667,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "H8",
+    123.206897,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "I8",
+    29.775,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "J8",
+    239.7,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "K8",
+    3333.3,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Monthly",
+    "L8",
+    0.067086,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "C6",
+    20,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "D6",
+    2408,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "E6",
+    0.21978,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "F6",
+    120.4,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "C7",
+    15,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "D7",
+    2172,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "E7",
+    0.164835,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "F7",
+    144.8,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "C8",
+    30,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "D8",
+    2794,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "E8",
+    0.32967,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "F8",
+    93.133333,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "C9",
+    12,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "D9",
+    2294,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "E9",
+    0.131868,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "By Room",
+    "F9",
+    191.166667,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "C6",
+    37,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "D6",
+    4659,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "G6",
+    0.0,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "H6",
+    4659.0,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "E6",
+    0.481899,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "C7",
+    38,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "D7",
+    4733,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "G7",
+    709.95,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "H7",
+    4023.05,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "E7",
+    0.489553,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "C8",
+    2,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "D8",
+    276,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "G8",
+    0.0,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "H8",
+    276.0,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "E8",
+    0.028548,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "D12",
+    9668,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "G12",
+    709.95,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "Channels",
+    "D13",
+    0.073433,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "What-If",
+    "C10",
+    7.6,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "What-If",
+    "C11",
+    946.6,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "What-If",
+    "C14",
+    804.61,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "What-If",
+    "C15",
+    946.6,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "What-If",
+    "C16",
+    141.99,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "What-If",
+    "C18",
+    9100.04,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ],
+   [
+    "What-If",
+    "C20",
+    0.058746,
+    0.001,
+    "hand-computed in Python from the 36 sample bookings"
+   ]
+  ],
+  "na_ok": []
+ },
+ {
+  "id": "d20261206-D06",
+  "file": "out/d20261206-D06.xlsx",
+  "checks": [
+   [
+    "Rate Card",
+    "C7",
+    30,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "D7",
+    36,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "E7",
+    199.8,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "F7",
+    23,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "G7",
+    28,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "H7",
+    153.9,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "I7",
+    18,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "J7",
+    22,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "K7",
+    120.6,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "H6",
+    13044.0,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "I6",
+    12347.371429,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "C8",
+    50,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "D8",
+    60,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "E8",
+    333.0,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "F8",
+    38,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "G8",
+    46,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "H8",
+    253.8,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "I8",
+    30,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "J8",
+    36,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "K8",
+    199.8,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "H7",
+    20870.4,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "I7",
+    20518.285714,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "C9",
+    90,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "D9",
+    108,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "E9",
+    599.4,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "F9",
+    68,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "G9",
+    82,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "H9",
+    453.6,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "I9",
+    54,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "J9",
+    65,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "K9",
+    360.0,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "H8",
+    20653.0,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "I8",
+    18436.342857,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "H13",
+    54567.4,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "I13",
+    51302.0,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Scenario",
+    "J13",
+    -3265.4,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Settings",
+    "G15",
+    84,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Settings",
+    "G16",
+    61,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Settings",
+    "G17",
+    55,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "E19",
+    1.0,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "G19",
+    45,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "H19",
+    75,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "I19",
+    135,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "E18",
+    0.75,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ],
+   [
+    "Rate Card",
+    "G18",
+    34,
+    0.001,
+    "hand-computed in Python: 10 sites, 3 seasons"
+   ]
+  ],
+  "na_ok": []
+ }
+]

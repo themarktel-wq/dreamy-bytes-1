@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign Quote Builder with Shop Rate</title>
+<style>
+:root{--a:#b91c1c;--bg:#fff7f7;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:960px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 110px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}textarea{min-height:90px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}h2{font-size:16px;margin:4px 0 8px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:#7f1d1d}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}.big{font-size:28px;font-weight:700}.tiles{display:flex;gap:8px;flex-wrap:wrap}.tiles>div{flex:1 1 120px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.doc{border:2px solid var(--a);border-radius:12px;padding:16px;background:#fff}.doc h3{margin:0 0 8px;color:var(--a)}
+#toast{pointer-events:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style></head><body>
+<header><h1>Sign Quote Builder with Shop Rate</h1><small>Quote from your own shop rate, see the price per square foot and catch quotes below your floor.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='signQuoteBuilder.v1';
+function defQ(){return {ref:'',customer:'',area:0,mats:[],outs:[],prod:0,design:0,install:0,travel:0,permit:0,theirQuote:0}}
+function defS(){return {set:{shop:60,design:80,markup:100,waste:10,overhead:15,minCharge:75,floor:20,theirMult:2,valid:30,terms:'50% deposit to start. Quote valid for the days shown. Artwork changes after approval may be charged. Installation date to be agreed.'},q:defQ(),saved:[],lastId:0}}
+var S=defS(),tab='quote';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function nid(){return ++S.lastId}function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);for(var k in o)S[k]=o[k]}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function sumLines(a){return a.reduce(function(s,l){return s+(+l.qty||0)*(+l.unit||0)},0)}
+function compute(set,q){
+  var mat=sumLines(q.mats),outs=sumLines(q.outs),matMk=mat*(1+set.waste/100)*(1+set.markup/100);
+  var prod=(+q.prod||0)*set.shop,des=(+q.design||0)*set.design,inst=(+q.install||0)*set.shop,trav=+q.travel||0,perm=+q.permit||0;
+  var sub=matMk+prod+des+inst+trav+outs+perm,raw=sub*(1+set.overhead/100),price=Math.max(raw,+set.minCharge||0);
+  var cost=mat*(1+set.waste/100)+prod+des+inst+trav+outs+perm,area=+q.area||0,psf=area>0?price/area:null;
+  var their=+q.theirQuote||0,theirPsf=area>0&&their>0?their*set.theirMult/area:null;
+  return {materials:r2(mat),materialsMarked:r2(matMk),production:r2(prod),design:r2(des),install:r2(inst),travel:r2(trav),outsourced:r2(outs),permit:r2(perm),subtotal:r2(sub),raw:r2(raw),price:r2(price),minApplied:raw<(+set.minCharge||0),cost:r2(cost),margin:price>0?(price-cost)/price:null,psf:psf==null?null:r2(psf),belowFloor:psf!=null&&psf<set.floor-1e-9,theirPsf:theirPsf==null?null:r2(theirPsf)}}
+var TEMPLATES={banner:{name:'Banner (3 x 6 ft)',area:18,mats:[['Banner vinyl, per sq ft',18,1.5],['Grommets',8,0.5]],outs:[],prod:0.5,design:0.5,install:0,travel:0,permit:0},
+  letters:{name:'Channel letters (example)',area:24,mats:[['Acrylic faces',12,6],['LED kit',1,120]],outs:[['Powder coating',1,150]],prod:8,design:2,install:4,travel:40,permit:150},
+  vehicle:{name:'Vehicle lettering (example)',area:25,mats:[['Vinyl, per sq ft',25,3],['Laminate, per sq ft',25,1.2]],outs:[],prod:3,design:1.5,install:2,travel:25,permit:0},
+  aframe:{name:'A-frame sign (example)',area:8,mats:[['Frame',1,45],['Printed panels',8,2.5]],outs:[],prod:1,design:0.5,install:0,travel:0,permit:0}};
+function applyTemplate(k){var t=TEMPLATES[k];if(!t)return false;S.q=defQ();S.q.ref=t.name;S.q.area=t.area;S.q.mats=t.mats.map(function(m){return {id:nid(),desc:m[0],qty:m[1],unit:m[2]}});S.q.outs=t.outs.map(function(m){return {id:nid(),desc:m[0],qty:m[1],unit:m[2]}});['prod','design','install','travel','permit'].forEach(function(f){S.q[f]=t[f]});return true}
+function saveQuote(){var c=compute(S.set,S.q),s={id:nid(),date:iso(new Date()),ref:S.q.ref||'(no name)',customer:S.q.customer,area:S.q.area,price:c.price,psf:c.psf,margin:c.margin,belowFloor:c.belowFloor,q:JSON.parse(JSON.stringify(S.q))};S.saved.push(s);return s}
+function sample(){S=defS();applyTemplate('letters');S.q.customer='Sample Cafe';saveQuote();applyTemplate('banner');saveQuote()}
+/* ---------- csv ---------- */
+function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function savedCsv(){return [['date','quote','customer','area_sqft','price','price_per_sqft','margin_pct','below_floor']].concat(S.saved.map(function(s){return [s.date,s.ref,s.customer,s.area,s.price,s.psf==null?'':s.psf,s.margin==null?'':r2(s.margin*100),s.belowFloor?'yes':'']})).map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* ---------- ui ---------- */
+var TABS=[['quote','Quote'],['print','Customer quote'],['saved','Saved'],['set','Shop rates'],['data','Data']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+function nf(k,label,step){return '<div><label>'+label+'</label><input data-q="'+k+'" type="number" min="0" step="'+(step||0.5)+'" value="'+S.q[k]+'"></div>'}
+function lineTable(kind,list){return '<div class="wrap"><table><tr><th>Item</th><th class="n">Qty</th><th class="n">Unit cost</th><th class="n">Total</th><th></th></tr>'+list.map(function(l){return '<tr><td>'+esc(l.desc)+'</td><td class="n">'+l.qty+'</td><td class="n">'+money(l.unit)+'</td><td class="n">'+money(l.qty*l.unit)+'</td><td><button class="b g" data-act="dell" data-k="'+kind+'" data-id="'+l.id+'">x</button></td></tr>'}).join('')+(list.length?'':'<tr><td colspan=5 class="mut">None</td></tr>')+'</table></div><div class="row" style="margin-top:6px"><div style="flex:2 1 150px"><input id="l_'+kind+'_d" placeholder="Description"></div><div><input id="l_'+kind+'_q" type="number" min="0" step="0.25" placeholder="Qty"></div><div><input id="l_'+kind+'_u" type="number" min="0" step="0.01" placeholder="Unit cost"></div><div><button class="b g" data-act="addl" data-k="'+kind+'">Add</button></div></div>'}
+function vQuote(){var Q=S.q;
+  return '<div class="card"><h2>Start from a template</h2><p><button class="b g" data-act="tpl" data-k="banner">Banner</button> <button class="b g" data-act="tpl" data-k="letters">Channel letters</button> <button class="b g" data-act="tpl" data-k="vehicle">Vehicle lettering</button> <button class="b g" data-act="tpl" data-k="aframe">A-frame</button> <button class="b g" data-act="newq">Blank</button></p><p class="mut">Templates are examples with placeholder costs: replace the lines with your own.</p></div>'+
+  '<div class="card"><h2>The job</h2><div class="row"><div><label>Quote name</label><input data-q="ref" value="'+esc(Q.ref)+'"></div><div><label>Customer</label><input data-q="customer" value="'+esc(Q.customer)+'"></div>'+nf('area','Sign face area (sq ft)',0.5)+'</div></div>'+
+  '<div class="card"><h2>Materials (your cost)</h2>'+lineTable('mats',Q.mats)+'</div><div class="card"><h2>Outsourced items (your cost)</h2>'+lineTable('outs',Q.outs)+'</div>'+
+  '<div class="card"><h2>Time and fees</h2><div class="row">'+nf('prod','Production hours')+nf('design','Design hours')+nf('install','Installation hours')+'</div><div class="row" style="margin-top:6px">'+nf('travel','Travel and vehicle ($)',1)+nf('permit','Permit fee ($)',1)+nf('theirQuote','Subcontractor quote to check ($, optional)',1)+'</div></div><div id="out">'+outHtml()+'</div>'}
+function outHtml(){var c=compute(S.set,S.q),h='<div class="card"><h2>Price</h2><div class="tiles"><div><span class="mut">Quote price</span><div class="big">'+money(c.price)+'</div>'+(c.minApplied?'<span class="pill warn">minimum charge applied (calculated '+money(c.raw)+')</span>':'')+'</div><div><span class="mut">Price per sq ft</span><div class="big">'+(c.psf==null?'-':money(c.psf))+'</div>'+(c.belowFloor?'<span class="pill bad">below your floor of '+money(S.set.floor)+' per sq ft</span>':c.psf!=null?'<span class="pill ok">at or above your floor</span>':'<span class="mut">enter the area</span>')+'</div><div><span class="mut">Gross margin</span><div class="big">'+(c.margin==null?'-':r2(c.margin*100)+'%')+'</div><span class="mut">cost '+money(c.cost)+'</span></div></div>';
+  h+='<div class="wrap" style="margin-top:8px"><table><tr><th>Breakdown</th><th class="n">Amount</th></tr><tr><td>Materials with waste ('+S.set.waste+'%) and markup ('+S.set.markup+'%)</td><td class="n">'+money(c.materialsMarked)+'</td></tr><tr><td>Production labor ('+S.q.prod+' h at '+money(S.set.shop)+')</td><td class="n">'+money(c.production)+'</td></tr><tr><td>Design ('+S.q.design+' h at '+money(S.set.design)+')</td><td class="n">'+money(c.design)+'</td></tr><tr><td>Installation ('+S.q.install+' h)</td><td class="n">'+money(c.install)+'</td></tr><tr><td>Travel and vehicle</td><td class="n">'+money(c.travel)+'</td></tr><tr><td>Outsourced</td><td class="n">'+money(c.outsourced)+'</td></tr><tr><td>Permit</td><td class="n">'+money(c.permit)+'</td></tr><tr><td><b>Subtotal</b></td><td class="n"><b>'+money(c.subtotal)+'</b></td></tr><tr><td>Overhead ('+S.set.overhead+'%)</td><td class="n">'+money(c.raw-c.subtotal)+'</td></tr></table></div>';
+  if(c.theirPsf!=null)h+='<p class="mut">Subcontractor check: their quote x '+S.set.theirMult+' = '+money(S.q.theirQuote*S.set.theirMult)+', or '+money(c.theirPsf)+' per sq ft, against your '+money(c.psf)+' per sq ft.</p>';
+  return h+'<p><button class="b" data-act="savequote">Save this quote</button></p></div>'}
+function vPrint(){var c=compute(S.set,S.q),Q=S.q;return '<div class="card noprint"><p><button class="b" data-act="print">Print or save as PDF</button></p><p class="mut">Customer copy: shows the price and your terms, not your costs.</p></div><div class="doc"><h3>Quotation</h3><p><b>'+esc(Q.ref||'Sign')+'</b><br>'+(Q.customer?'For: '+esc(Q.customer)+'<br>':'')+'Date: '+iso(new Date())+'</p><p>Sign face area: '+Q.area+' sq ft</p><p style="font-size:22px"><b>Total: '+money(c.price)+'</b></p><p>This quote is valid for '+S.set.valid+' days.</p><p>'+esc(S.set.terms)+'</p></div>'}
+function vSaved(){var h='<div class="card wrap"><h2>Saved quotes ('+S.saved.length+')</h2><table><tr><th>Date</th><th>Quote</th><th class="n">Price</th><th class="n">Per sq ft</th><th class="n">Margin</th><th></th></tr>';
+  S.saved.slice().reverse().forEach(function(s){h+='<tr><td>'+s.date+'</td><td>'+esc(s.ref)+'<br><span class="mut">'+esc(s.customer)+'</span></td><td class="n">'+money(s.price)+'</td><td class="n">'+(s.psf==null?'-':money(s.psf))+(s.belowFloor?' <span class="pill bad">low</span>':'')+'</td><td class="n">'+(s.margin==null?'-':r2(s.margin*100)+'%')+'</td><td><button class="b g" data-act="loadq" data-id="'+s.id+'">Open</button> <button class="b g" data-act="delq" data-id="'+s.id+'">x</button></td></tr>'});
+  return h+'</table><p><button class="b g" data-act="expcsv">Quotes CSV</button></p></div>'}
+function sf(k,label,step){return '<div><label>'+label+'</label><input data-s="'+k+'" type="number" min="0" step="'+(step||1)+'" value="'+S.set[k]+'"></div>'}
+function vSet(){return '<div class="card"><h2>Your shop rates</h2><div class="row">'+sf('shop','Shop rate ($ per hour)')+sf('design','Design rate ($ per hour)')+sf('overhead','Overhead (% added to the subtotal)')+'</div><div class="row" style="margin-top:6px">'+sf('markup','Material markup (%)')+sf('waste','Material waste (%)')+sf('minCharge','Minimum charge ($)')+sf('floor','Your floor price per sq ft ($)',0.5)+'</div><p class="mut">The defaults are only examples (public advice on markup varies a lot). Set rates from your own costs and prices.</p><div class="row"><div><label>Subcontractor quote multiplier (their quote x this)</label><input data-s="theirMult" type="number" min="0" step="0.1" value="'+S.set.theirMult+'"></div>'+sf('valid','Quote valid for (days)')+'</div><div style="margin-top:6px"><label>Terms text on the customer quote</label><textarea data-s="terms">'+esc(S.set.terms)+'</textarea></div></div>'}
+function vData(){return '<div class="card"><h2>Data</h2><p class="mut">Stored only in this browser. Back up before clearing browser data.</p><p><button class="b" data-act="sample">Load sample data</button> <button class="b g" data-act="expjson">Backup (JSON)</button></p><div class="row"><div><label>Restore backup (JSON)</label><input type="file" id="fj" accept=".json"></div></div><p><button class="b d" data-act="wipe">Erase everything</button></p><p class="mut">Price = (materials x (1 + waste) x (1 + markup) + production + design + installation + travel + outsourced + permit) x (1 + overhead), but never below your minimum charge. Quote terms are a template, not legal advice.</p></div>'}
+function render(){nav();document.getElementById('main').innerHTML={quote:vQuote,print:vPrint,saved:vSaved,set:vSet,data:vData}[tab]()}
+function renderOut(){var o=document.getElementById('out');if(o)o.innerHTML=outHtml()}
+function val(i){var e=document.getElementById(i);return e?e.value:''}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');render()}return}
+  var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id'),k=b.getAttribute('data-k');
+  if(a==='tpl'){applyTemplate(k)}else if(a==='newq'){S.q=defQ()}
+  else if(a==='addl'){var d=val('l_'+k+'_d').trim();if(!d||!(+val('l_'+k+'_q')>0)){toast('Enter a description and a quantity');return}S.q[k].push({id:nid(),desc:d,qty:+val('l_'+k+'_q'),unit:+val('l_'+k+'_u')||0})}
+  else if(a==='dell'){S.q[k]=S.q[k].filter(function(l){return l.id!==id})}
+  else if(a==='savequote'){saveQuote();toast('Quote saved')}
+  else if(a==='loadq'){var s=S.saved.filter(function(x){return x.id===id})[0];S.q=JSON.parse(JSON.stringify(s.q));tab='quote'}
+  else if(a==='delq'){S.saved=S.saved.filter(function(x){return x.id!==id})}
+  else if(a==='print'){window.print();return}
+  else if(a==='expcsv'){download('quotes.csv',savedCsv(),'text/csv');return}
+  else if(a==='sample'){if(!S.saved.length||confirm('Replace your data with sample data?'))sample()}
+  else if(a==='expjson'){download('sign-quotes-backup.json',JSON.stringify(S),'application/json');return}
+  else if(a==='wipe'){if(confirm('Erase everything?'))S=defS()}
+  save();render()});
+function applyField(t){var k;
+  if((k=t.getAttribute('data-q'))){S.q[k]=(k==='ref'||k==='customer')?t.value:Math.max(0,+t.value||0);save();renderOut();return true}
+  if((k=t.getAttribute('data-s'))){S.set[k]=k==='terms'?t.value:Math.max(0,+t.value||0);save();return true}
+  return false}
+document.addEventListener('input',function(e){var t=e.target;if(t.type==='file')return;applyField(t)});
+document.addEventListener('change',function(e){var t=e.target;   /* text and number fields are applied on input only: re-rendering on change would swallow the first click on a button */
+  if(t.id==='fj'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.set)throw 0;S=o;save();render();toast('Backup restored')}catch(x){toast('Not a valid backup file')}};r.readAsText(t.files[0])}});
+window.SignApp={S:function(){return S},reset:function(){S=defS()},compute:compute,applyTemplate:applyTemplate,saveQuote:saveQuote,savedCsv:savedCsv,sample:sample,render:render,defQ:defQ};
+load();render();
+</script></body></html>

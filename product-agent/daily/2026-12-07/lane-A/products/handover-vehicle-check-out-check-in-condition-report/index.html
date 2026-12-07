@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handover - Vehicle Check-Out and Check-In Report</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#b45309;--acc2:#fef3c7}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:20px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.views{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.views svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:crosshair;touch-action:manipulation}
+.vname{font-size:12px;color:var(--mut);margin:0}
+.mk{display:grid;grid-template-columns:34px 70px 110px 1fr 150px auto;gap:6px;align-items:center;margin:4px 0}
+@media (max-width:600px){.mk{grid-template-columns:34px 1fr 1fr;}.mk .wide{grid-column:1/-1}}
+canvas.sig{width:100%;max-width:340px;height:110px;border:1px solid #94a3b8;border-radius:8px;background:#fff;touch-action:none;display:block}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.acc label{display:inline-block;margin-right:14px;color:var(--ink);font-size:14px}
+.rep h2{font-size:17px}.rep table td,.rep table th{font-size:13px}.rep .sigimg{max-width:220px;max-height:80px;border-bottom:1px solid #111}
+.warn{color:var(--bad);font-size:13px}
+</style></head><body>
+<header class="top"><h1>Handover</h1><p>Counter tool for a car-hire desk: record each vehicle's condition at check-out and check-in (odometer, fuel, damage marks on a body diagram, accessories, signatures), compare out against in, work out mileage and fuel charges from your own policy and print a report both parties sign. Records only. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="rent" class="on">Rentals</button><button data-t="rec">Check-out / check-in</button><button data-t="veh">Vehicles</button><button data-t="pol">Your policy</button><button data-t="data">Backup / export</button><button data-t="help">How it works</button></div>
+
+<section id="t-rent">
+ <div class="card"><h2>New rental record</h2><div id="newForm"></div><div class="row"><button class="btn" id="addRental">Create rental</button><span class="mut" id="n_msg"></span></div></div>
+ <div class="card"><h2>Rentals</h2><div class="grid"><div><label>Search (renter, plate)</label><input id="q"></div></div><div class="tw"><table id="rentTbl"></table></div></div>
+</section>
+
+<section id="t-rec" class="hidden">
+ <div class="card" id="recHead"></div>
+ <div id="recBody"></div>
+ <div class="card"><h2>Charges from your policy</h2><div class="kpi" id="chKpi"></div><div id="chNote" class="mut"></div></div>
+ <div class="card printable rep" id="report"></div>
+ <div class="row noprint"><button class="btn" id="printBtn">Print / save as PDF</button></div>
+</section>
+
+<section id="t-veh" class="hidden">
+ <div class="card"><h2>Vehicles</h2><div class="tw"><table id="vehTbl"></table></div><h3>Add a vehicle</h3><div class="grid"><div><label>Plate</label><input id="v_plate"></div><div><label>VIN</label><input id="v_vin"></div><div><label>Make / model</label><input id="v_model"></div></div><div class="row"><button class="btn" id="addVeh">Add vehicle</button><span class="mut" id="v_msg"></span></div></div>
+</section>
+
+<section id="t-pol" class="hidden">
+ <div class="card"><h2>Your charging policy</h2><p class="note">Every figure here is yours: the starting values are EXAMPLES. The tool has no default rates. Check your own rental terms and local rules before charging anyone.</p>
+ <div class="grid"><div><label>Distance unit (km, mi)</label><input id="p_unit"></div><div><label>Currency symbol</label><input id="p_cur"></div><div><label>Free distance per rental day</label><input type="number" min="0" id="p_allow"></div><div><label>Charge per extra distance unit</label><input type="number" min="0" step="0.01" id="p_rate"></div><div><label>Charge per missing eighth of fuel</label><input type="number" min="0" step="0.01" id="p_fuel"></div><div><label>Fuel policy</label><select id="p_fpol"><option value="same">Return with the fuel level you left with</option><option value="full">Return full (full-to-full)</option></select></div></div></div>
+ <div class="card"><h2>Accessories checklist (yours)</h2><div class="tw"><table id="accTbl"></table></div><div class="row"><input id="a_new" placeholder="New accessory" style="max-width:240px"><button class="btn" id="addAcc">Add accessory</button></div></div>
+</section>
+
+<section id="t-data" class="hidden"><div class="card"><h2>Backup and export</h2><div class="row"><button class="btn" id="expcsv">Export rentals CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn">Restore JSON<input type="file" id="impjson" accept=".json,application/json" style="display:none"></label><button class="btn sec" id="clearSample">Remove sample data</button></div><p class="mut" id="d_msg"></p></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How Handover works</h2>
+<p><b>Records only.</b> Handover keeps a record of what was noted at check-out and check-in and applies the charges you set. Rental contracts, insurance, damage liability and consumer rules differ by place and by company: the tool gives no legal or insurance advice and does not price damage.</p>
+<p><b>Distance</b> = check-in odometer - check-out odometer. <b>Rental days</b> = days between the check-out and check-in dates (at least 1). <b>Mileage charge</b> = (distance - free distance per day x days, never below 0) x your rate per extra unit.</p>
+<p><b>Fuel charge:</b> "same level" policy = (eighths at check-out - eighths at check-in, never below 0) x your rate per eighth; "full-to-full" policy = (8 - eighths at check-in) x your rate.</p>
+<p><b>Damage marks:</b> tap a view of the vehicle to add a numbered mark with a type and note. At check-in, a mark is "already noted" when it is linked to a check-out mark (the tool suggests a match with the same view and type nearby) and "new" otherwise. New damage is listed on the report for you to assess.</p>
+<p><b>Photos:</b> the tool stores no images: enter file names or links in the photo reference box. <b>Signatures:</b> draw with a finger or mouse; they are stored in this browser and printed on the report. Whether a drawn signature is accepted as evidence is a question for your own advisers.</p>
+<p><b>Honest notes.</b> Renter names and licence references are personal data stored in this browser: protect the device and back up with Backup JSON. Sample data is fictional.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function pd(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&new Date(pd(s)).toISOString().slice(0,10)===s;}
+function dayDiff(a,b){return Math.round((pd(b)-pd(a))/86400000);}
+function byId(a,id){return (a||[]).filter(function(x){return x.id===id;})[0];}
+function hasNum(x){return x!==''&&x!=null&&isFinite(parseFloat(x));}
+function rentalDays(R){if(!validDate(R.outDate)||!validDate(R.inDate)||R.inDate<R.outDate)return null;return Math.max(1,dayDiff(R.outDate,R.inDate));}
+function distance(R){var o=R.out&&R.out.odo,i=R.in&&R.in.odo;if(!hasNum(o)||!hasNum(i))return null;var d=num(i)-num(o);return d<0?null:d;}
+function mileageCharge(P,dist,days){if(dist===null||days===null)return null;var extra=Math.max(0,dist-Math.max(0,num(P.allow))*days);return {allowance:Math.max(0,num(P.allow))*days,extra:extra,charge:extra*Math.max(0,num(P.rate))};}
+function eighths(x){if(!hasNum(x))return null;return Math.min(8,Math.max(0,Math.round(num(x))));}
+function fuelCharge(P,outE,inE){var o=eighths(outE),i=eighths(inE);if(i===null||(P.fuelPolicy!=='full'&&o===null))return null;var miss=P.fuelPolicy==='full'?8-i:Math.max(0,o-i);return {missing:miss,charge:miss*Math.max(0,num(P.fuelRate))};}
+function matchOut(R,m){var best='',bd=1e9;((R.out&&R.out.marks)||[]).forEach(function(o){if(o.view!==m.view||o.type!==m.type)return;var d=Math.abs(num(o.x)-num(m.x))+Math.abs(num(o.y)-num(m.y));if(d<=16&&d<bd){bd=d;best=o.n;}});return best;}
+function newDamage(R){var outN=((R.out&&R.out.marks)||[]).map(function(m){return String(m.n);});return ((R.in&&R.in.marks)||[]).filter(function(m){return m.ref===''||m.ref==null||outN.indexOf(String(m.ref))<0;});}
+function knownDamage(R){return ((R.in&&R.in.marks)||[]).filter(function(m){return !(m.ref===''||m.ref==null)&&((R.out&&R.out.marks)||[]).some(function(o){return String(o.n)===String(m.ref);});});}
+function nextMarkN(marks){return (marks||[]).reduce(function(a,m){return Math.max(a,num(m.n));},0)+1;}
+function missingAcc(R,list){var o=(R.out&&R.out.acc)||{},i=(R.in&&R.in.acc)||{};return (list||[]).filter(function(a){return o[a.id]&&!i[a.id];});}
+function charges(D,R){var P=D.P,days=rentalDays(R),dist=distance(R),mc=mileageCharge(P,dist,days),fc=fuelCharge(P,R.out&&R.out.fuel,R.in&&R.in.fuel);var warn=[];
+ if(R.out&&R.in&&hasNum(R.out.odo)&&hasNum(R.in.odo)&&num(R.in.odo)<num(R.out.odo))warn.push('The check-in odometer is lower than the check-out odometer.');
+ if(!validDate(R.outDate)||!validDate(R.inDate))warn.push('Enter both dates to work out rental days and mileage.');else if(R.inDate<R.outDate)warn.push('The check-in date is before the check-out date.');
+ return {days:days,distance:dist,mileage:mc,fuel:fc,total:(mc?mc.charge:0)+(fc?fc.charge:0),newDamage:newDamage(R),knownDamage:knownDamage(R),missingAcc:missingAcc(R,D.accessories),warn:warn};}
+function csvQ(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function rentalsCSV(D){var out=[['plate','renter','licence_ref','check_out_date','check_in_date','odometer_out','odometer_in','distance','fuel_out_eighths','fuel_in_eighths','mileage_charge','fuel_charge','new_damage_marks']];(D.rentals||[]).forEach(function(R){var v=byId(D.vehicles,R.vehicle),c=charges(D,R);out.push([v?v.plate:'',R.renter,R.licence,R.outDate,R.inDate,R.out&&R.out.odo,R.in&&R.in.odo,c.distance===null?'':c.distance,R.out&&R.out.fuel,R.in&&R.in.fuel,c.mileage?c.mileage.charge:'',c.fuel?c.fuel.charge:'',c.newDamage.length]);});return out.map(function(r){return r.map(csvQ).join(',');}).join('\n');}
+//ENDCORE
+var KEY='handover.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function nowLocal(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var TODAY=todayStr();
+function blankPhase(D){var acc={};return {time:'',odo:'',fuel:'',clean:'',acc:acc,photos:'',staff:'',renterName:'',sigStaff:'',sigRenter:'',marks:[]};}
+function sample(){var accs=['Spare tyre','Jack and wheel brace','Child seat','Registration papers'].map(function(n,i){return {id:'a'+i,name:n,sample:1};});
+ var ph=function(o){var p=blankPhase();Object.keys(o).forEach(function(k){p[k]=o[k];});return p;};var allAcc=function(skip){var a={};accs.forEach(function(x){if(x.id!==skip)a[x.id]=true;});return a;};
+ var R={id:'r1',sample:1,vehicle:'v1',renter:'Pat Example (SAMPLE)',licence:'LIC-SAMPLE-001',outDate:addDaysS(TODAY,-3),inDate:TODAY,
+  out:ph({time:addDaysS(TODAY,-3)+'T09:30',odo:45200,fuel:8,clean:'Clean',acc:allAcc(''),staff:'Staff Sample',renterName:'Pat Example',marks:[{n:1,view:'left',x:30,y:55,type:'Scratch',note:'Rear left door, light',ref:''},{n:2,view:'front',x:70,y:40,type:'Chip',note:'Windscreen, small',ref:''}]}),
+  in:ph({time:TODAY+'T10:10',odo:45900,fuel:5,clean:'Fair',acc:allAcc('a2'),staff:'Staff Sample',renterName:'Pat Example',marks:[{n:1,view:'left',x:31,y:54,type:'Scratch',note:'Same as check-out',ref:1},{n:2,view:'right',x:60,y:50,type:'Dent',note:'New: right door',ref:''}]})};
+ return {P:{unit:'km',cur:'$',allow:200,rate:0.25,fuelRate:5,fuelPolicy:'same'},accessories:accs,vehicles:[{id:'v1',sample:1,plate:'SAMPLE-1',vin:'SAMPLEVIN00000001',model:'Compact car (SAMPLE)'},{id:'v2',sample:1,plate:'SAMPLE-2',vin:'SAMPLEVIN00000002',model:'SUV (SAMPLE)'}],rentals:[R]};}
+function addDaysS(s,n){var d=new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)+n));return d.toISOString().slice(0,10);}
+var D=ld()||sample();if(!D.P)D.P={unit:'km',cur:'',allow:0,rate:0,fuelRate:0,fuelPolicy:'same'};['accessories','vehicles','rentals'].forEach(function(k){if(!D[k])D[k]=[];});
+var CUR=null,NEW={vehicle:D.vehicles[0]?D.vehicles[0].id:'',renter:'',licence:'',outDate:TODAY,inDate:''},MARKDRAFT={type:'Scratch',note:''};
+var TYPES=['Scratch','Dent','Crack','Chip','Scuff','Missing part','Other'],CLEAN=['','Clean','Fair','Dirty'],VIEWS=[['front','Front'],['back','Back'],['left','Left side'],['right','Right side'],['top','Top']];
+function money(x){return (D.P.cur||'')+(Math.round(num(x)*100)/100).toFixed(2);}
+function svgView(v){var s='<rect x="1" y="1" width="198" height="98" fill="#fff"/>';
+ if(v==='top')s+='<rect x="30" y="20" width="140" height="60" rx="22" fill="#f1f5f9" stroke="#334155"/><rect x="62" y="28" width="70" height="44" rx="8" fill="#e2e8f0" stroke="#64748b"/><rect x="48" y="14" width="14" height="8" fill="#334155"/><rect x="138" y="14" width="14" height="8" fill="#334155"/><rect x="48" y="78" width="14" height="8" fill="#334155"/><rect x="138" y="78" width="14" height="8" fill="#334155"/>';
+ else if(v==='front'||v==='back')s+='<rect x="45" y="30" width="110" height="42" rx="10" fill="#f1f5f9" stroke="#334155"/><rect x="58" y="14" width="84" height="22" rx="8" fill="#e2e8f0" stroke="#64748b"/><rect x="40" y="70" width="22" height="14" rx="3" fill="#334155"/><rect x="138" y="70" width="22" height="14" rx="3" fill="#334155"/>'+(v==='front'?'<circle cx="62" cy="52" r="6" fill="#fde68a" stroke="#64748b"/><circle cx="138" cy="52" r="6" fill="#fde68a" stroke="#64748b"/>':'<rect x="56" y="48" width="14" height="8" fill="#fca5a5" stroke="#64748b"/><rect x="130" y="48" width="14" height="8" fill="#fca5a5" stroke="#64748b"/>');
+ else s+='<path d="M20 62 L20 48 Q22 40 40 38 L62 22 Q66 18 78 18 L128 18 Q140 18 146 26 L160 38 Q180 40 182 50 L182 62 Z" fill="#f1f5f9" stroke="#334155"/><circle cx="55" cy="66" r="13" fill="#334155"/><circle cx="148" cy="66" r="13" fill="#334155"/><path d="M70 36 L84 22 L112 22 L112 36 Z" fill="#e2e8f0" stroke="#64748b"/><path d="M118 36 L118 22 L134 22 L148 36 Z" fill="#e2e8f0" stroke="#64748b"/>';
+ return s;}
+function diagram(ph,marks){return '<div class="views">'+VIEWS.map(function(v){var ms=marks.filter(function(m){return m.view===v[0];});return '<div><p class="vname">'+v[1]+' (tap to add a mark)</p><svg viewBox="0 0 200 100" data-ph="'+ph+'" data-view="'+v[0]+'" role="img" aria-label="'+v[1]+' view">'+svgView(v[0])+ms.map(function(m){var isNew=ph==='in'&&(m.ref===''||m.ref==null);return '<g><circle cx="'+num(m.x)*2+'" cy="'+num(m.y)+'" r="7" fill="'+(ph==='out'?'#dc2626':(isNew?'#ea580c':'#2563eb'))+'" stroke="#fff"/><text x="'+num(m.x)*2+'" y="'+(num(m.y)+3.5)+'" font-size="9" text-anchor="middle" fill="#fff" font-weight="700">'+esc(m.n)+'</text></g>';}).join('')+'</svg></div>';}).join('')+'</div>';}
+function marksList(ph,R){var marks=R[ph].marks;var outMarks=R.out.marks;return marks.length?marks.map(function(m,i){var ref=ph==='in'?'<div class="wide"><select data-mk="'+ph+'|'+m.n+'" data-f="ref"><option value="">New (not at check-out)</option>'+outMarks.map(function(o){return '<option value="'+o.n+'"'+(String(m.ref)===String(o.n)?' selected':'')+'>Same as check-out #'+o.n+' ('+esc(o.type)+', '+esc(o.view)+')</option>';}).join('')+'</select></div>':'';
+  return '<div class="mk"><b>#'+esc(m.n)+'</b><span>'+esc((VIEWS.filter(function(v){return v[0]===m.view;})[0]||['',''])[1])+'</span><select data-mk="'+ph+'|'+m.n+'" data-f="type">'+TYPES.map(function(t){return '<option'+(t===m.type?' selected':'')+'>'+t+'</option>';}).join('')+'</select><input data-mk="'+ph+'|'+m.n+'" data-f="note" value="'+esc(m.note)+'" placeholder="Note" class="wide">'+ref+'<button class="btn del" data-delmk="'+ph+'|'+m.n+'">x</button></div>';}).join(''):'<p class="mut">No marks yet.</p>';}
+function phaseHtml(ph,R){var P=R[ph],t=ph==='out'?'Check-out':'Check-in';var acc=D.accessories.map(function(a){return '<label><input type="checkbox" data-acc="'+ph+'|'+a.id+'"'+(P.acc[a.id]?' checked':'')+'> '+esc(a.name)+'</label>';}).join('')||'<span class="mut">No accessories listed (add them on Your policy).</span>';
+ return '<div class="card" data-phase="'+ph+'"><h2>'+t+'</h2><div class="grid"><div><label>Date and time</label><input type="datetime-local" data-p="'+ph+'" data-f="time" value="'+esc(P.time)+'"></div><div><label>Odometer ('+esc(D.P.unit)+')</label><input type="number" min="0" data-p="'+ph+'" data-f="odo" value="'+esc(P.odo)+'"></div><div><label>Fuel level</label><select data-p="'+ph+'" data-f="fuel"><option value="">-</option>'+[0,1,2,3,4,5,6,7,8].map(function(n){return '<option value="'+n+'"'+(String(P.fuel)===String(n)?' selected':'')+'>'+n+'/8'+(n===0?' (empty)':(n===8?' (full)':''))+'</option>';}).join('')+'</select></div><div><label>Cleanliness</label><select data-p="'+ph+'" data-f="clean">'+CLEAN.map(function(c){return '<option value="'+c+'"'+(P.clean===c?' selected':'')+'>'+(c||'-')+'</option>';}).join('')+'</select></div></div>'
+ +'<h3>Accessories present</h3><div class="acc">'+acc+'</div><h3>Damage marks</h3><div class="grid"><div><label>Type for the next mark</label><select id="md_type">'+TYPES.map(function(x){return '<option'+(x===MARKDRAFT.type?' selected':'')+'>'+x+'</option>';}).join('')+'</select></div><div><label>Note for the next mark</label><input id="md_note" value="'+esc(MARKDRAFT.note)+'"></div></div><div id="dg-'+ph+'">'+diagram(ph,P.marks)+'</div><div id="ml-'+ph+'">'+marksList(ph,R)+'</div>'
+ +'<div class="grid"><div><label>Photo references (file names or links, one per line)</label><textarea data-p="'+ph+'" data-f="photos">'+esc(P.photos)+'</textarea></div><div><label>Staff name (typed)</label><input data-p="'+ph+'" data-f="staff" value="'+esc(P.staff)+'"><label style="margin-top:8px">Renter name (typed)</label><input data-p="'+ph+'" data-f="renterName" value="'+esc(P.renterName)+'"></div></div>'
+ +'<div class="two"><div><label>Staff signature</label><canvas class="sig" data-sig="'+ph+'|sigStaff" width="680" height="220"></canvas><button class="btn sec" data-clr="'+ph+'|sigStaff">Clear</button></div><div><label>Renter signature</label><canvas class="sig" data-sig="'+ph+'|sigRenter" width="680" height="220"></canvas><button class="btn sec" data-clr="'+ph+'|sigRenter">Clear</button></div></div></div>';}
+function curRental(){return byId(D.rentals,CUR);}
+function paintSigs(){Array.prototype.forEach.call(document.querySelectorAll('canvas[data-sig]'),function(cv){var p=cv.dataset.sig.split('|'),R=curRental();if(!R)return;var ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);var src=R[p[0]][p[1]];if(src){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,cv.width,cv.height);};im.src=src;}});}
+function renderRec(){var R=curRental(),head=$('recHead'),body=$('recBody');if(!R){head.innerHTML='<h2>No rental selected</h2><p class="mut">Open a rental from the Rentals tab, or create one.</p>';body.innerHTML='';body.dataset.id='';$('chKpi').innerHTML='';$('chNote').textContent='';$('report').innerHTML='';return;}
+ var v=byId(D.vehicles,R.vehicle);head.innerHTML='<h2>'+esc(v?v.plate+' - '+v.model:'(vehicle removed)')+'</h2><div class="grid"><div><label>Renter</label><input data-r="renter" value="'+esc(R.renter)+'"></div><div><label>Licence reference (text only)</label><input data-r="licence" value="'+esc(R.licence)+'"></div><div><label>Check-out date</label><input type="date" data-r="outDate" value="'+esc(R.outDate)+'"></div><div><label>Check-in date</label><input type="date" data-r="inDate" value="'+esc(R.inDate)+'"></div></div><div class="row"><button class="btn sec" id="nowOut">Set check-out time to now</button><button class="btn sec" id="nowIn">Set check-in time to now</button></div>';
+ if(body.dataset.id!==R.id||!body.innerHTML){body.dataset.id=R.id;body.innerHTML=phaseHtml('out',R)+phaseHtml('in',R);paintSigs();}
+ updateCharges();}
+function updateCharges(){var R=curRental();if(!R)return;var c=charges(D,R),u=D.P.unit;
+ $('chKpi').innerHTML='<div><span class="mut">Rental days</span><b>'+(c.days===null?'-':c.days)+'</b></div><div><span class="mut">Distance ('+esc(u)+')</span><b>'+(c.distance===null?'-':c.distance)+'</b></div><div><span class="mut">Extra distance</span><b>'+(c.mileage?c.mileage.extra:'-')+'</b></div><div><span class="mut">Mileage charge</span><b>'+(c.mileage?money(c.mileage.charge):'-')+'</b></div><div><span class="mut">Fuel (missing eighths)</span><b>'+(c.fuel?c.fuel.missing:'-')+'</b></div><div><span class="mut">Fuel charge</span><b>'+(c.fuel?money(c.fuel.charge):'-')+'</b></div><div><span class="mut">Total (mileage + fuel)</span><b>'+money(c.total)+'</b></div><div><span class="mut">New damage marks</span><b style="color:'+(c.newDamage.length?'var(--bad)':'inherit')+'">'+c.newDamage.length+'</b></div>';
+ $('chNote').innerHTML=c.warn.map(function(w){return '<div class="warn">'+esc(w)+'</div>';}).join('')+'<div>Damage is not priced by this tool: assess new damage separately under your own terms.</div>'+(c.missingAcc.length?'<div class="warn">Not returned: '+c.missingAcc.map(function(a){return esc(a.name);}).join(', ')+'</div>':'');
+ $('report').innerHTML=reportHtml(R,c);}
+function marksTable(ms,withRef,R){return ms.length?'<table><tr><th>#</th><th>View</th><th>Type</th><th>Note</th>'+(withRef?'<th>Status</th>':'')+'</tr>'+ms.map(function(m){var isNew=withRef&&(m.ref===''||m.ref==null||!R.out.marks.some(function(o){return String(o.n)===String(m.ref);}));return '<tr><td>'+esc(m.n)+'</td><td>'+esc(m.view)+'</td><td>'+esc(m.type)+'</td><td>'+esc(m.note)+'</td>'+(withRef?'<td>'+(isNew?'<b>NEW</b>':'Same as check-out #'+esc(m.ref))+'</td>':'')+'</tr>';}).join('')+'</table>':'<p>No marks recorded.</p>';}
+function reportHtml(R,c){var v=byId(D.vehicles,R.vehicle),u=esc(D.P.unit);
+ var ph=function(k,t){var P=R[k];return '<h3>'+t+'</h3><table><tr><th>Date and time</th><td>'+esc((P.time||'').replace('T',' '))+'</td><th>Odometer</th><td>'+esc(P.odo)+' '+u+'</td></tr><tr><th>Fuel</th><td>'+(hasNum(P.fuel)?esc(P.fuel)+'/8':'')+'</td><th>Cleanliness</th><td>'+esc(P.clean)+'</td></tr><tr><th>Accessories present</th><td colspan="3">'+(D.accessories.filter(function(a){return P.acc[a.id];}).map(function(a){return esc(a.name);}).join(', ')||'none recorded')+'</td></tr><tr><th>Photo references</th><td colspan="3">'+esc(P.photos).replace(/\n/g,'<br>')+'</td></tr></table><p><b>Damage marks</b></p>'+marksTable(P.marks,k==='in',R)+'<table><tr><th>Staff: '+esc(P.staff)+'</th><th>Renter: '+esc(P.renterName)+'</th></tr><tr><td>'+(P.sigStaff?'<img class="sigimg" src="'+P.sigStaff+'" alt="staff signature">':'')+'</td><td>'+(P.sigRenter?'<img class="sigimg" src="'+P.sigRenter+'" alt="renter signature">':'')+'</td></tr></table>';};
+ return '<h2>Vehicle condition report</h2><table><tr><th>Vehicle</th><td>'+esc(v?v.make||v.model:'')+'</td><th>Plate</th><td>'+esc(v?v.plate:'')+'</td></tr><tr><th>VIN</th><td>'+esc(v?v.vin:'')+'</td><th>Renter</th><td>'+esc(R.renter)+' ('+esc(R.licence)+')</td></tr><tr><th>Check-out date</th><td>'+esc(R.outDate)+'</td><th>Check-in date</th><td>'+esc(R.inDate)+'</td></tr></table>'+ph('out','Check-out')+ph('in','Check-in')
+ +'<h3>Comparison and charges</h3><table><tr><th>Rental days</th><td>'+(c.days===null?'-':c.days)+'</td><th>Distance driven</th><td>'+(c.distance===null?'-':c.distance+' '+u)+'</td></tr><tr><th>Free distance</th><td>'+(c.mileage?c.mileage.allowance+' '+u:'-')+'</td><th>Extra distance</th><td>'+(c.mileage?c.mileage.extra+' '+u:'-')+'</td></tr><tr><th>Mileage charge</th><td>'+(c.mileage?money(c.mileage.charge):'-')+'</td><th>Fuel charge ('+(D.P.fuelPolicy==='full'?'full-to-full':'same level')+')</th><td>'+(c.fuel?c.fuel.missing+'/8 x '+money(D.P.fuelRate)+' = '+money(c.fuel.charge):'-')+'</td></tr><tr><th>Total (mileage + fuel)</th><td colspan="3"><b>'+money(c.total)+'</b></td></tr></table>'
+ +'<p><b>New damage found at check-in:</b> '+(c.newDamage.length?c.newDamage.map(function(m){return '#'+esc(m.n)+' '+esc(m.type)+' ('+esc(m.view)+')'+(m.note?' - '+esc(m.note):'');}).join('; '):'none recorded')+'</p>'+(c.missingAcc.length?'<p><b>Accessories not returned:</b> '+c.missingAcc.map(function(a){return esc(a.name);}).join(', ')+'</p>':'')+'<p style="font-size:12px">This report is a record of conditions noted by both parties. It does not assess or price damage. Terms of the rental agreement apply.</p>';}
+function renderRent(){var q=$('q').value.trim().toLowerCase();var L=D.rentals.filter(function(R){var v=byId(D.vehicles,R.vehicle);return !q||(R.renter+' '+(v?v.plate:'')).toLowerCase().indexOf(q)>=0;}).sort(function(a,b){return (b.outDate||'').localeCompare(a.outDate||'');});
+ $('rentTbl').innerHTML='<tr><th>Vehicle</th><th>Renter</th><th>Out</th><th>In</th><th>New damage</th><th></th></tr>'+(L.length?L.map(function(R){var v=byId(D.vehicles,R.vehicle),c=charges(D,R);return '<tr><td>'+esc(v?v.plate:'?')+'</td><td>'+esc(R.renter)+'</td><td>'+esc(R.outDate)+'</td><td>'+esc(R.inDate)+'</td><td>'+(R.in.time?c.newDamage.length:'-')+'</td><td><button class="btn sec" data-open="'+R.id+'">Open</button> <button class="btn del" data-delr="'+R.id+'">Delete</button></td></tr>';}).join(''):'<tr><td colspan="6" class="mut">No rentals yet.</td></tr>');}
+function renderNew(){$('newForm').innerHTML='<div class="grid"><div><label>Vehicle</label><select data-n="vehicle">'+D.vehicles.map(function(v){return '<option value="'+v.id+'"'+(NEW.vehicle===v.id?' selected':'')+'>'+esc(v.plate)+' - '+esc(v.model)+'</option>';}).join('')+'</select></div><div><label>Renter name</label><input data-n="renter" value="'+esc(NEW.renter)+'"></div><div><label>Licence reference (text)</label><input data-n="licence" value="'+esc(NEW.licence)+'"></div><div><label>Check-out date</label><input type="date" data-n="outDate" value="'+esc(NEW.outDate)+'"></div><div><label>Expected check-in date</label><input type="date" data-n="inDate" value="'+esc(NEW.inDate)+'"></div></div>';}
+function renderVeh(){$('vehTbl').innerHTML='<tr><th>Plate</th><th>VIN</th><th>Make / model</th><th></th></tr>'+(D.vehicles.length?D.vehicles.map(function(v){return '<tr><td>'+esc(v.plate)+'</td><td>'+esc(v.vin)+'</td><td>'+esc(v.model)+'</td><td><button class="btn del" data-delv="'+v.id+'">Remove</button></td></tr>';}).join(''):'<tr><td colspan="4" class="mut">No vehicles yet.</td></tr>');}
+function renderPol(){['unit','cur','allow','rate','fuel'].forEach(function(k){var e=$('p_'+k),key={fuel:'fuelRate'}[k]||k;if(document.activeElement!==e)e.value=D.P[key]==null?'':D.P[key];});$('p_fpol').value=D.P.fuelPolicy||'same';
+ var t=$('accTbl');if(!(t.contains(document.activeElement)&&t.dataset.n===String(D.accessories.length))){t.dataset.n=D.accessories.length;t.innerHTML='<tr><th>Accessory</th><th></th></tr>'+(D.accessories.length?D.accessories.map(function(a){return '<tr><td><input data-an="'+a.id+'" value="'+esc(a.name)+'"></td><td><button class="btn del" data-dela="'+a.id+'">Remove</button></td></tr>';}).join(''):'<tr><td colspan="2" class="mut">No accessories.</td></tr>');}}
+function renderAll(){renderRent();renderNew();renderVeh();renderPol();renderRec();}
+function dl(name,text,type){var b=new Blob([text],{type:type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();}
+function rebuildPhase(ph){var R=curRental();$('dg-'+ph).innerHTML=diagram(ph,R[ph].marks);$('ml-'+ph).innerHTML=marksList(ph,R);updateCharges();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset,R=curRental();
+ if(d.n){NEW[d.n]=t.value;return;}
+ if(d.r&&R){R[d.r]=t.value;sv();updateCharges();return;}
+ if(d.p&&R){R[d.p][d.f]=t.value;sv();updateCharges();return;}
+ if(d.mk&&R){var q=d.mk.split('|'),m=R[q[0]].marks.filter(function(x){return String(x.n)===q[1];})[0];m[d.f]=t.value;sv();if(d.f==='note'){updateCharges();}return;}
+ if(d.an){byId(D.accessories,d.an).name=t.value;sv();return;}
+ if(t.id==='md_type'||t.id==='md_note'){MARKDRAFT[t.id.slice(3)]=t.value;return;}
+ if(t.id==='q'){renderRent();return;}
+ if(t.id&&t.id.indexOf('p_')===0){var k=t.id.slice(2);if(k==='fpol')D.P.fuelPolicy=t.value;else if(k==='fuel')D.P.fuelRate=t.value===''?'':num(t.value);else if(k==='unit'||k==='cur')D.P[k]=t.value;else D.P[k]=t.value===''?'':num(t.value);sv();updateCharges();renderRent();}});
+document.addEventListener('change',function(e){var t=e.target,d=t.dataset,R=curRental();
+ if(d.acc&&R){var q=d.acc.split('|');R[q[0]].acc[q[1]]=t.checked;sv();updateCharges();return;}
+ if(d.mk&&R){var q2=d.mk.split('|');if(d.f==='ref'||d.f==='type'){rebuildPhase(q2[0]);}return;}
+ if(d.p&&(d.f==='fuel'||d.f==='clean')){updateCharges();}
+ if(d.r==='outDate'||d.r==='inDate'){renderRent();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset,R=curRental();
+ if(d.t&&t.parentNode.id==='tabs'){['rent','rec','veh','pol','data','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.open){CUR=d.open;$('recBody').dataset.id='';document.querySelector('#tabs [data-t=rec]').click();return;}
+ if(d.delr){if(confirm('Delete this rental record?')){D.rentals=D.rentals.filter(function(x){return x.id!==d.delr;});if(CUR===d.delr)CUR=null;sv();renderAll();}return;}
+ if(t.id==='addRental'){if(!NEW.vehicle){$('n_msg').textContent='Add a vehicle first.';return;}if(!NEW.renter.trim()){$('n_msg').textContent='Enter the renter name.';return;}if(!validDate(NEW.outDate)){$('n_msg').textContent='Choose the check-out date.';return;}
+  var r={id:uid(),vehicle:NEW.vehicle,renter:NEW.renter.trim(),licence:NEW.licence,outDate:NEW.outDate,inDate:NEW.inDate,out:blankPhase(),in:blankPhase()};D.rentals.push(r);NEW={vehicle:NEW.vehicle,renter:'',licence:'',outDate:TODAY,inDate:''};CUR=r.id;sv();$('n_msg').textContent='';renderNew();$('recBody').dataset.id='';document.querySelector('#tabs [data-t=rec]').click();return;}
+ if(t.id==='nowOut'||t.id==='nowIn'){var ph=t.id==='nowOut'?'out':'in';R[ph].time=nowLocal();var inp=document.querySelector('[data-p="'+ph+'"][data-f="time"]');if(inp)inp.value=R[ph].time;sv();updateCharges();return;}
+ if(t.id==='addVeh'){var pl=$('v_plate').value.trim();if(!pl){$('v_msg').textContent='Enter the plate.';return;}D.vehicles.push({id:uid(),plate:pl,vin:$('v_vin').value.trim(),model:$('v_model').value.trim()});['v_plate','v_vin','v_model'].forEach(function(i){$(i).value='';});$('v_msg').textContent='Vehicle added.';if(!NEW.vehicle)NEW.vehicle=D.vehicles[0].id;sv();renderVeh();renderNew();return;}
+ if(d.delv){D.vehicles=D.vehicles.filter(function(x){return x.id!==d.delv;});if(NEW.vehicle===d.delv)NEW.vehicle=D.vehicles[0]?D.vehicles[0].id:'';sv();renderVeh();renderNew();renderRent();return;}
+ if(t.id==='addAcc'){var n=$('a_new').value.trim();if(!n)return;D.accessories.push({id:uid(),name:n});$('a_new').value='';$('accTbl').dataset.n='';sv();renderPol();$('recBody').dataset.id='';return;}
+ if(d.dela){D.accessories=D.accessories.filter(function(x){return x.id!==d.dela;});$('accTbl').dataset.n='';sv();renderPol();$('recBody').dataset.id='';return;}
+ if(d.delmk&&R){var q=d.delmk.split('|');R[q[0]].marks=R[q[0]].marks.filter(function(x){return String(x.n)!==q[1];});if(q[0]==='out')R.in.marks.forEach(function(m){if(String(m.ref)===q[1])m.ref='';});sv();rebuildPhase(q[0]);if(q[0]==='out')rebuildPhase('in');return;}
+ if(d.clr&&R){var q3=d.clr.split('|');R[q3[0]][q3[1]]='';sv();paintSigs();updateCharges();return;}
+ if(t.id==='printBtn'){window.print();return;}
+ if(t.id==='expcsv'){dl('handover-rentals.csv',rentalsCSV(D),'text/csv');return;}
+ if(t.id==='expjson'){dl('handover-backup.json',JSON.stringify(D,null,1),'application/json');return;}
+ if(t.id==='clearSample'){D.rentals=D.rentals.filter(function(x){return !x.sample;});D.vehicles=D.vehicles.filter(function(x){return !x.sample;});D.accessories=D.accessories.filter(function(x){return !x.sample;});if(!byId(D.rentals,CUR))CUR=null;NEW.vehicle=D.vehicles[0]?D.vehicles[0].id:'';$('accTbl').dataset.n='';$('recBody').dataset.id='';sv();renderAll();$('d_msg').textContent='Sample data removed.';return;}
+ var sv_=t.closest&&t.closest('svg[data-view]');if(sv_&&R){var ph2=sv_.dataset.ph,box=sv_.getBoundingClientRect(),x=Math.round((e.clientX-box.left)/box.width*100*10)/10,y=Math.round((e.clientY-box.top)/box.height*100*10)/10;
+  var m={n:nextMarkN(R[ph2].marks),view:sv_.dataset.view,x:x,y:y,type:MARKDRAFT.type,note:MARKDRAFT.note,ref:''};if(ph2==='in')m.ref=matchOut(R,m);R[ph2].marks.push(m);sv();rebuildPhase(ph2);}});
+var DRAWING=null;
+document.addEventListener('pointerdown',function(e){var cv=e.target.closest&&e.target.closest('canvas[data-sig]');if(!cv)return;e.preventDefault();var r=cv.getBoundingClientRect(),ctx=cv.getContext('2d');ctx.lineWidth=4;ctx.lineCap='round';ctx.strokeStyle='#111';var sx=cv.width/r.width,sy=cv.height/r.height;DRAWING={cv:cv,ctx:ctx,sx:sx,sy:sy,r:r};ctx.beginPath();ctx.moveTo((e.clientX-r.left)*sx,(e.clientY-r.top)*sy);ctx.lineTo((e.clientX-r.left)*sx+0.1,(e.clientY-r.top)*sy+0.1);ctx.stroke();});
+document.addEventListener('pointermove',function(e){if(!DRAWING)return;var q=DRAWING;q.ctx.lineTo((e.clientX-q.r.left)*q.sx,(e.clientY-q.r.top)*q.sy);q.ctx.stroke();});
+function endDraw(){if(!DRAWING)return;var cv=DRAWING.cv,p=cv.dataset.sig.split('|'),R=curRental();DRAWING=null;if(R){R[p[0]][p[1]]=cv.toDataURL('image/png');sv();updateCharges();}}
+document.addEventListener('pointerup',endDraw);document.addEventListener('pointercancel',endDraw);
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.rentals&&x.vehicles&&x.P){D=x;if(!D.accessories)D.accessories=[];CUR=null;NEW.vehicle=D.vehicles[0]?D.vehicles[0].id:'';sv();$('accTbl').dataset.n='';$('recBody').dataset.id='';renderAll();$('d_msg').textContent='Backup restored.';}else $('d_msg').textContent='That file is not a Handover backup.';}catch(err){$('d_msg').textContent='Could not read that file.';}};r.readAsText(f);e.target.value='';});
+renderAll();
+</script></body></html>

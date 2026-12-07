@@ -1,0 +1,74 @@
+[
+  {
+    "id": "d20261206-D01",
+    "name": "Room Revenue and Channel Take-Home Sheet",
+    "slug": "room-revenue-channel-take-home",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "built by build-1 session (WIP in tools), re-verified and packaged in S4b; 762 formulas, 68 checks"
+  },
+  {
+    "id": "d20261206-D06",
+    "name": "Site Rate Card and Seasonal Pricing Planner",
+    "slug": "site-rate-card-seasonal-pricing",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "built by build-1 session (WIP in tools), re-verified and packaged in S4b; 189 formulas, 45 checks"
+  },
+  {
+    "id": "d20261206-D07",
+    "name": "Camp Store Margin and Reorder Sheet",
+    "slug": "camp-store-margin-reorder-sheet",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "planned item built in S4b; 664 formulas, 23 checks"
+  },
+  {
+    "id": "d20261206-D15",
+    "name": "Breakfast Cost and Dietary Planner",
+    "slug": "breakfast-cost-dietary-planner",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "REPLACEMENT for planned D03 (spreadsheet, not HTML tool); 376 formulas, 21 checks"
+  },
+  {
+    "id": "d20261206-D16",
+    "name": "Lodging Tax and License Calendar",
+    "slug": "lodging-tax-license-calendar",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "REPLACEMENT for planned D05 (spreadsheet, not HTML tool); 267 formulas, 24 checks"
+  },
+  {
+    "id": "d20261206-D17",
+    "name": "Season Opening, Closing and Maintenance Planner",
+    "slug": "season-opening-closing-maintenance-planner",
+    "state": "delivered",
+    "type": "docx",
+    "software": false,
+    "note": "REPLACEMENT for planned D09 (printable pack, not HTML tool); 7-page PDF render checked"
+  },
+  {
+    "id": "d20261206-D18",
+    "name": "Case Document Checklist and Status Board",
+    "slug": "visa-case-document-checklist-board",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "REPLACEMENT for planned D11 (spreadsheet, not HTML tool); 770 formulas, 34 checks"
+  },
+  {
+    "id": "d20261206-D19",
+    "name": "Passport and Document Custody Log",
+    "slug": "passport-document-custody-log",
+    "state": "delivered",
+    "type": "xlsx",
+    "software": false,
+    "note": "REPLACEMENT for planned D13 (spreadsheet, not HTML tool); 638 formulas, 24 checks"
+  }
+]

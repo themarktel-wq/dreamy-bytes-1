@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No-Show Policy Builder and Cost Calculator</title><style>:root{--a:#3b6e6a;--bg:#f4f8f7;--card:#fff;--ink:#1f2b2a;--mut:#5b6b69;--line:#d6e2e0;--bad:#b3261e;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1050px;margin:0 auto;padding:16px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 2px}input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:110px}.chk{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px;color:var(--ink)}.chk input{width:auto}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--a)}
+.out{white-space:pre-wrap;background:#f9fbfa;border:1px dashed var(--line);border-radius:8px;padding:10px;min-height:60px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:150px}.kpi b{display:block;font-size:20px}.note{font-size:12px;color:var(--mut)}
+@media print{.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}}</style></head><body>
+<header><h1>No-Show Policy Builder and Cost Calculator</h1><p>Write a clear cancellation policy from your own choices and see what missed sessions cost you each year.</p></header>
+<main>
+<section class="card noprint"><b>Admin tool, not legal or clinical advice.</b> The policy text is built only from the choices you make below. Check your professional body's ethics code and your local law before you use any policy, and have clients agree to it in writing at intake. Data stays in this browser.</section>
+<div class="two">
+<section class="card noprint"><h2>1. Your policy choices</h2>
+<label>Practice name (optional)</label><input id="pname" placeholder="Your practice name" style="width:100%">
+<label>Notice needed to cancel without charge (hours)</label><input type="number" id="notice" min="0">
+<label>Fee for a late cancellation or no-show</label><select id="ftype"><option value="full">Full session fee</option><option value="percent">Percent of session fee</option><option value="flat">Flat amount</option></select>
+<div class="row"><div><label id="famtlabel">Percent (%)</label><input type="number" id="famt" min="0"></div><div><label>Your session fee</label><input type="number" id="sfee" min="0"></div><div><label>Currency symbol</label><input id="cur" style="width:70px"></div></div>
+<label>Exceptions (no fee charged)</label>
+<div class="chk"><input type="checkbox" id="x_ill"><span>Sudden illness</span></div><div class="chk"><input type="checkbox" id="x_emg"><span>Emergency or bereavement</span></div><div class="chk"><input type="checkbox" id="x_tech"><span>Technology failure (telehealth)</span></div><div class="chk"><input type="checkbox" id="x_first"><span>First late cancellation is waived</span></div>
+<label>How fees are collected</label><select id="collect"><option value="invoice">Added to your next invoice</option><option value="card">Charged to a card on file</option><option value="next">Due at the next session</option></select>
+<div class="chk"><input type="checkbox" id="tele"><span>Include a telehealth line (missed video or phone sessions)</span></div>
+<div class="chk"><input type="checkbox" id="ins"><span>Include an insurance note</span></div>
+<label>Insurance note (edit to match your own situation)</label><textarea id="instext" rows="2" style="width:100%"></textarea>
+<div class="row" style="margin-top:10px"><button class="sec" id="reset" type="button">Reset to example</button></div></section>
+<section class="card"><h2>2. What no-shows cost you</h2>
+<div class="row noprint"><div><label>Sessions per week</label><input type="number" id="spw" min="0"></div><div><label>No-show or late-cancel rate (%)</label><input type="number" id="nsr" min="0" max="100"></div><div><label>Weeks worked per year</label><input type="number" id="wks" min="0" max="52"></div><div><label>Share of fees you actually collect (%)</label><input type="number" id="comp" min="0" max="100"></div></div>
+<div class="kpi" style="margin-top:12px"><div><b id="k_missed">0</b>Missed sessions per year</div><div><b id="k_loss">0</b>Income lost with no policy</div><div><b id="k_fee">0</b>Fee per missed session</div><div><b id="k_rec">0</b>Recovered by your policy</div><div><b id="k_net">0</b>Still lost per year</div></div>
+<p class="note">Yearly loss = sessions per week x weeks x no-show rate x session fee. Recovered = missed sessions x fee charged x the share you collect. These are your own numbers, not benchmarks.</p></section></div>
+<section class="card"><h2>Your policy (plain English)</h2><div class="out" id="policy"></div><div class="row noprint" style="margin-top:8px"><button class="sec" id="c_policy" type="button">Copy policy</button><button class="sec" id="prt" type="button">Print</button></div></section>
+<div class="two"><section class="card"><h2>Client acknowledgement line (for your intake pack)</h2><div class="out" id="ack"></div><div class="row noprint" style="margin-top:8px"><button class="sec" id="c_ack" type="button">Copy</button></div></section>
+<section class="card"><h2>Short reminder (text or email)</h2><div class="out" id="rem"></div><div class="row noprint" style="margin-top:8px"><button class="sec" id="c_rem" type="button">Copy</button></div></section></div>
+</main>
+<script>
+const KEY='noshow_v1';
+const EX={pname:'Example Counselling Practice',notice:24,ftype:'percent',famt:50,sfee:90,cur:'$',x_ill:true,x_emg:true,x_tech:true,x_first:true,collect:'invoice',tele:true,ins:true,instext:'Insurers generally do not reimburse missed-session fees, so you would be responsible for this fee yourself.',spw:20,nsr:8,wks:46,comp:60};
+let S=load();function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.notice!==undefined)return Object.assign({},EX,x)}catch(e){}return Object.assign({},EX)}
+const ids=['pname','notice','ftype','famt','sfee','cur','x_ill','x_emg','x_tech','x_first','collect','tele','ins','instext','spw','nsr','wks','comp'];
+const $=id=>document.getElementById(id);
+function put(){for(const i of ids){const e=$(i);if(e.type==='checkbox')e.checked=!!S[i];else e.value=S[i]}}
+function get(){for(const i of ids){const e=$(i);S[i]=e.type==='checkbox'?e.checked:(e.type==='number'?(e.value===''?0:+e.value):e.value)}localStorage.setItem(KEY,JSON.stringify(S))}
+const money=(c,n)=>c+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+function feeAmount(){const f=S.ftype;if(f==='full')return S.sfee;if(f==='percent')return S.sfee*Math.min(100,Math.max(0,S.famt))/100;return Math.min(S.famt,S.sfee>0?S.sfee:S.famt)}
+function feeText(){const c=S.cur;if(S.ftype==='full')return 'the full session fee ('+money(c,S.sfee)+')';if(S.ftype==='percent')return S.famt+'% of the session fee ('+money(c,feeAmount())+')';return 'a flat fee of '+money(c,feeAmount())}
+function build(){
+ const who=S.pname.trim()||'this practice',n=S.notice,c=S.cur;const ex=[];if(S.x_ill)ex.push('sudden illness');if(S.x_emg)ex.push('an emergency or bereavement');if(S.x_tech)ex.push('a technology failure that stops a video or phone session');
+ const col={invoice:'The fee will be added to your next invoice.',card:'The fee will be charged to the card you have given us on file.',next:'The fee is due at your next session.'}[S.collect];
+ let p='Cancellation and missed-session policy for '+who+'\n\n';
+ p+=n>0?'1. Notice. If you need to cancel or change a session, please tell us at least '+n+' hours before the start time.\n':'1. Notice. If you need to cancel or change a session, please tell us as early as you can.\n';
+ p+='2. Fee. If a session is cancelled with less than '+n+' hours notice, or you do not attend, you will be charged '+feeText()+'. '+col+'\n';
+ let k=3;if(ex.length){p+=k+'. Exceptions. No fee is charged for '+ex.join(', ')+'.'+(S.x_first?' Your first late cancellation is also waived.':'')+'\n';k++}else if(S.x_first){p+=k+'. Exceptions. Your first late cancellation is waived.\n';k++}
+ if(S.tele){p+=k+'. Online and phone sessions. This policy applies in the same way to video and phone sessions.\n';k++}
+ if(S.ins){p+=k+'. Insurance. '+S.instext.trim()+'\n';k++}
+ p+=k+'. Agreement. By booking a session you confirm you have read this policy. Please ask if anything is unclear.\n\nThis is an administrative policy. It is not legal advice.';
+ $('policy').textContent=p;
+ $('ack').textContent='I have read and understood the cancellation policy of '+who+'. I understand that sessions cancelled with less than '+n+' hours notice, and missed sessions, may be charged at '+feeText()+'.  Client name or code: ______________  Date: ____________';
+ $('rem').textContent='Reminder: please give '+n+' hours notice if you need to cancel or change your session. Late cancellations and missed sessions are charged at '+feeText()+' as in our policy. Thank you!';
+ const missed=S.spw*S.wks*S.nsr/100,loss=missed*S.sfee,per=feeAmount(),rec=missed*per*S.comp/100;
+ $('k_missed').textContent=(Math.round(missed*10)/10).toString();$('k_loss').textContent=money(c,loss);$('k_fee').textContent=money(c,per);$('k_rec').textContent=money(c,rec);$('k_net').textContent=money(c,Math.max(0,loss-rec));
+ $('famtlabel').textContent=S.ftype==='percent'?'Percent (%)':'Flat amount';$('famt').disabled=S.ftype==='full';
+ $('instext').disabled=!S.ins}
+document.addEventListener('input',e=>{if(ids.includes(e.target.id)){get();build()}});document.addEventListener('change',e=>{if(ids.includes(e.target.id)){get();build()}});
+function copy(id){const t=$(id).textContent;try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}window.__copied=t;const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}
+$('c_policy').onclick=()=>copy('policy');$('c_ack').onclick=()=>copy('ack');$('c_rem').onclick=()=>copy('rem');$('prt').onclick=()=>window.print();
+$('reset').onclick=()=>{if(confirm('Reset all choices to the example?')){S=Object.assign({},EX);localStorage.setItem(KEY,JSON.stringify(S));put();build()}};
+put();build();
+</script></body></html>

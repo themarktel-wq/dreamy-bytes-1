@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261207-A01",
+  "name": "Fleet Utilization and Cost-per-Vehicle Sheet",
+  "slug": "fleet-utilization-cost-per-vehicle-sheet",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "LibreOffice recalc: 1,740 formulas, 0 errors, 532 value checks and 12 scenarios pass. Not opened in real Excel or Google Sheets. Evidence K2; utilization ranges only as unverified context."
+ },
+ {
+  "id": "d20261207-A02",
+  "name": "Handover: Vehicle Check-Out and Check-In Condition Report",
+  "slug": "handover-vehicle-check-out-check-in-condition-report",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "16 unit + browser tests pass at 375px and 1280px (Chromium only; mouse signatures only; real print dialog not tested). Records only, no damage pricing."
+ },
+ {
+  "id": "d20261207-A06",
+  "name": "SeasonSim: Rental Season Utilization, Weather Days and Price Planner",
+  "slug": "seasonsim-rental-season-utilization-weather-price-planner",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "20 unit + browser tests pass at 375px and 1280px (Chromium only). Vendor margin/utilization guidance only as unverified context."
+ },
+ {
+  "id": "d20261207-A09",
+  "name": "Fuel Burn and Surcharge Sheet for Motorised Rentals",
+  "slug": "fuel-burn-surcharge-sheet-motorised-rentals",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "LibreOffice recalc: 373 formulas, 0 errors, 124 value checks and 12 scenarios pass. Not opened in real Excel or Google Sheets."
+ },
+ {
+  "id": "d20261207-A11",
+  "name": "LessonGrid: Instructor, Group Size and Session Scheduler for Ski and Surf Schools",
+  "slug": "lessongrid-instructor-group-size-session-scheduler",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "20 unit + browser tests pass at 375px and 1280px (Chromium only). No safety ratios built in."
+ }
+]

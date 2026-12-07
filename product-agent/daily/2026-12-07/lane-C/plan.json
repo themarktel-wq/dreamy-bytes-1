@@ -1,0 +1,317 @@
+[
+ {
+  "id": "d20261207-C01",
+  "niche": "waste and recycling collectors",
+  "type": "single-file-html-app-or-builder",
+  "name": "HaulQuote: Junk Removal Load Quote Builder",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Quotes a junk removal job from truck fraction, crew hours, dump fee, drive time and surcharges, then applies Price = Cost / (1 - margin).",
+  "persona": "Owner-operator or small junk removal crew.",
+  "pain_points": [
+   "Software overstates margin if labor, fuel and dump fees are not captured per job (source)",
+   "Quotes by gut feel"
+  ],
+  "pitch_points": [
+   "True per-load margin",
+   "Printable quote",
+   "Minimum load rule"
+  ],
+  "spec": "Single HTML file. Settings: truck capacity cu yd, minimum load (default shown as example 60 cu ft), loaded labor rate, crew size, fuel per mile, dump fee per ton or per load, target margin. Job form: truck fraction or cu yd, hours, miles, surcharges list (stairs, heavy, carry; editable amounts). Output: cost breakdown, quote = cost/(1-margin), margin check, print quote. localStorage + JSON export. Tests: formula cases.",
+  "score_40": 31,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C02",
+  "niche": "waste and recycling collectors",
+  "type": "excel-google-sheets-template",
+  "name": "Dumpster Rental Ledger: Overdue Days, Tonnage Overage and Profit per Haul",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Tracks each roll-off rental: included days and tons, overdue day fees, overage from landfill weight tickets and net profit per haul.",
+  "persona": "Small dumpster rental operator.",
+  "pain_points": [
+   "Overage billed late because weight tickets arrive late (up to 120 days per one provider)",
+   "Fees vary widely, so users must enter their own"
+  ],
+  "pitch_points": [
+   "Never miss overage billing",
+   "Profit per haul"
+  ],
+  "spec": "Sheets: Rentals (customer, size, delivery date, included days, daily overdue fee, pickup date, status incl. 'awaiting weight ticket'), Tickets (rental id, tons, dump cost), Billing (overdue days x fee, overage tons = max(0,tons-included) x rate, total), Profit (revenue minus haul cost, dump fee, driver time), Dashboard (awaiting-ticket list, overdue list). Sample 20 rows.",
+  "score_40": 29,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C03",
+  "niche": "waste and recycling collectors",
+  "type": "excel-google-sheets-template",
+  "name": "Scrap Differential Tracker: Index Price vs Buyer Offer and Payout per Load",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Records buyer offers against a reference index price to track the differential per buyer, then payout and profit per load.",
+  "persona": "Small scrap collectors and mobile metal collectors.",
+  "pain_points": [
+   "Index price differs from price actually paid; negotiation is about the differential (Barchart/other)",
+   "Existing trackers cost $5-$17 or yard software costs thousands"
+  ],
+  "pitch_points": [
+   "Compare buyers",
+   "Profit per load incl. fuel and time"
+  ],
+  "spec": "Sheets: Buyers, Prices (date, material, index price manual entry, buyer offer, differential, differential %), Loads (date, material, weight, yield % from test batch, buyer, payout, fuel, labor, profit), Summary (avg differential by buyer, profit by material). No live price feed; links to public price pages as notes only. Sample data.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C04",
+  "niche": "waste and recycling collectors",
+  "type": "n8n-workflows",
+  "name": "Weight Ticket Chase: Landfill Ticket and Overage Invoice n8n Flow",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Finds rentals awaiting a landfill weight ticket, reminds the driver or office, and drafts the overage invoice when the ticket arrives.",
+  "persona": "Dumpster operators with delayed billing.",
+  "pain_points": [
+   "Weight tickets can arrive weeks or months later (provider note)"
+  ],
+  "pitch_points": [
+   "Faster billing",
+   "Draft invoice email"
+  ],
+  "spec": "n8n JSON: Schedule daily -> Sheets read rentals (status awaiting ticket, pickup date) -> IF age > N days (editable) -> email/chat reminder; separate webhook/sheet trigger when tons entered -> compute overage -> email invoice draft to office. Sample sheet, README, simulator test only.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C05",
+  "niche": "waste and recycling collectors",
+  "type": "excel-google-sheets-template",
+  "name": "Route Day Profit Sheet: Pickups, Drive Time and Revenue per Truck Hour",
+  "price_usd": 22,
+  "price_pkr": 6160,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Plans a truck day of 3-8 pickups with stop time, drive time, dump runs and revenue per hour.",
+  "persona": "Junk removal and small hauling operators.",
+  "pain_points": [
+   "Route density is a margin driver (source)",
+   "Drive time is non-billable"
+  ],
+  "pitch_points": [
+   "Revenue per truck hour",
+   "Spot unprofitable days"
+  ],
+  "spec": "Sheets: Day (stops with job value, on-site min, drive min, dump run min, dump fee), Calc (total hours, revenue per hour, cost per hour editable, profit), Week summary, Settings. Sample 5 days.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C06",
+  "niche": "laundromats and dry cleaners",
+  "type": "single-file-html-app-or-builder",
+  "name": "WashFold Price Calculator: Cost per Pound and Margin",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Builds cost per pound from utilities, labor, detergent, packaging and delivery, then shows price and margin at chosen per-pound rates.",
+  "persona": "Laundromat or cleaner adding wash-and-fold.",
+  "pain_points": [
+   "Per-pound prices range widely $0.75-$3.50 (sources), so copy-pricing is risky"
+  ],
+  "pitch_points": [
+   "Know your cost per pound",
+   "Margin at each price"
+  ],
+  "spec": "Single HTML file. Inputs: monthly utilities share, labor minutes per load, wage, pounds per load, supplies per load, delivery cost, overhead share. Output: cost per pound, price for target margin, margin at entered prices, comparison table. localStorage, print. Tests.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C07",
+  "niche": "laundromats and dry cleaners",
+  "type": "excel-google-sheets-template",
+  "name": "Machine Turn Tracker: Turns, Revenue per Machine and Utility Percent",
+  "price_usd": 22,
+  "price_pkr": 6160,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Daily turns and revenue per washer/dryer with revenue per square foot and utilities as percent of revenue against editable ranges.",
+  "persona": "Laundromat owners.",
+  "pain_points": [
+   "Turn benchmarks conflict (3 vs 5-8 vs 8+); utilities 15-40% of revenue by source"
+  ],
+  "pitch_points": [
+   "Find weak machines",
+   "Utility percent check"
+  ],
+  "spec": "Sheets: Machines (id, type, capacity, sq ft, cost), Daily (date, machine, turns, revenue), Utilities (monthly bill), Dashboard (turns per machine per day, revenue per machine and per sq ft, utility %, flags vs editable ranges labelled 'sources vary'). Sample 30 days.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C08",
+  "niche": "laundromats and dry cleaners",
+  "type": "excel-google-sheets-template",
+  "name": "Garment Ticket and Claims Log",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Tracks tickets from drop-off to pickup, unclaimed garments by days waiting and a claims log with outcome and cost.",
+  "persona": "Dry cleaners and wash-and-fold counters.",
+  "pain_points": [
+   "Lost garment tracking and overdue follow-up listed as pain points (software profile)"
+  ],
+  "pitch_points": [
+   "Unclaimed list",
+   "Claim cost tracking"
+  ],
+  "spec": "Sheets: Tickets (id, customer, items, drop date, promised date, ready date, pickup date, status), Unclaimed (days waiting, flag > editable), Claims (ticket id, issue, amount, resolution), Summary. Sample data.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C09",
+  "niche": "laundromats and dry cleaners",
+  "type": "single-file-html-app-or-builder",
+  "name": "PlanBuilder: Wash-and-Fold Membership Plan Designer",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Designs a subscription plan (pounds included, rollover, price) and shows margin, break-even usage and what happens at different customer usage levels.",
+  "persona": "Operators adding recurring plans.",
+  "pain_points": [
+   "Subscriptions reduce re-engagement cost (Cents, vendor)",
+   "Unclear plan economics"
+  ],
+  "pitch_points": [
+   "Plan margin before launch",
+   "Printable plan card"
+  ],
+  "spec": "Single HTML file. Inputs: monthly price, pounds included, rollover cap, overage price, cost per pound, pickup cost per order, orders per month. Output: margin at 50/75/100/125% usage, break-even usage, plan card print. Tests.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C10",
+  "niche": "laundromats and dry cleaners",
+  "type": "n8n-workflows",
+  "name": "Ready for Pickup: Uncollected Order Reminder n8n Flow",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Sends ready notices and follow-ups at day 1, 7 and 30 for uncollected orders and flags the counter list.",
+  "persona": "Cleaners with unclaimed orders.",
+  "pain_points": [
+   "Overdue follow-up is manual"
+  ],
+  "pitch_points": [
+   "Fewer unclaimed orders",
+   "Editable copy"
+  ],
+  "spec": "n8n JSON: Schedule -> Sheets read tickets (ready date, picked up flag, contact) -> IF days since ready equals 1/7/30 -> email message (SMS placeholder) -> log. Sample sheet, README, simulator test only.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C11",
+  "niche": "printing shops",
+  "type": "single-file-html-app-or-builder",
+  "name": "PrintQuote: Job Cost to Price Calculator with Waste and Margin",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Builds a print job cost from media, ink, machine time, labor, finishing, waste and overhead, then prices with cost/(1-margin); includes a per-square-foot wide format mode.",
+  "persona": "Small print shops and sign makers.",
+  "pain_points": [
+   "Margins erode through small differences between quoted and actual cost (source)",
+   "Quote consistency across staff"
+  ],
+  "pitch_points": [
+   "Consistent quotes",
+   "Wide format per sq ft mode"
+  ],
+  "spec": "Single HTML file. Settings: machine hourly rate, labor rate, overhead %, waste %, target margin, material catalog (editable cost per sq ft or per sheet). Job form (qty, size, material, ink coverage cost, finishing items). Output cost breakdown, price, margin, print quote. localStorage, JSON export. Tests.",
+  "score_40": 30,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C12",
+  "niche": "printing shops",
+  "type": "excel-google-sheets-template",
+  "name": "Proof and Reprint Log: Versions, Approvals and Reprint Cost",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Logs proof versions, approvals and reprint reasons to find where waste and reprints come from.",
+  "persona": "Print shop owners and counter staff.",
+  "pain_points": [
+   "Reprints start on wrong file; track waste (sources)"
+  ],
+  "pitch_points": [
+   "Reprint rate by reason",
+   "Approval trail"
+  ],
+  "spec": "Sheets: Jobs (id, customer, product, value), Proofs (job, version, sent, approved, approver), Reprints (job, reason from list, cost), Summary (reprint %, cost by reason, avg approval hours). Sample data.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-C13",
+  "niche": "printing shops",
+  "type": "excel-google-sheets-template",
+  "name": "Small Job Profit Check: Setup Fee and Minimum Order Analyzer",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Shows which small orders lose money after manual overhead and suggests setup fee and minimum order values.",
+  "persona": "Quick printers.",
+  "pain_points": [
+   "Manual overhead makes small orders unprofitable (Gelato source)"
+  ],
+  "pitch_points": [
+   "Set minimum order",
+   "Setup fee"
+  ],
+  "spec": "Sheets: Inputs (admin minutes, prep minutes, labor rate, material), Jobs (qty tiers, price), Analysis (profit by size, break-even qty, suggested minimum), chart. Sample.",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261207-C14",
+  "niche": "printing shops",
+  "type": "n8n-workflows",
+  "name": "Proof Approval Chase: Unapproved Proof Reminder n8n Flow",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Reminds customers when a proof has gone unapproved after N hours and logs the version being approved.",
+  "persona": "Print shops waiting on approvals.",
+  "pain_points": [
+   "Status 'in production' hides jobs waiting on proof (source)"
+  ],
+  "pitch_points": [
+   "Fewer stalled jobs",
+   "Version log"
+  ],
+  "spec": "n8n JSON: Schedule hourly -> Sheets read jobs (proof sent time, approved flag, version) -> IF older than threshold -> email customer with version number -> log reminder count; escalate to staff after 3. Sample sheet, README, simulator test only.",
+  "score_40": 26,
+  "confidence": "medium"
+ }
+]

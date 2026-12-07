@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retreat Run-of-Show Builder</title><style>:root{--a:#8a5a2b;--bg:#faf6f1;--card:#fff;--ink:#2a2118;--mut:#6b5e50;--line:#e5dccf;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1150px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 6px;color:var(--a)}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}.kpi b{display:block;font-size:20px}.note{font-size:12px;color:var(--mut)}
+.w{background:#fff1cc;border:1px solid #e8cf86;color:var(--warn);border-radius:8px;padding:5px 9px;margin:4px 0;font-size:13px}.ok{color:var(--ok)}
+.t-session{background:#e8f0fb}.t-meal{background:#eef7e8}.t-free{background:#fdf3e1}.t-transfer{background:#f1ecf8}
+textarea{width:100%;min-height:90px}#itin{font-size:18px}#itin h3{font-size:22px;color:#000;border-bottom:2px solid #000;margin-top:22px}#itin .it{display:flex;gap:18px;padding:6px 0;border-bottom:1px solid #ddd}#itin .it b{min-width:150px}
+@page{size:A4;margin:16mm}@media print{.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}body[data-print=itin] section:not(#itinsec){display:none!important}body[data-print=itin] #itinsec{display:block!important}}</style></head><body>
+<header><h1>Retreat Run-of-Show Builder</h1><p>Build the schedule, catch clashes and tight gaps before guests arrive, and print a clear itinerary.</p></header>
+<main>
+<section class="card"><div class="kpi" id="kpi"></div></section>
+<section class="card noprint"><h2>Check settings (edit to suit your retreat)</h2><div class="grid">
+<div><label>Minimum gap between sessions (min)</label><input type="number" id="s_gap" min="0"></div><div><label>Maximum session hours per day</label><input type="number" id="s_max" min="1" step="0.5"></div>
+<div><label>Breakfast window</label><div class="row"><input type="time" id="s_b1"><input type="time" id="s_b2"></div></div><div><label>Lunch window</label><div class="row"><input type="time" id="s_l1"><input type="time" id="s_l2"></div></div><div><label>Dinner window</label><div class="row"><input type="time" id="s_d1"><input type="time" id="s_d2"></div></div></div>
+<p class="note">Meal blocks must start inside a venue meal window. Windows are examples: use your venue's real meal times.</p></section>
+<section class="card"><h2>Schedule and checks</h2><div id="days"></div></section>
+<section class="card noprint"><h2>Add a block</h2><form id="f" class="grid"><div><label>Day</label><select id="bday"></select></div><div><label>Start</label><input type="time" id="bstart" required></div><div><label>Length (min)</label><input type="number" id="bdur" min="5" value="60" required></div><div><label>Title</label><input id="btitle" required></div>
+<div><label>Type</label><select id="btype"><option>session</option><option>meal</option><option>free</option><option>transfer</option></select></div><div><label>Location</label><input id="bloc"></div><div><label>Owner</label><input id="bown"></div><div class="row"><button type="submit" id="bsave">Add block</button></div></form>
+<div class="row" style="margin-top:8px"><button class="sec" id="addday" type="button">Add a day</button><button class="sec" id="reset" type="button">Reset to example</button><button class="sec" id="exp" type="button">Export JSON</button><label class="note" style="margin:0">Import JSON <input type="file" id="imp" accept=".json"></label></div></section>
+<section class="card noprint"><h2>Staff view</h2><div class="row"><div><label>Owner</label><select id="owner"></select></div></div><div id="staff" style="margin-top:8px"></div></section>
+<section class="card noprint"><h2>Pre-arrival message</h2><div class="grid"><div><label>Guest name</label><input id="m_name" value="Alex"></div><div><label>Retreat name</label><input id="m_ret" value="Spring Stillness Retreat"></div><div><label>Arrival</label><input id="m_arr" value="Friday from 3 pm"></div></div><label style="margin-top:8px">Packing list (one item per line)</label><textarea id="m_pack"></textarea><label>Message</label><textarea id="m_out" readonly></textarea><div class="row"><button class="sec" id="m_copy" type="button">Copy message</button></div></section>
+<section class="card" id="itinsec"><div class="row noprint"><h2 style="margin:0">Guest itinerary</h2><button class="sec" id="pitin" type="button">Print itinerary</button></div><div id="itin"></div></section>
+</main>
+<script>
+const KEY='runofshow_v1',TYPES=['session','meal','free','transfer'];
+const $=id=>document.getElementById(id);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tm=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};const hm=n=>{n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+function sample(){let id=0;const B=(start,dur,title,type,loc,owner)=>({id:++id,start,dur,title,type,loc,owner});
+ return{nid:100,set:{gap:10,max:5,b:['07:00','09:30'],l:['12:00','14:00'],d:['18:00','20:00']},pack:'Comfortable clothes\nWater bottle\nWarm layer\nJournal and pen\nAny medication you need',days:[
+ {name:'Day 1 (Friday)',blocks:[B('15:00',60,'Arrival and transfer from station','transfer','Station','Driver'),B('16:00',60,'Settling in','free','Rooms','Host'),B('17:00',60,'Welcome circle','session','Studio','Host'),B('18:30',60,'Dinner','meal','Dining room','Chef'),B('19:45',60,'Evening session','session','Studio','Teacher A')]},
+ {name:'Day 2 (Saturday)',blocks:[B('07:30',60,'Breakfast','meal','Dining room','Chef'),B('09:00',90,'Morning yoga','session','Studio','Teacher A'),B('10:30',120,'Workshop','session','Studio','Teacher B'),B('13:00',60,'Lunch','meal','Dining room','Chef'),B('14:00',120,'Free time and walk','free','Grounds','Host'),B('16:30',90,'Afternoon session','session','Studio','Teacher A'),B('18:30',60,'Dinner','meal','Dining room','Chef')]},
+ {name:'Day 3 (Sunday)',blocks:[B('07:30',60,'Breakfast','meal','Dining room','Chef'),B('09:00',120,'Session one','session','Studio','Teacher A'),B('11:00',120,'Session two','session','Studio','Teacher B'),B('13:00',60,'Lunch','meal','Dining room','Chef'),B('14:00',120,'Session three','session','Studio','Teacher A'),B('16:30',60,'Closing circle','session','Studio','Host'),B('16:45',30,'Taxi pickup','transfer','Front gate','Driver'),B('21:00',60,'Dinner','meal','Dining room','Chef')]}]}}
+let S=load();function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.days&&x.set)return x}catch(e){}return sample()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const sorted=d=>d.blocks.slice().sort((a,b)=>tm(a.start)-tm(b.start)||a.id-b.id);
+function checks(d){const w=[],bl=sorted(d),S0=S.set;
+ for(let i=1;i<bl.length;i++){const p=bl[i-1],c=bl[i],pe=tm(p.start)+p.dur;
+  if(tm(c.start)<pe)w.push({k:'overlap',t:`Overlap: "${p.title}" (${p.start}-${hm(pe)}) and "${c.title}" (${c.start})`});
+  else if(p.type==='session'&&c.type==='session'&&tm(c.start)-pe<S0.gap)w.push({k:'gap',t:`Gap of ${tm(c.start)-pe} min between "${p.title}" and "${c.title}" is under ${S0.gap} min`})}
+ const sess=bl.filter(b=>b.type==='session').reduce((a,b)=>a+b.dur,0);if(sess>S0.max*60)w.push({k:'hours',t:`${Math.round(sess/6)/10} hours of sessions is over the ${S0.max} hour limit`});
+ if(!bl.some(b=>b.type==='free'))w.push({k:'free',t:'No free block in this day'});
+ for(const b of bl.filter(b=>b.type==='meal')){const s=tm(b.start);if(![S0.b,S0.l,S0.d].some(win=>s>=tm(win[0])&&s<=tm(win[1])))w.push({k:'meal',t:`"${b.title}" starts at ${b.start}, outside the venue meal windows`})}
+ return w}
+function render(){const total=S.days.reduce((a,d)=>a+checks(d).length,0),nb=S.days.reduce((a,d)=>a+d.blocks.length,0);
+ $('kpi').innerHTML=[['Days',S.days.length,'k_days'],['Blocks',nb,'k_blocks'],['Warnings',total,'k_warn']].map(x=>`<div><b id="${x[2]}">${x[1]}</b>${x[0]}</div>`).join('');
+ const s=S.set;$('s_gap').value=s.gap;$('s_max').value=s.max;$('s_b1').value=s.b[0];$('s_b2').value=s.b[1];$('s_l1').value=s.l[0];$('s_l2').value=s.l[1];$('s_d1').value=s.d[0];$('s_d2').value=s.d[1];
+ $('days').innerHTML=S.days.map((d,di)=>{const w=checks(d);return `<h3 data-day="${di}">${esc(d.name)} <span class="note">(${w.length} warning${w.length===1?'':'s'})</span></h3><div class="tw"><table><thead><tr><th>Start</th><th>End</th><th>Title</th><th>Type</th><th>Location</th><th>Owner</th><th class="noprint"></th></tr></thead><tbody>${sorted(d).map(b=>`<tr class="t-${b.type}" data-b="${b.id}"><td>${b.start}</td><td>${hm(tm(b.start)+b.dur)}</td><td>${esc(b.title)}</td><td>${b.type}</td><td>${esc(b.loc)}</td><td>${esc(b.owner)}</td><td class="noprint"><button class="del" data-del="${di}:${b.id}">x</button></td></tr>`).join('')}</tbody></table></div>${w.length?w.map(x=>`<div class="w" data-w="${x.k}">${esc(x.t)}</div>`).join(''):'<div class="ok">No warnings.</div>'}`}).join('');
+ $('bday').innerHTML=S.days.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join('');
+ const owners=[...new Set(S.days.flatMap(d=>d.blocks.map(b=>b.owner).filter(Boolean)))].sort();const cur=$('owner').value;$('owner').innerHTML=owners.map(o=>`<option>${esc(o)}</option>`).join('');if(owners.includes(cur))$('owner').value=cur;
+ staff();itin();msg()}
+function staff(){const o=$('owner').value;$('staff').innerHTML=S.days.map(d=>{const b=sorted(d).filter(x=>x.owner===o);return b.length?`<h3>${esc(d.name)}</h3>`+b.map(x=>`<div class="staffrow">${x.start}-${hm(tm(x.start)+x.dur)} ${esc(x.title)} (${esc(x.loc)})</div>`).join(''):''}).join('')||'<span class="note">Nothing assigned.</span>'}
+function itin(){$('itin').innerHTML=S.days.map(d=>`<h3>${esc(d.name)}</h3>`+sorted(d).map(b=>`<div class="it"><b>${b.start} - ${hm(tm(b.start)+b.dur)}</b><span>${esc(b.title)}${b.loc?' ('+esc(b.loc)+')':''}</span></div>`).join('')).join('')}
+function msg(){$('m_pack').value=$('m_pack').value||S.pack;const items=$('m_pack').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ $('m_out').value=`Hi ${$('m_name').value||'there'}, we are looking forward to welcoming you to ${$('m_ret').value}. Arrival: ${$('m_arr').value}.\n\nPlease bring:\n${items.map(x=>'- '+x).join('\n')}\n\nA full itinerary will be on the noticeboard when you arrive. Reply to this message with any questions.`}
+document.addEventListener('change',e=>{const t=e.target,s=S.set;
+ if(t.id==='s_gap'){s.gap=Math.max(0,+t.value||0)}else if(t.id==='s_max'){s.max=Math.max(1,+t.value||5)}else if(/^s_[bld][12]$/.test(t.id)){const k=t.id[2],i=+t.id[3]-1;s[k][i]=t.value||s[k][i]}
+ else if(t.id==='owner'){staff();return}else if(t.id==='imp'){const fr=new FileReader();fr.onload=()=>{try{const x=JSON.parse(fr.result);if(!x.days||!x.set)throw 0;S=x;save();render()}catch(err){alert('That file is not a Run-of-Show export.')}};fr.readAsText(t.files[0]);return}else return;save();render()});
+document.addEventListener('input',e=>{if(['m_name','m_ret','m_arr','m_pack'].includes(e.target.id))msg()});
+document.addEventListener('click',e=>{const t=e.target;if(t.dataset.del){const [di,id]=t.dataset.del.split(':').map(Number);S.days[di].blocks=S.days[di].blocks.filter(b=>b.id!==id);save();render()}});
+$('f').onsubmit=e=>{e.preventDefault();const d=S.days[+$('bday').value];d.blocks.push({id:S.nid++,start:$('bstart').value,dur:Math.max(5,+$('bdur').value||60),title:$('btitle').value.trim(),type:$('btype').value,loc:$('bloc').value.trim(),owner:$('bown').value.trim()});$('btitle').value='';save();render()};
+$('addday').onclick=()=>{S.days.push({name:'Day '+(S.days.length+1),blocks:[]});save();render()};
+$('reset').onclick=()=>{if(confirm('Replace everything with the example retreat?')){S=sample();$('m_pack').value='';save();render()}};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='run-of-show.json';a.click()};
+$('m_copy').onclick=()=>{const m=$('m_out');window.__copied=m.value;m.select();try{navigator.clipboard.writeText(m.value).catch(()=>{})}catch(e){}try{document.execCommand('copy')}catch(e){}};
+$('pitin').onclick=()=>{document.body.dataset.print='itin';window.print();setTimeout(()=>{if(!window.__KEEPPRINT)delete document.body.dataset.print},500)};
+$('owner').addEventListener('change',staff);render();
+</script></body></html>

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261206-A02",
+  "name": "EstimateDesk: Treatment Estimate, Deposit and Approval Record (admin only)",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261206-A04",
+  "name": "Clinic Revenue per Vet and per Visit Dashboard (admin only)",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261206-A07",
+  "name": "CoverBoard: Open Shift and Call-Out Replacement Log (admin only)",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261206-A09",
+  "name": "Client Retention and Referral Capacity Sheet (admin only)",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261206-A12",
+  "name": "CheckIn Tracker: Weekly Habit Check-Ins and Missed-Check-In Flags",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ }
+]

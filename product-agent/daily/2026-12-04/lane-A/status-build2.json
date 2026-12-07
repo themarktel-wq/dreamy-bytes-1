@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261204-A03",
+  "name": "LineSheet: Wholesale Price List and Order Form Builder",
+  "slug": "linesheet-wholesale-price-list-order-form-builder",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "26 checks pass (node + Chromium 390px). Chromium only."
+ },
+ {
+  "id": "d20261204-A07",
+  "name": "DesignLedger: Asset Licence and Trademark Check Log for POD Designs",
+  "slug": "designledger-pod-licence-trademark-check-log",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "25 checks pass (node + Chromium 390px). Record keeper, not legal advice."
+ },
+ {
+  "id": "d20261204-A08",
+  "name": "POD Design Test Tracker: Keep, Fix or Kill by Numbers",
+  "slug": "pod-design-test-tracker-keep-fix-kill",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "1,464 formulas, 0 errors, LibreOffice recalc vs Python model. Not opened in real Excel."
+ },
+ {
+  "id": "d20261204-A12",
+  "name": "VerifyDesk: COD Order Verification and RTO Tracker",
+  "slug": "verifydesk-cod-order-verification-rto-tracker",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "24 checks pass (node + Chromium 390px). Chromium only."
+ },
+ {
+  "id": "d20261204-A13",
+  "name": "Dropship Supplier Scorecard Sheet",
+  "slug": "dropship-supplier-scorecard-sheet",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "1,443 formulas, 0 errors, LibreOffice recalc vs Python model. Not opened in real Excel."
+ }
+]

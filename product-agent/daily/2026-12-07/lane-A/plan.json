@@ -1,0 +1,352 @@
+[
+ {
+  "id": "d20261207-A01",
+  "niche": "car-hire desks",
+  "type": "excel-google-sheets-template",
+  "name": "Fleet Utilization and Cost-per-Vehicle Sheet",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Monthly sheet for a small car-hire fleet that turns rental days booked and per-vehicle costs (depreciation, finance, insurance, maintenance, cleaning) into utilization, revenue per rental day, contribution per vehicle and flags against the owner's own targets, with published utilization ranges shown only as unverified context.",
+  "persona": "Owner of a 5-30 vehicle independent car-hire desk.",
+  "pain_points": [
+   "Utilization and cost per vehicle not visible",
+   "Some cars lose money unnoticed",
+   "Targets copied from big companies"
+  ],
+  "pitch_points": [
+   "Per-vehicle profit view",
+   "Own utilization target",
+   "Month-by-month trend"
+  ],
+  "spec": "Sheets: Fleet (vehicle id, make/model, purchase cost, resale estimate, months owned, monthly finance, monthly insurance, monthly other fixed), Monthly (per vehicle per month: days available, days rented, rental revenue, extras revenue, maintenance cost, cleaning, damage costs recovered/unrecovered, fuel if any), Calc (utilization = days rented/days available; revenue per rental day; depreciation per month = (purchase - resale)/expected months; total cost; contribution = revenue - cost; contribution per rented day; break-even days = fixed costs/(revenue per day - variable per day)), Dashboard (fleet totals, bottom 5 vehicles via helper rank, flag colours vs targets user-set), Instructions (context notes: primer says below ~65% is a warning and 70%+ needed (unverified); Avis Budget Q3 2026 utilization 74.0% (large company)). 8 vehicles x 6 months sample labelled SAMPLE. Verify recalc, zero errors, 3 expected-value checks. Evidence K2.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A02",
+  "niche": "car-hire desks",
+  "type": "single-file-html-app-or-builder",
+  "name": "Handover: Vehicle Check-Out and Check-In Condition Report",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Counter tool that records each vehicle's condition before and after a rental (odometer, fuel level, photo references, damage markers on a simple body diagram, accessories), compares out vs in, computes fuel and mileage charges from the desk's own policy and prints a report both parties sign.",
+  "persona": "Staff at a small car-hire desk.",
+  "pain_points": [
+   "Damage disputes without evidence",
+   "Fuel and mileage charges argued",
+   "Reports on paper or in chats"
+  ],
+  "pitch_points": [
+   "Out/in comparison",
+   "Signed printable report",
+   "Charges from your own policy"
+  ],
+  "spec": "Single-file HTML (localStorage, JSON/PDF-print). Vehicle list (plate, VIN field, make/model). Rental record: renter name, licence ref (text only), dates. Check-out form: timestamp, odometer, fuel level (eighths), cleanliness, accessories checklist (editable), body diagram (simple SVG top/side/front/back with tap-to-add numbered damage marks with type and note), photo reference fields (file names/links; no upload), staff and renter typed names/signature box (canvas signature). Check-in form same plus new damage. Calc: distance = in - out; mileage overage = max(0, distance - allowance*days) x rate; fuel charge = (levelOut - levelIn) eighths x rate per eighth (policy fields user-set; 'full-to-full' option); new damage list = marks not present at check-out (by number/type). Print/PDF layout with both sections, signatures, VIN and odometer. Tests: fuel/mileage computations, new-damage diff. Phone-width + print check. README: records only; contracts and insurance vary. Evidence K4.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A03",
+  "niche": "car-hire desks",
+  "type": "single-file-html-app-or-builder",
+  "name": "RentQuote: Daily Rate, Mileage, Fuel and Extras Quote Builder",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Quote builder for car-hire desks that applies daily/weekly/monthly rates, mileage allowance and overage, fuel policy, delivery or airport fees, extras and deposit to produce a clear itemised quote that matches what will be charged at return.",
+  "persona": "Counter staff and owners quoting phone and walk-in customers.",
+  "pain_points": [
+   "Surprise charges at return",
+   "Quotes done by hand",
+   "Discounts inconsistent"
+  ],
+  "pitch_points": [
+   "Itemised quote",
+   "Matches final bill",
+   "Rate tiers automatic"
+  ],
+  "spec": "Single-file HTML. Rate card editor (vehicle classes: daily rate, weekly rate, monthly rate or auto discount %, mileage allowance per day, overage per distance unit, deposit, minimum rental days, young driver/one-way fees as optional lines, all user-set), extras (child seat, GPS, additional driver: price per day or flat), fees (delivery, airport, cleaning fee rules text), tax % (user-set), fuel policy text and charge rate. Quote screen: class, dates (days = ceil(hours/24) option), extras, delivery, discount code; lines and total; estimated overage example at +X distance; deposit due; print quote. Quote log (localStorage), export CSV. Tests: 9 days with weekly rate rule (7-day price + 2 days) vs daily; tax; overage example; ceil of days. Phone-width + print check. Evidence K4, K3. Reference note: market ~ $69-72 per rental day (large-company/market estimate) shown only as unverified context.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A04",
+  "niche": "car-hire desks",
+  "type": "single-file-html-app-or-builder",
+  "name": "FleetBoard: Vehicle Status, Cleaning Turnaround and Service Due List",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Board showing each vehicle's status (available, rented, cleaning, in service, blocked), expected return times, cleaning/turnaround time achieved and service, insurance and registration dates coming due, with alerts for cars that will miss their next booking.",
+  "persona": "Fleet manager at a small car-hire desk.",
+  "pain_points": [
+   "Cars not ready for the next booking",
+   "Service and document dates missed",
+   "No turnaround data"
+  ],
+  "pitch_points": [
+   "Live status board",
+   "Due dates list",
+   "Turnaround minutes"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Vehicles (plate, class, odometer, service interval in distance and/or days user-set, last service date/odometer, insurance expiry, registration expiry, notes). Bookings (vehicle, start, end, renter name). Status changes with timestamps (returned -> cleaning -> ready) to compute turnaround minutes (average, longest). Alerts: service due within N km/days, documents expiring within N days, vehicle returning later than next booking start (conflict), vehicles not ready 2 hours before booking. Views: today board, due list, conflict list. Tests: due calculations with distance and days, conflicts, turnaround stats. Phone-width check. README: maintenance intervals are the owner's; no mechanical advice. Evidence K2 (fleet cost per vehicle), K4.",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261207-A05",
+  "niche": "car-hire desks",
+  "type": "excel-google-sheets-template",
+  "name": "Vehicle Buy, Hold or Sell Sheet (rental-fleet break-even per car)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Per-vehicle decision sheet that compares purchase price, financing, insurance, expected rental days and rate, maintenance and resale to show break-even rental days per month and the month when keeping the car stops paying versus selling it.",
+  "persona": "Owner deciding which cars to add or retire.",
+  "pain_points": [
+   "Depreciation is the biggest cost but not tracked per car",
+   "Unsure when to sell",
+   "Rate and days assumptions not tested"
+  ],
+  "pitch_points": [
+   "Break-even days per car",
+   "Sell-or-keep month",
+   "Scenario table"
+  ],
+  "spec": "Sheets: Inputs (purchase price, financing rate and term or cash, insurance per month, registration and fixed per month, expected rate per rental day, expected rental days per month, maintenance per month rising by X per month (user-set), cleaning per rental, resale value curve entered as value at 12/24/36/48 months), Calc (monthly cash flow, cumulative profit by month for 48 months, depreciation = change in resale value, break-even days per month = (fixed + dep)/(rate - variable per day), best sell month = max cumulative profit including resale), Scenarios (rate -10/0/+10%, days 15/20/25), Instructions (depreciation ~30% of operating costs per primer; unverified). Sample vehicle labelled SAMPLE. Verify recalc and expected values. Evidence K2.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A06",
+  "niche": "boat and kayak rentals",
+  "type": "single-file-html-app-or-builder",
+  "name": "SeasonSim: Rental Season Utilization, Weather Days and Price Planner",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Planner for a boat/kayak/paddleboard operator that models a season by day type (weekday, weekend, holiday), expected utilization, weather-lost days and tiered hourly/half-day/day prices to show revenue, break-even utilization and the impact of a price tier change.",
+  "persona": "Seasonal rental operator with 5-40 craft.",
+  "pain_points": [
+   "Weather-lost days not planned",
+   "Pricing by feel",
+   "Break-even utilization unknown"
+  ],
+  "pitch_points": [
+   "Season revenue scenarios",
+   "Break-even utilization",
+   "Price tier what-if"
+  ],
+  "spec": "Single-file HTML. Fleet types (name, count, hourly/half-day/day price, cost per rental for cleaning/fuel/consumables, fixed monthly cost per craft: slip/storage, insurance share, maintenance reserve, depreciation), season calendar (start, end, weekdays/weekends/holidays counts from dates), utilization assumptions per day type (percent of craft-days rented; user-set), weather-lost day percent (user-set, by month optional), average rental length mix (hourly/half/day %), staff cost per day. Calc: rentals per day, revenue per craft-day, season revenue, variable cost, contribution, fixed costs, profit; break-even utilization = fixed/(contribution per craft-day at 100%); sensitivity table (utilization 30-90 x weather loss 0-30); price tier what-if. Reference box: vendor guidance '20-40% margins, utilization above 75%' as unverified context. Tests: 10 kayaks, 120 season days, 55% utilization etc. -> hand-checked revenue; break-even formula. Phone-width check. Evidence B3, B1.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A07",
+  "niche": "boat and kayak rentals",
+  "type": "single-file-html-app-or-builder",
+  "name": "RainCheck: Cancellation, Weather and Refund Policy Builder and Calculator",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Builds a plain-language cancellation and weather policy from tiers the operator picks (notice windows, percent refunded, rain check validity, weather options) and calculates the refund or credit for any booking, with a printable policy and a log of decisions.",
+  "persona": "Operator of boat, kayak, paddleboard or tour rentals.",
+  "pain_points": [
+   "Weather disputes on the dock",
+   "Inconsistent refunds",
+   "No written policy"
+  ],
+  "pitch_points": [
+   "Policy text generated",
+   "Refund calculator",
+   "Decision log"
+  ],
+  "spec": "Single-file HTML. Policy builder: notice tiers (e.g. 24h+ = 100%, under 24h = 50%, no-show = 0% as editable EXAMPLES from B4), processing fee deducted (percent, editable), weather rules: safe-to-run (operator decision), options when operator cancels (refund, reschedule, credit with validity months), rain-check validity, group/large booking terms, deposit rule. Generated customer-facing text (editable) and short version for booking pages. Calculator: booking amount, deposit paid, booking time, cancel time, cause (customer/weather-operator/no-show) -> refund amount, credit amount, explanation text. Decision log (date, booking ref, cause, outcome, amount) CSV. Tests: tier boundaries (23h59 vs 24h), fee deduction, credit vs refund. Phone-width + print check. README: policies and consumer-law rules vary; not legal advice. Evidence B4.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A08",
+  "niche": "boat and kayak rentals",
+  "type": "excel-google-sheets-template",
+  "name": "Craft and Equipment Maintenance Log (engine hours, repairs, safety gear counts)",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Log for boats, kayaks, paddleboards and safety gear showing each item's condition, repair history, engine hours since service, next service due and spare/safety-gear counts, with yearly repair cost per craft against its revenue.",
+  "persona": "Operator or dock manager.",
+  "pain_points": [
+   "Maintenance tracked in memory",
+   "Repairs eat margin unnoticed",
+   "Service intervals missed"
+  ],
+  "pitch_points": [
+   "Service due list",
+   "Repair cost per craft",
+   "Gear counts"
+  ],
+  "spec": "Sheets: Craft (id, type, make, year, engine hours total, last service hours/date, service interval hours/months user-set, status), Maintenance (date, craft id, work done, parts cost, labour cost, hours at service, next due formula), Gear (item type, quantity total, quantity serviceable, minimum required entered by operator per local rules, inspection date), Summary (service due flags, repair cost per craft YTD via SUMIFS, revenue per craft input -> repair % of revenue (vendor guidance <10% shown as unverified), gear shortfall flags), Instructions (no safety rules built in: set minimums per your regulator). 12 craft sample labelled SAMPLE. Verify recalc and expected values. Evidence B3 (Low).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261207-A09",
+  "niche": "boat and kayak rentals",
+  "type": "excel-google-sheets-template",
+  "name": "Fuel Burn and Surcharge Sheet for Motorised Rentals",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Sheet that turns engine fuel burn per hour and the current fuel price into fuel cost per rental hour, shows how a price swing changes margin and suggests a fuel surcharge or rate change to protect the target margin.",
+  "persona": "Operator renting powered boats or jet skis.",
+  "pain_points": [
+   "Fuel price swings change margin",
+   "Fuel included in price with no check",
+   "No surcharge rule"
+  ],
+  "pitch_points": [
+   "Fuel cost per hour",
+   "Margin vs fuel price",
+   "Surcharge to hold margin"
+  ],
+  "spec": "Sheets: Inputs (craft types: fuel burn per engine hour (operator measured), fuel price per unit now and baseline when prices were set, hourly rental price, other variable cost per hour, target margin), Calc (fuel cost per rental hour, margin now vs baseline, price needed to keep target margin, surcharge per hour = price needed - current price, break-even fuel price), Scenarios (fuel -20% to +40% in steps, margin table), Log (fuel purchases: date, litres/gallons, price, craft; computes actual burn per hour from engine hours entered), Instructions. 3 craft types sample labelled SAMPLE. Verify recalc and expected values. Evidence B3 (fuel swings flagged as a risk).",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A10",
+  "niche": "boat and kayak rentals",
+  "type": "single-file-html-app-or-builder",
+  "name": "DockBoard: Today's Rentals, Late Returns and Handover Checklist",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Tablet-friendly board for the dock showing today's rentals by time slot and craft, who is out, expected back times, late returns with late-fee calculation from the operator's own rule, and a quick handover checklist, so the front desk and dock staff see the same picture.",
+  "persona": "Dock and front-desk staff of a rental operation.",
+  "pain_points": [
+   "Late returns block the next customer",
+   "Handover steps skipped",
+   "Front desk and dock disagree on who is out"
+  ],
+  "pitch_points": [
+   "Live out/back board",
+   "Late fee computed",
+   "Handover checklist"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Craft list, bookings (customer name, phone, craft, start, end/duration, party size, amount paid, notes), status buttons (waiting, checked out, returned, no-show) with timestamps. Board: timeline by craft for today, 'out now' list with time remaining, overdue = now > expected back + grace (user-set), late fee = ceil(minutes late/ block) x rate (user-set; optional), next-booking-at-risk flag. Checklist items editable (e.g. briefing done, gear issued, waiver on file Y/N: just a checkbox, no waiver text). Day summary: rentals, no-shows, late returns, revenue entered. Tests: late fee tiers, at-risk flags, status times. Phone/tablet-width check. README: no safety rules; operator follows local regulations. Evidence B2 (waivers/deposit holds as common features), B3.",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261207-A11",
+  "niche": "ski and surf schools",
+  "type": "single-file-html-app-or-builder",
+  "name": "LessonGrid: Instructor, Group Size and Session Scheduler for Ski and Surf Schools",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Daily lesson grid that assigns instructors to sessions, enforces the school's own maximum group size per level, flags double-booking and under-filled sessions, and shows instructor hours and session fill rate, designed for seasonal schools without expensive suites.",
+  "persona": "Owner or scheduler of a ski or surf school.",
+  "pain_points": [
+   "Scheduling in chats and sheets",
+   "Group sizes set by habit",
+   "Instructor load uneven"
+  ],
+  "pitch_points": [
+   "Conflict-free grid",
+   "Fill rate per session",
+   "Instructor hours"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Instructors (name, certification level text, max hours/day, availability by weekday, day-off dates), session templates (time, level/type, duration, max group size entered by school (no default safety claim), price), bookings per session (customer, party size, level, notes, paid Y/N). Day grid: sessions as rows with assigned instructors; conflict checks (instructor overlap, availability, max hours), capacity check (party sum <= max group size per instructor; min size to run), fill rate. Weekly hours per instructor (for pay sheet export). Wait-list list. Weather-cancel button marks day's sessions 'weather' and exports affected bookings (for credit tracking). Tests: conflicts, capacity, hours sums. Phone-width check. README: group sizes, ratios and safety rules are the school's and local regulators'; none built in. Evidence S2, S4.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A12",
+  "niche": "ski and surf schools",
+  "type": "single-file-html-app-or-builder",
+  "name": "LessonProfit: Lesson Price, Instructor Cost and Booking Fee Calculator",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Calculator for lesson margins: group and private prices, instructor wage and incentives, equipment cost, booking-platform percentage and payment fees, showing profit per lesson, per instructor-hour and the break-even group size, with job-posting pay ranges only as editable context.",
+  "persona": "Owner of a ski or surf school pricing a season.",
+  "pain_points": [
+   "Lesson prices set by competitors",
+   "Instructor cost and platform fees not netted",
+   "Break-even group size unknown"
+  ],
+  "pitch_points": [
+   "Margin per lesson",
+   "Break-even group size",
+   "Platform fee impact"
+  ],
+  "spec": "Single-file HTML. Lesson types (group/private/semi-private/kids/camp day), duration, price per person, group size (expected avg), instructor pay model (hourly wage + per-student add-on + private-request incentive, all user-set), equipment cost per person (wetsuit/board/ski rental or maintenance share), insurance/permit per lesson (user), booking fee % (e.g. 3% example from Rezdy's published tier, editable), payment processing % + fixed, discount %, cancellation/weather loss % (user-set). Calc: revenue per lesson = price x people x (1 - disc); costs; profit per lesson; profit per instructor hour; break-even group size; season projection (lessons per week x weeks) with weather loss. Reference box: job-posting pay ranges $19-64 per hour (Vail, Winter Park, Schweitzer) as context only; no lesson price benchmark. Tests: group of 4 at $90 etc -> hand-computed profit; break-even group size solving. Phone-width check. Evidence S2, S3.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A13",
+  "niche": "ski and surf schools",
+  "type": "excel-google-sheets-template",
+  "name": "Weather Cancellation Credit and Rebooking Tracker",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Tracker for bookings affected by weather: what the customer chose (refund, reschedule, credit), credit amount and expiry date, redeemed or lapsed, and the school's outstanding credit liability by month.",
+  "persona": "Owner or office manager of a ski/surf school or outdoor lesson business.",
+  "pain_points": [
+   "Weather weeks create piles of credits",
+   "Credits forgotten or double-redeemed",
+   "Liability unknown"
+  ],
+  "pitch_points": [
+   "Credit register",
+   "Liability by month",
+   "Expiry reminders list"
+  ],
+  "spec": "Sheets: Settings (credit validity months user-set, rebooking window), Cancellations (date, booking ref, customer, lesson date, amount paid, cause weather/safety/customer, option chosen refund/reschedule/credit/promo code, credit amount, expiry date formula, status open/redeemed/expired/refunded, redemption date and ref), Summary (open credit total, expiring in next 30 days via helper columns, redeemed rate, refunds paid, liability by expiry month), Instructions (operators' policies differ: examples from B4/S4 operator pages: full refund or reschedule; promo code credit). 25 sample rows labelled SAMPLE. Verify recalc and expected values. Evidence S4, S1 (season weather dependence).",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261207-A14",
+  "niche": "ski and surf schools",
+  "type": "excel-google-sheets-template",
+  "name": "Instructor Pay and Incentive Calculator (hourly, private-request, per-student)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Weekly pay sheet for seasonal ski/surf instructors that applies teaching and non-teaching hourly rates, private-lesson request incentives, per-student add-ons, certification reimbursements and tips pools as the school defines them, and totals labour cost per lesson.",
+  "persona": "School manager preparing weekly instructor pay.",
+  "pain_points": [
+   "Incentive rules confusing",
+   "Hand calculations error-prone",
+   "Labour cost per lesson unknown"
+  ],
+  "pitch_points": [
+   "Clear weekly pay",
+   "Incentives automated",
+   "Labour % of revenue"
+  ],
+  "spec": "Sheets: Rules (teaching rate by level/cert tier, non-teaching rate, private-request incentive per hour, per-student add-on by lesson type, tip pool method: none/equal/by hours, exam reimbursement amount; all user-set; job-posting structures from S3 listed as examples only), Instructors (name, tier), Hours (date, instructor, lesson type, teaching hours, non-teaching hours, students count, private request Y/N, tips received), Pay (per instructor per week: base, incentives, add-ons, tips share, reimbursements, total gross; labour cost per lesson hour; labour % of revenue input), Instructions (payroll law, overtime and tax vary: not payroll or legal advice). 5 instructors x 2 weeks sample labelled SAMPLE. Verify recalc and expected values (e.g. 20 teaching hours x 25 + 8 private x 9 + 30 students x 2). Evidence S3.",
+  "score_40": 24,
+  "confidence": "medium"
+ }
+]
