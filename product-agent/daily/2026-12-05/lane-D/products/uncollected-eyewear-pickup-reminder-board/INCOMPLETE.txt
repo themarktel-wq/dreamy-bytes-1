@@ -1,0 +1,1 @@
+INCOMPLETE (Lane D 2026-12-05 build2): eyewear-board.html is a working draft. Its test (tools/tests/d20261205_eyewear_board.test.js) had 3 failing checks, probably wrong test expectations, not verified. No README, cover or QA report. NOT delivered; do not package.
