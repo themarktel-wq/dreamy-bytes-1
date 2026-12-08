@@ -29,210 +29,273 @@ membership-tracker-physiotherapist,Membership and Renewal Tracker for Physiother
 attendance-register-yoga-instructor,Attendance Register for Yoga Instructors,attendance-register,yoga-instructor,Sales and Customer,Yoga instructor,fitness,xlsx,179,0.64,9ad8d2e26d810a84,0
 lead-tracker-solar-installer,Lead Tracker for Solar Installers,lead-tracker,solar-installer,Sales and Customer,Solar installer,trades,xlsx,179,0.64,903e03d55935d36d,1
 class-fee-tracker-football-coach,Fee Collection Tracker for Football Coaches,class-fee-tracker,football-coach,Sales and Customer,Football coach,fitness,xlsx,199,0.71,a5b69ff87229a9ba,0
-staff-leave-tracker-laundry-dry-cleaner,Staff Leave Tracker for Laundry and Dry Cleaners,staff-leave-tracker,laundry-dry-cleaner,Business Templates and Forms,Laundry/dry cleaner,services,xlsx,179,0.64,9bed24abb390721a,1
-job-card-auto-workshop,Job Card / Work Order for Auto Workshops,job-card,auto-workshop,Business Templates and Forms,Auto workshop,trades,docx+pdf,149,0.53,1b0001c86b646c09,1
-tenant-record-property-dealer,Tenant Record Sheet for Property Dealers,tenant-record,property-dealer,Business Templates and Forms,Property dealer,property,xlsx,179,0.64,c6c7c29aef8e54a6,1
-rent-receipt-real-estate-agent,Rent Receipt Book for Real Estate Agents,rent-receipt,real-estate-agent,Business Templates and Forms,Real estate agent,property,docx+pdf,99,0.35,e8db0b9648b5d9f9,1
-sop-template-car-rental-owner,Standard Operating Procedure (SOP) Template for Car Rental Owners,sop-template,car-rental-owner,Business Templates and Forms,Car-rental owner,transport,docx+pdf,199,0.71,9ce28b57532e4021,1
-client-intake-form-travel-agent,Client Intake Form for Travel Agents,client-intake-form,travel-agent,Business Templates and Forms,Travel agent,services,docx+pdf,149,0.53,5e398e0eb52ce142,1
-feedback-form-construction-contractor,Customer Feedback Form for Construction Contractors,feedback-form,construction-contractor,Business Templates and Forms,Construction contractor,trades,docx+pdf,99,0.35,3a1781f01fcab64d,1
-complaint-log-courier-agent,Complaint and Resolution Log for Courier Agents,complaint-log,courier-agent,Business Templates and Forms,Courier agent,services,xlsx,149,0.53,b7ad1a23b7cdd907,1
-service-menu-frozen-food-seller,Service Menu and Price List for Frozen Food Sellers,service-menu,frozen-food-seller,Business Templates and Forms,Frozen food seller,food,docx+pdf,149,0.53,708699aeae2d6059,1
+order-tracker-frozen-food-seller,Order Tracker (Orders and Delivery) for Frozen Food Sellers,order-tracker,frozen-food-seller,Sales and Customer,Frozen food seller,food,xlsx,199,0.71,4192511f90099213,1
+cod-reconciliation-jewellery-seller,COD Reconciliation Sheet for Jewellery Sellers,cod-reconciliation,jewellery-seller,Sales and Customer,Jewellery seller,retail,xlsx,229,0.82,c2e3617b7d35fc38,1
+customer-database-laundry-dry-cleaner,Customer Database for Laundry and Dry Cleaners,customer-database,laundry-dry-cleaner,Sales and Customer,Laundry/dry cleaner,services,xlsx,149,0.53,a27fc83846dfc143,1
+weekly-sales-summary-makeup-artist,Weekly Sales Summary for Makeup Artists,weekly-sales-summary,makeup-artist,Sales and Customer,Makeup artist,services,xlsx,179,0.64,427e63e5448c50c2,1
+returns-log-mobile-accessories-shop,Returns and Refunds Log for Mobile Accessories Shops,returns-log,mobile-accessories-shop,Sales and Customer,Mobile accessories shop,retail,xlsx,149,0.53,0e8c84197712e27a,1
+sales-log-commission-travel-agent,Sales Log with Commission for Travel Agents,sales-log-commission,travel-agent,Sales and Customer,Travel agent,services,xlsx,199,0.71,4f8518644e3e2aa3,1
+membership-tracker-dietitian-nutritionist,Membership and Renewal Tracker for Dietitians and Nutritionists,membership-tracker,dietitian-nutritionist,Sales and Customer,Dietitian/nutritionist,fitness,xlsx,199,0.71,c47ce4b26bf8e0d4,0
+attendance-register-gym-owner,Attendance Register for Gym Owners,attendance-register,gym-owner,Sales and Customer,Gym owner,fitness,xlsx,179,0.64,e2a95d84c6515ad4,0
 staff-leave-tracker-mithai-sweets-shop,Staff Leave Tracker for Mithai and Sweets Shops,staff-leave-tracker,mithai-sweets-shop,Business Templates and Forms,Mithai/sweets shop,food,xlsx,179,0.64,28f7d66037434db4,1
-job-card-printing-photocopy-shop,Job Card / Work Order for Printing and Photocopy Shops,job-card,printing-photocopy-shop,Business Templates and Forms,Printing/photocopy shop,services,docx+pdf,149,0.53,4f4641be7bbf1af9,1
-tenant-record-real-estate-agent,Tenant Record Sheet for Real Estate Agents,tenant-record,real-estate-agent,Business Templates and Forms,Real estate agent,property,xlsx,179,0.64,cd1eb6c1b860f6d1,1
-rent-receipt-property-dealer,Rent Receipt Book for Property Dealers,rent-receipt,property-dealer,Business Templates and Forms,Property dealer,property,docx+pdf,99,0.35,09c20311d5a0d4ef,1
-sop-template-delivery-rider,Standard Operating Procedure (SOP) Template for Delivery Riders,sop-template,delivery-rider,Business Templates and Forms,Delivery rider,transport,docx+pdf,199,0.71,e2057a15b1bd0341,1
-client-intake-form-makeup-artist,Client Intake Form for Makeup Artists,client-intake-form,makeup-artist,Business Templates and Forms,Makeup artist,services,docx+pdf,149,0.53,d7f786147f92d871,1
-feedback-form-jewellery-seller,Customer Feedback Form for Jewellery Sellers,feedback-form,jewellery-seller,Business Templates and Forms,Jewellery seller,retail,docx+pdf,99,0.35,ad975dedf93df5f1,1
-complaint-log-rickshaw-driver,Complaint and Resolution Log for Rickshaw Drivers,complaint-log,rickshaw-driver,Business Templates and Forms,Rickshaw driver,transport,xlsx,149,0.53,f2b36ba7c3b6b51b,1
-service-menu-mehndi-artist,Service Menu and Price List for Mehndi Artists,service-menu,mehndi-artist,Business Templates and Forms,Mehndi artist,services,docx+pdf,149,0.53,93e66c3226154ba2,1
+job-card-auto-workshop,Job Card / Work Order for Auto Workshops,job-card,auto-workshop,Business Templates and Forms,Auto workshop,trades,docx+pdf,149,0.53,c27af75ed79474cf,1
+tenant-record-property-dealer,Tenant Record Sheet for Property Dealers,tenant-record,property-dealer,Business Templates and Forms,Property dealer,property,xlsx,179,0.64,c6c7c29aef8e54a6,1
+rent-receipt-real-estate-agent,Rent Receipt Book for Real Estate Agents,rent-receipt,real-estate-agent,Business Templates and Forms,Real estate agent,property,docx+pdf,99,0.35,f702e2620e876eee,1
+sop-template-car-rental-owner,Standard Operating Procedure (SOP) Template for Car Rental Owners,sop-template,car-rental-owner,Business Templates and Forms,Car-rental owner,transport,docx+pdf,199,0.71,e7bdd5478c3487e7,1
+client-intake-form-mehndi-artist,Client Intake Form for Mehndi Artists,client-intake-form,mehndi-artist,Business Templates and Forms,Mehndi artist,services,docx+pdf,149,0.53,481bd67ec1804dd1,1
+feedback-form-construction-contractor,Customer Feedback Form for Construction Contractors,feedback-form,construction-contractor,Business Templates and Forms,Construction contractor,trades,docx+pdf,99,0.35,37996fe9e9066dee,1
+complaint-log-courier-agent,Complaint and Resolution Log for Courier Agents,complaint-log,courier-agent,Business Templates and Forms,Courier agent,services,xlsx,149,0.53,b7ad1a23b7cdd907,1
+service-menu-packers-and-movers,Service Menu and Price List for Packers and Movers,service-menu,packers-and-movers,Business Templates and Forms,Packers and movers,services,docx+pdf,149,0.53,780ba0a929fb84a6,1
 staff-leave-tracker-hardware-shop,Staff Leave Tracker for Hardware Shops,staff-leave-tracker,hardware-shop,Business Templates and Forms,Hardware shop,retail,xlsx,179,0.64,cd98f406904b4382,1
-job-card-solar-installer,Job Card / Work Order for Solar Installers,job-card,solar-installer,Business Templates and Forms,Solar installer,trades,docx+pdf,149,0.53,d55ccd6d99819241,1
+job-card-printing-photocopy-shop,Job Card / Work Order for Printing and Photocopy Shops,job-card,printing-photocopy-shop,Business Templates and Forms,Printing/photocopy shop,services,docx+pdf,149,0.53,73e2d5d686b7d156,1
+tenant-record-real-estate-agent,Tenant Record Sheet for Real Estate Agents,tenant-record,real-estate-agent,Business Templates and Forms,Real estate agent,property,xlsx,179,0.64,cd1eb6c1b860f6d1,1
+rent-receipt-property-dealer,Rent Receipt Book for Property Dealers,rent-receipt,property-dealer,Business Templates and Forms,Property dealer,property,docx+pdf,99,0.35,82cc7ef6066335e1,1
+sop-template-delivery-rider,Standard Operating Procedure (SOP) Template for Delivery Riders,sop-template,delivery-rider,Business Templates and Forms,Delivery rider,transport,docx+pdf,199,0.71,cee8c92b2bf387ca,1
+client-intake-form-travel-agent,Client Intake Form for Travel Agents,client-intake-form,travel-agent,Business Templates and Forms,Travel agent,services,docx+pdf,149,0.53,4ec330ed87f2efb3,1
+feedback-form-perfume-attar-seller,Customer Feedback Form for Perfume and Attar Sellers,feedback-form,perfume-attar-seller,Business Templates and Forms,Perfume/attar seller,retail,docx+pdf,99,0.35,4bf97641f76c260b,1
+complaint-log-school-van-driver,Complaint and Resolution Log for School Van Drivers,complaint-log,school-van-driver,Business Templates and Forms,School van driver,transport,xlsx,149,0.53,2579d89254b8ba9f,1
+service-menu-solar-installer,Service Menu and Price List for Solar Installers,service-menu,solar-installer,Business Templates and Forms,Solar installer,trades,docx+pdf,149,0.53,1cc411e90515c3a2,1
+staff-leave-tracker-laundry-dry-cleaner,Staff Leave Tracker for Laundry and Dry Cleaners,staff-leave-tracker,laundry-dry-cleaner,Business Templates and Forms,Laundry/dry cleaner,services,xlsx,179,0.64,9bed24abb390721a,1
+job-card-solar-installer,Job Card / Work Order for Solar Installers,job-card,solar-installer,Business Templates and Forms,Solar installer,trades,docx+pdf,149,0.53,169c9163af56ea98,1
 tenant-record-landlord-rental-owner,Tenant Record Sheet for Landlords,tenant-record,landlord-rental-owner,Business Templates and Forms,Landlord/rental owner,property,xlsx,179,0.64,8fc28b53fdebd278,1
-rent-receipt-hostel-owner,Rent Receipt Book for Hostel Owners,rent-receipt,hostel-owner,Business Templates and Forms,Hostel owner,property,docx+pdf,99,0.35,aa91626e7a9865fc,1
+rent-receipt-hostel-owner,Rent Receipt Book for Hostel Owners,rent-receipt,hostel-owner,Business Templates and Forms,Hostel owner,property,docx+pdf,99,0.35,c55cf4cc1aae452f,1
+sop-template-rickshaw-driver,Standard Operating Procedure (SOP) Template for Rickshaw Drivers,sop-template,rickshaw-driver,Business Templates and Forms,Rickshaw driver,transport,docx+pdf,199,0.71,385d3782c6cdf64e,1
+client-intake-form-makeup-artist,Client Intake Form for Makeup Artists,client-intake-form,makeup-artist,Business Templates and Forms,Makeup artist,services,docx+pdf,149,0.53,0feba27d34464747,1
+feedback-form-takeaway-karahi-biryani,Customer Feedback Form for Karahi and Biryani Takeaways,feedback-form,takeaway-karahi-biryani,Business Templates and Forms,Takeaway (karahi/biryani),food,docx+pdf,99,0.35,366f1ff3317e2a85,1
+complaint-log-car-rental-owner,Complaint and Resolution Log for Car Rental Owners,complaint-log,car-rental-owner,Business Templates and Forms,Car-rental owner,transport,xlsx,149,0.53,038260cd0d5c5960,1
+service-menu-auto-workshop,Service Menu and Price List for Auto Workshops,service-menu,auto-workshop,Business Templates and Forms,Auto workshop,trades,docx+pdf,149,0.53,ddbbc7c6e2f995f3,1
+staff-leave-tracker-gp-family-clinic,Staff Leave Tracker for Family Clinics,staff-leave-tracker,gp-family-clinic,Business Templates and Forms,GP/family clinic,health,xlsx,179,0.64,81e2da76f7135bce,1
 occupancy-sheet-landlord-rental-owner,Occupancy and Rent Collection Sheet for Landlords,occupancy-sheet,landlord-rental-owner,Operations and Inventory,Landlord/rental owner,property,xlsx,199,0.71,8badc5e0271c1417,1
-maintenance-schedule-school-van-driver,Maintenance Schedule for School Van Drivers,maintenance-schedule,school-van-driver,Operations and Inventory,School van driver,transport,xlsx,179,0.64,5292fac9ced9893f,1
-tool-checkout-landlord-rental-owner,Tool Check-Out Register for Landlords,tool-checkout,landlord-rental-owner,Operations and Inventory,Landlord/rental owner,property,xlsx,129,0.46,1112abc5b8dd6255,1
-stock-sheet-mobile-accessories-shop,Stock and Reorder Sheet for Mobile Accessories Shops,stock-sheet,mobile-accessories-shop,Operations and Inventory,Mobile accessories shop,retail,xlsx,249,0.89,7bb43449386b66e1,1
+maintenance-schedule-truck-transport-owner,Maintenance Schedule for Truck and Transport Owners,maintenance-schedule,truck-transport-owner,Operations and Inventory,Truck/transport owner,transport,xlsx,179,0.64,a44cb76a029a5fe6,1
+tool-checkout-landlord-rental-owner,Tool Check-Out Register for Landlords,tool-checkout,landlord-rental-owner,Operations and Inventory,Landlord/rental owner,property,xlsx,129,0.46,53695a0b94087fba,1
+stock-sheet-chai-juice-stall,Stock and Reorder Sheet for Chai and Juice Stalls,stock-sheet,chai-juice-stall,Operations and Inventory,Chai/juice stall,food,xlsx,249,0.89,2518f354d149d0fc,1
 occupancy-sheet-hostel-owner,Occupancy and Rent Collection Sheet for Hostel Owners,occupancy-sheet,hostel-owner,Operations and Inventory,Hostel owner,property,xlsx,199,0.71,0babaf729d262311,1
-maintenance-schedule-truck-transport-owner,Maintenance Schedule for Truck and Transport Owners,maintenance-schedule,truck-transport-owner,Operations and Inventory,Truck/transport owner,transport,xlsx,179,0.64,a3c58247e91b5433,1
-tool-checkout-mobile-repair-shop,Tool Check-Out Register for Mobile Repair Shops,tool-checkout,mobile-repair-shop,Operations and Inventory,Mobile repair shop,trades,xlsx,129,0.46,798626b270ea71b3,1
-stock-sheet-perfume-attar-seller,Stock and Reorder Sheet for Perfume and Attar Sellers,stock-sheet,perfume-attar-seller,Operations and Inventory,Perfume/attar seller,retail,xlsx,249,0.89,90be3ebb672291eb,1
+maintenance-schedule-delivery-rider,Maintenance Schedule for Delivery Riders,maintenance-schedule,delivery-rider,Operations and Inventory,Delivery rider,transport,xlsx,179,0.64,444b7df783455eed,1
+tool-checkout-mobile-repair-shop,Tool Check-Out Register for Mobile Repair Shops,tool-checkout,mobile-repair-shop,Operations and Inventory,Mobile repair shop,trades,xlsx,129,0.46,7471d9a63a339eac,1
+stock-sheet-fabric-cloth-merchant,Stock and Reorder Sheet for Fabric and Cloth Merchants,stock-sheet,fabric-cloth-merchant,Operations and Inventory,Fabric/cloth merchant,retail,xlsx,249,0.89,595fe1e9ea348692,1
 occupancy-sheet-guest-house-hotel,Occupancy and Rent Collection Sheet for Guest Houses and Hotels,occupancy-sheet,guest-house-hotel,Operations and Inventory,Guest house/hotel,property,xlsx,199,0.71,34506423c5a11c1d,0
-maintenance-schedule-car-rental-owner,Maintenance Schedule for Car Rental Owners,maintenance-schedule,car-rental-owner,Operations and Inventory,Car-rental owner,transport,xlsx,179,0.64,9f570e2b954154fd,1
-tool-checkout-home-cleaning-service,Tool Check-Out Register for Home Cleaning Services,tool-checkout,home-cleaning-service,Operations and Inventory,Home cleaning service,services,xlsx,129,0.46,17bee97bdcc4d09d,0
-stock-sheet-takeaway-karahi-biryani,Stock and Reorder Sheet for Karahi and Biryani Takeaways,stock-sheet,takeaway-karahi-biryani,Operations and Inventory,Takeaway (karahi/biryani),food,xlsx,249,0.89,8f9a57ede7e4b9af,1
+maintenance-schedule-rickshaw-driver,Maintenance Schedule for Rickshaw Drivers,maintenance-schedule,rickshaw-driver,Operations and Inventory,Rickshaw driver,transport,xlsx,179,0.64,d2ed1eb96277421f,1
+tool-checkout-home-cleaning-service,Tool Check-Out Register for Home Cleaning Services,tool-checkout,home-cleaning-service,Operations and Inventory,Home cleaning service,services,xlsx,129,0.46,36580c880ed2d520,0
+stock-sheet-frozen-food-seller,Stock and Reorder Sheet for Frozen Food Sellers,stock-sheet,frozen-food-seller,Operations and Inventory,Frozen food seller,food,xlsx,249,0.89,54afa37c531b7921,1
+maintenance-schedule-school-van-driver,Maintenance Schedule for School Van Drivers,maintenance-schedule,school-van-driver,Operations and Inventory,School van driver,transport,xlsx,179,0.64,772c4cb75a9c63d1,1
+tool-checkout-electrician,Tool Check-Out Register for Electricians,tool-checkout,electrician,Operations and Inventory,Electrician,trades,xlsx,129,0.46,48059fdb8caa8edd,0
+stock-sheet-jewellery-seller,Stock and Reorder Sheet for Jewellery Sellers,stock-sheet,jewellery-seller,Operations and Inventory,Jewellery seller,retail,xlsx,249,0.89,7a78c7439c459a5d,1
 seating-plan-couple-planning-wedding,Table Seating Planner for Couples Planning a Wedding,seating-plan,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,179,0.64,11084b4e29b6b92f,1
 gift-register-eid-planner,Gift and Salami Register for Eid Planners,gift-register,eid-planner,Events and Weddings,Eid planner,home,xlsx,129,0.46,1c4250edfce359d8,1
 catering-quantity-mithai-sweets-shop,Catering Quantity Calculator for Mithai and Sweets Shops,catering-quantity,mithai-sweets-shop,Events and Weddings,Mithai/sweets shop,food,xlsx,229,0.82,7f8e6914d3e4d481,1
-party-planner-event-decorator,Birthday Party Planner for Event Decorators,party-planner,event-decorator,Events and Weddings,Event decorator,events,pdf+docx,129,0.46,8a9483579be86235,1
-bridal-appointment-sheet-makeup-artist,Bridal Appointment and Trial Sheet for Makeup Artists,bridal-appointment-sheet,makeup-artist,Events and Weddings,Makeup artist,services,docx+pdf,149,0.53,978d800d02f07115,1
-booking-form-event-dj-sound-hire,Event Booking Form for DJs and Sound Hire,booking-form-event,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,149,0.53,29d226e05015f272,0
-event-run-sheet-dj-sound-hire,Event Run Sheet for DJs and Sound Hire,event-run-sheet,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,179,0.64,22b7ef3b00a68eef,0
-function-timeline-dj-sound-hire,Function Timeline for DJs and Sound Hire,function-timeline,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,149,0.53,08a8e8573e58fe7d,0
+party-planner-event-decorator,Birthday Party Planner for Event Decorators,party-planner,event-decorator,Events and Weddings,Event decorator,events,pdf+docx,129,0.46,87762e8f9841a18c,1
+bridal-appointment-sheet-mehndi-artist,Bridal Appointment and Trial Sheet for Mehndi Artists,bridal-appointment-sheet,mehndi-artist,Events and Weddings,Mehndi artist,services,docx+pdf,149,0.53,14ee2f54073b9987,1
+booking-form-event-dj-sound-hire,Event Booking Form for DJs and Sound Hire,booking-form-event,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,149,0.53,3f1d681bc5c0c53b,0
+event-run-sheet-dj-sound-hire,Event Run Sheet for DJs and Sound Hire,event-run-sheet,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,179,0.64,c2bbb36ceb6e03db,0
+function-timeline-dj-sound-hire,Function Timeline for DJs and Sound Hire,function-timeline,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,149,0.53,ed17b611e3d6e1ce,0
 vendor-contact-sheet-dj-sound-hire,Vendor Contact and Payment Sheet for DJs and Sound Hire,vendor-contact-sheet,dj-sound-hire,Events and Weddings,DJ/sound hire,events,xlsx,179,0.64,d360ab9bb361dd78,0
 seating-plan-marquee-banquet-owner,Table Seating Planner for Marquee and Banquet Owners,seating-plan,marquee-banquet-owner,Events and Weddings,Marquee/banquet owner,events,xlsx,179,0.64,2ef82c9cc3748717,1
 gift-register-couple-planning-wedding,Gift and Salami Register for Couples Planning a Wedding,gift-register,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,129,0.46,4c481831500c5c02,1
 catering-quantity-home-chef-tiffin-service,Catering Quantity Calculator for Home Chefs and Tiffin Services,catering-quantity,home-chef-tiffin-service,Events and Weddings,Home chef/tiffin service,food,xlsx,229,0.82,41bf6485bde259fb,1
-party-planner-joint-family-household,Birthday Party Planner for Joint Families,party-planner,joint-family-household,Events and Weddings,Joint-family household,home,pdf+docx,129,0.46,d3c3108a7f36f699,1
-bridal-appointment-sheet-mehndi-artist,Bridal Appointment and Trial Sheet for Mehndi Artists,bridal-appointment-sheet,mehndi-artist,Events and Weddings,Mehndi artist,services,docx+pdf,149,0.53,47ddbfba3906ff7a,1
+party-planner-joint-family-household,Birthday Party Planner for Joint Families,party-planner,joint-family-household,Events and Weddings,Joint-family household,home,pdf+docx,129,0.46,c3c0546d08a5c40b,1
+bridal-appointment-sheet-makeup-artist,Bridal Appointment and Trial Sheet for Makeup Artists,bridal-appointment-sheet,makeup-artist,Events and Weddings,Makeup artist,services,docx+pdf,149,0.53,6dbdbfa536e716ed,1
 seating-plan-wedding-planner,Table Seating Planner for Wedding Planners,seating-plan,wedding-planner,Events and Weddings,Wedding planner,events,xlsx,179,0.64,cb6b79d3ed2e80dc,1
 gift-register-wedding-planner,Gift and Salami Register for Wedding Planners,gift-register,wedding-planner,Events and Weddings,Wedding planner,events,xlsx,129,0.46,305960b9bdd3223c,1
 catering-quantity-caterer,Catering Quantity Calculator for Caterers,catering-quantity,caterer,Events and Weddings,Caterer,food,xlsx,229,0.82,1e5962592f55b7e1,1
-party-planner-parent-of-school-kids,Birthday Party Planner for Parents of School Kids,party-planner,parent-of-school-kids,Events and Weddings,Parent of school kids,home,pdf+docx,129,0.46,bec0b608172beec7,0
-bridal-appointment-sheet-beauty-parlour,Bridal Appointment and Trial Sheet for Beauty Parlours,bridal-appointment-sheet,beauty-parlour,Events and Weddings,Beauty parlour,services,docx+pdf,149,0.53,c0ad794619b2fed8,1
+party-planner-parent-of-school-kids,Birthday Party Planner for Parents of School Kids,party-planner,parent-of-school-kids,Events and Weddings,Parent of school kids,home,pdf+docx,129,0.46,1e773302eb3f0719,0
+bridal-appointment-sheet-beauty-parlour,Bridal Appointment and Trial Sheet for Beauty Parlours,bridal-appointment-sheet,beauty-parlour,Events and Weddings,Beauty parlour,services,docx+pdf,149,0.53,22687a3e1bda3c8b,1
 seating-plan-birthday-party-planner,Table Seating Planner for Birthday Party Planners,seating-plan,birthday-party-planner,Events and Weddings,Birthday party planner,events,xlsx,179,0.64,70aa839ef568aaa4,0
 gift-register-joint-family-household,Gift and Salami Register for Joint Families,gift-register,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,129,0.46,9fa6829a82c270c3,1
 catering-quantity-couple-planning-wedding,Catering Quantity Calculator for Couples Planning a Wedding,catering-quantity,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,229,0.82,4113ecb64da01655,1
-party-planner-working-mother,Birthday Party Planner for Working Mothers,party-planner,working-mother,Events and Weddings,Working mother,home,pdf+docx,129,0.46,9152edc6f631be9c,0
-bridal-appointment-sheet-event-decorator,Bridal Appointment and Trial Sheet for Event Decorators,bridal-appointment-sheet,event-decorator,Events and Weddings,Event decorator,events,docx+pdf,149,0.53,099fd5d80a6aac28,1
+party-planner-working-mother,Birthday Party Planner for Working Mothers,party-planner,working-mother,Events and Weddings,Working mother,home,pdf+docx,129,0.46,e5ffef25d7867d49,0
+bridal-appointment-sheet-event-decorator,Bridal Appointment and Trial Sheet for Event Decorators,bridal-appointment-sheet,event-decorator,Events and Weddings,Event decorator,events,docx+pdf,149,0.53,022f731ab21d1368,1
 seating-plan-corporate-event-organiser,Table Seating Planner for Corporate Event Organisers,seating-plan,corporate-event-organiser,Events and Weddings,Corporate event organiser,events,xlsx,179,0.64,c88a9e6b1733ab6b,0
 gift-register-birthday-party-planner,Gift and Salami Register for Birthday Party Planners,gift-register,birthday-party-planner,Events and Weddings,Birthday party planner,events,xlsx,129,0.46,33288844b72ce41d,0
+catering-quantity-marquee-banquet-owner,Catering Quantity Calculator for Marquee and Banquet Owners,catering-quantity,marquee-banquet-owner,Events and Weddings,Marquee/banquet owner,events,xlsx,229,0.82,2100f28feda9cf30,1
+party-planner-homemaker,Birthday Party Planner for Homemakers,party-planner,homemaker,Events and Weddings,Homemaker,home,pdf+docx,129,0.46,7f178ec7954f0de9,0
+bridal-appointment-sheet-florist,Bridal Appointment and Trial Sheet for Florists,bridal-appointment-sheet,florist,Events and Weddings,Florist,events,docx+pdf,149,0.53,a8dbafa02ee3d139,0
+seating-plan-joint-family-household,Table Seating Planner for Joint Families,seating-plan,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,179,0.64,8b74b6a5b3da6413,1
+gift-register-newlyweds,Gift and Salami Register for Newlyweds,gift-register,newlyweds,Events and Weddings,Newlyweds,home,xlsx,129,0.46,9cd62c1a1ccb6c7e,0
+catering-quantity-wedding-planner,Catering Quantity Calculator for Wedding Planners,catering-quantity,wedding-planner,Events and Weddings,Wedding planner,events,xlsx,229,0.82,2e7a653d0d93f627,1
 syllabus-tracker-mdcat-aspirant,Syllabus Coverage Tracker for MDCAT Aspirants,syllabus-tracker,mdcat-aspirant,Study and Education,MDCAT aspirant,students,xlsx,149,0.53,aabaa6402df931b5,1
 scholarship-tracker-fresh-graduate,Scholarship Application Tracker for Fresh Graduates,scholarship-tracker,fresh-graduate,Study and Education,Fresh graduate,career,xlsx,149,0.53,34ff5513dd599b51,1
-mistake-notebook-ca-acca-student,Mistake Notebook Page for CA and ACCA Students,mistake-notebook,ca-acca-student,Study and Education,CA/ACCA student,students,pdf+docx,99,0.35,bca1148afcfbbe5c,1
-flashcard-sheet-css-aspirant,Flashcard Printable Sheet for CSS Aspirants,flashcard-sheet,css-aspirant,Study and Education,CSS aspirant,students,pdf,79,0.28,cf4e33ceb63f4090,1
+mistake-notebook-ca-acca-student,Mistake Notebook Page for CA and ACCA Students,mistake-notebook,ca-acca-student,Study and Education,CA/ACCA student,students,pdf+docx,99,0.35,a23d3d7bd021c620,1
+flashcard-sheet-css-aspirant,Flashcard Printable Sheet for CSS Aspirants,flashcard-sheet,css-aspirant,Study and Education,CSS aspirant,students,pdf,79,0.28,c967f1720ba9c20c,1
 assignment-tracker-computer-science-student,Assignment and Deadline Tracker for Computer Science Students,assignment-tracker,computer-science-student,Study and Education,Computer science student,students,xlsx,149,0.53,e4b3bc47d52ff5b6,0
 pomodoro-timer-government-job-aspirant,Pomodoro Study Timer for Government Job Aspirants,pomodoro-timer,government-job-aspirant,Study and Education,Government job aspirant,career,html,149,0.53,dbf8c45d99beb25d,1
 past-paper-log-ielts-candidate,Past Paper Practice Log for IELTS Candidates,past-paper-log,ielts-candidate,Study and Education,IELTS candidate,students,xlsx,149,0.53,c10fe7c7429aec27,0
-study-timetable-law-student,Study Timetable for Law Students,study-timetable,law-student,Study and Education,Law student,students,pdf,99,0.35,1efd12ed3b7702e7,0
+study-timetable-law-student,Study Timetable for Law Students,study-timetable,law-student,Study and Education,Law student,students,pdf,99,0.35,e186b54555d798f6,0
 exam-revision-tracker-nursing-student,Exam Revision Tracker for Nursing Students,exam-revision-tracker,nursing-student,Study and Education,Nursing student,students,xlsx,149,0.53,7a51ff2799c76605,0
 syllabus-tracker-ca-acca-student,Syllabus Coverage Tracker for CA and ACCA Students,syllabus-tracker,ca-acca-student,Study and Education,CA/ACCA student,students,xlsx,149,0.53,42311e678d025faa,1
 scholarship-tracker-scholarship-applicant,Scholarship Application Tracker for Scholarship Applicants,scholarship-tracker,scholarship-applicant,Study and Education,Scholarship applicant,students,xlsx,149,0.53,d959181b9614db5d,0
-mistake-notebook-mdcat-aspirant,Mistake Notebook Page for MDCAT Aspirants,mistake-notebook,mdcat-aspirant,Study and Education,MDCAT aspirant,students,pdf+docx,99,0.35,e4d038a695536b1f,1
-flashcard-sheet-mdcat-aspirant,Flashcard Printable Sheet for MDCAT Aspirants,flashcard-sheet,mdcat-aspirant,Study and Education,MDCAT aspirant,students,pdf,79,0.28,73b7d1d83b2c631e,1
+mistake-notebook-mdcat-aspirant,Mistake Notebook Page for MDCAT Aspirants,mistake-notebook,mdcat-aspirant,Study and Education,MDCAT aspirant,students,pdf+docx,99,0.35,4c636fd41649b6a4,1
+flashcard-sheet-mdcat-aspirant,Flashcard Printable Sheet for MDCAT Aspirants,flashcard-sheet,mdcat-aspirant,Study and Education,MDCAT aspirant,students,pdf,79,0.28,16568d6cab22e2dc,1
 assignment-tracker-law-student,Assignment and Deadline Tracker for Law Students,assignment-tracker,law-student,Study and Education,Law student,students,xlsx,149,0.53,30e997f6964d4b50,0
 pomodoro-timer-fiverr-seller,Pomodoro Study Timer for Fiverr Sellers,pomodoro-timer,fiverr-seller,Study and Education,Fiverr seller,freelancers,html,149,0.53,bf2b69474398e469,1
 past-paper-log-school-student-matric,Past Paper Practice Log for Matric Students,past-paper-log,school-student-matric,Study and Education,School student (Matric),students,xlsx,149,0.53,6f723bfc78e8da6e,0
-study-timetable-computer-science-student,Study Timetable for Computer Science Students,study-timetable,computer-science-student,Study and Education,Computer science student,students,pdf,99,0.35,dcd63487491615a8,0
+study-timetable-computer-science-student,Study Timetable for Computer Science Students,study-timetable,computer-science-student,Study and Education,Computer science student,students,pdf,99,0.35,28a070e80522f40d,0
 exam-revision-tracker-ielts-candidate,Exam Revision Tracker for IELTS Candidates,exam-revision-tracker,ielts-candidate,Study and Education,IELTS candidate,students,xlsx,149,0.53,a4f7e10b52b97ba6,0
 syllabus-tracker-css-aspirant,Syllabus Coverage Tracker for CSS Aspirants,syllabus-tracker,css-aspirant,Study and Education,CSS aspirant,students,xlsx,149,0.53,e3d12b7bd8986ba7,1
 scholarship-tracker-computer-science-student,Scholarship Application Tracker for Computer Science Students,scholarship-tracker,computer-science-student,Study and Education,Computer science student,students,xlsx,149,0.53,fe675cac4721835f,0
-mistake-notebook-css-aspirant,Mistake Notebook Page for CSS Aspirants,mistake-notebook,css-aspirant,Study and Education,CSS aspirant,students,pdf+docx,99,0.35,92590249c1ffebdb,1
-flashcard-sheet-ca-acca-student,Flashcard Printable Sheet for CA and ACCA Students,flashcard-sheet,ca-acca-student,Study and Education,CA/ACCA student,students,pdf,79,0.28,5f6fd4fb86ac911d,1
+mistake-notebook-css-aspirant,Mistake Notebook Page for CSS Aspirants,mistake-notebook,css-aspirant,Study and Education,CSS aspirant,students,pdf+docx,99,0.35,ae24ec6ba35b1b5b,1
+flashcard-sheet-ca-acca-student,Flashcard Printable Sheet for CA and ACCA Students,flashcard-sheet,ca-acca-student,Study and Education,CA/ACCA student,students,pdf,79,0.28,f915edb6771e8494,1
 assignment-tracker-nursing-student,Assignment and Deadline Tracker for Nursing Students,assignment-tracker,nursing-student,Study and Education,Nursing student,students,xlsx,149,0.53,c2d54db9e1fe1fe7,0
 pomodoro-timer-hostel-student,Pomodoro Study Timer for Hostel Students,pomodoro-timer,hostel-student,Study and Education,Hostel student,students,html,149,0.53,995ee760d80dde13,1
-study-timetable-engineering-undergrad,Study Timetable for Engineering Students,study-timetable,engineering-undergrad,Study and Education,Engineering undergrad,students,pdf,99,0.35,8a036a61cc7b1705,0
+study-timetable-engineering-undergrad,Study Timetable for Engineering Students,study-timetable,engineering-undergrad,Study and Education,Engineering undergrad,students,pdf,99,0.35,006bc13a250113cd,0
 exam-revision-tracker-law-student,Exam Revision Tracker for Law Students,exam-revision-tracker,law-student,Study and Education,Law student,students,xlsx,149,0.53,00f3e5750ca73162,0
-skills-inventory-government-job-aspirant,Skills and Achievements Inventory for Government Job Aspirants,skills-inventory,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,99,0.35,563db619b5934dea,1
-cover-letter-frame-government-job-aspirant,Cover Letter Frame for Government Job Aspirants,cover-letter-frame,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,99,0.35,02746e59cd093a9f,1
+syllabus-tracker-ielts-candidate,Syllabus Coverage Tracker for IELTS Candidates,syllabus-tracker,ielts-candidate,Study and Education,IELTS candidate,students,xlsx,149,0.53,d820b070b427ccb0,0
+scholarship-tracker-bba-mba-student,Scholarship Application Tracker for BBA and MBA Students,scholarship-tracker,bba-mba-student,Study and Education,BBA/MBA student,students,xlsx,149,0.53,ab175e7d61c24866,0
+mistake-notebook-nursing-student,Mistake Notebook Page for Nursing Students,mistake-notebook,nursing-student,Study and Education,Nursing student,students,pdf+docx,99,0.35,4483b29b7c9a4a25,0
+flashcard-sheet-o-a-level-student,Flashcard Printable Sheet for O/A Level Students,flashcard-sheet,o-a-level-student,Study and Education,O/A Level student,students,pdf,79,0.28,399f5dbce193e601,0
+pomodoro-timer-mdcat-aspirant,Pomodoro Study Timer for MDCAT Aspirants,pomodoro-timer,mdcat-aspirant,Study and Education,MDCAT aspirant,students,html,149,0.53,6fb94bbb6153c25c,1
+study-timetable-ielts-candidate,Study Timetable for IELTS Candidates,study-timetable,ielts-candidate,Study and Education,IELTS candidate,students,pdf,99,0.35,55f8b3d3b6c481d5,0
+exam-revision-tracker-computer-science-student,Exam Revision Tracker for Computer Science Students,exam-revision-tracker,computer-science-student,Study and Education,Computer science student,students,xlsx,149,0.53,fc15ef031e85c53d,0
+skills-inventory-government-job-aspirant,Skills and Achievements Inventory for Government Job Aspirants,skills-inventory,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,99,0.35,f81d10817ba86263,1
+cover-letter-frame-government-job-aspirant,Cover Letter Frame for Government Job Aspirants,cover-letter-frame,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,99,0.35,0e848707648da272,1
 networking-tracker-government-job-aspirant,Networking Contact Tracker for Government Job Aspirants,networking-tracker,government-job-aspirant,Career and Resume,Government job aspirant,career,xlsx,129,0.46,a96b2f978d3209e4,1
-salary-negotiation-prep-fresh-graduate,Offer Comparison Sheet for Fresh Graduates,salary-negotiation-prep,fresh-graduate,Career and Resume,Fresh graduate,career,xlsx,149,0.53,345400467c8362a4,1
+salary-negotiation-prep-fresh-graduate,Offer Comparison Sheet for Fresh Graduates,salary-negotiation-prep,fresh-graduate,Career and Resume,Fresh graduate,career,xlsx,149,0.53,295c4925101c9680,1
 govt-job-prep-government-job-aspirant,Govt Job Test Prep Planner for Government Job Aspirants,govt-job-prep,government-job-aspirant,Career and Resume,Government job aspirant,career,xlsx,149,0.53,c1f70472b7175f2e,1
 job-application-tracker-government-job-aspirant,Job Application Tracker for Government Job Aspirants,job-application-tracker,government-job-aspirant,Career and Resume,Government job aspirant,career,xlsx,149,0.53,a699a0a6fa238581,1
-interview-prep-government-job-aspirant,Interview Prep Sheet for Government Job Aspirants,interview-prep,government-job-aspirant,Career and Resume,Government job aspirant,career,docx+pdf,129,0.46,7400a631bc8522d0,1
-resume-sections-government-job-aspirant,Resume Content Worksheet for Government Job Aspirants,resume-sections,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,149,0.53,15cc4d83b280f736,1
-thirty-60-90-government-job-aspirant,30-60-90 Day Plan for Government Job Aspirants,thirty-60-90,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,129,0.46,9a3eef9afb1af69d,1
+interview-prep-government-job-aspirant,Interview Prep Sheet for Government Job Aspirants,interview-prep,government-job-aspirant,Career and Resume,Government job aspirant,career,docx+pdf,129,0.46,9da0fc71a3317180,1
+resume-sections-government-job-aspirant,Resume Content Worksheet for Government Job Aspirants,resume-sections,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,149,0.53,a7639939b12bb6fb,1
+thirty-60-90-government-job-aspirant,30-60-90 Day Plan for Government Job Aspirants,thirty-60-90,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,129,0.46,6c972af0f7430952,1
 gulf-job-docs-carpenter,Overseas Job Documents Checklist for Carpenters,gulf-job-docs,carpenter,Career and Resume,Carpenter,trades,xlsx,149,0.53,01514b3022345267,0
-skills-inventory-gulf-job-applicant,Skills and Achievements Inventory for Gulf Job Applicants,skills-inventory,gulf-job-applicant,Career and Resume,Gulf job applicant,career,docx,99,0.35,8f160d0af25313eb,1
-cover-letter-frame-fresh-graduate,Cover Letter Frame for Fresh Graduates,cover-letter-frame,fresh-graduate,Career and Resume,Fresh graduate,career,docx,99,0.35,354a2f90cee3c5c7,1
+skills-inventory-gulf-job-applicant,Skills and Achievements Inventory for Gulf Job Applicants,skills-inventory,gulf-job-applicant,Career and Resume,Gulf job applicant,career,docx,99,0.35,2b43fcdadc4599e2,1
+cover-letter-frame-fresh-graduate,Cover Letter Frame for Fresh Graduates,cover-letter-frame,fresh-graduate,Career and Resume,Fresh graduate,career,docx,99,0.35,2996afe0dc57c967,1
 networking-tracker-gulf-job-applicant,Networking Contact Tracker for Gulf Job Applicants,networking-tracker,gulf-job-applicant,Career and Resume,Gulf job applicant,career,xlsx,129,0.46,07c0c4f4294755c5,1
-salary-negotiation-prep-gulf-job-applicant,Offer Comparison Sheet for Gulf Job Applicants,salary-negotiation-prep,gulf-job-applicant,Career and Resume,Gulf job applicant,career,xlsx,149,0.53,6bb2289f149f1fbb,1
+salary-negotiation-prep-gulf-job-applicant,Offer Comparison Sheet for Gulf Job Applicants,salary-negotiation-prep,gulf-job-applicant,Career and Resume,Gulf job applicant,career,xlsx,149,0.53,06adcedea394850c,1
 govt-job-prep-css-aspirant,Govt Job Test Prep Planner for CSS Aspirants,govt-job-prep,css-aspirant,Career and Resume,CSS aspirant,students,xlsx,149,0.53,704a48db4f803f2e,1
 job-application-tracker-career-changer,Job Application Tracker for Career Changers,job-application-tracker,career-changer,Career and Resume,Career changer,career,xlsx,149,0.53,d01903a6ed965ddf,0
-interview-prep-hr-officer,Interview Prep Sheet for HR Officers,interview-prep,hr-officer,Career and Resume,HR officer,career,docx+pdf,129,0.46,fba49a9e0c9758d1,0
-resume-sections-intern,Resume Content Worksheet for Interns,resume-sections,intern,Career and Resume,Intern,career,docx,149,0.53,72034aa230f46312,0
-thirty-60-90-interview-candidate,30-60-90 Day Plan for Interview Candidates,thirty-60-90,interview-candidate,Career and Resume,Interview candidate,career,docx,129,0.46,fcee0b682e9c9e35,0
+interview-prep-hr-officer,Interview Prep Sheet for HR Officers,interview-prep,hr-officer,Career and Resume,HR officer,career,docx+pdf,129,0.46,eedcf276cc55d0b6,0
+resume-sections-intern,Resume Content Worksheet for Interns,resume-sections,intern,Career and Resume,Intern,career,docx,149,0.53,e6740ab0653ba633,0
+thirty-60-90-interview-candidate,30-60-90 Day Plan for Interview Candidates,thirty-60-90,interview-candidate,Career and Resume,Interview candidate,career,docx,129,0.46,a96f872d4d765578,0
 gulf-job-docs-plumber,Overseas Job Documents Checklist for Plumbers,gulf-job-docs,plumber,Career and Resume,Plumber,trades,xlsx,149,0.53,b7934e746bc53f50,0
-skills-inventory-fresh-graduate,Skills and Achievements Inventory for Fresh Graduates,skills-inventory,fresh-graduate,Career and Resume,Fresh graduate,career,docx,99,0.35,573bd35323384084,1
-cover-letter-frame-gulf-job-applicant,Cover Letter Frame for Gulf Job Applicants,cover-letter-frame,gulf-job-applicant,Career and Resume,Gulf job applicant,career,docx,99,0.35,532d6ffc299ad06a,1
+skills-inventory-fresh-graduate,Skills and Achievements Inventory for Fresh Graduates,skills-inventory,fresh-graduate,Career and Resume,Fresh graduate,career,docx,99,0.35,f64f73aede227665,1
+cover-letter-frame-gulf-job-applicant,Cover Letter Frame for Gulf Job Applicants,cover-letter-frame,gulf-job-applicant,Career and Resume,Gulf job applicant,career,docx,99,0.35,d0845baeeab02129,1
 networking-tracker-fresh-graduate,Networking Contact Tracker for Fresh Graduates,networking-tracker,fresh-graduate,Career and Resume,Fresh graduate,career,xlsx,129,0.46,742d475aab860437,1
-salary-negotiation-prep-remote-job-seeker,Offer Comparison Sheet for Remote Job Seekers,salary-negotiation-prep,remote-job-seeker,Career and Resume,Remote job seeker,career,xlsx,149,0.53,13eca7b8a49c1fa0,0
-hashtag-sheet-chai-juice-stall,Hashtag Group Sheet for Chai and Juice Stalls,hashtag-sheet,chai-juice-stall,Content and Social Media,Chai/juice stall,food,xlsx,99,0.35,35313cfe7db260d9,1
-brand-guide-1page-fabric-cloth-merchant,One-Page Brand Guide for Fabric and Cloth Merchants,brand-guide-1page,fabric-cloth-merchant,Content and Social Media,Fabric/cloth merchant,retail,docx+pdf,149,0.53,469f69dd99d8d9e7,1
+salary-negotiation-prep-remote-job-seeker,Offer Comparison Sheet for Remote Job Seekers,salary-negotiation-prep,remote-job-seeker,Career and Resume,Remote job seeker,career,xlsx,149,0.53,1f05d445c50ec462,0
+govt-job-prep-fresh-graduate,Govt Job Test Prep Planner for Fresh Graduates,govt-job-prep,fresh-graduate,Career and Resume,Fresh graduate,career,xlsx,149,0.53,573c791b47c9b37e,1
+job-application-tracker-team-lead-manager,Job Application Tracker for Team Leads and Managers,job-application-tracker,team-lead-manager,Career and Resume,Team lead/manager,career,xlsx,149,0.53,a5fe84073c000c32,0
+interview-prep-career-changer,Interview Prep Sheet for Career Changers,interview-prep,career-changer,Career and Resume,Career changer,career,docx+pdf,129,0.46,7dab9b1d251ce9f3,0
+resume-sections-hr-officer,Resume Content Worksheet for HR Officers,resume-sections,hr-officer,Career and Resume,HR officer,career,docx,149,0.53,45d7700357defbfc,0
+hashtag-sheet-mobile-accessories-shop,Hashtag Group Sheet for Mobile Accessories Shops,hashtag-sheet,mobile-accessories-shop,Content and Social Media,Mobile accessories shop,retail,xlsx,99,0.35,be6172b89b79c3fe,1
+brand-guide-1page-perfume-attar-seller,One-Page Brand Guide for Perfume and Attar Sellers,brand-guide-1page,perfume-attar-seller,Content and Social Media,Perfume/attar seller,retail,docx+pdf,149,0.53,895fa7654561ad55,1
 collab-tracker-blogger,Brand Collaboration Tracker for Bloggers,collab-tracker,blogger,Content and Social Media,Blogger,creators,xlsx,179,0.64,eb10a00be8555264,0
-launch-content-plan-frozen-food-seller,Product Launch Content Plan for Frozen Food Sellers,launch-content-plan,frozen-food-seller,Content and Social Media,Frozen food seller,food,xlsx,199,0.71,5f2805cb8200a654,1
-content-calendar-30-packers-and-movers,30-Day Content Calendar for Packers and Movers,content-calendar-30,packers-and-movers,Content and Social Media,Packers and movers,services,xlsx,199,0.71,e9ac6699263cfd45,1
-post-idea-bank-travel-agent,Post Idea Bank for Travel Agents,post-idea-bank,travel-agent,Content and Social Media,Travel agent,services,docx+pdf,149,0.53,bf7a35778a383e65,1
-caption-templates-auto-workshop,Caption Template Pack for Auto Workshops,caption-templates,auto-workshop,Content and Social Media,Auto workshop,trades,docx,149,0.53,8c62b87c31953442,1
-reels-script-planner-podcaster,Short-Video Script Planner for Podcasters,reels-script-planner,podcaster,Content and Social Media,Podcaster,creators,docx+pdf,149,0.53,0b98d23aa62fecaa,0
+launch-content-plan-printing-photocopy-shop,Product Launch Content Plan for Printing and Photocopy Shops,launch-content-plan,printing-photocopy-shop,Content and Social Media,Printing/photocopy shop,services,xlsx,199,0.71,e39378340e17ad4a,1
+content-calendar-30-construction-contractor,30-Day Content Calendar for Construction Contractors,content-calendar-30,construction-contractor,Content and Social Media,Construction contractor,trades,xlsx,199,0.71,94732967ff3ed9f6,1
+post-idea-bank-packers-and-movers,Post Idea Bank for Packers and Movers,post-idea-bank,packers-and-movers,Content and Social Media,Packers and movers,services,docx+pdf,149,0.53,bac956b856079a9e,1
+caption-templates-takeaway-karahi-biryani,Caption Template Pack for Karahi and Biryani Takeaways,caption-templates,takeaway-karahi-biryani,Content and Social Media,Takeaway (karahi/biryani),food,docx,149,0.53,8cc4f624e8d2396e,1
+reels-script-planner-podcaster,Short-Video Script Planner for Podcasters,reels-script-planner,podcaster,Content and Social Media,Podcaster,creators,docx+pdf,149,0.53,2b869ee92e405b45,0
+analytics-log-chai-juice-stall,Social Analytics Log for Chai and Juice Stalls,analytics-log,chai-juice-stall,Content and Social Media,Chai/juice stall,food,xlsx,179,0.64,0774aac19470ef2b,1
+hashtag-sheet-fabric-cloth-merchant,Hashtag Group Sheet for Fabric and Cloth Merchants,hashtag-sheet,fabric-cloth-merchant,Content and Social Media,Fabric/cloth merchant,retail,xlsx,99,0.35,282c920bb5b147d2,1
+brand-guide-1page-frozen-food-seller,One-Page Brand Guide for Frozen Food Sellers,brand-guide-1page,frozen-food-seller,Content and Social Media,Frozen food seller,food,docx+pdf,149,0.53,fc78a940e3cf34dd,1
+collab-tracker-instagram-creator,Brand Collaboration Tracker for Instagram Creators,collab-tracker,instagram-creator,Content and Social Media,Instagram creator,creators,xlsx,179,0.64,64f34a965e711f98,0
+launch-content-plan-hardware-shop,Product Launch Content Plan for Hardware Shops,launch-content-plan,hardware-shop,Content and Social Media,Hardware shop,retail,xlsx,199,0.71,30ca2b6a536d5821,1
+content-calendar-30-travel-agent,30-Day Content Calendar for Travel Agents,content-calendar-30,travel-agent,Content and Social Media,Travel agent,services,xlsx,199,0.71,f1e3a8adca0f7128,1
+post-idea-bank-auto-workshop,Post Idea Bank for Auto Workshops,post-idea-bank,auto-workshop,Content and Social Media,Auto workshop,trades,docx+pdf,149,0.53,9373879cf9fa0149,1
+caption-templates-construction-contractor,Caption Template Pack for Construction Contractors,caption-templates,construction-contractor,Content and Social Media,Construction contractor,trades,docx,149,0.53,5a6f73a6435e7920,1
+reels-script-planner-blogger,Short-Video Script Planner for Bloggers,reels-script-planner,blogger,Content and Social Media,Blogger,creators,docx+pdf,149,0.53,5500bcb3792b389b,0
 analytics-log-jewellery-seller,Social Analytics Log for Jewellery Sellers,analytics-log,jewellery-seller,Content and Social Media,Jewellery seller,retail,xlsx,179,0.64,f6746fbae6b2094b,1
 hashtag-sheet-laundry-dry-cleaner,Hashtag Group Sheet for Laundry and Dry Cleaners,hashtag-sheet,laundry-dry-cleaner,Content and Social Media,Laundry/dry cleaner,services,xlsx,99,0.35,1bbd89ac5d40a32e,1
-brand-guide-1page-mobile-accessories-shop,One-Page Brand Guide for Mobile Accessories Shops,brand-guide-1page,mobile-accessories-shop,Content and Social Media,Mobile accessories shop,retail,docx+pdf,149,0.53,3fcc7b6ddafc9815,1
-collab-tracker-instagram-creator,Brand Collaboration Tracker for Instagram Creators,collab-tracker,instagram-creator,Content and Social Media,Instagram creator,creators,xlsx,179,0.64,64f34a965e711f98,0
-launch-content-plan-perfume-attar-seller,Product Launch Content Plan for Perfume and Attar Sellers,launch-content-plan,perfume-attar-seller,Content and Social Media,Perfume/attar seller,retail,xlsx,199,0.71,5eb18b8ffd5459f0,1
-content-calendar-30-construction-contractor,30-Day Content Calendar for Construction Contractors,content-calendar-30,construction-contractor,Content and Social Media,Construction contractor,trades,xlsx,199,0.71,94732967ff3ed9f6,1
-post-idea-bank-packers-and-movers,Post Idea Bank for Packers and Movers,post-idea-bank,packers-and-movers,Content and Social Media,Packers and movers,services,docx+pdf,149,0.53,cdd1540be3a4dacd,1
-caption-templates-printing-photocopy-shop,Caption Template Pack for Printing and Photocopy Shops,caption-templates,printing-photocopy-shop,Content and Social Media,Printing/photocopy shop,services,docx,149,0.53,e5792b02ec925a85,1
-reels-script-planner-blogger,Short-Video Script Planner for Bloggers,reels-script-planner,blogger,Content and Social Media,Blogger,creators,docx+pdf,149,0.53,b76e6e3493d53f87,0
-analytics-log-takeaway-karahi-biryani,Social Analytics Log for Karahi and Biryani Takeaways,analytics-log,takeaway-karahi-biryani,Content and Social Media,Takeaway (karahi/biryani),food,xlsx,179,0.64,dd96932dac5aee6d,1
-hashtag-sheet-fabric-cloth-merchant,Hashtag Group Sheet for Fabric and Cloth Merchants,hashtag-sheet,fabric-cloth-merchant,Content and Social Media,Fabric/cloth merchant,retail,xlsx,99,0.35,282c920bb5b147d2,1
-brand-guide-1page-chai-juice-stall,One-Page Brand Guide for Chai and Juice Stalls,brand-guide-1page,chai-juice-stall,Content and Social Media,Chai/juice stall,food,docx+pdf,149,0.53,895c89c94f557e30,1
+brand-guide-1page-mehndi-artist,One-Page Brand Guide for Mehndi Artists,brand-guide-1page,mehndi-artist,Content and Social Media,Mehndi artist,services,docx+pdf,149,0.53,8edf0cd4f68ef44c,1
+collab-tracker-photographer,Brand Collaboration Tracker for Photographers,collab-tracker,photographer,Content and Social Media,Photographer,creators,xlsx,179,0.64,c5af4e6387d297b2,0
+launch-content-plan-mithai-sweets-shop,Product Launch Content Plan for Mithai and Sweets Shops,launch-content-plan,mithai-sweets-shop,Content and Social Media,Mithai/sweets shop,food,xlsx,199,0.71,69a4a979de5978fd,1
+content-calendar-30-mobile-accessories-shop,30-Day Content Calendar for Mobile Accessories Shops,content-calendar-30,mobile-accessories-shop,Content and Social Media,Mobile accessories shop,retail,xlsx,199,0.71,09e50570eac055b6,1
+post-idea-bank-perfume-attar-seller,Post Idea Bank for Perfume and Attar Sellers,post-idea-bank,perfume-attar-seller,Content and Social Media,Perfume/attar seller,retail,docx+pdf,149,0.53,221b0e109d17276e,1
+caption-templates-packers-and-movers,Caption Template Pack for Packers and Movers,caption-templates,packers-and-movers,Content and Social Media,Packers and movers,services,docx,149,0.53,579bff6ad86fbd64,1
+reels-script-planner-printing-photocopy-shop,Short-Video Script Planner for Printing and Photocopy Shops,reels-script-planner,printing-photocopy-shop,Content and Social Media,Printing/photocopy shop,services,docx+pdf,149,0.53,856b7be5a4fd7493,1
 remittance-tracker-gulf-expat-sending-money-home,Remittance Tracker for Gulf Expats Sending Money Home,remittance-tracker,gulf-expat-sending-money-home,Home and Family,Gulf expat sending money home,home,xlsx,179,0.64,ef11330cf6b8b2b1,1
-emergency-contacts-umrah-hajj-traveller,Emergency Contacts and Info Sheet for Umrah and Hajj Travellers,emergency-contacts,umrah-hajj-traveller,Home and Family,Umrah/Hajj traveller,home,pdf+docx,79,0.28,0beb83f8e37ed5a7,1
+emergency-contacts-umrah-hajj-traveller,Emergency Contacts and Info Sheet for Umrah and Hajj Travellers,emergency-contacts,umrah-hajj-traveller,Home and Family,Umrah/Hajj traveller,home,pdf+docx,79,0.28,4e668537d474e8e9,1
 pet-care-log-pet-owner,Pet Care Log for Pet Owners,pet-care-log,pet-owner,Home and Family,Pet owner,home,xlsx,99,0.35,6700980732c59398,0
 utility-bill-tracker-parent-of-school-kids,Utility Bill Tracker for Parents of School Kids,utility-bill-tracker,parent-of-school-kids,Home and Family,Parent of school kids,home,xlsx,149,0.53,ebb91fee3f7ef8b5,0
-home-maintenance-parent-of-school-kids,Home Maintenance Calendar for Parents of School Kids,home-maintenance,parent-of-school-kids,Home and Family,Parent of school kids,home,xlsx,149,0.53,ad1203bee5a42981,0
-eid-planner-homemaker,Eid Shopping and Gifts Planner for Homemakers,eid-planner,homemaker,Home and Family,Homemaker,home,xlsx,149,0.53,95a931edf7102e44,0
-ramadan-budget-homemaker,Ramadan Budget and Ration Planner for Homemakers,ramadan-budget,homemaker,Home and Family,Homemaker,home,xlsx,179,0.64,e2e93bdd08202e19,0
-family-calendar-working-mother,Family Calendar for Working Mothers,family-calendar,working-mother,Home and Family,Working mother,home,pdf,129,0.46,b1accaf116ebf4b9,0
-remittance-tracker-gulf-job-applicant,Remittance Tracker for Gulf Job Applicants,remittance-tracker,gulf-job-applicant,Home and Family,Gulf job applicant,career,xlsx,179,0.64,08e727dc4eefc0e6,1
-emergency-contacts-ramadan-household,Emergency Contacts and Info Sheet for Ramadan Households,emergency-contacts,ramadan-household,Home and Family,Ramadan household,home,pdf+docx,79,0.28,dcbe065c22be264f,1
-utility-bill-tracker-newlyweds,Utility Bill Tracker for Newlyweds,utility-bill-tracker,newlyweds,Home and Family,Newlyweds,home,xlsx,149,0.53,a5f6a25ce7aac587,0
-home-maintenance-hostel-owner,Home Maintenance Calendar for Hostel Owners,home-maintenance,hostel-owner,Home and Family,Hostel owner,property,xlsx,149,0.53,51f1141a1bf68862,1
+home-maintenance-parent-of-school-kids,Home Maintenance Calendar for Parents of School Kids,home-maintenance,parent-of-school-kids,Home and Family,Parent of school kids,home,xlsx,149,0.53,5bf59dee7101dcbe,0
 eid-planner-working-mother,Eid Shopping and Gifts Planner for Working Mothers,eid-planner,working-mother,Home and Family,Working mother,home,xlsx,149,0.53,9bf875ff09c5638e,0
-family-calendar-homemaker,Family Calendar for Homemakers,family-calendar,homemaker,Home and Family,Homemaker,home,pdf,129,0.46,ea1d4357ccd2740a,0
-emergency-contacts-joint-family-household,Emergency Contacts and Info Sheet for Joint Families,emergency-contacts,joint-family-household,Home and Family,Joint-family household,home,pdf+docx,79,0.28,1d6c34c2903b4c4b,1
+ramadan-budget-homemaker,Ramadan Budget and Ration Planner for Homemakers,ramadan-budget,homemaker,Home and Family,Homemaker,home,xlsx,179,0.64,e2e93bdd08202e19,0
+family-calendar-working-mother,Family Calendar for Working Mothers,family-calendar,working-mother,Home and Family,Working mother,home,pdf,129,0.46,06448185f490f3bc,0
+remittance-tracker-gulf-job-applicant,Remittance Tracker for Gulf Job Applicants,remittance-tracker,gulf-job-applicant,Home and Family,Gulf job applicant,career,xlsx,179,0.64,08e727dc4eefc0e6,1
+emergency-contacts-ramadan-household,Emergency Contacts and Info Sheet for Ramadan Households,emergency-contacts,ramadan-household,Home and Family,Ramadan household,home,pdf+docx,79,0.28,15a04c159c646c1f,1
+utility-bill-tracker-newlyweds,Utility Bill Tracker for Newlyweds,utility-bill-tracker,newlyweds,Home and Family,Newlyweds,home,xlsx,149,0.53,a5f6a25ce7aac587,0
+home-maintenance-hostel-owner,Home Maintenance Calendar for Hostel Owners,home-maintenance,hostel-owner,Home and Family,Hostel owner,property,xlsx,149,0.53,febda21420484d17,1
+eid-planner-homemaker,Eid Shopping and Gifts Planner for Homemakers,eid-planner,homemaker,Home and Family,Homemaker,home,xlsx,149,0.53,95a931edf7102e44,0
+family-calendar-homemaker,Family Calendar for Homemakers,family-calendar,homemaker,Home and Family,Homemaker,home,pdf,129,0.46,de2ace8bc8bd31c3,0
+emergency-contacts-joint-family-household,Emergency Contacts and Info Sheet for Joint Families,emergency-contacts,joint-family-household,Home and Family,Joint-family household,home,pdf+docx,79,0.28,9b75a1c586b27364,1
 utility-bill-tracker-landlord-rental-owner,Utility Bill Tracker for Landlords,utility-bill-tracker,landlord-rental-owner,Home and Family,Landlord/rental owner,property,xlsx,149,0.53,d80c8a8bbc05f96b,1
-home-maintenance-landlord-rental-owner,Home Maintenance Calendar for Landlords,home-maintenance,landlord-rental-owner,Home and Family,Landlord/rental owner,property,xlsx,149,0.53,da196816384a9088,1
-emergency-contacts-pet-owner,Emergency Contacts and Info Sheet for Pet Owners,emergency-contacts,pet-owner,Home and Family,Pet owner,home,pdf+docx,79,0.28,f6c45f07127127a0,0
+home-maintenance-landlord-rental-owner,Home Maintenance Calendar for Landlords,home-maintenance,landlord-rental-owner,Home and Family,Landlord/rental owner,property,xlsx,149,0.53,cb6a46849903a625,1
+emergency-contacts-pet-owner,Emergency Contacts and Info Sheet for Pet Owners,emergency-contacts,pet-owner,Home and Family,Pet owner,home,pdf+docx,79,0.28,c5c16f521cd45ea2,0
 utility-bill-tracker-hostel-owner,Utility Bill Tracker for Hostel Owners,utility-bill-tracker,hostel-owner,Home and Family,Hostel owner,property,xlsx,149,0.53,8357ca3ae9d11d70,1
-emergency-contacts-new-parent,Emergency Contacts and Info Sheet for New Parents,emergency-contacts,new-parent,Home and Family,New parent,home,pdf+docx,79,0.28,bf1d627a6c52a71c,0
-emergency-contacts-parent-of-school-kids,Emergency Contacts and Info Sheet for Parents of School Kids,emergency-contacts,parent-of-school-kids,Home and Family,Parent of school kids,home,pdf+docx,79,0.28,280368e7763abf34,0
-emergency-contacts-working-mother,Emergency Contacts and Info Sheet for Working Mothers,emergency-contacts,working-mother,Home and Family,Working mother,home,pdf+docx,79,0.28,ffdec18d35b91211,0
-emergency-contacts-homemaker,Emergency Contacts and Info Sheet for Homemakers,emergency-contacts,homemaker,Home and Family,Homemaker,home,pdf+docx,79,0.28,91293c52ec2de26b,0
-emergency-contacts-newlyweds,Emergency Contacts and Info Sheet for Newlyweds,emergency-contacts,newlyweds,Home and Family,Newlyweds,home,pdf+docx,79,0.28,bfe601f9beda252e,0
+emergency-contacts-new-parent,Emergency Contacts and Info Sheet for New Parents,emergency-contacts,new-parent,Home and Family,New parent,home,pdf+docx,79,0.28,d222f9b49f54be00,0
+emergency-contacts-parent-of-school-kids,Emergency Contacts and Info Sheet for Parents of School Kids,emergency-contacts,parent-of-school-kids,Home and Family,Parent of school kids,home,pdf+docx,79,0.28,5a88e64da9dcff2f,0
+emergency-contacts-working-mother,Emergency Contacts and Info Sheet for Working Mothers,emergency-contacts,working-mother,Home and Family,Working mother,home,pdf+docx,79,0.28,2006d3a22288e844,0
+emergency-contacts-homemaker,Emergency Contacts and Info Sheet for Homemakers,emergency-contacts,homemaker,Home and Family,Homemaker,home,pdf+docx,79,0.28,18e6114843753ca1,0
+emergency-contacts-newlyweds,Emergency Contacts and Info Sheet for Newlyweds,emergency-contacts,newlyweds,Home and Family,Newlyweds,home,pdf+docx,79,0.28,40053f195618da7e,0
+emergency-contacts-hostel-student,Emergency Contacts and Info Sheet for Hostel Students,emergency-contacts,hostel-student,Home and Family,Hostel student,students,pdf+docx,79,0.28,5f4d7a8632d8990a,1
+emergency-contacts-landlord-rental-owner,Emergency Contacts and Info Sheet for Landlords,emergency-contacts,landlord-rental-owner,Home and Family,Landlord/rental owner,property,pdf+docx,79,0.28,e2517dcdda68f1bc,1
 invoice-simple-courier-agent,Simple Invoice Template for Courier Agents,invoice-simple,courier-agent,Budget and Finance,Courier agent,services,xlsx,149,0.53,16b52a23b98c6434,1
-quotation-estimate-solar-installer,Quotation / Estimate Template for Solar Installers,quotation-estimate,solar-installer,Budget and Finance,Solar installer,trades,xlsx,179,0.64,6401962620f822d5,1
-committee-tracker-hostel-student,Committee (BC/Kameti) Tracker for Hostel Students,committee-tracker,hostel-student,Budget and Finance,Hostel student,students,xlsx,179,0.64,e69b4c94e0636099,1
+quotation-estimate-real-estate-agent,Quotation / Estimate Template for Real Estate Agents,quotation-estimate,real-estate-agent,Budget and Finance,Real estate agent,property,xlsx,179,0.64,68e06eb17eda427c,1
+committee-tracker-kiryana-general-store,Committee (BC/Kameti) Tracker for Kiryana and General Stores,committee-tracker,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,179,0.64,37f1a40ddc6d5c45,1
 household-budget-gulf-expat-sending-money-home,Family Household Budget for Gulf Expats Sending Money Home,household-budget,gulf-expat-sending-money-home,Budget and Finance,Gulf expat sending money home,home,xlsx,199,0.71,d8286213e2ad8ee9,1
-udhaar-ledger-frozen-food-seller,Udhaar (Credit) Ledger for Frozen Food Sellers,udhaar-ledger,frozen-food-seller,Budget and Finance,Frozen food seller,food,xlsx,229,0.82,5b6cef986d92fccc,1
+udhaar-ledger-takeaway-karahi-biryani,Udhaar (Credit) Ledger for Karahi and Biryani Takeaways,udhaar-ledger,takeaway-karahi-biryani,Budget and Finance,Takeaway (karahi/biryani),food,xlsx,229,0.82,9be39c4d19c578a4,1
+monthly-budget-truck-transport-owner,Monthly Budget Sheet for Truck and Transport Owners,monthly-budget,truck-transport-owner,Budget and Finance,Truck/transport owner,transport,xlsx,199,0.71,52af965c2bb21bd1,1
+daily-cash-book-car-rental-owner,Daily Cash Book (Rokar) for Car Rental Owners,daily-cash-book,car-rental-owner,Budget and Finance,Car-rental owner,transport,xlsx,199,0.71,3a70c8df67946522,1
+invoice-simple-solar-installer,Simple Invoice Template for Solar Installers,invoice-simple,solar-installer,Budget and Finance,Solar installer,trades,xlsx,149,0.53,666fca0eddbf22b6,1
+quotation-estimate-auto-workshop,Quotation / Estimate Template for Auto Workshops,quotation-estimate,auto-workshop,Budget and Finance,Auto workshop,trades,xlsx,179,0.64,4b857a35cd75458d,1
+committee-tracker-tailor,Committee (BC/Kameti) Tracker for Tailors,committee-tracker,tailor,Budget and Finance,Tailor,trades,xlsx,179,0.64,c1fd0597416e2960,1
+household-budget-ramadan-household,Family Household Budget for Ramadan Households,household-budget,ramadan-household,Budget and Finance,Ramadan household,home,xlsx,199,0.71,b547df0d0009eb44,1
+udhaar-ledger-chai-juice-stall,Udhaar (Credit) Ledger for Chai and Juice Stalls,udhaar-ledger,chai-juice-stall,Budget and Finance,Chai/juice stall,food,xlsx,229,0.82,f67ea98eeb89e8f8,1
+monthly-budget-umrah-hajj-traveller,Monthly Budget Sheet for Umrah and Hajj Travellers,monthly-budget,umrah-hajj-traveller,Budget and Finance,Umrah/Hajj traveller,home,xlsx,199,0.71,56d45d51159bc506,1
+daily-cash-book-courier-agent,Daily Cash Book (Rokar) for Courier Agents,daily-cash-book,courier-agent,Budget and Finance,Courier agent,services,xlsx,199,0.71,16bec0c68ca351ac,1
+invoice-simple-travel-agent,Simple Invoice Template for Travel Agents,invoice-simple,travel-agent,Budget and Finance,Travel agent,services,xlsx,149,0.53,4e30950e068d7fbe,1
+quotation-estimate-construction-contractor,Quotation / Estimate Template for Construction Contractors,quotation-estimate,construction-contractor,Budget and Finance,Construction contractor,trades,xlsx,179,0.64,fee5d6471e5e21d1,1
+committee-tracker-hostel-student,Committee (BC/Kameti) Tracker for Hostel Students,committee-tracker,hostel-student,Budget and Finance,Hostel student,students,xlsx,179,0.64,e69b4c94e0636099,1
+household-budget-joint-family-household,Family Household Budget for Joint Families,household-budget,joint-family-household,Budget and Finance,Joint-family household,home,xlsx,199,0.71,c7f2c719a2eae1a5,1
+udhaar-ledger-fabric-cloth-merchant,Udhaar (Credit) Ledger for Fabric and Cloth Merchants,udhaar-ledger,fabric-cloth-merchant,Budget and Finance,Fabric/cloth merchant,retail,xlsx,229,0.82,aec19c397b6cb805,1
 monthly-budget-delivery-rider,Monthly Budget Sheet for Delivery Riders,monthly-budget,delivery-rider,Budget and Finance,Delivery rider,transport,xlsx,199,0.71,fa6d2c5a71dfc1a8,1
 daily-cash-book-rickshaw-driver,Daily Cash Book (Rokar) for Rickshaw Drivers,daily-cash-book,rickshaw-driver,Budget and Finance,Rickshaw driver,transport,xlsx,199,0.71,2fce72bbaf6a33ce,1
-invoice-simple-travel-agent,Simple Invoice Template for Travel Agents,invoice-simple,travel-agent,Budget and Finance,Travel agent,services,xlsx,149,0.53,4e30950e068d7fbe,1
-quotation-estimate-auto-workshop,Quotation / Estimate Template for Auto Workshops,quotation-estimate,auto-workshop,Budget and Finance,Auto workshop,trades,xlsx,179,0.64,4b857a35cd75458d,1
-committee-tracker-kiryana-general-store,Committee (BC/Kameti) Tracker for Kiryana and General Stores,committee-tracker,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,179,0.64,37f1a40ddc6d5c45,1
-household-budget-ramadan-household,Family Household Budget for Ramadan Households,household-budget,ramadan-household,Budget and Finance,Ramadan household,home,xlsx,199,0.71,b547df0d0009eb44,1
-udhaar-ledger-hardware-shop,Udhaar (Credit) Ledger for Hardware Shops,udhaar-ledger,hardware-shop,Budget and Finance,Hardware shop,retail,xlsx,229,0.82,327acd01ea87e5cb,1
-monthly-budget-school-van-driver,Monthly Budget Sheet for School Van Drivers,monthly-budget,school-van-driver,Budget and Finance,School van driver,transport,xlsx,199,0.71,51334a3d24f9bee5,1
-daily-cash-book-truck-transport-owner,Daily Cash Book (Rokar) for Truck and Transport Owners,daily-cash-book,truck-transport-owner,Budget and Finance,Truck/transport owner,transport,xlsx,199,0.71,cc665d7e5749fb24,1
-invoice-simple-construction-contractor,Simple Invoice Template for Construction Contractors,invoice-simple,construction-contractor,Budget and Finance,Construction contractor,trades,xlsx,149,0.53,6f81459d2e823394,1
+invoice-simple-frozen-food-seller,Simple Invoice Template for Frozen Food Sellers,invoice-simple,frozen-food-seller,Budget and Finance,Frozen food seller,food,xlsx,149,0.53,9d2e3aaca73b6be2,1
 quotation-estimate-packers-and-movers,Quotation / Estimate Template for Packers and Movers,quotation-estimate,packers-and-movers,Budget and Finance,Packers and movers,services,xlsx,179,0.64,229fa4265a4a3d7f,1
-committee-tracker-tailor,Committee (BC/Kameti) Tracker for Tailors,committee-tracker,tailor,Budget and Finance,Tailor,trades,xlsx,179,0.64,c1fd0597416e2960,1
-household-budget-joint-family-household,Family Household Budget for Joint Families,household-budget,joint-family-household,Budget and Finance,Joint-family household,home,xlsx,199,0.71,c7f2c719a2eae1a5,1
-udhaar-ledger-jewellery-seller,Udhaar (Credit) Ledger for Jewellery Sellers,udhaar-ledger,jewellery-seller,Budget and Finance,Jewellery seller,retail,xlsx,229,0.82,20dd68fc78d5babd,1
-monthly-budget-umrah-hajj-traveller,Monthly Budget Sheet for Umrah and Hajj Travellers,monthly-budget,umrah-hajj-traveller,Budget and Finance,Umrah/Hajj traveller,home,xlsx,199,0.71,56d45d51159bc506,1
-daily-cash-book-car-rental-owner,Daily Cash Book (Rokar) for Car Rental Owners,daily-cash-book,car-rental-owner,Budget and Finance,Car-rental owner,transport,xlsx,199,0.71,3a70c8df67946522,1
-invoice-simple-laundry-dry-cleaner,Simple Invoice Template for Laundry and Dry Cleaners,invoice-simple,laundry-dry-cleaner,Budget and Finance,Laundry/dry cleaner,services,xlsx,149,0.53,b2bcd757e00754ee,1
-launch-checklist-courier-agent,Launch Checklist for Courier Agents,launch-checklist,courier-agent,Checklists,Courier agent,services,html,149,0.53,f675f4d14223836a,1
-opening-closing-courier-agent,Opening and Closing Checklist for Courier Agents,opening-closing,courier-agent,Checklists,Courier agent,services,pdf+docx,99,0.35,7895367be52f28c7,1
-handover-checklist-mithai-sweets-shop,Shift Handover Checklist for Mithai and Sweets Shops,handover-checklist,mithai-sweets-shop,Checklists,Mithai/sweets shop,food,pdf+docx,129,0.46,6775f81095adbc4a,1
-daily-cleaning-log-makeup-artist,Daily Cleaning and Hygiene Log for Makeup Artists,daily-cleaning-log,makeup-artist,Checklists,Makeup artist,services,pdf+docx,129,0.46,ec4e342e20b008ab,1
-safety-walkthrough-mehndi-artist,Safety Walk-Through Checklist for Mehndi Artists,safety-walkthrough,mehndi-artist,Checklists,Mehndi artist,services,pdf+docx,149,0.53,089532b43140090e,1
-launch-checklist-mobile-accessories-shop,Launch Checklist for Mobile Accessories Shops,launch-checklist,mobile-accessories-shop,Checklists,Mobile accessories shop,retail,html,149,0.53,ec66728af041046b,1
+committee-tracker-beauty-parlour,Committee (BC/Kameti) Tracker for Beauty Parlours,committee-tracker,beauty-parlour,Budget and Finance,Beauty parlour,services,xlsx,179,0.64,128fa14ae4794bb6,1
+household-budget-new-parent,Family Household Budget for New Parents,household-budget,new-parent,Budget and Finance,New parent,home,xlsx,199,0.71,61b76beacfd9db66,0
+udhaar-ledger-hardware-shop,Udhaar (Credit) Ledger for Hardware Shops,udhaar-ledger,hardware-shop,Budget and Finance,Hardware shop,retail,xlsx,229,0.82,327acd01ea87e5cb,1
+monthly-budget-eid-planner,Monthly Budget Sheet for Eid Planners,monthly-budget,eid-planner,Budget and Finance,Eid planner,home,xlsx,199,0.71,31669107cf960ae4,1
+daily-cash-book-school-van-driver,Daily Cash Book (Rokar) for School Van Drivers,daily-cash-book,school-van-driver,Budget and Finance,School van driver,transport,xlsx,199,0.71,07c4fb59a7d75489,1
+launch-checklist-jewellery-seller,Launch Checklist for Jewellery Sellers,launch-checklist,jewellery-seller,Checklists,Jewellery seller,retail,html,149,0.53,a5b24a3b368c7fb1,1
+opening-closing-courier-agent,Opening and Closing Checklist for Courier Agents,opening-closing,courier-agent,Checklists,Courier agent,services,pdf+docx,99,0.35,ed36e4457f09bc77,1
+handover-checklist-property-dealer,Shift Handover Checklist for Property Dealers,handover-checklist,property-dealer,Checklists,Property dealer,property,pdf+docx,129,0.46,760e6110398c2f53,1
+daily-cleaning-log-laundry-dry-cleaner,Daily Cleaning and Hygiene Log for Laundry and Dry Cleaners,daily-cleaning-log,laundry-dry-cleaner,Checklists,Laundry/dry cleaner,services,pdf+docx,129,0.46,54e39871780ea04e,1
+safety-walkthrough-courier-agent,Safety Walk-Through Checklist for Courier Agents,safety-walkthrough,courier-agent,Checklists,Courier agent,services,pdf+docx,149,0.53,3eaed6761e3b8a0d,1
+launch-checklist-mehndi-artist,Launch Checklist for Mehndi Artists,launch-checklist,mehndi-artist,Checklists,Mehndi artist,services,html,149,0.53,3f3f421a334e352a,1
+opening-closing-makeup-artist,Opening and Closing Checklist for Makeup Artists,opening-closing,makeup-artist,Checklists,Makeup artist,services,pdf+docx,99,0.35,b431a5e0f17c98b3,1
+handover-checklist-mithai-sweets-shop,Shift Handover Checklist for Mithai and Sweets Shops,handover-checklist,mithai-sweets-shop,Checklists,Mithai/sweets shop,food,pdf+docx,129,0.46,561ddf63490207a2,1
+daily-cleaning-log-printing-photocopy-shop,Daily Cleaning and Hygiene Log for Printing and Photocopy Shops,daily-cleaning-log,printing-photocopy-shop,Checklists,Printing/photocopy shop,services,pdf+docx,129,0.46,7a1d15cc81a05c64,1
+safety-walkthrough-property-dealer,Safety Walk-Through Checklist for Property Dealers,safety-walkthrough,property-dealer,Checklists,Property dealer,property,pdf+docx,149,0.53,06b77448823f4de4,1
 clinic-daily-register-veterinarian,Daily Patient Register for Veterinarians,clinic-daily-register,veterinarian,Health Fitness and Meal,Veterinarian,health,xlsx,179,0.64,5c7e879175152cfd,0
-iftar-sehri-planner-working-mother,Ramadan Iftar and Sehri Planner for Working Mothers,iftar-sehri-planner,working-mother,Health Fitness and Meal,Working mother,home,pdf+docx,129,0.46,3893570814babb13,0
-meal-planner-week-personal-trainer,Weekly Meal Planner for Personal Trainers,meal-planner-week,personal-trainer,Health Fitness and Meal,Personal trainer,fitness,pdf+docx,99,0.35,3006778acab9496c,0
-workout-plan-hostel-student,Weekly Workout Plan for Hostel Students,workout-plan,hostel-student,Health Fitness and Meal,Hostel student,students,pdf+docx,129,0.46,cbfe0a1aa9b90d77,1
+iftar-sehri-planner-working-mother,Ramadan Iftar and Sehri Planner for Working Mothers,iftar-sehri-planner,working-mother,Health Fitness and Meal,Working mother,home,pdf+docx,129,0.46,a86bc575d8b5d422,0
+meal-planner-week-personal-trainer,Weekly Meal Planner for Personal Trainers,meal-planner-week,personal-trainer,Health Fitness and Meal,Personal trainer,fitness,pdf+docx,99,0.35,1eeedad822db1abf,0
+workout-plan-hostel-student,Weekly Workout Plan for Hostel Students,workout-plan,hostel-student,Health Fitness and Meal,Hostel student,students,pdf+docx,129,0.46,9352ced28364c5ea,1
 client-progress-sheet-dietitian-nutritionist,Client Progress Sheet for Dietitians and Nutritionists,client-progress-sheet,dietitian-nutritionist,Health Fitness and Meal,Dietitian/nutritionist,fitness,xlsx,199,0.71,d6b74bc41939d5a4,0
 session-package-tracker-physiotherapist,Session Package Tracker for Physiotherapists,session-package-tracker,physiotherapist,Health Fitness and Meal,Physiotherapist,health,xlsx,199,0.71,921634c2f75b80e2,0
-weekly-timetable-kids-parent-of-school-kids,Kids Weekly Timetable for Parents of School Kids,weekly-timetable-kids,parent-of-school-kids,Printables for Kids,Parent of school kids,home,pdf,79,0.28,123b257e3fca1a36,0
-homework-planner-homemaker,Homework Planner for Kids for Homemakers,homework-planner,homemaker,Printables for Kids,Homemaker,home,pdf,79,0.28,36dfdc39659c651e,0
-reward-chart-parent-of-school-kids,Reward Chart for Parents of School Kids,reward-chart,parent-of-school-kids,Printables for Kids,Parent of school kids,home,pdf,79,0.28,6850589894e6121b,0
-maths-drill-working-mother,Maths Drill Sheets for Working Mothers,maths-drill,working-mother,Printables for Kids,Working mother,home,pdf,99,0.35,b45433410dab7b22,0
-reading-log-kids-school-teacher,Kids Reading Log for School Teachers,reading-log-kids,school-teacher,Printables for Kids,School teacher,teachers,pdf,79,0.28,d27fbfd42e461cc0,0
-weekly-timetable-kids-homemaker,Kids Weekly Timetable for Homemakers,weekly-timetable-kids,homemaker,Printables for Kids,Homemaker,home,pdf,79,0.28,fa50b9f61c87f7b7,0
-pricing-factors-perfume-attar-seller,Pricing Factors Checklist for Perfume and Attar Sellers,pricing-factors,perfume-attar-seller,Cheat Sheets and Quick References,Perfume/attar seller,retail,pdf,99,0.35,c2ddc6ea0b63184b,1
-daily-rate-card-printing-photocopy-shop,Rate Card Template for Printing and Photocopy Shops,daily-rate-card,printing-photocopy-shop,Cheat Sheets and Quick References,Printing/photocopy shop,services,docx+pdf,129,0.46,d42fbbfb45d2266a,1
-process-cheatsheet-delivery-rider,Process Cheat Sheet for Delivery Riders,process-cheatsheet,delivery-rider,Cheat Sheets and Quick References,Delivery rider,transport,pdf,99,0.35,19bc03e211912ed1,1
-message-templates-solar-installer,Customer Message Templates (WhatsApp) for Solar Installers,message-templates,solar-installer,Cheat Sheets and Quick References,Solar installer,trades,docx,149,0.53,f6367c624a7ca2d2,1
-pricing-factors-property-dealer,Pricing Factors Checklist for Property Dealers,pricing-factors,property-dealer,Cheat Sheets and Quick References,Property dealer,property,pdf,99,0.35,10a484b9b2c2e5c3,1
-daily-rate-card-travel-agent,Rate Card Template for Travel Agents,daily-rate-card,travel-agent,Cheat Sheets and Quick References,Travel agent,services,docx+pdf,129,0.46,54c5c8454796a66b,1
-goal-90day-rickshaw-driver,90-Day Goal Plan for Rickshaw Drivers,goal-90day,rickshaw-driver,Planners,Rickshaw driver,transport,docx+pdf,199,0.71,aacfc063610f5c86,1
-appointment-day-planner-makeup-artist,Appointment Day Planner for Makeup Artists,appointment-day-planner,makeup-artist,Planners,Makeup artist,services,pdf+docx,149,0.53,3aabaa0a080c3445,1
-season-peak-planner-school-van-driver,Seasonal Peak Prep Planner for School Van Drivers,season-peak-planner,school-van-driver,Planners,School van driver,transport,xlsx,249,0.89,88ce554e9a2520ff,1
-weekly-planner-gulf-expat-sending-money-home,Weekly Planner for Gulf Expats Sending Money Home,weekly-planner,gulf-expat-sending-money-home,Planners,Gulf expat sending money home,home,pdf+docx,149,0.53,c983cddcc370dbb2,1
-habit-30day-truck-transport-owner,30-Day Habit Tracker for Truck and Transport Owners,habit-30day,truck-transport-owner,Trackers,Truck/transport owner,transport,xlsx,99,0.35,b9755494ea031e93,1
-habit-web-umrah-hajj-traveller,Habit Streak Tracker (web) for Umrah and Hajj Travellers,habit-web,umrah-hajj-traveller,Trackers,Umrah/Hajj traveller,home,html,149,0.53,eacef46755080a3d,1
-goal-progress-car-rental-owner,Goal Progress Tracker for Car Rental Owners,goal-progress,car-rental-owner,Trackers,Car-rental owner,transport,xlsx,149,0.53,c0c726c84e5c4d25,1
+clinic-daily-register-physiotherapist,Daily Patient Register for Physiotherapists,clinic-daily-register,physiotherapist,Health Fitness and Meal,Physiotherapist,health,xlsx,179,0.64,5b542f34fb803c1b,0
+iftar-sehri-planner-home-chef-tiffin-service,Ramadan Iftar and Sehri Planner for Home Chefs and Tiffin Services,iftar-sehri-planner,home-chef-tiffin-service,Health Fitness and Meal,Home chef/tiffin service,food,pdf+docx,129,0.46,4f1e1cdd118485f7,1
+weekly-timetable-kids-parent-of-school-kids,Kids Weekly Timetable for Parents of School Kids,weekly-timetable-kids,parent-of-school-kids,Printables for Kids,Parent of school kids,home,pdf,79,0.28,71d11ba3109d9423,0
+homework-planner-parent-of-school-kids,Homework Planner for Kids for Parents of School Kids,homework-planner,parent-of-school-kids,Printables for Kids,Parent of school kids,home,pdf,79,0.28,b5bd7af481b89181,0
+reward-chart-homemaker,Reward Chart for Homemakers,reward-chart,homemaker,Printables for Kids,Homemaker,home,pdf,79,0.28,83d37adad4da3999,0
+maths-drill-working-mother,Maths Drill Sheets for Working Mothers,maths-drill,working-mother,Printables for Kids,Working mother,home,pdf,99,0.35,21900b2901837ed0,0
+reading-log-kids-school-teacher,Kids Reading Log for School Teachers,reading-log-kids,school-teacher,Printables for Kids,School teacher,teachers,pdf,79,0.28,09dbee1b0fdcb5f9,0
+weekly-timetable-kids-working-mother,Kids Weekly Timetable for Working Mothers,weekly-timetable-kids,working-mother,Printables for Kids,Working mother,home,pdf,79,0.28,7d0044334073b516,0
+homework-planner-homemaker,Homework Planner for Kids for Homemakers,homework-planner,homemaker,Printables for Kids,Homemaker,home,pdf,79,0.28,70252e65552e44ae,0
+reward-chart-parent-of-school-kids,Reward Chart for Parents of School Kids,reward-chart,parent-of-school-kids,Printables for Kids,Parent of school kids,home,pdf,79,0.28,5ed04b12f2c82110,0
+pricing-factors-daraz-seller,Pricing Factors Checklist for Daraz Sellers,pricing-factors,daraz-seller,Cheat Sheets and Quick References,Daraz seller,retail,pdf,99,0.35,c0f5252a5175167c,1
+daily-rate-card-solar-installer,Rate Card Template for Solar Installers,daily-rate-card,solar-installer,Cheat Sheets and Quick References,Solar installer,trades,docx+pdf,129,0.46,3be1e5b61d326f19,1
+process-cheatsheet-umrah-hajj-traveller,Process Cheat Sheet for Umrah and Hajj Travellers,process-cheatsheet,umrah-hajj-traveller,Cheat Sheets and Quick References,Umrah/Hajj traveller,home,pdf,99,0.35,6d4da7dc6ad316fb,1
+message-templates-mobile-accessories-shop,Customer Message Templates (WhatsApp) for Mobile Accessories Shops,message-templates,mobile-accessories-shop,Cheat Sheets and Quick References,Mobile accessories shop,retail,docx,149,0.53,732c61a5d455df3e,1
+pricing-factors-perfume-attar-seller,Pricing Factors Checklist for Perfume and Attar Sellers,pricing-factors,perfume-attar-seller,Cheat Sheets and Quick References,Perfume/attar seller,retail,pdf,99,0.35,115dfd658b571cdf,1
+daily-rate-card-travel-agent,Rate Card Template for Travel Agents,daily-rate-card,travel-agent,Cheat Sheets and Quick References,Travel agent,services,docx+pdf,129,0.46,2ea8e4969d1f56f6,1
+process-cheatsheet-car-rental-owner,Process Cheat Sheet for Car Rental Owners,process-cheatsheet,car-rental-owner,Cheat Sheets and Quick References,Car-rental owner,transport,pdf,99,0.35,1fd527cb7e03d3c5,1
+message-templates-takeaway-karahi-biryani,Customer Message Templates (WhatsApp) for Karahi and Biryani Takeaways,message-templates,takeaway-karahi-biryani,Cheat Sheets and Quick References,Takeaway (karahi/biryani),food,docx,149,0.53,ea411ef6eb9a63f4,1
+goal-90day-truck-transport-owner,90-Day Goal Plan for Truck and Transport Owners,goal-90day,truck-transport-owner,Planners,Truck/transport owner,transport,docx+pdf,199,0.71,d0e29366457bad48,1
+appointment-day-planner-makeup-artist,Appointment Day Planner for Makeup Artists,appointment-day-planner,makeup-artist,Planners,Makeup artist,services,pdf+docx,149,0.53,5d6c41bc59151e62,1
+season-peak-planner-rickshaw-driver,Seasonal Peak Prep Planner for Rickshaw Drivers,season-peak-planner,rickshaw-driver,Planners,Rickshaw driver,transport,xlsx,249,0.89,bf31bac2f421a5b1,1
+weekly-planner-gulf-expat-sending-money-home,Weekly Planner for Gulf Expats Sending Money Home,weekly-planner,gulf-expat-sending-money-home,Planners,Gulf expat sending money home,home,pdf+docx,149,0.53,a63b04114fff1f58,1
+goal-90day-delivery-rider,90-Day Goal Plan for Delivery Riders,goal-90day,delivery-rider,Planners,Delivery rider,transport,docx+pdf,199,0.71,d4d6e69d62c4ceb6,1
+habit-30day-school-van-driver,30-Day Habit Tracker for School Van Drivers,habit-30day,school-van-driver,Trackers,School van driver,transport,xlsx,99,0.35,7559351e504fcd8d,1
+habit-web-gulf-expat-sending-money-home,Habit Streak Tracker (web) for Gulf Expats Sending Money Home,habit-web,gulf-expat-sending-money-home,Trackers,Gulf expat sending money home,home,html,149,0.53,1cf7503da4fca5b0,1
+goal-progress-umrah-hajj-traveller,Goal Progress Tracker for Umrah and Hajj Travellers,goal-progress,umrah-hajj-traveller,Trackers,Umrah/Hajj traveller,home,xlsx,149,0.53,8d03b38415137a5c,1
+party-planner-birthday-party-planner,Birthday Party Planner for Birthday Party Planners,party-planner,birthday-party-planner,Events and Weddings,Birthday party planner,events,pdf+docx,129,0.46,aebc5fabe906e65e,0
+seating-plan-newlyweds,Table Seating Planner for Newlyweds,seating-plan,newlyweds,Events and Weddings,Newlyweds,home,xlsx,179,0.64,8400792bc3b436f9,0
+catering-quantity-birthday-party-planner,Catering Quantity Calculator for Birthday Party Planners,catering-quantity,birthday-party-planner,Events and Weddings,Birthday party planner,events,xlsx,229,0.82,044eede93e355749,0
+maths-drill-parent-of-school-kids,Maths Drill Sheets for Parents of School Kids,maths-drill,parent-of-school-kids,Printables for Kids,Parent of school kids,home,pdf,99,0.35,b402e33550d6140d,0
