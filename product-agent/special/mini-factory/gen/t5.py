@@ -144,7 +144,7 @@ def _(n):
 @reg('salary-negotiation-prep', 'xlsx')
 def _(n):
     rows = [['Monthly salary Rs', 5, 90000, 105000, 80000], ['Transport / allowance Rs', 3, 10000, 5000, 15000], ['Medical / insurance (value Rs)', 3, 5000, 10000, 0], ['Commute (hours/day, lower is better; enter score 1-5)', 4, 3, 4, 2], ['Growth / learning (score 1-5)', 5, 4, 3, 5], ['Job security (score 1-5)', 4, 3, 5, 3], ['Work-life balance (score 1-5)', 4, 4, 3, 5], ['Remote / flexibility (score 1-5)', 3, 2, 1, 5]]
-    return dict(sheet='Compare', howto=['1. Rename Offer A/B/C to the companies. Weight (1-5) is how much each factor matters to YOU.', '2. Enter money values in Rs and other factors as a score 1-5.', '3. The weighted score is only a thinking aid: it does not decide for you. All numbers here are examples.'],
+    return dict(no_value_chart=True, sheet='Compare', howto=['1. Rename Offer A/B/C to the companies. Weight (1-5) is how much each factor matters to YOU.', '2. Enter money values in Rs and other factors as a score 1-5.', '3. The weighted score is only a thinking aid: it does not decide for you. All numbers here are examples.'],
         cols=[('Factor', 'text'), ('Weight 1-5', 'int'), ('Offer A', 'num'), ('Offer B', 'num'), ('Offer C', 'num'), ('Best offer', 'f', '=IF({Factor}="","",IF(MAX({Offer A},{Offer B},{Offer C})={Offer A},"A",IF(MAX({Offer A},{Offer B},{Offer C})={Offer B},"B","C")))')], rows=rows, blanks=6, widths={'Factor': 46}, disclaimer='Sample offers only. A thinking aid, not career or financial advice.')
 @reg('govt-job-prep', 'xlsx')
 def _(n):

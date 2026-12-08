@@ -73,7 +73,7 @@ def _(n):
 def _(n):
     peaks = [('Ramadan', 'Mar', 'Plan stock, hours and menu'), ('Eid ul Fitr', 'Apr', 'Pre-orders and extra staff'), ('Summer', 'Jun', 'Heat-related demand'), ('Eid ul Adha', 'Jun', 'Pre-orders'), ('Monsoon', 'Aug', 'Delivery delays'), ('Wedding season', 'Nov', 'Book early'), ('Winter / exams', 'Dec', 'Slow or study season'), ('Muharram / holidays', 'Jul', 'Check opening hours'), ('Back to school', 'Aug', 'Stationery, uniforms, routines')]
     rows = [[p, m, cyc(n['items'], i), cyc(n['tasks'], i), 14 + i * 3, dt(-14 - i * 3 + 100), None] for i, (p, m, _) in enumerate(peaks)]
-    return dict(sheet='Peaks', howto=['1. The dates of Ramadan and Eid move each year; check the real dates and fix the "Peak starts" column.', '2. Fill the prep task and the lead time in days.', '3. Start-prep date and a flag are calculated.'],
+    return dict(no_value_chart=True, sheet='Peaks', howto=['1. The dates of Ramadan and Eid move each year; check the real dates and fix the "Peak starts" column.', '2. Fill the prep task and the lead time in days.', '3. Start-prep date and a flag are calculated.'],
         cols=[('Season / event', 'text'), ('Typical month', 'text'), ('What sells / is needed', 'text'), ('Prep task', 'text'), ('Lead time (days)', 'int'), ('Peak starts', 'date'), ('Start prep on', 'f', '=IF({Peak starts}="","",{Peak starts}-{Lead time (days)})', 'date'), ('Flag', 'f', '=IF({Peak starts}="","",IF({Start prep on}<=TODAY(),"Start now","Later"))')],
         rows=[r[:6] + [None, None] for r in rows], blanks=10, widths={'Season / event': 20, 'What sells / is needed': 26, 'Prep task': 30}, disclaimer='Sample dates only. Religious dates shift each year; confirm them before use.')
 # ============ OPS ============
@@ -91,7 +91,7 @@ def _(n):
          'retail': ['Shop AC / fans', 'Generator', 'Weighing scales', 'Display fridge', 'Billing machine', 'Shutters and locks', 'CCTV'], 'health': ['Sterilizer', 'AC units', 'Weighing / BP machines', 'Fridge for supplies', 'Generator', 'Water filter', 'Fire extinguisher']}
     al = A.get(n['group'], A['services'])
     rows = [[al[i % len(al)], cyc(['Clean', 'Inspect', 'Service', 'Replace part'], i), cyc([30, 60, 90, 180], i), dt(-20 - i * 12), None, None] for i in range(8)]
-    return dict(sheet='Maintenance', howto=['1. List each machine, vehicle or tool that needs regular care.', '2. Set the interval in days; enter the last date done.', '3. Next due and overdue flags are calculated.'],
+    return dict(no_value_chart=True, sheet='Maintenance', howto=['1. List each machine, vehicle or tool that needs regular care.', '2. Set the interval in days; enter the last date done.', '3. Next due and overdue flags are calculated.'],
         cols=[('Asset / equipment', 'text'), ('Task', 'text'), ('Interval (days)', 'int'), ('Last done', 'date'), ('Next due', 'f', '=IF({Last done}="","",{Last done}+{Interval (days)})', 'date'), ('Flag', 'f', '=IF({Last done}="","",IF({Next due}<TODAY(),"Overdue",IF({Next due}-TODAY()<=14,"Due soon","OK")))')],
         rows=rows, blanks=30, widths={'Asset / equipment': 30}, extra_sheets=[('Counts', [('Overdue', '=COUNTIF({Flag},"Overdue")'), ('Due soon', '=COUNTIF({Flag},"Due soon")')])])
 @reg('tool-checkout', 'xlsx')
@@ -100,7 +100,7 @@ def _(n):
          'services': ['Vacuum cleaner', 'Steam cleaner', 'Floor polisher', 'Ladder', 'Cleaning kits', 'Hair dryer', 'Sterilizer'], 'property': ['Ladder', 'Drill machine', 'Water pump', 'Toolbox', 'Spare keys set', 'Extension reel', 'Paint sprayer']}
     tl = T.get(n['group'], T['trades'])
     rows = [[tl[i % len(tl)], nm(n, i), dt(i), dt(i + 2 + i % 3) if i % 3 else None, None, None] for i in range(8)]
-    return dict(sheet='Check-out', howto=['1. Write the tool or item, who took it and the date out.', '2. When it comes back, enter the returned date.', '3. Status and days out are calculated.'],
+    return dict(no_value_chart=True, sheet='Check-out', howto=['1. Write the tool or item, who took it and the date out.', '2. When it comes back, enter the returned date.', '3. Status and days out are calculated.'],
         cols=[('Tool / item', 'text'), ('Taken by', 'text'), ('Date out', 'date'), ('Date returned', 'date'), ('Days out', 'f', '=IF({Date out}="","",IF({Date returned}="",TODAY()-{Date out},{Date returned}-{Date out}))', 'int'), ('Status', 'f', '=IF({Date out}="","",IF({Date returned}="","OUT","Returned"))')],
         rows=rows, blanks=60, widths={'Tool / item': 28}, extra_sheets=[('Counts', [('Items out now', '=COUNTIF({Status},"OUT")')])])
 # ============ SALES ============

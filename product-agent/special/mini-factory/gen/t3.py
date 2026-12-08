@@ -50,7 +50,7 @@ def _(n):
 def _(n):
     jobs = [('AC / cooler service', 'Before summer', 180), ('Water tank cleaning', 'Every 6 months', 180), ('Pest control', 'Every 6 months', 180), ('Gas and wiring check', 'Yearly', 365), ('Geyser service', 'Before winter', 365), ('Roof leak check', 'Before monsoon', 365), ('Generator / UPS battery check', 'Every 6 months', 180)] + [(t, 'As needed', 90) for t in n['tasks'][:2]]
     rows = [[j, f, d, dt(-d + 30 + i * 11), None, None] for i, (j, f, d) in enumerate(jobs)]
-    return dict(sheet='Maintenance', howto=['1. Edit the interval (days) to your own schedule.', '2. After each job, type the new "Last done" date.', '3. Next due and a flag are calculated from today\'s date.'],
+    return dict(no_value_chart=True, sheet='Maintenance', howto=['1. Edit the interval (days) to your own schedule.', '2. After each job, type the new "Last done" date.', '3. Next due and a flag are calculated from today\'s date.'],
         cols=[('Job', 'text'), ('When', 'text'), ('Every (days)', 'int'), ('Last done', 'date'), ('Next due', 'f', '=IF({Last done}="","",{Last done}+{Every (days)})', 'date'), ('Flag', 'f', '=IF({Last done}="","",IF({Next due}<TODAY(),"Overdue",IF({Next due}-TODAY()<=14,"Due soon","OK")))')],
         rows=rows, blanks=15, widths={'Job': 32})
 @reg('eid-planner', 'xlsx')

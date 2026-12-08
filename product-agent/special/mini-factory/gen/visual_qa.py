@@ -14,13 +14,21 @@ for p in prods:
     else:
         pdf = f if f.endswith('.pdf') else None
         if not pdf: subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', base, f], capture_output=True); pdf = glob.glob(base + '/*.pdf')[0]
-        subprocess.run(['pdftoppm', '-r', '45', '-png', '-f', '1', '-l', '2', pdf, base + '/p'], capture_output=True); pages = sorted(glob.glob(base + '/p-*.png'))[:2]
+        if f.endswith('.xlsx'):
+            npg = int(subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout.split('Pages:')[1].split()[0]); want = [2]
+            for pg_ in range(1, npg + 1):
+                if 'Dashboard: numbers update' in subprocess.run(['pdftotext', '-f', str(pg_), '-l', str(pg_), pdf, '-'], capture_output=True, text=True).stdout: want.append(pg_); break
+            pages = []
+            for pg_ in want:
+                subprocess.run(['pdftoppm', '-r', '50', '-png', '-f', str(pg_), '-l', str(pg_), pdf, f'{base}/q{pg_}'], capture_output=True); pages += sorted(glob.glob(f'{base}/q{pg_}-*.png'))[:1]
+        else:
+            subprocess.run(['pdftoppm', '-r', '45', '-png', '-f', '1', '-l', '2', pdf, base + '/p'], capture_output=True); pages = sorted(glob.glob(base + '/p-*.png'))[:2]
     for pg in pages: tiles.append((p, Image.open(pg).convert('RGB')))
     viewed.append(os.path.basename(f))
-per = 8; sheets = math.ceil(len(tiles) / per)
+per = 12; sheets = math.ceil(len(tiles) / per)
 for k in range(sheets):
     sh = Image.new('RGB', (1800, 1000), 'white')
     for i, (p, im) in enumerate(tiles[k * per:(k + 1) * per]):
-        im.thumbnail((440, 480)); sh.paste(im, ((i % 4) * 450, (i // 4) * 500))
+        im.thumbnail((440, 330)); sh.paste(im, ((i % 4) * 450, (i // 4) * 335))
     sh.save(f'VIEW-{k + 1:02d}.png', optimize=True)
 open('viewed.txt', 'w').write('\n'.join(viewed)); print(len(viewed), 'products rendered into', sheets, 'sheets')

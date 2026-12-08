@@ -81,7 +81,7 @@ def xlsx(path, title, n, spec):
             s2.cell(r, 1, lab).font = Font(bold=(val is None)); 
             if val is not None:
                 v = re.sub(r'\{([^}]+)\}', lambda m: f"'{ws.title}'!{colof[m.group(1)]}{hr+1}:{colof[m.group(1)]}{last}" , val) if isinstance(val, str) else val
-                s2.cell(r, 2, v)
+                cv = s2.cell(r, 2, v); cv.font = Font(bold=True, color=acc.lstrip('#')); cv.fill = _fill(_tint(acc, .9)); cv.alignment = Alignment(horizontal='right')
     wb.active = 1
     wb.properties.title = title; wb.properties.creator = 'Vantix mini'; wb.save(path)
 
@@ -95,12 +95,13 @@ def docx(path, title, n, blocks, landscape=False):
     d = Document(); sec = d.sections[0]; sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
     if landscape: sec.orientation = WD_ORIENT.LANDSCAPE; sec.page_width, sec.page_height = sec.page_height, sec.page_width
     for s in ('left_margin', 'right_margin', 'top_margin', 'bottom_margin'): setattr(sec, s, Cm(1.8))
-    st = d.styles['Normal']; st.font.name = 'Calibri'; st.font.size = Pt(10.5)
+    st = d.styles['Normal']; st.font.name = 'Calibri'; st.font.size = Pt(10.5); st.paragraph_format.space_after = Pt(2); st.paragraph_format.space_before = Pt(0); st.paragraph_format.line_spacing = 1.0
+    d.styles['List Bullet'].paragraph_format.space_after = Pt(1)
     rgb = tuple(int(n['color'][i:i+2], 16) for i in (1, 3, 5)); RC = RGBColor(*rgb)
     def shade(cell, hexc):
         tcPr = cell._tc.get_or_add_tcPr(); sh = OxmlElement('w:shd'); sh.set(qn('w:val'), 'clear'); sh.set(qn('w:fill'), hexc.lstrip('#')); tcPr.append(sh)
-    p = d.add_paragraph(); r = p.add_run(title); r.bold = True; r.font.size = Pt(20); r.font.color.rgb = RC
-    p = d.add_paragraph(); r = p.add_run(f"For {n['aud']}"); r.font.size = Pt(11); r.font.color.rgb = RGBColor(90, 90, 90)
+    bt = d.add_table(rows=1, cols=1); bc = bt.rows[0].cells[0]; shade(bc, n['color']); bc.text = ''; bp = bc.paragraphs[0]; br = bp.add_run(title); br.bold = True; br.font.size = Pt(20); br.font.color.rgb = RGBColor(255, 255, 255)
+    bp2 = bc.add_paragraph(); br2 = bp2.add_run(f"Made for {n['aud']}"); br2.font.size = Pt(11); br2.font.color.rgb = RGBColor(235, 235, 235); d.add_paragraph()
     for b in blocks:
         k = b[0]
         if k == 'h': p = d.add_paragraph(); r = p.add_run(b[1]); r.bold = True; r.font.size = Pt(13); r.font.color.rgb = RC
@@ -142,11 +143,13 @@ def pdf(path, title, n, blocks, landscape=False):
     acc = colors.HexColor(n['color']); esc = lambda s: _html.escape(str(s))
     S = lambda **k: ParagraphStyle('s', fontName=k.pop('fontName', 'DV'), **k)
     sT = S(fontName='DVB', fontSize=19, leading=23, textColor=acc); sSub = S(fontSize=10, textColor=colors.grey, spaceAfter=6)
-    sH = S(fontName='DVB', fontSize=12, leading=15, textColor=acc, spaceBefore=8, spaceAfter=3); sP = S(fontSize=9.5, leading=13); sN = S(fontSize=8, leading=10, textColor=colors.grey)
+    sH = S(fontName='DVB', fontSize=12, leading=15, textColor=acc, spaceBefore=8, spaceAfter=3); sP = S(fontSize=9.5, leading=12); sN = S(fontSize=8, leading=10, textColor=colors.grey)
     sC = S(fontSize=8.5, leading=11); sCH = S(fontName='DVB', fontSize=8.5, leading=11, textColor=colors.white)
     page = LS(A4) if landscape else A4
     doc = SimpleDocTemplate(path, pagesize=page, leftMargin=1.6 * cm, rightMargin=1.6 * cm, topMargin=1.5 * cm, bottomMargin=1.5 * cm, title=title, author='Vantix mini')
-    W = page[0] - 3.2 * cm; el = [Paragraph(esc(title), sT), Paragraph(esc(f"For {n['aud']}"), sSub)]
+    W = page[0] - 3.2 * cm; sBT = S(fontName='DVB', fontSize=19, leading=24, textColor=colors.white); sBS = S(fontSize=10, leading=13, textColor=colors.HexColor('#EEEEEE'))
+    bn = Table([[[Paragraph(esc(title), sBT), Paragraph(esc(f"Made for {n['aud']}"), sBS)]]], colWidths=[W]); bn.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), acc), ('LEFTPADDING', (0, 0), (-1, -1), 12), ('TOPPADDING', (0, 0), (-1, -1), 10), ('BOTTOMPADDING', (0, 0), (-1, -1), 10)]))
+    el = [bn, Spacer(1, 8)]
     for b in blocks:
         k = b[0]
         if k == 'h': el.append(Paragraph(esc(b[1]), sH))
@@ -154,8 +157,8 @@ def pdf(path, title, n, blocks, landscape=False):
         elif k == 'note': el.append(Paragraph(esc(b[1]), sN))
         elif k == 'bullets': el += [Paragraph('• ' + esc(t), sP) for t in b[1]]
         elif k == 'check': el += [Paragraph('☐ &nbsp;' + esc(t), sP) for t in b[1]]
-        elif k == 'fields': el += [Paragraph(esc(t) + ': ' + '_' * max(8, 58 - len(t)), S(fontSize=9.5, leading=19)) for t in b[1]]
-        elif k == 'lines': el += [Paragraph('_' * 92, S(fontSize=9.5, leading=20)) for _ in range(b[1])]
+        elif k == 'fields': el += [Paragraph(esc(t) + ': ' + '_' * max(8, 58 - len(t)), S(fontSize=9.5, leading=17)) for t in b[1]]
+        elif k == 'lines': el += [Paragraph('_' * 92, S(fontSize=9.5, leading=18)) for _ in range(b[1])]
         elif k == 'break': el.append(PageBreak())
         elif k == 'table':
             hdr, rows = b[1], b[2]; cw = b[3] if len(b) > 3 else None
@@ -324,12 +327,57 @@ def xlsx(path, title, n, spec):
     ws.page_setup.orientation = 'landscape'; ws.page_setup.paperSize = 9; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.print_title_rows = '1:1'; ws.page_margins.left = ws.page_margins.right = 0.4; ws.oddFooter.center.text = title + ' - page &P of &N'
     for sname, items in spec.get('extra_sheets', []):
-        s2 = wb.create_sheet(sname); s2.column_dimensions['A'].width = 40; s2.column_dimensions['B'].width = 18
+        s2 = wb.create_sheet(sname); s2.column_dimensions['A'].width = 40; s2.column_dimensions['B'].width = 18; s2.sheet_properties.tabColor = acc.lstrip('#'); s2.sheet_view.showGridLines = False
         for r, (lab, val) in enumerate(items, 1):
             s2.cell(r, 1, lab).font = Font(bold=(val is None))
             if val is not None:
                 v = re.sub(r'\{([^}]+)\}', lambda m: f"'{ws.title}'!{colof[m.group(1)]}{hr+1}:{colof[m.group(1)]}{last}", val).replace('TODAY()', TD) if isinstance(val, str) else val
-                s2.cell(r, 2, v)
+                cv = s2.cell(r, 2, v); cv.font = Font(bold=True, color=acc.lstrip('#')); cv.fill = _fill(_tint(acc, .9)); cv.alignment = Alignment(horizontal='right')
+
+    # ---- Dashboard sheet (KPI cards + charts, all formulas) ----
+    from openpyxl.chart import BarChart, PieChart, Reference
+    sq = "'" + ws.title + "'!"
+    wd = wb.create_sheet('Dashboard'); wd.sheet_view.showGridLines = False; wd.sheet_properties.tabColor = acc.lstrip('#'); ws0.sheet_properties.tabColor = acc.lstrip('#'); ws.sheet_properties.tabColor = acc.lstrip('#')
+    for c_, w_ in zip('ABCDEFGH', (26, 16, 4, 26, 16, 4, 26, 16)): wd.column_dimensions[c_].width = w_
+    wd['A1'] = title; wd['A1'].font = Font(size=16, bold=True, color=acc.lstrip('#')); wd['A2'] = 'Dashboard: numbers update from your entries on the main sheet. Nothing to type here.'; wd['A2'].font = Font(italic=True, color='666666')
+    kp = [('Entries', f'=COUNTA({sq}A{hr+1}:A{last})', '0')]
+    for nm_, fn_ in (spec.get('totals') or {}).items():
+        col_ = colof[nm_]; kind_ = [k for (nn, k, *e) in cols if nn == nm_][0]; f_ = {'sum': 'SUM', 'avg': 'AVERAGE', 'count': 'COUNTA'}[fn_]
+        ef = [e for (nn, k, *e) in cols if nn == nm_][0]; nf_ = fmt.get(kind_) or (fmt.get(ef[1]) if len(ef) > 1 else None) or 'General'
+        kp.append((('Total ' if fn_ == 'sum' else 'Average ' if fn_ == 'avg' else 'Count ') + nm_, f'={f_}({sq}{col_}{hr+1}:{col_}{last})', '0%' if (fn_ == 'avg' and nf_ == '0%') else nf_))
+    for k_, (lab, fx, nf) in enumerate(kp[:3]):
+        cc = 'ADG'[k_]; c1 = wd[f'{cc}4']; c1.value = lab; c1.font = Font(size=10, color='FFFFFF', bold=True); c1.fill = _fill(acc); c1.alignment = Alignment(horizontal='left', indent=1)
+        nx = chr(ord(cc) + 1); wd.merge_cells(f'{cc}4:{nx}4'); wd.merge_cells(f'{cc}5:{nx}6'); v1 = wd[f'{cc}5']; v1.value = fx; v1.number_format = nf; v1.font = Font(size=22, bold=True, color=acc.lstrip('#')); v1.fill = _fill(_tint(acc, .9)); v1.alignment = Alignment(horizontal='left', vertical='center', indent=1)
+    lc = [(i, c) for i, c in enumerate(cols, 1) if c[1] == 'list' and 2 <= len(c[2]) <= 8]
+    if not lc:   # flag columns made by formulas: read the quoted labels out of the formula
+        for i, c in enumerate(cols, 1):
+            if c[1] == 'f' and len(c) > 2 and len(c) == 3 and c[0] in ('Flag', 'Status', 'Check', 'Renewal flag', 'Goal met?', 'Reorder?', 'Priority', 'Follow-up'):
+                words = list(dict.fromkeys(w for w in re.findall(r'"([A-Za-z][A-Za-z ]+)"', c[2]) if len(w) > 1))
+                if 2 <= len(words) <= 8: lc = [(i, (c[0], 'list', words))]; break
+    r_ = 9
+    if lc:
+        ci_, c_ = lc[0]; opts = c_[2]; wd.cell(r_, 1, f'Breakdown: {c_[0]}').font = Font(bold=True, size=12)
+        for k_, o in enumerate(opts):
+            wd.cell(r_ + 1 + k_, 1, o); wd.cell(r_ + 1 + k_, 2, f'=COUNTIF({sq}{L(ci_)}{hr+1}:{L(ci_)}{last},A{r_ + 1 + k_})')
+        ch = PieChart() if len(opts) <= 4 else BarChart(); ch.title = f'{c_[0]} count'; ch.height = 7.5; ch.width = 13
+        ch.add_data(Reference(wd, min_col=2, min_row=r_ + 1, max_row=r_ + len(opts)), titles_from_data=False); ch.set_categories(Reference(wd, min_col=1, min_row=r_ + 1, max_row=r_ + len(opts)))
+        if isinstance(ch, BarChart): ch.legend = None; ch.y_axis.majorGridlines = None; ch.series[0].graphicalProperties.solidFill = acc.lstrip('#')
+        else:
+            from openpyxl.chart.series import DataPoint
+            pal = [acc.lstrip('#'), '94A3B8', 'F59E0B', '10B981', 'EF4444']
+            for k_ in range(len(opts)):
+                dp = DataPoint(idx=k_); dp.graphicalProperties.solidFill = pal[k_ % 5]; ch.series[0].dPt.append(dp)
+        wd.add_chart(ch, f'D{r_}'); r_ += max(len(opts) + 2, 17)
+    vc = [] if spec.get('no_value_chart') else [(i, c) for i, c in enumerate(cols, 1) if c[1] in ('money', 'num') or (c[1] == 'f' and len(c) > 3 and c[3] in ('money', 'num'))] or [(i, c) for i, c in enumerate(cols, 1) if c[1] in ('int', 'pct') or (c[1] == 'f' and len(c) > 3 and c[3] in ('int', 'pct'))]
+    if vc:
+        vi, vcol = vc[0]; wd.cell(r_, 1, f'Top entries: {vcol[0]}').font = Font(bold=True, size=12); nrow = min(10, len(rows))
+        for k_ in range(nrow):
+            wd.cell(r_ + 1 + k_, 1, f'={sq}A{hr + 1 + k_}'); wd.cell(r_ + 1 + k_, 2, f'={sq}{L(vi)}{hr + 1 + k_}')
+        ch2 = BarChart(); ch2.type = 'bar'; ch2.title = vcol[0] + ' (first entries)'; ch2.height = 8; ch2.width = 16; ch2.legend = None
+        ch2.add_data(Reference(wd, min_col=2, min_row=r_ + 1, max_row=r_ + nrow), titles_from_data=False); ch2.series[0].graphicalProperties.solidFill = acc.lstrip('#'); ch2.set_categories(Reference(wd, min_col=1, min_row=r_ + 1, max_row=r_ + nrow)); wd.add_chart(ch2, f'D{r_}')
+    wd.page_setup.orientation = 'landscape'; wd.page_setup.paperSize = 9; wd.page_setup.fitToWidth = 1; wd.page_setup.fitToHeight = 0; wd.sheet_properties.pageSetUpPr.fitToPage = True
+    wb.move_sheet('Dashboard', offset=-(len(wb.sheetnames) - 3))
+    ws.print_area = f'A1:{L(nc)}{min(last, len(rows) + 22)}'
     wb.active = 1; wb.properties.title = title; wb.properties.creator = 'Vantix mini'; wb.save(path)
 
 # ---- category visual identity covers ----
@@ -418,7 +466,7 @@ def cover(path, title, n, ttype, fmts):
     ny = y + 24; nt = f"For {n['aud']}"; nf = _F(1, 70)
     while d.textlength(nt, font=nf) > W - 240 and nf.size > 44: nf = _F(1, nf.size - 4)
     d.rounded_rectangle([80, ny, 80 + int(d.textlength(nt, font=nf)) + 80, ny + 112], 56, fill=c2); d.text((120, ny + 18), nt, font=nf, fill='white')
-    cy = min(max(ny + 135 + 290, 860), 930); _icon(d, cat, 1400, cy, 190, c, c2)
+    top_ = ny + 130; avail = 1150 - top_; iu = max(8.0, min(19.0, avail / 34.0)); _icon(d, cat, 1400, int(top_ + 17 * iu), int(iu * 10), c, c2)
     chips = {'xlsx': 'Excel / Google Sheets', 'docx': 'Word (editable)', 'pdf': 'Printable PDF', 'html': 'Opens in any browser'}; cx = 80
     for f in fmts:
         t = chips[f]; w = int(d.textlength(t, font=_F(1, 44))) + 64

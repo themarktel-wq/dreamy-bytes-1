@@ -90,7 +90,7 @@ def build_one(out_root, t, nid):
         if res.get('extra_sheets'): feats.append('Extra sheet(s): ' + ', '.join(s for s, _ in res['extra_sheets']))
         feats = [f"Columns written for {n['aud'].lower()}: " + ', '.join(c[0] for c in res['cols'][:6])] + feats
     elif kind == 'doc':
-        blocks, land, feats = res; fm = [x for x in ty['formats'] if x in ('docx', 'pdf')] or ['pdf']
+        blocks, land, feats = res; tips_ = n['tips'] + engine.GROUP_TIPS.get(n['group'], []); blocks = [bl for bl in blocks if not (bl[0] == 'note' and n['tips'][0] in bl[1])] + [('h', 'Tips for your work'), ('bullets', tips_)]; fm = [x for x in ty['formats'] if x in ('docx', 'pdf')] or ['pdf']
         if 'docx' in fm: f = f'{d}/{slug}.docx'; engine.docx(f, title, n, blocks, land); files.append(f)
         if 'pdf' in fm: f = f'{d}/{slug}.pdf'; engine.pdf(f, title, n, blocks, land); files.append(f)
         content = json.dumps(blocks, sort_keys=True)
@@ -147,8 +147,12 @@ ONLY['analytics-log'] = PRODUCT | SVC | {'instagram-creator', 'photographer', 'b
 ONLY['maintenance-schedule'] = G('trades', 'food', 'fitness', 'property', 'transport') | {'laundry-dry-cleaner', 'car-wash', 'printing-photocopy-shop', 'home-cleaning-service', 'beauty-parlour', 'barber-shop'}
 for _t in ('exam-revision-tracker', 'study-timetable', 'syllabus-tracker', 'mistake-notebook', 'flashcard-sheet'): ONLY[_t] = ONLY[_t] - {'scholarship-applicant'}
 ONLY['emergency-contacts'] = ONLY['emergency-contacts'] - {'eid-planner'}; ONLY['session-package-tracker'] = ONLY['session-package-tracker'] - {'makeup-artist'}
-BATCH2 = {'Sales and Customer': 30, 'Business Templates and Forms': 22, 'Operations and Inventory': 12, 'Events and Weddings': 26, 'Study and Education': 26, 'Career and Resume': 24, 'Content and Social Media': 20, 'Home and Family': 24,
-          'Budget and Finance': 22, 'Checklists': 6, 'Health Fitness and Meal': 6, 'Printables for Kids': 6, 'Cheat Sheets and Quick References': 6, 'Planners': 4, 'Trackers': 3}
+WEAK = {'opening-closing': {'property-dealer', 'daraz-seller'}, 'complaint-log': {'rickshaw-driver', 'truck-transport-owner'}, 'season-peak-planner': {'delivery-rider'}, 'habit-web': {'school-van-driver'}, 'launch-checklist': {'courier-agent', 'makeup-artist'},
+        'daily-cleaning-log': {'courier-agent', 'mehndi-artist'}, 'weekly-planner': {'umrah-hajj-traveller'}, 'process-cheatsheet': {'truck-transport-owner', 'gulf-expat-sending-money-home'}, 'habit-30day': {'gulf-expat-sending-money-home'}, 'goal-progress': {'truck-transport-owner'},
+        'safety-walkthrough': {'printing-photocopy-shop'}, 'goal-90day': {'rickshaw-driver'}}
+for _t, _v in WEAK.items(): NOT.setdefault(_t, set()).update(_v)
+BATCH2 = {'Sales and Customer': 38, 'Business Templates and Forms': 28, 'Operations and Inventory': 15, 'Events and Weddings': 32, 'Study and Education': 33, 'Career and Resume': 28, 'Content and Social Media': 26, 'Home and Family': 30,
+          'Budget and Finance': 28, 'Checklists': 10, 'Health Fitness and Meal': 8, 'Printables for Kids': 8, 'Cheat Sheets and Quick References': 8, 'Planners': 5, 'Trackers': 3}
 
 if __name__ == '__main__':
     OUT = HERE + '/../out'
