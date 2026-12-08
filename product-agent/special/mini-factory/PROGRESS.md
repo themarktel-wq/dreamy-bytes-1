@@ -37,3 +37,6 @@ Run autonomously, quality first, loop: BATCH-04 (new niches/types with v3 layer)
 
 ## INTL-BATCH-01 (done)
 427 products, 38 NEW types, 141 of 146 new international niches used. out/INTL-BATCH-01-part1..3.zip (21/21/11 MB, product folders at zip top level), out/INTL-BATCH-01/{MANIFEST.csv,LISTING-COPY.csv,FEATURES.json,QA-REPORT.md,VIEW-*.png}. Strategy: STRATEGY-INTL/. Gates: LO recalc 0 errors (332 xlsx, 43k formulas), docx->pdf 96/96, value check 0 problems, uniqueness 0 violations, visual QA every 4th @110dpi. Engine got a LOC dict (paper, money format, names) so PK defaults are unchanged. NEXT: INTL-BATCH-02 (more niches+types), INTL-BUNDLES-01 (USD 12.99-34.99).
+
+## INTL-BUNDLES-01 (done)
+32 bundles (18 audience clusters, Vol.1 + Vol.2 where enough products), USD 20.99-34.99 (price about 60% of the singles' sum), 238 member slots, each INTL product in max 1 bundle. out/INTL-BUNDLES-01-part1..2.zip (bundle folders at top level, 18+2 MB) + out/INTL-BUNDLES-01/{MANIFEST.csv,BUNDLE-MAP.csv,LISTING-COPY.csv,QA-REPORT.md,contact sheet}. 596 member files re-open OK. NEXT: INTL-BATCH-02 (new types+niches).

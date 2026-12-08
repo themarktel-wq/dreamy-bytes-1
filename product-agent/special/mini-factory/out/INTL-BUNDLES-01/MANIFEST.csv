@@ -1,0 +1,33 @@
+slug,title,type_id,niche_id,category,niche,group,format,price_rs,price_usd,files_count,individual_sum_usd,price_ratio
+intl-bundle-online-sellers,Online Seller Toolkit,bundle,online-sellers,Bundle,"Online Sellers (Etsy, Shopify, Amazon, eBay)",intl-bundle,xlsx+docx+pdf,8400,29.99,6,49.94,0.6
+intl-bundle-freelancer-business,Freelancer Business Toolkit,bundle,freelancer-business,Bundle,Freelancers and Remote Workers,intl-bundle,xlsx+docx+pdf,9800,34.99,7,57.93,0.6
+intl-bundle-freelancer-business-vol2,Freelancer Business Toolkit Vol. 2,bundle,freelancer-business-vol2,Bundle,Freelancers and Remote Workers,intl-bundle,xlsx+docx+pdf,9240,32.99,7,54.93,0.6
+intl-bundle-real-estate-landlords,Landlord and Property Pro Toolkit,bundle,real-estate-landlords,Bundle,"Landlords, Property Managers and Agents",intl-bundle,xlsx+docx+pdf,9240,32.99,7,54.93,0.6
+intl-bundle-real-estate-landlords-vol2,Landlord and Property Pro Toolkit Vol. 2,bundle,real-estate-landlords-vol2,Bundle,"Landlords, Property Managers and Agents",intl-bundle,xlsx+docx+pdf,6720,23.99,6,39.94,0.6
+intl-bundle-trades-home-services,Trades and Home Services Toolkit,bundle,trades-home-services,Bundle,Contractors and Home Service Businesses,intl-bundle,xlsx+docx+pdf,9800,34.99,7,57.93,0.6
+intl-bundle-trades-home-services-vol2,Trades and Home Services Toolkit Vol. 2,bundle,trades-home-services-vol2,Bundle,Contractors and Home Service Businesses,intl-bundle,xlsx+docx+pdf,9800,34.99,7,57.93,0.6
+intl-bundle-food-business,Food Business Toolkit,bundle,food-business,Bundle,"Food Trucks, Cafes, Bakers and Caterers",intl-bundle,xlsx+docx+pdf,8960,31.99,6,52.94,0.6
+intl-bundle-food-business-vol2,Food Business Toolkit Vol. 2,bundle,food-business-vol2,Bundle,"Food Trucks, Cafes, Bakers and Caterers",intl-bundle,xlsx+docx+pdf,7840,27.99,6,46.94,0.6
+intl-bundle-health-professionals,Health Professional Toolkit,bundle,health-professionals,Bundle,"Nurses, Therapists and Clinic Staff",intl-bundle,xlsx+docx+pdf,9800,34.99,8,57.92,0.6
+intl-bundle-health-professionals-vol2,Health Professional Toolkit Vol. 2,bundle,health-professionals-vol2,Bundle,"Nurses, Therapists and Clinic Staff",intl-bundle,xlsx+docx+pdf,9800,34.99,9,57.91,0.6
+intl-bundle-fitness-studios,Fitness and Studio Owner Toolkit,bundle,fitness-studios,Bundle,"Trainers, Coaches and Studio Owners",intl-bundle,xlsx+docx+pdf,8680,30.99,7,51.93,0.6
+intl-bundle-creator-business,Creator Business Toolkit,bundle,creator-business,Bundle,"Photographers, Podcasters, Authors and Creators",intl-bundle,xlsx+docx+pdf,9800,34.99,7,57.93,0.6
+intl-bundle-creator-business-vol2,Creator Business Toolkit Vol. 2,bundle,creator-business-vol2,Bundle,"Photographers, Podcasters, Authors and Creators",intl-bundle,xlsx+docx+pdf,7840,27.99,7,46.93,0.6
+intl-bundle-events-planners,Event and Wedding Planner Toolkit,bundle,events-planners,Bundle,"Event Planners, Couples and Hosts",intl-bundle,xlsx+docx+pdf,8960,31.99,7,53.93,0.59
+intl-bundle-community-orgs,Community Organisation Toolkit,bundle,community-orgs,Bundle,"Nonprofits, Church Groups, PTAs and HOAs",intl-bundle,xlsx+docx+pdf,7000,24.99,6,41.94,0.6
+intl-bundle-service-professionals,Service Professional Toolkit,bundle,service-professionals,Bundle,"Pet, Childcare, Notary, Tax and Design Pros",intl-bundle,xlsx+docx+pdf,8960,31.99,6,53.94,0.59
+intl-bundle-service-professionals-vol2,Service Professional Toolkit Vol. 2,bundle,service-professionals-vol2,Bundle,"Pet, Childcare, Notary, Tax and Design Pros",intl-bundle,xlsx+docx+pdf,9800,34.99,7,57.93,0.6
+intl-bundle-students-college,College and Grad Student Toolkit,bundle,students-college,Bundle,"College, Grad and Professional-Exam Students",intl-bundle,xlsx+docx+pdf,9800,34.99,9,57.91,0.6
+intl-bundle-students-college-vol2,College and Grad Student Toolkit Vol. 2,bundle,students-college-vol2,Bundle,"College, Grad and Professional-Exam Students",intl-bundle,xlsx+docx+pdf,9520,33.99,10,55.9,0.61
+intl-bundle-job-search,Job Search and Career Toolkit,bundle,job-search,Bundle,Job Seekers and Career Changers,intl-bundle,xlsx+docx+pdf,9240,32.99,9,54.91,0.6
+intl-bundle-job-search-vol2,Job Search and Career Toolkit Vol. 2,bundle,job-search-vol2,Bundle,Job Seekers and Career Changers,intl-bundle,xlsx+docx+pdf,7840,27.99,8,45.92,0.61
+intl-bundle-moving-relocation,Moving and Relocation Toolkit,bundle,moving-relocation,Bundle,"People Moving, Expats and Military Families",intl-bundle,xlsx+docx+pdf,9520,33.99,9,55.91,0.61
+intl-bundle-moving-relocation-vol2,Moving and Relocation Toolkit Vol. 2,bundle,moving-relocation-vol2,Bundle,"People Moving, Expats and Military Families",intl-bundle,xlsx+docx+pdf,5880,20.99,6,34.94,0.6
+intl-bundle-family-home-money,Family Home and Money Toolkit,bundle,family-home-money,Bundle,Busy Families and Households,intl-bundle,xlsx+docx+pdf,9520,33.99,8,55.92,0.61
+intl-bundle-family-home-money-vol2,Family Home and Money Toolkit Vol. 2,bundle,family-home-money-vol2,Bundle,Busy Families and Households,intl-bundle,xlsx+docx+pdf,9800,34.99,10,57.9,0.6
+intl-bundle-caregiver-pack,Caregiver and Childcare Toolkit,bundle,caregiver-pack,Bundle,"Caregivers, Nannies and Childcare Providers",intl-bundle,xlsx+docx+pdf,9240,32.99,8,54.92,0.6
+intl-bundle-caregiver-pack-vol2,Caregiver and Childcare Toolkit Vol. 2,bundle,caregiver-pack-vol2,Bundle,"Caregivers, Nannies and Childcare Providers",intl-bundle,xlsx+docx+pdf,6440,22.99,7,37.93,0.61
+intl-bundle-adhd-focus,ADHD-Friendly Focus and Reset Toolkit,bundle,adhd-focus,Bundle,People Who Need Simple Planning,intl-bundle,xlsx+docx+pdf,9240,32.99,8,54.92,0.6
+intl-bundle-adhd-focus-vol2,ADHD-Friendly Focus and Reset Toolkit Vol. 2,bundle,adhd-focus-vol2,Bundle,People Who Need Simple Planning,intl-bundle,xlsx+docx+pdf,9520,33.99,9,55.91,0.61
+intl-bundle-side-hustle-money,Side Hustle Money Toolkit,bundle,side-hustle-money,Bundle,Side Hustlers and Gig Workers,intl-bundle,xlsx+docx+pdf,8960,31.99,8,52.92,0.6
+intl-bundle-side-hustle-money-vol2,Side Hustle Money Toolkit Vol. 2,bundle,side-hustle-money-vol2,Bundle,Side Hustlers and Gig Workers,intl-bundle,xlsx+docx+pdf,6720,23.99,6,39.94,0.6
