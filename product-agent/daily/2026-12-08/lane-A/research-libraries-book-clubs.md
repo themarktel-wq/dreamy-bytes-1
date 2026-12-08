@@ -1,0 +1,11 @@
+# Research: libraries and book clubs (small/volunteer libraries, club organizers, Friends groups), lane A, 2026-12-08
+| # | Claim | URL | Type | Conf. |
+|---|---|---|---|---|
+| B1 | Book club tools: Bookclubs.com free basics, Pro Plus $228/yr per club; free platform for public libraries; OverDrive digital clubs priced by clubs/users; managed online clubs for libraries by subscription (5 discussions/yr included in one). Organizer needs: voting, RSVP/waitlists, reminders, attendance, multiple admins; origin story: escape email chains. | https://bookclubs.com/premium-pricing ; https://bookclubs.com/libraries ; https://www.libraryideas.com/obc ; https://zipdo.co/best/book-club-software/ | quant | Low-Med |
+| B2 | Small library software: Koha free (hosting/support cost extra); TinyCat from ~$3/mo volunteer library, $10/mo paid staff; Librarika free tier; Simple Little Library System free volunteer licences (vendor); Handy Library Manager (no price found). Reports are generic circulation stats; attendance tracked separately. | https://kohasupport.com/koha-for-small-libraries/ ; https://www.capterra.com/p/189633/Simple-Little-Library-System/ ; https://www.capterra.co.uk/software/1036414/tinycat | quant | Low-Med |
+| B3 | Friends of the Library groups: book sales fund summer reading, large print, supplies; separate Treasurer and Book Sales roles; committees for donations/pricing/day-of-sale; no bookkeeping/sale-day tools found. | https://libguides.uno.edu/fol-board-committees ; https://alastore.ala.org/sites/default/files/book_samples/9780838910740_excerpt.pdf ; https://www.eastidahonews.com/?p=828548 | qual | Low |
+## Gaps (honest)
+- No library program attendance benchmarks, organizer survey results (BookBrowse survey not retrievable), counts of volunteer libraries; no Reddit/forum threads, no Meta Ad Library; WebFetch unavailable. Copyright/lending rules vary: no legal content.
+- Gate: sources 3 groups; quantitative B1-B2; gap: Friends book-sale cash/inventory and program-attendance-to-funder reports for tiny groups, low-priced tools. Passes at Low (B3 weakest).
+## Persona
+Volunteer librarian or Friends treasurer; book club organizer running 1-5 clubs; trigger: scattered RSVPs, sale cash counts, funder report deadline.

@@ -1,0 +1,352 @@
+[
+ {
+  "id": "d20261208-A01",
+  "niche": "solar installers (admin only)",
+  "type": "single-file-html-app-or-builder",
+  "name": "PermitTrack: Permit, Inspection and Utility Sign-Off Tracker (admin only)",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Per-project pipeline board for a small solar installer that tracks each job through contract, permit submitted, permit approved, install, inspection, utility application and permission-to-operate with waiting-days counters and a stuck-project list.",
+  "persona": "Owner or office manager of a 2-15 person solar installation firm.",
+  "pain_points": [
+   "Projects stall waiting on permits or utility",
+   "No one sees how long each step takes",
+   "Customers call asking for status"
+  ],
+  "pitch_points": [
+   "Stuck list with days waiting",
+   "Average days per stage",
+   "Customer status text"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV export/import). Projects (customer, address, system size text, contract date, jurisdiction, utility name, sales amount). Stages editable list with date fields; each stage stores date entered. Calcs: days in current stage, total days from contract, average days per stage per jurisdiction (grouped), stuck flag if days in stage > user threshold (default 21, editable). Views: board columns, stuck list, jurisdiction table (avg permit days, count), project detail with note log. Copy-to-clipboard customer status message built from current stage (editable templates). Tests: stage-day math, averages by jurisdiction, stuck flags. Phone-width check. README: admin tracking only; no design, code or incentive advice; permit rules vary. Evidence L2 (2-6 month lead-to-PTO; 33% cite permit delay).",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-A02",
+  "niche": "solar installers (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Solar Cancellation and Change-Order Cost Sheet (admin only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Sheet that records contracts, cancellations and change orders with the money already spent (design, site visit, permit fee, sales commission) to show cancellation rate, cost per cancellation and change-order cost per month.",
+  "persona": "Owner of a small solar installer.",
+  "pain_points": [
+   "Cancellations after design work are not costed",
+   "Change orders absorbed silently",
+   "No monthly view"
+  ],
+  "pitch_points": [
+   "Cancellation rate",
+   "Cost per lost project",
+   "Change-order drag"
+  ],
+  "spec": "Sheets: Settings (default costs per stage user-set), Contracts (id, date, value, status signed/cancelled/installed, stage at cancel, design hours x rate, site-visit cost, permit fee, commission paid, other), ChangeOrders (project id, date, reason, cost to firm, charged to customer), Summary (signed count, cancelled count, rate = cancelled/signed, avg cost per cancellation, total sunk cost, change-order net cost, by month via SUMPRODUCT helpers), Instructions (published figures: NREL study, vendor ranges $750-1,250 per change order and 19-33% cancellation shown only as unverified context from L3). 30 sample rows labelled SAMPLE. Verify recalc, zero errors, 3 expected-value checks. Evidence L3.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-A03",
+  "niche": "solar installers (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Solar Job Margin and Lead-Cost Sheet (admin only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Per-job margin sheet that nets equipment, labour, permit fees, commission and the lead or marketing cost attributed to each sold job, showing gross margin and cost to acquire per closed sale by lead source.",
+  "persona": "Owner pricing and choosing lead sources.",
+  "pain_points": [
+   "Lead cost vs closed sales unclear",
+   "Margins by job unknown",
+   "Permit fees vary by town"
+  ],
+  "pitch_points": [
+   "Margin per job",
+   "Cost per closed sale by source",
+   "Source ranking"
+  ],
+  "spec": "Sheets: Leads (date, source, cost, closed Y/N, job id), Jobs (id, sale price, equipment, labour hours x rate, permit fee, inspection fee, commission %, other, warranty reserve %), Calc (gross margin $ and %, cost to acquire per source = lead spend/closed jobs, net margin after acquisition), Summary (by source ranking, by month), Instructions (vendor figures $20-300 per lead, $2,000-4,000 CAC are unverified context only). 25 sample jobs labelled SAMPLE. Verify recalc and expected values. Evidence L3.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-A04",
+  "niche": "solar installers (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Customer Handover Packet Checklist and Warranty Register (admin only)",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Checklist and register covering handover documents given to the customer, warranty start dates and expiry reminders, and service-call log per installed system.",
+  "persona": "Office manager of an installer.",
+  "pain_points": [
+   "Handover papers missing",
+   "Warranty dates in emails",
+   "Service calls untracked"
+  ],
+  "pitch_points": [
+   "Handover checklist per job",
+   "Warranty expiry list",
+   "Service call log"
+  ],
+  "spec": "Sheets: Checklist template (editable items e.g. documents given, app login given, customer briefed: checkbox only), Installs (customer, date, warranty years per item user-set, expiry formulas), ServiceCalls (date, install id, issue text, resolved Y/N, cost), Dashboard (expiring in next 90 days, open calls, calls per install). 20 sample installs SAMPLE. Verify recalc and expected values. No technical or code content.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261208-A05",
+  "niche": "pest control",
+  "type": "single-file-html-app-or-builder",
+  "name": "RouteVisit: Recurring Service Cadence and Renewal Board",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Board for one-to-five technician pest companies that lists recurring customers by cadence (monthly, bi-monthly, quarterly, custom), computes next-due dates, flags overdue visits and renewals, and totals the recurring revenue per route.",
+  "persona": "Owner-operator of a small pest control company.",
+  "pain_points": [
+   "Recurring visits slip",
+   "Renewals not chased",
+   "Route revenue unknown"
+  ],
+  "pitch_points": [
+   "Next-due list",
+   "Overdue flags",
+   "Recurring revenue per route"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Customers (name, address, route, price per visit, cadence in days/months, last visit, contract end, notes). Calc: next due = last + cadence, overdue days, renewal due within N days, monthly recurring revenue = price x visits per month, per-route totals. Views: due this week by route, overdue, renewals, revenue by route. Log visit button updates last visit. Tests: cadence math (monthly/quarterly/custom), overdue count, revenue sums. Phone-width check. README: admin only; no chemical or label content. Evidence P1, P3.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-A06",
+  "niche": "pest control",
+  "type": "single-file-html-app-or-builder",
+  "name": "CallbackWatch: Callback Rate and Technician Re-Service Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Tracker that logs every service and every callback, computes callback rate per technician and per service type against the owner's own threshold, and lists repeat-callback addresses.",
+  "persona": "Owner or manager of a pest control company.",
+  "pain_points": [
+   "Callbacks eat labour",
+   "No rate by technician",
+   "Same addresses return"
+  ],
+  "pitch_points": [
+   "Callback rate",
+   "By technician and service",
+   "Repeat address list"
+  ],
+  "spec": "Single-file HTML. Services (date, tech, service type, customer/address ref, price). Callbacks (date, original service ref, reason text, minutes spent, cost). Calc: callback rate = callbacks/services per tech, per type, per month; cost of callbacks = minutes x labour rate; flag over threshold (user-set; benchmark <3% good and >6% attention shown as unverified context, P4). Repeat addresses (2+ callbacks in N days). Charts: simple bars. Tests: rate math, repeat detection. Phone-width check. README: no treatment advice. Evidence P4.",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261208-A07",
+  "niche": "pest control",
+  "type": "excel-google-sheets-template",
+  "name": "Pest Company Margin Sheet (labour, materials, marketing per route)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Monthly sheet comparing the owner's labour, materials, marketing and fleet percentages of revenue to their own targets, with published industry averages shown as unverified context.",
+  "persona": "Owner of a small pest company.",
+  "pain_points": [
+   "No cost-percentage view",
+   "Margins vs industry unclear",
+   "Route profit unknown"
+  ],
+  "pitch_points": [
+   "Percent of revenue view",
+   "Own targets",
+   "Route profit"
+  ],
+  "spec": "Sheets: Inputs (monthly revenue by route, labour, materials, marketing, fleet/fuel, insurance, other), Calc (each cost as % revenue, gross margin, per-route contribution), Targets (user-set), Dashboard (flags vs targets), Instructions (NPMA/PCO 2025 study averages: gross margin 58%, labour 25.8%, materials 7.8%, marketing 6.6% as context only; P2). 6 months sample SAMPLE. Verify recalc and expected values. Evidence P2.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-A08",
+  "niche": "pest control",
+  "type": "n8n-workflows",
+  "name": "Missed Visit and Renewal Reminder Flow (n8n)",
+  "price_usd": 39,
+  "price_pkr": 10920,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "n8n workflow that reads the customer sheet, finds recurring visits coming due or renewals ending, drafts reminder messages and a daily digest for the owner, with a dry-run mode.",
+  "persona": "Pest company owner with a customer sheet.",
+  "pain_points": [
+   "Manual reminder chasing",
+   "Renewals lapse",
+   "Digest by hand"
+  ],
+  "pitch_points": [
+   "Daily digest",
+   "Reminder drafts",
+   "Dry-run safe"
+  ],
+  "spec": "n8n JSON workflow: Schedule trigger -> read rows (Google Sheets/CSV node, credentials as placeholders) -> Code node computing next-due and renewal windows -> branch (due in N days / overdue / renewal) -> message templates -> output nodes (email/Slack placeholders disabled by default, dry-run flag logs only). Tests with tools/n8n sim.js using sample rows. README with setup and clear note: no sending without owner connecting accounts. Evidence P1, P3.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261208-A09",
+  "niche": "pest control",
+  "type": "excel-google-sheets-template",
+  "name": "Technician License and Training Renewal Tracker",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Register of each technician's license/certificate numbers, expiry and training dates with renewal reminders and a hiring-lead-time planner, entered by the owner from their own records.",
+  "persona": "Owner or office manager of a pest company.",
+  "pain_points": [
+   "Renewals missed",
+   "Hiring takes months",
+   "Records scattered"
+  ],
+  "pitch_points": [
+   "Expiry list",
+   "Lead-time planner",
+   "Training log"
+  ],
+  "spec": "Sheets: Staff (name, role, hire date), Licenses (staff id, type text, number, issue, expiry, renewal lead days user-set), Training (date, topic, hours), Dashboard (expiring in 60/90 days, no-license list), Hiring planner (open roles, months needed user-set, target start). Instructions: licensing rules differ by state/country; entered by owner; no legal advice. 8 staff sample SAMPLE. Verify recalc. Evidence P4.",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-A10",
+  "niche": "libraries and book clubs",
+  "type": "single-file-html-app-or-builder",
+  "name": "ClubRunner: Book Club Meeting, RSVP and Pick Voting Manager",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Organizer tool that holds the members list, schedules meetings, collects RSVPs with a seat limit and waitlist, runs anonymous-style pick voting and prints a reading calendar.",
+  "persona": "Organizer of one to five book clubs or a library club coordinator.",
+  "pain_points": [
+   "Email chains for RSVPs and votes",
+   "Waitlists by hand",
+   "Next pick unclear"
+  ],
+  "pitch_points": [
+   "RSVP with waitlist",
+   "Pick voting",
+   "Reading calendar"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Clubs, members (name, contact text), meetings (date, book, location, seat limit), RSVP status yes/no/maybe with waitlist auto-promotion order, nomination list and voting (ranked or single choice; tallies and winner with tie list), reading calendar print view, attendance record per meeting. Tests: waitlist promotion, vote tally with ties, attendance percent. Phone-width + print check. Evidence B1.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-A11",
+  "niche": "libraries and book clubs",
+  "type": "single-file-html-app-or-builder",
+  "name": "SaleDay: Friends Book Sale Pricing, Cash Count and Proceeds Log",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Tool for Friends-of-the-library book sales that sets category prices, records donated stock, counts the cash float and takings per register and reports proceeds and sell-through.",
+  "persona": "Friends treasurer or book sale volunteer lead.",
+  "pain_points": [
+   "Cash counts messy",
+   "Sell-through unknown",
+   "Proceeds reporting by hand"
+  ],
+  "pitch_points": [
+   "Cash count sheet",
+   "Sell-through",
+   "Proceeds report"
+  ],
+  "spec": "Single-file HTML. Categories with price (editable), donation intake counts, sale-day entries per register (items sold per category, cash by denomination, float start/end), calc: expected takings = sum(price x qty), counted cash - float, variance, proceeds, sell-through = sold/stocked, leftovers. Print report. Tests: denominations sums, variance, sell-through. Phone-width check. Evidence B3 (qual).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261208-A12",
+  "niche": "libraries and book clubs",
+  "type": "excel-google-sheets-template",
+  "name": "Library Program Attendance and Funder Report Sheet",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Sheet that records each program (story time, club, workshop) with attendance, cost and age group and produces totals, cost per attendee and a funder-ready summary by quarter.",
+  "persona": "Volunteer librarian or small library manager.",
+  "pain_points": [
+   "Attendance counted on paper",
+   "Funder reports rushed",
+   "Cost per attendee unknown"
+  ],
+  "pitch_points": [
+   "Quarter summary",
+   "Cost per attendee",
+   "Program ranking"
+  ],
+  "spec": "Sheets: Programs (date, name, type, age group, attendance, staff hours, supplies cost, funder tag), Summary (by quarter and type via SUMIFS/COUNTIFS, cost per attendee, avg attendance, top programs), Report (printable layout, user text), Instructions (no benchmarks found; state this). 30 sample rows SAMPLE. Verify recalc and expected values. Evidence B2 (reports generic), B3.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-A13",
+  "niche": "libraries and book clubs",
+  "type": "excel-google-sheets-template",
+  "name": "Small Library Collection and Overdue Tracker (volunteer libraries)",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Lightweight sheet for volunteer or community libraries with item list, borrower list, loans, due dates, overdue list and simple circulation counts, as a free-software alternative to start with.",
+  "persona": "Volunteer-run community library.",
+  "pain_points": [
+   "Paper loan cards",
+   "Overdue chasing",
+   "No circulation counts"
+  ],
+  "pitch_points": [
+   "Overdue list",
+   "Circulation counts",
+   "Borrower history"
+  ],
+  "spec": "Sheets: Items (id, title, author, category, status formula from Loans), Borrowers (id, name, contact text), Loans (date out, item id, borrower id, due = out + loan days user-set, returned date, overdue flag), Summary (items out, overdue count and list, circulation per month and category). 40 items sample SAMPLE. Verify recalc. Note: Koha/TinyCat/free options exist (B2); this is for tiny collections.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261208-A14",
+  "niche": "libraries and book clubs",
+  "type": "single-file-html-app-or-builder",
+  "name": "ClubPicks: Reading List, Discussion Question and Vote Builder",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Builder for book club organizers that keeps a reading list, lets them write discussion questions per book and prints a one-page meeting sheet.",
+  "persona": "Book club organizer.",
+  "pain_points": [
+   "Questions scattered",
+   "Reading list lost",
+   "Meeting prep repeated"
+  ],
+  "pitch_points": [
+   "Reading list",
+   "Question bank",
+   "Meeting sheet"
+  ],
+  "spec": "Single-file HTML (localStorage). Books (title, author, pages, genre, status), question bank per book with tags (user-written, no generated content), meeting sheet builder (select book, choose questions, notes), print layout, JSON export/import. Tests: sheet assembly, export/import. Phone-width + print check. Evidence B1.",
+  "score_40": 24,
+  "confidence": "low"
+ }
+]
