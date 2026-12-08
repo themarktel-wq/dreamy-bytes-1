@@ -1,0 +1,116 @@
+slug,title,type_id,niche_id,category,niche,group,format,price_rs,price_usd,content_hash,pakistan
+udhaar-ledger-chai-juice-stall,Udhaar (Credit) Ledger for Chai and Juice Stalls,udhaar-ledger,chai-juice-stall,Budget and Finance,Chai/juice stall,food,xlsx,329,1.18,,1
+udhaar-ledger-fabric-cloth-merchant,Udhaar (Credit) Ledger for Fabric and Cloth Merchants,udhaar-ledger,fabric-cloth-merchant,Budget and Finance,Fabric/cloth merchant,retail,xlsx,329,1.18,,1
+udhaar-ledger-hardware-shop,Udhaar (Credit) Ledger for Hardware Shops,udhaar-ledger,hardware-shop,Budget and Finance,Hardware shop,retail,xlsx,329,1.18,,1
+daily-cash-book-ac-technician,Daily Cash Book (Rokar) for AC Technicians,daily-cash-book,ac-technician,Budget and Finance,AC technician,trades,xlsx,299,1.07,,1
+daily-cash-book-car-rental-owner,Daily Cash Book (Rokar) for Car Rental Owners,daily-cash-book,car-rental-owner,Budget and Finance,Car-rental owner,transport,xlsx,299,1.07,,1
+daily-cash-book-courier-agent,Daily Cash Book (Rokar) for Courier Agents,daily-cash-book,courier-agent,Budget and Finance,Courier agent,services,xlsx,299,1.07,,1
+invoice-simple-courier-agent,Simple Invoice Template for Courier Agents,invoice-simple,courier-agent,Budget and Finance,Courier agent,services,xlsx,249,0.89,,1
+invoice-simple-frozen-food-seller,Simple Invoice Template for Frozen Food Sellers,invoice-simple,frozen-food-seller,Budget and Finance,Frozen food seller,food,xlsx,249,0.89,,1
+invoice-simple-makeup-artist,Simple Invoice Template for Makeup Artists,invoice-simple,makeup-artist,Budget and Finance,Makeup artist,services,xlsx,249,0.89,,1
+quotation-estimate-auto-workshop,Quotation / Estimate Template for Auto Workshops,quotation-estimate,auto-workshop,Budget and Finance,Auto workshop,trades,xlsx,279,1.0,,1
+quotation-estimate-construction-contractor,Quotation / Estimate Template for Construction Contractors,quotation-estimate,construction-contractor,Budget and Finance,Construction contractor,trades,xlsx,279,1.0,,1
+quotation-estimate-packers-and-movers,Quotation / Estimate Template for Packers and Movers,quotation-estimate,packers-and-movers,Budget and Finance,Packers and movers,services,xlsx,279,1.0,,1
+order-tracker-fabric-cloth-merchant,Order Tracker (Orders and Delivery) for Fabric and Cloth Merchants,order-tracker,fabric-cloth-merchant,Sales and Customer,Fabric/cloth merchant,retail,xlsx,299,1.07,,1
+order-tracker-frozen-food-seller,Order Tracker (Orders and Delivery) for Frozen Food Sellers,order-tracker,frozen-food-seller,Sales and Customer,Frozen food seller,food,xlsx,299,1.07,,1
+order-tracker-instagram-clothing-seller,Order Tracker (Orders and Delivery) for Instagram Clothing Sellers,order-tracker,instagram-clothing-seller,Sales and Customer,Instagram clothing seller,retail,xlsx,299,1.07,,1
+cod-reconciliation-daraz-seller,COD Reconciliation Sheet for Daraz Sellers,cod-reconciliation,daraz-seller,Sales and Customer,Daraz seller,retail,xlsx,329,1.18,,1
+cod-reconciliation-fabric-cloth-merchant,COD Reconciliation Sheet for Fabric and Cloth Merchants,cod-reconciliation,fabric-cloth-merchant,Sales and Customer,Fabric/cloth merchant,retail,xlsx,329,1.18,,1
+cod-reconciliation-frozen-food-seller,COD Reconciliation Sheet for Frozen Food Sellers,cod-reconciliation,frozen-food-seller,Sales and Customer,Frozen food seller,food,xlsx,329,1.18,,1
+stock-sheet-chai-juice-stall,Stock and Reorder Sheet for Chai and Juice Stalls,stock-sheet,chai-juice-stall,Operations and Inventory,Chai/juice stall,food,xlsx,349,1.25,,1
+stock-sheet-fabric-cloth-merchant,Stock and Reorder Sheet for Fabric and Cloth Merchants,stock-sheet,fabric-cloth-merchant,Operations and Inventory,Fabric/cloth merchant,retail,xlsx,349,1.25,,1
+stock-sheet-frozen-food-seller,Stock and Reorder Sheet for Frozen Food Sellers,stock-sheet,frozen-food-seller,Operations and Inventory,Frozen food seller,food,xlsx,349,1.25,,1
+pricing-calculator-home-chef-tiffin-service,Pricing and Margin Calculator for Home Chefs and Tiffin Services,pricing-calculator,home-chef-tiffin-service,Budget and Finance,Home chef/tiffin service,food,xlsx,349,1.25,,1
+pricing-calculator-instagram-clothing-seller,Pricing and Margin Calculator for Instagram Clothing Sellers,pricing-calculator,instagram-clothing-seller,Budget and Finance,Instagram clothing seller,retail,xlsx,349,1.25,,1
+pricing-calculator-kiryana-general-store,Pricing and Margin Calculator for Kiryana and General Stores,pricing-calculator,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,349,1.25,,1
+break-even-calculator-ac-technician,Break-Even Calculator for AC Technicians,break-even-calculator,ac-technician,Budget and Finance,AC technician,trades,xlsx,299,1.07,,1
+break-even-calculator-beauty-parlour,Break-Even Calculator for Beauty Parlours,break-even-calculator,beauty-parlour,Budget and Finance,Beauty parlour,services,xlsx,299,1.07,,1
+break-even-calculator-courier-agent,Break-Even Calculator for Courier Agents,break-even-calculator,courier-agent,Budget and Finance,Courier agent,services,xlsx,299,1.07,,1
+weekly-sales-summary-chai-juice-stall,Weekly Sales Summary for Chai and Juice Stalls,weekly-sales-summary,chai-juice-stall,Sales and Customer,Chai/juice stall,food,xlsx,279,1.0,,1
+weekly-sales-summary-fabric-cloth-merchant,Weekly Sales Summary for Fabric and Cloth Merchants,weekly-sales-summary,fabric-cloth-merchant,Sales and Customer,Fabric/cloth merchant,retail,xlsx,279,1.0,,1
+weekly-sales-summary-hardware-shop,Weekly Sales Summary for Hardware Shops,weekly-sales-summary,hardware-shop,Sales and Customer,Hardware shop,retail,xlsx,279,1.0,,1
+customer-database-chai-juice-stall,Customer Database for Chai and Juice Stalls,customer-database,chai-juice-stall,Sales and Customer,Chai/juice stall,food,xlsx,249,0.89,,1
+customer-database-laundry-dry-cleaner,Customer Database for Laundry and Dry Cleaners,customer-database,laundry-dry-cleaner,Sales and Customer,Laundry/dry cleaner,services,xlsx,249,0.89,,1
+customer-database-makeup-artist,Customer Database for Makeup Artists,customer-database,makeup-artist,Sales and Customer,Makeup artist,services,xlsx,249,0.89,,1
+income-expense-ledger-ac-technician,Income and Expense Ledger for AC Technicians,income-expense-ledger,ac-technician,Budget and Finance,AC technician,trades,xlsx,349,1.25,,1
+income-expense-ledger-beauty-parlour,Income and Expense Ledger for Beauty Parlours,income-expense-ledger,beauty-parlour,Budget and Finance,Beauty parlour,services,xlsx,349,1.25,,1
+income-expense-ledger-courier-agent,Income and Expense Ledger for Courier Agents,income-expense-ledger,courier-agent,Budget and Finance,Courier agent,services,xlsx,349,1.25,,1
+committee-tracker-beauty-parlour,Committee (BC/Kameti) Tracker for Beauty Parlours,committee-tracker,beauty-parlour,Budget and Finance,Beauty parlour,services,xlsx,279,1.0,,1
+committee-tracker-hostel-student,Committee (BC/Kameti) Tracker for Hostel Students,committee-tracker,hostel-student,Budget and Finance,Hostel student,students,xlsx,279,1.0,,1
+committee-tracker-kiryana-general-store,Committee (BC/Kameti) Tracker for Kiryana and General Stores,committee-tracker,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,279,1.0,,1
+class-fee-tracker-academy-coaching-centre-owner,Fee Collection Tracker for Academy and Coaching Centre Owners,class-fee-tracker,academy-coaching-centre-owner,Sales and Customer,Academy/coaching centre owner,teachers,xlsx,299,1.07,,1
+class-fee-tracker-cricket-academy-coach,Fee Collection Tracker for Cricket Academy Coaches,class-fee-tracker,cricket-academy-coach,Sales and Customer,Cricket academy coach,fitness,xlsx,299,1.07,,1
+class-fee-tracker-home-tuition-teacher,Fee Collection Tracker for Home Tuition Teachers,class-fee-tracker,home-tuition-teacher,Sales and Customer,Home tuition teacher,teachers,xlsx,299,1.07,,1
+attendance-register-academy-coaching-centre-owner,Attendance Register for Academy and Coaching Centre Owners,attendance-register,academy-coaching-centre-owner,Sales and Customer,Academy/coaching centre owner,teachers,xlsx,279,1.0,,1
+attendance-register-cricket-academy-coach,Attendance Register for Cricket Academy Coaches,attendance-register,cricket-academy-coach,Sales and Customer,Cricket academy coach,fitness,xlsx,279,1.0,,1
+attendance-register-home-tuition-teacher,Attendance Register for Home Tuition Teachers,attendance-register,home-tuition-teacher,Sales and Customer,Home tuition teacher,teachers,xlsx,279,1.0,,1
+membership-tracker-academy-coaching-centre-owner,Membership and Renewal Tracker for Academy and Coaching Centre Owners,membership-tracker,academy-coaching-centre-owner,Sales and Customer,Academy/coaching centre owner,teachers,xlsx,299,1.07,,1
+membership-tracker-beauty-parlour,Membership and Renewal Tracker for Beauty Parlours,membership-tracker,beauty-parlour,Sales and Customer,Beauty parlour,services,xlsx,299,1.07,,1
+membership-tracker-cricket-academy-coach,Membership and Renewal Tracker for Cricket Academy Coaches,membership-tracker,cricket-academy-coach,Sales and Customer,Cricket academy coach,fitness,xlsx,299,1.07,,1
+lead-tracker-construction-contractor,Lead Tracker for Construction Contractors,lead-tracker,construction-contractor,Sales and Customer,Construction contractor,trades,xlsx,279,1.0,,1
+lead-tracker-hostel-owner,Lead Tracker for Hostel Owners,lead-tracker,hostel-owner,Sales and Customer,Hostel owner,property,xlsx,279,1.0,,1
+lead-tracker-instagram-clothing-seller,Lead Tracker for Instagram Clothing Sellers,lead-tracker,instagram-clothing-seller,Sales and Customer,Instagram clothing seller,retail,xlsx,279,1.0,,1
+job-card-auto-workshop,Job Card / Work Order for Auto Workshops,job-card,auto-workshop,Business Templates and Forms,Auto workshop,trades,pdf+docx,199,0.71,,1
+job-card-laundry-dry-cleaner,Job Card / Work Order for Laundry and Dry Cleaners,job-card,laundry-dry-cleaner,Business Templates and Forms,Laundry/dry cleaner,services,pdf+docx,199,0.71,,1
+job-card-printing-photocopy-shop,Job Card / Work Order for Printing and Photocopy Shops,job-card,printing-photocopy-shop,Business Templates and Forms,Printing/photocopy shop,services,pdf+docx,199,0.71,,1
+tenant-record-hostel-owner,Tenant Record Sheet for Hostel Owners,tenant-record,hostel-owner,Business Templates and Forms,Hostel owner,property,xlsx,279,1.0,,1
+tenant-record-landlord-rental-owner,Tenant Record Sheet for Landlords,tenant-record,landlord-rental-owner,Business Templates and Forms,Landlord/rental owner,property,xlsx,279,1.0,,1
+tenant-record-property-dealer,Tenant Record Sheet for Property Dealers,tenant-record,property-dealer,Business Templates and Forms,Property dealer,property,xlsx,279,1.0,,1
+occupancy-sheet-hostel-owner,Occupancy and Rent Collection Sheet for Hostel Owners,occupancy-sheet,hostel-owner,Operations and Inventory,Hostel owner,property,xlsx,299,1.07,,1
+occupancy-sheet-landlord-rental-owner,Occupancy and Rent Collection Sheet for Landlords,occupancy-sheet,landlord-rental-owner,Operations and Inventory,Landlord/rental owner,property,xlsx,299,1.07,,1
+occupancy-sheet-guest-house-hotel,Occupancy and Rent Collection Sheet for Guest Houses and Hotels,occupancy-sheet,guest-house-hotel,Operations and Inventory,Guest house/hotel,property,xlsx,299,1.07,,0
+ingredient-costing-chai-juice-stall,Recipe and Ingredient Costing for Chai and Juice Stalls,ingredient-costing,chai-juice-stall,Operations and Inventory,Chai/juice stall,food,xlsx,349,1.25,,1
+ingredient-costing-home-chef-tiffin-service,Recipe and Ingredient Costing for Home Chefs and Tiffin Services,ingredient-costing,home-chef-tiffin-service,Operations and Inventory,Home chef/tiffin service,food,xlsx,349,1.25,,1
+ingredient-costing-mithai-sweets-shop,Recipe and Ingredient Costing for Mithai and Sweets Shops,ingredient-costing,mithai-sweets-shop,Operations and Inventory,Mithai/sweets shop,food,xlsx,349,1.25,,1
+menu-engineering-frozen-food-seller,Menu Item Profit Ranking for Frozen Food Sellers,menu-engineering,frozen-food-seller,Operations and Inventory,Frozen food seller,food,xlsx,329,1.18,,1
+menu-engineering-home-chef-tiffin-service,Menu Item Profit Ranking for Home Chefs and Tiffin Services,menu-engineering,home-chef-tiffin-service,Operations and Inventory,Home chef/tiffin service,food,xlsx,329,1.18,,1
+menu-engineering-takeaway-karahi-biryani,Menu Item Profit Ranking for Karahi and Biryani Takeaways,menu-engineering,takeaway-karahi-biryani,Operations and Inventory,Takeaway (karahi/biryani),food,xlsx,329,1.18,,1
+wastage-log-frozen-food-seller,Wastage and Spoilage Log for Frozen Food Sellers,wastage-log,frozen-food-seller,Operations and Inventory,Frozen food seller,food,xlsx,249,0.89,,1
+wastage-log-kiryana-general-store,Wastage and Spoilage Log for Kiryana and General Stores,wastage-log,kiryana-general-store,Operations and Inventory,Kiryana/general store,retail,xlsx,249,0.89,,1
+exam-revision-tracker-ca-acca-student,Exam Revision Tracker for CA and ACCA Students,exam-revision-tracker,ca-acca-student,Study and Education,CA/ACCA student,students,xlsx,249,0.89,,1
+exam-revision-tracker-css-aspirant,Exam Revision Tracker for CSS Aspirants,exam-revision-tracker,css-aspirant,Study and Education,CSS aspirant,students,xlsx,249,0.89,,1
+exam-revision-tracker-ecat-nust-entry-aspirant,Exam Revision Tracker for ECAT and NUST Entry Aspirants,exam-revision-tracker,ecat-nust-entry-aspirant,Study and Education,ECAT/NUST entry aspirant,students,xlsx,249,0.89,,1
+past-paper-log-ca-acca-student,Past Paper Practice Log for CA and ACCA Students,past-paper-log,ca-acca-student,Study and Education,CA/ACCA student,students,xlsx,249,0.89,,1
+past-paper-log-css-aspirant,Past Paper Practice Log for CSS Aspirants,past-paper-log,css-aspirant,Study and Education,CSS aspirant,students,xlsx,249,0.89,,1
+past-paper-log-mdcat-aspirant,Past Paper Practice Log for MDCAT Aspirants,past-paper-log,mdcat-aspirant,Study and Education,MDCAT aspirant,students,xlsx,249,0.89,,1
+syllabus-tracker-ca-acca-student,Syllabus Coverage Tracker for CA and ACCA Students,syllabus-tracker,ca-acca-student,Study and Education,CA/ACCA student,students,xlsx,249,0.89,,1
+syllabus-tracker-css-aspirant,Syllabus Coverage Tracker for CSS Aspirants,syllabus-tracker,css-aspirant,Study and Education,CSS aspirant,students,xlsx,249,0.89,,1
+syllabus-tracker-ecat-nust-entry-aspirant,Syllabus Coverage Tracker for ECAT and NUST Entry Aspirants,syllabus-tracker,ecat-nust-entry-aspirant,Study and Education,ECAT/NUST entry aspirant,students,xlsx,249,0.89,,1
+study-timetable-ca-acca-student,Study Timetable for CA and ACCA Students,study-timetable,ca-acca-student,Study and Education,CA/ACCA student,students,pdf+docx,149,0.53,,1
+study-timetable-css-aspirant,Study Timetable for CSS Aspirants,study-timetable,css-aspirant,Study and Education,CSS aspirant,students,pdf+docx,149,0.53,,1
+study-timetable-ecat-nust-entry-aspirant,Study Timetable for ECAT and NUST Entry Aspirants,study-timetable,ecat-nust-entry-aspirant,Study and Education,ECAT/NUST entry aspirant,students,pdf+docx,149,0.53,,1
+assignment-tracker-ca-acca-student,Assignment and Deadline Tracker for CA and ACCA Students,assignment-tracker,ca-acca-student,Study and Education,CA/ACCA student,students,xlsx,249,0.89,,1
+assignment-tracker-hostel-student,Assignment and Deadline Tracker for Hostel Students,assignment-tracker,hostel-student,Study and Education,Hostel student,students,xlsx,249,0.89,,1
+assignment-tracker-bba-mba-student,Assignment and Deadline Tracker for BBA and MBA Students,assignment-tracker,bba-mba-student,Study and Education,BBA/MBA student,students,xlsx,249,0.89,,0
+gradebook-academy-coaching-centre-owner,Class Gradebook for Academy and Coaching Centre Owners,gradebook,academy-coaching-centre-owner,Study and Education,Academy/coaching centre owner,teachers,xlsx,299,1.07,,1
+gradebook-home-tuition-teacher,Class Gradebook for Home Tuition Teachers,gradebook,home-tuition-teacher,Study and Education,Home tuition teacher,teachers,xlsx,299,1.07,,1
+gradebook-online-quran-tutor,Class Gradebook for Online Quran Tutors,gradebook,online-quran-tutor,Study and Education,Online Quran tutor,teachers,xlsx,299,1.07,,1
+wedding-budget-couple-planning-wedding,Wedding Budget Planner for Couples Planning a Wedding,wedding-budget,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,399,1.43,,1
+wedding-budget-event-decorator,Wedding Budget Planner for Event Decorators,wedding-budget,event-decorator,Events and Weddings,Event decorator,events,xlsx,399,1.43,,1
+wedding-budget-joint-family-household,Wedding Budget Planner for Joint Families,wedding-budget,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,399,1.43,,1
+guest-list-couple-planning-wedding,Guest List and RSVP Tracker for Couples Planning a Wedding,guest-list,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,299,1.07,,1
+guest-list-joint-family-household,Guest List and RSVP Tracker for Joint Families,guest-list,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,299,1.07,,1
+guest-list-wedding-planner,Guest List and RSVP Tracker for Wedding Planners,guest-list,wedding-planner,Events and Weddings,Wedding planner,events,xlsx,299,1.07,,1
+vendor-contact-sheet-couple-planning-wedding,Vendor Contact and Payment Sheet for Couples Planning a Wedding,vendor-contact-sheet,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,279,1.0,,1
+vendor-contact-sheet-event-decorator,Vendor Contact and Payment Sheet for Event Decorators,vendor-contact-sheet,event-decorator,Events and Weddings,Event decorator,events,xlsx,279,1.0,,1
+vendor-contact-sheet-joint-family-household,Vendor Contact and Payment Sheet for Joint Families,vendor-contact-sheet,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,279,1.0,,1
+seating-plan-couple-planning-wedding,Table Seating Planner for Couples Planning a Wedding,seating-plan,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,279,1.0,,1
+seating-plan-joint-family-household,Table Seating Planner for Joint Families,seating-plan,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,279,1.0,,1
+seating-plan-marquee-banquet-owner,Table Seating Planner for Marquee and Banquet Owners,seating-plan,marquee-banquet-owner,Events and Weddings,Marquee/banquet owner,events,xlsx,279,1.0,,1
+catering-quantity-caterer,Catering Quantity Calculator for Caterers,catering-quantity,caterer,Events and Weddings,Caterer,food,xlsx,329,1.18,,1
+catering-quantity-couple-planning-wedding,Catering Quantity Calculator for Couples Planning a Wedding,catering-quantity,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,329,1.18,,1
+wedding-checklist-joint-family-household,Wedding Checklist for Joint Families,wedding-checklist,joint-family-household,Events and Weddings,Joint-family household,home,pdf+docx,249,0.89,,1
+guest-list-newlyweds,Guest List and RSVP Tracker for Newlyweds,guest-list,newlyweds,Events and Weddings,Newlyweds,home,xlsx,299,1.07,,0
+wedding-checklist-newlyweds,Wedding Checklist for Newlyweds,wedding-checklist,newlyweds,Events and Weddings,Newlyweds,home,pdf+docx,249,0.89,,0
+wedding-budget-newlyweds,Wedding Budget Planner for Newlyweds,wedding-budget,newlyweds,Events and Weddings,Newlyweds,home,xlsx,399,1.43,,0
+function-timeline-joint-family-household,Function Timeline (Mehndi/Barat/Walima) for Joint Families,function-timeline,joint-family-household,Events and Weddings,Joint-family household,home,pdf+docx,199,0.71,,1
+function-timeline-newlyweds,Function Timeline (Mehndi/Barat/Walima) for Newlyweds,function-timeline,newlyweds,Events and Weddings,Newlyweds,home,pdf+docx,199,0.71,,0
+vendor-contact-sheet-newlyweds,Vendor Contact and Payment Sheet for Newlyweds,vendor-contact-sheet,newlyweds,Events and Weddings,Newlyweds,home,xlsx,279,1.0,,0
+gift-register-eid-planner,Gift and Salami Register for Eid Planners,gift-register,eid-planner,Events and Weddings,Eid planner,home,xlsx,229,0.82,,1
+party-planner-joint-family-household,Birthday Party Planner for Joint Families,party-planner,joint-family-household,Events and Weddings,Joint-family household,home,pdf+docx,179,0.64,,1
+party-planner-parent-of-school-kids,Birthday Party Planner for Parents of School Kids,party-planner,parent-of-school-kids,Events and Weddings,Parent of school kids,home,pdf+docx,179,0.64,,0
+gift-register-joint-family-household,Gift and Salami Register for Joint Families,gift-register,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,229,0.82,,1
+party-planner-working-mother,Birthday Party Planner for Working Mothers,party-planner,working-mother,Events and Weddings,Working mother,home,pdf+docx,179,0.64,,0
+party-planner-homemaker,Birthday Party Planner for Homemakers,party-planner,homemaker,Events and Weddings,Homemaker,home,pdf+docx,179,0.64,,0
+gift-register-newlyweds,Gift and Salami Register for Newlyweds,gift-register,newlyweds,Events and Weddings,Newlyweds,home,xlsx,229,0.82,,0
+seating-plan-newlyweds,Table Seating Planner for Newlyweds,seating-plan,newlyweds,Events and Weddings,Newlyweds,home,xlsx,279,1.0,,0

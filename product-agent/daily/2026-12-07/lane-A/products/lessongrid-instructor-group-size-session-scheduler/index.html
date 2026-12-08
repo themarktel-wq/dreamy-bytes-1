@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LessonGrid - Lesson Scheduler for Ski and Surf Schools</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#0e7490;--acc2:#cffafe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:21px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.sess{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0;background:#fff}.sess.wx{background:#f1f5f9;opacity:.8}
+.sess h3{margin:0 0 6px;font-size:15px}.chip{display:inline-block;background:var(--acc2);border-radius:999px;padding:3px 4px 3px 10px;margin:2px 4px 2px 0;font-size:13px}.chip button{border:0;background:none;cursor:pointer;font-size:15px;color:var(--bad)}
+.fillbar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin:4px 0}.fillbar i{display:block;height:100%;background:var(--acc)}
+.bk{display:grid;grid-template-columns:1fr 70px auto auto;gap:6px;align-items:center;margin:4px 0}
+.cmsg{font-size:13px;color:var(--bad);margin:2px 0}
+.dayrow{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+</style></head><body>
+<header class="top"><h1>LessonGrid</h1><p>Daily lesson grid for a ski or surf school: assign instructors to sessions, see double-bookings, unavailable instructors, group size limits and under-filled sessions, instructor hours for the week, and mark a weather day. Group sizes are yours. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="day" class="on">Day grid</button><button data-t="inst">Instructors</button><button data-t="tpl">Session templates</button><button data-t="week">Weekly hours</button><button data-t="wait">Wait-list</button><button data-t="data">Import / export</button><button data-t="help">How it works</button></div>
+
+<section id="t-day">
+ <div class="card"><div class="dayrow"><div><label>Date</label><input type="date" id="d_date"></div><button class="btn sec" id="d_prev">Previous day</button><button class="btn sec" id="d_next">Next day</button><div><label>Add a session from template</label><select id="d_tpl"></select></div><button class="btn" id="d_add">Add session</button></div><div class="kpi" id="dayKpi" style="margin-top:10px"></div><p class="mut" id="dayNote"></p>
+ <div class="row"><button class="btn del" id="wxBtn">Weather: cancel this day's sessions</button><button class="btn sec" id="wxUndo">Restore this day's sessions</button><span class="mut" id="wxMsg"></span></div></div>
+ <div id="sessions"></div>
+</section>
+
+<section id="t-inst" class="hidden">
+ <div class="card"><h2>Instructors</h2><p class="note">Certification text, maximum hours and availability are yours: the tool applies no rules of its own. Sample instructors are fictional.</p><div class="tw"><table id="instTbl"></table></div><div class="row"><input id="i_new" placeholder="New instructor name" style="max-width:240px"><button class="btn" id="addInst">Add instructor</button></div></div>
+</section>
+
+<section id="t-tpl" class="hidden">
+ <div class="card"><h2>Session templates</h2><p class="note">Maximum group size per instructor and minimum size to run are set by the school. No default safety figure is built in: the starting values are EXAMPLES. Check ratios and rules with your own certification body and local regulator.</p><div class="tw"><table id="tplTbl"></table></div><div class="row"><button class="btn" id="addTpl">Add template</button></div></div>
+</section>
+
+<section id="t-week" class="hidden">
+ <div class="card printable"><h2 id="weekTitle">Instructor hours</h2><p class="mut">Hours of sessions assigned in the week (Monday to Sunday) of the date selected on the Day grid. Weather-cancelled sessions are not counted.</p><div class="tw"><table id="weekTbl"></table></div><div class="row noprint"><button class="btn" id="expHours">Export hours CSV</button></div></div>
+</section>
+
+<section id="t-wait" class="hidden">
+ <div class="card"><h2>Wait-list</h2><div class="grid"><div><label>Customer</label><input data-w="customer"></div><div><label>Party size</label><input type="number" min="1" data-w="party"></div><div><label>Level</label><input data-w="level"></div><div><label>Preferred date</label><input type="date" data-w="date"></div><div><label>Notes</label><input data-w="notes"></div></div><div class="row"><button class="btn" id="addWait">Add to wait-list</button><span class="mut" id="w_msg"></span></div><div class="tw"><table id="waitTbl"></table></div></div>
+</section>
+
+<section id="t-data" class="hidden"><div class="card"><h2>Import and export</h2><p class="mut">Bookings CSV columns: date, time, level, customer, party, paid, notes. A row is added to the existing session with the same date, time and level; rows with no matching session are skipped.</p><div class="row"><button class="btn" id="expAll">Export all bookings CSV</button><label class="btn">Import bookings CSV<input type="file" id="impcsv" accept=".csv,text/csv" style="display:none"></label><button class="btn sec" id="expjson">Backup JSON</button><label class="btn">Restore JSON<input type="file" id="impjson" accept=".json,application/json" style="display:none"></label><button class="btn sec" id="clearSample">Remove sample data</button></div><p class="mut" id="d_msg"></p></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How LessonGrid works</h2>
+<p><b>Scheduling aid only.</b> LessonGrid records sessions, bookings and instructor assignments and flags clashes against numbers you enter. Group sizes, instructor ratios, certification and safety rules are the school's and the local regulator's: none are built in and the tool gives no safety advice.</p>
+<p><b>Capacity</b> of a session = maximum group size x the number of instructors assigned. <b>Over capacity</b> = booked people above that; <b>No instructor</b> = people booked but nobody assigned; <b>Under minimum</b> = booked people below the minimum size to run. <b>Fill rate</b> = booked / capacity (using one instructor's worth if none is assigned).</p>
+<p><b>Conflicts</b> are flagged on a session when an assigned instructor is not available that weekday, has that date off, is double-booked (overlapping times) or has more session hours that day than their daily maximum.</p>
+<p><b>Weather:</b> the weather button marks every session of the day as cancelled for weather and downloads the affected bookings as CSV so credits can be tracked. Restore brings the sessions back. Cancelled sessions are not counted in hours or conflicts.</p>
+<p><b>Honest notes.</b> Customer names and notes are personal data stored in this browser: protect the device and back up with Backup JSON. It does not take payments or send messages. Sample data is fictional.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function pd(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&new Date(pd(s)).toISOString().slice(0,10)===s;}
+function addDays(s,n){var d=new Date(pd(s));d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function dow(s){return new Date(pd(s)).getUTCDay();}
+function weekStart(s){return addDays(s,-((dow(s)+6)%7));}
+function byId(a,id){return (a||[]).filter(function(x){return x.id===id;})[0];}
+function t2m(s){var m=/^(\d{1,2}):(\d{2})$/.exec(String(s||''));return m&&+m[1]<24&&+m[2]<60?(+m[1])*60+(+m[2]):null;}
+function m2t(m){return ('0'+Math.floor(m/60)%24).slice(-2)+':'+('0'+m%60).slice(-2);}
+function parseDates(t){return String(t||'').split(/[\s,;]+/).filter(validDate);}
+var DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function active(s){return s.status!=='weather';}
+function daySessions(D,date,all){return (D.sessions||[]).filter(function(s){return s.date===date&&(all||active(s));}).sort(function(a,b){return (t2m(a.time)||0)-(t2m(b.time)||0)||String(a.level).localeCompare(String(b.level));});}
+function range(s){var a=t2m(s.time);return a===null?null:[a,a+Math.max(0,num(s.dur))];}
+function party(s){return (s.bookings||[]).reduce(function(a,b){return a+Math.max(0,Math.floor(num(b.party)));},0);}
+function sinfo(s){var p=party(s),n=(s.instr||[]).length,mx=Math.max(0,num(s.max)),cap=mx*n,eff=mx*Math.max(1,n),mn=Math.max(0,num(s.min)),wx=!active(s);
+ return {party:p,instructors:n,capacity:cap,fill:eff>0?p/eff:null,over:!wx&&n>0&&p>cap,noInstructor:!wx&&n===0&&p>0,under:!wx&&mn>0&&p<mn,unpaid:(s.bookings||[]).filter(function(b){return !b.paid;}).reduce(function(a,b){return a+Math.max(0,Math.floor(num(b.party)));},0),wx:wx};}
+function dayMinutes(D,date,iid){return daySessions(D,date).filter(function(s){return (s.instr||[]).indexOf(iid)>=0;}).reduce(function(a,s){return a+Math.max(0,num(s.dur));},0);}
+function conflicts(D,date){var out={},S=daySessions(D,date);S.forEach(function(s){var L=[];(s.instr||[]).forEach(function(iid){var I=byId(D.instructors,iid);if(!I)return;
+  if(!(I.days&&I.days[dow(date)]))L.push({inst:iid,type:'unavailable',text:I.name+' is not available on '+DAYN[dow(date)]+'s'});
+  if(parseDates(I.off).indexOf(date)>=0)L.push({inst:iid,type:'dayoff',text:I.name+' has '+date+' off'});
+  var r=range(s);if(r)S.forEach(function(o){if(o===s||(o.instr||[]).indexOf(iid)<0)return;var q=range(o);if(q&&r[0]<q[1]&&q[0]<r[1])L.push({inst:iid,type:'overlap',text:I.name+' is also in the '+o.time+' '+o.level+' session'});});
+  var mm=dayMinutes(D,date,iid);if(num(I.maxHours)>0&&mm>num(I.maxHours)*60)L.push({inst:iid,type:'hours',text:I.name+' has '+Math.round(mm/6)/10+' h of sessions today, daily maximum '+num(I.maxHours)+' h'});});out[s.id]=L;});return out;}
+function weekHours(D,date){var ws=weekStart(date),we=addDays(ws,6);return (D.instructors||[]).map(function(I){var days={},tot=0;(D.sessions||[]).forEach(function(s){if(!active(s)||s.date<ws||s.date>we||(s.instr||[]).indexOf(I.id)<0)return;var m=Math.max(0,num(s.dur));days[s.date]=(days[s.date]||0)+m;tot+=m;});return {inst:I,minutes:tot,days:days,sessions:(D.sessions||[]).filter(function(s){return active(s)&&s.date>=ws&&s.date<=we&&(s.instr||[]).indexOf(I.id)>=0;}).length};});}
+function daySummary(D,date){var S=daySessions(D,date),C=conflicts(D,date),p=0,cap=0,over=0,under=0,noI=0,conf=0;S.forEach(function(s){var i=sinfo(s);p+=i.party;cap+=i.capacity;if(i.over)over++;if(i.under)under++;if(i.noInstructor)noI++;if(C[s.id].length)conf++;});return {sessions:S.length,cancelled:daySessions(D,date,true).length-S.length,people:p,capacity:cap,fill:cap>0?p/cap:null,over:over,under:under,noInstructor:noI,withConflicts:conf};}
+function weatherCancel(D,date){var rows=[];daySessions(D,date).forEach(function(s){s.status='weather';(s.bookings||[]).forEach(function(b){rows.push({date:s.date,time:s.time,level:s.level,customer:b.customer,party:b.party,paid:!!b.paid,notes:b.notes||''});});});return rows;}
+function weatherRestore(D,date){var n=0;(D.sessions||[]).forEach(function(s){if(s.date===date&&s.status==='weather'){s.status='planned';n++;}});return n;}
+function addFromTemplate(D,T,date,id){var s={id:id,date:date,time:T.time,dur:num(T.dur),level:T.level,max:num(T.max),min:num(T.min),price:T.price,instr:[],bookings:[],status:'planned'};D.sessions.push(s);return s;}
+function csvQ(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toCSV(rows){return rows.map(function(r){return r.map(csvQ).join(',');}).join('\n');}
+function parseCSV(text){var rows=[],row=[],f='',q=false,i=0;text=String(text||'').replace(/^﻿/,'');for(;i<text.length;i++){var ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch==='"')q=true;else if(ch===','){row.push(f);f='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';rows.push(row);row=[];}else f+=ch;}if(f!==''||row.length){row.push(f);rows.push(row);}return rows.filter(function(r){return r.some(function(x){return x.trim()!=='';});});}
+function bookingsCSV(D,date){var out=[['date','time','level','customer','party','paid','notes']];(D.sessions||[]).filter(function(s){return !date||s.date===date;}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);}).forEach(function(s){(s.bookings||[]).forEach(function(b){out.push([s.date,s.time,s.level,b.customer,b.party,b.paid?'yes':'no',b.notes||'']);});});return toCSV(out);}
+function rowsToCSV(rows){var out=[['date','time','level','customer','party','paid','notes']];rows.forEach(function(r){out.push([r.date,r.time,r.level,r.customer,r.party,r.paid?'yes':'no',r.notes]);});return toCSV(out);}
+function hoursCSV(D,date){var ws=weekStart(date),out=[['instructor','certification','week_start','sessions','hours']];weekHours(D,date).forEach(function(w){out.push([w.inst.name,w.inst.cert||'',ws,w.sessions,Math.round(w.minutes/6)/10]);});return toCSV(out);}
+function importBookings(D,text,newId){var rows=parseCSV(text);if(rows.length<2)return {added:0,skipped:0,error:'No rows found'};var h=rows[0].map(function(x){return x.trim().toLowerCase();}),ix=function(n){return h.indexOf(n);};if(ix('date')<0||ix('time')<0||ix('customer')<0||ix('party')<0)return {added:0,skipped:0,error:'Needs date, time, customer and party columns'};var g=function(r,n){return ix(n)>=0?(r[ix(n)]||'').trim():'';},added=0,skipped=0;
+ rows.slice(1).forEach(function(r){var date=g(r,'date'),time=g(r,'time'),lvl=g(r,'level').toLowerCase(),cust=g(r,'customer'),pt=Math.floor(num(g(r,'party')));if(!validDate(date)||t2m(time)===null||!cust||!(pt>0)){skipped++;return;}
+  var s=(D.sessions||[]).filter(function(x){return x.date===date&&t2m(x.time)===t2m(time)&&(!lvl||String(x.level).toLowerCase()===lvl)&&active(x);})[0];if(!s){skipped++;return;}
+  s.bookings.push({id:newId(),customer:cust,party:pt,level:g(r,'level'),paid:/^(y|yes|true|1|paid)$/i.test(g(r,'paid')),notes:g(r,'notes')});added++;});return {added:added,skipped:skipped};}
+//ENDCORE
+var KEY='lessongrid.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return (n<10?'0':'')+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var TODAY=todayStr();
+function sample(){var wk=function(a){var d=[false,false,false,false,false,false,false];a.forEach(function(i){d[i]=true;});return d;};
+ var inst=[{id:'i1',sample:1,name:'Alex (SAMPLE)',cert:'Level text (example)',maxHours:6,days:wk([0,1,2,3,4,5,6]),off:''},{id:'i2',sample:1,name:'Sam (SAMPLE)',cert:'Level text (example)',maxHours:4,days:wk([0,1,2,3,4,5,6]),off:''},{id:'i3',sample:1,name:'Jo (SAMPLE)',cert:'Level text (example)',maxHours:8,days:wk([0,1,2,3,4,5,6]),off:''}];
+ var tpl=[{id:'t1',sample:1,name:'Morning beginner',time:'09:00',dur:120,level:'Beginner',max:4,min:2,price:60},{id:'t2',sample:1,name:'Late morning improver',time:'11:00',dur:120,level:'Improver',max:4,min:2,price:70},{id:'t3',sample:1,name:'Afternoon beginner',time:'14:00',dur:120,level:'Beginner',max:4,min:2,price:60}];
+ var mk=function(i,T,instr,bk){return {id:'s'+i,sample:1,date:TODAY,time:T.time,dur:T.dur,level:T.level,max:T.max,min:T.min,price:T.price,instr:instr,status:'planned',bookings:bk.map(function(b,j){return {id:'b'+i+j,sample:1,customer:b[0]+' (sample)',party:b[1],level:T.level,paid:b[2],notes:''};})};};
+ return {S:{},instructors:inst,templates:tpl,sessions:[mk(1,tpl[0],['i1'],[['Party A',3,true],['Party B',2,false]]),mk(2,tpl[1],['i1','i3'],[['Party C',2,true],['Party D',3,true]]),mk(3,tpl[2],['i2'],[['Party E',1,false]])],waitlist:[{id:'w1',sample:1,customer:'Party F (sample)',party:2,level:'Beginner',date:TODAY,notes:''}]};}
+var D=ld()||sample();['instructors','templates','sessions','waitlist'].forEach(function(k){if(!D[k])D[k]=[];});if(!D.S)D.S={};
+var DATE=TODAY,DRAFTS={},WD={customer:'',party:'',level:'',date:'',notes:''};
+function pill(t,c){return '<span class="pill '+c+'">'+esc(t)+'</span> ';}
+function summaryHtml(s,C){var i=sinfo(s);if(i.wx)return pill('Cancelled for weather','a');var h='<div><b>'+i.party+'</b> booked, capacity '+i.capacity+' ('+num(s.max)+' x '+i.instructors+' instructor'+(i.instructors===1?'':'s')+')'+(i.fill===null?'':' - fill '+Math.round(i.fill*100)+'%')+(i.unpaid?' - '+i.unpaid+' unpaid':'')+'</div><div class="fillbar"><i style="width:'+(i.fill===null?0:Math.min(100,Math.round(i.fill*100)))+'%"></i></div>';
+ if(i.over)h+=pill('Over capacity by '+(i.party-i.capacity),'r');if(i.noInstructor)h+=pill('No instructor assigned','r');if(i.under)h+=pill('Under minimum ('+num(s.min)+')','a');if(!i.over&&!i.noInstructor&&!i.under&&i.party>0)h+=pill('OK','g');
+ (C[s.id]||[]).forEach(function(c){h+='<div class="cmsg">'+esc(c.text)+'</div>';});return h;}
+function bookRow(s,b){return '<div class="bk"><input data-b="'+s.id+'|'+b.id+'" data-f="customer" value="'+esc(b.customer)+'" placeholder="Customer"><input type="number" min="1" data-b="'+s.id+'|'+b.id+'" data-f="party" value="'+esc(b.party)+'"><label style="margin:0"><input type="checkbox" data-b="'+s.id+'|'+b.id+'" data-f="paid"'+(b.paid?' checked':'')+'> paid</label><button class="btn del" data-delb="'+s.id+'|'+b.id+'">x</button></div>';}
+function sessHtml(s){var end=range(s);var instOpts='<option value="">Assign instructor...</option>'+D.instructors.filter(function(I){return (s.instr||[]).indexOf(I.id)<0;}).map(function(I){return '<option value="'+I.id+'">'+esc(I.name)+'</option>';}).join('');
+ var chips=(s.instr||[]).map(function(id){var I=byId(D.instructors,id);return '<span class="chip">'+esc(I?I.name:'(removed)')+'<button data-rminst="'+s.id+'|'+id+'" title="Remove">x</button></span>';}).join('')||'<span class="mut">No instructor assigned</span>';
+ var dr=DRAFTS[s.id]||(DRAFTS[s.id]={customer:'',party:'',});
+ return '<div class="sess'+(active(s)?'':' wx')+'" data-sess="'+s.id+'"><h3>'+esc(s.time)+(end?'-'+m2t(end[1]):'')+' '+esc(s.level)+'</h3><div class="grid"><div><label>Start</label><input type="time" data-s="'+s.id+'" data-f="time" value="'+esc(s.time)+'"></div><div><label>Minutes</label><input type="number" min="0" data-s="'+s.id+'" data-f="dur" value="'+esc(s.dur)+'"></div><div><label>Level / type</label><input data-s="'+s.id+'" data-f="level" value="'+esc(s.level)+'"></div><div><label>Max group per instructor</label><input type="number" min="0" data-s="'+s.id+'" data-f="max" value="'+esc(s.max)+'"></div><div><label>Minimum to run</label><input type="number" min="0" data-s="'+s.id+'" data-f="min" value="'+esc(s.min)+'"></div></div>'
+ +'<div class="row">'+chips+'<select data-addinst="'+s.id+'" style="max-width:200px">'+instOpts+'</select></div><div id="sum-'+s.id+'">'+summaryHtml(s,conflicts(D,s.date))+'</div>'
+ +'<h3>Bookings</h3>'+(s.bookings||[]).map(function(b){return bookRow(s,b);}).join('')+'<div class="bk"><input data-nb="'+s.id+'" data-f="customer" placeholder="New booking: customer" value="'+esc(dr.customer)+'"><input type="number" min="1" data-nb="'+s.id+'" data-f="party" placeholder="Party" value="'+esc(dr.party)+'"><span></span><button class="btn" data-addb="'+s.id+'">Add</button></div>'
+ +'<div class="row"><button class="btn del" data-dels="'+s.id+'">Delete session</button></div></div>';}
+function refreshSummaries(){var C=conflicts(D,DATE);daySessions(D,DATE,true).forEach(function(s){var e=$('sum-'+s.id);if(e)e.innerHTML=summaryHtml(s,C);});renderDayHead();}
+function renderDayHead(){var m=daySummary(D,DATE);$('dayKpi').innerHTML='<div><span class="mut">Sessions</span><b>'+m.sessions+'</b></div><div><span class="mut">People booked</span><b>'+m.people+'</b></div><div><span class="mut">Fill rate</span><b>'+(m.fill===null?'-':Math.round(m.fill*100)+'%')+'</b></div><div><span class="mut">Over capacity</span><b style="color:'+(m.over?'var(--bad)':'inherit')+'">'+m.over+'</b></div><div><span class="mut">Under minimum</span><b>'+m.under+'</b></div><div><span class="mut">With conflicts</span><b style="color:'+(m.withConflicts?'var(--bad)':'inherit')+'">'+m.withConflicts+'</b></div>';$('dayNote').textContent=(validDate(DATE)?DAYN[dow(DATE)]:'')+(m.cancelled?' - '+m.cancelled+' session'+(m.cancelled===1?'':'s')+' cancelled for weather':'');}
+function renderDay(){var s=$('d_date');if(document.activeElement!==s)s.value=DATE;var sel=$('d_tpl'),cv=sel.value;sel.innerHTML=D.templates.map(function(t){return '<option value="'+t.id+'">'+esc(t.time)+' '+esc(t.level)+' ('+esc(t.name)+')</option>';}).join('');if(cv&&byId(D.templates,cv))sel.value=cv;
+ var box=$('sessions');if(box.contains(document.activeElement)&&box.dataset.key===DATE+'|'+D.sessions.length)return;box.dataset.key=DATE+'|'+D.sessions.length;var L=daySessions(D,DATE,true);box.innerHTML=L.length?L.map(sessHtml).join(''):'<div class="card mut">No sessions on this day. Add one from a template above.</div>';renderDayHead();}
+function renderInst(){var t=$('instTbl');if(t.contains(document.activeElement)&&t.dataset.n===String(D.instructors.length))return;t.dataset.n=D.instructors.length;
+ t.innerHTML='<tr><th>Name</th><th>Certification (text)</th><th>Max hours per day</th>'+DAYN.map(function(d){return '<th>'+d.slice(0,3)+'</th>';}).join('')+'<th>Days off (dates)</th><th></th></tr>'+(D.instructors.length?D.instructors.map(function(I){return '<tr><td><input data-i="'+I.id+'" data-f="name" value="'+esc(I.name)+'"></td><td><input data-i="'+I.id+'" data-f="cert" value="'+esc(I.cert)+'"></td><td><input type="number" min="0" data-i="'+I.id+'" data-f="maxHours" value="'+esc(I.maxHours)+'" style="width:70px"></td>'+DAYN.map(function(d,k){return '<td><input type="checkbox" data-iday="'+I.id+'|'+k+'"'+(I.days&&I.days[k]?' checked':'')+'></td>';}).join('')+'<td><input data-i="'+I.id+'" data-f="off" value="'+esc(I.off)+'" placeholder="YYYY-MM-DD, ..." style="min-width:150px"></td><td><button class="btn del" data-deli="'+I.id+'">Remove</button></td></tr>';}).join(''):'<tr><td colspan="12" class="mut">No instructors yet.</td></tr>');}
+function renderTpl(){var t=$('tplTbl');if(t.contains(document.activeElement)&&t.dataset.n===String(D.templates.length))return;t.dataset.n=D.templates.length;
+ t.innerHTML='<tr><th>Name</th><th>Start</th><th>Minutes</th><th>Level / type</th><th>Max group per instructor</th><th>Minimum to run</th><th>Price</th><th></th></tr>'+(D.templates.length?D.templates.map(function(T){var f=function(k,type,w){return '<td><input '+(type?'type="'+type+'" ':'')+'data-p="'+T.id+'" data-f="'+k+'" value="'+esc(T[k])+'" style="min-width:'+w+'px"></td>';};return '<tr>'+f('name','',130)+f('time','time',90)+f('dur','number',60)+f('level','',110)+f('max','number',60)+f('min','number',60)+f('price','number',60)+'<td><button class="btn del" data-delp="'+T.id+'">Remove</button></td></tr>';}).join(''):'<tr><td colspan="8" class="mut">No templates yet.</td></tr>');}
+function renderWeek(){var W=weekHours(D,DATE),ws=weekStart(DATE);$('weekTitle').textContent='Instructor hours, week of '+ws;var days=[0,1,2,3,4,5,6].map(function(i){return addDays(ws,i);});
+ $('weekTbl').innerHTML='<tr><th>Instructor</th>'+days.map(function(d){return '<th class="num">'+DAYN[dow(d)].slice(0,3)+' '+d.slice(8)+'</th>';}).join('')+'<th class="num">Sessions</th><th class="num">Total hours</th></tr>'+(W.length?W.map(function(w){return '<tr><td>'+esc(w.inst.name)+'</td>'+days.map(function(d){return '<td class="num">'+(w.days[d]?Math.round(w.days[d]/6)/10:'')+'</td>';}).join('')+'<td class="num">'+w.sessions+'</td><td class="num"><b>'+Math.round(w.minutes/6)/10+'</b></td></tr>';}).join(''):'<tr><td colspan="10" class="mut">No instructors.</td></tr>');}
+function renderWait(){var t=$('waitTbl');t.innerHTML='<tr><th>Customer</th><th>Party</th><th>Level</th><th>Preferred date</th><th>Notes</th><th></th></tr>'+(D.waitlist.length?D.waitlist.map(function(w){return '<tr><td>'+esc(w.customer)+'</td><td>'+esc(w.party)+'</td><td>'+esc(w.level)+'</td><td>'+esc(w.date)+'</td><td>'+esc(w.notes)+'</td><td><button class="btn del" data-delw="'+w.id+'">Remove</button></td></tr>';}).join(''):'<tr><td colspan="6" class="mut">The wait-list is empty.</td></tr>');}
+function renderAll(){renderDay();renderInst();renderTpl();renderWeek();renderWait();}
+function forceDay(){$('sessions').dataset.key='';renderDay();}
+function dl(name,text,type){var b=new Blob([text],{type:type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(t.id==='d_date'){if(validDate(t.value)){DATE=t.value;forceDay();renderWeek();}return;}
+ if(d.s){var s=byId(D.sessions,d.s);s[d.f]=(d.f==='dur'||d.f==='max'||d.f==='min')?(t.value===''?'':num(t.value)):t.value;sv();refreshSummaries();return;}
+ if(d.b){var p=d.b.split('|'),s2=byId(D.sessions,p[0]),b=byId(s2.bookings,p[1]);if(d.f==='paid')b.paid=t.checked;else b[d.f]=d.f==='party'?(t.value===''?'':num(t.value)):t.value;sv();refreshSummaries();return;}
+ if(d.nb){DRAFTS[d.nb][d.f]=t.value;return;}
+ if(d.i){var I=byId(D.instructors,d.i);I[d.f]=d.f==='maxHours'?(t.value===''?'':num(t.value)):t.value;sv();refreshSummaries();return;}
+ if(d.iday){var q=d.iday.split('|'),I2=byId(D.instructors,q[0]);if(!I2.days)I2.days=[false,false,false,false,false,false,false];I2.days[+q[1]]=t.checked;sv();refreshSummaries();return;}
+ if(d.p){var T=byId(D.templates,d.p);T[d.f]=(d.f==='dur'||d.f==='max'||d.f==='min'||d.f==='price')?(t.value===''?'':num(t.value)):t.value;sv();$('d_tpl').dataset.x='';renderDay();return;}
+ if(d.w){WD[d.w]=t.value;}});
+document.addEventListener('change',function(e){var t=e.target,d=t.dataset;if(d.addinst&&t.value){var s=byId(D.sessions,d.addinst);s.instr.push(t.value);sv();forceDay();renderWeek();}if(d.iday||d.b){renderWeek();}if(d.s||d.i){renderWeek();}});
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['day','inst','tpl','week','wait','data','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(t.id==='d_prev'||t.id==='d_next'){DATE=addDays(DATE,t.id==='d_prev'?-1:1);forceDay();renderWeek();return;}
+ if(t.id==='d_add'){var T=byId(D.templates,$('d_tpl').value);if(!T||!validDate(DATE))return;addFromTemplate(D,T,DATE,uid());sv();forceDay();return;}
+ if(d.rminst){var p=d.rminst.split('|'),s=byId(D.sessions,p[0]);s.instr=s.instr.filter(function(x){return x!==p[1];});sv();forceDay();renderWeek();return;}
+ if(d.addb){var s2=byId(D.sessions,d.addb),dr=DRAFTS[d.addb];if(!dr.customer.trim()||!(num(dr.party)>0))return;s2.bookings.push({id:uid(),customer:dr.customer.trim(),party:Math.floor(num(dr.party)),level:s2.level,paid:false,notes:''});DRAFTS[d.addb]={customer:'',party:''};sv();forceDay();return;}
+ if(d.delb){var q=d.delb.split('|'),s3=byId(D.sessions,q[0]);s3.bookings=s3.bookings.filter(function(b){return b.id!==q[1];});sv();forceDay();return;}
+ if(d.dels){if(confirm('Delete this session?')){D.sessions=D.sessions.filter(function(x){return x.id!==d.dels;});sv();forceDay();renderWeek();}return;}
+ if(t.id==='wxBtn'){var rows=weatherCancel(D,DATE);sv();forceDay();renderWeek();$('wxMsg').textContent=rows.length?'Cancelled. '+rows.length+' booking'+(rows.length===1?'':'s')+' affected (CSV downloaded).':'Cancelled. No bookings were affected.';if(rows.length)dl('lessongrid-weather-'+DATE+'.csv',rowsToCSV(rows),'text/csv');return;}
+ if(t.id==='wxUndo'){var n=weatherRestore(D,DATE);sv();forceDay();renderWeek();$('wxMsg').textContent=n?n+' session'+(n===1?'':'s')+' restored.':'Nothing to restore.';return;}
+ if(d.deli){D.instructors=D.instructors.filter(function(x){return x.id!==d.deli;});D.sessions.forEach(function(s){s.instr=(s.instr||[]).filter(function(x){return x!==d.deli;});});$('instTbl').dataset.n='';sv();renderAll();forceDay();return;}
+ if(t.id==='addInst'){var n2=$('i_new').value.trim();if(!n2)return;D.instructors.push({id:uid(),name:n2,cert:'',maxHours:6,days:[true,true,true,true,true,true,true],off:''});$('i_new').value='';$('instTbl').dataset.n='';sv();renderAll();return;}
+ if(d.delp){D.templates=D.templates.filter(function(x){return x.id!==d.delp;});$('tplTbl').dataset.n='';sv();renderAll();return;}
+ if(t.id==='addTpl'){D.templates.push({id:uid(),name:'New template',time:'09:00',dur:60,level:'Level',max:4,min:2,price:0});$('tplTbl').dataset.n='';sv();renderAll();return;}
+ if(t.id==='addWait'){if(!WD.customer.trim()){$('w_msg').textContent='Enter the customer name.';return;}D.waitlist.push({id:uid(),customer:WD.customer.trim(),party:WD.party,level:WD.level,date:WD.date,notes:WD.notes});WD={customer:'',party:'',level:'',date:'',notes:''};Array.prototype.forEach.call(document.querySelectorAll('[data-w]'),function(i){i.value='';});$('w_msg').textContent='Added.';sv();renderWait();return;}
+ if(d.delw){D.waitlist=D.waitlist.filter(function(x){return x.id!==d.delw;});sv();renderWait();return;}
+ if(t.id==='expHours'){dl('lessongrid-hours-week-'+weekStart(DATE)+'.csv',hoursCSV(D,DATE),'text/csv');return;}
+ if(t.id==='expAll'){dl('lessongrid-bookings.csv',bookingsCSV(D),'text/csv');return;}
+ if(t.id==='expjson'){dl('lessongrid-backup.json',JSON.stringify(D,null,1),'application/json');return;}
+ if(t.id==='clearSample'){D.sessions.forEach(function(s){s.bookings=s.bookings.filter(function(b){return !b.sample;});});D.sessions=D.sessions.filter(function(s){return !s.sample;});D.instructors=D.instructors.filter(function(x){return !x.sample;});D.templates=D.templates.filter(function(x){return !x.sample;});D.waitlist=D.waitlist.filter(function(x){return !x.sample;});$('instTbl').dataset.n='';$('tplTbl').dataset.n='';sv();renderAll();forceDay();$('d_msg').textContent='Sample data removed.';}});
+$('impcsv').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var res=importBookings(D,r.result,uid);if(res.error)$('d_msg').textContent=res.error;else{$('d_msg').textContent='Added '+res.added+' booking'+(res.added===1?'':'s')+(res.skipped?', skipped '+res.skipped+' row'+(res.skipped===1?'':'s')+' (no matching session or invalid)':'')+'.';sv();forceDay();}};r.readAsText(f);e.target.value='';});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.sessions&&x.instructors&&x.templates){D=x;['waitlist'].forEach(function(k){if(!D[k])D[k]=[];});if(!D.S)D.S={};sv();$('instTbl').dataset.n='';$('tplTbl').dataset.n='';renderAll();forceDay();$('d_msg').textContent='Backup restored.';}else $('d_msg').textContent='That file is not a LessonGrid backup.';}catch(err){$('d_msg').textContent='Could not read that file.';}};r.readAsText(f);e.target.value='';});
+renderAll();
+</script></body></html>

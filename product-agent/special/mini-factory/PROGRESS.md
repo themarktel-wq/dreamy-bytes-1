@@ -1,0 +1,33 @@
+# Mini-factory PROGRESS (update at every push; a wake-up should read this first)
+
+Branch: claude/brave-shannon-wlas1c (never open a PR; never touch product-agent/daily lanes). Output dir (gitignored, zips/manifests committed with git add -f): out/
+Generator: gen/ (engine.py, build_batch.py, build_v3.py value layer, run_batch.py for batch>=4, qa_batch.py, visual_qa.py, value_check.py, make_bundles2.py, qa_bundles.py, upgrade_pack.py). Strategy/dedup: STRATEGY/ (check_unique.py).
+
+## Done
+- BATCH-01 300 (v1 quality; 30 upgraded in BATCH-01-v2), BATCH-02 300 premium, BATCH-03 325, BUNDLES-01 69 bundles, UPGRADE-PACK 115 products (v3 value layer: worked example, help, Urdu headers, quick-start, filled example, low-ink PDF, USAGE-GUIDE.pdf).
+- Total unique (type,niche) products: 925. check_unique over all manifests must stay at 0 violations (niche cap 25, type cap 12/8).
+
+## Standing order (from user via parent)
+Run autonomously, quality first, loop: BATCH-04 (new niches/types with v3 layer) -> BUNDLES-02 (15-25, no product in >3 bundles overall; BUNDLES-01 already used up to 3 on 595 products, see BUNDLE-MAP.csv) -> BATCH-05+ only while genuinely NEW valid combos exist. After each ~100 products/pack: commit+push, zip (<=30MB, unzip -tq), send_message parent with paths/counts/tested-untested.
+
+## Next
+- BATCH-04: new niches in gen/niche_data4.txt (group|pk in line), new types in gen/types_extra.txt + gen/t8.py, rules in gen/rules4.py, run `python3 -I gen/run_batch.py 4`.
+
+## Known issues / honest limits
+- Real Excel and real Google Sheets not tested (LibreOffice only). Urdu headings limited to 16 confident words.
+- Cheat-sheet facts not independently verified. Prices are proposals. Nothing imported into the vault.
+
+## BATCH-04 (done)
+482 products (7 categories), zips out/BATCH-04-part1..3.zip (<=26 MB, unzip -tq OK). Gates: LibreOffice recalc 0 errors (343 xlsx, 32k formulas), docx->pdf 140/140, value check 0 problems, check_unique 0 violations, visual QA every 4th at 110 dpi (VIEW-*.png). Not tested: real Excel/Google Sheets. Home and Family quota was short (taxonomy exhausted). Next: BUNDLES-02.
+
+## BUNDLES-02 (done)
+18 bundles in out/BUNDLES-02 (zip out/BUNDLES-02.zip, 16 MB, unzip -tq OK); 151/198 members from BATCH-04; max reuse 3 across both bundle sets. Next: BATCH-05 only if capacity check finds genuinely new valid combos (needs new niches/types).
+
+## BATCH-05 (done)
+287 products (leftover valid combos in checklist/cheat-sheet/content/health/kids types; 25 nonsense combos filtered after visual review, 1 more dropped by value check). Zips out/BATCH-05-part1..3.zip. Gates: LO recalc 0 errors (73 xlsx), docx->pdf 211/211, value check 0 problems, check_unique 0 violations, visual QA every 4th @110dpi (VIEW-05 shows one product since dropped). Curated valid combos are now exhausted; BATCH-06 needs genuinely new niches+types.
+
+## Capacity check after BATCH-05
+193 builders; 69 types are at the 12-per-type cap and only ~124 have any room, mostly 1-5 slots in kids/event/health types that do not fit the remaining niches. Further products would need NEW types AND new niches together (about 10+ builders, 16 niches ~ 120-150 products). That is BATCH-06 if wanted: not started, to avoid padding. Totals: 1,694 unique products, 87 bundles, 115 upgrades.
+
+## BATCH-06 (done)
+135 products from 12 NEW functionally-distinct types (qist instalments, worker wages, supplier quote comparison, savings goals, zakat worksheet, warranty register, job-offer comparison, project milestones, loan schedule, trip budget, salah/Quran tracker, meeting actions) + 11 new niches. zip out/BATCH-06.zip. Gates: LO recalc 0 errors (127 xlsx, 21.6k formulas), value check 0 problems, check_unique 0, loan PMT/FV schedule verified by hand (500k/14%/24m = 24,006). Loan/zakat defaults now vary per niche (was clone risk). Next: final consolidation (MANIFEST-ALL, LISTING-COPY, QUALITY-NOTES).

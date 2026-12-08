@@ -1,0 +1,6732 @@
+{
+"udhaar-ledger-chai-juice-stall": [
+[
+"Main sheet with 9 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 4 key column(s)",
+{
+"t": "urdu",
+"min": 4
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"udhaar-ledger-fabric-cloth-merchant": [
+[
+"Main sheet with 9 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 4 key column(s)",
+{
+"t": "urdu",
+"min": 4
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"udhaar-ledger-hardware-shop": [
+[
+"Main sheet with 9 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 4 key column(s)",
+{
+"t": "urdu",
+"min": 4
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"daily-cash-book-ac-technician": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 3 key column(s)",
+{
+"t": "urdu",
+"min": 3
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"daily-cash-book-car-rental-owner": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 3 key column(s)",
+{
+"t": "urdu",
+"min": 3
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"daily-cash-book-courier-agent": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 3 key column(s)",
+{
+"t": "urdu",
+"min": 3
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"invoice-simple-courier-agent": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"invoice-simple-frozen-food-seller": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"invoice-simple-makeup-artist": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"quotation-estimate-auto-workshop": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"quotation-estimate-construction-contractor": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"quotation-estimate-packers-and-movers": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"order-tracker-fabric-cloth-merchant": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 5 key column(s)",
+{
+"t": "urdu",
+"min": 5
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"order-tracker-frozen-food-seller": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 5 key column(s)",
+{
+"t": "urdu",
+"min": 5
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"order-tracker-instagram-clothing-seller": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 4 key column(s)",
+{
+"t": "urdu",
+"min": 4
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"cod-reconciliation-daraz-seller": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"cod-reconciliation-fabric-cloth-merchant": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"cod-reconciliation-frozen-food-seller": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"stock-sheet-chai-juice-stall": [
+[
+"Main sheet with 8 realistic example rows, 3 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"stock-sheet-fabric-cloth-merchant": [
+[
+"Main sheet with 8 realistic example rows, 3 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"stock-sheet-frozen-food-seller": [
+[
+"Main sheet with 8 realistic example rows, 3 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"pricing-calculator-home-chef-tiffin-service": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"pricing-calculator-instagram-clothing-seller": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"pricing-calculator-kiryana-general-store": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"break-even-calculator-ac-technician": [
+[
+"Main sheet with 8 realistic example rows, 0 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"break-even-calculator-beauty-parlour": [
+[
+"Main sheet with 8 realistic example rows, 0 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"break-even-calculator-courier-agent": [
+[
+"Main sheet with 8 realistic example rows, 0 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"weekly-sales-summary-chai-juice-stall": [
+[
+"Main sheet with 10 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"weekly-sales-summary-fabric-cloth-merchant": [
+[
+"Main sheet with 10 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"weekly-sales-summary-hardware-shop": [
+[
+"Main sheet with 10 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"customer-database-chai-juice-stall": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"customer-database-laundry-dry-cleaner": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"customer-database-makeup-artist": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"income-expense-ledger-ac-technician": [
+[
+"Main sheet with 12 realistic example rows, 0 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"income-expense-ledger-beauty-parlour": [
+[
+"Main sheet with 12 realistic example rows, 0 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"income-expense-ledger-courier-agent": [
+[
+"Main sheet with 12 realistic example rows, 0 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"committee-tracker-beauty-parlour": [
+[
+"Main sheet with 10 realistic example rows, 2 calculated columns and 6 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"committee-tracker-hostel-student": [
+[
+"Main sheet with 10 realistic example rows, 2 calculated columns and 6 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"committee-tracker-kiryana-general-store": [
+[
+"Main sheet with 10 realistic example rows, 2 calculated columns and 6 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"class-fee-tracker-academy-coaching-centre-owner": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 6 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"class-fee-tracker-cricket-academy-coach": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 6 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"class-fee-tracker-home-tuition-teacher": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 6 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"attendance-register-academy-coaching-centre-owner": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 15 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"attendance-register-cricket-academy-coach": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 15 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"attendance-register-home-tuition-teacher": [
+[
+"Main sheet with 8 realistic example rows, 2 calculated columns and 15 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"membership-tracker-academy-coaching-centre-owner": [
+[
+"Main sheet with 9 realistic example rows, 2 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"membership-tracker-beauty-parlour": [
+[
+"Main sheet with 9 realistic example rows, 2 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"membership-tracker-cricket-academy-coach": [
+[
+"Main sheet with 9 realistic example rows, 2 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"lead-tracker-construction-contractor": [
+[
+"Main sheet with 9 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"lead-tracker-hostel-owner": [
+[
+"Main sheet with 9 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"lead-tracker-instagram-clothing-seller": [
+[
+"Main sheet with 9 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 9
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"job-card-auto-workshop": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "job-card-auto-workshop.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "job-card-auto-workshop-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "job-card-auto-workshop.docx"
+}
+],
+[
+"Intake and handover fields",
+{
+"t": "none"
+}
+],
+[
+"Work tick list from your own items",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"job-card-laundry-dry-cleaner": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "job-card-laundry-dry-cleaner.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "job-card-laundry-dry-cleaner-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "job-card-laundry-dry-cleaner.docx"
+}
+],
+[
+"Intake and handover fields",
+{
+"t": "none"
+}
+],
+[
+"Work tick list from your own items",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"job-card-printing-photocopy-shop": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "job-card-printing-photocopy-shop.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "job-card-printing-photocopy-shop-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "job-card-printing-photocopy-shop.docx"
+}
+],
+[
+"Intake and handover fields",
+{
+"t": "none"
+}
+],
+[
+"Work tick list from your own items",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"tenant-record-hostel-owner": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"tenant-record-landlord-rental-owner": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"tenant-record-property-dealer": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"occupancy-sheet-hostel-owner": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"occupancy-sheet-landlord-rental-owner": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"occupancy-sheet-guest-house-hotel": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 3 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"ingredient-costing-chai-juice-stall": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"ingredient-costing-home-chef-tiffin-service": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"ingredient-costing-mithai-sweets-shop": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"menu-engineering-frozen-food-seller": [
+[
+"Main sheet with 8 realistic example rows, 3 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"menu-engineering-home-chef-tiffin-service": [
+[
+"Main sheet with 8 realistic example rows, 3 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"menu-engineering-takeaway-karahi-biryani": [
+[
+"Main sheet with 8 realistic example rows, 3 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"wastage-log-frozen-food-seller": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"wastage-log-kiryana-general-store": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"exam-revision-tracker-ca-acca-student": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"exam-revision-tracker-css-aspirant": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"exam-revision-tracker-ecat-nust-entry-aspirant": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"past-paper-log-ca-acca-student": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"past-paper-log-css-aspirant": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"past-paper-log-mdcat-aspirant": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"syllabus-tracker-ca-acca-student": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"syllabus-tracker-css-aspirant": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"syllabus-tracker-ecat-nust-entry-aspirant": [
+[
+"Main sheet with 12 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"study-timetable-ca-acca-student": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "study-timetable-ca-acca-student.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "study-timetable-ca-acca-student-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "study-timetable-ca-acca-student.docx"
+}
+],
+[
+"Rotation of 7 subjects across 3 daily slots",
+{
+"t": "none"
+}
+],
+[
+"Exam countdown table",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"study-timetable-css-aspirant": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "study-timetable-css-aspirant.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "study-timetable-css-aspirant-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "study-timetable-css-aspirant.docx"
+}
+],
+[
+"Rotation of 7 subjects across 3 daily slots",
+{
+"t": "none"
+}
+],
+[
+"Exam countdown table",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"study-timetable-ecat-nust-entry-aspirant": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "study-timetable-ecat-nust-entry-aspirant.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "study-timetable-ecat-nust-entry-aspirant-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "study-timetable-ecat-nust-entry-aspirant.docx"
+}
+],
+[
+"Rotation of 7 subjects across 3 daily slots",
+{
+"t": "none"
+}
+],
+[
+"Exam countdown table",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"assignment-tracker-ca-acca-student": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"assignment-tracker-hostel-student": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"assignment-tracker-bba-mba-student": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"gradebook-academy-coaching-centre-owner": [
+[
+"Main sheet with 12 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"gradebook-home-tuition-teacher": [
+[
+"Main sheet with 12 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"gradebook-online-quran-tutor": [
+[
+"Main sheet with 12 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"wedding-budget-couple-planning-wedding": [
+[
+"Main sheet with 12 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"wedding-budget-event-decorator": [
+[
+"Main sheet with 12 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"wedding-budget-joint-family-household": [
+[
+"Main sheet with 11 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 11
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"guest-list-couple-planning-wedding": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"guest-list-joint-family-household": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"guest-list-wedding-planner": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"vendor-contact-sheet-couple-planning-wedding": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"vendor-contact-sheet-event-decorator": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"vendor-contact-sheet-joint-family-household": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"seating-plan-couple-planning-wedding": [
+[
+"Main sheet with 12 realistic example rows, 0 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"seating-plan-joint-family-household": [
+[
+"Main sheet with 12 realistic example rows, 0 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"seating-plan-marquee-banquet-owner": [
+[
+"Main sheet with 12 realistic example rows, 0 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"catering-quantity-caterer": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"catering-quantity-couple-planning-wedding": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 1 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 1
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"wedding-checklist-joint-family-household": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "wedding-checklist-joint-family-household.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "wedding-checklist-joint-family-household-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "wedding-checklist-joint-family-household.docx"
+}
+],
+[
+"Six countdown stages with tick boxes",
+{
+"t": "none"
+}
+],
+[
+"A section of tasks for joint families",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"guest-list-newlyweds": [
+[
+"Main sheet with 10 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 2 key column(s)",
+{
+"t": "urdu",
+"min": 2
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"wedding-checklist-newlyweds": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "wedding-checklist-newlyweds.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "wedding-checklist-newlyweds-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "wedding-checklist-newlyweds.docx"
+}
+],
+[
+"Six countdown stages with tick boxes",
+{
+"t": "none"
+}
+],
+[
+"A section of tasks for newlyweds",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"wedding-budget-newlyweds": [
+[
+"Main sheet with 11 realistic example rows, 2 calculated columns and 0 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 11
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"function-timeline-joint-family-household": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "function-timeline-joint-family-household.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "function-timeline-joint-family-household-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "function-timeline-joint-family-household.docx"
+}
+],
+[
+"3 stage tables (Preparation, Event, Wrap-up)",
+{
+"t": "none"
+}
+],
+[
+"Time, activity, owner and notes columns",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"function-timeline-newlyweds": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "function-timeline-newlyweds.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "function-timeline-newlyweds-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "function-timeline-newlyweds.docx"
+}
+],
+[
+"3 stage tables (Preparation, Event, Wrap-up)",
+{
+"t": "none"
+}
+],
+[
+"Time, activity, owner and notes columns",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"vendor-contact-sheet-newlyweds": [
+[
+"Main sheet with 8 realistic example rows, 1 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 8
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"gift-register-eid-planner": [
+[
+"Main sheet with 10 realistic example rows, 0 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"party-planner-joint-family-household": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "party-planner-joint-family-household.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "party-planner-joint-family-household-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "party-planner-joint-family-household.docx"
+}
+],
+[
+"Plan table with owner, cost, done",
+{
+"t": "none"
+}
+],
+[
+"Timeline and notes",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"party-planner-parent-of-school-kids": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "party-planner-parent-of-school-kids.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "party-planner-parent-of-school-kids-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "party-planner-parent-of-school-kids.docx"
+}
+],
+[
+"Plan table with owner, cost, done",
+{
+"t": "none"
+}
+],
+[
+"Timeline and notes",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"gift-register-joint-family-household": [
+[
+"Main sheet with 10 realistic example rows, 0 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"party-planner-working-mother": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "party-planner-working-mother.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "party-planner-working-mother-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "party-planner-working-mother.docx"
+}
+],
+[
+"Plan table with owner, cost, done",
+{
+"t": "none"
+}
+],
+[
+"Timeline and notes",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"party-planner-homemaker": [
+[
+"1-page quick-start at the front",
+{
+"t": "file",
+"name": "party-planner-homemaker.pdf"
+}
+],
+[
+"Blank printable pages (A4) for everyday use, in colour and as a black-and-white low-ink PDF",
+{
+"t": "file",
+"name": "party-planner-homemaker-lowink.pdf"
+}
+],
+[
+"Editable Word file to change wording, items or add your logo",
+{
+"t": "file",
+"name": "party-planner-homemaker.docx"
+}
+],
+[
+"Plan table with owner, cost, done",
+{
+"t": "none"
+}
+],
+[
+"Timeline and notes",
+{
+"t": "none"
+}
+],
+[
+"Filled-in example page after the blank pages",
+{
+"t": "pdf_pages",
+"min": 3
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"gift-register-newlyweds": [
+[
+"Main sheet with 10 realistic example rows, 0 calculated columns and 2 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 10
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Urdu second-line headings on 1 key column(s)",
+{
+"t": "urdu",
+"min": 1
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+],
+"seating-plan-newlyweds": [
+[
+"Main sheet with 12 realistic example rows, 0 calculated columns and 1 dropdown columns",
+{
+"t": "xlsx_rows",
+"min": 12
+}
+],
+[
+"Dashboard sheet: KPI cards and 2 chart(s) built from your entries, ready to print for a client or boss",
+{
+"t": "xlsx_charts",
+"min": 2
+}
+],
+[
+"Worked example sheet: the same table filled in end to end with a reading guide",
+{
+"t": "sheet",
+"name": "Worked example"
+}
+],
+[
+"Help sheet: start-fresh steps, common mistakes, FAQ and related files",
+{
+"t": "sheet",
+"name": "Help"
+}
+],
+[
+"Start-here sheet: how to use, 5 tips and an as-of date cell",
+{
+"t": "sheet",
+"name": "Start here"
+}
+],
+[
+"A4 landscape print setup with repeating header and page footer",
+{
+"t": "print"
+}
+],
+[
+"Red/amber/green colour flags and dropdown/number validation",
+{
+"t": "xlsx_flags"
+}
+],
+[
+"1-page USAGE-GUIDE.pdf: what you get, 5 steps, common mistakes",
+{
+"t": "file",
+"name": "USAGE-GUIDE.pdf"
+}
+]
+]
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261205-B06",
+  "name": "SEO Content Brief Builder",
+  "slug": "seo-content-brief-builder",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass, Playwright 34 checks (Chromium only); clipboard bug found and fixed"
+ },
+ {
+  "id": "d20261205-B07",
+  "name": "Creative Test Tracker with Naming Builder",
+  "slug": "creative-test-tracker-with-naming-builder",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass, Playwright 30 checks (Chromium only)"
+ },
+ {
+  "id": "d20261205-B08",
+  "name": "Client Onboarding and Expectations Pack for Ad Managers",
+  "slug": "client-onboarding-and-expectations-pack-for-ad-managers",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "QA pass: opens, PDF 8 pages, no placeholder text; no legal/financial review"
+ },
+ {
+  "id": "d20261205-B09",
+  "name": "Website Design Agreement and Revision Rules Pack",
+  "slug": "website-design-agreement-and-revision-rules-pack",
+  "state": "delivered",
+  "type": "docx",
+  "software": false,
+  "note": "QA pass: opens, PDF 11 pages, no placeholder text; no legal review"
+ },
+ {
+  "id": "d20261205-B10",
+  "name": "Content Chaser: Client Asset Tracker with Auto-Shifting Launch Date",
+  "slug": "content-chaser-client-asset-tracker-with-auto-shifting-launch-date",
+  "state": "delivered",
+  "type": "html tool",
+  "software": true,
+  "note": "QA pass, Playwright 30 checks (Chromium only)"
+ }
+]
