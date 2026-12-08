@@ -1,0 +1,319 @@
+[
+ {
+  "id": "d20261208-C01",
+  "niche": "student societies",
+  "type": "single-file-html-app-or-builder",
+  "name": "SocietyBudget: Event Budget and Funding Request Builder",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Builds an event budget with confirmed vs hoped income kept separate, quote references per cost line, surplus check and a printable funding request.",
+  "persona": "Student society treasurer or events officer.",
+  "pain_points": [
+   "Guides warn against budgeting on hopeful funding and for aiming at a small surplus",
+   "Funding requests need quotes or receipts"
+  ],
+  "pitch_points": [
+   "Never budget on hopeful money",
+   "Print-ready funding request",
+   "Surplus/deficit warning"
+  ],
+  "spec": "Single HTML file, localStorage + JSON export. Income lines (source, amount, status confirmed/hoped), cost lines (item, amount, quote ref, supplier), totals: confirmed-only surplus, with-hoped surplus, warning if confirmed-only < 0, target buffer % editable. Print funding request page with event details. Tests: totals, warning logic, print.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C02",
+  "niche": "student societies",
+  "type": "docx-pdf-doc-template",
+  "name": "Treasurer Handover Pack: Lessons Learned, Deadlines and Year-End Checklist",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Short handover templates: one-page lessons learned, accounts and contacts list (no passwords; use a password manager), deadline calendar and year-end report checklist.",
+  "persona": "Outgoing and incoming society treasurers.",
+  "pain_points": [
+   "Typical handover is a hurried conversation and a sheet of logins; nobody reads a 30-page doc (UK guide)",
+   "Missed year-end report can end funding"
+  ],
+  "pitch_points": [
+   "One-page handover",
+   "Deadline calendar",
+   "Checklist"
+  ],
+  "spec": "python-docx: lessons learned one-pager, accounts and contacts table (explicit 'no passwords here'), annual calendar table, year-end report checklist, transition meeting agenda, recurring costs list. Generic, not tied to one university; note 'check your students' union rules'.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261208-C03",
+  "niche": "student societies",
+  "type": "excel-google-sheets-template",
+  "name": "Society Ledger: Events, Receipts and Bank Reconciliation",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Event-by-event income and expense ledger with receipt flag, bank reconciliation and year-end summary.",
+  "persona": "Treasurers of small societies.",
+  "pain_points": [
+   "Tracking expenditure is a big part of the job (Galway guide)",
+   "Documentation needed for funding"
+  ],
+  "pitch_points": [
+   "Reconcile to bank",
+   "Missing receipts list",
+   "Year-end summary"
+  ],
+  "spec": "Sheets: Transactions (date, event, type, category, amount, receipt Y/N, ref), Bank (date, amount, matched Y/N), Events summary, Missing receipts, Year-end summary. Data validation. 40 sample rows.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C04",
+  "niche": "student societies",
+  "type": "excel-google-sheets-template",
+  "name": "Dues and Member Roster Tracker",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Paid/unpaid dues, member contact and role roster with committee list and renewal view.",
+  "persona": "Small societies without paid club software.",
+  "pain_points": [
+   "Dues platforms start around $600/year for one student-club vendor (verify)"
+  ],
+  "pitch_points": [
+   "Free-of-subscription alternative",
+   "Renewals list"
+  ],
+  "spec": "Sheets: Members (id, name placeholder, email, joined, dues due, paid, method), Committee, Summary (paid %, outstanding, income). Privacy note: follow university data rules. Sample fake data.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261208-C05",
+  "niche": "student societies",
+  "type": "n8n-workflows",
+  "name": "Receipt Chase and Deadline Reminder n8n Flow",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Reminds the treasurer and event leads about expenses lacking receipts and upcoming reporting deadlines from a sheet.",
+  "persona": "Societies with multiple spenders.",
+  "pain_points": [
+   "Receipts and report deadlines missed"
+  ],
+  "pitch_points": [
+   "Fewer missing receipts",
+   "Deadline alerts"
+  ],
+  "spec": "n8n JSON: Schedule weekly -> Sheets read expenses (receipt flag) and deadlines table -> IF receipt missing > N days -> email event lead; IF deadline within X days -> email committee; weekly digest. Sample sheets, README, simulator test only.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C06",
+  "niche": "sports leagues",
+  "type": "single-file-html-app-or-builder",
+  "name": "LeagueFee Planner: Per-Team and Per-Player Fee Calculator",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Totals fixed and variable costs (fields, officials, insurance, trophies, software, processing) to give break-even teams and fee per team or per player.",
+  "persona": "Volunteer or for-profit rec league organizer.",
+  "pain_points": [
+   "Fixed costs stay flat, variable rise per team; processing fees reduce what is kept (sources)"
+  ],
+  "pitch_points": [
+   "Know the fee to charge",
+   "Break-even teams",
+   "Sponsor impact"
+  ],
+  "spec": "Single HTML file. Inputs: games per team, teams, field cost per game, officials per game and fee per official (editable; sources cite $25-50 per game), insurance, software, trophies/shirts, processing % + fixed, sponsorship income, target surplus. Output: cost per team, break-even teams, fee per team and per player (roster size), scenario table. localStorage, print. Tests.",
+  "score_40": 29,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C07",
+  "niche": "sports leagues",
+  "type": "single-file-html-app-or-builder",
+  "name": "FixtureMaker: Round-Robin Schedule Builder with Byes and Slots",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Generates round-robin fixtures for any number of teams with byes, field slots and times, exportable to CSV and printable.",
+  "persona": "League organizers scheduling by hand.",
+  "pain_points": [
+   "Editing schedules is cumbersome in league software (review summary)"
+  ],
+  "pitch_points": [
+   "Fair schedule",
+   "CSV export",
+   "Print per team"
+  ],
+  "spec": "Single HTML file. Teams list, rounds (single/double), fields and slot times, start date, weekday. Circle-method algorithm with bye handling; home/away balance; output by round, by team; CSV; print. Tests: every pair meets once, byes \u22641 per round, 3-24 teams.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C08",
+  "niche": "sports leagues",
+  "type": "excel-google-sheets-template",
+  "name": "League Treasurer Sheet: Registrations, Payments and Outstanding Balances",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Tracks team and player registrations vs payments collected, outstanding by team, refunds and processing costs.",
+  "persona": "League treasurers.",
+  "pain_points": [
+   "No source on dues reconciliation; league software pricing and fees vary (2-4% claims unverified)"
+  ],
+  "pitch_points": [
+   "Outstanding list",
+   "Net after fees"
+  ],
+  "spec": "Sheets: Teams, Registrations (team, player, fee, discount), Payments (date, team, amount, method, fee), Outstanding by team, Season summary. Sample 8 teams.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C09",
+  "niche": "sports leagues",
+  "type": "excel-google-sheets-template",
+  "name": "Referee Assignment and Pay Sheet",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Games list with referee assignments, fee per game and payout status.",
+  "persona": "League coordinators paying officials.",
+  "pain_points": [
+   "Officials are paid separately per game (city program example)"
+  ],
+  "pitch_points": [
+   "Payout summary",
+   "Conflict check"
+  ],
+  "spec": "Sheets: Officials, Games (date, field, teams, ref1, ref2, fee), Payouts (per official total, paid status), Conflict flag if official double-booked at same time. Sample season.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C10",
+  "niche": "sports leagues",
+  "type": "excel-google-sheets-template",
+  "name": "Concession Stand Shift and Cash Reconciliation Log",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Volunteer shifts for concession stands with two-person cash count and sales vs cash variance.",
+  "persona": "League concession managers.",
+  "pain_points": [
+   "Concession manager schedules volunteers and reviews sales (Little League guide)"
+  ],
+  "pitch_points": [
+   "Variance per shift",
+   "Volunteer coverage"
+  ],
+  "spec": "Sheets: Shifts (date, slot, volunteer, count1, count2, float), Sales (items/POS total), Variance (expected vs counted, flags > editable), Coverage grid. Sample.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C11",
+  "niche": "church and charity admin",
+  "type": "excel-google-sheets-template",
+  "name": "Giving Records Tracker: Gifts, Declarations and Annual Statements (Records Only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Gift-per-row record with channel, declaration-on-file flag, receipts issued or cancelled and per-donor annual statement. Records tool only; not tax advice.",
+  "persona": "Church or small charity administrators.",
+  "pain_points": [
+   "Records live in one notebook or spreadsheet (Tithely)",
+   "Receipts manual and error-prone; declarations needed (HMRC guidance via Zeffy)"
+  ],
+  "pitch_points": [
+   "Annual statements",
+   "Receipt register"
+  ],
+  "spec": "Sheets: Donors (id, name, address placeholder), Gifts (date, donor, amount, channel, fund, declaration on file Y/N, receipt no, receipt status), Statements (donor and year dropdown), Fund summary. Disclaimer: rules vary by country; check local regulator. Sample fake data.",
+  "score_40": 26,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261208-C12",
+  "niche": "church and charity admin",
+  "type": "single-file-html-app-or-builder",
+  "name": "VolunteerRota: Role Grid, Swaps and Burnout Check",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Role-by-date rota with swap requests, a printable list and a count of shifts per volunteer to spot overload.",
+  "persona": "Church and charity volunteer coordinators.",
+  "pain_points": [
+   "Volunteer scheduling is a core admin problem (Breeze); coordinator burnout"
+  ],
+  "pitch_points": [
+   "Printable rota",
+   "Overload warning"
+  ],
+  "spec": "Single HTML file. Roles, dates, volunteers list; assign grid; swap; per-volunteer shift count with editable limit; print rota; CSV export; localStorage. Tests.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C13",
+  "niche": "church and charity admin",
+  "type": "single-file-html-app-or-builder",
+  "name": "EventNet: Fundraising Event Cost per Dollar Raised Calculator",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Breaks event income into tickets, sponsorship and auction and costs including platform fees, then shows cost per dollar raised vs common guidelines.",
+  "persona": "Charity committee planning events.",
+  "pain_points": [
+   "Event cost guideline about $0.50 per $1; platform 4% adds $0.04 (sources)"
+  ],
+  "pitch_points": [
+   "Net raised",
+   "Cost per dollar"
+  ],
+  "spec": "Single HTML file. Revenue streams, cost lines, platform/processing %, output: gross, net, cost per dollar raised, comparison to editable guideline (default shown as source example), per-stream view, print. Tests.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261208-C14",
+  "niche": "church and charity admin",
+  "type": "excel-google-sheets-template",
+  "name": "Grant Deadline, Board Action and Volunteer Hours Tracker",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "One workbook for grant deadlines, board action items from minutes and volunteer hours totals.",
+  "persona": "Small charity administrators.",
+  "pain_points": [
+   "No combined minutes/grants/hours file found"
+  ],
+  "pitch_points": [
+   "Deadline view",
+   "Action items by owner"
+  ],
+  "spec": "Sheets: Grants (funder, amount, deadline, status), Actions (meeting date, action, owner, due, status), Volunteer hours (date, volunteer, hours, activity), Dashboard. Sample.",
+  "score_40": 25,
+  "confidence": "medium"
+ }
+]
