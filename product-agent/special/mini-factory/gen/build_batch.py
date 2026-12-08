@@ -34,6 +34,16 @@ ONLY = {
 NOT = {'guest-list': {'florist', 'event-decorator', 'marquee-banquet-owner'}, 'wedding-checklist': {'corporate-event-organiser', 'birthday-party-planner'}, 'wedding-budget': {'corporate-event-organiser', 'birthday-party-planner'}, 'function-timeline': {'florist'},
        'opening-closing': {'ride-hailing-driver'}, 'handover-checklist': {'ride-hailing-driver'}, 'launch-checklist': {n for n in NICHES if NICHES[n]['group'] == 'students'}, 'feedback-form': {'nurse'}, 'lead-tracker': set(),
        'sop-template': set(), 'complaint-log': set(), 'analytics-log': OFFER_BAD, 'content-calendar-30': OFFER_BAD}
+for _t in ('wedding-checklist','wedding-budget','guest-list','function-timeline','vendor-contact-sheet','event-run-sheet','decor-brief','booking-form-event'): NOT.setdefault(_t,set()).add('eid-planner')
+HOME_G = {n for n in NICHES if NICHES[n]['group'] == 'home'} | {'couple-planning-wedding'}
+for _t in ('analytics-log','complaint-log','content-calendar-30','feedback-form','season-peak-planner','sop-template','service-menu','client-intake-form','lead-tracker','daily-rate-card','post-idea-bank','caption-templates','pricing-factors','reels-script-planner','message-templates','handover-checklist','opening-closing','safety-walkthrough','daily-cash-book','stock-sheet','launch-checklist','maintenance-schedule'):
+    NOT.setdefault(_t, set()).update(HOME_G)
+for _t in ('wedding-checklist','wedding-budget','guest-list','function-timeline','vendor-contact-sheet','event-run-sheet','decor-brief','booking-form-event'):
+    NOT.setdefault(_t, set()).update({'ramadan-household','new-parent','homemaker','eid-planner','working-mother','parent-of-school-kids'})
+for _t in ('process-cheatsheet','weekly-planner','goal-90day','habit-30day','habit-web','pomodoro-timer'): NOT.setdefault(_t, set()).add('eid-planner')
+for _t in ('caption-templates','post-idea-bank','reels-script-planner','content-calendar-30','analytics-log'): NOT.setdefault(_t, set()).add('ride-hailing-driver')
+EV = {n for n in NICHES if NICHES[n]['group'] == 'events'} | {'couple-planning-wedding', 'joint-family-household', 'newlyweds'}
+for _t in ('wedding-checklist','wedding-budget','guest-list','function-timeline','vendor-contact-sheet','event-run-sheet','decor-brief','booking-form-event'): ONLY[_t] = EV
 KIDS = {'reward-chart', 'maths-drill', 'reading-log-kids', 'weekly-timetable-kids', 'homework-planner', 'kids-allowance'}
 KID_OK = {n for n in NICHES if NICHES[n]['group'] in ('teachers', 'home')} - KIDS_BAD - {'eid-planner'}
 def allowed(t, n):
@@ -73,7 +83,7 @@ def select(quota, used_pairs):
 
 def slugify(t, n): return re.sub(r'[^a-z0-9]+', '-', f'{t}-{n}'.lower()).strip('-')
 def build_one(out_root, t, nid):
-    n = NICHES[nid]; ty = dict(TYPES[t]); kind, fn = REG[t]; title = f"{ty['name']} for {n['aud']}"; slug = slugify(t, nid); d = f'{out_root}/{slug}'
+    n = NICHES[nid]; ty = dict(TYPES[t]); kind, fn = REG[t]; nm_ = ty['name'] if not (t == 'function-timeline' and nid not in ('couple-planning-wedding', 'wedding-planner', 'newlyweds', 'joint-family-household', 'marquee-banquet-owner')) else 'Function Timeline'; ty['name'] = nm_; title = f"{nm_} for {n['aud']}"; slug = slugify(t, nid); d = f'{out_root}/{slug}'
     os.makedirs(d, exist_ok=True); res = fn(n); files = []
     if kind == 'xlsx':
         f = f'{d}/{slug}.xlsx'; engine.xlsx(f, title, n, res); files.append(f); content = json.dumps(res, sort_keys=True, default=str); feats = ['Working formulas that update as you type', 'Drop-downs and a summary where useful', 'Sample rows in grey italics to show how to fill it in'] ; fm = ['xlsx']

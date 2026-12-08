@@ -59,7 +59,7 @@ def _(n):
     rows = [[w, g, amt(n, i, 1000, 12000, 500), 0 if i % 2 else amt(n, i, 500, 6000, 500), None, 'Done' if i % 3 == 0 else 'To buy'] for i, (w, g) in enumerate(people)]
     return dict(sheet='Eid plan', howto=['1. List everyone you buy for or give eidi to.', '2. Set a budget per person and enter what you have already spent.', '3. Remaining and the total vs your overall cap are calculated.'],
         cols=[('For', 'text'), ('What', 'text'), ('Budget Rs', 'money'), ('Spent Rs', 'money'), ('Left Rs', 'f', '=IF({For}="","",{Budget Rs}-{Spent Rs})', 'money'), ('Status', 'list', ['To buy', 'Done'])],
-        rows=rows, blanks=25, totals={'Budget Rs': 'sum', 'Spent Rs': 'sum', 'Left Rs': 'sum'}, extra_sheets=[('Cap check', [('Your overall Eid cap Rs (type it in B2)', 60000), ('Planned total', '=SUM({Budget Rs})'), ('Over / under cap', '=B2-B3')])])
+        rows=rows, blanks=25, totals={'Budget Rs': 'sum', 'Spent Rs': 'sum', 'Left Rs': 'sum'}, extra_sheets=[('Cap check', [('Your overall Eid cap Rs (type it in B1)', 60000), ('Planned total', '=SUM({Budget Rs})'), ('Over / under cap', '=B1-B2')])])
 @reg('ramadan-budget', 'xlsx')
 def _(n):
     cats = n['costs'] + ['Zakat / sadaqah (your own intention)', 'Eid preparations', 'Utilities (higher in summer)']
