@@ -1,0 +1,21 @@
+Study and Education|ielts-band-tracker|IELTS Practice Band Tracker|xlsx|199|logs each practice test with four skill bands and the overall band (average rounded to the nearest half band)
+Study and Education|abroad-application-tracker|University Application Tracker (Abroad)|xlsx|249|tracks each university: program, deadline, fee, documents and status with days-left flags
+Career and Resume|visa-document-tracker|Visa and Travel Document Tracker|xlsx|199|tracks each document needed for a visa with source, status, expiry and a readiness score
+Career and Resume|sop-statement-worksheet|Statement of Purpose Worksheet|docx,pdf|149|guided prompts and a paragraph outline for a statement of purpose or motivation letter
+Budget and Finance|tax-year-income-summary|Tax-Year Income and Expense Summary (July-June)|xlsx|299|monthly income and expenses across the Pakistani fiscal year July to June to hand to an accountant (a template, not tax advice)
+Home and Family|net-metering-tracker|Solar Net-Metering Bill Tracker|xlsx|249|records imported and exported units each month, net units and an estimated bill at your own rate
+Business Templates and Forms|donation-register|Donation Register with Receipts|xlsx|249|records donations by donor, purpose and mode with receipt numbers and totals per purpose
+Planners|volunteer-roster|Volunteer Shift Roster|xlsx|179|assigns volunteers to shifts and counts hours per person
+Budget and Finance|fund-utilization-tracker|Fund Allocation and Utilisation Tracker|xlsx|229|compares allocated and spent amounts per fund or project with balance and a warning flag
+Operations and Inventory|milk-collection-ledger|Milk Collection and Payment Ledger|xlsx|249|records morning and evening litres per supplier with amount payable at your rate
+Operations and Inventory|poultry-flock-log|Poultry Flock Daily Log|xlsx|249|records daily mortality, feed and eggs per flock with mortality percent
+Budget and Finance|crop-expense-planner|Crop Expense and Profit Planner|xlsx|249|plans cost per acre and expected yield value to show profit per crop
+Operations and Inventory|livestock-ledger|Livestock Buy-Feed-Sell Ledger|xlsx|229|follows each animal from purchase price through feed cost to sale price and profit
+Planners|ramadan-30day-planner|Ramadan 30-Day Routine and Giving Planner|docx,pdf|149|plans each day of Ramadan: meals, reading target, giving and rest, with tick boxes
+Planners|new-year-goals-planner|New Year Goals and Habits Planner|docx,pdf|129|turns a few yearly goals into quarterly steps and monthly check-ins
+Planners|season-promo-calendar|Seasonal Promotion Calendar (Pakistan)|xlsx|199|plans promotions and stock around Eid, wedding, exam, school and weather seasons, month by month
+Study and Education|exam-season-countdown|Exam Season Countdown and Daily Target Sheet|xlsx|149|counts days left per paper and sets a daily page or topic target
+Budget and Finance|wallet-agent-ledger|Mobile Wallet Agent Daily Ledger|xlsx|229|records cash-in, cash-out, bill and load transactions with commission and float balance
+Sales and Customer|driving-lesson-tracker|Driving Lesson and Fee Tracker|xlsx|199|tracks each learner's package, lessons done, test date and fee balance
+Operations and Inventory|water-delivery-log|Water Delivery and Refill Log|xlsx|199|records cans or tankers delivered, returned and paid per customer
+Sales and Customer|maintenance-charges-tracker|Maintenance Charges Collection Tracker|xlsx|249|month-by-month paid/unpaid grid per flat or house with arrears

@@ -7,7 +7,7 @@ from openpyxl.utils import get_column_letter as L
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GROUP_COLOR = {'students': '#2563EB', 'teachers': '#7C3AED', 'freelancers': '#0F766E', 'creators': '#DB2777', 'health': '#0891B2', 'fitness': '#EA580C',
+GROUP_COLOR = {'community': '#0D9488', 'agri': '#65A30D', 'students': '#2563EB', 'teachers': '#7C3AED', 'freelancers': '#0F766E', 'creators': '#DB2777', 'health': '#0891B2', 'fitness': '#EA580C',
                'trades': '#B45309', 'food': '#DC2626', 'retail': '#16A34A', 'services': '#C026D3', 'property': '#475569', 'events': '#BE185D',
                'home': '#CA8A04', 'career': '#4F46E5', 'transport': '#0369A1'}
 BASE = datetime.date(2026, 12, 1)
@@ -22,6 +22,10 @@ def load_niches():
         m = meta[i]
         out[i] = dict(id=i, name=m['name'], group=m['group'], pakistan=m['pakistan'], aud=aud, client=client, items=items.split(';'), tasks=tasks.split(';'),
                       costs=costs.split(';'), tips=tips.split(';'), color=GROUP_COLOR[m['group']])
+    for ln in open(os.path.join(HERE, 'niche_data4.txt'), encoding='utf-8'):
+        if ln.startswith('#') or not ln.strip(): continue
+        i, grp, pk, aud, client, items, tasks, costs, tips = ln.rstrip('\n').split('|')
+        out[i] = dict(id=i, name=aud[:-1] if aud.endswith('s') else aud, group=grp, pakistan=bool(int(pk)), aud=aud, client=client, items=items.split(';'), tasks=tasks.split(';'), costs=costs.split(';'), tips=tips.split(';'), color=GROUP_COLOR[grp])
     return out
 
 # ---------------- XLSX ----------------
@@ -256,6 +260,8 @@ def readme(path, title, n, ttype, files, extra_features):
 
 # ================= v2 upgrades (override earlier definitions) =================
 GROUP_TIPS = {
+ 'community': ['Give a receipt for every donation and keep a copy.', 'Share a simple monthly account with the people you serve.'],
+ 'agri': ['Record every input and every sale by field or animal; memory is not a ledger.', 'Check seasonal rates before you sell and keep the slips.'],
  'students': ['Study in short blocks with a break; two hours of focus beats five hours of scrolling.', 'Review today\'s notes tomorrow morning for ten minutes.'],
  'teachers': ['Write the next class plan before you leave today.', 'Keep one running list of what to re-teach.'],
  'freelancers': ['Agree scope and payment dates in writing before you start.', 'Set aside part of every payment for slow months.'],

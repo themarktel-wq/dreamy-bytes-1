@@ -4,11 +4,14 @@ Selects (type,niche) combos from STRATEGY, builds products into ../out/BATCH-NN/
 import os, sys, csv, json, hashlib, shutil, collections, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine
-from t7 import REG
+from t8 import REG
 HERE = os.path.dirname(os.path.abspath(__file__)); ST = HERE + '/../STRATEGY'
 NICHES = engine.load_niches()
 tax = json.load(open(ST + '/taxonomy.json')); TYPES = {t['id']: t for c in tax['categories'] for t in c['types']}
 CAP = json.load(open(ST + '/capacity.json'))
+for _l in open(HERE + '/types_extra.txt', encoding='utf-8'):
+    if _l.strip() and not _l.startswith('#'):
+        _c, _i, _n, _f, _p, _fn = _l.rstrip('\n').split('|'); TYPES[_i] = dict(category=_c, id=_i, name=_n, formats=_f.split(','), price_rs=int(_p), function=_fn, strong_groups=[], ok_groups=[], variant_cap=12)
 OFFER_BAD = {'courier-agent', 'upwork-freelancer', 'fiverr-seller', 'youtuber', 'etsy-seller', 'daraz-seller', 'nurse', 'online-course-instructor', 'restaurant-owner'}
 OFFER_TYPES = {'service-menu', 'daily-rate-card', 'client-intake-form', 'decor-brief', 'booking-form-event', 'lead-tracker', 'caption-templates', 'post-idea-bank', 'message-templates', 'reels-script-planner', 'feedback-form', 'content-calendar-30'}
 KIDS_BAD = {'online-course-instructor', 'newlyweds', 'eid-planner', 'new-parent', 'gulf-expat-sending-money-home', 'umrah-hajj-traveller', 'pet-owner', 'ramadan-household'}
