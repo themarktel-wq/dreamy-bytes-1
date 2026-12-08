@@ -1,0 +1,11 @@
+# Research: plumbers (small plumbing firms), lane A, 2026-12-09
+Memory already has trades-hvac-plumbing (d20261127-01..04: flat-rate pricebook builder, estimate chaser, missed-call text-back flow, billable hours and overhead sheet): this plan avoids those angles. Admin and costing tools only: no code, safety or technical plumbing content.
+| # | Claim | URL | Type | Conf. |
+|---|---|---|---|---|
+| M1 | Software prices conflict: Housecall Pro $49-79/mo single user, $149 up to 5, $299 up to 8 (varies, promo 50% off 3 months); Jobber from $21-39/mo individual plan; ServiceTitan custom pricing; ServiceTitan suits 15+ technicians. No parts-markup or van-stock sources. | https://www.softwareadvice.com/field-service/plumbing-software-comparison/ ; https://www.fuzen.io/posts/servicetitan-vs-housecall-pro-vs-jobber-vs-fuzen-plumbing-software-2026 ; https://getjobber.com/academy/servicetitan-competitors/ | quant | Low-Med |
+| M2 | Industry: IBISWorld business count growing ~1.7%/yr 2021-26; average ~5.8 employees per business (IBISWorld); US revenue estimates conflict ($169.8bn vs $190.6bn 2025); BLS 504,500 plumbers/pipefitters (2024), median $61,550; shortage 550,000 by 2027 (blog, unverified); fixture/fitting/trim costs +28.4% Jan 2021-Nov 2025 (IBISWorld); net margin median 2-8%, leaders 20-35% (one source); 88% of owners say inflation affected them, 64% raising prices (survey, via blog). No job-price, callback or warranty data. | https://www.ibisworld.com/united-states/number-of-businesses/plumbers/1946/ ; https://www.ibisworld.com/united-states/industry/plumbers/1946 ; https://simprogroup.com/blog/plumbing-industry-statistics-2026 ; https://www.servicetitan.com/blog/plumbing-industry-statistics | quant | Med-Low |
+## Gaps (honest)
+- No Reddit/forum threads, no Meta Ad Library, no van-stock or markup data, no callback/warranty rates, no job price data; WebFetch unavailable. Licensing and warranty law vary by place: templates only, not legal advice.
+- Gate: sources 2 groups; quantitative M1-M2; gap: supplier-price-change re-pricing and callback/warranty logging at low price (flat-rate and estimate tools exist from 11-27 so concepts differ). Passes at Low-Med.
+## Persona
+Owner of a 1-8 person plumbing company; trigger: supplier prices rose, parts left on vans, repeat visits not paid for.
