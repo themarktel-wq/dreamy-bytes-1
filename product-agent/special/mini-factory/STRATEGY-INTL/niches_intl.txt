@@ -1,0 +1,146 @@
+etsy-seller|i-sellers|Etsy Sellers
+shopify-store-owner|i-sellers|Shopify Store Owners
+amazon-fba-seller|i-sellers|Amazon FBA Sellers
+ebay-reseller|i-sellers|eBay and Thrift Resellers
+print-on-demand-seller|i-sellers|Print-on-Demand Sellers
+dropshipper|i-sellers|Dropshippers
+farmers-market-vendor|i-food|Farmers Market Vendors
+food-truck-owner|i-food|Food Truck Owners
+home-baker-cottage|i-food|Cottage Food Bakers
+coffee-shop-owner|i-food|Coffee Shop Owners
+restaurant-manager|i-food|Restaurant Managers
+catering-business|i-food|Catering Businesses
+meal-prep-service|i-food|Meal Prep Businesses
+bartender-mobile-bar|i-food|Mobile Bar and Bartending Services
+real-estate-agent|i-property|Real Estate Agents
+property-manager|i-property|Property Managers
+landlord-small|i-property|Small Landlords
+airbnb-host|i-property|Airbnb and Short-Term Rental Hosts
+vacation-rental-owner|i-property|Vacation Rental Owners
+home-stager|i-property|Home Stagers
+property-inspector|i-property|Home Inspectors
+general-contractor|i-trades|General Contractors
+handyman-service|i-trades|Handymen
+electrician-business|i-trades|Electricians
+plumber-business|i-trades|Plumbers
+hvac-technician|i-trades|HVAC Technicians
+landscaping-business|i-trades|Landscaping and Lawn Care Businesses
+cleaning-business|i-trades|Cleaning Businesses
+pressure-washing-business|i-trades|Pressure Washing Businesses
+painter-business|i-trades|Painting Contractors
+moving-company|i-trades|Moving Companies
+auto-detailer|i-trades|Mobile Car Detailers
+mobile-mechanic|i-trades|Mobile Mechanics
+freelance-writer|i-remote|Freelance Writers
+virtual-assistant|i-remote|Virtual Assistants
+graphic-designer-freelance|i-remote|Freelance Graphic Designers
+web-developer-freelance|i-remote|Freelance Web Developers
+video-editor-freelance|i-remote|Freelance Video Editors
+social-media-manager|i-remote|Social Media Managers
+bookkeeper-freelance|i-remote|Freelance Bookkeepers
+translator-freelance|i-remote|Freelance Translators
+online-tutor-freelance|i-remote|Online Tutors
+remote-job-seeker|i-career|Remote Job Seekers
+new-grad-job-seeker|i-career|New Graduates Job Hunting
+career-changer-us|i-career|Career Changers
+executive-assistant|i-career|Executive Assistants
+project-manager|i-career|Project Managers
+sales-rep-b2b|i-career|B2B Sales Reps
+nurse-staff|i-health|Nurses
+cna-caregiver|i-health|CNAs and Caregivers
+nursing-student-us|i-health|Nursing Students
+therapist-private-practice|i-health|Therapists and Counselors
+massage-therapist|i-health|Massage Therapists
+dental-office-manager|i-health|Dental Office Managers
+pharmacy-technician|i-health|Pharmacy Technicians
+medical-biller|i-health|Medical Billers and Coders
+personal-trainer-us|i-fitness|Personal Trainers
+yoga-studio-owner|i-fitness|Yoga and Pilates Studio Owners
+gym-owner-boutique|i-fitness|Boutique Gym Owners
+running-coach|i-fitness|Running and Triathlon Coaches
+martial-arts-school|i-fitness|Martial Arts School Owners
+dance-studio-owner|i-fitness|Dance Studio Owners
+photographer-wedding|i-creative|Wedding Photographers
+portrait-photographer|i-creative|Portrait and Family Photographers
+podcaster|i-creative|Podcasters
+youtuber-creator|i-creative|YouTube Creators
+author-self-publisher|i-creative|Authors and Self-Publishers
+online-course-creator|i-creative|Online Course Creators
+newsletter-writer|i-creative|Newsletter Writers
+musician-gigging|i-creative|Gigging Musicians
+wedding-planner-us|i-events|Wedding Planners
+event-planner-corporate|i-events|Corporate Event Planners
+dj-service|i-events|DJs and Entertainers
+party-rental-business|i-events|Party Rental Businesses
+florist-business|i-events|Florists
+nonprofit-small|i-community|Small Nonprofit Teams
+church-community-admin|i-community|Church and Community Group Administrators
+pta-school-parent-group|i-community|PTA and School Parent Groups
+youth-sports-coach|i-community|Youth Sports Coaches and Team Managers
+neighborhood-hoa-board|i-community|HOA and Neighborhood Boards
+book-club-organizer|i-community|Book Clubs and Hobby Groups
+volunteer-coordinator|i-community|Volunteer Coordinators
+homeschool-parent|i-family|Homeschool Parents
+new-parent-baby|i-family|New Parents
+stay-at-home-parent|i-family|Stay-at-Home Parents
+college-student-us|i-family|College Students
+grad-student-researcher|i-family|Graduate Students and Researchers
+adhd-friendly-planner|i-family|ADHD-Friendly Planners
+senior-caregiver-family|i-family|Family Caregivers of Seniors
+seniors-retiree|i-family|Retirees and Seniors
+military-spouse|i-family|Military Spouses and Relocating Families
+relocation-mover|i-family|People Moving to a New City or Country
+international-student-us|i-family|International Students
+expat-professional|i-family|Expats and Digital Nomads
+pet-groomer-us|i-services|Pet Groomers
+dog-walker-sitter|i-services|Dog Walkers and Pet Sitters
+veterinary-clinic-admin|i-services|Veterinary Clinic Administrators
+daycare-owner-us|i-services|Home Daycare and Childcare Providers
+nanny-babysitter|i-services|Nannies and Babysitters
+tutoring-center-owner|i-services|Tutoring Center Owners
+driving-instructor-us|i-services|Driving Instructors
+notary-signing-agent|i-services|Notaries and Loan Signing Agents
+tax-preparer-small|i-services|Small Tax Preparers
+insurance-agent|i-services|Insurance Agents
+mortgage-loan-officer|i-services|Mortgage and Loan Officers
+travel-agent-us|i-services|Travel Agents and Planners
+interior-designer|i-services|Interior Designers
+organizer-declutter-pro|i-services|Professional Organizers
+solar-installer-us|i-trades|Solar Installers
+cybersecurity-it-freelance|i-remote|IT Support and Small Business Consultants
+data-analyst-freelance|i-remote|Freelance Data Analysts
+affiliate-blogger|i-creative|Bloggers and Affiliate Marketers
+stock-options-day-trader|i-career|Hobby Investors Tracking Trades
+couple-planning-us-wedding|i-events|Engaged Couples
+birthday-party-parent|i-family|Parents Planning Kids Parties
+back-to-school-parent|i-family|Back-to-School Parents
+thanksgiving-holiday-host|i-family|Holiday Hosts
+tax-season-individual|i-family|Individuals Gathering Tax Documents
+tattoo-artist|i-creative|Tattoo Artists
+hair-stylist-salon|i-services|Hair Stylists and Salon Owners
+nail-technician|i-services|Nail Technicians
+esthetician-spa|i-services|Estheticians and Spa Owners
+barber-shop-us|i-services|Barbers and Barbershop Owners
+bakery-owner-us|i-food|Bakery Owners
+brewery-distillery-small|i-food|Small Craft Brewers and Distillers
+food-blogger-recipe|i-creative|Food Bloggers and Recipe Developers
+ecommerce-virtual-assistant|i-remote|E-commerce Virtual Assistants
+customer-support-agent|i-career|Customer Support Representatives
+teacher-k12-us|i-education|K-12 Teachers
+preschool-teacher-us|i-education|Preschool and Early Years Teachers
+music-teacher|i-education|Music Teachers
+college-professor-adjunct|i-education|Professors and Adjunct Instructors
+language-learner|i-education|Language Learners
+certification-exam-student|i-career|Professional Certification Candidates
+medical-student-us|i-health|Medical and Pre-Med Students
+law-student-us|i-education|Law Students
+accounting-student-cpa|i-career|Accounting Students and CPA Candidates
+real-estate-investor|i-property|Rental Property Investors
+house-flipper|i-property|House Flippers
+homeowner-maintenance|i-family|Homeowners
+first-time-home-buyer|i-family|First-Time Home Buyers
+car-buyer-owner|i-family|Car Buyers and Owners
+side-hustler|i-career|Side Hustlers
+gig-driver-delivery|i-remote|Rideshare and Delivery Drivers
+lawyer-solo-practice|i-services|Solo Lawyers and Small Law Firms
+architect-small-firm|i-services|Architects and Draftspeople

@@ -2,7 +2,7 @@
 """Usage: python3 -I visual_qa.py BATCH_NAME [every_n=5]  -> renders every Nth product (xlsx/docx via LibreOffice, pdf via pdftoppm, html via Chromium) into montage sheets VIEW-NN.png and lists them in viewed.txt"""
 import sys, os, glob, subprocess, tempfile, math
 from PIL import Image
-H = os.path.dirname(os.path.abspath(__file__)); B = f'{H}/../out/' + (sys.argv[1] if sys.argv[1].startswith(('UPGRADE', 'BUNDLES')) else f'BATCH-{sys.argv[1]}'); N = int(sys.argv[2]) if len(sys.argv) > 2 else 5; DPI = sys.argv[3] if len(sys.argv) > 3 else '45'; PER = int(sys.argv[4]) if len(sys.argv) > 4 else 12; os.chdir(B)
+H = os.path.dirname(os.path.abspath(__file__)); B = f'{H}/../out/' + (sys.argv[1] if sys.argv[1].startswith(('UPGRADE', 'BUNDLES', 'INTL')) else f'BATCH-{sys.argv[1]}'); N = int(sys.argv[2]) if len(sys.argv) > 2 else 5; DPI = sys.argv[3] if len(sys.argv) > 3 else '45'; PER = int(sys.argv[4]) if len(sys.argv) > 4 else 12; os.chdir(B)
 T = tempfile.mkdtemp(); prods = sorted(d.rstrip('/') for d in glob.glob('*/'))[::N]; tiles = []; viewed = []
 for p in prods:
     f = glob.glob(p + '/*.xlsx') or glob.glob(p + '/*.docx') or [x for x in glob.glob(p + '/*.pdf') if 'USAGE' not in x and 'lowink' not in x] or glob.glob(p + '/*.html')

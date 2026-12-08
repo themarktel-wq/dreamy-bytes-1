@@ -4,7 +4,7 @@ import sys, os, glob, subprocess, shutil, csv, tempfile
 import openpyxl
 from pypdf import PdfReader
 from PIL import Image
-H = os.path.dirname(os.path.abspath(__file__)); B = f'{H}/../out/' + (sys.argv[1] if sys.argv[1].startswith(('UPGRADE', 'BUNDLES')) else f'BATCH-{sys.argv[1]}'); os.chdir(B)
+H = os.path.dirname(os.path.abspath(__file__)); B = f'{H}/../out/' + (sys.argv[1] if sys.argv[1].startswith(('UPGRADE', 'BUNDLES', 'INTL')) else f'BATCH-{sys.argv[1]}'); os.chdir(B)
 T = tempfile.mkdtemp(); rep = []
 def run(*a, **k): return subprocess.run(a, capture_output=True, text=True, **k)
 xl = sorted(glob.glob('*/*.xlsx')); os.makedirs(T + '/x'); os.makedirs(T + '/d')
@@ -22,7 +22,7 @@ for f in xl:
 struct = []; nodv = []; nocf = []
 for f in xl:
     w = openpyxl.load_workbook(f); m = w.worksheets[1]
-    if w.sheetnames[0] != 'Start here' or m.page_setup.orientation != 'landscape' or m.page_setup.paperSize != 9 or not m.print_title_rows: struct.append((f, 'setup'))
+    if w.sheetnames[0] != 'Start here' or m.page_setup.orientation != 'landscape' or m.page_setup.paperSize not in (1, 9) or not m.print_title_rows: struct.append((f, 'setup'))
     if not m.data_validations.dataValidation: nodv.append(f)
     if len(m.conditional_formatting) == 0: nocf.append(f)
     nsamp = sum(1 for r in m.iter_rows(min_row=2) if r[0].font and r[0].font.i and r[0].value is not None)
@@ -50,7 +50,7 @@ for d in sorted(glob.glob('*/')):
     r = open(d + 'README.md').read().splitlines(); im = Image.open(d + 'cover.png')
     if not r[0].startswith('# ') or not r[-1].startswith('Price: Rs') or im.mode != 'P' or im.size[0] > 900 or im.size[1] > 675: bd.append(d)
 rep.append(f'README first/last line + cover (palette, <=900x675): {len(glob.glob("*/"))} folders, problems: {bd}')
-u = run('python3', '-I', H + '/../STRATEGY/check_unique.py', 'MANIFEST.csv'); rep.append('check_unique (type+niche, title similarity, content hash, vault slugs, caps): ' + u.stdout.strip().replace('\n', ' '))
+u = run('python3', '-I', H + ('/check_unique_intl.py' if sys.argv[1].startswith('INTL') else '/../STRATEGY/check_unique.py'), 'MANIFEST.csv'); rep.append('check_unique (type+niche, title similarity, content hash, vault slugs, caps): ' + u.stdout.strip().replace('\n', ' '))
 cs = sorted(glob.glob('*/cover.png'))
 for k in range((len(cs) + 99) // 100):
     sh = Image.new('RGB', (1800, 1350), 'white')

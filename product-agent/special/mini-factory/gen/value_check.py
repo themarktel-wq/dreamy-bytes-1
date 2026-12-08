@@ -24,7 +24,7 @@ for slug, fl in feats.items():
                 elif t == 'sheet':
                     if ck['name'] not in wb.sheetnames: bad.append((slug, 'missing sheet ' + ck['name']))
                 elif t == 'print':
-                    if ws.page_setup.orientation != 'landscape' or ws.page_setup.paperSize != 9: bad.append((slug, 'print setup'))
+                    if ws.page_setup.orientation != 'landscape' or ws.page_setup.paperSize not in (1, 9): bad.append((slug, 'print setup'))
                 elif t == 'urdu':
                     k = sum(1 for c in ws[1] if c.value and AR.search(str(c.value)))
                     if k < ck['min']: bad.append((slug, f'urdu headers {k}'))

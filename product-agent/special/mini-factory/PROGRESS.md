@@ -34,3 +34,6 @@ Run autonomously, quality first, loop: BATCH-04 (new niches/types with v3 layer)
 
 ## UPGRADE-PACK-2 + consolidation (done)
 771 older products rebuilt with the v3 value layer (same slugs, +Rs 50/100): out/UPGRADE-PACK-2-part1..6.zip (22 MB each, product folders at zip top level). Gates: LO recalc 0 errors (286 xlsx), docx->pdf 461/461, value check 0 problems after dropping 17 that failed, check_unique 0. Master files: out/MANIFEST-ALL.csv (1,916 rows = 1,829 products + 87 bundles, latest version+zip), out/LISTING-COPY.csv, out/QUALITY-NOTES.md. NEXT: INTERNATIONAL strategy (STRATEGY-INTL/) then INTL-BATCH-01..
+
+## INTL-BATCH-01 (done)
+427 products, 38 NEW types, 141 of 146 new international niches used. out/INTL-BATCH-01-part1..3.zip (21/21/11 MB, product folders at zip top level), out/INTL-BATCH-01/{MANIFEST.csv,LISTING-COPY.csv,FEATURES.json,QA-REPORT.md,VIEW-*.png}. Strategy: STRATEGY-INTL/. Gates: LO recalc 0 errors (332 xlsx, 43k formulas), docx->pdf 96/96, value check 0 problems, uniqueness 0 violations, visual QA every 4th @110dpi. Engine got a LOC dict (paper, money format, names) so PK defaults are unchanged. NEXT: INTL-BATCH-02 (more niches+types), INTL-BUNDLES-01 (USD 12.99-34.99).

@@ -1,0 +1,38 @@
+Budget and Finance|sales-tax-tracker|Sales Tax and VAT Tracking Sheet|xlsx|9.99|logs each sale, looks up the tax rate for the place and totals the tax collected per jurisdiction
+Budget and Finance|self-employment-expense-log|Self-Employed Expense Log|xlsx|9.99|logs expenses with a business-use percentage and totals the business amount per category
+Operations and Inventory|mileage-log|Mileage Log with Rate Calculator|xlsx|6.99|records odometer start and end per trip and values the distance at the rate you type
+Sales and Customer|invoice-aging-tracker|Invoice and Overdue Tracker|xlsx|7.99|tracks each invoice's due date, days overdue and outstanding balance
+Budget and Finance|quarterly-set-aside-planner|Quarterly Income and Set-Aside Planner|xlsx|7.99|totals quarterly income and expenses and calculates a set-aside amount at the percentage you choose
+Sales and Customer|marketplace-fee-profit-calculator|Marketplace Fee and Profit Calculator|xlsx|8.99|calculates fees, profit and margin per sale from price, cost, shipping and fee percentages
+Operations and Inventory|inventory-reorder-sheet|Inventory Reorder Sheet|xlsx|8.99|shows days of stock left and flags REORDER from lead time and daily use
+Sales and Customer|product-listing-planner|Product Listing Planner|xlsx|6.99|plans each listing's price, cost, margin, photo and keyword status and publish date
+Business Templates and Forms|proposal-package-builder|Three-Tier Proposal Builder|xlsx|7.99|prices services in Basic, Standard and Premium packages and totals each
+Business Templates and Forms|retainer-hours-tracker|Retainer Hours Tracker|xlsx|7.99|tracks hours included, used, remaining and overage billing for each retainer client
+Career and Resume|license-ce-tracker|License, Insurance and CE Tracker|xlsx|6.99|tracks credential expiry dates and continuing-education hours still needed
+Events and Weddings|vendor-contract-payment-tracker|Vendor Contract and Payment Tracker|xlsx|8.99|tracks each vendor's contract total, deposit, balance due and final payment date
+Budget and Finance|rental-income-expense-tracker|Rental Income and Expense Tracker|xlsx|8.99|totals monthly rent, repairs, utilities and fees into net income with a year total
+Operations and Inventory|tenant-maintenance-log|Maintenance Request Log|xlsx|7.99|logs each request with priority, vendor, cost and days open
+Content and Social Media|content-repurposing-tracker|Content Repurposing Tracker|xlsx|5.99|shows which formats each piece of content has been adapted into
+Career and Resume|networking-contact-log|Networking Contact Follow-Up Log|xlsx|5.99|calculates each contact's next follow-up date and days until it is due
+Trackers|required-hours-log|Required Hours Log|xlsx|6.99|logs sessions toward a required total with hours left and percent complete
+Content and Social Media|writing-progress-tracker|Writing Progress Tracker|xlsx|6.99|tracks word targets, words written, percent done and words left per section
+Budget and Finance|budget-by-paycheck|Budget by Paycheck Planner|xlsx|6.99|assigns each bill to a paycheck and shows what is left from each
+Budget and Finance|bill-due-calendar|Bill Due Date Tracker|xlsx|5.99|lists recurring bills with the next due date and paid status
+Budget and Finance|debt-payoff-tracker|Debt Payoff Tracker|xlsx|7.99|shows months to pay off each debt at the minimum payment and the interest cost per month
+Budget and Finance|subscription-audit-sheet|Subscription Audit Sheet|xlsx|4.99|lists subscriptions with yearly cost, usage and a keep, review or cancel decision
+Study and Education|semester-deadline-tracker|Semester Deadline and Grade Tracker|xlsx|5.99|tracks assignments across courses with weights, due dates and days left
+Home and Family|address-change-tracker|Address Change Tracker|xlsx|4.99|tracks who has been told about your new address and who has confirmed
+Health Fitness and Meal|weekly-meal-plan-grocery|Weekly Meal Plan and Grocery Planner|xlsx|5.99|plans dinners with servings and cost and groups the shopping list by aisle
+Home and Family|holiday-gift-budget|Holiday Gift Budget Tracker|xlsx|4.99|tracks gift budget, amount spent and over or under budget per person
+Career and Resume|job-search-sprint-tracker|Job Search Sprint Tracker|xlsx|5.99|compares weekly application, networking and interview goals with what you did
+Operations and Inventory|food-temperature-log|Food Temperature Log|xlsx|6.99|records temperatures and flags PASS or CHECK against limits you can edit
+Operations and Inventory|equipment-maintenance-log|Equipment Maintenance Log|xlsx|7.99|calculates each job's next due date and days left from the last date and interval
+Checklists|rental-turnover-checklist|Rental Turnover Checklist|pdf,docx|5.99|a room-by-room checklist for cleaning and resetting a rental between guests
+Business Templates and Forms|project-brief-form|Project Brief Form|pdf,docx|5.99|captures scope, deliverables, budget and approvals before a project starts
+Checklists|client-onboarding-checklist|Client Onboarding Checklist|pdf,docx|4.99|steps for before the first session, the first week and the first month with a new client
+Health Fitness and Meal|caregiver-shared-notebook|Caregiver Shared Notebook|pdf,docx|5.99|a weekly day-by-day care log for medicines, meals, mood and questions
+Checklists|relocation-countdown-timeline|Relocation Countdown Timeline|pdf,docx|4.99|a week-by-week moving plan from eight weeks before to moving day
+Career and Resume|interview-story-bank|Interview Story Bank|pdf,docx|4.99|six STAR stories to adapt to interview questions plus questions to ask
+Planners|daily-focus-planner|Daily Focus Planner|pdf,docx|4.99|a one-page day plan with three priorities, time blocks and a first tiny step
+Planners|weekly-reset-routine|Weekly Reset Routine|pdf,docx|3.99|a 30-minute clear, review and plan routine with a seven-day priority table
+Events and Weddings|event-day-run-of-show|Event Day Run of Show|pdf,docx|5.99|a minute-by-minute plan with vendor contacts and an emergency kit checklist
