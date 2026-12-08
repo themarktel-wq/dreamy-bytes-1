@@ -19,3 +19,15 @@ Budget and Finance|wallet-agent-ledger|Mobile Wallet Agent Daily Ledger|xlsx|229
 Sales and Customer|driving-lesson-tracker|Driving Lesson and Fee Tracker|xlsx|199|tracks each learner's package, lessons done, test date and fee balance
 Operations and Inventory|water-delivery-log|Water Delivery and Refill Log|xlsx|199|records cans or tankers delivered, returned and paid per customer
 Sales and Customer|maintenance-charges-tracker|Maintenance Charges Collection Tracker|xlsx|249|month-by-month paid/unpaid grid per flat or house with arrears
+Sales and Customer|qist-instalment-tracker|Qist (Instalment Sales) Tracker|xlsx|249|tracks each customer's total price, advance, monthly instalment, months paid and overdue balance
+Operations and Inventory|worker-wage-register|Worker Wage and Advance Register|xlsx|249|calculates each worker's days, overtime, advance and net pay for the month
+Operations and Inventory|supplier-quote-comparison|Supplier Quote Comparison Sheet|xlsx|199|compares three suppliers' rates per item and shows the cheapest and the saving
+Budget and Finance|savings-goal-tracker|Savings Goal Tracker|xlsx|199|tracks each goal's target, saved amount, monthly saving and months left
+Budget and Finance|zakat-calculator-sheet|Zakat Calculation Worksheet|xlsx|199|lists assets and debts and calculates 2.5 percent on the net amount above the nisab you type
+Home and Family|warranty-register|Warranty and Receipt Register|xlsx|149|records each appliance's purchase date and warranty months and shows days left
+Career and Resume|job-offer-comparison|Job Offer Comparison Sheet|xlsx|199|compares offers by pay, allowances, living cost and visa cost to show the monthly and contract savings
+Business Templates and Forms|project-milestone-tracker|Project Milestone and Payment Tracker|xlsx|249|tracks each project milestone, due date, amount and pending payment
+Budget and Finance|loan-installment-calculator|Loan Instalment Calculator and Schedule|xlsx|249|builds a month-by-month schedule from the amount, rate and months you type
+Planners|trip-budget-itinerary|Trip Itinerary and Budget Planner|xlsx|199|plans each day with estimated and actual spending by category
+Planners|salah-quran-tracker|Salah and Quran 30-Day Tracker|docx,pdf|129|a printable month grid for five daily prayers, Quran pages and a kindness note
+Business Templates and Forms|meeting-action-log|Meeting Decisions and Action Log|xlsx|179|records each decision with owner, due date and status and flags overdue items

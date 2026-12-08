@@ -5,6 +5,7 @@ import os, sys, csv, json, hashlib, shutil, collections, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine
 from t8 import REG
+import t9
 HERE = os.path.dirname(os.path.abspath(__file__)); ST = HERE + '/../STRATEGY'
 NICHES = engine.load_niches()
 tax = json.load(open(ST + '/taxonomy.json')); TYPES = {t['id']: t for c in tax['categories'] for t in c['types']}

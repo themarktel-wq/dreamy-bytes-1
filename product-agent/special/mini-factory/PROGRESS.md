@@ -28,3 +28,6 @@ Run autonomously, quality first, loop: BATCH-04 (new niches/types with v3 layer)
 
 ## Capacity check after BATCH-05
 193 builders; 69 types are at the 12-per-type cap and only ~124 have any room, mostly 1-5 slots in kids/event/health types that do not fit the remaining niches. Further products would need NEW types AND new niches together (about 10+ builders, 16 niches ~ 120-150 products). That is BATCH-06 if wanted: not started, to avoid padding. Totals: 1,694 unique products, 87 bundles, 115 upgrades.
+
+## BATCH-06 (done)
+135 products from 12 NEW functionally-distinct types (qist instalments, worker wages, supplier quote comparison, savings goals, zakat worksheet, warranty register, job-offer comparison, project milestones, loan schedule, trip budget, salah/Quran tracker, meeting actions) + 11 new niches. zip out/BATCH-06.zip. Gates: LO recalc 0 errors (127 xlsx, 21.6k formulas), value check 0 problems, check_unique 0, loan PMT/FV schedule verified by hand (500k/14%/24m = 24,006). Loan/zakat defaults now vary per niche (was clone risk). Next: final consolidation (MANIFEST-ALL, LISTING-COPY, QUALITY-NOTES).
