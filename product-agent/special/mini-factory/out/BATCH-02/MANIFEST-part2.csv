@@ -1,0 +1,101 @@
+slug,title,type_id,niche_id,category,niche,group,format,price_rs,price_usd,content_hash,pakistan
+seating-plan-birthday-party-planner,Table Seating Planner for Birthday Party Planners,seating-plan,birthday-party-planner,Events and Weddings,Birthday party planner,events,xlsx,179,0.64,70aa839ef568aaa4,0
+gift-register-joint-family-household,Gift and Salami Register for Joint Families,gift-register,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,129,0.46,9fa6829a82c270c3,1
+catering-quantity-couple-planning-wedding,Catering Quantity Calculator for Couples Planning a Wedding,catering-quantity,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,229,0.82,4113ecb64da01655,1
+party-planner-working-mother,Birthday Party Planner for Working Mothers,party-planner,working-mother,Events and Weddings,Working mother,home,pdf+docx,129,0.46,e5ffef25d7867d49,0
+bridal-appointment-sheet-event-decorator,Bridal Appointment and Trial Sheet for Event Decorators,bridal-appointment-sheet,event-decorator,Events and Weddings,Event decorator,events,docx+pdf,149,0.53,022f731ab21d1368,1
+seating-plan-corporate-event-organiser,Table Seating Planner for Corporate Event Organisers,seating-plan,corporate-event-organiser,Events and Weddings,Corporate event organiser,events,xlsx,179,0.64,c88a9e6b1733ab6b,0
+gift-register-birthday-party-planner,Gift and Salami Register for Birthday Party Planners,gift-register,birthday-party-planner,Events and Weddings,Birthday party planner,events,xlsx,129,0.46,33288844b72ce41d,0
+catering-quantity-marquee-banquet-owner,Catering Quantity Calculator for Marquee and Banquet Owners,catering-quantity,marquee-banquet-owner,Events and Weddings,Marquee/banquet owner,events,xlsx,229,0.82,2100f28feda9cf30,1
+party-planner-homemaker,Birthday Party Planner for Homemakers,party-planner,homemaker,Events and Weddings,Homemaker,home,pdf+docx,129,0.46,7f178ec7954f0de9,0
+bridal-appointment-sheet-florist,Bridal Appointment and Trial Sheet for Florists,bridal-appointment-sheet,florist,Events and Weddings,Florist,events,docx+pdf,149,0.53,a8dbafa02ee3d139,0
+seating-plan-joint-family-household,Table Seating Planner for Joint Families,seating-plan,joint-family-household,Events and Weddings,Joint-family household,home,xlsx,179,0.64,8b74b6a5b3da6413,1
+gift-register-newlyweds,Gift and Salami Register for Newlyweds,gift-register,newlyweds,Events and Weddings,Newlyweds,home,xlsx,129,0.46,9cd62c1a1ccb6c7e,0
+catering-quantity-wedding-planner,Catering Quantity Calculator for Wedding Planners,catering-quantity,wedding-planner,Events and Weddings,Wedding planner,events,xlsx,229,0.82,2e7a653d0d93f627,1
+syllabus-tracker-mdcat-aspirant,Syllabus Coverage Tracker for MDCAT Aspirants,syllabus-tracker,mdcat-aspirant,Study and Education,MDCAT aspirant,students,xlsx,149,0.53,aabaa6402df931b5,1
+scholarship-tracker-fresh-graduate,Scholarship Application Tracker for Fresh Graduates,scholarship-tracker,fresh-graduate,Study and Education,Fresh graduate,career,xlsx,149,0.53,34ff5513dd599b51,1
+mistake-notebook-ca-acca-student,Mistake Notebook Page for CA and ACCA Students,mistake-notebook,ca-acca-student,Study and Education,CA/ACCA student,students,pdf+docx,99,0.35,a23d3d7bd021c620,1
+flashcard-sheet-css-aspirant,Flashcard Printable Sheet for CSS Aspirants,flashcard-sheet,css-aspirant,Study and Education,CSS aspirant,students,pdf,79,0.28,c967f1720ba9c20c,1
+assignment-tracker-computer-science-student,Assignment and Deadline Tracker for Computer Science Students,assignment-tracker,computer-science-student,Study and Education,Computer science student,students,xlsx,149,0.53,e4b3bc47d52ff5b6,0
+pomodoro-timer-government-job-aspirant,Pomodoro Study Timer for Government Job Aspirants,pomodoro-timer,government-job-aspirant,Study and Education,Government job aspirant,career,html,149,0.53,dbf8c45d99beb25d,1
+past-paper-log-ielts-candidate,Past Paper Practice Log for IELTS Candidates,past-paper-log,ielts-candidate,Study and Education,IELTS candidate,students,xlsx,149,0.53,c10fe7c7429aec27,0
+study-timetable-law-student,Study Timetable for Law Students,study-timetable,law-student,Study and Education,Law student,students,pdf,99,0.35,e186b54555d798f6,0
+exam-revision-tracker-nursing-student,Exam Revision Tracker for Nursing Students,exam-revision-tracker,nursing-student,Study and Education,Nursing student,students,xlsx,149,0.53,7a51ff2799c76605,0
+syllabus-tracker-ca-acca-student,Syllabus Coverage Tracker for CA and ACCA Students,syllabus-tracker,ca-acca-student,Study and Education,CA/ACCA student,students,xlsx,149,0.53,42311e678d025faa,1
+scholarship-tracker-scholarship-applicant,Scholarship Application Tracker for Scholarship Applicants,scholarship-tracker,scholarship-applicant,Study and Education,Scholarship applicant,students,xlsx,149,0.53,d959181b9614db5d,0
+mistake-notebook-mdcat-aspirant,Mistake Notebook Page for MDCAT Aspirants,mistake-notebook,mdcat-aspirant,Study and Education,MDCAT aspirant,students,pdf+docx,99,0.35,4c636fd41649b6a4,1
+flashcard-sheet-mdcat-aspirant,Flashcard Printable Sheet for MDCAT Aspirants,flashcard-sheet,mdcat-aspirant,Study and Education,MDCAT aspirant,students,pdf,79,0.28,16568d6cab22e2dc,1
+assignment-tracker-law-student,Assignment and Deadline Tracker for Law Students,assignment-tracker,law-student,Study and Education,Law student,students,xlsx,149,0.53,30e997f6964d4b50,0
+pomodoro-timer-fiverr-seller,Pomodoro Study Timer for Fiverr Sellers,pomodoro-timer,fiverr-seller,Study and Education,Fiverr seller,freelancers,html,149,0.53,bf2b69474398e469,1
+past-paper-log-school-student-matric,Past Paper Practice Log for Matric Students,past-paper-log,school-student-matric,Study and Education,School student (Matric),students,xlsx,149,0.53,6f723bfc78e8da6e,0
+study-timetable-computer-science-student,Study Timetable for Computer Science Students,study-timetable,computer-science-student,Study and Education,Computer science student,students,pdf,99,0.35,28a070e80522f40d,0
+exam-revision-tracker-ielts-candidate,Exam Revision Tracker for IELTS Candidates,exam-revision-tracker,ielts-candidate,Study and Education,IELTS candidate,students,xlsx,149,0.53,a4f7e10b52b97ba6,0
+syllabus-tracker-css-aspirant,Syllabus Coverage Tracker for CSS Aspirants,syllabus-tracker,css-aspirant,Study and Education,CSS aspirant,students,xlsx,149,0.53,e3d12b7bd8986ba7,1
+scholarship-tracker-computer-science-student,Scholarship Application Tracker for Computer Science Students,scholarship-tracker,computer-science-student,Study and Education,Computer science student,students,xlsx,149,0.53,fe675cac4721835f,0
+mistake-notebook-css-aspirant,Mistake Notebook Page for CSS Aspirants,mistake-notebook,css-aspirant,Study and Education,CSS aspirant,students,pdf+docx,99,0.35,ae24ec6ba35b1b5b,1
+flashcard-sheet-ca-acca-student,Flashcard Printable Sheet for CA and ACCA Students,flashcard-sheet,ca-acca-student,Study and Education,CA/ACCA student,students,pdf,79,0.28,f915edb6771e8494,1
+assignment-tracker-nursing-student,Assignment and Deadline Tracker for Nursing Students,assignment-tracker,nursing-student,Study and Education,Nursing student,students,xlsx,149,0.53,c2d54db9e1fe1fe7,0
+pomodoro-timer-hostel-student,Pomodoro Study Timer for Hostel Students,pomodoro-timer,hostel-student,Study and Education,Hostel student,students,html,149,0.53,995ee760d80dde13,1
+study-timetable-engineering-undergrad,Study Timetable for Engineering Students,study-timetable,engineering-undergrad,Study and Education,Engineering undergrad,students,pdf,99,0.35,006bc13a250113cd,0
+exam-revision-tracker-law-student,Exam Revision Tracker for Law Students,exam-revision-tracker,law-student,Study and Education,Law student,students,xlsx,149,0.53,00f3e5750ca73162,0
+syllabus-tracker-ielts-candidate,Syllabus Coverage Tracker for IELTS Candidates,syllabus-tracker,ielts-candidate,Study and Education,IELTS candidate,students,xlsx,149,0.53,d820b070b427ccb0,0
+scholarship-tracker-bba-mba-student,Scholarship Application Tracker for BBA and MBA Students,scholarship-tracker,bba-mba-student,Study and Education,BBA/MBA student,students,xlsx,149,0.53,ab175e7d61c24866,0
+mistake-notebook-nursing-student,Mistake Notebook Page for Nursing Students,mistake-notebook,nursing-student,Study and Education,Nursing student,students,pdf+docx,99,0.35,4483b29b7c9a4a25,0
+flashcard-sheet-o-a-level-student,Flashcard Printable Sheet for O/A Level Students,flashcard-sheet,o-a-level-student,Study and Education,O/A Level student,students,pdf,79,0.28,399f5dbce193e601,0
+pomodoro-timer-mdcat-aspirant,Pomodoro Study Timer for MDCAT Aspirants,pomodoro-timer,mdcat-aspirant,Study and Education,MDCAT aspirant,students,html,149,0.53,6fb94bbb6153c25c,1
+study-timetable-ielts-candidate,Study Timetable for IELTS Candidates,study-timetable,ielts-candidate,Study and Education,IELTS candidate,students,pdf,99,0.35,55f8b3d3b6c481d5,0
+exam-revision-tracker-computer-science-student,Exam Revision Tracker for Computer Science Students,exam-revision-tracker,computer-science-student,Study and Education,Computer science student,students,xlsx,149,0.53,fc15ef031e85c53d,0
+skills-inventory-government-job-aspirant,Skills and Achievements Inventory for Government Job Aspirants,skills-inventory,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,99,0.35,f81d10817ba86263,1
+cover-letter-frame-government-job-aspirant,Cover Letter Frame for Government Job Aspirants,cover-letter-frame,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,99,0.35,0e848707648da272,1
+networking-tracker-government-job-aspirant,Networking Contact Tracker for Government Job Aspirants,networking-tracker,government-job-aspirant,Career and Resume,Government job aspirant,career,xlsx,129,0.46,a96b2f978d3209e4,1
+salary-negotiation-prep-fresh-graduate,Offer Comparison Sheet for Fresh Graduates,salary-negotiation-prep,fresh-graduate,Career and Resume,Fresh graduate,career,xlsx,149,0.53,295c4925101c9680,1
+govt-job-prep-government-job-aspirant,Govt Job Test Prep Planner for Government Job Aspirants,govt-job-prep,government-job-aspirant,Career and Resume,Government job aspirant,career,xlsx,149,0.53,c1f70472b7175f2e,1
+job-application-tracker-government-job-aspirant,Job Application Tracker for Government Job Aspirants,job-application-tracker,government-job-aspirant,Career and Resume,Government job aspirant,career,xlsx,149,0.53,a699a0a6fa238581,1
+interview-prep-government-job-aspirant,Interview Prep Sheet for Government Job Aspirants,interview-prep,government-job-aspirant,Career and Resume,Government job aspirant,career,docx+pdf,129,0.46,9da0fc71a3317180,1
+resume-sections-government-job-aspirant,Resume Content Worksheet for Government Job Aspirants,resume-sections,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,149,0.53,a7639939b12bb6fb,1
+thirty-60-90-government-job-aspirant,30-60-90 Day Plan for Government Job Aspirants,thirty-60-90,government-job-aspirant,Career and Resume,Government job aspirant,career,docx,129,0.46,6c972af0f7430952,1
+gulf-job-docs-carpenter,Overseas Job Documents Checklist for Carpenters,gulf-job-docs,carpenter,Career and Resume,Carpenter,trades,xlsx,149,0.53,01514b3022345267,0
+skills-inventory-gulf-job-applicant,Skills and Achievements Inventory for Gulf Job Applicants,skills-inventory,gulf-job-applicant,Career and Resume,Gulf job applicant,career,docx,99,0.35,2b43fcdadc4599e2,1
+cover-letter-frame-fresh-graduate,Cover Letter Frame for Fresh Graduates,cover-letter-frame,fresh-graduate,Career and Resume,Fresh graduate,career,docx,99,0.35,2996afe0dc57c967,1
+networking-tracker-gulf-job-applicant,Networking Contact Tracker for Gulf Job Applicants,networking-tracker,gulf-job-applicant,Career and Resume,Gulf job applicant,career,xlsx,129,0.46,07c0c4f4294755c5,1
+salary-negotiation-prep-gulf-job-applicant,Offer Comparison Sheet for Gulf Job Applicants,salary-negotiation-prep,gulf-job-applicant,Career and Resume,Gulf job applicant,career,xlsx,149,0.53,06adcedea394850c,1
+govt-job-prep-css-aspirant,Govt Job Test Prep Planner for CSS Aspirants,govt-job-prep,css-aspirant,Career and Resume,CSS aspirant,students,xlsx,149,0.53,704a48db4f803f2e,1
+job-application-tracker-career-changer,Job Application Tracker for Career Changers,job-application-tracker,career-changer,Career and Resume,Career changer,career,xlsx,149,0.53,d01903a6ed965ddf,0
+interview-prep-hr-officer,Interview Prep Sheet for HR Officers,interview-prep,hr-officer,Career and Resume,HR officer,career,docx+pdf,129,0.46,eedcf276cc55d0b6,0
+resume-sections-intern,Resume Content Worksheet for Interns,resume-sections,intern,Career and Resume,Intern,career,docx,149,0.53,e6740ab0653ba633,0
+thirty-60-90-interview-candidate,30-60-90 Day Plan for Interview Candidates,thirty-60-90,interview-candidate,Career and Resume,Interview candidate,career,docx,129,0.46,a96f872d4d765578,0
+gulf-job-docs-plumber,Overseas Job Documents Checklist for Plumbers,gulf-job-docs,plumber,Career and Resume,Plumber,trades,xlsx,149,0.53,b7934e746bc53f50,0
+skills-inventory-fresh-graduate,Skills and Achievements Inventory for Fresh Graduates,skills-inventory,fresh-graduate,Career and Resume,Fresh graduate,career,docx,99,0.35,f64f73aede227665,1
+cover-letter-frame-gulf-job-applicant,Cover Letter Frame for Gulf Job Applicants,cover-letter-frame,gulf-job-applicant,Career and Resume,Gulf job applicant,career,docx,99,0.35,d0845baeeab02129,1
+networking-tracker-fresh-graduate,Networking Contact Tracker for Fresh Graduates,networking-tracker,fresh-graduate,Career and Resume,Fresh graduate,career,xlsx,129,0.46,742d475aab860437,1
+salary-negotiation-prep-remote-job-seeker,Offer Comparison Sheet for Remote Job Seekers,salary-negotiation-prep,remote-job-seeker,Career and Resume,Remote job seeker,career,xlsx,149,0.53,1f05d445c50ec462,0
+govt-job-prep-fresh-graduate,Govt Job Test Prep Planner for Fresh Graduates,govt-job-prep,fresh-graduate,Career and Resume,Fresh graduate,career,xlsx,149,0.53,573c791b47c9b37e,1
+job-application-tracker-team-lead-manager,Job Application Tracker for Team Leads and Managers,job-application-tracker,team-lead-manager,Career and Resume,Team lead/manager,career,xlsx,149,0.53,a5fe84073c000c32,0
+interview-prep-career-changer,Interview Prep Sheet for Career Changers,interview-prep,career-changer,Career and Resume,Career changer,career,docx+pdf,129,0.46,7dab9b1d251ce9f3,0
+resume-sections-hr-officer,Resume Content Worksheet for HR Officers,resume-sections,hr-officer,Career and Resume,HR officer,career,docx,149,0.53,45d7700357defbfc,0
+hashtag-sheet-mobile-accessories-shop,Hashtag Group Sheet for Mobile Accessories Shops,hashtag-sheet,mobile-accessories-shop,Content and Social Media,Mobile accessories shop,retail,xlsx,99,0.35,be6172b89b79c3fe,1
+brand-guide-1page-perfume-attar-seller,One-Page Brand Guide for Perfume and Attar Sellers,brand-guide-1page,perfume-attar-seller,Content and Social Media,Perfume/attar seller,retail,docx+pdf,149,0.53,895fa7654561ad55,1
+collab-tracker-blogger,Brand Collaboration Tracker for Bloggers,collab-tracker,blogger,Content and Social Media,Blogger,creators,xlsx,179,0.64,eb10a00be8555264,0
+launch-content-plan-printing-photocopy-shop,Product Launch Content Plan for Printing and Photocopy Shops,launch-content-plan,printing-photocopy-shop,Content and Social Media,Printing/photocopy shop,services,xlsx,199,0.71,e39378340e17ad4a,1
+content-calendar-30-construction-contractor,30-Day Content Calendar for Construction Contractors,content-calendar-30,construction-contractor,Content and Social Media,Construction contractor,trades,xlsx,199,0.71,94732967ff3ed9f6,1
+post-idea-bank-packers-and-movers,Post Idea Bank for Packers and Movers,post-idea-bank,packers-and-movers,Content and Social Media,Packers and movers,services,docx+pdf,149,0.53,bac956b856079a9e,1
+caption-templates-takeaway-karahi-biryani,Caption Template Pack for Karahi and Biryani Takeaways,caption-templates,takeaway-karahi-biryani,Content and Social Media,Takeaway (karahi/biryani),food,docx,149,0.53,8cc4f624e8d2396e,1
+reels-script-planner-podcaster,Short-Video Script Planner for Podcasters,reels-script-planner,podcaster,Content and Social Media,Podcaster,creators,docx+pdf,149,0.53,2b869ee92e405b45,0
+analytics-log-chai-juice-stall,Social Analytics Log for Chai and Juice Stalls,analytics-log,chai-juice-stall,Content and Social Media,Chai/juice stall,food,xlsx,179,0.64,0774aac19470ef2b,1
+hashtag-sheet-fabric-cloth-merchant,Hashtag Group Sheet for Fabric and Cloth Merchants,hashtag-sheet,fabric-cloth-merchant,Content and Social Media,Fabric/cloth merchant,retail,xlsx,99,0.35,282c920bb5b147d2,1
+brand-guide-1page-frozen-food-seller,One-Page Brand Guide for Frozen Food Sellers,brand-guide-1page,frozen-food-seller,Content and Social Media,Frozen food seller,food,docx+pdf,149,0.53,fc78a940e3cf34dd,1
+collab-tracker-instagram-creator,Brand Collaboration Tracker for Instagram Creators,collab-tracker,instagram-creator,Content and Social Media,Instagram creator,creators,xlsx,179,0.64,64f34a965e711f98,0
+launch-content-plan-hardware-shop,Product Launch Content Plan for Hardware Shops,launch-content-plan,hardware-shop,Content and Social Media,Hardware shop,retail,xlsx,199,0.71,30ca2b6a536d5821,1
+content-calendar-30-travel-agent,30-Day Content Calendar for Travel Agents,content-calendar-30,travel-agent,Content and Social Media,Travel agent,services,xlsx,199,0.71,f1e3a8adca0f7128,1
+post-idea-bank-auto-workshop,Post Idea Bank for Auto Workshops,post-idea-bank,auto-workshop,Content and Social Media,Auto workshop,trades,docx+pdf,149,0.53,9373879cf9fa0149,1
+caption-templates-construction-contractor,Caption Template Pack for Construction Contractors,caption-templates,construction-contractor,Content and Social Media,Construction contractor,trades,docx,149,0.53,5a6f73a6435e7920,1
+reels-script-planner-blogger,Short-Video Script Planner for Bloggers,reels-script-planner,blogger,Content and Social Media,Blogger,creators,docx+pdf,149,0.53,5500bcb3792b389b,0
+analytics-log-jewellery-seller,Social Analytics Log for Jewellery Sellers,analytics-log,jewellery-seller,Content and Social Media,Jewellery seller,retail,xlsx,179,0.64,f6746fbae6b2094b,1
+hashtag-sheet-laundry-dry-cleaner,Hashtag Group Sheet for Laundry and Dry Cleaners,hashtag-sheet,laundry-dry-cleaner,Content and Social Media,Laundry/dry cleaner,services,xlsx,99,0.35,1bbd89ac5d40a32e,1
+brand-guide-1page-mehndi-artist,One-Page Brand Guide for Mehndi Artists,brand-guide-1page,mehndi-artist,Content and Social Media,Mehndi artist,services,docx+pdf,149,0.53,8edf0cd4f68ef44c,1
+collab-tracker-photographer,Brand Collaboration Tracker for Photographers,collab-tracker,photographer,Content and Social Media,Photographer,creators,xlsx,179,0.64,c5af4e6387d297b2,0
+launch-content-plan-mithai-sweets-shop,Product Launch Content Plan for Mithai and Sweets Shops,launch-content-plan,mithai-sweets-shop,Content and Social Media,Mithai/sweets shop,food,xlsx,199,0.71,69a4a979de5978fd,1
+content-calendar-30-mobile-accessories-shop,30-Day Content Calendar for Mobile Accessories Shops,content-calendar-30,mobile-accessories-shop,Content and Social Media,Mobile accessories shop,retail,xlsx,199,0.71,09e50570eac055b6,1
+post-idea-bank-perfume-attar-seller,Post Idea Bank for Perfume and Attar Sellers,post-idea-bank,perfume-attar-seller,Content and Social Media,Perfume/attar seller,retail,docx+pdf,149,0.53,221b0e109d17276e,1
+caption-templates-packers-and-movers,Caption Template Pack for Packers and Movers,caption-templates,packers-and-movers,Content and Social Media,Packers and movers,services,docx,149,0.53,579bff6ad86fbd64,1
+reels-script-planner-printing-photocopy-shop,Short-Video Script Planner for Printing and Photocopy Shops,reels-script-planner,printing-photocopy-shop,Content and Social Media,Printing/photocopy shop,services,docx+pdf,149,0.53,856b7be5a4fd7493,1
