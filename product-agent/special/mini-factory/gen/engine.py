@@ -16,7 +16,7 @@ def load_niches():
     tax = json.load(open(os.path.join(HERE, '../STRATEGY/taxonomy.json')))
     meta = {n['id']: n for g in tax['niche_groups'].values() for n in g}
     out = {}
-    for ln in open(os.path.join(HERE, 'niche_data.txt'), encoding='utf-8'):
+    for ln in open(os.path.join(HERE, 'niche_data.txt'), encoding='utf-8').readlines() + open(os.path.join(HERE, 'niche_data2.txt'), encoding='utf-8').readlines():
         if ln.startswith('#') or not ln.strip(): continue
         i, aud, client, items, tasks, costs, tips = ln.rstrip('\n').split('|')
         m = meta[i]
@@ -92,7 +92,7 @@ def docx(path, title, n, blocks, landscape=False):
     from docx.enum.section import WD_ORIENT
     from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
-    d = Document(); sec = d.sections[0]
+    d = Document(); sec = d.sections[0]; sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
     if landscape: sec.orientation = WD_ORIENT.LANDSCAPE; sec.page_width, sec.page_height = sec.page_height, sec.page_width
     for s in ('left_margin', 'right_margin', 'top_margin', 'bottom_margin'): setattr(sec, s, Cm(1.8))
     st = d.styles['Normal']; st.font.name = 'Calibri'; st.font.size = Pt(10.5)
@@ -111,9 +111,9 @@ def docx(path, title, n, blocks, landscape=False):
         elif k == 'check':
             for t in b[1]: d.add_paragraph('☐  ' + t)
         elif k == 'fields':
-            for t in b[1]: d.add_paragraph(f'{t}: ' + '_' * max(8, 70 - len(t)))
+            for t in b[1]: d.add_paragraph(f'{t}: ' + '_' * max(8, 62 - len(t)))
         elif k == 'lines':
-            for _ in range(b[1]): d.add_paragraph('_' * 95)
+            for _ in range(b[1]): d.add_paragraph('_' * 78)
         elif k == 'table':
             hdr, rows = b[1], b[2]; t = d.add_table(rows=1 + len(rows), cols=len(hdr)); t.style = 'Table Grid'
             for i, h in enumerate(hdr):
@@ -123,6 +123,7 @@ def docx(path, title, n, blocks, landscape=False):
                     c = t.rows[ri].cells[ci]; c.text = ''; rr = c.paragraphs[0].add_run(str(v)); rr.font.size = Pt(9.5)
             d.add_paragraph()
         elif k == 'break': d.add_page_break()
+    fp = sec.footer.paragraphs[0]; fr = fp.add_run(title + '  |  made for ' + n['aud']); fr.font.size = Pt(8); fr.font.color.rgb = RGBColor(130, 130, 130)
     d.core_properties.title = title; d.core_properties.author = 'Vantix mini'
     d.save(path)
 
@@ -154,7 +155,7 @@ def pdf(path, title, n, blocks, landscape=False):
         elif k == 'bullets': el += [Paragraph('• ' + esc(t), sP) for t in b[1]]
         elif k == 'check': el += [Paragraph('☐ &nbsp;' + esc(t), sP) for t in b[1]]
         elif k == 'fields': el += [Paragraph(esc(t) + ': ' + '_' * max(8, 58 - len(t)), S(fontSize=9.5, leading=19)) for t in b[1]]
-        elif k == 'lines': el += [Paragraph('_' * 110, S(fontSize=9.5, leading=20)) for _ in range(b[1])]
+        elif k == 'lines': el += [Paragraph('_' * 92, S(fontSize=9.5, leading=20)) for _ in range(b[1])]
         elif k == 'break': el.append(PageBreak())
         elif k == 'table':
             hdr, rows = b[1], b[2]; cw = b[3] if len(b) > 3 else None
@@ -162,7 +163,9 @@ def pdf(path, title, n, blocks, landscape=False):
             t = Table(data, colWidths=[W * x for x in cw] if cw else None, repeatRows=1)
             t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), acc), ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#BBBBBB')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 3)]))
             el += [t, Spacer(1, 6)]
-    doc.build(el)
+    def foot(cv, dc):
+        cv.saveState(); cv.setFont('DV', 7.5); cv.setFillColor(colors.grey); cv.drawString(1.6 * cm, 0.8 * cm, title + '  |  made for ' + n['aud'] + '  |  page %d' % dc.page); cv.restoreState()
+    doc.build(el, onFirstPage=foot, onLaterPages=foot)
 
 # ---------------- HTML ----------------
 HTML_BASE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%(title)s</title>
@@ -229,3 +232,196 @@ def readme(path, title, n, ttype, files, extra_features):
     L += ['', '## Who it is for', f"{n['aud']} who want a simple, ready-made {ttype['name'].lower()} instead of starting from a blank page.", '', '## Good to know',
           'Sample data is for illustration only. This is a planning/record-keeping aid, not professional, legal, medical or tax advice, and it makes no promise of results.', '', f"Price: Rs {ttype['price_rs']} (USD {usd:.2f})"]
     open(path, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+
+# ================= v2 upgrades (override earlier definitions) =================
+GROUP_TIPS = {
+ 'students': ['Study in short blocks with a break; two hours of focus beats five hours of scrolling.', 'Review today\'s notes tomorrow morning for ten minutes.'],
+ 'teachers': ['Write the next class plan before you leave today.', 'Keep one running list of what to re-teach.'],
+ 'freelancers': ['Agree scope and payment dates in writing before you start.', 'Set aside part of every payment for slow months.'],
+ 'creators': ['Post consistently on a schedule you can really keep.', 'Save what worked: hook, format and time of posting.'],
+ 'health': ['Keep patient-related details private and only record what you need.', 'Follow your own clinical protocols; this sheet is for organising, not for medical decisions.'],
+ 'fitness': ['Record real numbers each session; progress is easier to see than to remember.', 'Remind members or clients of cancellation rules politely and early.'],
+ 'trades': ['Take photos before and after each job for your own records.', 'Write down parts and prices on the job so billing is quick and fair.'],
+ 'food': ['Check expiry and storage temperature every day.', 'Cost every dish; a popular item can still lose money.'],
+ 'retail': ['Count stock on a fixed day each week.', 'Write credit (udhaar) the same day; memory fades quickly.'],
+ 'services': ['Confirm the booking the evening before.', 'Ask for feedback while the customer is still in front of you.'],
+ 'property': ['Put every agreement and payment in writing with a date.', 'Inspect and photograph the property at move-in and move-out.'],
+ 'events': ['Confirm every vendor in writing a week before the event.', 'Keep a short list of backup vendors for the key services.'],
+ 'home': ['Review the plan together once a week; ten minutes is enough.', 'Keep a small buffer in every budget for surprises.'],
+ 'career': ['Tailor each application to the job instead of sending the same CV.', 'Follow up politely after one week.'],
+ 'transport': ['Record income and fuel the same day.', 'Service the vehicle on a schedule, not only when it fails.'],
+}
+CF_RED = ['Overdue', 'REORDER', 'CALL', 'Chase', 'Renew now', 'Expired', 'Over budget', 'Over', 'Past deadline', 'Do first', 'OUT']
+CF_AMB = ['Due soon', 'Renew soon', 'Expiring soon', 'Low sessions', 'Start now', 'Follow up now', 'Keep revising', 'Part paid', 'In progress']
+CF_GRN = ['OK', 'Paid in full', 'Reached', 'Active', 'Clear', 'Done', 'Returned', 'Within budget', 'Yes', 'Closed']
+
+def xlsx(path, title, n, spec):
+    from openpyxl.formatting.rule import FormulaRule
+    wb = Workbook(); acc = n['color']; thin = Side(style='thin', color='BBBBBB'); box = Border(left=thin, right=thin, top=thin, bottom=thin)
+    cols = spec['cols']; nc = len(cols); names = [c[0] for c in cols]; colof = {nm: L(i + 1) for i, nm in enumerate(names)}
+    blob = repr(spec.get('cols')) + repr(spec.get('extra_sheets', [])) + repr(spec.get('after', []))
+    uses_today = 'TODAY()' in blob; TD = "'Start here'!$B$4"
+    if len(spec['rows']) < 8: raise ValueError(f'{title}: only {len(spec["rows"])} sample rows (need 8+)')
+    ws0 = wb.active; ws0.title = 'Start here'; ws0.column_dimensions['A'].width = 92; ws0.column_dimensions['B'].width = 16
+    tips = n['tips'] + GROUP_TIPS.get(n['group'], [])
+    lines = [(title, 'title'), (f"Made for: {n['aud']}", 'sub'), ('How to use', 'sub')]
+    if uses_today: lines.append(('As-of date for "days left" and flags (leave =TODAY(), or type a date to see the sheet on another day):', 'asof'))
+    else: lines.append(('', None))
+    lines += [(h, 'body') for h in spec.get('howto', [])] + [('Grey italic rows are SAMPLE data: delete them and type your own. Dropdowns and formulas stay in place.', 'body'), ('', None), ('Tips for your work', 'sub')] + [(f'{i + 1}. ' + t, 'body') for i, t in enumerate(tips)] + \
+            [('', None), (spec.get('disclaimer', 'Amounts and names are examples, not recommendations. Works in Excel, LibreOffice and Google Sheets; no macros. Print: landscape, fit to one page wide.'), 'note')]
+    for r, (t, k) in enumerate(lines, 1):
+        c = ws0.cell(r, 1, t); c.alignment = Alignment(wrap_text=True, vertical='top')
+        if k == 'title': c.font = Font(size=18, bold=True, color=acc.lstrip('#'))
+        elif k == 'sub': c.font = Font(size=12, bold=True)
+        elif k == 'note': c.font = Font(italic=True, color='666666')
+        elif k == 'asof':
+            b = ws0.cell(r, 2, '=TODAY()'); b.number_format = 'dd-mmm-yyyy'; b.fill = _fill(_tint(acc, .8)); b.font = Font(bold=True); b.border = box; assert r == 4
+    def resolve(tpl, r):
+        t = re.sub(r'\{(\^?)([^}]+)\}', lambda m: (f'${colof[m.group(2)]}$2' if m.group(1) else f'{colof[m.group(2)]}{r}'), tpl)
+        return t.replace('TODAY()', TD)
+    ws = wb.create_sheet(spec.get('sheet', 'Sheet1')); hr = 1
+    for i, (nm, kind, *ex) in enumerate(cols, 1):
+        c = ws.cell(hr, i, nm); c.font = Font(bold=True, color='FFFFFF'); c.fill = _fill(acc); c.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center'); c.border = box
+        ws.column_dimensions[L(i)].width = spec.get('widths', {}).get(nm, {'text': 22, 'date': 13, 'int': 10, 'num': 11, 'money': 14, 'pct': 10, 'list': 18, 'f': 14}[kind])
+    ws.row_dimensions[hr].height = 34; ws.freeze_panes = ws.cell(hr + 1, 1)
+    rows = spec['rows']; total_rows = len(rows) + spec.get('blanks', 30)
+    fmt = {'date': 'dd-mmm-yyyy', 'money': '#,##0', 'pct': '0%', 'num': '0.0', 'int': '0'}
+    for ri in range(total_rows):
+        r = hr + 1 + ri; row = rows[ri] if ri < len(rows) else [None] * nc
+        for ci, (nm, kind, *ex) in enumerate(cols, 1):
+            v = row[ci - 1] if ci - 1 < len(row) else None
+            if kind == 'f': v = resolve(ex[0], r)
+            c = ws.cell(r, ci, v); c.border = box
+            if kind in fmt: c.number_format = fmt[kind]
+            if kind == 'f' and len(ex) > 1 and ex[1] in fmt: c.number_format = fmt[ex[1]]
+            if ri < len(rows) and v is not None and kind != 'f': c.font = Font(color='555555', italic=True)
+    last = hr + total_rows
+    for ci, (nm, kind, *ex) in enumerate(cols, 1):
+        rng = f'{L(ci)}{hr+1}:{L(ci)}{last}'
+        if kind == 'list':
+            dv = DataValidation(type='list', formula1='"' + ','.join(ex[0]) + '"', allow_blank=True); ws.add_data_validation(dv); dv.add(rng)
+        if kind in ('int', 'num', 'money'):
+            dv = DataValidation(type='decimal', operator='greaterThanOrEqual', formula1='0', allow_blank=True, showErrorMessage=True, errorTitle='Number needed', error='Please type a number (0 or more).'); ws.add_data_validation(dv); dv.add(rng)
+        if kind in ('f', 'list'):
+            first = f'{L(ci)}{hr+1}'
+            for words, colr in ((CF_RED, 'F8CBAD'), (CF_AMB, 'FFE699'), (CF_GRN, 'C6E0B4')):
+                f = 'OR(' + ','.join(f'EXACT({first},"{w}")' for w in words) + ')'
+                ws.conditional_formatting.add(rng, FormulaRule(formula=[f], fill=PatternFill('solid', start_color=colr, end_color=colr), stopIfTrue=True))
+    tr = last + 1
+    if spec.get('totals'):
+        ws.cell(tr, 1, 'TOTAL').font = Font(bold=True)
+        for nm, fn in spec['totals'].items():
+            col = colof[nm]; f = {'sum': 'SUM', 'avg': 'AVERAGE', 'count': 'COUNTA'}[fn]
+            c = ws[f'{col}{tr}']; c.value = f'={f}({col}{hr+1}:{col}{last})'; c.font = Font(bold=True); c.fill = _fill(_tint(acc))
+            kind = [k for (nn, k, *e) in cols if nn == nm][0]; c.number_format = fmt.get(kind, 'General') if fn != 'count' else '0'
+    if spec.get('after'):   # label/value rows under the table: value number = input, string with {Col} / @i = formula
+        r0 = tr + 2; vc = L(nc)
+        for i, (lab, val) in enumerate(spec['after']):
+            lc = ws.cell(r0 + i, 2 if nc >= 4 else 1, lab); lc.font = Font(bold=True); lc.alignment = Alignment(horizontal='right') if nc >= 4 else Alignment()
+            if isinstance(val, str): val = re.sub(r'@(\d+)', lambda m: f'{vc}{r0 + int(m.group(1))}', re.sub(r'\{([^}]+)\}', lambda m: f'{colof[m.group(1)]}{hr+1}:{colof[m.group(1)]}{last}', val))
+            c = ws.cell(r0 + i, nc, val); c.border = box; c.fill = _fill(_tint(acc, .85)); c.number_format = '#,##0.00' if not (isinstance(val, (int, float)) and val < 1) else '0%'
+    ws.auto_filter.ref = f'A{hr}:{L(nc)}{last}'
+    ws.page_setup.orientation = 'landscape'; ws.page_setup.paperSize = 9; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.print_title_rows = '1:1'; ws.page_margins.left = ws.page_margins.right = 0.4; ws.oddFooter.center.text = title + ' - page &P of &N'
+    for sname, items in spec.get('extra_sheets', []):
+        s2 = wb.create_sheet(sname); s2.column_dimensions['A'].width = 40; s2.column_dimensions['B'].width = 18
+        for r, (lab, val) in enumerate(items, 1):
+            s2.cell(r, 1, lab).font = Font(bold=(val is None))
+            if val is not None:
+                v = re.sub(r'\{([^}]+)\}', lambda m: f"'{ws.title}'!{colof[m.group(1)]}{hr+1}:{colof[m.group(1)]}{last}", val).replace('TODAY()', TD) if isinstance(val, str) else val
+                s2.cell(r, 2, v)
+    wb.active = 1; wb.properties.title = title; wb.properties.creator = 'Vantix mini'; wb.save(path)
+
+# ---- category visual identity covers ----
+CAT_STYLE = {'Planners': '#6D28D9', 'Trackers': '#0F766E', 'Budget and Finance': '#15803D', 'Checklists': '#0369A1', 'Business Templates and Forms': '#1D4ED8', 'Sales and Customer': '#C2410C', 'Operations and Inventory': '#92400E',
+             'Study and Education': '#2563EB', 'Health Fitness and Meal': '#0E7490', 'Home and Family': '#B45309', 'Content and Social Media': '#BE185D', 'Career and Resume': '#4338CA', 'Events and Weddings': '#9D174D',
+             'Printables for Kids': '#F97316', 'Cheat Sheets and Quick References': '#4D7C0F'}
+def _hx(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+def _icon(d, cat, cx, cy, s, c, c2):
+    W = 'white'; K = (30, 33, 45); u = s / 10.0
+    def rr(x0, y0, x1, y1, r=1.2, **k): d.rounded_rectangle([cx + x0 * u, cy + y0 * u, cx + x1 * u, cy + y1 * u], int(r * u), **k)
+    def el(x0, y0, x1, y1, **k): d.ellipse([cx + x0 * u, cy + y0 * u, cx + x1 * u, cy + y1 * u], **k)
+    def pg(pts, **k): d.polygon([(cx + x * u, cy + y * u) for x, y in pts], **k)
+    def ln(pts, w=0.5, col=None): d.line([(cx + x * u, cy + y * u) for x, y in pts], fill=col or K, width=max(2, int(w * u)), joint='curve')
+    if cat == 'Events and Weddings':
+        el(-9, -6, 1, 4, outline=c, width=int(1.1 * u)); el(-2, -6, 8, 4, outline=c2, width=int(1.1 * u)); pg([(1.2, -9), (4, -11), (6.8, -9), (4, -5.5)], fill=c2)
+        for k in range(5): pg([(-10 + k * 4.5, -14), (-8 + k * 4.5, -14), (-9 + k * 4.5, -11.5)], fill=[c, c2][k % 2])
+        ln([(-10, -14), (10, -14)], 0.3); pg([(-3, 6), (0, 11), (3, 6)], fill=c)
+    elif cat == 'Printables for Kids':
+        pg([(0, -12), (3, -4), (12, -4), (5, 2), (8, 11), (0, 5.5), (-8, 11), (-5, 2), (-12, -4), (-3, -4)], fill=(255, 214, 51), outline=K, width=int(.5 * u))
+        el(-3.5, -3, -1.5, -1, fill=K); el(1.5, -3, 3.5, -1, fill=K); d.arc([cx - 3 * u, cy - 1 * u, cx + 3 * u, cy + 4 * u], 20, 160, fill=K, width=int(.5 * u))
+        for k, col in enumerate([(239, 68, 68), (59, 130, 246), (34, 197, 94)]): rr(-15 + k * 2.2, 8, -13.4 + k * 2.2, 15, .8, fill=col); pg([(-15 + k * 2.2, 8), (-13.4 + k * 2.2, 8), (-14.2 + k * 2.2, 6)], fill=col)
+    elif cat in ('Study and Education',):
+        pg([(-12, -6), (0, -9), (0, 9), (-12, 12)], fill=c, outline=K, width=int(.4 * u)); pg([(12, -6), (0, -9), (0, 9), (12, 12)], fill=c2, outline=K, width=int(.4 * u))
+        for k in range(4): ln([(-10, -3 + k * 3), (-2, -5.2 + k * 3)], .3, W); ln([(10, -3 + k * 3), (2, -5.2 + k * 3)], .3, W)
+        pg([(-6, -13), (0, -16), (6, -13), (0, -10)], fill=K); ln([(6, -13), (6, -9)], .3)
+    elif cat == 'Checklists':
+        rr(-9, -12, 9, 12, 1.5, fill=W, outline=c, width=int(.7 * u)); rr(-4, -14, 4, -10, 1, fill=c)
+        for k in range(3):
+            rr(-6.5, -7 + k * 6, -3, -3.5 + k * 6, .5, outline=c, width=int(.4 * u)); ln([(-6, -5 + k * 6), (-4.8, -3.8 + k * 6), (-2, -7.5 + k * 6)], .5, c2); ln([(-1, -5 + k * 6), (6.5, -5 + k * 6)], .5, (170, 170, 180))
+    elif cat == 'Planners':
+        rr(-11, -9, 11, 12, 1.5, fill=W, outline=c, width=int(.6 * u)); rr(-11, -9, 11, -4, 1.5, fill=c); ln([(-6, -12), (-6, -7)], .8, K); ln([(6, -12), (6, -7)], .8, K)
+        for r in range(3):
+            for q in range(5): el(-8 + q * 4 - .9, -1 + r * 4.2 - .9, -8 + q * 4 + .9, -1 + r * 4.2 + .9, fill=c2 if (r * 5 + q) % 4 == 0 else (190, 190, 205))
+    elif cat == 'Trackers':
+        d.arc([cx - 10 * u, cy - 10 * u, cx + 10 * u, cy + 10 * u], 0, 360, fill=(215, 220, 225), width=int(2 * u)); d.arc([cx - 10 * u, cy - 10 * u, cx + 10 * u, cy + 10 * u], -90, 150, fill=c, width=int(2 * u))
+        ln([(-4, 0), (-1, 3.5), (5, -3.5)], 1.1, c2)
+        for k, w_ in enumerate([9, 6, 11]): rr(-10, 14 + k * 3, 10, 15.8 + k * 3, .5, fill=(215, 220, 225)); rr(-10, 14 + k * 3, -10 + w_ * 1.6, 15.8 + k * 3, .5, fill=c)
+    elif cat == 'Budget and Finance':
+        for k in range(4): el(-12, 4 - k * 2.4, -2, 8 - k * 2.4, fill=(250, 204, 21), outline=K, width=int(.35 * u))
+        for k, h_ in enumerate([6, 10, 14]): rr(2 + k * 4.2, 10 - h_, 5.4 + k * 4.2, 10, .3, fill=c if k < 2 else c2)
+        ln([(-12, -6), (-3, -10), (4, -5), (13, -13)], .6, K); pg([(13, -13), (9.5, -12.5), (12.5, -9.5)], fill=K)
+    elif cat == 'Business Templates and Forms':
+        pg([(-9, -12), (5, -12), (9, -8), (9, 12), (-9, 12)], fill=W, outline=c, width=int(.6 * u)); pg([(5, -12), (5, -8), (9, -8)], fill=c)
+        for k in range(5): ln([(-6, -6 + k * 3), (4 - (k % 2) * 3, -6 + k * 3)], .35, (170, 175, 190))
+        ln([(-6, 8), (-3, 5), (-1, 8), (2, 5)], .5, c2); ln([(-6, 9.5), (6, 9.5)], .25, K)
+    elif cat == 'Sales and Customer':
+        pg([(-12, -11), (12, -11), (3, 0), (3, 10), (-3, 13), (-3, 0)], fill=c); ln([(-11, 14), (-5, 8), (0, 10), (10, 0)], .7, c2); pg([(12, -2), (6, -1), (11, 4)], fill=c2)
+    elif cat == 'Operations and Inventory':
+        for (x, y, w_) in [(-12, 0, 11), (0, 0, 11), (-6, -10, 11)]:
+            rr(x, y, x + w_, y + 10, .4, fill=(222, 184, 135), outline=K, width=int(.35 * u)); ln([(x + w_ / 2, y), (x + w_ / 2, y + 4)], .5, c)
+        rr(-12, 12, 12, 14, .3, fill=c)
+    elif cat == 'Health Fitness and Meal':
+        rr(-9, -9, 9, 9, 2.5, fill=W, outline=c, width=int(.7 * u)); rr(-2, -6, 2, 6, .6, fill=c2); rr(-6, -2, 6, 2, .6, fill=c2); ln([(-14, 13), (-8, 13), (-6, 9), (-3, 16), (0, 11), (3, 13), (14, 13)], .5, c)
+    elif cat == 'Home and Family':
+        pg([(-13, 0), (0, -12), (13, 0)], fill=c); rr(-9, 0, 9, 12, .3, fill=W, outline=c, width=int(.5 * u)); rr(-2, 4, 3, 12, .3, fill=c2); rr(4, 2, 8, 6, .2, fill=(173, 216, 230)); rr(-8, 2, -4.5, 5.5, .2, fill=(173, 216, 230))
+    elif cat == 'Content and Social Media':
+        rr(-7, -13, 7, 13, 2.2, fill=K); rr(-5.7, -10.5, 5.7, 9.5, .8, fill=c); pg([(-2, -4), (4, 0), (-2, 4)], fill=W)
+        el(8, -12, 13, -7, fill=c2); ln([(10, -8), (10.5, -10.5)], .3, W); pg([(-13, 6), (-9, 6), (-11, 9)], fill=c2)
+    elif cat == 'Career and Resume':
+        rr(-11, -5, 11, 12, 1.3, fill=c, outline=K, width=int(.4 * u)); rr(-4, -9, 4, -5, 1, outline=K, width=int(.5 * u)); rr(-11, 1, 11, 3, 0, fill=c2); rr(-2, 0, 2, 4, .4, fill=(250, 204, 21), outline=K, width=int(.3 * u))
+    else:
+        rr(-11, -10, 11, 12, 1.2, fill=(254, 249, 195), outline=K, width=int(.4 * u)); pg([(2, -9), (-4, 2), (0, 2), (-2, 10), (5, -1), (1, -1)], fill=c)
+        for k in range(3): ln([(-8, -6 + k * 5), (-4, -6 + k * 5)], .3, (170, 170, 160))
+
+def cover(path, title, n, ttype, fmts):
+    W, H = 1800, 1350; cat = ttype['category']; kids = cat == 'Printables for Kids'
+    c = _hx(CAT_STYLE[cat]); c2 = _hx(n['color']); soft = (255, 247, 230) if kids else tuple(int(v * .09 + 255 * .91) for v in c)
+    im = Image.new('RGB', (W, H), soft); d = ImageDraw.Draw(im)
+    if kids:
+        for k, col in enumerate([(239, 68, 68), (250, 204, 21), (34, 197, 94), (59, 130, 246), (168, 85, 247)]): d.rounded_rectangle([40 + k * 360, 0, 360 + k * 360, 60], 28, fill=col)
+        for (x, y, r_) in [(1580, 1150, 70), (1650, 880, 28)]: d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=(254, 215, 170))
+    else:
+        d.rectangle([0, 0, W, 70], fill=c); d.polygon([(W, 70), (W, 560), (W - 520, 70)], fill=tuple(int(v * .25 + 255 * .75) for v in c))
+    d.text((60, 12 if not kids else 80), cat.upper(), font=_F(1, 44), fill='white' if not kids else c)
+    fs = 128; lines = ['']
+    while True:
+        lines = ['']
+        for w in title.split():
+            if d.textlength((lines[-1] + ' ' + w).strip(), font=_F(1, fs)) > (W - 160): lines.append(w)
+            else: lines[-1] = (lines[-1] + ' ' + w).strip()
+        lines = [l for l in lines if l]
+        if len(lines) <= 3 or fs <= 84: break
+        fs -= 10
+    y = 150 if not kids else 170
+    for ln_ in lines[:4]: d.text((80, y), ln_, font=_F(1, fs), fill=(24, 27, 38)); y += int(fs * 1.12)
+    ny = y + 24; nt = f"For {n['aud']}"; nf = _F(1, 70)
+    while d.textlength(nt, font=nf) > W - 240 and nf.size > 44: nf = _F(1, nf.size - 4)
+    d.rounded_rectangle([80, ny, 80 + int(d.textlength(nt, font=nf)) + 80, ny + 112], 56, fill=c2); d.text((120, ny + 18), nt, font=nf, fill='white')
+    cy = min(max(ny + 135 + 290, 860), 930); _icon(d, cat, 1400, cy, 190, c, c2)
+    chips = {'xlsx': 'Excel / Google Sheets', 'docx': 'Word (editable)', 'pdf': 'Printable PDF', 'html': 'Opens in any browser'}; cx = 80
+    for f in fmts:
+        t = chips[f]; w = int(d.textlength(t, font=_F(1, 44))) + 64
+        d.rounded_rectangle([cx, H - 130, cx + w, H - 50], 40, fill=c); d.text((cx + 32, H - 118), t, font=_F(1, 44), fill='white'); cx += w + 20
+    d.text((80, H - 190), 'Ready to use  |  sample data included' if fmts[0] != 'pdf' else 'Print and use  |  A4', font=_F(0, 38), fill=(90, 94, 110))
+    im = im.resize((900, 675), Image.LANCZOS).quantize(96, method=Image.MEDIANCUT, dither=Image.NONE); im.save(path, optimize=True)

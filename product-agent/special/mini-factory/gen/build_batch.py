@@ -4,14 +4,14 @@ Selects (type,niche) combos from STRATEGY, builds products into ../out/BATCH-NN/
 import os, sys, csv, json, hashlib, shutil, collections, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine
-from t4 import REG
+from t5 import REG
 HERE = os.path.dirname(os.path.abspath(__file__)); ST = HERE + '/../STRATEGY'
 NICHES = engine.load_niches()
 tax = json.load(open(ST + '/taxonomy.json')); TYPES = {t['id']: t for c in tax['categories'] for t in c['types']}
 CAP = json.load(open(ST + '/capacity.json'))
-OFFER_BAD = {'upwork-freelancer', 'fiverr-seller', 'youtuber', 'etsy-seller', 'daraz-seller', 'nurse', 'online-course-instructor', 'restaurant-owner'}
+OFFER_BAD = {'courier-agent', 'upwork-freelancer', 'fiverr-seller', 'youtuber', 'etsy-seller', 'daraz-seller', 'nurse', 'online-course-instructor', 'restaurant-owner'}
 OFFER_TYPES = {'service-menu', 'daily-rate-card', 'client-intake-form', 'decor-brief', 'booking-form-event', 'lead-tracker', 'caption-templates', 'post-idea-bank', 'message-templates', 'reels-script-planner', 'feedback-form', 'content-calendar-30'}
-KIDS_BAD = {'online-course-instructor', 'newlyweds', 'eid-planner', 'new-parent'}
+KIDS_BAD = {'online-course-instructor', 'newlyweds', 'eid-planner', 'new-parent', 'gulf-expat-sending-money-home', 'umrah-hajj-traveller', 'pet-owner', 'ramadan-household'}
 HOMEY = {'homemaker', 'working-mother', 'joint-family-household', 'parent-of-school-kids', 'new-parent', 'newlyweds', 'ramadan-household', 'eid-planner'}
 ONLY = {
  'stock-sheet': {'kiryana-general-store', 'instagram-clothing-seller', 'stationery-book-shop', 'pharmacy-owner', 'home-baker', 'florist'},
@@ -52,12 +52,12 @@ def allowed(t, n):
     if t in OFFER_TYPES and n in OFFER_BAD: return False
     if t in KIDS and n not in KID_OK: return False
     return True
-def select(quota, used_pairs):
+def select(quota, used_pairs, seed_t=None, seed_n=None):
     valid = collections.defaultdict(list)
     for r in csv.DictReader(open(ST + '/valid_combos.csv')):
         t, n = r['type_id'], r['niche_id']
         if t in REG and n in NICHES and allowed(t, n) and (t, n) not in used_pairs: valid[t].append((n, r['fit']))
-    chosen = []; niche_use = collections.Counter(); tcount = collections.Counter(); short = {}
+    chosen = []; niche_use = collections.Counter(seed_n or {}); tcount = collections.Counter(seed_t or {}); short = {}
     bycat = collections.defaultdict(list)
     for t in REG: bycat[TYPES[t]['category']].append(t)
     def take(cat, want):
@@ -99,13 +99,81 @@ def build_one(out_root, t, nid):
     ty['formats_built'] = fm; engine.cover(f'{d}/cover.png', title, n, ty, fm); engine.readme(f'{d}/README.md', title, n, ty, files, feats)
     return dict(slug=slug, title=title, type_id=t, niche_id=nid, category=ty['category'], niche=n['name'], group=n['group'], format='+'.join(fm), price_rs=ty['price_rs'], price_usd=round(ty['price_rs'] / 280, 2),
                 content_hash=hashlib.sha1((content + nid).encode()).hexdigest()[:16], pakistan=int(n['pakistan']))
+
+# ---------------- batch-2 rules (new types / new niches) ----------------
+G = lambda *gs: {n for n in NICHES if NICHES[n]['group'] in gs}
+PRODUCT = {'kiryana-general-store', 'instagram-clothing-seller', 'stationery-book-shop', 'hardware-shop', 'jewellery-seller', 'mobile-accessories-shop', 'perfume-attar-seller', 'fabric-cloth-merchant', 'home-baker', 'bakery-owner', 'mithai-sweets-shop', 'frozen-food-seller', 'takeaway-karahi-biryani', 'chai-juice-stall', 'florist', 'pharmacy-owner', 'tailor'}
+SVC = {'beauty-parlour', 'barber-shop', 'makeup-artist', 'mehndi-artist', 'gym-owner', 'laundry-dry-cleaner', 'car-wash', 'pet-groomer', 'home-cleaning-service', 'printing-photocopy-shop'}
+STU = G('students') - {'hostel-student', 'scholarship-applicant'}
+CAREER = G('career'); TRADES = {'electrician', 'mobile-repair-shop', 'ac-technician', 'plumber', 'carpenter', 'auto-workshop', 'solar-installer', 'painter-contractor'}
+ONLY.update({
+ 'invoice-simple': (PRODUCT | SVC | TRADES | {'graphic-designer', 'web-developer', 'video-editor', 'content-writer', 'bookkeeper-accountant', 'virtual-assistant', 'social-media-manager', 'photographer', 'caterer', 'event-decorator', 'travel-agent', 'courier-agent', 'packers-and-movers', 'home-chef-tiffin-service', 'restaurant-owner', 'cafe-owner', 'construction-contractor', 'dj-sound-hire', 'online-course-instructor'}) - {'online-course-instructor', 'restaurant-owner'},
+ 'quotation-estimate': TRADES | {'construction-contractor', 'event-decorator', 'caterer', 'dj-sound-hire', 'packers-and-movers', 'graphic-designer', 'web-developer', 'video-editor', 'photographer', 'home-cleaning-service', 'tailor', 'real-estate-agent', 'wedding-planner', 'marquee-banquet-owner', 'interior? '} - {'interior? '},
+ 'order-tracker': PRODUCT - {'kiryana-general-store', 'pharmacy-owner', 'chai-juice-stall', 'hardware-shop'},
+ 'cod-reconciliation': {'instagram-clothing-seller', 'perfume-attar-seller', 'jewellery-seller', 'mobile-accessories-shop', 'fabric-cloth-merchant', 'frozen-food-seller', 'daraz-seller', 'stationery-book-shop'},
+ 'customer-database': PRODUCT | SVC | {'dental-clinic', 'tailor'}, 'weekly-sales-summary': PRODUCT | SVC | {'cafe-owner', 'restaurant-owner'},
+ 'returns-log': {'instagram-clothing-seller', 'jewellery-seller', 'mobile-accessories-shop', 'perfume-attar-seller', 'fabric-cloth-merchant', 'stationery-book-shop', 'hardware-shop'},
+ 'sales-log-commission': {'real-estate-agent', 'property-dealer', 'travel-agent', 'mobile-accessories-shop', 'fabric-cloth-merchant', 'solar-installer', 'jewellery-seller', 'car-rental-owner', 'auto-workshop', 'hardware-shop'},
+ 'staff-leave-tracker': {'gym-owner', 'bakery-owner', 'restaurant-owner', 'cafe-owner', 'beauty-parlour', 'hardware-shop', 'academy-coaching-centre-owner', 'laundry-dry-cleaner', 'car-wash', 'guest-house-hotel', 'dental-clinic', 'gp-family-clinic', 'mithai-sweets-shop'},
+ 'job-card': TRADES | {'tailor', 'laundry-dry-cleaner', 'printing-photocopy-shop', 'car-wash'}, 'tenant-record': {'landlord-rental-owner', 'hostel-owner', 'real-estate-agent', 'property-dealer'},
+ 'rent-receipt': {'landlord-rental-owner', 'hostel-owner', 'real-estate-agent', 'property-dealer'}, 'occupancy-sheet': {'hostel-owner', 'guest-house-hotel', 'landlord-rental-owner'},
+ 'committee-tracker': {'homemaker', 'working-mother', 'joint-family-household', 'kiryana-general-store', 'tailor', 'school-teacher', 'home-tuition-teacher', 'hostel-student', 'beauty-parlour'},
+ 'household-budget': (HOMEY - {'eid-planner'}) | {'gulf-expat-sending-money-home'}, 'remittance-tracker': {'gulf-expat-sending-money-home', 'gulf-job-applicant'},
+ 'emergency-contacts': HOMEY | {'pet-owner', 'umrah-hajj-traveller', 'hostel-student', 'landlord-rental-owner'}, 'pet-care-log': {'pet-owner'},
+ 'syllabus-tracker': STU, 'scholarship-tracker': {'scholarship-applicant', 'fresh-graduate', 'engineering-undergrad', 'bba-mba-student', 'computer-science-student', 'law-student'}, 'mistake-notebook': STU, 'flashcard-sheet': STU,
+ 'skills-inventory': CAREER | {'computer-science-student', 'graphic-designer', 'virtual-assistant', 'web-developer', 'content-writer', 'video-editor', 'bookkeeper-accountant', 'social-media-manager'}, 'cover-letter-frame': CAREER,
+ 'networking-tracker': CAREER | {'graphic-designer', 'web-developer', 'virtual-assistant', 'social-media-manager'}, 'salary-negotiation-prep': CAREER - {'government-job-aspirant', 'intern'}, 'govt-job-prep': {'government-job-aspirant', 'fresh-graduate', 'css-aspirant', 'job-seeker'},
+ 'seating-plan': {'wedding-planner', 'couple-planning-wedding', 'marquee-banquet-owner', 'birthday-party-planner', 'joint-family-household', 'newlyweds', 'corporate-event-organiser'},
+ 'gift-register': {'couple-planning-wedding', 'joint-family-household', 'newlyweds', 'wedding-planner', 'eid-planner', 'birthday-party-planner'},
+ 'catering-quantity': {'caterer', 'marquee-banquet-owner', 'wedding-planner', 'couple-planning-wedding', 'birthday-party-planner', 'home-chef-tiffin-service', 'mithai-sweets-shop'},
+ 'party-planner': {'birthday-party-planner', 'parent-of-school-kids', 'working-mother', 'joint-family-household', 'homemaker', 'event-decorator'},
+ 'bridal-appointment-sheet': {'makeup-artist', 'mehndi-artist', 'beauty-parlour', 'tailor', 'photographer', 'florist', 'event-decorator', 'jewellery-seller'},
+ 'hashtag-sheet': PRODUCT | SVC | {'instagram-creator', 'photographer', 'blogger'}, 'brand-guide-1page': PRODUCT | SVC | {'instagram-creator', 'photographer', 'graphic-designer', 'bakery-owner'},
+ 'collab-tracker': {'instagram-creator', 'photographer', 'blogger', 'podcaster', 'makeup-artist', 'mehndi-artist', 'home-baker'}, 'launch-content-plan': PRODUCT | SVC | {'instagram-creator', 'photographer', 'blogger', 'podcaster', 'web-developer'},
+})
+for _t, _add in {'stock-sheet': PRODUCT, 'udhaar-ledger': PRODUCT | {'laundry-dry-cleaner', 'printing-photocopy-shop', 'car-wash'}, 'exam-revision-tracker': STU, 'study-timetable': STU, 'past-paper-log': {'ielts-candidate'}, 'assignment-tracker': {'law-student', 'nursing-student', 'computer-science-student'},
+                 'membership-tracker': {'football-coach', 'dietitian-nutritionist', 'physiotherapist', 'laundry-dry-cleaner'}, 'attendance-register': {'football-coach'}, 'class-fee-tracker': {'football-coach', 'dietitian-nutritionist'},
+                 'interview-prep': CAREER, 'resume-sections': CAREER, 'thirty-60-90': CAREER, 'job-application-tracker': CAREER, 'gulf-job-docs': {'plumber', 'carpenter'}, 'clinic-daily-register': {'physiotherapist', 'veterinarian'},
+                 'client-progress-sheet': {'dietitian-nutritionist', 'physiotherapist', 'football-coach'}, 'session-package-tracker': {'physiotherapist', 'dietitian-nutritionist', 'makeup-artist'},
+                 'appointment-day-planner': {'physiotherapist', 'veterinarian', 'makeup-artist', 'mehndi-artist', 'pet-groomer', 'dietitian-nutritionist'}}.items():
+    ONLY[_t] = set(ONLY.get(_t, set())) | _add
+for _t in ('wedding-checklist', 'wedding-budget', 'guest-list', 'function-timeline', 'vendor-contact-sheet', 'event-run-sheet', 'decor-brief', 'booking-form-event'): ONLY[_t] = EV | {'dj-sound-hire'}
+for _t in ('stock-sheet', 'udhaar-ledger', 'daily-cash-book', 'weekly-sales-summary', 'customer-database', 'lead-tracker', 'sales-log-commission'): NOT.setdefault(_t, set()).update(HOME_G)
+
+TRANS = G('transport')
+for _t in ('wedding-budget', 'wedding-checklist', 'guest-list', 'decor-brief'): ONLY[_t] = ONLY[_t] - {'dj-sound-hire'}
+for _t in ('caption-templates', 'post-idea-bank', 'reels-script-planner', 'content-calendar-30', 'analytics-log', 'hashtag-sheet', 'brand-guide-1page', 'launch-content-plan', 'feedback-form', 'pricing-factors', 'opening-closing', 'handover-checklist', 'weekly-sales-summary', 'customer-database'): NOT.setdefault(_t, set()).update(TRANS)
+ONLY['analytics-log'] = PRODUCT | SVC | {'instagram-creator', 'photographer', 'blogger', 'podcaster', 'graphic-designer', 'social-media-manager', 'bakery-owner'}
+ONLY['maintenance-schedule'] = G('trades', 'food', 'fitness', 'property', 'transport') | {'laundry-dry-cleaner', 'car-wash', 'printing-photocopy-shop', 'home-cleaning-service', 'beauty-parlour', 'barber-shop'}
+for _t in ('exam-revision-tracker', 'study-timetable', 'syllabus-tracker', 'mistake-notebook', 'flashcard-sheet'): ONLY[_t] = ONLY[_t] - {'scholarship-applicant'}
+ONLY['emergency-contacts'] = ONLY['emergency-contacts'] - {'eid-planner'}; ONLY['session-package-tracker'] = ONLY['session-package-tracker'] - {'makeup-artist'}
+BATCH2 = {'Sales and Customer': 30, 'Business Templates and Forms': 22, 'Operations and Inventory': 12, 'Events and Weddings': 26, 'Study and Education': 26, 'Career and Resume': 24, 'Content and Social Media': 20, 'Home and Family': 24,
+          'Budget and Finance': 22, 'Checklists': 6, 'Health Fitness and Meal': 6, 'Printables for Kids': 6, 'Cheat Sheets and Quick References': 6, 'Planners': 4, 'Trackers': 3}
+
 if __name__ == '__main__':
-    bn = int(sys.argv[1]); out = f'{HERE}/../out/BATCH-{bn:02d}'; quota = CAP['batch_quotas_300_each'][f'batch{bn}']
-    prev = set()
-    for f in sorted(os.listdir(HERE + '/../out')) if os.path.isdir(HERE + '/../out') else []:
-        m = f'{HERE}/../out/{f}/MANIFEST.csv'
-        if f != f'BATCH-{bn:02d}' and os.path.exists(m): prev |= {(r['type_id'], r['niche_id']) for r in csv.DictReader(open(m))}
-    chosen, short, spare = select(quota, prev)
+    OUT = HERE + '/../out'
+    if sys.argv[1] == 'upgrade':     # re-generate a sample of batch-1 products (same slugs) with the v2 engine
+        want = ['stock-sheet', 'udhaar-ledger', 'daily-cash-book', 'lead-tracker', 'class-fee-tracker', 'membership-tracker', 'service-menu', 'daily-rate-card', 'client-intake-form', 'message-templates', 'wedding-budget', 'guest-list', 'vendor-contact-sheet',
+                'function-timeline', 'event-run-sheet', 'exam-revision-tracker', 'assignment-tracker', 'past-paper-log', 'job-application-tracker', 'interview-prep', 'content-calendar-30', 'caption-templates', 'eid-planner', 'ramadan-budget', 'utility-bill-tracker',
+                'monthly-budget', 'complaint-log', 'season-peak-planner', 'attendance-register', 'maintenance-schedule']
+        old = list(csv.DictReader(open(OUT + '/BATCH-01/MANIFEST.csv'))); pick = []
+        for t in want:
+            r = [x for x in old if x['type_id'] == t]
+            if r: pick.append(r[len(pick) % len(r)])
+        out = OUT + '/BATCH-01-v2'; shutil.rmtree(out, ignore_errors=True); os.makedirs(out); rows = []
+        for r in pick: rows.append(build_one(out, r['type_id'], r['niche_id']))
+        with open(out + '/MANIFEST.csv', 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        with open(out + '/UPGRADED.csv', 'w', newline='') as f:
+            w = csv.writer(f); w.writerow(['slug', 'title', 'what_changed']); [w.writerow([r['slug'], r['title'], 'v2: new category cover with icon; as-of date cell instead of silent TODAY(); 8+ sample rows; 5 tips; dropdown + number validation; colour flags; A4 print setup + footer']) for r in rows]
+        print('upgraded', len(rows)); sys.exit()
+    bn = int(sys.argv[1]); out = f'{OUT}/BATCH-{bn:02d}'; quota = BATCH2 if bn == 2 else CAP['batch_quotas_300_each'][f'batch{bn}']
+    prev = set(); st = collections.Counter(); sn = collections.Counter()
+    for f in sorted(os.listdir(OUT)) if os.path.isdir(OUT) else []:
+        m = f'{OUT}/{f}/MANIFEST.csv'
+        if f.startswith('BATCH-') and f != f'BATCH-{bn:02d}' and not f.endswith('-v2') and os.path.exists(m):
+            for r in csv.DictReader(open(m)): prev.add((r['type_id'], r['niche_id'])); st[r['type_id']] += 1; sn[r['niche_id']] += 1
+    chosen, short, spare = select(quota, prev, st, sn)
     lim = int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else None
     if lim: chosen = chosen[:lim]
     print('selected', len(chosen), 'short', short, 'unfilled', spare)

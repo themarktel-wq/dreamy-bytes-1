@@ -41,8 +41,8 @@ def _(n):
     return [('fields', ['Week starting']), ('table', ['Who'] + days, [[w] + [''] * 7 for w in who], [0.13] + [0.124] * 7), ('h', 'This week\'s family tasks'), ('check', n['tasks'][:5]), ('h', 'Bills and fees due'), ('table', ['What', 'Amount', 'Due date', 'Paid'], [['', '', '', '']] * 3), ('note', n['tips'][0])], True, ['Row per family member, column per day', f"Tasks seeded from the life of {n['aud'].lower()}", 'Bills-due table']
 @reg('utility-bill-tracker', 'xlsx')
 def _(n):
-    bills = ['Electricity', 'Gas', 'Water', 'Internet', 'Mobile', 'Cable / streaming'] + ([n['costs'][0]] if n['costs'][0] not in ('Groceries',) else [])
-    rows = [[b, dt(5 + i * 3), amt(n, i, 800, 14000, 100), amt(n, i + 40, 800, 14000, 100), None, None] for i, b in enumerate(bills)]
+    bills = ['Electricity', 'Gas', 'Water', 'Internet', 'Mobile', 'Cable / streaming', 'Maintenance / society charges', 'Other recurring'] + ([n['costs'][0]] if n['costs'][0] not in ('Groceries',) else [])
+    rows = [[b, dt(5 + i * 3), tm, int(tm * (0.85 + (h(n, i + 40) % 31) / 100) // 100 * 100), None, None] for i, b in enumerate(bills) for tm in [amt(n, i, 800, 14000, 100)]]
     return dict(sheet='Bills', howto=['1. One row per bill, per month (copy the list each month).', '2. Enter this month and last month amounts; change % is calculated.', '3. Mark paid so you never pay twice or miss a due date.'],
         cols=[('Bill', 'text'), ('Due date', 'date'), ('This month Rs', 'money'), ('Last month Rs', 'money'), ('Change %', 'f', '=IF({Last month Rs}="","",IF({Last month Rs}=0,"",({This month Rs}-{Last month Rs})/{Last month Rs}))', 'pct'), ('Paid?', 'list', ['No', 'Yes'])],
         rows=[r[:5] + ['Yes' if i % 2 else 'No'] if False else r[:4] + [None, 'Yes' if i % 2 else 'No'] for i, r in enumerate(rows)], blanks=20, totals={'This month Rs': 'sum', 'Last month Rs': 'sum'})
@@ -114,8 +114,8 @@ def _(n):
 # ============ CAREER ============
 @reg('job-application-tracker', 'xlsx')
 def _(n):
-    co = ['Company A', 'Company B', 'Company C', 'Company D', 'Company E', 'Company F']; roles = {'fresh-graduate': ['Trainee Officer', 'Management Trainee', 'Junior Analyst', 'Intern'], 'gulf-job-applicant': ['Technician', 'Site Supervisor', 'Driver', 'Store Keeper'], 'job-seeker': ['Sales Executive', 'Customer Support', 'Accounts Assistant', 'Office Admin']}.get(n['id'])
-    rows = [[co[i], roles[i % 4], dt(i * 3 - 14), cyc(['Applied', 'Interview', 'Rejected', 'Offer', 'Applied', 'Waiting'], i), dt(i * 3 - 7), None] for i in range(6)]
+    co = ['Company A', 'Company B', 'Company C', 'Company D', 'Company E', 'Company F', 'Company G', 'Company H', 'Company I']; roles = {'fresh-graduate': ['Trainee Officer', 'Management Trainee', 'Junior Analyst', 'Intern'], 'gulf-job-applicant': ['Technician', 'Site Supervisor', 'Driver', 'Store Keeper'], 'job-seeker': ['Sales Executive', 'Customer Support', 'Accounts Assistant', 'Office Admin']}.get(n['id'], ['Associate', 'Executive', 'Assistant', 'Officer'])
+    rows = [[co[i], roles[i % 4], dt(i * 3 - 14), cyc(['Applied', 'Interview', 'Rejected', 'Offer', 'Applied', 'Waiting'], i), dt(i * 3 - 7), None] for i in range(9)]
     return dict(sheet='Applications', howto=['1. Add every application the day you send it.', '2. Update the stage; the follow-up flag tells you who to chase.', '3. Keep the CV version you sent in the Notes column.'],
         cols=[('Company', 'text'), ('Role', 'text'), ('Applied on', 'date'), ('Stage', 'list', ['Applied', 'Interview', 'Offer', 'Rejected', 'Waiting']), ('Follow up on', 'date'), ('Flag', 'f', '=IF({Applied on}="","",IF(OR({Stage}="Rejected",{Stage}="Offer"),"Closed",IF({Follow up on}<=TODAY(),"Follow up now","Wait")))'), ('Notes', 'text')],
         rows=[r + [''] for r in rows], blanks=60, extra_sheets=[('Counts', [(s, '=COUNTIF({Stage},"%s")' % s) for s in ['Applied', 'Interview', 'Offer', 'Rejected', 'Waiting']])])

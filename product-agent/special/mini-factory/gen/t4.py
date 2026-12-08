@@ -21,7 +21,7 @@ def _(n):
 @reg('complaint-log', 'xlsx')
 def _(n):
     iss = {'food': ['Late delivery', 'Cold food', 'Wrong item', 'Portion size'], 'retail': ['Wrong size', 'Damaged item', 'Late delivery', 'Refund request'], 'health': ['Long wait', 'Billing query', 'Staff behaviour', 'Cleanliness']}.get(n['group'], ['Delay', 'Quality problem', 'Billing query', 'Communication'])
-    rows = [[dt(i * 3), nm(n, i), cyc(iss, i), cyc(n['items'], i), cyc(['Replaced', 'Apologised and fixed', 'Refund Rs 500', 'Explained'], i), dt(i * 3 + (i % 4)) if i % 5 else None, None] for i in range(7)]
+    rows = [[dt(i * 3), nm(n, i), cyc(iss, i), cyc(n['items'], i), cyc(['Replaced', 'Apologised and fixed', 'Refund Rs 500', 'Explained'], i), dt(i * 3 + (i % 4)) if i % 5 else None, None] for i in range(9)]
     return dict(sheet='Complaints', howto=['1. Log every complaint, even small ones.', '2. Write what you did and the date it was closed.', '3. Days open and counts by issue type are calculated.'],
         cols=[('Date', 'date'), (n['client'].title(), 'text'), ('Issue type', 'list', iss), ('About', 'list', n['items']), ('Action taken', 'text'), ('Closed on', 'date'), ('Days open', 'f', '=IF({Date}="","",IF({Closed on}="",TODAY()-{Date},{Closed on}-{Date}))', 'int')],
         rows=rows, blanks=60, widths={'Action taken': 30}, extra_sheets=[('By issue', [(i, '=COUNTIF({Issue type},"%s")' % i) for i in iss] + [('Still open', '=COUNTBLANK({Closed on})-COUNTBLANK({Date})')])])
@@ -71,7 +71,7 @@ def _(n):
             ('h', 'Reminders to send tonight'), ('check', ['Confirm tomorrow\'s bookings by message', n['tasks'][0]]), ('h', 'No-show / cancellations'), ('lines', 2), ('note', n['tips'][0])], False, ['Hourly slots with client, service, phone and fee', 'Reminder and no-show areas']
 @reg('season-peak-planner', 'xlsx')
 def _(n):
-    peaks = [('Ramadan', 'Mar', 'Plan stock, hours and menu'), ('Eid ul Fitr', 'Apr', 'Pre-orders and extra staff'), ('Summer', 'Jun', 'Heat-related demand'), ('Eid ul Adha', 'Jun', 'Pre-orders'), ('Monsoon', 'Aug', 'Delivery delays'), ('Wedding season', 'Nov', 'Book early'), ('Winter / exams', 'Dec', 'Slow or study season')]
+    peaks = [('Ramadan', 'Mar', 'Plan stock, hours and menu'), ('Eid ul Fitr', 'Apr', 'Pre-orders and extra staff'), ('Summer', 'Jun', 'Heat-related demand'), ('Eid ul Adha', 'Jun', 'Pre-orders'), ('Monsoon', 'Aug', 'Delivery delays'), ('Wedding season', 'Nov', 'Book early'), ('Winter / exams', 'Dec', 'Slow or study season'), ('Muharram / holidays', 'Jul', 'Check opening hours'), ('Back to school', 'Aug', 'Stationery, uniforms, routines')]
     rows = [[p, m, cyc(n['items'], i), cyc(n['tasks'], i), 14 + i * 3, dt(-14 - i * 3 + 100), None] for i, (p, m, _) in enumerate(peaks)]
     return dict(sheet='Peaks', howto=['1. The dates of Ramadan and Eid move each year; check the real dates and fix the "Peak starts" column.', '2. Fill the prep task and the lead time in days.', '3. Start-prep date and a flag are calculated.'],
         cols=[('Season / event', 'text'), ('Typical month', 'text'), ('What sells / is needed', 'text'), ('Prep task', 'text'), ('Lead time (days)', 'int'), ('Peak starts', 'date'), ('Start prep on', 'f', '=IF({Peak starts}="","",{Peak starts}-{Lead time (days)})', 'date'), ('Flag', 'f', '=IF({Peak starts}="","",IF({Start prep on}<=TODAY(),"Start now","Later"))')],
@@ -79,7 +79,7 @@ def _(n):
 # ============ OPS ============
 @reg('stock-sheet', 'xlsx')
 def _(n):
-    rows = [[cyc(n['items'], i), 'pcs', amt(n, i, 10, 120, 5), amt(n, i + 3, 0, 60, 5), amt(n, i + 6, 0, 80, 5), amt(n, i + 8, 5, 25, 5), amt(n, i + 12, 50, 900, 10), None, None, None] for i in range(len(n['items']))]
+    rows = [[cyc(n['items'], i), 'pcs', op, inn, h(n, i + 6) % (op + inn + 1), amt(n, i + 8, 5, 25, 5), amt(n, i + 12, 50, 900, 10), None, None, None] for i in range(len(n['items'])) for op, inn in [(amt(n, i, 10, 120, 5), amt(n, i + 3, 0, 60, 5))]]
     return dict(sheet='Stock', howto=['1. One row per product or supply.', '2. Enter opening stock, what came in and what went out.', '3. Closing stock, a reorder flag and stock value are calculated.', '4. Set the reorder level to what you need to keep on the shelf.'],
         cols=[('Item', 'text'), ('Unit', 'text'), ('Opening', 'int'), ('In', 'int'), ('Out', 'int'), ('Reorder level', 'int'), ('Cost per unit Rs', 'money'), ('Closing', 'f', '=IF({Item}="","",{Opening}+{In}-{Out})', 'int'), ('Reorder?', 'f', '=IF({Item}="","",IF({Closing}<={Reorder level},"REORDER","OK"))'), ('Stock value Rs', 'f', '=IF({Item}="","",{Closing}*{Cost per unit Rs})', 'money')],
         rows=rows, blanks=30, totals={'Stock value Rs': 'sum'}, extra_sheets=[('Alerts', [('Items to reorder', '=COUNTIF({Reorder?},"REORDER")'), ('Total stock value Rs', '=SUM({Stock value Rs})')])])
@@ -90,7 +90,7 @@ def _(n):
          'transport': ['Engine oil', 'Tyres', 'Brake pads', 'Air filter', 'AC service', 'Battery', 'Car documents renewal'], 'services': ['Washing machine / dryer', 'Vacuum cleaner', 'Sterilizer', 'AC units', 'Water filter', 'Generator', 'Hair dryers / tools'],
          'retail': ['Shop AC / fans', 'Generator', 'Weighing scales', 'Display fridge', 'Billing machine', 'Shutters and locks', 'CCTV'], 'health': ['Sterilizer', 'AC units', 'Weighing / BP machines', 'Fridge for supplies', 'Generator', 'Water filter', 'Fire extinguisher']}
     al = A.get(n['group'], A['services'])
-    rows = [[al[i], cyc(['Clean', 'Inspect', 'Service', 'Replace part'], i), cyc([30, 60, 90, 180], i), dt(-20 - i * 12), None, None] for i in range(7)]
+    rows = [[al[i % len(al)], cyc(['Clean', 'Inspect', 'Service', 'Replace part'], i), cyc([30, 60, 90, 180], i), dt(-20 - i * 12), None, None] for i in range(8)]
     return dict(sheet='Maintenance', howto=['1. List each machine, vehicle or tool that needs regular care.', '2. Set the interval in days; enter the last date done.', '3. Next due and overdue flags are calculated.'],
         cols=[('Asset / equipment', 'text'), ('Task', 'text'), ('Interval (days)', 'int'), ('Last done', 'date'), ('Next due', 'f', '=IF({Last done}="","",{Last done}+{Interval (days)})', 'date'), ('Flag', 'f', '=IF({Last done}="","",IF({Next due}<TODAY(),"Overdue",IF({Next due}-TODAY()<=14,"Due soon","OK")))')],
         rows=rows, blanks=30, widths={'Asset / equipment': 30}, extra_sheets=[('Counts', [('Overdue', '=COUNTIF({Flag},"Overdue")'), ('Due soon', '=COUNTIF({Flag},"Due soon")')])])
@@ -99,7 +99,7 @@ def _(n):
     T = {'trades': ['Drill machine', 'Ladder', 'Multimeter', 'Angle grinder', 'Soldering iron', 'Toolbox', 'Extension reel'], 'events': ['Stage lights', 'Extension cords', 'Folding tables', 'Chair covers', 'Flower stands', 'Ladder', 'Sound speaker'],
          'services': ['Vacuum cleaner', 'Steam cleaner', 'Floor polisher', 'Ladder', 'Cleaning kits', 'Hair dryer', 'Sterilizer'], 'property': ['Ladder', 'Drill machine', 'Water pump', 'Toolbox', 'Spare keys set', 'Extension reel', 'Paint sprayer']}
     tl = T.get(n['group'], T['trades'])
-    rows = [[tl[i], nm(n, i), dt(i), dt(i + 2 + i % 3) if i % 3 else None, None, None] for i in range(7)]
+    rows = [[tl[i % len(tl)], nm(n, i), dt(i), dt(i + 2 + i % 3) if i % 3 else None, None, None] for i in range(8)]
     return dict(sheet='Check-out', howto=['1. Write the tool or item, who took it and the date out.', '2. When it comes back, enter the returned date.', '3. Status and days out are calculated.'],
         cols=[('Tool / item', 'text'), ('Taken by', 'text'), ('Date out', 'date'), ('Date returned', 'date'), ('Days out', 'f', '=IF({Date out}="","",IF({Date returned}="",TODAY()-{Date out},{Date returned}-{Date out}))', 'int'), ('Status', 'f', '=IF({Date out}="","",IF({Date returned}="","OUT","Returned"))')],
         rows=rows, blanks=60, widths={'Tool / item': 28}, extra_sheets=[('Counts', [('Items out now', '=COUNTIF({Status},"OUT")')])])
@@ -134,7 +134,7 @@ def _(n):
 # ============ TRACKERS ============
 @reg('habit-30day', 'xlsx')
 def _(n):
-    habits = n['tasks'] + [n['items'][0] + ' practice']
+    habits = n['tasks'] + [n['items'][0] + ' practice', 'Review the day and plan tomorrow']
     days = [str(d) for d in range(1, 31)]
     rows = [[hb] + ['x' if (i * 3 + d) % 4 else '' for d in range(30)] + [None, None, None] for i, hb in enumerate(habits)]
     return dict(sheet='Habits', howto=['1. Write your habits in column A (they start as examples from your work).', '2. Put an x in the day cell when done.', '3. Days done, percent and the current month result are calculated.'],
@@ -155,7 +155,7 @@ document.getElementById('add').onclick=function(){var v=document.getElementById(
     return body, js, ['Streak counter and 7-day dots per habit', f"Starter habits from the work of {n['aud'].lower()}", 'Add your own habits; saved in the browser']
 @reg('goal-progress', 'xlsx')
 def _(n):
-    goals = [(f"Monthly income or savings target ({n['aud'].lower()})", 'Rs', 100000, 60000), (f"New {n['client']}s / contacts this month", 'count', 20, 12)] + [(f"Complete: {t}", 'times', 20, 8 + i) for i, t in enumerate(n['tasks'][:4])]
+    goals = [(f"Monthly income or savings target ({n['aud'].lower()})", 'Rs', 100000, 60000), (f"New {n['client']}s / contacts this month", 'count', 20, 12)] + [(f"Complete: {t}", 'times', 20, 8 + i) for i, t in enumerate(n['tasks'][:6])]
     rows = [[g, u, tg, nw, dt(30 + i * 10), None, None] for i, (g, u, tg, nw) in enumerate(goals)]
     return dict(sheet='Goals', howto=['1. One row per goal; the starting goals are examples from your work, so replace them.', '2. Enter the target and where you are now.', '3. Percent and a simple on-track flag are calculated (against the deadline).'],
         cols=[('Goal', 'text'), ('Unit', 'text'), ('Target', 'num'), ('Now', 'num'), ('Deadline', 'date'), ('Progress %', 'f', '=IF({Goal}="","",IF({Target}=0,0,MIN(1,{Now}/{Target})))', 'pct'), ('Status', 'f', '=IF({Goal}="","",IF({Progress %}>=1,"Reached",IF({Deadline}<TODAY(),"Past deadline","In progress")))')],

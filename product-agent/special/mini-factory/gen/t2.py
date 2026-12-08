@@ -25,7 +25,7 @@ def _(n):
         rows=rows, blanks=50, totals={'Weight %': 'sum'}, extra_sheets=[('Counts', [('Not started', '=COUNTIF({Status},"Not started")'), ('In progress', '=COUNTIF({Status},"In progress")'), ('Done', '=COUNTIF({Status},"Done")')])])
 @reg('gpa-calculator', 'xlsx')
 def _(n):
-    rows = [[cyc(n['items'], i), 3 if i % 4 else 4, cyc(['A', 'A-', 'B+', 'B', 'B-', 'C+'], i + h(n, 3)), None] for i in range(7)]
+    rows = [[cyc(n['items'], i), 3 if i % 4 else 4, cyc(['A', 'A-', 'B+', 'B', 'B-', 'C+'], i + h(n, 3)), None] for i in range(9)]
     return dict(sheet='Semester', howto=['1. List subjects with credit hours and the grade you got or expect.', '2. Grade points use the table on the Grades sheet. EDIT that table to match your institution\'s scale; the values given are a common 4.0 example only.', '3. GPA is credit-weighted: sum(points x credits) / sum(credits).'],
         cols=[('Subject', 'text'), ('Credit hours', 'int'), ('Grade', 'list', ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F']), ('Points', 'f', '=IF({Subject}="","",IFERROR(VLOOKUP({Grade},Grades!$A$1:$B$10,2,FALSE),0))', 'num')],
         rows=rows, blanks=10, totals={'Credit hours': 'sum'}, extra_sheets=[('Grades', [('A', 4.0), ('A-', 3.7), ('B+', 3.3), ('B', 3.0), ('B-', 2.7), ('C+', 2.3), ('C', 2.0), ('C-', 1.7), ('D', 1.0), ('F', 0.0)]), ('GPA', [('Semester GPA', '=IF(SUM({Credit hours})=0,0,SUMPRODUCT({Credit hours},{Points})/SUM({Credit hours}))'), ('Total credit hours', '=SUM({Credit hours})')])])
