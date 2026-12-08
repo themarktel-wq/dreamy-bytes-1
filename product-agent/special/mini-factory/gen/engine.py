@@ -1,0 +1,231 @@
+"""Rendering engine for mini products: xlsx / docx+pdf / html / cover / readme. Pure functions, deterministic."""
+import os, re, json, datetime, html as _html
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.utils import get_column_letter as L
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GROUP_COLOR = {'students': '#2563EB', 'teachers': '#7C3AED', 'freelancers': '#0F766E', 'creators': '#DB2777', 'health': '#0891B2', 'fitness': '#EA580C',
+               'trades': '#B45309', 'food': '#DC2626', 'retail': '#16A34A', 'services': '#C026D3', 'property': '#475569', 'events': '#BE185D',
+               'home': '#CA8A04', 'career': '#4F46E5', 'transport': '#0369A1'}
+BASE = datetime.date(2026, 12, 1)
+
+def load_niches():
+    tax = json.load(open(os.path.join(HERE, '../STRATEGY/taxonomy.json')))
+    meta = {n['id']: n for g in tax['niche_groups'].values() for n in g}
+    out = {}
+    for ln in open(os.path.join(HERE, 'niche_data.txt'), encoding='utf-8'):
+        if ln.startswith('#') or not ln.strip(): continue
+        i, aud, client, items, tasks, costs, tips = ln.rstrip('\n').split('|')
+        m = meta[i]
+        out[i] = dict(id=i, name=m['name'], group=m['group'], pakistan=m['pakistan'], aud=aud, client=client, items=items.split(';'), tasks=tasks.split(';'),
+                      costs=costs.split(';'), tips=tips.split(';'), color=GROUP_COLOR[m['group']])
+    return out
+
+# ---------------- XLSX ----------------
+def _fill(hexc): return PatternFill('solid', start_color=hexc.lstrip('#'), end_color=hexc.lstrip('#'))
+def _tint(hexc, k=0.88):
+    h = hexc.lstrip('#'); r, g, b = (int(h[i:i+2], 16) for i in (0, 2, 4))
+    return '%02X%02X%02X' % tuple(int(c * (1 - k) + 255 * k) for c in (r, g, b))
+
+def xlsx(path, title, n, spec):
+    """spec: cols=[(name,kind,extra)] kinds text,date,int,num,money,pct,list,f ; rows=[[...]]; totals={name:'sum'|'avg'|'count'}; blanks=int;
+    howto=[str]; extra_sheets=[(name, [(label, value_or_formula)])]"""
+    wb = Workbook(); acc = n['color']; thin = Side(style='thin', color='BBBBBB'); box = Border(left=thin, right=thin, top=thin, bottom=thin)
+    ws0 = wb.active; ws0.title = 'Start here'
+    ws0.column_dimensions['A'].width = 100
+    lines = [(title, 'title'), (f"Made for: {n['aud']}", 'sub'), ('', None)] + [(h, 'body') for h in spec.get('howto', [])] + [('', None), ('Tips for your work', 'sub')] + [('- ' + t, 'body') for t in n['tips']] + \
+            [('', None), (spec.get('disclaimer', 'The example rows are SAMPLE data. Delete them and type your own. Amounts are examples, not recommendations. Works in Excel, LibreOffice and Google Sheets; no macros.'), 'note')]
+    for r, (t, k) in enumerate(lines, 1):
+        c = ws0.cell(r, 1, t); c.alignment = Alignment(wrap_text=True, vertical='top')
+        if k == 'title': c.font = Font(size=18, bold=True, color=acc.lstrip('#'))
+        elif k == 'sub': c.font = Font(size=12, bold=True)
+        elif k == 'note': c.font = Font(italic=True, color='666666')
+    ws = wb.create_sheet(spec.get('sheet', 'Sheet1'))
+    cols = spec['cols']; nc = len(cols); hr = 1
+    names = [c[0] for c in cols]; colof = {nm: L(i + 1) for i, nm in enumerate(names)}
+    def resolve(tpl, r): return re.sub(r'\{(\^?)([^}]+)\}', lambda m: (f'${colof[m.group(2)]}$2' if m.group(1) else f'{colof[m.group(2)]}{r}'), tpl)
+    for i, (nm, kind, *ex) in enumerate(cols, 1):
+        c = ws.cell(hr, i, nm); c.font = Font(bold=True, color='FFFFFF'); c.fill = _fill(acc); c.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center'); c.border = box
+        ws.column_dimensions[L(i)].width = spec.get('widths', {}).get(nm, {'text': 22, 'date': 13, 'int': 10, 'num': 11, 'money': 14, 'pct': 10, 'list': 18, 'f': 14}[kind])
+    ws.row_dimensions[hr].height = 32; ws.freeze_panes = ws.cell(hr + 1, 1)
+    rows = spec['rows']; total_rows = len(rows) + spec.get('blanks', 30)
+    fmt = {'date': 'dd-mmm-yyyy', 'money': '#,##0', 'pct': '0%', 'num': '0.0', 'int': '0'}
+    for ri in range(total_rows):
+        r = hr + 1 + ri; row = rows[ri] if ri < len(rows) else [None] * nc
+        for ci, (nm, kind, *ex) in enumerate(cols, 1):
+            v = row[ci - 1] if ci - 1 < len(row) else None
+            if kind == 'f': v = resolve(ex[0], r)
+            c = ws.cell(r, ci, v); c.border = box
+            if kind in fmt: c.number_format = fmt[kind]
+            if kind == 'f' and len(ex) > 1 and ex[1] in fmt: c.number_format = fmt[ex[1]]
+            if ri < len(rows) and v is not None and kind != 'f': c.font = Font(color='555555', italic=True)
+    for ci, (nm, kind, *ex) in enumerate(cols, 1):
+        if kind == 'list':
+            dv = DataValidation(type='list', formula1='"' + ','.join(ex[0]) + '"', allow_blank=True); ws.add_data_validation(dv); dv.add(f'{L(ci)}{hr+1}:{L(ci)}{hr+total_rows}')
+    last = hr + total_rows; tr = last + 1
+    if spec.get('totals'):
+        ws.cell(tr, 1, 'TOTAL').font = Font(bold=True)
+        for nm, fn in spec['totals'].items():
+            col = colof[nm]; f = {'sum': 'SUM', 'avg': 'AVERAGE', 'count': 'COUNTA'}[fn]
+            c = ws[f'{col}{tr}']; c.value = f'={f}({col}{hr+1}:{col}{last})'; c.font = Font(bold=True); c.fill = _fill(_tint(acc))
+            kind = [k for (nn, k, *e) in cols if nn == nm][0]; c.number_format = fmt.get(kind, 'General') if fn != 'count' else '0'
+    ws.auto_filter.ref = f'A{hr}:{L(nc)}{last}'
+    for nm, kind, *ex in cols:   # conditional-format highlight for flag columns
+        pass
+    for sname, items in spec.get('extra_sheets', []):
+        s2 = wb.create_sheet(sname); s2.column_dimensions['A'].width = 38; s2.column_dimensions['B'].width = 18
+        for r, (lab, val) in enumerate(items, 1):
+            s2.cell(r, 1, lab).font = Font(bold=(val is None)); 
+            if val is not None:
+                v = re.sub(r'\{([^}]+)\}', lambda m: f"'{ws.title}'!{colof[m.group(1)]}{hr+1}:{colof[m.group(1)]}{last}" , val) if isinstance(val, str) else val
+                s2.cell(r, 2, v)
+    wb.active = 1
+    wb.properties.title = title; wb.properties.creator = 'Vantix mini'; wb.save(path)
+
+# ---------------- DOC blocks -> DOCX + PDF ----------------
+def docx(path, title, n, blocks, landscape=False):
+    from docx import Document
+    from docx.shared import Pt, RGBColor, Cm
+    from docx.enum.section import WD_ORIENT
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+    d = Document(); sec = d.sections[0]
+    if landscape: sec.orientation = WD_ORIENT.LANDSCAPE; sec.page_width, sec.page_height = sec.page_height, sec.page_width
+    for s in ('left_margin', 'right_margin', 'top_margin', 'bottom_margin'): setattr(sec, s, Cm(1.8))
+    st = d.styles['Normal']; st.font.name = 'Calibri'; st.font.size = Pt(10.5)
+    rgb = tuple(int(n['color'][i:i+2], 16) for i in (1, 3, 5)); RC = RGBColor(*rgb)
+    def shade(cell, hexc):
+        tcPr = cell._tc.get_or_add_tcPr(); sh = OxmlElement('w:shd'); sh.set(qn('w:val'), 'clear'); sh.set(qn('w:fill'), hexc.lstrip('#')); tcPr.append(sh)
+    p = d.add_paragraph(); r = p.add_run(title); r.bold = True; r.font.size = Pt(20); r.font.color.rgb = RC
+    p = d.add_paragraph(); r = p.add_run(f"For {n['aud']}"); r.font.size = Pt(11); r.font.color.rgb = RGBColor(90, 90, 90)
+    for b in blocks:
+        k = b[0]
+        if k == 'h': p = d.add_paragraph(); r = p.add_run(b[1]); r.bold = True; r.font.size = Pt(13); r.font.color.rgb = RC
+        elif k == 'p': p = d.add_paragraph(b[1])
+        elif k == 'note': p = d.add_paragraph(); r = p.add_run(b[1]); r.italic = True; r.font.size = Pt(9); r.font.color.rgb = RGBColor(100, 100, 100)
+        elif k == 'bullets':
+            for t in b[1]: d.add_paragraph(t, style='List Bullet')
+        elif k == 'check':
+            for t in b[1]: d.add_paragraph('☐  ' + t)
+        elif k == 'fields':
+            for t in b[1]: d.add_paragraph(f'{t}: ' + '_' * max(8, 70 - len(t)))
+        elif k == 'lines':
+            for _ in range(b[1]): d.add_paragraph('_' * 95)
+        elif k == 'table':
+            hdr, rows = b[1], b[2]; t = d.add_table(rows=1 + len(rows), cols=len(hdr)); t.style = 'Table Grid'
+            for i, h in enumerate(hdr):
+                c = t.rows[0].cells[i]; c.text = ''; rr = c.paragraphs[0].add_run(h); rr.bold = True; rr.font.size = Pt(9.5); rr.font.color.rgb = RGBColor(255, 255, 255); shade(c, n['color'])
+            for ri, row in enumerate(rows, 1):
+                for ci, v in enumerate(row):
+                    c = t.rows[ri].cells[ci]; c.text = ''; rr = c.paragraphs[0].add_run(str(v)); rr.font.size = Pt(9.5)
+            d.add_paragraph()
+        elif k == 'break': d.add_page_break()
+    d.core_properties.title = title; d.core_properties.author = 'Vantix mini'
+    d.save(path)
+
+_FONTS = False
+def pdf(path, title, n, blocks, landscape=False):
+    global _FONTS
+    from reportlab.lib.pagesizes import A4, landscape as LS
+    from reportlab.lib import colors
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import cm
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    if not _FONTS:
+        pdfmetrics.registerFont(TTFont('DV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')); pdfmetrics.registerFont(TTFont('DVB', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')); _FONTS = True
+    acc = colors.HexColor(n['color']); esc = lambda s: _html.escape(str(s))
+    S = lambda **k: ParagraphStyle('s', fontName=k.pop('fontName', 'DV'), **k)
+    sT = S(fontName='DVB', fontSize=19, leading=23, textColor=acc); sSub = S(fontSize=10, textColor=colors.grey, spaceAfter=6)
+    sH = S(fontName='DVB', fontSize=12, leading=15, textColor=acc, spaceBefore=8, spaceAfter=3); sP = S(fontSize=9.5, leading=13); sN = S(fontSize=8, leading=10, textColor=colors.grey)
+    sC = S(fontSize=8.5, leading=11); sCH = S(fontName='DVB', fontSize=8.5, leading=11, textColor=colors.white)
+    page = LS(A4) if landscape else A4
+    doc = SimpleDocTemplate(path, pagesize=page, leftMargin=1.6 * cm, rightMargin=1.6 * cm, topMargin=1.5 * cm, bottomMargin=1.5 * cm, title=title, author='Vantix mini')
+    W = page[0] - 3.2 * cm; el = [Paragraph(esc(title), sT), Paragraph(esc(f"For {n['aud']}"), sSub)]
+    for b in blocks:
+        k = b[0]
+        if k == 'h': el.append(Paragraph(esc(b[1]), sH))
+        elif k == 'p': el += [Paragraph(esc(b[1]), sP), Spacer(1, 4)]
+        elif k == 'note': el.append(Paragraph(esc(b[1]), sN))
+        elif k == 'bullets': el += [Paragraph('• ' + esc(t), sP) for t in b[1]]
+        elif k == 'check': el += [Paragraph('☐ &nbsp;' + esc(t), sP) for t in b[1]]
+        elif k == 'fields': el += [Paragraph(esc(t) + ': ' + '_' * max(8, 58 - len(t)), S(fontSize=9.5, leading=19)) for t in b[1]]
+        elif k == 'lines': el += [Paragraph('_' * 110, S(fontSize=9.5, leading=20)) for _ in range(b[1])]
+        elif k == 'break': el.append(PageBreak())
+        elif k == 'table':
+            hdr, rows = b[1], b[2]; cw = b[3] if len(b) > 3 else None
+            data = [[Paragraph(esc(h), sCH) for h in hdr]] + [[Paragraph(esc(v), sC) for v in r] for r in rows]
+            t = Table(data, colWidths=[W * x for x in cw] if cw else None, repeatRows=1)
+            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), acc), ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#BBBBBB')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 3)]))
+            el += [t, Spacer(1, 6)]
+    doc.build(el)
+
+# ---------------- HTML ----------------
+HTML_BASE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%(title)s</title>
+<style>:root{--a:%(acc)s;--bg:#fff;--fg:#1f2430;--soft:%(soft)s}@media(prefers-color-scheme:dark){:root{--bg:#14161c;--fg:#e8eaf0;--soft:#1f232d}}
+body{margin:0;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--fg)}main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0;color:var(--a)}.sub{opacity:.7;margin:0 0 16px}.card{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0}
+button{background:var(--a);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:1rem;cursor:pointer}button.g{background:transparent;color:var(--a);border:1px solid var(--a)}
+input[type=text],input[type=number]{padding:8px;border-radius:8px;border:1px solid #9994;background:var(--bg);color:var(--fg);font-size:1rem}
+.bar{height:12px;background:#9993;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%%;background:var(--a);width:0;transition:width .3s}
+label.row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #9992}label.row input{margin-top:5px;width:18px;height:18px}.done span{text-decoration:line-through;opacity:.55}
+.note{font-size:.85rem;opacity:.7}.grid{display:grid;gap:8px}</style></head><body><main><h1>%(title)s</h1><p class="sub">For %(aud)s</p>%(body)s
+<p class="note">Saved only in this browser (local storage). Clearing site data resets it. %(tipnote)s</p></main><script>
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+%(js)s</script></body></html>"""
+def html(path, title, n, body, js):
+    acc = n['color']
+    s = HTML_BASE % dict(title=_html.escape(title), acc=acc, soft='#' + _tint(acc, .93), aud=_html.escape(n['aud']), body=body, js=js, tipnote='')
+    open(path, 'w', encoding='utf-8').write(s)
+
+# ---------------- COVER ----------------
+def _F(b, s): return ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf' % ('Bold' if b else 'Regular'), s)
+def cover(path, title, n, ttype, fmts):
+    W, H = 1800, 1350; rgb = tuple(int(n['color'][i:i+2], 16) for i in (1, 3, 5)); soft = tuple(int(c * .1 + 255 * .9) for c in rgb)
+    im = Image.new('RGB', (W, H), soft); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 90], fill=rgb); d.text((70, 20), ttype['category'].upper(), font=_F(1, 44), fill='white')
+    # title
+    ws, lines = title.split(), ['']
+    for w in ws:
+        if d.textlength((lines[-1] + ' ' + w).strip(), font=_F(1, 118)) > W - 160: lines.append(w)
+        else: lines[-1] = (lines[-1] + ' ' + w).strip()
+    y = 170
+    for ln in lines[:4]: d.text((80, y), ln, font=_F(1, 118), fill=(25, 28, 38)); y += 140
+    d.rounded_rectangle([80, y + 20, W - 80, y + 120], 24, fill=rgb); d.text((120, y + 40), f"For {n['aud']}", font=_F(1, 60), fill='white')
+    # motif: preview card by format
+    my = max(y + 190, 800); fm = fmts[0]
+    d.rounded_rectangle([80, my, W - 80, H - 150], 28, fill='white', outline=rgb, width=6)
+    x0, y0, x1, y1 = 130, my + 40, W - 130, H - 190
+    if fm == 'xlsx':
+        cw = (x1 - x0) // 5; rh = (y1 - y0) // 6
+        for r in range(6):
+            for c in range(5):
+                d.rectangle([x0 + c * cw, y0 + r * rh, x0 + (c + 1) * cw, y0 + (r + 1) * rh], outline=(190, 190, 200), width=3, fill=rgb if r == 0 else (soft if r % 2 else 'white'))
+    elif fm == 'html':
+        d.rectangle([x0, y0, x1, y0 + 50], fill=(225, 225, 235)); d.ellipse([x0 + 15, y0 + 12, x0 + 41, y0 + 38], fill=rgb)
+        for r in range(4):
+            yy = y0 + 90 + r * ((y1 - y0 - 100) // 4); d.rectangle([x0 + 20, yy, x0 + 60, yy + 40], outline=rgb, width=5); d.rectangle([x0 + 90, yy + 10, x1 - 120 - r * 90, yy + 30], fill=(205, 205, 220))
+    else:
+        for r in range(5):
+            yy = y0 + 20 + r * ((y1 - y0 - 40) // 5); d.rectangle([x0, yy, x0 + 36, yy + 36], outline=rgb, width=5); d.line([x0 + 70, yy + 18, x1 - r * 80, yy + 18], fill=(190, 190, 205), width=6)
+    chips = {'xlsx': 'Excel / Google Sheets', 'docx': 'Word (editable)', 'pdf': 'Printable PDF', 'html': 'Opens in any browser'}
+    cx = 80
+    for f in fmts:
+        t = chips[f]; w = int(d.textlength(t, font=_F(1, 42))) + 60
+        d.rounded_rectangle([cx, H - 120, cx + w, H - 50], 35, fill=rgb); d.text((cx + 30, H - 108), t, font=_F(1, 42), fill='white'); cx += w + 20
+    im = im.resize((900, 675), Image.LANCZOS).quantize(64, method=Image.MEDIANCUT, dither=Image.NONE); im.save(path, optimize=True)
+
+def readme(path, title, n, ttype, files, extra_features):
+    usd = ttype['price_rs'] / 280
+    fmt_txt = {'xlsx': 'an Excel / Google Sheets file with working formulas', 'docx': 'an editable Word file', 'pdf': 'a print-ready PDF', 'html': 'a single HTML file that opens in any browser and needs no internet'}
+    what = ' and '.join(fmt_txt[f] for f in ttype['formats_built'])
+    L = [f'# {title}', '', f"{ttype['function'][0].upper() + ttype['function'][1:]}. Adapted for {n['aud'].lower()}: the categories, example entries and tips use words from that work, not a generic template.", f"You get {what}. Ready to use right away: fill in your own details and keep or delete the sample entries.", '', '## What is inside']
+    L += [f'- {f}' for f in extra_features] + ['- Example entries marked as samples, so you can see how it works', f"- Niche tips: {n['tips'][0].lower().rstrip('.')}" ]
+    L += ['', '## Files'] + [f'- {os.path.basename(f)}' for f in files]
+    L += ['', '## Who it is for', f"{n['aud']} who want a simple, ready-made {ttype['name'].lower()} instead of starting from a blank page.", '', '## Good to know',
+          'Sample data is for illustration only. This is a planning/record-keeping aid, not professional, legal, medical or tax advice, and it makes no promise of results.', '', f"Price: Rs {ttype['price_rs']} (USD {usd:.2f})"]
+    open(path, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
