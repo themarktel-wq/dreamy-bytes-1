@@ -22,3 +22,4 @@ for _t, _a in {'udhaar-ledger': {'agri-input-shop', 'tuck-shop-owner', 'dairy-sh
     if _a: ONLY[_t] = set(ONLY.get(_t, set())) | _a
 for _t in ONLY: ONLY[_t] = {n_ for n_ in ONLY[_t] if n_ in NICHES}
 BATCH4 = {c: 80 for c in ('Study and Education', 'Career and Resume', 'Budget and Finance', 'Home and Family', 'Business Templates and Forms', 'Planners', 'Operations and Inventory', 'Sales and Customer')}
+NOT['vaccination-schedule'] = set(NOT.get('vaccination-schedule', set())) | {'hostel-student', 'gulf-job-applicant'}

@@ -21,7 +21,7 @@ def _(n):
 @reg('complaint-log', 'xlsx')
 def _(n):
     iss = {'food': ['Late delivery', 'Cold food', 'Wrong item', 'Portion size'], 'retail': ['Wrong size', 'Damaged item', 'Late delivery', 'Refund request'], 'health': ['Long wait', 'Billing query', 'Staff behaviour', 'Cleanliness']}.get(n['group'], ['Delay', 'Quality problem', 'Billing query', 'Communication'])
-    rows = [[dt(i * 3), nm(n, i), cyc(iss, i), cyc(n['items'], i), cyc(['Replaced', 'Apologised and fixed', 'Refund Rs 500', 'Explained'], i), dt(i * 3 + (i % 4)) if i % 5 else None, None] for i in range(9)]
+    rows = [[dt(i * 3), nm(n, i), cyc(iss, i), cyc(n['items'], i), cyc(['Replaced', 'Apologised and fixed', 'Refund Rs 500', 'Explained'], i), dt(i * 3 - (i % 4)) if i % 5 else None, None] for i in range(9)]
     return dict(sheet='Complaints', howto=['1. Log every complaint, even small ones.', '2. Write what you did and the date it was closed.', '3. Days open and counts by issue type are calculated.'],
         cols=[('Date', 'date'), (n['client'].title(), 'text'), ('Issue type', 'list', iss), ('About', 'list', n['items']), ('Action taken', 'text'), ('Closed on', 'date'), ('Days open', 'f', '=IF({Date}="","",IF({Closed on}="",TODAY()-{Date},{Closed on}-{Date}))', 'int')],
         rows=rows, blanks=60, widths={'Action taken': 30}, extra_sheets=[('By issue', [(i, '=COUNTIF({Issue type},"%s")' % i) for i in iss] + [('Still open', '=COUNTBLANK({Closed on})-COUNTBLANK({Date})')])])

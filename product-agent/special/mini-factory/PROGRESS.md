@@ -16,3 +16,6 @@ Run autonomously, quality first, loop: BATCH-04 (new niches/types with v3 layer)
 ## Known issues / honest limits
 - Real Excel and real Google Sheets not tested (LibreOffice only). Urdu headings limited to 16 confident words.
 - Cheat-sheet facts not independently verified. Prices are proposals. Nothing imported into the vault.
+
+## BATCH-04 (done)
+482 products (7 categories), zips out/BATCH-04-part1..3.zip (<=26 MB, unzip -tq OK). Gates: LibreOffice recalc 0 errors (343 xlsx, 32k formulas), docx->pdf 140/140, value check 0 problems, check_unique 0 violations, visual QA every 4th at 110 dpi (VIEW-*.png). Not tested: real Excel/Google Sheets. Home and Family quota was short (taxonomy exhausted). Next: BUNDLES-02.

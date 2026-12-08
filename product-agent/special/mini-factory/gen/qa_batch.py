@@ -8,7 +8,9 @@ H = os.path.dirname(os.path.abspath(__file__)); B = f'{H}/../out/' + (sys.argv[1
 T = tempfile.mkdtemp(); rep = []
 def run(*a, **k): return subprocess.run(a, capture_output=True, text=True, **k)
 xl = sorted(glob.glob('*/*.xlsx')); os.makedirs(T + '/x'); os.makedirs(T + '/d')
-if xl: run('soffice', '--headless', '--calc', '--convert-to', 'xlsx', '--outdir', T + '/x', *xl)
+for _i in range(0, len(xl), 25): run('soffice', '--headless', '--calc', '--convert-to', 'xlsx', '--outdir', T + '/x', *xl[_i:_i+25])
+for _f in xl:
+    if not os.path.exists(T + '/x/' + os.path.basename(_f)): run('soffice', '--headless', '--calc', '--convert-to', 'xlsx', '--outdir', T + '/x', _f)
 bad = []; nform = 0
 for f in xl:
     r = T + '/x/' + os.path.basename(f)
