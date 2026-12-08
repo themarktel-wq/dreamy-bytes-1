@@ -25,3 +25,6 @@ Run autonomously, quality first, loop: BATCH-04 (new niches/types with v3 layer)
 
 ## BATCH-05 (done)
 287 products (leftover valid combos in checklist/cheat-sheet/content/health/kids types; 25 nonsense combos filtered after visual review, 1 more dropped by value check). Zips out/BATCH-05-part1..3.zip. Gates: LO recalc 0 errors (73 xlsx), docx->pdf 211/211, value check 0 problems, check_unique 0 violations, visual QA every 4th @110dpi (VIEW-05 shows one product since dropped). Curated valid combos are now exhausted; BATCH-06 needs genuinely new niches+types.
+
+## Capacity check after BATCH-05
+193 builders; 69 types are at the 12-per-type cap and only ~124 have any room, mostly 1-5 slots in kids/event/health types that do not fit the remaining niches. Further products would need NEW types AND new niches together (about 10+ builders, 16 niches ~ 120-150 products). That is BATCH-06 if wanted: not started, to avoid padding. Totals: 1,694 unique products, 87 bundles, 115 upgrades.
