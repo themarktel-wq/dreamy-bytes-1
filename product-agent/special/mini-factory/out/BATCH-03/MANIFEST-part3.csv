@@ -1,0 +1,110 @@
+slug,title,type_id,niche_id,category,niche,group,format,price_rs,price_usd,content_hash,pakistan
+declutter-plan-new-parent,30-Day Declutter Plan for New Parents,declutter-plan,new-parent,Home and Family,New parent,home,pdf,99,0.35,fba4a7d9c24293e8,0
+renovation-budget-homemaker,Renovation Budget and Tracker for Homemakers,renovation-budget,homemaker,Home and Family,Homemaker,home,xlsx,249,0.89,3938c5fe09448419,0
+vaccination-schedule-umrah-hajj-traveller,Family Document and Date Keeper for Umrah and Hajj Travellers,vaccination-schedule,umrah-hajj-traveller,Home and Family,Umrah/Hajj traveller,home,xlsx,129,0.46,757caf2f54d64714,1
+chore-chart-kids-homemaker,Kids Chore Chart for Homemakers,chore-chart-kids,homemaker,Home and Family,Homemaker,home,pdf,79,0.28,d80243a3b124c58b,0
+declutter-plan-newlyweds,30-Day Declutter Plan for Newlyweds,declutter-plan,newlyweds,Home and Family,Newlyweds,home,pdf,99,0.35,6d08392720ca5e58,0
+renovation-budget-working-mother,Renovation Budget and Tracker for Working Mothers,renovation-budget,working-mother,Home and Family,Working mother,home,xlsx,249,0.89,39736fbd13876107,0
+vaccination-schedule-ramadan-household,Family Document and Date Keeper for Ramadan Households,vaccination-schedule,ramadan-household,Home and Family,Ramadan household,home,xlsx,129,0.46,5fd3750b451079f5,1
+chore-chart-kids-daycare-owner,Kids Chore Chart for Daycare Owners,chore-chart-kids,daycare-owner,Home and Family,Daycare owner,services,pdf,79,0.28,d9c16d3b9d9461a1,0
+declutter-plan-parent-of-school-kids,30-Day Declutter Plan for Parents of School Kids,declutter-plan,parent-of-school-kids,Home and Family,Parent of school kids,home,pdf,99,0.35,cacfd02c08ffc182,0
+renovation-budget-landlord-rental-owner,Renovation Budget and Tracker for Landlords,renovation-budget,landlord-rental-owner,Home and Family,Landlord/rental owner,property,xlsx,249,0.89,69d2e2305ed405e1,1
+vaccination-schedule-new-parent,Family Document and Date Keeper for New Parents,vaccination-schedule,new-parent,Home and Family,New parent,home,xlsx,129,0.46,7c5ed84a534fdfae,0
+chore-chart-kids-homeschool-learner,Kids Chore Chart for Homeschool Learners,chore-chart-kids,homeschool-learner,Home and Family,Homeschool learner,students,pdf,79,0.28,39886963519a55c8,0
+declutter-plan-working-mother,30-Day Declutter Plan for Working Mothers,declutter-plan,working-mother,Home and Family,Working mother,home,pdf,99,0.35,9464f8862ec6bea3,0
+renovation-budget-hostel-owner,Renovation Budget and Tracker for Hostel Owners,renovation-budget,hostel-owner,Home and Family,Hostel owner,property,xlsx,249,0.89,dd7519a557a04ed0,1
+vaccination-schedule-newlyweds,Family Document and Date Keeper for Newlyweds,vaccination-schedule,newlyweds,Home and Family,Newlyweds,home,xlsx,129,0.46,bf8014027be7062e,0
+declutter-plan-homemaker,30-Day Declutter Plan for Homemakers,declutter-plan,homemaker,Home and Family,Homemaker,home,pdf,99,0.35,c4f2f9a600a98df7,0
+renovation-budget-guest-house-hotel,Renovation Budget and Tracker for Guest Houses and Hotels,renovation-budget,guest-house-hotel,Home and Family,Guest house/hotel,property,xlsx,249,0.89,4bd1bc2f2c8b2a1e,0
+vaccination-schedule-parent-of-school-kids,Family Document and Date Keeper for Parents of School Kids,vaccination-schedule,parent-of-school-kids,Home and Family,Parent of school kids,home,xlsx,129,0.46,8f925198e0beb4f1,0
+declutter-plan-hostel-student,30-Day Declutter Plan for Hostel Students,declutter-plan,hostel-student,Home and Family,Hostel student,students,pdf,99,0.35,4d8caa0f32122df6,1
+ingredient-costing-mithai-sweets-shop,Recipe and Ingredient Costing for Mithai and Sweets Shops,ingredient-costing,mithai-sweets-shop,Operations and Inventory,Mithai/sweets shop,food,xlsx,249,0.89,388e065117f1ff6b,1
+wastage-log-frozen-food-seller,Wastage and Spoilage Log for Frozen Food Sellers,wastage-log,frozen-food-seller,Operations and Inventory,Frozen food seller,food,xlsx,149,0.53,35bb8f98fd94d4cc,1
+menu-engineering-takeaway-karahi-biryani,Menu Item Profit Ranking for Karahi and Biryani Takeaways,menu-engineering,takeaway-karahi-biryani,Operations and Inventory,Takeaway (karahi/biryani),food,xlsx,229,0.82,2ea5b120169e2eeb,1
+purchase-order-fabric-cloth-merchant,Purchase Order Form for Fabric and Cloth Merchants,purchase-order,fabric-cloth-merchant,Operations and Inventory,Fabric/cloth merchant,retail,xlsx,149,0.53,a241a439e1942d59,1
+parts-inventory-mobile-repair-shop,Spare Parts Inventory for Mobile Repair Shops,parts-inventory,mobile-repair-shop,Operations and Inventory,Mobile repair shop,trades,xlsx,199,0.71,500b90c0ea3ff9b5,1
+delivery-route-log-delivery-rider,Delivery Route and Drop Log for Delivery Riders,delivery-route-log,delivery-rider,Operations and Inventory,Delivery rider,transport,xlsx,179,0.64,307a515feaf304df,1
+fleet-fuel-sheet-truck-transport-owner,Trip Earnings and Fuel Sheet for Truck and Transport Owners,fleet-fuel-sheet,truck-transport-owner,Operations and Inventory,Truck/transport owner,transport,xlsx,179,0.64,20933dc3d902d907,1
+equipment-register-laundry-dry-cleaner,Equipment Register for Laundry and Dry Cleaners,equipment-register,laundry-dry-cleaner,Operations and Inventory,Laundry/dry cleaner,services,xlsx,149,0.53,d9c0721f7047f606,1
+maintenance-schedule-car-rental-owner,Maintenance Schedule for Car Rental Owners,maintenance-schedule,car-rental-owner,Operations and Inventory,Car-rental owner,transport,xlsx,179,0.64,5d83f9842869cfc6,1
+stock-sheet-hardware-shop,Stock and Reorder Sheet for Hardware Shops,stock-sheet,hardware-shop,Operations and Inventory,Hardware shop,retail,xlsx,249,0.89,fad5063d10ebc4e9,1
+ingredient-costing-chai-juice-stall,Recipe and Ingredient Costing for Chai and Juice Stalls,ingredient-costing,chai-juice-stall,Operations and Inventory,Chai/juice stall,food,xlsx,249,0.89,9265c5ea2e6bd1b4,1
+wastage-log-kiryana-general-store,Wastage and Spoilage Log for Kiryana and General Stores,wastage-log,kiryana-general-store,Operations and Inventory,Kiryana/general store,retail,xlsx,149,0.53,c156e4d8de1b1ede,1
+menu-engineering-frozen-food-seller,Menu Item Profit Ranking for Frozen Food Sellers,menu-engineering,frozen-food-seller,Operations and Inventory,Frozen food seller,food,xlsx,229,0.82,c22667a8f26fe609,1
+purchase-order-gp-family-clinic,Purchase Order Form for Family Clinics,purchase-order,gp-family-clinic,Operations and Inventory,GP/family clinic,health,xlsx,149,0.53,e67025fdd3f7ed9a,1
+parts-inventory-solar-installer,Spare Parts Inventory for Solar Installers,parts-inventory,solar-installer,Operations and Inventory,Solar installer,trades,xlsx,199,0.71,d32113a5c674b1cf,1
+delivery-route-log-school-van-driver,Delivery Route and Drop Log for School Van Drivers,delivery-route-log,school-van-driver,Operations and Inventory,School van driver,transport,xlsx,179,0.64,9db6e18316afa26e,1
+fleet-fuel-sheet-rickshaw-driver,Trip Earnings and Fuel Sheet for Rickshaw Drivers,fleet-fuel-sheet,rickshaw-driver,Operations and Inventory,Rickshaw driver,transport,xlsx,179,0.64,5271c0e4444cf98e,1
+equipment-register-printing-photocopy-shop,Equipment Register for Printing and Photocopy Shops,equipment-register,printing-photocopy-shop,Operations and Inventory,Printing/photocopy shop,services,xlsx,149,0.53,768c60a69fb51033,1
+maintenance-schedule-property-dealer,Maintenance Schedule for Property Dealers,maintenance-schedule,property-dealer,Operations and Inventory,Property dealer,property,xlsx,179,0.64,4a058d868f01ec5d,1
+stock-sheet-mobile-accessories-shop,Stock and Reorder Sheet for Mobile Accessories Shops,stock-sheet,mobile-accessories-shop,Operations and Inventory,Mobile accessories shop,retail,xlsx,249,0.89,7bb43449386b66e1,1
+pricing-calculator-instagram-clothing-seller,Pricing and Margin Calculator for Instagram Clothing Sellers,pricing-calculator,instagram-clothing-seller,Budget and Finance,Instagram clothing seller,retail,xlsx,249,0.89,e170e9dad1b1e213,1
+break-even-calculator-courier-agent,Break-Even Calculator for Courier Agents,break-even-calculator,courier-agent,Budget and Finance,Courier agent,services,xlsx,199,0.71,5a0d06b455a8d0ba,1
+hourly-rate-calc-online-quran-tutor,Hourly Rate Calculator for Online Quran Tutors,hourly-rate-calc,online-quran-tutor,Budget and Finance,Online Quran tutor,teachers,xlsx,149,0.53,84877ded277c8f9a,1
+income-expense-ledger-courier-agent,Income and Expense Ledger for Courier Agents,income-expense-ledger,courier-agent,Budget and Finance,Courier agent,services,xlsx,249,0.89,1bb4b5922de37939,1
+petty-cash-jewellery-seller,Petty Cash Register for Jewellery Sellers,petty-cash,jewellery-seller,Budget and Finance,Jewellery seller,retail,xlsx,149,0.53,9186e6721ad047ac,1
+expense-claim-fresh-graduate,Expense Claim Form for Fresh Graduates,expense-claim,fresh-graduate,Budget and Finance,Fresh graduate,career,xlsx,129,0.46,bfaad7f21ff979df,1
+invoice-simple-makeup-artist,Simple Invoice Template for Makeup Artists,invoice-simple,makeup-artist,Budget and Finance,Makeup artist,services,xlsx,149,0.53,3f36cf0b5da31d61,1
+quotation-estimate-tailor,Quotation / Estimate Template for Tailors,quotation-estimate,tailor,Budget and Finance,Tailor,trades,xlsx,179,0.64,8ed3b374ddba30f7,1
+committee-tracker-working-mother,Committee (BC/Kameti) Tracker for Working Mothers,committee-tracker,working-mother,Budget and Finance,Working mother,home,xlsx,179,0.64,79f6d910a032cd64,0
+household-budget-newlyweds,Family Household Budget for Newlyweds,household-budget,newlyweds,Budget and Finance,Newlyweds,home,xlsx,199,0.71,5d75047259bdde85,0
+udhaar-ledger-perfume-attar-seller,Udhaar (Credit) Ledger for Perfume and Attar Sellers,udhaar-ledger,perfume-attar-seller,Budget and Finance,Perfume/attar seller,retail,xlsx,229,0.82,1f722a86b7c30c46,1
+monthly-budget-lady-health-worker,Monthly Budget Sheet for Lady Health Workers,monthly-budget,lady-health-worker,Budget and Finance,Lady health worker,health,xlsx,199,0.71,f44b7eb612d5e0ab,1
+daily-cash-book-truck-transport-owner,Daily Cash Book (Rokar) for Truck and Transport Owners,daily-cash-book,truck-transport-owner,Budget and Finance,Truck/transport owner,transport,xlsx,199,0.71,cc665d7e5749fb24,1
+pricing-calculator-stationery-book-shop,Pricing and Margin Calculator for Stationery and Book Shops,pricing-calculator,stationery-book-shop,Budget and Finance,Stationery/book shop,retail,xlsx,249,0.89,6ce4c786506dcbbf,1
+break-even-calculator-mehndi-artist,Break-Even Calculator for Mehndi Artists,break-even-calculator,mehndi-artist,Budget and Finance,Mehndi artist,services,xlsx,199,0.71,afa6cc486a3e4026,1
+loyalty-card-barber-shop,Loyalty Stamp Card Printable for Barber Shops,loyalty-card,barber-shop,Sales and Customer,Barber shop,services,pdf,79,0.28,d1973b544ed15689,1
+referral-tracker-ac-technician,Referral Tracker for AC Technicians,referral-tracker,ac-technician,Sales and Customer,AC technician,trades,xlsx,129,0.46,32f27813dc860cba,1
+order-tracker-instagram-clothing-seller,Order Tracker (Orders and Delivery) for Instagram Clothing Sellers,order-tracker,instagram-clothing-seller,Sales and Customer,Instagram clothing seller,retail,xlsx,199,0.71,1653cbb05637c989,1
+cod-reconciliation-daraz-seller,COD Reconciliation Sheet for Daraz Sellers,cod-reconciliation,daraz-seller,Sales and Customer,Daraz seller,retail,xlsx,229,0.82,2c039a8bc38870aa,1
+customer-database-pharmacy-owner,Customer Database for Pharmacy Owners,customer-database,pharmacy-owner,Sales and Customer,Pharmacy owner,health,xlsx,149,0.53,bb414499260b976e,1
+weekly-sales-summary-fabric-cloth-merchant,Weekly Sales Summary for Fabric and Cloth Merchants,weekly-sales-summary,fabric-cloth-merchant,Sales and Customer,Fabric/cloth merchant,retail,xlsx,179,0.64,a682510e02e9e155,1
+returns-log-stationery-book-shop,Returns and Refunds Log for Stationery and Book Shops,returns-log,stationery-book-shop,Sales and Customer,Stationery/book shop,retail,xlsx,149,0.53,659093d5f4f02567,1
+sales-log-commission-hardware-shop,Sales Log with Commission for Hardware Shops,sales-log-commission,hardware-shop,Sales and Customer,Hardware shop,retail,xlsx,199,0.71,9b544aacbb14a81c,1
+lead-tracker-real-estate-agent,Lead Tracker for Real Estate Agents,lead-tracker,real-estate-agent,Sales and Customer,Real estate agent,property,xlsx,179,0.64,8727133f66d60ad6,1
+class-fee-tracker-yoga-instructor,Fee Collection Tracker for Yoga Instructors,class-fee-tracker,yoga-instructor,Sales and Customer,Yoga instructor,fitness,xlsx,199,0.71,ab3afa7ff6f79578,0
+vendor-list-auto-workshop,Supplier and Vendor List for Auto Workshops,vendor-list,auto-workshop,Business Templates and Forms,Auto workshop,trades,xlsx,129,0.46,1ac772250d582a46,1
+job-card-laundry-dry-cleaner,Job Card / Work Order for Laundry and Dry Cleaners,job-card,laundry-dry-cleaner,Business Templates and Forms,Laundry/dry cleaner,services,docx+pdf,149,0.53,f8e50c6e67480412,1
+tenant-record-hostel-owner,Tenant Record Sheet for Hostel Owners,tenant-record,hostel-owner,Business Templates and Forms,Hostel owner,property,xlsx,179,0.64,fb21296d414410dc,1
+rent-receipt-landlord-rental-owner,Rent Receipt Book for Landlords,rent-receipt,landlord-rental-owner,Business Templates and Forms,Landlord/rental owner,property,docx+pdf,99,0.35,b8cbb96c40f926ba,1
+staff-leave-tracker-beauty-parlour,Staff Leave Tracker for Beauty Parlours,staff-leave-tracker,beauty-parlour,Business Templates and Forms,Beauty parlour,services,xlsx,179,0.64,2b7e3d3b6c91094d,1
+sop-template-school-van-driver,Standard Operating Procedure (SOP) Template for School Van Drivers,sop-template,school-van-driver,Business Templates and Forms,School van driver,transport,docx+pdf,199,0.71,bf4611164e8255f5,1
+client-intake-form-packers-and-movers,Client Intake Form for Packers and Movers,client-intake-form,packers-and-movers,Business Templates and Forms,Packers and movers,services,docx+pdf,149,0.53,a72d94c492e0230d,1
+feedback-form-travel-agent,Customer Feedback Form for Travel Agents,feedback-form,travel-agent,Business Templates and Forms,Travel agent,services,docx+pdf,99,0.35,83ad72e699c9756e,1
+complaint-log-ride-hailing-driver,Complaint and Resolution Log for Ride-Hailing Drivers,complaint-log,ride-hailing-driver,Business Templates and Forms,Ride-hailing driver,transport,xlsx,149,0.53,856c384993a48d45,1
+service-menu-lady-health-worker,Service Menu and Price List for Lady Health Workers,service-menu,lady-health-worker,Business Templates and Forms,Lady health worker,health,docx+pdf,149,0.53,70845acb69c0acbb,1
+hashtag-sheet-jewellery-seller,Hashtag Group Sheet for Jewellery Sellers,hashtag-sheet,jewellery-seller,Content and Social Media,Jewellery seller,retail,xlsx,99,0.35,fcd91f16a051f6b1,1
+brand-guide-1page-kiryana-general-store,One-Page Brand Guide for Kiryana and General Stores,brand-guide-1page,kiryana-general-store,Content and Social Media,Kiryana/general store,retail,docx+pdf,149,0.53,bd4025bb707aefdc,1
+collab-tracker-podcaster,Brand Collaboration Tracker for Podcasters,collab-tracker,podcaster,Content and Social Media,Podcaster,creators,xlsx,179,0.64,3cbdec8e22a335bd,0
+launch-content-plan-makeup-artist,Product Launch Content Plan for Makeup Artists,launch-content-plan,makeup-artist,Content and Social Media,Makeup artist,services,xlsx,199,0.71,28c6f7651be72b7e,1
+analytics-log-mehndi-artist,Social Analytics Log for Mehndi Artists,analytics-log,mehndi-artist,Content and Social Media,Mehndi artist,services,xlsx,179,0.64,a05ec35db8c0383d,1
+skills-inventory-bookkeeper-accountant,Skills and Achievements Inventory for Bookkeepers and Accountants,skills-inventory,bookkeeper-accountant,Career and Resume,Bookkeeper/accountant,freelancers,docx,99,0.35,b98f07e68fee98d4,0
+cover-letter-frame-intern,Cover Letter Frame for Interns,cover-letter-frame,intern,Career and Resume,Intern,career,docx,99,0.35,be6a86cbd40e44f5,0
+networking-tracker-graphic-designer,Networking Contact Tracker for Graphic Designers,networking-tracker,graphic-designer,Career and Resume,Graphic designer,freelancers,xlsx,129,0.46,10ac71bd21c50fff,0
+salary-negotiation-prep-interview-candidate,Offer Comparison Sheet for Interview Candidates,salary-negotiation-prep,interview-candidate,Career and Resume,Interview candidate,career,xlsx,149,0.53,b6671bd762907795,0
+govt-job-prep-job-seeker,Govt Job Test Prep Planner for Job Seekers,govt-job-prep,job-seeker,Career and Resume,Job seeker,career,xlsx,149,0.53,5643b8e87162d757,0
+income-expense-ledger-hostel-owner,Income and Expense Ledger for Hostel Owners,income-expense-ledger,hostel-owner,Budget and Finance,Hostel owner,property,xlsx,249,0.89,e00b28795a9d99fa,1
+season-peak-planner-hostel-owner,Seasonal Peak Prep Planner for Hostel Owners,season-peak-planner,hostel-owner,Planners,Hostel owner,property,xlsx,249,0.89,6bee2c538cb9f33b,1
+income-expense-ledger-landlord-rental-owner,Income and Expense Ledger for Landlords,income-expense-ledger,landlord-rental-owner,Budget and Finance,Landlord/rental owner,property,xlsx,249,0.89,fbb7600bdf46015c,1
+season-peak-planner-landlord-rental-owner,Seasonal Peak Prep Planner for Landlords,season-peak-planner,landlord-rental-owner,Planners,Landlord/rental owner,property,xlsx,249,0.89,a4ed5634baff59ab,1
+income-expense-ledger-beauty-parlour,Income and Expense Ledger for Beauty Parlours,income-expense-ledger,beauty-parlour,Budget and Finance,Beauty parlour,services,xlsx,249,0.89,3c74fa36e7aca854,1
+break-even-calculator-beauty-parlour,Break-Even Calculator for Beauty Parlours,break-even-calculator,beauty-parlour,Budget and Finance,Beauty parlour,services,xlsx,199,0.71,2081ac77e9fce192,1
+income-expense-ledger-kiryana-general-store,Income and Expense Ledger for Kiryana and General Stores,income-expense-ledger,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,249,0.89,5ec0a5b9e427bed1,1
+pricing-calculator-kiryana-general-store,Pricing and Margin Calculator for Kiryana and General Stores,pricing-calculator,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,249,0.89,b3ccebf1b90e6197,1
+season-peak-planner-kiryana-general-store,Seasonal Peak Prep Planner for Kiryana and General Stores,season-peak-planner,kiryana-general-store,Planners,Kiryana/general store,retail,xlsx,249,0.89,5afc4db997563813,1
+udhaar-ledger-kiryana-general-store,Udhaar (Credit) Ledger for Kiryana and General Stores,udhaar-ledger,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,229,0.82,c2ee90d27808938d,1
+break-even-calculator-kiryana-general-store,Break-Even Calculator for Kiryana and General Stores,break-even-calculator,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,199,0.71,a018d34472f18509,1
+daily-cash-book-kiryana-general-store,Daily Cash Book (Rokar) for Kiryana and General Stores,daily-cash-book,kiryana-general-store,Budget and Finance,Kiryana/general store,retail,xlsx,199,0.71,f5757bb174b5d38c,1
+income-expense-ledger-ac-technician,Income and Expense Ledger for AC Technicians,income-expense-ledger,ac-technician,Budget and Finance,AC technician,trades,xlsx,249,0.89,7589d8fc1b8b6e3c,1
+season-peak-planner-ac-technician,Seasonal Peak Prep Planner for AC Technicians,season-peak-planner,ac-technician,Planners,AC technician,trades,xlsx,249,0.89,fbeead4435f8b209,1
+break-even-calculator-ac-technician,Break-Even Calculator for AC Technicians,break-even-calculator,ac-technician,Budget and Finance,AC technician,trades,xlsx,199,0.71,fd3d0c2ae04374a4,1
+daily-cash-book-ac-technician,Daily Cash Book (Rokar) for AC Technicians,daily-cash-book,ac-technician,Budget and Finance,AC technician,trades,xlsx,199,0.71,18392b14ca0c367f,1
+income-expense-ledger-home-chef-tiffin-service,Income and Expense Ledger for Home Chefs and Tiffin Services,income-expense-ledger,home-chef-tiffin-service,Budget and Finance,Home chef/tiffin service,food,xlsx,249,0.89,34a340b650de8a98,1
+ingredient-costing-home-chef-tiffin-service,Recipe and Ingredient Costing for Home Chefs and Tiffin Services,ingredient-costing,home-chef-tiffin-service,Operations and Inventory,Home chef/tiffin service,food,xlsx,249,0.89,df861837c67298a7,1
+pricing-calculator-home-chef-tiffin-service,Pricing and Margin Calculator for Home Chefs and Tiffin Services,pricing-calculator,home-chef-tiffin-service,Budget and Finance,Home chef/tiffin service,food,xlsx,249,0.89,950b015bb7910cc1,1
+season-peak-planner-home-chef-tiffin-service,Seasonal Peak Prep Planner for Home Chefs and Tiffin Services,season-peak-planner,home-chef-tiffin-service,Planners,Home chef/tiffin service,food,xlsx,249,0.89,7ea421514de839da,1
+menu-engineering-home-chef-tiffin-service,Menu Item Profit Ranking for Home Chefs and Tiffin Services,menu-engineering,home-chef-tiffin-service,Operations and Inventory,Home chef/tiffin service,food,xlsx,229,0.82,13347a05fe666e5f,1
+time-log-hours-fiverr-seller,Time Log with Hours and Pay for Fiverr Sellers,time-log-hours,fiverr-seller,Trackers,Fiverr seller,freelancers,xlsx,179,0.64,1edc819ba4426bed,1
+invoice-simple-graphic-designer,Simple Invoice Template for Graphic Designers,invoice-simple,graphic-designer,Budget and Finance,Graphic designer,freelancers,xlsx,149,0.53,b33eb2f2a87a921c,0
+quotation-estimate-web-developer,Quotation / Estimate Template for Web Developers,quotation-estimate,web-developer,Budget and Finance,Web developer,freelancers,xlsx,179,0.64,ff36f3d0e63cec59,0
+expense-claim-virtual-assistant,Expense Claim Form for Virtual Assistants,expense-claim,virtual-assistant,Budget and Finance,Virtual assistant,freelancers,xlsx,129,0.46,596d7bf84fbda6cf,0

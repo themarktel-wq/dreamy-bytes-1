@@ -1,0 +1,873 @@
+{
+ "file": "/home/user/dreamy-bytes-1/product-agent/daily/2026-12-07/lane-A/products/fuel-burn-surcharge-sheet-motorised-rentals/Fuel-Burn-and-Surcharge-Sheet.xlsx",
+ "checks": [
+  [
+   "Calc",
+   "B6",
+   22.5,
+   1e-12,
+   "fuel now"
+  ],
+  [
+   "Calc",
+   "C6",
+   18.0,
+   1e-12,
+   "fuel base"
+  ],
+  [
+   "Calc",
+   "D6",
+   35.5,
+   1e-12,
+   "margin now"
+  ],
+  [
+   "Calc",
+   "E6",
+   0.5071428571428571,
+   1e-12,
+   "margin % now"
+  ],
+  [
+   "Calc",
+   "F6",
+   40.0,
+   1e-12,
+   "margin base"
+  ],
+  [
+   "Calc",
+   "G6",
+   0.5714285714285714,
+   1e-12,
+   "margin % base"
+  ],
+  [
+   "Calc",
+   "H6",
+   -0.06428571428571428,
+   1e-12,
+   "change"
+  ],
+  [
+   "Calc",
+   "J6",
+   "Below target",
+   0,
+   "status"
+  ],
+  [
+   "Calc",
+   "K6",
+   76.66666666666667,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Calc",
+   "L6",
+   6.666666666666671,
+   1e-12,
+   "surcharge"
+  ],
+  [
+   "Calc",
+   "M6",
+   3.8666666666666667,
+   1e-12,
+   "break-even fuel"
+  ],
+  [
+   "Calc",
+   "N6",
+   1.2999999999999998,
+   1e-12,
+   "highest fuel"
+  ],
+  [
+   "Calc",
+   "B7",
+   18.0,
+   1e-12,
+   "fuel now"
+  ],
+  [
+   "Calc",
+   "C7",
+   14.399999999999999,
+   1e-12,
+   "fuel base"
+  ],
+  [
+   "Calc",
+   "D7",
+   57.0,
+   1e-12,
+   "margin now"
+  ],
+  [
+   "Calc",
+   "E7",
+   0.6705882352941176,
+   1e-12,
+   "margin % now"
+  ],
+  [
+   "Calc",
+   "F7",
+   60.599999999999994,
+   1e-12,
+   "margin base"
+  ],
+  [
+   "Calc",
+   "G7",
+   0.7129411764705882,
+   1e-12,
+   "margin % base"
+  ],
+  [
+   "Calc",
+   "H7",
+   -0.04235294117647059,
+   1e-12,
+   "change"
+  ],
+  [
+   "Calc",
+   "J7",
+   "OK",
+   0,
+   "status"
+  ],
+  [
+   "Calc",
+   "K7",
+   70.0,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Calc",
+   "L7",
+   0,
+   1e-12,
+   "surcharge"
+  ],
+  [
+   "Calc",
+   "M7",
+   6.25,
+   1e-12,
+   "break-even fuel"
+  ],
+  [
+   "Calc",
+   "N7",
+   2.0,
+   1e-12,
+   "highest fuel"
+  ],
+  [
+   "Calc",
+   "B8",
+   12.0,
+   1e-12,
+   "fuel now"
+  ],
+  [
+   "Calc",
+   "C8",
+   9.6,
+   1e-12,
+   "fuel base"
+  ],
+  [
+   "Calc",
+   "D8",
+   25.0,
+   1e-12,
+   "margin now"
+  ],
+  [
+   "Calc",
+   "E8",
+   0.5555555555555556,
+   1e-12,
+   "margin % now"
+  ],
+  [
+   "Calc",
+   "F8",
+   27.4,
+   1e-12,
+   "margin base"
+  ],
+  [
+   "Calc",
+   "G8",
+   0.6088888888888888,
+   1e-12,
+   "margin % base"
+  ],
+  [
+   "Calc",
+   "H8",
+   -0.05333333333333323,
+   1e-12,
+   "change"
+  ],
+  [
+   "Calc",
+   "J8",
+   "Below target",
+   0,
+   "status"
+  ],
+  [
+   "Calc",
+   "K8",
+   50.0,
+   1e-12,
+   "price needed"
+  ],
+  [
+   "Calc",
+   "L8",
+   5.0,
+   1e-12,
+   "surcharge"
+  ],
+  [
+   "Calc",
+   "M8",
+   4.625,
+   1e-12,
+   "break-even fuel"
+  ],
+  [
+   "Calc",
+   "N8",
+   1.25,
+   1e-12,
+   "highest fuel"
+  ],
+  [
+   "Calc",
+   "O6",
+   15.882352941176471,
+   1e-12,
+   "logged burn"
+  ],
+  [
+   "Calc",
+   "P6",
+   0.05882352941176472,
+   1e-12,
+   "logged vs input"
+  ],
+  [
+   "Calc",
+   "Q6",
+   1.4722222222222223,
+   1e-12,
+   "logged price"
+  ],
+  [
+   "Calc",
+   "O7",
+   11.764705882352942,
+   1e-12,
+   "logged burn"
+  ],
+  [
+   "Calc",
+   "P7",
+   -0.019607843137254832,
+   1e-12,
+   "logged vs input"
+  ],
+  [
+   "Calc",
+   "Q7",
+   1.48,
+   1e-12,
+   "logged price"
+  ],
+  [
+   "Calc",
+   "O8",
+   7.894736842105264,
+   1e-12,
+   "logged burn"
+  ],
+  [
+   "Calc",
+   "P8",
+   -0.013157894736842035,
+   1e-12,
+   "logged vs input"
+  ],
+  [
+   "Calc",
+   "Q8",
+   1.4966666666666666,
+   1e-12,
+   "logged price"
+  ],
+  [
+   "Log",
+   "F6",
+   43.5,
+   1e-12,
+   "log cost"
+  ],
+  [
+   "Log",
+   "G6",
+   15.0,
+   1e-12,
+   "log burn"
+  ],
+  [
+   "Log",
+   "F7",
+   65.25,
+   1e-12,
+   "log cost"
+  ],
+  [
+   "Log",
+   "G7",
+   15.0,
+   1e-12,
+   "log burn"
+  ],
+  [
+   "Log",
+   "F8",
+   90.0,
+   1e-12,
+   "log cost"
+  ],
+  [
+   "Log",
+   "G8",
+   17.142857142857142,
+   1e-12,
+   "log burn"
+  ],
+  [
+   "Log",
+   "F9",
+   58.0,
+   1e-12,
+   "log cost"
+  ],
+  [
+   "Log",
+   "G9",
+   11.428571428571429,
+   1e-12,
+   "log burn"
+  ],
+  [
+   "Log",
+   "F10",
+   90.0,
+   1e-12,
+   "log cost"
+  ],
+  [
+   "Log",
+   "G10",
+   12.0,
+   1e-12,
+   "log burn"
+  ],
+  [
+   "Log",
+   "F11",
+   34.8,
+   1e-12,
+   "log cost"
+  ],
+  [
+   "Log",
+   "G11",
+   8.0,
+   1e-12,
+   "log burn"
+  ],
+  [
+   "Log",
+   "F12",
+   24.0,
+   1e-12,
+   "log cost"
+  ],
+  [
+   "Log",
+   "G12",
+   7.2727272727272725,
+   1e-12,
+   "log burn"
+  ],
+  [
+   "Log",
+   "F13",
+   31.0,
+   1e-12,
+   "log cost"
+  ],
+  [
+   "Log",
+   "G13",
+   8.333333333333334,
+   1e-12,
+   "log burn"
+  ],
+  [
+   "Scenarios",
+   "B11",
+   1.2000000000000002,
+   1e-12,
+   "scn price"
+  ],
+  [
+   "Scenarios",
+   "C11",
+   18.0,
+   1e-12,
+   "scn fuel"
+  ],
+  [
+   "Scenarios",
+   "D11",
+   40.0,
+   1e-12,
+   "scn margin"
+  ],
+  [
+   "Scenarios",
+   "E11",
+   0.5714285714285714,
+   1e-12,
+   "scn %"
+  ],
+  [
+   "Scenarios",
+   "F11",
+   0.021428571428571352,
+   1e-12,
+   "scn vs tgt"
+  ],
+  [
+   "Scenarios",
+   "G11",
+   0,
+   1e-12,
+   "scn surcharge"
+  ],
+  [
+   "Scenarios",
+   "B12",
+   1.35,
+   1e-12,
+   "scn price"
+  ],
+  [
+   "Scenarios",
+   "C12",
+   20.25,
+   1e-12,
+   "scn fuel"
+  ],
+  [
+   "Scenarios",
+   "D12",
+   37.75,
+   1e-12,
+   "scn margin"
+  ],
+  [
+   "Scenarios",
+   "E12",
+   0.5392857142857143,
+   1e-12,
+   "scn %"
+  ],
+  [
+   "Scenarios",
+   "F12",
+   -0.010714285714285787,
+   1e-12,
+   "scn vs tgt"
+  ],
+  [
+   "Scenarios",
+   "G12",
+   1.6666666666666714,
+   1e-12,
+   "scn surcharge"
+  ],
+  [
+   "Scenarios",
+   "B13",
+   1.5,
+   1e-12,
+   "scn price"
+  ],
+  [
+   "Scenarios",
+   "C13",
+   22.5,
+   1e-12,
+   "scn fuel"
+  ],
+  [
+   "Scenarios",
+   "D13",
+   35.5,
+   1e-12,
+   "scn margin"
+  ],
+  [
+   "Scenarios",
+   "E13",
+   0.5071428571428571,
+   1e-12,
+   "scn %"
+  ],
+  [
+   "Scenarios",
+   "F13",
+   -0.04285714285714293,
+   1e-12,
+   "scn vs tgt"
+  ],
+  [
+   "Scenarios",
+   "G13",
+   6.666666666666671,
+   1e-12,
+   "scn surcharge"
+  ],
+  [
+   "Scenarios",
+   "B14",
+   1.6500000000000001,
+   1e-12,
+   "scn price"
+  ],
+  [
+   "Scenarios",
+   "C14",
+   24.750000000000004,
+   1e-12,
+   "scn fuel"
+  ],
+  [
+   "Scenarios",
+   "D14",
+   33.25,
+   1e-12,
+   "scn margin"
+  ],
+  [
+   "Scenarios",
+   "E14",
+   0.475,
+   1e-12,
+   "scn %"
+  ],
+  [
+   "Scenarios",
+   "F14",
+   -0.07500000000000007,
+   1e-12,
+   "scn vs tgt"
+  ],
+  [
+   "Scenarios",
+   "G14",
+   11.666666666666671,
+   1e-12,
+   "scn surcharge"
+  ],
+  [
+   "Scenarios",
+   "B15",
+   1.7999999999999998,
+   1e-12,
+   "scn price"
+  ],
+  [
+   "Scenarios",
+   "C15",
+   27.0,
+   1e-12,
+   "scn fuel"
+  ],
+  [
+   "Scenarios",
+   "D15",
+   31.0,
+   1e-12,
+   "scn margin"
+  ],
+  [
+   "Scenarios",
+   "E15",
+   0.44285714285714284,
+   1e-12,
+   "scn %"
+  ],
+  [
+   "Scenarios",
+   "F15",
+   -0.1071428571428572,
+   1e-12,
+   "scn vs tgt"
+  ],
+  [
+   "Scenarios",
+   "G15",
+   16.66666666666667,
+   1e-12,
+   "scn surcharge"
+  ],
+  [
+   "Scenarios",
+   "B16",
+   1.9500000000000002,
+   1e-12,
+   "scn price"
+  ],
+  [
+   "Scenarios",
+   "C16",
+   29.25,
+   1e-12,
+   "scn fuel"
+  ],
+  [
+   "Scenarios",
+   "D16",
+   28.75,
+   1e-12,
+   "scn margin"
+  ],
+  [
+   "Scenarios",
+   "E16",
+   0.4107142857142857,
+   1e-12,
+   "scn %"
+  ],
+  [
+   "Scenarios",
+   "F16",
+   -0.13928571428571435,
+   1e-12,
+   "scn vs tgt"
+  ],
+  [
+   "Scenarios",
+   "G16",
+   21.66666666666667,
+   1e-12,
+   "scn surcharge"
+  ],
+  [
+   "Scenarios",
+   "B17",
+   2.0999999999999996,
+   1e-12,
+   "scn price"
+  ],
+  [
+   "Scenarios",
+   "C17",
+   31.499999999999996,
+   1e-12,
+   "scn fuel"
+  ],
+  [
+   "Scenarios",
+   "D17",
+   26.5,
+   1e-12,
+   "scn margin"
+  ],
+  [
+   "Scenarios",
+   "E17",
+   0.37857142857142856,
+   1e-12,
+   "scn %"
+  ],
+  [
+   "Scenarios",
+   "F17",
+   -0.17142857142857149,
+   1e-12,
+   "scn vs tgt"
+  ],
+  [
+   "Scenarios",
+   "G17",
+   26.66666666666667,
+   1e-12,
+   "scn surcharge"
+  ],
+  [
+   "Scenarios",
+   "B22",
+   0.5714285714285714,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "C22",
+   0.5392857142857143,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "D22",
+   0.5071428571428571,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "E22",
+   0.475,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "F22",
+   0.44285714285714284,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "G22",
+   0.4107142857142857,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "H22",
+   0.37857142857142856,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "B23",
+   0.7129411764705882,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "C23",
+   0.691764705882353,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "D23",
+   0.6705882352941176,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "E23",
+   0.6494117647058824,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "F23",
+   0.6282352941176471,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "G23",
+   0.6070588235294117,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "H23",
+   0.5858823529411764,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "B24",
+   0.6088888888888888,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "C24",
+   0.5822222222222223,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "D24",
+   0.5555555555555556,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "E24",
+   0.5288888888888889,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "F24",
+   0.5022222222222222,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "G24",
+   0.4755555555555555,
+   1e-12,
+   "matrix"
+  ],
+  [
+   "Scenarios",
+   "H24",
+   0.44888888888888895,
+   1e-12,
+   "matrix"
+  ]
+ ]
+}

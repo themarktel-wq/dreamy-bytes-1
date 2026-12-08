@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pomodoro Study Timer for Fiverr Sellers</title>
+<style>:root{--a:#0F766E;--bg:#fff;--fg:#1f2430;--soft:#EEF5F4}@media(prefers-color-scheme:dark){:root{--bg:#14161c;--fg:#e8eaf0;--soft:#1f232d}}
+body{margin:0;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--fg)}main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0;color:var(--a)}.sub{opacity:.7;margin:0 0 16px}.card{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0}
+button{background:var(--a);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:1rem;cursor:pointer}button.g{background:transparent;color:var(--a);border:1px solid var(--a)}
+input[type=text],input[type=number]{padding:8px;border-radius:8px;border:1px solid #9994;background:var(--bg);color:var(--fg);font-size:1rem}
+.bar{height:12px;background:#9993;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--a);width:0;transition:width .3s}
+label.row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #9992}label.row input{margin-top:5px;width:18px;height:18px}.done span{text-decoration:line-through;opacity:.55}
+.note{font-size:.85rem;opacity:.7}.grid{display:grid;gap:8px}</style></head><body><main><h1>Pomodoro Study Timer for Fiverr Sellers</h1><p class="sub">For Fiverr Sellers</p><div class="card" style="text-align:center"><div id="mode">Focus</div><div id="t" style="font-size:3.4rem;font-weight:700">25:00</div><div class="grid" style="grid-template-columns:repeat(3,1fr)"><button id="go">Start</button><button class="g" id="rs">Reset</button><button class="g" id="sk">Skip</button></div><p>Sessions done today: <b id="cnt">0</b></p></div>
+<div class="card"><b>Tasks for Fiverr Sellers</b><div id="tasks"></div><div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="nt" placeholder="Add a task" style="flex:1"><button id="add">Add</button></div></div>
+<p class="note">Saved only in this browser (local storage). Clearing site data resets it. </p></main><script>
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+var T=["Reply to buyer messages", "Deliver before the deadline", "Ask for review politely", "Update gig images", "Check gig stats", "Withdraw earnings"],tasks=load('tasks',T.map(function(x){return{t:x,d:false}})),cnt=load('cnt',0),focus=true,left=1500,iv=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function draw(){document.getElementById('t').textContent=fmt(left);document.getElementById('mode').textContent=focus?'Focus':'Break';document.getElementById('cnt').textContent=cnt;
+var h='';tasks.forEach(function(k,i){h+='<label class="row'+(k.d?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(k.d?' checked':'')+'><span></span></label>'});var el=document.getElementById('tasks');el.innerHTML=h;
+el.querySelectorAll('label').forEach(function(l,i){l.querySelector('span').textContent=tasks[i].t;l.querySelector('input').onchange=function(e){tasks[i].d=e.target.checked;save('tasks',tasks);draw()}})}
+function tick(){left--;if(left<=0){if(focus){cnt++;save('cnt',cnt)}focus=!focus;left=focus?1500:300;try{new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA=').play()}catch(e){}}draw()}
+document.getElementById('go').onclick=function(){if(iv){clearInterval(iv);iv=null;this.textContent='Start'}else{iv=setInterval(tick,1000);this.textContent='Pause'}};
+document.getElementById('rs').onclick=function(){left=focus?1500:300;draw()};document.getElementById('sk').onclick=function(){focus=!focus;left=focus?1500:300;draw()};
+document.getElementById('add').onclick=function(){var v=document.getElementById('nt').value.trim();if(v){tasks.push({t:v,d:false});save('tasks',tasks);document.getElementById('nt').value='';draw()}};draw();</script></body></html>
