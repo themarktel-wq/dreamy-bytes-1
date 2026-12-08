@@ -1,0 +1,451 @@
+{
+ "date": "2026-12-08",
+ "lane": "D",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "neighbourhood associations",
+  "volunteer organisers",
+  "alumni groups"
+ ],
+ "niche_pool_index": [
+  177,
+  178,
+  179
+ ],
+ "total": 14,
+ "software_count": 7,
+ "software_share": 0.5,
+ "stage_counts": {
+  "build1": 5,
+  "build2": 5,
+  "build3": 4
+ },
+ "products": [
+  {
+   "id": "d20261208-D01",
+   "niche": "neighbourhood associations",
+   "name": "Association Dues and Member Ledger",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Volunteer-treasurer ledger with dues by household, receipts, delinquency list and a bank-reconciliation check that shows exactly why the bank balance and the dues log disagree.",
+   "persona": "Volunteer treasurer of a 20-300 household association",
+   "pain_points": "Spreadsheets break when bank and dues log disagree; Wild Apricot costs $63-$556/month by contacts",
+   "pitch_points": "Dues, receipts, arrears and reconciliation in one file; no subscription; handover-ready",
+   "features": [
+    "Households: address, contact, dues amount, due date, status",
+    "Payments: date, method, receipt number, applied to year; credits and partial payments",
+    "Delinquency list and reminder text drafts (user policy)",
+    "Reconciliation: bank statement balance vs ledger, unmatched items list",
+    "Annual treasurer report page; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 10 households, partial payment and overpayment cases, reconciliation difference explained by hand-computed items, 390px width. Not accounting or legal advice.",
+   "evidence_refs": [
+    "N1",
+    "N2"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D02",
+   "niche": "neighbourhood associations",
+   "name": "Meeting Pack: Agenda, Minutes and Quorum Record",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Fill-in pack with agenda, minutes (including 'quorum not met' wording), roll call and quorum record for either quorum model (fixed number or majority present), plus an annual meeting and election checklist.",
+   "persona": "Volunteer secretary or chair of a neighbourhood association",
+   "pain_points": "Free city templates are scattered; quorum and election steps unclear; board turnover",
+   "pitch_points": "Run a proper meeting in 10 minutes of prep; minutes ready to file; election checklist",
+   "features": [
+    "Agenda and minutes templates with motion tables",
+    "Quorum record: pick model, record count, outcome",
+    "Annual meeting and election checklist with notice dates (user fills from bylaws)",
+    "Action-item tracker page; officers' handover checklist",
+    "Note: follow your own bylaws and local law"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages; no legal quoting.",
+   "evidence_refs": [
+    "N3",
+    "N2"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D03",
+   "niche": "neighbourhood associations",
+   "name": "Block Party and Street Event Permit Planner",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Countdown planner for a street event: enter your city's lead time, insurance and household-support rules, collect neighbour sign-offs per address and track the permit, barricades and clean-up tasks.",
+   "persona": "Neighbourhood association or block captain",
+   "pain_points": "Rules differ by city (51% support, signatures, insurance only with rentals, clean-up duty)",
+   "pitch_points": "Know exactly what your city needs; signature tracker; tasks by deadline",
+   "features": [
+    "City rules panel (lead time, fee, insurance, support %, source link and date checked)",
+    "Household support list with percent reached vs required threshold",
+    "Task timeline with countdown; clean-up and safety roster",
+    "Budget and donated items list",
+    "Printable neighbour notice and signature sheet; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 30 households, support percentage at threshold boundary, countdown dates, task completion, 390px width. Rules are user-entered, not asserted.",
+   "evidence_refs": [
+    "N4"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D04",
+   "niche": "neighbourhood associations",
+   "name": "Resident Directory and Consent Register",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Workbook that keeps one resident register with separate consent for directory listing and email updates, opt-outs, a board contact list kept apart and a move-in/move-out update routine.",
+   "persona": "Association secretary or newsletter editor",
+   "pain_points": "Contact lists leak or go stale; sharing without consent is a risk; residents turn over",
+   "pitch_points": "Consent recorded per person; clean mailing export; turnover checklist",
+   "features": [
+    "Register: household, contact, directory opt-in, email opt-in, date and how consent was given",
+    "Opt-out log; do-not-share flag",
+    "Exports: newsletter list (consented only), directory list (opted-in only), board list",
+    "Move-in/move-out routine and annual verification sheet",
+    "Privacy notice wording page with blanks"
+   ],
+   "build_spec": "openpyxl live formulas and filtered export sheets; LibreOffice recalc with 30 sample residents. Not legal advice; check local privacy rules.",
+   "evidence_refs": [
+    "N5"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D05",
+   "niche": "neighbourhood associations",
+   "name": "Neighborhood Issue and Follow-up Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Tracks resident-reported issues (potholes, streetlights, shared amenities) with the city 311 ticket number, who follows up, next check date and a one-page status report for meetings.",
+   "persona": "Association officer collecting resident concerns",
+   "pain_points": "Issues reported repeatedly with no record; city portals track tickets but not your follow-ups",
+   "pitch_points": "Nothing falls off the agenda; ticket numbers kept; report for the next meeting",
+   "features": [
+    "Issue: location, type, date, reporter initials, city ticket number, link",
+    "Status, owner, next check date, escalation steps (user defined)",
+    "Overdue list; map-free location list by street",
+    "Meeting status report print",
+    "CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 12 issues, overdue logic, status counts, 390px width.",
+   "evidence_refs": [
+    "N6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D06",
+   "niche": "volunteer organisers",
+   "name": "Volunteer Shift Sign-up and No-Show Planner",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Shift planner that counts slots (position x shift), applies an over-booking buffer and floater rule you set, schedules reminders at 3 days and 1 day and shows expected no-shows.",
+   "persona": "Volunteer coordinator for community events",
+   "pain_points": "No-shows commonly 10-20% at events; reminder timing advice has little data; one slot is not one person",
+   "pitch_points": "Fill every slot after no-shows; reminder schedule; floater plan; per-shift roster print",
+   "features": [
+    "Roles and shifts with slots needed; buffer % (example 10-20%) and floaters (example 1 per 10)",
+    "Sign-ups with contact and status (confirmed, reminded, checked in, no-show)",
+    "Reminder timeline by shift date with message drafts",
+    "No-show rate = confirmed but absent / confirmed; history by shift type",
+    "Roster print; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 3 shifts, buffer maths hand-computed, slot vs person counts, reminder dates, no-show rate, 390px width. Benchmarks shown as labelled examples.",
+   "evidence_refs": [
+    "V2",
+    "V6"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D07",
+   "niche": "volunteer organisers",
+   "name": "Volunteer Hours and Impact Report Builder",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Hours log that turns volunteer time into a board and funder report with value at a rate you enter (national figure shown as a labelled reference), year-over-year change and outcomes beside the hours.",
+   "persona": "Volunteer manager reporting to a board or funder",
+   "pain_points": "Reports show hours only; funders ask for in-kind value; board cannot interpret totals",
+   "pitch_points": "Report in 10 minutes; YoY; value per hour field; outcome lines",
+   "features": [
+    "Log: volunteer ID/initials, date, hours, program, activity",
+    "Totals by program and month; value at user rate (reference $36.14 for 2025 per Independent Sector, labelled)",
+    "Outcome inputs (clients served, items, events) next to hours",
+    "Year-over-year comparison; milestone list (100 hours etc.)",
+    "One-page report layout"
+   ],
+   "build_spec": "openpyxl live formulas and charts; LibreOffice recalc with 50 log rows and hand-computed totals. Note: check funder and auditor rules before using value as match.",
+   "evidence_refs": [
+    "V3",
+    "V4"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D08",
+   "niche": "volunteer organisers",
+   "name": "Event Day Check-in, Waiver and Incident Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Printable check-in sheets, waiver sign sheets, role cards and incident log for a one-day volunteer event, with an onboarding-by-role matrix showing which roles need extra screening per your own policy.",
+   "persona": "Volunteer coordinator running one-off community events",
+   "pain_points": "Paperwork improvised each time; high-risk roles need extra steps; forms bundled differently",
+   "pitch_points": "Print and go; role cards; incident log; screening matrix",
+   "features": [
+    "Check-in and check-out sheet with shift times",
+    "Waiver sign sheet with blanks for your organisation's text",
+    "Role cards (what, where, who to call)",
+    "Incident log and handover sheet",
+    "Screening matrix: roles vs required steps (you fill from your policy)"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. No legal wording supplied: waiver text left blank with a note to use your own counsel.",
+   "evidence_refs": [
+    "V5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D09",
+   "niche": "volunteer organisers",
+   "name": "Volunteer Retention and Thank-You Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Tracks who returned this year versus last, calculates retention with the formula returning / starting volunteers, flags drifting volunteers and schedules a thank-you and check-in touch.",
+   "persona": "Volunteer coordinator of a small group",
+   "pain_points": "Average retention cited about 65% (unsourced); small groups burn out a few people",
+   "pitch_points": "Retention % for your own group; drifting list; thank-you reminders",
+   "features": [
+    "Volunteer list: join date, last active, hours, role, contact preference",
+    "Retention rate by period; benchmark panel (65% labelled 'unsourced vendor figure')",
+    "Drifting list: no activity in N days (user set)",
+    "Touch plan: thank-you after first shift, 30-day check-in, anniversary",
+    "CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 20 volunteers over 2 years, hand-computed retention, drift flags, date maths, 390px width.",
+   "evidence_refs": [
+    "V2"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D10",
+   "niche": "volunteer organisers",
+   "name": "Role Descriptions and Onboarding Pack",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Fill-in pack with 10 role description cards, an orientation checklist, a first-shift buddy sheet and 30-day check-in form to make tasks smaller and easier to take on.",
+   "persona": "Coordinator recruiting for small, specific tasks",
+   "pain_points": "A few people carry everything; tasks too big to say yes to",
+   "pitch_points": "Smaller asks; clear roles; faster start; fewer drop-offs",
+   "features": [
+    "Role cards with time needed, skills, training",
+    "Orientation checklist and buddy sheet",
+    "30-day check-in form",
+    "Task-splitting worksheet (big job into small asks)",
+    "Recruitment message templates"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages.",
+   "evidence_refs": [
+    "V2",
+    "V5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D11",
+   "niche": "alumni groups",
+   "name": "Reunion Budget and Ticket Break-Even Calculator",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Enter costs and expected paying guests and get break-even ticket price, couples pricing and what sponsors or an existing fund must cover, with a committee-size and month-by-month plan.",
+   "persona": "Class or alumni reunion committee",
+   "pain_points": "Ticket price guessed; one vendor average $75 has no survey backing; budgets miss categories",
+   "pitch_points": "Break-even in a minute; scenarios for attendance; sponsor gap; cash plan",
+   "features": [
+    "Cost categories: venue, catering, entertainment, decorations, printing, insurance (user entered)",
+    "Attendee scenarios (low/expected/high) and paying vs guests",
+    "Break-even ticket, couples price, sponsor/fund gap",
+    "Committee sizing (1 per 25 attendees example) and timeline from event date",
+    "Print budget sheet; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: class-of-300 example (180 paying) hand-computed, couples price, scenario switching, 390px width. $75 shown only as labelled example.",
+   "evidence_refs": [
+    "A2"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D12",
+   "niche": "alumni groups",
+   "name": "Lost Alumni Contact Recovery Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Tracks alumni with no valid contact, attempts by method, who in the group might know them, returned mail and consent status so the contactable count and recovery rate are known.",
+   "persona": "Alumni association secretary or class agent",
+   "pain_points": "Lost contacts distort participation figures; no recovery data; returned mail piles up",
+   "pitch_points": "Recovery list; attempts log; contactable % ; consent status before listing",
+   "features": [
+    "Alumni record: name, class year, last known contact, status (contactable, lost, returned mail)",
+    "Attempt log: date, method, outcome, helper",
+    "Consent flags: directory listing opt-in, email consent date",
+    "Contactable % (Waterloo-style denominator) and recovery rate",
+    "CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 25 records, status transitions, contactable % hand-computed, consent gating of exports, 390px width. Privacy note: rules differ by country.",
+   "evidence_refs": [
+    "A3",
+    "A5"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D13",
+   "niche": "alumni groups",
+   "name": "Mentorship Pairing and Check-in Tracker",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Workbook for a small alumni mentoring program: roster, match basis, proceed/hold decision with reason and reviewer, and month 1-3 check-ins with a closing survey tracker.",
+   "persona": "Alumni chapter running a mentoring program",
+   "pain_points": "No small-chapter template; pairings undocumented; check-ins forgotten",
+   "pitch_points": "Pair log; check-in reminders; program results summary",
+   "features": [
+    "Roster: mentors and mentees with fields for matching",
+    "Pairing log: basis, proceed/hold, reason, reviewer, next action",
+    "Milestones: kickoff, goal setting, month 2 and 3 check-ins, closing survey",
+    "Dashboard: active pairs, overdue check-ins, completion %",
+    "Launch checklist sheet"
+   ],
+   "build_spec": "openpyxl live formulas and conditional formatting; LibreOffice recalc with 12 pairs.",
+   "evidence_refs": [
+    "A4"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  },
+  {
+   "id": "d20261208-D14",
+   "niche": "alumni groups",
+   "name": "Scholarship Fund and Event Treasurer Report",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Volunteer treasurer's workbook combining dues, dinner, raffle and donation income with expenses and scholarship awards into an annual report page.",
+   "persona": "Alumni association or class treasurer",
+   "pain_points": "No combined scholarship, event and raffle template; year-end report is scramble",
+   "pitch_points": "Log as you go; annual report in a click; fund balance by purpose",
+   "features": [
+    "Ledger by fund (general, scholarship), event tabs (dinner, raffle) with income and costs",
+    "Award log: recipient initials, amount, date",
+    "Annual report page with opening/closing balance (dated like examples)",
+    "Raffle note: check your state's rules before running",
+    "Sample data"
+   ],
+   "build_spec": "openpyxl live formulas (SUMIFS); LibreOffice recalc with hand-computed fund balances. Not tax or legal advice.",
+   "evidence_refs": [
+    "A6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json (no association, volunteer or alumni products). Nearest generic: Project tracker, Sales CRM, farmers-market and nonprofit-adjacent trackers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (quorum, permits, consent, raffles, waivers, background checks) differ by place: templates and trackers only; user records their own rules and sources; not legal advice."
+  }
+ ]
+}
