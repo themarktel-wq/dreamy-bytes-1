@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261205-A03",
+  "name": "DropOff Radar: Student Progress and Re-engagement Tracker",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261205-A04",
+  "name": "Cohort Run Sheet: Schedule, Assignments, Attendance and Completion",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261205-A08",
+  "name": "CommunityValue: Monthly Value Report Builder for Leadership",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261205-A10",
+  "name": "Community Health Scorecard (Weekly Engagement Sheet)",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ },
+ {
+  "id": "d20261205-A14",
+  "name": "RetainerBuilder: Deliverable-Based Social Media Retainer Pricer",
+  "slug": "",
+  "state": "unbuilt",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Not built: lane A S3 session was still finishing the 2026-12-04 build2 items when this day's trigger arrived (triggers queued, no capacity left). Left for backfill."
+ }
+]

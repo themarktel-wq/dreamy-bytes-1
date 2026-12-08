@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content Chaser: Client Asset Tracker with Auto-Shifting Launch Date</title><style>:root{--a:#5a3d8a;--bg:#f7f5fa;--card:#fff;--ink:#241d33;--mut:#675f78;--line:#e1dbec;--bad:#b3261e;--warn:#9a6700;--ok:#1f7a3d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.92;font-size:13px}
+main{max-width:1150px;margin:0 auto;padding:16px}section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.grid input,.grid select{width:100%}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}button.sec{background:#fff;color:var(--a)}button.del{background:#fff;color:var(--bad);border-color:var(--bad);padding:2px 8px}button.sm{padding:2px 8px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+td input[type=text]{width:190px}td input[type=date]{width:140px}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}.g{background:#dff3e5;color:var(--ok)}.y{background:#fff1cc;color:var(--warn)}.r{background:#fbdcda;color:var(--bad)}.n{background:#ebe7f1;color:var(--mut)}
+.note{font-size:12px;color:var(--mut)}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:140px}.kpi b{display:block;font-size:20px}
+textarea{width:100%}#sp{display:none}#sp table td,#sp table th{white-space:normal}@media print{header,.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}section.card{border:0}#sp{display:block}}</style></head><body>
+<header><h1>Content Chaser</h1><p>Track what the client owes you, chase it in one click, and show them exactly how each late item moves the launch date.</p></header>
+<main>
+<section class="card noprint"><h2>Project</h2><div class="grid" id="proj"></div><div class="row" style="margin-top:8px"><button class="sec sm" id="today">Use today's date</button><span class="note">"As of" date drives overdue and the projected launch. Build days are calendar days needed after the last required client item arrives.</span></div></section>
+<section class="card noprint"><h2>Launch date</h2><div class="kpi" id="kpi"></div><p id="why" class="note"></p></section>
+<section class="card noprint"><h2>Assets</h2><div class="tw"><table id="at"><thead><tr><th>Item</th><th>Owner</th><th>Needed</th><th>Due</th><th>Received</th><th>Status</th><th>Days late</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row" style="margin-top:8px"><button class="sec" id="add">Add item</button><button class="sec" id="tpl">Add standard web design items</button><button class="sec" id="exp">Export JSON</button><label class="sec" style="margin:0;display:inline-block;padding:6px 12px;border:1px solid var(--a);border-radius:6px;color:var(--a);cursor:pointer">Import JSON<input id="imp" type="file" accept=".json" style="display:none"></label><button class="sec" id="pr">Print client status page</button><button class="sec" id="reset">Reset to sample</button></div><p class="note" id="sampleNote"></p></section>
+<section class="card noprint"><h2>Chase message</h2><div class="grid"><div><label>Item</label><select id="mi"></select></div><div><label>Tone</label><select id="mt"><option value="polite">Polite</option><option value="firm">Firm</option></select></div><div><label>Language</label><select id="ml"><option value="en">English</option><option value="ur">Roman Urdu</option></select></div></div>
+<textarea id="mout" rows="6" style="margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button id="cm">Copy message</button><span class="note" id="cmsg" role="status"></span></div></section>
+<section class="card" id="sp"></section>
+</main>
+<script>
+var KEY='contentChaser.v1';
+var TPL=[['Logo files',3,'client'],['Brand guide / colours and fonts',3,'client'],['3 reference websites you like',5,'client'],['3 competitor websites',5,'client'],['Home page copy',7,'client'],['About page copy',7,'client'],['Services page copy',7,'client'],['Contact page copy',7,'client'],['Photos and images',7,'client'],['Domain and hosting login',5,'client'],['Social media links',5,'client'],['Legal pages (privacy, terms)',10,'client']];
+function sample(){return{p:{client:'EXAMPLE Studio',start:'2026-12-01',launch:'2026-12-29',build:18,asOf:'2026-12-10'},sample:true,next:13,items:[
+ {id:1,name:'Logo files',owner:'client',req:true,due:'2026-12-04',rec:'2026-12-03'},{id:2,name:'Brand guide / colours and fonts',owner:'client',req:true,due:'2026-12-04',rec:'2026-12-06'},
+ {id:3,name:'3 reference websites you like',owner:'client',req:true,due:'2026-12-06',rec:'2026-12-06'},{id:4,name:'3 competitor websites',owner:'client',req:true,due:'2026-12-06',rec:''},
+ {id:5,name:'Home page copy',owner:'client',req:true,due:'2026-12-08',rec:''},{id:6,name:'About page copy',owner:'client',req:true,due:'2026-12-08',rec:'2026-12-09'},
+ {id:7,name:'Contact page copy',owner:'client',req:true,due:'2026-12-12',rec:''},{id:8,name:'Photos and images',owner:'client',req:true,due:'2026-12-15',rec:''},
+ {id:9,name:'Domain and hosting login',owner:'client',req:true,due:'2026-12-08',rec:''},{id:10,name:'Social media links',owner:'client',req:false,due:'2026-12-08',rec:'2026-12-08'},
+ {id:11,name:'Legal pages (privacy, terms)',owner:'client',req:false,due:'2026-12-20',rec:''},{id:12,name:'Wireframes for approval',owner:'me',req:true,due:'2026-12-12',rec:''}]}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)return s}catch(e){}return sample()}
+var D=load();function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function dt(s){var p=String(s||'').split('-');return p.length===3&&p[0]?Date.UTC(+p[0],+p[1]-1,+p[2]):NaN}
+function iso(ms){return new Date(ms).toISOString().slice(0,10)}
+function addD(s,n){return iso(dt(s)+n*864e5)}
+function diff(a,b){return Math.round((dt(a)-dt(b))/864e5)}
+function fmt(s){if(!s)return'-';var d=new Date(dt(s));return d.toUTCString().slice(5,16).replace(/^0/,'')}
+function status(it){if(it.rec)return'received';if(dt(it.due)<dt(D.p.asOf))return'overdue';return'waiting'}
+function lateDays(it){if(!it.due||isNaN(dt(it.due)))return 0;var end=it.rec?it.rec:D.p.asOf;return Math.max(0,diff(end,it.due))}
+function calc(){var asOf=D.p.asOf,req=D.items.filter(function(i){return i.owner==='client'&&i.req}),done=null,cause=[];
+ req.forEach(function(i){var d=i.rec?i.rec:(dt(i.due)>dt(asOf)?i.due:asOf);if(!isNaN(dt(d))&&(done===null||dt(d)>dt(done)))done=d});
+ var proj=D.p.launch,cc=done;if(done!==null){var need=addD(done,Number(D.p.build)||0);if(dt(need)>dt(D.p.launch))proj=need}
+ var shift=Math.max(0,diff(proj,D.p.launch));
+ if(shift>0)req.forEach(function(i){var d=i.rec?i.rec:(dt(i.due)>dt(asOf)?i.due:asOf);if(done&&d===done)cause.push(i.name)});
+ var overdue=D.items.filter(function(i){return!i.rec&&status(i)==='overdue'});
+ return{contentDone:cc,projected:proj,shift:shift,cause:cause,overdue:overdue,reqOpen:req.filter(function(i){return!i.rec}).length}}
+var TONE={en:{p:function(c){return'Hi '+c.cl+', a friendly reminder: we are still waiting for "'+c.it+'", '+(c.late>0?'which was due on '+c.due+' ('+c.late+' day'+(c.late===1?'':'s')+' ago)':'which is due on '+c.due)+'. We can move to the next step as soon as it arrives. '+c.sh+'Thank you!'},
+ f:function(c){return'Hello '+c.cl+', "'+c.it+'" '+(c.late>0?'was due on '+c.due+' and is now '+c.late+' day'+(c.late===1?'':'s')+' overdue':'is due on '+c.due)+'. Work that depends on it is on hold. Please send it by '+c.by+'. '+c.sh+'Every extra day of delay moves the launch by one day.'}},
+ ur:{p:function(c){return'Assalam o alaikum '+c.cl+', yaad dehani: hum "'+c.it+'" ka intezar kar rahe hain'+(c.late>0?', jo '+c.due+' tak aana tha ('+c.late+' din ho gaye)':', jo '+c.due+' tak aana hai')+'. Yeh milte hi hum agla kaam shuru kar dein ge. '+c.sh+'Shukriya!'},
+ f:function(c){return'Assalam o alaikum '+c.cl+', "'+c.it+'" '+(c.late>0?c.due+' tak aana tha aur ab '+c.late+' din late hai':c.due+' tak aana hai')+'. Is par depend karne wala kaam ruka hua hai. Barah-e-meherbani yeh '+c.by+' tak bhej dein. '+c.sh+'Har ek din ki takheer se launch ek din aage chala jata hai.'}}};
+function message(id,tone,lang){var it=D.items.filter(function(x){return x.id===id})[0];if(!it)return'';var r=calc(),late=lateDays(it),by=addD(D.p.asOf,2);
+ var sh=r.shift>0?(lang==='ur'?'Maujooda launch date '+fmt(r.projected)+' hai, jo plan ('+fmt(D.p.launch)+') se '+r.shift+' din baad hai. ':'Our current launch date is '+fmt(r.projected)+', '+r.shift+' day'+(r.shift===1?'':'s')+' later than planned ('+fmt(D.p.launch)+'). '):(lang==='ur'?'Abhi launch date '+fmt(r.projected)+' hai. ':'Our launch date is currently '+fmt(r.projected)+'. ');
+ return TONE[lang][tone==='firm'?'f':'p']({cl:D.p.client||'there',it:it.name,due:fmt(it.due),late:late,by:fmt(by),sh:sh})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){var PF=[['client','Client','text'],['start','Planned start','date'],['launch','Planned launch','date'],['build','Build days after content','number'],['asOf','As of (today)','date']];
+ if(document.activeElement.closest&&!document.activeElement.closest('#proj'))document.getElementById('proj').innerHTML=PF.map(function(f){return'<div><label>'+f[1]+'</label><input data-p="'+f[0]+'" type="'+f[2]+'" value="'+esc(D.p[f[0]])+'"></div>'}).join('');
+ else if(!document.getElementById('proj').children.length)document.getElementById('proj').innerHTML=PF.map(function(f){return'<div><label>'+f[1]+'</label><input data-p="'+f[0]+'" type="'+f[2]+'" value="'+esc(D.p[f[0]])+'"></div>'}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('#proj [data-p]'),function(i){i.onchange=function(){D.p[i.dataset.p]=i.type==='number'?(+i.value||0):i.value;D.sample=false;save();draw()}});
+ var r=calc();document.getElementById('kpi').innerHTML='<div><b id="k_launch">'+fmt(r.projected)+'</b>projected launch</div><div><b id="k_plan">'+fmt(D.p.launch)+'</b>planned launch</div><div><b id="k_shift">'+(r.shift>0?'+'+r.shift+' days':'on time')+'</b>shift</div><div><b id="k_ov">'+r.overdue.length+'</b>overdue items</div><div><b id="k_cc">'+fmt(r.contentDone)+'</b>last required client item</div>';
+ document.getElementById('why').textContent=r.shift>0?'Launch moved because of: '+r.cause.join(', ')+'. Last required item expected '+fmt(r.contentDone)+' + '+D.p.build+' build days = '+fmt(r.projected)+'.':(r.contentDone?'There is room in the plan: last required item expected '+fmt(r.contentDone)+' + '+D.p.build+' build days is on or before the planned launch.':'No required client items yet.');
+ var h='';D.items.forEach(function(i){var st=status(i),L=lateDays(i);h+='<tr data-id="'+i.id+'"><td><input type="text" data-k="name" value="'+esc(i.name)+'"></td><td><select data-k="owner"><option'+(i.owner==='client'?' selected':'')+'>client</option><option'+(i.owner==='me'?' selected':'')+'>me</option></select></td><td><input type="checkbox" data-k="req"'+(i.req?' checked':'')+' title="Required for launch"></td><td><input type="date" data-k="due" value="'+esc(i.due)+'"></td><td><input type="date" data-k="rec" value="'+esc(i.rec)+'"></td><td class="st"><span class="tag '+(st==='received'?'g':st==='overdue'?'r':'n')+'">'+st+'</span></td><td class="late">'+(L>0?L:'')+'</td><td><button class="sec sm" data-chase="'+i.id+'">Chase</button> <button class="del" data-del="'+i.id+'">x</button></td></tr>'});
+ document.querySelector('#at tbody').innerHTML=h;document.getElementById('sampleNote').textContent=D.sample?'Sample data (EXAMPLE). Replace it with your own project.':'';
+ var cur=document.getElementById('mi').value;document.getElementById('mi').innerHTML=D.items.filter(function(i){return i.owner==='client'&&!i.rec}).map(function(i){return'<option value="'+i.id+'">'+esc(i.name)+' ('+status(i)+')</option>'}).join('');if(cur)document.getElementById('mi').value=cur;
+ genMsg();
+ Array.prototype.forEach.call(document.querySelectorAll('#at [data-k]'),function(e){e.onchange=function(){var it=D.items.filter(function(x){return x.id===+e.closest('tr').dataset.id})[0];it[e.dataset.k]=e.type==='checkbox'?e.checked:e.value;D.sample=false;save();draw()}});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){D.items=D.items.filter(function(x){return x.id!==+b.dataset.del});save();draw()}});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-chase]'),function(b){b.onclick=function(){document.getElementById('mi').value=b.dataset.chase;genMsg()}});
+ var sp='<h2>Project status: '+esc(D.p.client)+'</h2><p>Status as of '+fmt(D.p.asOf)+'. Planned launch: <b>'+fmt(D.p.launch)+'</b>. Projected launch: <b>'+fmt(r.projected)+'</b>'+(r.shift>0?' ('+r.shift+' day'+(r.shift===1?'':'s')+' later than planned).':'.')+'</p>';
+ if(r.shift>0)sp+='<p>The launch date moved because we are still waiting for: '+r.cause.map(esc).join(', ')+'. The site needs '+D.p.build+' days of build time after the last required item arrives.</p>';
+ sp+='<table><thead><tr><th>Item</th><th>Owner</th><th>Due</th><th>Received</th><th>Status</th></tr></thead><tbody>'+D.items.filter(function(i){return i.req}).map(function(i){var st=status(i),L=lateDays(i);return'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.owner==='me'?'Designer':'You')+'</td><td>'+fmt(i.due)+'</td><td>'+fmt(i.rec)+'</td><td>'+st+(L>0?' ('+L+' day'+(L===1?'':'s')+' late)':'')+'</td></tr>'}).join('')+'</tbody></table>';
+ document.getElementById('sp').innerHTML=sp}
+function genMsg(){var id=+document.getElementById('mi').value;document.getElementById('mout').value=id?message(id,document.getElementById('mt').value,document.getElementById('ml').value):'Nothing outstanding from the client.'}
+['mi','mt','ml'].forEach(function(i){document.getElementById(i).onchange=genMsg});
+document.getElementById('today').onclick=function(){D.p.asOf=new Date().toISOString().slice(0,10);D.sample=false;save();document.getElementById('proj').innerHTML='';draw()};
+document.getElementById('add').onclick=function(){D.items.push({id:D.next++,name:'New item',owner:'client',req:true,due:addD(D.p.asOf,7),rec:''});save();draw()};
+document.getElementById('tpl').onclick=function(){TPL.forEach(function(t){D.items.push({id:D.next++,name:t[0],owner:t[2],req:true,due:addD(D.p.start,t[1]),rec:''})});D.sample=false;save();draw()};
+document.getElementById('cm').onclick=function(){var t=document.getElementById('mout').value;window.__lastCopy=t;var done=function(ok){document.getElementById('cmsg').textContent=ok?'Copied.':'Could not copy automatically: select the text and copy it.'};var fb=function(){var o=document.getElementById('mout');o.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},fb);else fb()};
+document.getElementById('pr').onclick=function(){window.print()};
+document.getElementById('exp').onclick=function(){var b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='content-chaser-project.json';document.body.appendChild(a);a.click();a.remove()};
+document.getElementById('imp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x&&x.items&&x.p){D=x;D.next=D.next||D.items.reduce(function(m,i){return Math.max(m,i.id)},0)+1;save();document.getElementById('proj').innerHTML='';draw()}}catch(e){}};r.readAsText(f);this.value=''};
+document.getElementById('reset').onclick=function(){if(!confirm('Reset to the sample project? Your data will be replaced.'))return;D=sample();save();document.getElementById('proj').innerHTML='';draw()};
+window.CC={calc:calc,message:message,status:status,lateDays:lateDays};
+draw();
+</script></body></html>

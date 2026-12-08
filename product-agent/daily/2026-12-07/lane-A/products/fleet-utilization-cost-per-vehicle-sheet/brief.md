@@ -1,0 +1,6 @@
+# Brief: Fleet Utilization and Cost-per-Vehicle Sheet (d20261207-A01)
+- Lane A, niche: car-hire desks. Type: xlsx (not software). Price USD 24 / PKR 6,720.
+- Unique concept: per-vehicle monthly profit, utilization and break-even days for a small hire fleet, flagged against the owner's own targets, with published utilization ranges shown only as unverified context.
+- Evidence: K2 (research-car-hire-desks.md): a primer quoting roughly 65% as a warning level and 70%+ as needed (unverified) and a large listed company's 74.0% quarterly utilization (large company). Both appear only in the Start Here notes as context; no formula or default flag uses them. The example target of 65% is editable and labelled as an example.
+- Build: openpyxl via tools/sheets/xl.py; sheets Start Here, Settings, Fleet, Monthly, Calc, Dashboard. Independent Python expected values in qa/checks.json; recalculated with LibreOffice by qa/verify.py.
+- Deviations: the plan's Instructions sheet is folded into Start Here; revenue includes rental and extras; net damage cost (cost minus recovered) is part of variable cost; the Dashboard chart is profit by month (a utilization line chart dropped to zero for months without data).

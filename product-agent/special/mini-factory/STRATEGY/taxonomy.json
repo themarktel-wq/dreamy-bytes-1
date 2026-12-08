@@ -1,0 +1,8085 @@
+{
+ "version": 1,
+ "note": "Strategy only; no products generated. Level1 categories > Level2 types > Level3 niches (grouped).",
+ "categories": [
+  {
+   "name": "Planners",
+   "stats": {
+    "types": 16,
+    "valid_combos": 2588,
+    "strong_combos": 1973,
+    "capped_capacity": 172,
+    "existing_vault_keyword_hits": 28,
+    "demand_score_1to3": 3,
+    "gap_factor": 0.26,
+    "priority_score": 0.79
+   },
+   "types": [
+    {
+     "category": "Planners",
+     "id": "weekly-planner",
+     "name": "Weekly Planner",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "7-day grid, 3 priorities per day, niche routine slots pre-filled",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": [
+      "dispatcher-weekly-settlement-sheet"
+     ]
+    },
+    {
+     "category": "Planners",
+     "id": "daily-hourly-planner",
+     "name": "Daily Hourly Planner",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "hour-by-hour schedule with one must-do block",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "monthly-calendar",
+     "name": "Monthly Calendar Planner",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "month grid plus deadline list and niche key dates",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "goal-90day",
+     "name": "90-Day Goal Plan",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 199,
+     "function": "one goal split into 12 weekly milestones with check-in questions",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [
+      "health",
+      "fitness"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 166,
+     "ok_niches": 23,
+     "valid_combos": 189,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "yearly-overview",
+     "name": "Yearly Overview and Key Dates",
+     "formats": [
+      "xlsx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "12-month strip of dates, busy/slow season notes",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 126,
+     "ok_niches": 40,
+     "valid_combos": 166,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "shift-planner",
+     "name": "Weekly Shift Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "who works which shift, auto total hours per person",
+     "strong_groups": [
+      "health",
+      "fitness",
+      "food",
+      "retail",
+      "services",
+      "transport"
+     ],
+     "ok_groups": [
+      "trades",
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 83,
+     "ok_niches": 27,
+     "valid_combos": 110,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "ridenet-delivery-shift-profit-tracker",
+      "seasonal-staff-onboarding-shift-pack"
+     ]
+    },
+    {
+     "category": "Planners",
+     "id": "appointment-day-planner",
+     "name": "Appointment Day Planner",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "time-slotted bookings with no-show and reminder-sent columns",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "fitness",
+      "services"
+     ],
+     "ok_groups": [
+      "freelancers",
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 52,
+     "ok_niches": 34,
+     "valid_combos": 86,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "time-block-sheet",
+     "name": "Time-Block Schedule",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "30-minute blocks with category colour legend and hours-by-category totals",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "ok_groups": [
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 71,
+     "ok_niches": 106,
+     "valid_combos": 177,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "priority-matrix",
+     "name": "Urgent-Important Priority Matrix",
+     "formats": [
+      "pdf",
+      "html"
+     ],
+     "price_rs": 129,
+     "function": "four-quadrant sorter pre-filled with niche tasks",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "project-timeline",
+     "name": "Project Timeline (Gantt-lite)",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 249,
+     "function": "start date and duration produce bars via conditional formatting",
+     "strong_groups": [
+      "students",
+      "freelancers",
+      "creators",
+      "trades",
+      "property",
+      "events"
+     ],
+     "ok_groups": [
+      "teachers",
+      "food",
+      "retail",
+      "services",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 85,
+     "ok_niches": 71,
+     "valid_combos": 156,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "kanban-board",
+     "name": "Kanban Board (To Do / Doing / Done)",
+     "formats": [
+      "html"
+     ],
+     "price_rs": 199,
+     "function": "single-file clickable board that saves in the browser",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "ok_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 71,
+     "ok_niches": 95,
+     "valid_combos": 166,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "meeting-agenda-log",
+     "name": "Meeting Agenda and Action Log",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "agenda, decisions and an owner/due-date action list",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 146,
+     "ok_niches": 11,
+     "valid_combos": 157,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "trip-planner",
+     "name": "Trip and Travel Planner",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "itinerary, bookings, packing and cost split",
+     "strong_groups": [
+      "services",
+      "events",
+      "home",
+      "transport"
+     ],
+     "ok_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "property",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 47,
+     "ok_niches": 157,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "feefinder-planning-fee-and-trip-quote-calculator",
+      "sourcerun-thrift-sourcing-trip-logger"
+     ]
+    },
+    {
+     "category": "Planners",
+     "id": "season-peak-planner",
+     "name": "Seasonal Peak Prep Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 249,
+     "function": "demand peaks (Eid, Ramadan, wedding, exam season) with prep tasks and lead times",
+     "strong_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "fitness"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 95,
+     "ok_niches": 39,
+     "valid_combos": 134,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "weekly-reset-review",
+     "name": "Weekly Reset and Review Sheet",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "looks back at the week, sets next week's three focus items",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Planners",
+     "id": "lesson-week-plan",
+     "name": "Weekly Lesson Plan Grid",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "subject-by-day grid with objective, activity and homework cells",
+     "strong_groups": [
+      "teachers"
+     ],
+     "ok_groups": [
+      "fitness"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 12,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Trackers",
+   "stats": {
+    "types": 15,
+    "valid_combos": 2218,
+    "strong_combos": 1644,
+    "capped_capacity": 160,
+    "existing_vault_keyword_hits": 44,
+    "demand_score_1to3": 3,
+    "gap_factor": 0.19,
+    "priority_score": 0.56
+   },
+   "types": [
+    {
+     "category": "Trackers",
+     "id": "habit-30day",
+     "name": "30-Day Habit Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 99,
+     "function": "checkbox grid with completion percent and best streak per habit",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "habit-web",
+     "name": "Habit Streak Tracker (web)",
+     "formats": [
+      "html"
+     ],
+     "price_rs": 149,
+     "function": "browser tracker with streak counter that saves locally",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "goal-progress",
+     "name": "Goal Progress Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "target versus actual with percent-complete bars",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "mood-energy",
+     "name": "Daily Energy and Focus Log",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 99,
+     "function": "1-5 energy/focus scores to spot the best working hours (not medical)",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "career"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 82,
+     "ok_niches": 15,
+     "valid_combos": 97,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "water-sleep",
+     "name": "Sleep and Water Log",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "nightly sleep hours and glasses of water, 4-week page (not medical)",
+     "strong_groups": [
+      "students",
+      "fitness",
+      "home"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 47,
+     "ok_niches": 157,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "weight-measure",
+     "name": "Body Measurements Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "weekly weight and tape measures with change formula",
+     "strong_groups": [
+      "fitness"
+     ],
+     "ok_groups": [
+      "health",
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 12,
+     "ok_niches": 26,
+     "valid_combos": 38,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "workout-log",
+     "name": "Workout Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "sets, reps, weight with volume formula and personal bests",
+     "strong_groups": [
+      "fitness"
+     ],
+     "ok_groups": [
+      "students",
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 12,
+     "ok_niches": 35,
+     "valid_combos": 47,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "reading-log",
+     "name": "Reading and Book Log",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 99,
+     "function": "titles, pages, rating, takeaway",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "creators",
+      "career"
+     ],
+     "ok_groups": [
+      "freelancers",
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 55,
+     "ok_niches": 31,
+     "valid_combos": 86,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "subscription-tracker",
+     "name": "Subscription and Recurring Bills Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "renewal dates, monthly/annual cost total, cancel-by flag",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": [
+      "boxmargin-subscription-box-unit-economics-calculator"
+     ]
+    },
+    {
+     "category": "Trackers",
+     "id": "task-status-tracker",
+     "name": "Task Status Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "owner, status drop-down, due date, overdue flag",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "health",
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 156,
+     "ok_niches": 26,
+     "valid_combos": 182,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "time-log-hours",
+     "name": "Time Log with Hours and Pay",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "start/end times to hours and pay total at your rate",
+     "strong_groups": [
+      "students",
+      "freelancers",
+      "creators",
+      "trades",
+      "services"
+     ],
+     "ok_groups": [
+      "food",
+      "retail",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 86,
+     "ok_niches": 59,
+     "valid_combos": 145,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "streak-calendar",
+     "name": "Year Streak Wall Calendar",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "365 dots to colour in for one habit",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "skill-practice-log",
+     "name": "Skill Practice Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "minutes practised, skill, difficulty, running total toward 100 hours",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "ok_groups": [
+      "fitness",
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 71,
+     "ok_niches": 30,
+     "valid_combos": 101,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "saving-challenge",
+     "name": "Savings Challenge Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "52-week or 100-envelope style grid that sums the saved amount",
+     "strong_groups": [
+      "students",
+      "home",
+      "career"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 45,
+     "ok_niches": 159,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Trackers",
+     "id": "vehicle-log",
+     "name": "Vehicle Mileage and Fuel Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "km, fuel litres, cost, km-per-litre formula",
+     "strong_groups": [
+      "freelancers",
+      "trades",
+      "services",
+      "transport"
+     ],
+     "ok_groups": [
+      "food",
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 58,
+     "ok_niches": 36,
+     "valid_combos": 94,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "fleet-utilization-cost-per-vehicle-sheet",
+      "handover-vehicle-check-out-check-in-condition-report"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Budget and Finance",
+   "stats": {
+    "types": 16,
+    "valid_combos": 2200,
+    "strong_combos": 1532,
+    "capped_capacity": 188,
+    "existing_vault_keyword_hits": 83,
+    "demand_score_1to3": 3,
+    "gap_factor": 0.11,
+    "priority_score": 0.32
+   },
+   "types": [
+    {
+     "category": "Budget and Finance",
+     "id": "monthly-budget",
+     "name": "Monthly Budget Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "niche expense categories, planned versus actual, variance formulas",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "income-expense-ledger",
+     "name": "Income and Expense Ledger",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 249,
+     "function": "date, category drop-down, in/out, summary by category via SUMIFS",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "health",
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 37,
+     "valid_combos": 162,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "daily-cash-book",
+     "name": "Daily Cash Book (Rokar)",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "opening cash, receipts, payments, closing balance each day",
+     "strong_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "transport"
+     ],
+     "ok_groups": [
+      "property",
+      "events"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 78,
+     "ok_niches": 17,
+     "valid_combos": 95,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "break-even-calculator",
+     "name": "Break-Even Calculator",
+     "formats": [
+      "xlsx",
+      "html"
+     ],
+     "price_rs": 199,
+     "function": "fixed cost, unit margin, units needed to cover costs",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services"
+     ],
+     "ok_groups": [
+      "fitness",
+      "property",
+      "events"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 102,
+     "ok_niches": 29,
+     "valid_combos": 131,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "break-even-roas-pitch-sheet-for-ad-freelancers",
+      "counselling-practice-fee-and-break-even-calculator",
+      "dropmath-break-even-roas-returns-contribution",
+      "fuel-shock-break-even-sheet-delivery-riders",
+      "membermath-paid-community-churn-ltv-break-even"
+     ]
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "pricing-calculator",
+     "name": "Pricing and Margin Calculator",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 249,
+     "function": "cost, overhead share, markup to selling price and margin percent",
+     "strong_groups": [
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services"
+     ],
+     "ok_groups": [
+      "freelancers",
+      "events"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 86,
+     "ok_niches": 24,
+     "valid_combos": 110,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "bundle-and-pricing-lab-aov-booster",
+      "guardrate-margin-correct-guard-contract-pricing-sheet",
+      "jewellery-pricing-keystone-sheet",
+      "retreat-pricing-and-fill-scenario-planner",
+      "site-rate-card-seasonal-pricing"
+     ]
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "hourly-rate-calc",
+     "name": "Hourly Rate Calculator",
+     "formats": [
+      "xlsx",
+      "html"
+     ],
+     "price_rs": 149,
+     "function": "target income and billable hours to the hourly rate to charge",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "trades",
+      "services"
+     ],
+     "ok_groups": [
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 88,
+     "ok_niches": 10,
+     "valid_combos": 98,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "udhaar-ledger",
+     "name": "Udhaar (Credit) Ledger",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 229,
+     "function": "customer credit given, payments received, outstanding balance and aging",
+     "strong_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property"
+     ],
+     "ok_groups": [
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 81,
+     "ok_niches": 14,
+     "valid_combos": 95,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "expense-claim",
+     "name": "Expense Claim Form",
+     "formats": [
+      "xlsx",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "dated receipts to category totals for reimbursement",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [
+      "students"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 157,
+     "ok_niches": 20,
+     "valid_combos": 177,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "invoice-simple",
+     "name": "Simple Invoice Template",
+     "formats": [
+      "xlsx",
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "line items, tax %, discount, total in words-free numeric form",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 147,
+     "ok_niches": 0,
+     "valid_combos": 147,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "quotation-estimate",
+     "name": "Quotation / Estimate Template",
+     "formats": [
+      "xlsx",
+      "docx"
+     ],
+     "price_rs": 179,
+     "function": "itemised quote with validity date and terms",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "services",
+      "property",
+      "events"
+     ],
+     "ok_groups": [
+      "food",
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 83,
+     "ok_niches": 36,
+     "valid_combos": 119,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "debt-payoff",
+     "name": "Debt Payoff Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "balances and monthly payment to months-to-clear and interest total",
+     "strong_groups": [
+      "students",
+      "home",
+      "career"
+     ],
+     "ok_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 45,
+     "ok_niches": 95,
+     "valid_combos": 140,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "household-budget",
+     "name": "Family Household Budget",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "income, fixed and variable bills, savings target for a family",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "students",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 30,
+     "valid_combos": 45,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "committee-tracker",
+     "name": "Committee (BC/Kameti) Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "members, monthly instalment, payout turn and paid-status grid",
+     "strong_groups": [
+      "students",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 140,
+     "ok_niches": 64,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "salary-split",
+     "name": "Salary Split Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "splits monthly income into needs/wants/savings with your own percentages",
+     "strong_groups": [
+      "students",
+      "home",
+      "career"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 45,
+     "ok_niches": 159,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "quarterly-tax-prep",
+     "name": "Quarterly Income Summary for Tax Prep",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 249,
+     "function": "income and expense totals per quarter to hand to your accountant (not tax advice)",
+     "strong_groups": [
+      "freelancers",
+      "creators"
+     ],
+     "ok_groups": [
+      "teachers",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 30,
+     "ok_niches": 106,
+     "valid_combos": 136,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Budget and Finance",
+     "id": "petty-cash",
+     "name": "Petty Cash Register",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "float, vouchers, running balance and top-up needed",
+     "strong_groups": [
+      "teachers",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "freelancers",
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 106,
+     "ok_niches": 27,
+     "valid_combos": 133,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Checklists",
+   "stats": {
+    "types": 16,
+    "valid_combos": 1598,
+    "strong_combos": 1102,
+    "capped_capacity": 192,
+    "existing_vault_keyword_hits": 4,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.71,
+    "priority_score": 1.43
+   },
+   "types": [
+    {
+     "category": "Checklists",
+     "id": "opening-closing",
+     "name": "Opening and Closing Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "two-column daily routine to open and shut the place",
+     "strong_groups": [
+      "health",
+      "fitness",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 92,
+     "ok_niches": 29,
+     "valid_combos": 121,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "season-opening-closing-maintenance-planner"
+     ]
+    },
+    {
+     "category": "Checklists",
+     "id": "daily-cleaning-log",
+     "name": "Daily Cleaning and Hygiene Log",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "area, task, time and initials sign-off table",
+     "strong_groups": [
+      "health",
+      "fitness",
+      "food",
+      "services",
+      "property"
+     ],
+     "ok_groups": [
+      "teachers",
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 67,
+     "ok_niches": 30,
+     "valid_combos": 97,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "safety-walkthrough",
+     "name": "Safety Walk-Through Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "hazards, tools, PPE and first-aid check for the premises",
+     "strong_groups": [
+      "fitness",
+      "trades",
+      "food",
+      "services",
+      "property"
+     ],
+     "ok_groups": [
+      "health",
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 74,
+     "ok_niches": 30,
+     "valid_combos": 104,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "inspection-checklist",
+     "name": "Job Site Inspection Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "before/after work check with pass/fix columns",
+     "strong_groups": [
+      "trades",
+      "services",
+      "property"
+     ],
+     "ok_groups": [
+      "events"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 45,
+     "ok_niches": 8,
+     "valid_combos": 53,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "apiary-inspection-varroa-log"
+     ]
+    },
+    {
+     "category": "Checklists",
+     "id": "launch-checklist",
+     "name": "Launch Checklist",
+     "formats": [
+      "pdf",
+      "html"
+     ],
+     "price_rs": 149,
+     "function": "pre-launch steps for a product, shop, channel or service",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "food",
+      "retail",
+      "services"
+     ],
+     "ok_groups": [
+      "students",
+      "trades",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 84,
+     "ok_niches": 61,
+     "valid_combos": 145,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "10-30-day-launch-roadmap-and-tracker",
+      "content-chaser-client-asset-tracker-with-auto-shifting-launch-date",
+      "course-launch-math-sheet",
+      "launch-command-center-ad-test-kill-hold-scale-engine",
+      "launch-runway-planner-12-week-pre-launch-schedule"
+     ]
+    },
+    {
+     "category": "Checklists",
+     "id": "new-client-checklist",
+     "name": "New Client Setup Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "steps to complete when a new customer or client signs up",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 136,
+     "ok_niches": 11,
+     "valid_combos": 147,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "packing-checklist",
+     "name": "Packing Checklist",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "categorised packing list for a trip or event day",
+     "strong_groups": [
+      "students",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 59,
+     "ok_niches": 145,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "moving-checklist",
+     "name": "Moving House Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "timeline of tasks from 4 weeks before to the first week after a move",
+     "strong_groups": [
+      "students",
+      "services",
+      "property",
+      "home"
+     ],
+     "ok_groups": [
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 62,
+     "ok_niches": 10,
+     "valid_combos": 72,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "event-day-checklist",
+     "name": "Event-Day Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "hour-by-hour setup and vendor check",
+     "strong_groups": [
+      "teachers",
+      "creators",
+      "food",
+      "events"
+     ],
+     "ok_groups": [
+      "trades",
+      "retail",
+      "services",
+      "property",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 50,
+     "ok_niches": 70,
+     "valid_combos": 120,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "handover-checklist",
+     "name": "Shift Handover Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "what the outgoing shift must tell the incoming shift",
+     "strong_groups": [
+      "health",
+      "fitness",
+      "food",
+      "retail",
+      "property",
+      "transport"
+     ],
+     "ok_groups": [
+      "trades",
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 74,
+     "ok_niches": 36,
+     "valid_combos": 110,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "handover-vehicle-check-out-check-in-condition-report"
+     ]
+    },
+    {
+     "category": "Checklists",
+     "id": "equipment-checklist",
+     "name": "Equipment and Tool Checklist",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 99,
+     "function": "tool-by-tool check-out and condition list",
+     "strong_groups": [
+      "creators",
+      "fitness",
+      "trades",
+      "services",
+      "events"
+     ],
+     "ok_groups": [
+      "food"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 70,
+     "ok_niches": 17,
+     "valid_combos": 87,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "exam-day-checklist",
+     "name": "Exam-Day Checklist",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "night-before and morning-of items",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 11,
+     "valid_combos": 31,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "weekly-chores",
+     "name": "Weekly Chores Rota",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "who does which chore on which day",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 9,
+     "valid_combos": 24,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "deep-clean-checklist",
+     "name": "Deep Clean Room-by-Room Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "room-by-room deep-clean steps",
+     "strong_groups": [
+      "food",
+      "services",
+      "property",
+      "home"
+     ],
+     "ok_groups": [
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 59,
+     "ok_niches": 11,
+     "valid_combos": 70,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "social-post-checklist",
+     "name": "Pre-Publish Content Checklist",
+     "formats": [
+      "pdf",
+      "html"
+     ],
+     "price_rs": 99,
+     "function": "checks before every post or video goes live",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "food",
+      "retail"
+     ],
+     "ok_groups": [
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 66,
+     "ok_niches": 18,
+     "valid_combos": 84,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Checklists",
+     "id": "audit-self-check",
+     "name": "Monthly Self-Audit Checklist",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "scored checklist of standards you set for yourself",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 129,
+     "ok_niches": 0,
+     "valid_combos": 129,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Business Templates and Forms",
+   "stats": {
+    "types": 17,
+    "valid_combos": 1806,
+    "strong_combos": 1513,
+    "capped_capacity": 201,
+    "existing_vault_keyword_hits": 12,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.45,
+    "priority_score": 0.91
+   },
+   "types": [
+    {
+     "category": "Business Templates and Forms",
+     "id": "sop-template",
+     "name": "Standard Operating Procedure (SOP) Template",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 199,
+     "function": "purpose, steps, owner, tools and checkpoints for one repeatable job",
+     "strong_groups": [
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 118,
+     "ok_niches": 51,
+     "valid_combos": 169,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "client-intake-form",
+     "name": "Client Intake Form",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "contact, needs, preferences and consent lines",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "services",
+      "events"
+     ],
+     "ok_groups": [
+      "trades",
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 90,
+     "ok_niches": 27,
+     "valid_combos": 117,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "client-intake-scope-terms-pack"
+     ]
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "onboarding-welcome-pack",
+     "name": "Client Welcome Pack",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 199,
+     "function": "what to expect, timeline, how to reach you, how you work",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "fitness",
+      "trades",
+      "services",
+      "events"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 86,
+     "ok_niches": 11,
+     "valid_combos": 97,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "feedback-form",
+     "name": "Customer Feedback Form",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "five questions and a comment box with scoring tally",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "creators"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 129,
+     "ok_niches": 14,
+     "valid_combos": 143,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "playtestlog-feedback-logger-theme-counter"
+     ]
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "complaint-log",
+     "name": "Complaint and Resolution Log",
+     "formats": [
+      "xlsx",
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "issue, date, action, resolved flag, days open formula",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 117,
+     "ok_niches": 0,
+     "valid_combos": 117,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "job-card",
+     "name": "Job Card / Work Order",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "one job: fault, parts, labour, charges, customer sign-off",
+     "strong_groups": [
+      "trades",
+      "services",
+      "transport"
+     ],
+     "ok_groups": [
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 42,
+     "ok_niches": 19,
+     "valid_combos": 61,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "detail-job-price-quote-calculator",
+      "detail-job-profit-per-hour-log",
+      "detailing-supplies-cost-per-job-tracker",
+      "dropdesk-courier-job-board-payout",
+      "upfront-quote-job-ticket"
+     ]
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "service-menu",
+     "name": "Service Menu and Price List",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "printable price list layout with categories",
+     "strong_groups": [
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "services",
+      "events"
+     ],
+     "ok_groups": [
+      "creators",
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 84,
+     "ok_niches": 33,
+     "valid_combos": 117,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "terms-checklist",
+     "name": "Service Terms Checklist (not legal advice)",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "list of points to decide and write down: payment, delays, cancellations",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "services",
+      "property",
+      "events"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 83,
+     "ok_niches": 11,
+     "valid_combos": 94,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "client-intake-scope-terms-pack"
+     ]
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "rent-receipt",
+     "name": "Rent Receipt Book",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "numbered receipts with month, amount, balance",
+     "strong_groups": [
+      "property"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 9,
+     "ok_niches": 15,
+     "valid_combos": 24,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "tenant-record",
+     "name": "Tenant Record Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "tenant details, rent, due dates, advance, notice flag",
+     "strong_groups": [
+      "property"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 9,
+     "ok_niches": 0,
+     "valid_combos": 9,
+     "buildable_variants": 9,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "employee-roster-sheet",
+     "name": "Staff Record Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "staff, role, joining date, pay and leave balance",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 129,
+     "ok_niches": 0,
+     "valid_combos": 129,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "staff-leave-tracker",
+     "name": "Staff Leave Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "leave taken versus balance with formulas",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 129,
+     "ok_niches": 0,
+     "valid_combos": 129,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "vendor-list",
+     "name": "Supplier and Vendor List",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "supplier, items, price, lead time, rating",
+     "strong_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "freelancers",
+      "creators"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 95,
+     "ok_niches": 30,
+     "valid_combos": 125,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "proposal-outline",
+     "name": "Proposal Outline",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 199,
+     "function": "problem, scope, timeline, price and next-step sections",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "services",
+      "events"
+     ],
+     "ok_groups": [
+      "teachers",
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 74,
+     "ok_niches": 20,
+     "valid_combos": 94,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "business-plan-1page",
+     "name": "One-Page Business Plan",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "one-page canvas of customers, offer, costs and goals",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "students",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 30,
+     "valid_combos": 155,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "monthly-report",
+     "name": "Monthly Report Template",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "summary, numbers, wins, issues, next month",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "creators"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 145,
+     "ok_niches": 14,
+     "valid_combos": 159,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Business Templates and Forms",
+     "id": "waiver-checklist",
+     "name": "Consent and Disclaimer Points Sheet (not legal advice)",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "what to put in a consent note for your activity, to review with a professional",
+     "strong_groups": [
+      "health",
+      "fitness",
+      "services",
+      "events"
+     ],
+     "ok_groups": [
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 49,
+     "ok_niches": 18,
+     "valid_combos": 67,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Sales and Customer",
+   "stats": {
+    "types": 15,
+    "valid_combos": 1474,
+    "strong_combos": 1250,
+    "capped_capacity": 180,
+    "existing_vault_keyword_hits": 23,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.3,
+    "priority_score": 0.61
+   },
+   "types": [
+    {
+     "category": "Sales and Customer",
+     "id": "lead-tracker",
+     "name": "Lead Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "lead source, stage drop-down, next follow-up and value",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 22,
+     "valid_combos": 147,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "customer-database",
+     "name": "Customer Database",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "contacts, birthdays, last order and notes with filters",
+     "strong_groups": [
+      "teachers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 143,
+     "ok_niches": 0,
+     "valid_combos": 143,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "follow-up-planner",
+     "name": "Follow-Up Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "overdue-follow-up flags driven by the last-contact date",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 136,
+     "ok_niches": 11,
+     "valid_combos": 147,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "detail-quote-follow-up-tracker"
+     ]
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "sales-log-commission",
+     "name": "Sales Log with Commission",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "sales by person with commission formula",
+     "strong_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property"
+     ],
+     "ok_groups": [
+      "events"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 81,
+     "ok_niches": 8,
+     "valid_combos": 89,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "weekly-sales-summary",
+     "name": "Weekly Sales Summary",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "daily sales to week total, average and best day",
+     "strong_groups": [
+      "fitness",
+      "food",
+      "retail",
+      "services",
+      "transport"
+     ],
+     "ok_groups": [
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 72,
+     "ok_niches": 18,
+     "valid_combos": 90,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "order-tracker",
+     "name": "Order Tracker (Orders and Delivery)",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "order, items, address, courier, status, COD amount",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "food",
+      "retail"
+     ],
+     "ok_groups": [
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 66,
+     "ok_niches": 18,
+     "valid_combos": 84,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "box-curation-order-planner",
+      "cod-truth-profit-per-placed-order-calculator",
+      "linesheet-wholesale-price-list-order-form-builder",
+      "trade-availability-order-sheet",
+      "verifydesk-cod-order-verification-rto-tracker"
+     ]
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "cod-reconciliation",
+     "name": "COD Reconciliation Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 229,
+     "function": "dispatched, delivered, returned, cash received and gap",
+     "strong_groups": [
+      "food",
+      "retail"
+     ],
+     "ok_groups": [
+      "freelancers",
+      "creators"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 36,
+     "ok_niches": 30,
+     "valid_combos": 66,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "returns-log",
+     "name": "Returns and Refunds Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "reason, amount, restocked flag, return rate",
+     "strong_groups": [
+      "food",
+      "retail"
+     ],
+     "ok_groups": [
+      "creators"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 36,
+     "ok_niches": 14,
+     "valid_combos": 50,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "dropmath-break-even-roas-returns-contribution",
+      "returns-warranty-and-genuine-product-policy-pack"
+     ]
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "membership-tracker",
+     "name": "Membership and Renewal Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "start, expiry, fee, days-to-expiry flag",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "fitness",
+      "services"
+     ],
+     "ok_groups": [
+      "creators",
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 52,
+     "ok_niches": 23,
+     "valid_combos": 75,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "attendance-register",
+     "name": "Attendance Register",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "names by date, present/absent counts and percent",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "fitness"
+     ],
+     "ok_groups": [
+      "health",
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 43,
+     "ok_niches": 29,
+     "valid_combos": 72,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "class-fee-tracker",
+     "name": "Fee Collection Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "monthly fee paid/unpaid grid with pending total",
+     "strong_groups": [
+      "teachers",
+      "fitness",
+      "services",
+      "property"
+     ],
+     "ok_groups": [
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 50,
+     "ok_niches": 11,
+     "valid_combos": 61,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "referral-tracker",
+     "name": "Referral Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "who referred whom, reward owed and paid",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 137,
+     "ok_niches": 22,
+     "valid_combos": 159,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "client-retention-referral-capacity-sheet",
+      "coach-intake-scope-referral-template-pack"
+     ]
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "loyalty-card",
+     "name": "Loyalty Stamp Card Printable",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "10-stamp cards, print and cut",
+     "strong_groups": [
+      "fitness",
+      "food",
+      "retail",
+      "services"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 66,
+     "ok_niches": 0,
+     "valid_combos": 66,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "testimonial-collector",
+     "name": "Testimonial Request Kit",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "request message plus prompts to get specific feedback",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "services"
+     ],
+     "ok_groups": [
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 82,
+     "ok_niches": 18,
+     "valid_combos": 100,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Sales and Customer",
+     "id": "pipeline-board",
+     "name": "Sales Pipeline Board",
+     "formats": [
+      "html"
+     ],
+     "price_rs": 199,
+     "function": "stages board with deal values and stage totals",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 0,
+     "valid_combos": 125,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "video-pipeline-board-idea-runway"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Operations and Inventory",
+   "stats": {
+    "types": 15,
+    "valid_combos": 1012,
+    "strong_combos": 828,
+    "capped_capacity": 177,
+    "existing_vault_keyword_hits": 22,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.31,
+    "priority_score": 0.62
+   },
+   "types": [
+    {
+     "category": "Operations and Inventory",
+     "id": "stock-sheet",
+     "name": "Stock and Reorder Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 249,
+     "function": "opening, in, out, closing stock and reorder flag",
+     "strong_groups": [
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services"
+     ],
+     "ok_groups": [
+      "fitness",
+      "events"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 83,
+     "ok_niches": 20,
+     "valid_combos": 103,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "back-in-stock-waitlist-n8n-flow",
+      "component-stock-piece-cost-sheet"
+     ]
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "stocktake-sheet",
+     "name": "Stocktake Count Sheet",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "printable count sheet with variance versus system",
+     "strong_groups": [
+      "health",
+      "trades",
+      "food",
+      "retail"
+     ],
+     "ok_groups": [
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 65,
+     "ok_niches": 18,
+     "valid_combos": 83,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "ingredient-costing",
+     "name": "Recipe and Ingredient Costing",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 249,
+     "function": "ingredient cost to cost per serving and menu margin",
+     "strong_groups": [
+      "food"
+     ],
+     "ok_groups": [
+      "events"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 17,
+     "ok_niches": 8,
+     "valid_combos": 25,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "wastage-log",
+     "name": "Wastage and Spoilage Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "item, qty, reason, cost lost",
+     "strong_groups": [
+      "health",
+      "food",
+      "retail"
+     ],
+     "ok_groups": [
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 47,
+     "ok_niches": 18,
+     "valid_combos": 65,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "wastewatch-farm-shop-markdown-wastage-logger"
+     ]
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "menu-engineering",
+     "name": "Menu Item Profit Ranking",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 229,
+     "function": "sales count and margin ranked for each menu item",
+     "strong_groups": [
+      "food"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 17,
+     "ok_niches": 0,
+     "valid_combos": 17,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "purchase-order",
+     "name": "Purchase Order Form",
+     "formats": [
+      "xlsx",
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "items, qty, rate, total, approval line",
+     "strong_groups": [
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 106,
+     "ok_niches": 11,
+     "valid_combos": 117,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "parts-inventory",
+     "name": "Spare Parts Inventory",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "part, bin location, qty, cost, used-on-job",
+     "strong_groups": [
+      "trades",
+      "services",
+      "transport"
+     ],
+     "ok_groups": [
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 42,
+     "ok_niches": 19,
+     "valid_combos": 61,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "tool-checkout",
+     "name": "Tool Check-Out Register",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "who has which tool, when out, when back",
+     "strong_groups": [
+      "trades",
+      "services",
+      "property",
+      "events"
+     ],
+     "ok_groups": [
+      "fitness"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 53,
+     "ok_niches": 12,
+     "valid_combos": 65,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "maintenance-schedule",
+     "name": "Maintenance Schedule",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "assets with service interval and next-due formula",
+     "strong_groups": [
+      "fitness",
+      "trades",
+      "food",
+      "services",
+      "property",
+      "transport"
+     ],
+     "ok_groups": [
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 80,
+     "ok_niches": 11,
+     "valid_combos": 91,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "equipment-register",
+     "name": "Equipment Register",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "asset list with purchase date, value and condition",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "creators"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 117,
+     "ok_niches": 14,
+     "valid_combos": 131,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "delivery-route-log",
+     "name": "Delivery Route and Drop Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "stops, times, cash collected and failed drops",
+     "strong_groups": [
+      "food",
+      "retail",
+      "services",
+      "transport"
+     ],
+     "ok_groups": [
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 60,
+     "ok_niches": 18,
+     "valid_combos": 78,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "fleet-fuel-sheet",
+     "name": "Trip Earnings and Fuel Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "per-trip earnings less fuel and costs to net per day",
+     "strong_groups": [
+      "transport"
+     ],
+     "ok_groups": [
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 6,
+     "ok_niches": 18,
+     "valid_combos": 24,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "booking-calendar",
+     "name": "Booking Calendar Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "rooms/slots by date with clash warning",
+     "strong_groups": [
+      "teachers",
+      "fitness",
+      "services",
+      "property",
+      "events"
+     ],
+     "ok_groups": [
+      "food"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 58,
+     "ok_niches": 17,
+     "valid_combos": 75,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "occupancy-sheet",
+     "name": "Occupancy and Rent Collection Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "beds or units, occupied flag, rent due and received",
+     "strong_groups": [
+      "property"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 9,
+     "ok_niches": 0,
+     "valid_combos": 9,
+     "buildable_variants": 9,
+     "existing_overlap_heuristic": [
+      "bedmetrics-occupancy-adr-revpar-channel-cost-sheet",
+      "stall-break-even-occupancy-planner"
+     ]
+    },
+    {
+     "category": "Operations and Inventory",
+     "id": "production-batch-log",
+     "name": "Production Batch Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "batch date, quantity, yield and notes",
+     "strong_groups": [
+      "creators",
+      "trades",
+      "food",
+      "retail"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 68,
+     "ok_niches": 0,
+     "valid_combos": 68,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Study and Education",
+   "stats": {
+    "types": 17,
+    "valid_combos": 692,
+    "strong_combos": 386,
+    "capped_capacity": 201,
+    "existing_vault_keyword_hits": 2,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.83,
+    "priority_score": 1.67
+   },
+   "types": [
+    {
+     "category": "Study and Education",
+     "id": "study-timetable",
+     "name": "Study Timetable",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 99,
+     "function": "weekly slots by subject with exam countdown",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "teachers",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 21,
+     "valid_combos": 41,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "exam-revision-tracker",
+     "name": "Exam Revision Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "topics by subject with confidence rating and percent revised",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "teachers",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 21,
+     "valid_combos": 41,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "assignment-tracker",
+     "name": "Assignment and Deadline Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "course, due date, weight, status and days left",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "teachers",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 21,
+     "valid_combos": 41,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "gpa-calculator",
+     "name": "GPA / Marks Calculator",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "credit hours and grades to semester and cumulative GPA",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 11,
+     "valid_combos": 31,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "pomodoro-timer",
+     "name": "Pomodoro Study Timer",
+     "formats": [
+      "html"
+     ],
+     "price_rs": 149,
+     "function": "25/5 timer with task list and session counter",
+     "strong_groups": [
+      "students",
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "ok_groups": [
+      "teachers",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 60,
+     "ok_niches": 144,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "flashcard-sheet",
+     "name": "Flashcard Printable Sheet",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "front/back card grid for cutting",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "teachers",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 21,
+     "valid_combos": 41,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "syllabus-tracker",
+     "name": "Syllabus Coverage Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "chapters ticked off with percent covered",
+     "strong_groups": [
+      "students",
+      "teachers"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 31,
+     "ok_niches": 0,
+     "valid_combos": 31,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "past-paper-log",
+     "name": "Past Paper Practice Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "paper, year, time, score and weak topics",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 10,
+     "valid_combos": 30,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "mistake-notebook",
+     "name": "Mistake Notebook Page",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "question, my error, the correct method, fix-by date",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 11,
+     "valid_combos": 31,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "thesis-planner",
+     "name": "Thesis / Research Planner",
+     "formats": [
+      "xlsx",
+      "docx"
+     ],
+     "price_rs": 199,
+     "function": "chapters, word counts and supervisor meeting log",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 11,
+     "valid_combos": 31,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "lesson-plan",
+     "name": "Lesson Plan Template",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 129,
+     "function": "objective, materials, activities and assessment",
+     "strong_groups": [
+      "teachers"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 0,
+     "valid_combos": 11,
+     "buildable_variants": 11,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "gradebook",
+     "name": "Class Gradebook",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "marks entry with weighted totals, grade, rank",
+     "strong_groups": [
+      "teachers"
+     ],
+     "ok_groups": [
+      "students"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 20,
+     "valid_combos": 31,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "parent-meeting-log",
+     "name": "Parent Meeting Log",
+     "formats": [
+      "docx",
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "date, topic, agreed action, follow-up",
+     "strong_groups": [
+      "teachers"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 0,
+     "valid_combos": 11,
+     "buildable_variants": 11,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "class-timetable",
+     "name": "Class Timetable Builder",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "period grid with clash highlighting",
+     "strong_groups": [
+      "teachers"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 0,
+     "valid_combos": 11,
+     "buildable_variants": 11,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "study-group-planner",
+     "name": "Study Group Planner",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "who covers which topic and when",
+     "strong_groups": [
+      "students"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 20,
+     "ok_niches": 0,
+     "valid_combos": 20,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "vocab-tracker",
+     "name": "Vocabulary and Language Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "word, meaning, example, review count",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "career"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 41,
+     "ok_niches": 15,
+     "valid_combos": 56,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Study and Education",
+     "id": "scholarship-tracker",
+     "name": "Scholarship Application Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "deadlines, documents needed and status",
+     "strong_groups": [
+      "students",
+      "career"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 30,
+     "ok_niches": 0,
+     "valid_combos": 30,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Health Fitness and Meal",
+   "stats": {
+    "types": 16,
+    "valid_combos": 1007,
+    "strong_combos": 376,
+    "capped_capacity": 189,
+    "existing_vault_keyword_hits": 5,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.67,
+    "priority_score": 1.33
+   },
+   "types": [
+    {
+     "category": "Health Fitness and Meal",
+     "id": "meal-planner-week",
+     "name": "Weekly Meal Planner",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "7 days x meals with a shopping-list column",
+     "strong_groups": [
+      "students",
+      "health",
+      "fitness",
+      "home"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 58,
+     "ok_niches": 146,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "grocery-list",
+     "name": "Grocery List by Aisle",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "categorised list to print",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 189,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "recipe-card",
+     "name": "Recipe Card Set",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "printable recipe cards with servings and cost line",
+     "strong_groups": [
+      "food",
+      "home"
+     ],
+     "ok_groups": [
+      "fitness"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 32,
+     "ok_niches": 12,
+     "valid_combos": 44,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "calorie-log",
+     "name": "Food Diary (non-medical)",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "meals logged by time with notes, not dietary advice",
+     "strong_groups": [
+      "fitness",
+      "home"
+     ],
+     "ok_groups": [
+      "students"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 27,
+     "ok_niches": 20,
+     "valid_combos": 47,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "workout-plan",
+     "name": "Weekly Workout Plan",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "day-by-day exercise grid with sets/reps boxes",
+     "strong_groups": [
+      "fitness"
+     ],
+     "ok_groups": [
+      "students",
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 12,
+     "ok_niches": 35,
+     "valid_combos": 47,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "client-progress-sheet",
+     "name": "Client Progress Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "per-client sessions, measures and goal progress",
+     "strong_groups": [
+      "fitness"
+     ],
+     "ok_groups": [
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 12,
+     "ok_niches": 11,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "session-package-tracker",
+     "name": "Session Package Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "sessions bought versus used with expiry",
+     "strong_groups": [
+      "teachers",
+      "health",
+      "fitness",
+      "services"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 52,
+     "ok_niches": 0,
+     "valid_combos": 52,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "class-schedule",
+     "name": "Class Schedule Poster",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 129,
+     "function": "weekly class timetable for display",
+     "strong_groups": [
+      "teachers",
+      "fitness"
+     ],
+     "ok_groups": [
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 23,
+     "ok_niches": 18,
+     "valid_combos": 41,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "medication-reminder",
+     "name": "Medicine Reminder Chart (non-medical)",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "time-of-day tick chart; user enters their own prescribed schedule",
+     "strong_groups": [
+      "health",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "patient-visit-log",
+     "name": "Visit and Follow-Up Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "visit dates, reason code, follow-up due (no clinical advice)",
+     "strong_groups": [
+      "health"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 0,
+     "valid_combos": 11,
+     "buildable_variants": 11,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "clinic-daily-register",
+     "name": "Daily Patient Register",
+     "formats": [
+      "xlsx",
+      "pdf"
+     ],
+     "price_rs": 179,
+     "function": "token number, arrival, seen time and fee",
+     "strong_groups": [
+      "health"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 0,
+     "valid_combos": 11,
+     "buildable_variants": 11,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "ward-round-sheet",
+     "name": "Task Round Sheet",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "per-bed tasks to tick during a round",
+     "strong_groups": [
+      "health"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 0,
+     "valid_combos": 11,
+     "buildable_variants": 11,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "race-training-plan",
+     "name": "Race Training Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "weekly distance with weekly total and long-run tracker",
+     "strong_groups": [
+      "fitness"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 12,
+     "ok_niches": 15,
+     "valid_combos": 27,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "healthy-habits-board",
+     "name": "Healthy Habits Board",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "one-page habit board with weekly check boxes",
+     "strong_groups": [
+      "students",
+      "fitness",
+      "home"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 47,
+     "ok_niches": 157,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "iftar-sehri-planner",
+     "name": "Ramadan Iftar and Sehri Planner",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "30-day meal and prep planner",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "food"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 17,
+     "valid_combos": 32,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Health Fitness and Meal",
+     "id": "sports-team-roster",
+     "name": "Team Roster and Match Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "players, attendance, scores and results",
+     "strong_groups": [
+      "fitness"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 12,
+     "ok_niches": 11,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Home and Family",
+   "stats": {
+    "types": 16,
+    "valid_combos": 662,
+    "strong_combos": 240,
+    "capped_capacity": 192,
+    "existing_vault_keyword_hits": 6,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.62,
+    "priority_score": 1.25
+   },
+   "types": [
+    {
+     "category": "Home and Family",
+     "id": "chore-chart-kids",
+     "name": "Kids Chore Chart",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "star chart per child per day",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 0,
+     "valid_combos": 15,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "family-calendar",
+     "name": "Family Calendar",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "one column per family member for the week",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 0,
+     "valid_combos": 15,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "baby-log",
+     "name": "Baby Feeding and Sleep Log",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "feeds, sleeps and nappies, 7-day page (not medical)",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 11,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "vaccination-schedule",
+     "name": "Family Document and Date Keeper",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "expiry dates for ID, passport, insurance, vaccination cards",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "students",
+      "career",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 36,
+     "valid_combos": 51,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "utility-bill-tracker",
+     "name": "Utility Bill Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "electricity, gas, water, internet, month by month with change flag",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 95,
+     "valid_combos": 110,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "home-maintenance",
+     "name": "Home Maintenance Calendar",
+     "formats": [
+      "xlsx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "seasonal tasks list: AC service, tank cleaning, pest, etc.",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 9,
+     "valid_combos": 24,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "renovation-budget",
+     "name": "Renovation Budget and Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 249,
+     "function": "room-wise quotes, paid and balance",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "trades",
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 27,
+     "valid_combos": 42,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "wedding-budget-family",
+     "name": "Family Function Budget",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 229,
+     "function": "one family event budget with contributions",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "events"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 8,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "eid-planner",
+     "name": "Eid Shopping and Gifts Planner",
+     "formats": [
+      "xlsx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "people, gifts, eidi amounts and total",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 19,
+     "valid_combos": 34,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "ramadan-budget",
+     "name": "Ramadan Budget and Ration Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "monthly ration and charity budget",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 0,
+     "valid_combos": 15,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "pet-care-log",
+     "name": "Pet Care Log",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 99,
+     "function": "feeding, vet visits, vaccine dates",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 18,
+     "valid_combos": 33,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "garden-planner",
+     "name": "Garden Planner",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 99,
+     "function": "bed layout and sowing calendar notes (you add local dates)",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 0,
+     "valid_combos": 15,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "school-routine",
+     "name": "School Morning Routine Chart",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "step-by-step morning chart for children",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 0,
+     "valid_combos": 15,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "remittance-tracker",
+     "name": "Remittance Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "amount sent, rate used, receiver and purpose",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 10,
+     "valid_combos": 25,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "cod-cash-stuck-planner-courier-remittance-forecast"
+     ]
+    },
+    {
+     "category": "Home and Family",
+     "id": "declutter-plan",
+     "name": "30-Day Declutter Plan",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "one small area per day with before/after tick",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 0,
+     "valid_combos": 15,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Home and Family",
+     "id": "emergency-contacts",
+     "name": "Emergency Contacts and Info Sheet",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 79,
+     "function": "numbers and key info for the household",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 189,
+     "valid_combos": 204,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Content and Social Media",
+   "stats": {
+    "types": 14,
+    "valid_combos": 1516,
+    "strong_combos": 1172,
+    "capped_capacity": 168,
+    "existing_vault_keyword_hits": 7,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.59,
+    "priority_score": 1.18
+   },
+   "types": [
+    {
+     "category": "Content and Social Media",
+     "id": "content-calendar-30",
+     "name": "30-Day Content Calendar",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "date, platform, format, hook, status, with niche post prompts",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers",
+      "health",
+      "fitness"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 34,
+     "valid_combos": 159,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "post-idea-bank",
+     "name": "Post Idea Bank",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "120 prompts grouped by purpose, written for the niche",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "health"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 148,
+     "ok_niches": 11,
+     "valid_combos": 159,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "hashtag-sheet",
+     "name": "Hashtag Group Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 99,
+     "function": "reusable hashtag groups by topic with usage tracker",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 0,
+     "valid_combos": 125,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "caption-templates",
+     "name": "Caption Template Pack",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "fill-in captions for launches, offers, proofs",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 0,
+     "valid_combos": 125,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "reels-script-planner",
+     "name": "Short-Video Script Planner",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "hook, beats, call-to-action boxes and shot list",
+     "strong_groups": [
+      "creators"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 14,
+     "ok_niches": 134,
+     "valid_combos": 148,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "youtube-planner",
+     "name": "YouTube Video Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "idea, title options, thumbnail note, publish date, status",
+     "strong_groups": [
+      "creators"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 14,
+     "ok_niches": 27,
+     "valid_combos": 41,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "podcast-planner",
+     "name": "Podcast Episode Planner",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "outline, guest questions, show-notes sections",
+     "strong_groups": [
+      "creators"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 14,
+     "ok_niches": 0,
+     "valid_combos": 14,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "analytics-log",
+     "name": "Social Analytics Log",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "weekly followers, reach, posts, engagement formula",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 0,
+     "valid_combos": 125,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "brand-guide-1page",
+     "name": "One-Page Brand Guide",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "colours, fonts, voice words, do/don't",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 11,
+     "valid_combos": 136,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "collab-tracker",
+     "name": "Brand Collaboration Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "brand, deliverables, fee, paid flag, due",
+     "strong_groups": [
+      "creators"
+     ],
+     "ok_groups": [
+      "freelancers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 14,
+     "ok_niches": 16,
+     "valid_combos": 30,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "blog-planner",
+     "name": "Blog Post Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "keyword, outline status, publish date",
+     "strong_groups": [
+      "creators"
+     ],
+     "ok_groups": [
+      "freelancers",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 14,
+     "ok_niches": 111,
+     "valid_combos": 125,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "story-templates-text",
+     "name": "Story Prompt Cards",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "printable daily story-prompt cards",
+     "strong_groups": [
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 109,
+     "ok_niches": 0,
+     "valid_combos": 109,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "launch-content-plan",
+     "name": "Product Launch Content Plan",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "14-day pre-launch to post-launch posting plan",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 0,
+     "valid_combos": 125,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Content and Social Media",
+     "id": "review-request-scripts",
+     "name": "Review Request Message Pack",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "polite message templates to ask for reviews",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "health",
+      "food",
+      "retail",
+      "services"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 95,
+     "ok_niches": 0,
+     "valid_combos": 95,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Career and Resume",
+   "stats": {
+    "types": 13,
+    "valid_combos": 629,
+    "strong_combos": 272,
+    "capped_capacity": 156,
+    "existing_vault_keyword_hits": 7,
+    "demand_score_1to3": 2,
+    "gap_factor": 0.59,
+    "priority_score": 1.18
+   },
+   "types": [
+    {
+     "category": "Career and Resume",
+     "id": "resume-sections",
+     "name": "Resume Content Worksheet",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "guided prompts to build each resume section (not a design template)",
+     "strong_groups": [
+      "career"
+     ],
+     "ok_groups": [
+      "students",
+      "freelancers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 10,
+     "ok_niches": 36,
+     "valid_combos": 46,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "job-application-tracker",
+     "name": "Job Application Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "company, role, date, stage, follow-up",
+     "strong_groups": [
+      "career"
+     ],
+     "ok_groups": [
+      "students",
+      "freelancers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 10,
+     "ok_niches": 36,
+     "valid_combos": 46,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "interview-prep",
+     "name": "Interview Prep Sheet",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 129,
+     "function": "question bank with your answer boxes",
+     "strong_groups": [
+      "career"
+     ],
+     "ok_groups": [
+      "students"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 10,
+     "ok_niches": 20,
+     "valid_combos": 30,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "cover-letter-frame",
+     "name": "Cover Letter Frame",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "paragraph-by-paragraph fill-in structure",
+     "strong_groups": [
+      "career"
+     ],
+     "ok_groups": [
+      "students"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 10,
+     "ok_niches": 20,
+     "valid_combos": 30,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "salary-negotiation-prep",
+     "name": "Offer Comparison Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "compares pay, benefits, commute and growth by weight",
+     "strong_groups": [
+      "career"
+     ],
+     "ok_groups": [
+      "freelancers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 10,
+     "ok_niches": 16,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "skills-inventory",
+     "name": "Skills and Achievements Inventory",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "lists skills with proof for later use in your CV",
+     "strong_groups": [
+      "students",
+      "freelancers",
+      "career"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 46,
+     "ok_niches": 11,
+     "valid_combos": 57,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "networking-tracker",
+     "name": "Networking Contact Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "contact, how met, last contact, next step",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "ok_groups": [
+      "students"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 40,
+     "ok_niches": 20,
+     "valid_combos": 60,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "portfolio-planner",
+     "name": "Portfolio Project Planner",
+     "formats": [
+      "docx",
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "picks and describes 5 case studies",
+     "strong_groups": [
+      "students",
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 60,
+     "ok_niches": 0,
+     "valid_combos": 60,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "gulf-job-docs",
+     "name": "Overseas Job Documents Checklist",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "passport, attested degrees, medical, visa steps tracker (check embassy rules)",
+     "strong_groups": [
+      "career"
+     ],
+     "ok_groups": [
+      "students",
+      "trades"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 10,
+     "ok_niches": 38,
+     "valid_combos": 48,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "govt-job-prep",
+     "name": "Govt Job Test Prep Planner",
+     "formats": [
+      "xlsx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "syllabus grid, mock-test score log",
+     "strong_groups": [
+      "students",
+      "career"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 30,
+     "ok_niches": 0,
+     "valid_combos": 30,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "thirty-60-90",
+     "name": "30-60-90 Day Plan",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "plan for the first 90 days of a new job",
+     "strong_groups": [
+      "career"
+     ],
+     "ok_groups": [
+      "teachers",
+      "freelancers",
+      "creators"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 10,
+     "ok_niches": 41,
+     "valid_combos": 51,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "freelance-profile-worksheet",
+     "name": "Freelance Profile Worksheet",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "headline, overview and proof prompts for a gig profile",
+     "strong_groups": [
+      "freelancers"
+     ],
+     "ok_groups": [
+      "creators",
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 16,
+     "ok_niches": 24,
+     "valid_combos": 40,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Career and Resume",
+     "id": "one-on-one-notes",
+     "name": "One-on-One Meeting Notes",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "recurring agenda for manager meetings",
+     "strong_groups": [
+      "career"
+     ],
+     "ok_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 10,
+     "ok_niches": 95,
+     "valid_combos": 105,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Events and Weddings",
+   "stats": {
+    "types": 14,
+    "valid_combos": 565,
+    "strong_combos": 239,
+    "capped_capacity": 168,
+    "existing_vault_keyword_hits": 0,
+    "demand_score_1to3": 3,
+    "gap_factor": 1.0,
+    "priority_score": 3.0
+   },
+   "types": [
+    {
+     "category": "Events and Weddings",
+     "id": "wedding-checklist",
+     "name": "Wedding Checklist",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 199,
+     "function": "12-month countdown with function-by-function tasks",
+     "strong_groups": [
+      "events"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 8,
+     "ok_niches": 15,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "wedding-budget",
+     "name": "Wedding Budget Planner",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 299,
+     "function": "category budget, quotes and paid/balance tracking",
+     "strong_groups": [
+      "events",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 23,
+     "ok_niches": 0,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "guest-list",
+     "name": "Guest List and RSVP Tracker",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 199,
+     "function": "family side, invited, confirmed, headcount formulas",
+     "strong_groups": [
+      "events",
+      "home"
+     ],
+     "ok_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 23,
+     "ok_niches": 87,
+     "valid_combos": 110,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "guest-message-timeline-pack",
+      "linenpar-planner-linen-sets-laundry-cost-per-guest-night",
+      "retreat-guest-registration-and-policies-pack"
+     ]
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "seating-plan",
+     "name": "Table Seating Planner",
+     "formats": [
+      "xlsx",
+      "pdf"
+     ],
+     "price_rs": 179,
+     "function": "table capacity check and guest assignment",
+     "strong_groups": [
+      "events"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 8,
+     "ok_niches": 15,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "function-timeline",
+     "name": "Function Timeline (Mehndi/Barat/Walima)",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "run-order per function with owner and time",
+     "strong_groups": [
+      "events"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 8,
+     "ok_niches": 15,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "vendor-contact-sheet",
+     "name": "Vendor Contact and Payment Sheet",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 179,
+     "function": "vendor, advance, balance, due dates",
+     "strong_groups": [
+      "events"
+     ],
+     "ok_groups": [
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "home",
+      "transport"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 8,
+     "ok_niches": 102,
+     "valid_combos": 110,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "event-run-sheet",
+     "name": "Event Run Sheet",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 179,
+     "function": "minute-by-minute schedule with owner",
+     "strong_groups": [
+      "events"
+     ],
+     "ok_groups": [
+      "teachers",
+      "creators",
+      "food"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 8,
+     "ok_niches": 42,
+     "valid_combos": 50,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "decor-brief",
+     "name": "Decor Brief Form",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "theme, colours, elements, venue size, budget",
+     "strong_groups": [
+      "events"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 8,
+     "ok_niches": 15,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "booking-form-event",
+     "name": "Event Booking Form",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "date, venue, guests, package, advance",
+     "strong_groups": [
+      "food",
+      "events"
+     ],
+     "ok_groups": [
+      "services"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 25,
+     "ok_niches": 18,
+     "valid_combos": 43,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "bridal-appointment-sheet",
+     "name": "Bridal Appointment and Trial Sheet",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 149,
+     "function": "trial, final look and day-of timing",
+     "strong_groups": [
+      "services",
+      "events"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "party-planner",
+     "name": "Birthday Party Planner",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 129,
+     "function": "guest list, games, food, budget on one pack",
+     "strong_groups": [
+      "events",
+      "home"
+     ],
+     "ok_groups": [
+      "food"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 23,
+     "ok_niches": 17,
+     "valid_combos": 40,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "catering-quantity",
+     "name": "Catering Quantity Calculator",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 229,
+     "function": "guest count to dish quantities with your own per-head amounts",
+     "strong_groups": [
+      "food",
+      "events"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 25,
+     "ok_niches": 0,
+     "valid_combos": 25,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "gift-register",
+     "name": "Gift and Salami Register",
+     "formats": [
+      "xlsx"
+     ],
+     "price_rs": 129,
+     "function": "who gave what and return-gift planner",
+     "strong_groups": [
+      "events",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 23,
+     "ok_niches": 0,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Events and Weddings",
+     "id": "packing-day-of",
+     "name": "Bride/Groom Day-Of Kit List",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "emergency kit and documents list",
+     "strong_groups": [
+      "events",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 23,
+     "ok_niches": 0,
+     "valid_combos": 23,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Printables for Kids",
+   "stats": {
+    "types": 12,
+    "valid_combos": 303,
+    "strong_combos": 268,
+    "capped_capacity": 142,
+    "existing_vault_keyword_hits": 0,
+    "demand_score_1to3": 2,
+    "gap_factor": 1.0,
+    "priority_score": 2.0
+   },
+   "types": [
+    {
+     "category": "Printables for Kids",
+     "id": "reward-chart",
+     "name": "Reward Chart",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "sticker chart for one goal",
+     "strong_groups": [
+      "teachers",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "daily-routine-kids",
+     "name": "Kids Daily Routine Cards",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "picture-free word cards for the routine",
+     "strong_groups": [
+      "teachers",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "tracing-sheets",
+     "name": "Name and Letter Tracing Sheets",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "dotted letters/names to trace",
+     "strong_groups": [
+      "teachers",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "maths-drill",
+     "name": "Maths Drill Sheets",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "addition/subtraction/times-table drills with answer key",
+     "strong_groups": [
+      "teachers",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "reading-log-kids",
+     "name": "Kids Reading Log",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "book, pages, drawing box, rating",
+     "strong_groups": [
+      "teachers",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "weekly-timetable-kids",
+     "name": "Kids Weekly Timetable",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "colourful school/tuition/play grid",
+     "strong_groups": [
+      "teachers",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "behaviour-chart",
+     "name": "Classroom Behaviour Chart",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "daily tick chart per student",
+     "strong_groups": [
+      "teachers"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 0,
+     "valid_combos": 11,
+     "buildable_variants": 11,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "birthday-chart",
+     "name": "Class Birthday Chart",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "month-by-month names",
+     "strong_groups": [
+      "teachers"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 11,
+     "ok_niches": 0,
+     "valid_combos": 11,
+     "buildable_variants": 11,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "homework-planner",
+     "name": "Homework Planner for Kids",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "subject, task, done, parent signature",
+     "strong_groups": [
+      "teachers",
+      "home"
+     ],
+     "ok_groups": [
+      "students"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 20,
+     "valid_combos": 46,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "kids-allowance",
+     "name": "Pocket Money Tracker",
+     "formats": [
+      "xlsx",
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "earned, saved, spent columns for a child",
+     "strong_groups": [
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 15,
+     "ok_niches": 0,
+     "valid_combos": 15,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "word-search-maker",
+     "name": "Vocabulary Word Search Sheets",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "puzzle sheets built from your subject vocabulary",
+     "strong_groups": [
+      "teachers",
+      "home"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 26,
+     "ok_niches": 0,
+     "valid_combos": 26,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Printables for Kids",
+     "id": "certificate-set",
+     "name": "Certificate Set",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 129,
+     "function": "editable achievement certificates",
+     "strong_groups": [
+      "teachers",
+      "fitness"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 23,
+     "ok_niches": 15,
+     "valid_combos": 38,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  },
+  {
+   "name": "Cheat Sheets and Quick References",
+   "stats": {
+    "types": 14,
+    "valid_combos": 1899,
+    "strong_combos": 1779,
+    "capped_capacity": 156,
+    "existing_vault_keyword_hits": 2,
+    "demand_score_1to3": 1,
+    "gap_factor": 0.83,
+    "priority_score": 0.83
+   },
+   "types": [
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "process-cheatsheet",
+     "name": "Process Cheat Sheet",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "one-page step list for the niche's core job",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "keyboard-shortcuts",
+     "name": "Excel and Office Shortcuts Cheat Sheet",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "shortcuts grouped for the tasks the niche does most",
+     "strong_groups": [
+      "students",
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 155,
+     "ok_niches": 11,
+     "valid_combos": 166,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "formula-cheatsheet",
+     "name": "Spreadsheet Formulas for Your Work",
+     "formats": [
+      "pdf",
+      "xlsx"
+     ],
+     "price_rs": 149,
+     "function": "a dozen formulas with niche examples you can copy",
+     "strong_groups": [
+      "students",
+      "freelancers",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 141,
+     "ok_niches": 11,
+     "valid_combos": 152,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "message-templates",
+     "name": "Customer Message Templates (WhatsApp)",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 149,
+     "function": "ready-to-edit messages for orders, delays, thanks and reminders",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "events"
+     ],
+     "ok_groups": [
+      "teachers",
+      "health",
+      "fitness"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 110,
+     "ok_niches": 34,
+     "valid_combos": 144,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": [
+      "subscriber-message-pack-lifecycle-email-templates"
+     ]
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "glossary-sheet",
+     "name": "Plain-Language Glossary",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "common terms of the niche in simple words",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "questions-to-ask",
+     "name": "Questions-to-Ask Cheat Sheet",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "discovery questions to ask a client, supplier or interviewer",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 146,
+     "ok_niches": 0,
+     "valid_combos": 146,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "pricing-factors",
+     "name": "Pricing Factors Checklist",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 99,
+     "function": "list of costs people forget when setting prices",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 125,
+     "ok_niches": 0,
+     "valid_combos": 125,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "safety-reminders",
+     "name": "Safety Reminder Poster",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "printable safety reminders for the workplace",
+     "strong_groups": [
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "services"
+     ],
+     "ok_groups": [
+      "property"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 76,
+     "ok_niches": 9,
+     "valid_combos": 85,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "unit-conversions",
+     "name": "Unit Conversion Cheat Sheet",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "conversions the niche uses (weights, volumes, areas, marla/kanal)",
+     "strong_groups": [
+      "students",
+      "trades",
+      "food",
+      "property",
+      "home"
+     ],
+     "ok_groups": [
+      "retail"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 79,
+     "ok_niches": 19,
+     "valid_combos": 98,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "study-techniques",
+     "name": "Study Techniques Cheat Sheet",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "spaced repetition, active recall, Feynman steps on one page",
+     "strong_groups": [
+      "students",
+      "teachers"
+     ],
+     "ok_groups": [
+      "career"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 31,
+     "ok_niches": 10,
+     "valid_combos": 41,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "time-management",
+     "name": "Time Management Cheat Sheet",
+     "formats": [
+      "pdf"
+     ],
+     "price_rs": 79,
+     "function": "five methods compared on one page",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "career"
+     ],
+     "ok_groups": [
+      "home"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 71,
+     "ok_niches": 15,
+     "valid_combos": 86,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "first-week-guide",
+     "name": "First-Week Guide Sheet",
+     "formats": [
+      "pdf",
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "what to do in week one as a beginner in the niche",
+     "strong_groups": [
+      "students",
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "fitness",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "home",
+      "career",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 8,
+     "strong_niches": 204,
+     "ok_niches": 0,
+     "valid_combos": 204,
+     "buildable_variants": 8,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "daily-rate-card",
+     "name": "Rate Card Template",
+     "formats": [
+      "docx",
+      "pdf"
+     ],
+     "price_rs": 129,
+     "function": "printable rates and add-ons for display",
+     "strong_groups": [
+      "freelancers",
+      "creators",
+      "fitness",
+      "trades",
+      "services",
+      "events"
+     ],
+     "ok_groups": [
+      "teachers"
+     ],
+     "variant_cap": 12,
+     "strong_niches": 86,
+     "ok_niches": 11,
+     "valid_combos": 97,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    },
+    {
+     "category": "Cheat Sheets and Quick References",
+     "id": "handover-notes",
+     "name": "Work Handover Notes Template",
+     "formats": [
+      "docx"
+     ],
+     "price_rs": 99,
+     "function": "what the next person needs to take over a job",
+     "strong_groups": [
+      "teachers",
+      "freelancers",
+      "creators",
+      "health",
+      "trades",
+      "food",
+      "retail",
+      "services",
+      "property",
+      "events",
+      "transport"
+     ],
+     "ok_groups": [],
+     "variant_cap": 12,
+     "strong_niches": 147,
+     "ok_niches": 0,
+     "valid_combos": 147,
+     "buildable_variants": 12,
+     "existing_overlap_heuristic": []
+    }
+   ]
+  }
+ ],
+ "niche_groups": {
+  "students": [
+   {
+    "id": "school-student-matric",
+    "name": "School student (Matric)",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "o-a-level-student",
+    "name": "O/A Level student",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "commissionchase-booking-level-commission-overdue-tracker"
+    ],
+    "valid_types": 75
+   },
+   {
+    "id": "fsc-pre-medical-student",
+    "name": "FSc pre-medical student",
+    "group": "students",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "fsc-pre-engineering-student",
+    "name": "FSc pre-engineering student",
+    "group": "students",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "mdcat-aspirant",
+    "name": "MDCAT aspirant",
+    "group": "students",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "ecat-nust-entry-aspirant",
+    "name": "ECAT/NUST entry aspirant",
+    "group": "students",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "css-aspirant",
+    "name": "CSS aspirant",
+    "group": "students",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "mbbs-student",
+    "name": "MBBS student",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "engineering-undergrad",
+    "name": "Engineering undergrad",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "bba-mba-student",
+    "name": "BBA/MBA student",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "ca-acca-student",
+    "name": "CA/ACCA student",
+    "group": "students",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "law-student",
+    "name": "Law student",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "computer-science-student",
+    "name": "Computer science student",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "art-and-design-student",
+    "name": "Art and design student",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "designledger-pod-licence-trademark-check-log",
+     "pod-design-test-tracker-keep-fix-kill",
+     "website-design-agreement-and-revision-rules-pack"
+    ],
+    "valid_types": 75
+   },
+   {
+    "id": "nursing-student",
+    "name": "Nursing student",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "ms-phd-researcher",
+    "name": "MS/PhD researcher",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "ielts-candidate",
+    "name": "IELTS candidate",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "homeschool-learner",
+    "name": "Homeschool learner",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "hostel-student",
+    "name": "Hostel student",
+    "group": "students",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   },
+   {
+    "id": "scholarship-applicant",
+    "name": "Scholarship applicant",
+    "group": "students",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 75
+   }
+  ],
+  "teachers": [
+   {
+    "id": "school-teacher",
+    "name": "School teacher",
+    "group": "teachers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 113
+   },
+   {
+    "id": "home-tuition-teacher",
+    "name": "Home tuition teacher",
+    "group": "teachers",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 113
+   },
+   {
+    "id": "academy-coaching-centre-owner",
+    "name": "Academy/coaching centre owner",
+    "group": "teachers",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 113
+   },
+   {
+    "id": "online-quran-tutor",
+    "name": "Online Quran tutor",
+    "group": "teachers",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 113
+   },
+   {
+    "id": "university-lecturer",
+    "name": "University lecturer",
+    "group": "teachers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 113
+   },
+   {
+    "id": "montessori-preschool-teacher",
+    "name": "Montessori/preschool teacher",
+    "group": "teachers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 113
+   },
+   {
+    "id": "online-course-instructor",
+    "name": "Online course instructor",
+    "group": "teachers",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "lessongrid-instructor-group-size-session-scheduler"
+    ],
+    "valid_types": 113
+   },
+   {
+    "id": "music-teacher",
+    "name": "Music teacher",
+    "group": "teachers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 113
+   },
+   {
+    "id": "driving-instructor",
+    "name": "Driving instructor",
+    "group": "teachers",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "lessongrid-instructor-group-size-session-scheduler"
+    ],
+    "valid_types": 113
+   },
+   {
+    "id": "special-education-teacher",
+    "name": "Special-education teacher",
+    "group": "teachers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 113
+   },
+   {
+    "id": "school-principal-admin",
+    "name": "School principal/admin",
+    "group": "teachers",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "records-retention-and-data-admin-register"
+    ],
+    "valid_types": 113
+   }
+  ],
+  "freelancers": [
+   {
+    "id": "upwork-freelancer",
+    "name": "Upwork freelancer",
+    "group": "freelancers",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "break-even-roas-pitch-sheet-for-ad-freelancers"
+    ],
+    "valid_types": 94
+   },
+   {
+    "id": "fiverr-seller",
+    "name": "Fiverr seller",
+    "group": "freelancers",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "virtual-assistant",
+    "name": "Virtual assistant",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "graphic-designer",
+    "name": "Graphic designer",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "web-developer",
+    "name": "Web developer",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "video-editor",
+    "name": "Video editor",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "content-writer",
+    "name": "Content writer",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "translator",
+    "name": "Translator",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "social-media-manager",
+    "name": "Social media manager",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "client-onboarding-and-expectations-pack-for-ad-managers",
+     "drop-cap-instagram-drop-and-preorder-size-manager",
+     "nuc-queen-preorder-waitlist-manager"
+    ],
+    "valid_types": 94
+   },
+   {
+    "id": "bookkeeper-accountant",
+    "name": "Bookkeeper/accountant",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "consultant-coach",
+    "name": "Consultant/coach",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "coach-intake-scope-referral-template-pack",
+     "coachmath-packages-retention-platform-fee-planner"
+    ],
+    "valid_types": 94
+   },
+   {
+    "id": "voice-over-artist",
+    "name": "Voice-over artist",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "data-entry-freelancer",
+    "name": "Data entry freelancer",
+    "group": "freelancers",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "break-even-roas-pitch-sheet-for-ad-freelancers"
+    ],
+    "valid_types": 94
+   },
+   {
+    "id": "amazon-fba-seller",
+    "name": "Amazon FBA seller",
+    "group": "freelancers",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "dropshipper",
+    "name": "Dropshipper",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   },
+   {
+    "id": "app-developer",
+    "name": "App developer",
+    "group": "freelancers",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 94
+   }
+  ],
+  "creators": [
+   {
+    "id": "youtuber",
+    "name": "YouTuber",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "instagram-creator",
+    "name": "Instagram creator",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "tiktok-creator",
+    "name": "TikTok creator",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "podcaster",
+    "name": "Podcaster",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "blogger",
+    "name": "Blogger",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "photographer",
+    "name": "Photographer",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "videographer",
+    "name": "Videographer",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "etsy-seller",
+    "name": "Etsy seller",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "course-creator",
+    "name": "Course creator",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "newsletter-writer",
+    "name": "Newsletter writer",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "streamer",
+    "name": "Streamer",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "illustrator-artist",
+    "name": "Illustrator/artist",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   },
+   {
+    "id": "self-published-author",
+    "name": "Self-published author",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "authorized-visits-countdown-board"
+    ],
+    "valid_types": 97
+   },
+   {
+    "id": "ugc-creator",
+    "name": "UGC creator",
+    "group": "creators",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 97
+   }
+  ],
+  "health": [
+   {
+    "id": "nurse",
+    "name": "Nurse",
+    "group": "health",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 82
+   },
+   {
+    "id": "pharmacy-owner",
+    "name": "Pharmacy owner",
+    "group": "health",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 82
+   },
+   {
+    "id": "dental-clinic",
+    "name": "Dental clinic",
+    "group": "health",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "clinic-revenue-per-vet-per-visit-dashboard",
+     "clinic-supply-inventory-turns-expiry-sheet"
+    ],
+    "valid_types": 82
+   },
+   {
+    "id": "gp-family-clinic",
+    "name": "GP/family clinic",
+    "group": "health",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "clinic-revenue-per-vet-per-visit-dashboard",
+     "clinic-supply-inventory-turns-expiry-sheet"
+    ],
+    "valid_types": 82
+   },
+   {
+    "id": "physiotherapist",
+    "name": "Physiotherapist",
+    "group": "health",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 82
+   },
+   {
+    "id": "lab-technician",
+    "name": "Lab technician",
+    "group": "health",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 82
+   },
+   {
+    "id": "lady-health-worker",
+    "name": "Lady health worker",
+    "group": "health",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 82
+   },
+   {
+    "id": "veterinarian",
+    "name": "Veterinarian",
+    "group": "health",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 82
+   },
+   {
+    "id": "home-caregiver",
+    "name": "Home caregiver",
+    "group": "health",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "caregiver-payroll-week-check-sheet",
+     "first90-caregiver-onboarding-early-exit-tracker"
+    ],
+    "valid_types": 82
+   },
+   {
+    "id": "optician",
+    "name": "Optician",
+    "group": "health",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 82
+   },
+   {
+    "id": "counsellor-psychologist",
+    "name": "Counsellor/psychologist",
+    "group": "health",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 82
+   }
+  ],
+  "fitness": [
+   {
+    "id": "gym-owner",
+    "name": "Gym owner",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 76
+   },
+   {
+    "id": "personal-trainer",
+    "name": "Personal trainer",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "homeworkstreak-client-practice-tracker-for-dog-trainers",
+     "trainer-capacity-and-package-price-sheet"
+    ],
+    "valid_types": 76
+   },
+   {
+    "id": "yoga-instructor",
+    "name": "Yoga instructor",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "lessongrid-instructor-group-size-session-scheduler"
+    ],
+    "valid_types": 76
+   },
+   {
+    "id": "dietitian-nutritionist",
+    "name": "Dietitian/nutritionist",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 76
+   },
+   {
+    "id": "cricket-academy-coach",
+    "name": "Cricket academy coach",
+    "group": "fitness",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "coach-intake-scope-referral-template-pack",
+     "coachmath-packages-retention-platform-fee-planner"
+    ],
+    "valid_types": 76
+   },
+   {
+    "id": "football-coach",
+    "name": "Football coach",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "coach-intake-scope-referral-template-pack",
+     "coachmath-packages-retention-platform-fee-planner"
+    ],
+    "valid_types": 76
+   },
+   {
+    "id": "swimming-coach",
+    "name": "Swimming coach",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "coach-intake-scope-referral-template-pack",
+     "coachmath-packages-retention-platform-fee-planner"
+    ],
+    "valid_types": 76
+   },
+   {
+    "id": "martial-arts-dojo",
+    "name": "Martial arts dojo",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 76
+   },
+   {
+    "id": "marathon-runner",
+    "name": "Marathon runner",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 76
+   },
+   {
+    "id": "weight-loss-beginner",
+    "name": "Weight-loss beginner",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 76
+   },
+   {
+    "id": "zumba-instructor",
+    "name": "Zumba instructor",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "lessongrid-instructor-group-size-session-scheduler"
+    ],
+    "valid_types": 76
+   },
+   {
+    "id": "pilates-studio",
+    "name": "Pilates studio",
+    "group": "fitness",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "adforge-studio-ad-hooks-scripts-copy-and-image-prompts"
+    ],
+    "valid_types": 76
+   }
+  ],
+  "trades": [
+   {
+    "id": "electrician",
+    "name": "Electrician",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "plumber",
+    "name": "Plumber",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "ac-technician",
+    "name": "AC technician",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "mobile-repair-shop",
+    "name": "Mobile repair shop",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "solar-installer",
+    "name": "Solar installer",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "carpenter",
+    "name": "Carpenter",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "painter-contractor",
+    "name": "Painter/contractor",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "auto-workshop",
+    "name": "Auto workshop",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "bike-mechanic",
+    "name": "Bike mechanic",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "welder",
+    "name": "Welder",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "tailor",
+    "name": "Tailor",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "construction-contractor",
+    "name": "Construction contractor",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "interior-designer",
+    "name": "Interior designer",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "laptop-repair-shop",
+    "name": "Laptop repair shop",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "cctv-installer",
+    "name": "CCTV installer",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "tile-and-marble-mason",
+    "name": "Tile and marble mason",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "generator-ups-repair",
+    "name": "Generator/UPS repair",
+    "group": "trades",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 117
+   },
+   {
+    "id": "locksmith",
+    "name": "Locksmith",
+    "group": "trades",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "locksmith-price-list-increase-planner"
+    ],
+    "valid_types": 117
+   }
+  ],
+  "food": [
+   {
+    "id": "home-baker",
+    "name": "Home baker",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "bakery-owner",
+    "name": "Bakery owner",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "home-chef-tiffin-service",
+    "name": "Home chef/tiffin service",
+    "group": "food",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "restaurant-owner",
+    "name": "Restaurant owner",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "cafe-owner",
+    "name": "Cafe owner",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "food-truck",
+    "name": "Food truck",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "route-day-profit-sheet-pickups-and-truck-hours"
+    ],
+    "valid_types": 118
+   },
+   {
+    "id": "caterer",
+    "name": "Caterer",
+    "group": "food",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "chai-juice-stall",
+    "name": "Chai/juice stall",
+    "group": "food",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "stall-break-even-occupancy-planner",
+     "stall-sell-through-and-leftover-planner"
+    ],
+    "valid_types": 118
+   },
+   {
+    "id": "takeaway-karahi-biryani",
+    "name": "Takeaway (karahi/biryani)",
+    "group": "food",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "mithai-sweets-shop",
+    "name": "Mithai/sweets shop",
+    "group": "food",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "dairy-shop",
+    "name": "Dairy shop",
+    "group": "food",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "cloud-kitchen",
+    "name": "Cloud kitchen",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "ice-cream-parlour",
+    "name": "Ice-cream parlour",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "bbq-stall",
+    "name": "BBQ stall",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "stall-break-even-occupancy-planner",
+     "stall-sell-through-and-leftover-planner"
+    ],
+    "valid_types": 118
+   },
+   {
+    "id": "chocolatier",
+    "name": "Chocolatier",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   },
+   {
+    "id": "frozen-food-seller",
+    "name": "Frozen food seller",
+    "group": "food",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "foodrunout-pet-food-reorder-reminder",
+     "home-food-product-price-calculator"
+    ],
+    "valid_types": 118
+   },
+   {
+    "id": "spice-seller",
+    "name": "Spice seller",
+    "group": "food",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 118
+   }
+  ],
+  "retail": [
+   {
+    "id": "kiryana-general-store",
+    "name": "Kiryana/general store",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "clothing-boutique",
+    "name": "Clothing boutique",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "instagram-clothing-seller",
+    "name": "Instagram clothing seller",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "daraz-seller",
+    "name": "Daraz seller",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "shoe-shop",
+    "name": "Shoe shop",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "jewellery-seller",
+    "name": "Jewellery seller",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "jewellery-pricing-keystone-sheet"
+    ],
+    "valid_types": 108
+   },
+   {
+    "id": "cosmetics-seller",
+    "name": "Cosmetics seller",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "mobile-accessories-shop",
+    "name": "Mobile accessories shop",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "stationery-book-shop",
+    "name": "Stationery/book shop",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "coat-interval-rebooking-sheet-groomers",
+     "commissionchase-booking-level-commission-overdue-tracker",
+     "holiday-peak-booking-and-deposit-planner"
+    ],
+    "valid_types": 108
+   },
+   {
+    "id": "hardware-shop",
+    "name": "Hardware shop",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "fabric-cloth-merchant",
+    "name": "Fabric/cloth merchant",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "gift-shop",
+    "name": "Gift shop",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "toy-shop",
+    "name": "Toy shop",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "furniture-shop",
+    "name": "Furniture shop",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "electronics-shop",
+    "name": "Electronics shop",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "perfume-attar-seller",
+    "name": "Perfume/attar seller",
+    "group": "retail",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "thrift-seller",
+    "name": "Thrift seller",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "sourcerun-thrift-sourcing-trip-logger",
+     "thriftbasis-cost-basis-fees-sell-through-tracker"
+    ],
+    "valid_types": 108
+   },
+   {
+    "id": "online-grocery",
+    "name": "Online grocery",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   },
+   {
+    "id": "flower-shop",
+    "name": "Flower shop",
+    "group": "retail",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 108
+   }
+  ],
+  "services": [
+   {
+    "id": "beauty-parlour",
+    "name": "Beauty parlour",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "barber-shop",
+    "name": "Barber shop",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "mehndi-artist",
+    "name": "Mehndi artist",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "makeup-artist",
+    "name": "Makeup artist",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "home-cleaning-service",
+    "name": "Home cleaning service",
+    "group": "services",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "cleaning-contract-profit-and-churn-warning-sheet",
+     "janibid-commercial-cleaning-bid-calculator"
+    ],
+    "valid_types": 128
+   },
+   {
+    "id": "laundry-dry-cleaner",
+    "name": "Laundry/dry cleaner",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "pet-groomer",
+    "name": "Pet groomer",
+    "group": "services",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "coat-interval-rebooking-sheet-groomers",
+     "payplan-compare-groomer-pay"
+    ],
+    "valid_types": 128
+   },
+   {
+    "id": "car-wash",
+    "name": "Car wash",
+    "group": "services",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "daycare-owner",
+    "name": "Daycare owner",
+    "group": "services",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "courier-agent",
+    "name": "Courier agent",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "travel-agent",
+    "name": "Travel agent",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "security-guard-agency",
+    "name": "Security guard agency",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "printing-photocopy-shop",
+    "name": "Printing/photocopy shop",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "spa-massage",
+    "name": "Spa/massage",
+    "group": "services",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "water-ro-plant",
+    "name": "Water/RO plant",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "plant-guarantee-policy-claims-log"
+    ],
+    "valid_types": 128
+   },
+   {
+    "id": "pest-control",
+    "name": "Pest control",
+    "group": "services",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "gardener-landscaper",
+    "name": "Gardener/landscaper",
+    "group": "services",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   },
+   {
+    "id": "packers-and-movers",
+    "name": "Packers and movers",
+    "group": "services",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 128
+   }
+  ],
+  "property": [
+   {
+    "id": "landlord-rental-owner",
+    "name": "Landlord/rental owner",
+    "group": "property",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "dumpster-rental-ledger-overdue-tonnage-profit",
+     "fuel-burn-surcharge-sheet-motorised-rentals",
+     "seasonsim-rental-season-utilization-weather-price-planner"
+    ],
+    "valid_types": 107
+   },
+   {
+    "id": "real-estate-agent",
+    "name": "Real estate agent",
+    "group": "property",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 107
+   },
+   {
+    "id": "property-dealer",
+    "name": "Property dealer",
+    "group": "property",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 107
+   },
+   {
+    "id": "hostel-owner",
+    "name": "Hostel owner",
+    "group": "property",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 107
+   },
+   {
+    "id": "guest-house-hotel",
+    "name": "Guest house/hotel",
+    "group": "property",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 107
+   },
+   {
+    "id": "airbnb-host",
+    "name": "Airbnb host",
+    "group": "property",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 107
+   },
+   {
+    "id": "property-manager",
+    "name": "Property manager",
+    "group": "property",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "client-onboarding-and-expectations-pack-for-ad-managers",
+     "drop-cap-instagram-drop-and-preorder-size-manager",
+     "nuc-queen-preorder-waitlist-manager"
+    ],
+    "valid_types": 107
+   },
+   {
+    "id": "society-apartment-committee",
+    "name": "Society/apartment committee",
+    "group": "property",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 107
+   },
+   {
+    "id": "builder-developer",
+    "name": "Builder/developer",
+    "group": "property",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 107
+   }
+  ],
+  "events": [
+   {
+    "id": "wedding-planner",
+    "name": "Wedding planner",
+    "group": "events",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "box-curation-order-planner",
+     "breakfast-cost-dietary-planner",
+     "broiler-batch-profit-planner"
+    ],
+    "valid_types": 111
+   },
+   {
+    "id": "event-decorator",
+    "name": "Event decorator",
+    "group": "events",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 111
+   },
+   {
+    "id": "dj-sound-hire",
+    "name": "DJ/sound hire",
+    "group": "events",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 111
+   },
+   {
+    "id": "marquee-banquet-owner",
+    "name": "Marquee/banquet owner",
+    "group": "events",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 111
+   },
+   {
+    "id": "birthday-party-planner",
+    "name": "Birthday party planner",
+    "group": "events",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "box-curation-order-planner",
+     "breakfast-cost-dietary-planner",
+     "broiler-batch-profit-planner"
+    ],
+    "valid_types": 111
+   },
+   {
+    "id": "corporate-event-organiser",
+    "name": "Corporate event organiser",
+    "group": "events",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 111
+   },
+   {
+    "id": "florist",
+    "name": "Florist",
+    "group": "events",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 111
+   },
+   {
+    "id": "couple-planning-wedding",
+    "name": "Couple planning wedding",
+    "group": "events",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 111
+   }
+  ],
+  "home": [
+   {
+    "id": "homemaker",
+    "name": "Homemaker",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "working-mother",
+    "name": "Working mother",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "new-parent",
+    "name": "New parent",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "parent-of-school-kids",
+    "name": "Parent of school kids",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "joint-family-household",
+    "name": "Joint-family household",
+    "group": "home",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "ramadan-household",
+    "name": "Ramadan household",
+    "group": "home",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "pet-owner",
+    "name": "Pet owner",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "hobby-gardener",
+    "name": "Hobby gardener",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "home-renovator",
+    "name": "Home renovator",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "retiree",
+    "name": "Retiree",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "newlyweds",
+    "name": "Newlyweds",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "gulf-expat-sending-money-home",
+    "name": "Gulf expat sending money home",
+    "group": "home",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "02-nestwise-home-store",
+     "05-nestwise-home-store-30-ads",
+     "home-food-product-price-calculator"
+    ],
+    "valid_types": 81
+   },
+   {
+    "id": "declutterer-minimalist",
+    "name": "Declutterer/minimalist",
+    "group": "home",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   },
+   {
+    "id": "eid-planner",
+    "name": "Eid planner",
+    "group": "home",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "box-curation-order-planner",
+     "breakfast-cost-dietary-planner",
+     "broiler-batch-profit-planner"
+    ],
+    "valid_types": 81
+   },
+   {
+    "id": "umrah-hajj-traveller",
+    "name": "Umrah/Hajj traveller",
+    "group": "home",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 81
+   }
+  ],
+  "career": [
+   {
+    "id": "job-seeker",
+    "name": "Job seeker",
+    "group": "career",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   },
+   {
+    "id": "fresh-graduate",
+    "name": "Fresh graduate",
+    "group": "career",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   },
+   {
+    "id": "career-changer",
+    "name": "Career changer",
+    "group": "career",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   },
+   {
+    "id": "interview-candidate",
+    "name": "Interview candidate",
+    "group": "career",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   },
+   {
+    "id": "remote-job-seeker",
+    "name": "Remote job seeker",
+    "group": "career",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   },
+   {
+    "id": "team-lead-manager",
+    "name": "Team lead/manager",
+    "group": "career",
+    "pakistan": false,
+    "existing_vault_mentions": [
+     "client-onboarding-and-expectations-pack-for-ad-managers",
+     "drop-cap-instagram-drop-and-preorder-size-manager",
+     "nuc-queen-preorder-waitlist-manager"
+    ],
+    "valid_types": 67
+   },
+   {
+    "id": "hr-officer",
+    "name": "HR officer",
+    "group": "career",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   },
+   {
+    "id": "gulf-job-applicant",
+    "name": "Gulf job applicant",
+    "group": "career",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   },
+   {
+    "id": "government-job-aspirant",
+    "name": "Government job aspirant",
+    "group": "career",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   },
+   {
+    "id": "intern",
+    "name": "Intern",
+    "group": "career",
+    "pakistan": false,
+    "existing_vault_mentions": [],
+    "valid_types": 67
+   }
+  ],
+  "transport": [
+   {
+    "id": "ride-hailing-driver",
+    "name": "Ride-hailing driver",
+    "group": "transport",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 91
+   },
+   {
+    "id": "truck-transport-owner",
+    "name": "Truck/transport owner",
+    "group": "transport",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 91
+   },
+   {
+    "id": "rickshaw-driver",
+    "name": "Rickshaw driver",
+    "group": "transport",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 91
+   },
+   {
+    "id": "delivery-rider",
+    "name": "Delivery rider",
+    "group": "transport",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "cod-settlement-desk-rider-cash-ledger",
+     "fuel-shock-break-even-sheet-delivery-riders"
+    ],
+    "valid_types": 91
+   },
+   {
+    "id": "school-van-driver",
+    "name": "School van driver",
+    "group": "transport",
+    "pakistan": true,
+    "existing_vault_mentions": [],
+    "valid_types": 91
+   },
+   {
+    "id": "car-rental-owner",
+    "name": "Car-rental owner",
+    "group": "transport",
+    "pakistan": true,
+    "existing_vault_mentions": [
+     "dumpster-rental-ledger-overdue-tonnage-profit",
+     "fuel-burn-surcharge-sheet-motorised-rentals",
+     "seasonsim-rental-season-utilization-weather-price-planner"
+    ],
+    "valid_types": 91
+   }
+  ]
+ }
+}

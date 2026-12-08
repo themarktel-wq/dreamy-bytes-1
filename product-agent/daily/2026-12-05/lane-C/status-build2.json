@@ -1,0 +1,47 @@
+[
+ {
+  "id": "d20261205-C06",
+  "name": "WishlistMath: Steam Wishlist to Net Revenue Calculator",
+  "slug": "wishlistmath-steam-wishlist-net-revenue-calculator",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261205_wishlistmath.test.js: 24 checks pass (units, gross, net for all three scenarios against an independent calcula"
+ },
+ {
+  "id": "d20261205-C07",
+  "name": "Launch Runway Planner: 12-Week Pre-Launch Schedule",
+  "slug": "launch-runway-planner-12-week-pre-launch-schedule",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261205/lanec2.py). A twin build with a fixed as-of date (2027-01-25) was recalculated with LibreOffice headless: 554 formul"
+ },
+ {
+  "id": "d20261205-C08",
+  "name": "PlaytestLog: Feedback Logger and Theme Counter",
+  "slug": "playtestlog-feedback-logger-theme-counter",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261205_playtestlog.test.js: 31 checks pass (add, edit, delete, HTML escaping, sample data, severity and theme counts,"
+ },
+ {
+  "id": "d20261205-C09",
+  "name": "PressKit Builder: Game Fact Sheet and One-Page Press Kit Generator",
+  "slug": "presskit-builder-game-fact-sheet-press-kit-generator",
+  "state": "delivered",
+  "type": "single-file-html-app-or-builder",
+  "software": true,
+  "note": "Playwright (Chromium) suite tools/tests/d20261205_presskit.test.js: 44 checks pass (empty form, every sample field appears in the HTML, fact sheet text, sandbox"
+ },
+ {
+  "id": "d20261205-C10",
+  "name": "Game Dev Runway and Budget Planner",
+  "slug": "game-dev-runway-budget-planner",
+  "state": "delivered",
+  "type": "excel-google-sheets-template",
+  "software": false,
+  "note": "Built with openpyxl (tools/sheets/d20261205/lanec2.py). Recalculated with LibreOffice headless: 499 formulas, zero errors, 29 value checks (net income per scena"
+ }
+]

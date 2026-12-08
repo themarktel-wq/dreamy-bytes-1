@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeasonSim - Rental Season Planner</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:var(--acc);color:#fff;padding:14px 16px}header.top h1{margin:0;font-size:20px}header.top p{margin:2px 0 0;opacity:.9;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}.card h2{margin:0 0 8px;font-size:16px}.card h3{margin:12px 0 6px;font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input[type=checkbox]{width:auto}
+textarea{min-height:70px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button.btn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.btn.del{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut);font-weight:600}
+td input,td select{padding:5px}.num{text-align:right}
+.tw{overflow-x:auto}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.g{background:var(--okbg);color:var(--ok)}.pill.a{background:var(--warnbg);color:var(--warn)}.pill.r{background:var(--badbg);color:var(--bad)}
+.note{font-size:12px;color:var(--mut);background:#f1f5f9;border-radius:8px;padding:8px;margin:8px 0}
+.hidden{display:none!important}
+.est{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media (max-width:600px){main{padding:8px}.big{font-size:24px}}
+@media print{body{background:#fff}header.top,.tabs,.noprint,.card:not(.printable){display:none!important}main{padding:0;max-width:none}.est{border:0;padding:0}.printable{display:block!important;border:0}}
+
+:root{--acc:#0369a1;--acc2:#e0f2fe}
+.kpi{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.kpi div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{display:block;font-size:21px}
+label.btn{display:inline-block;background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:9px 14px;font-size:15px;margin:0;cursor:pointer}
+.m12{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+td.hl,th.hl{background:#e0f2fe}td.neg{color:var(--bad);font-weight:600}
+</style></head><body>
+<header class="top"><h1>SeasonSim</h1><p>Season planner for boat, kayak and paddleboard rentals: weekday, weekend and holiday utilization, weather-lost days and your own prices turn into revenue, profit and break-even utilization. Every number is yours. Works offline; data stays in this browser.</p></header>
+<main>
+<div class="tabs" id="tabs"><button data-t="res" class="on">Season result</button><button data-t="fleet">Fleet and prices</button><button data-t="ass">Season assumptions</button><button data-t="wi">What-if</button><button data-t="data">Backup / export</button><button data-t="help">How it works</button></div>
+
+<section id="t-res">
+ <div class="card printable"><h2>Season at a glance</h2><div class="kpi" id="kpi"></div><p class="mut" id="resNote"></p></div>
+ <div class="card printable"><h2>By craft type</h2><div class="tw"><table id="typeTbl"></table></div></div>
+ <div class="card"><h2>Reference (unverified context only)</h2><p class="mut">Some vendor guidance mentions margins of 20-40% and utilization above 75% for rental fleets. These figures are not verified, are not used anywhere in this tool and may not suit your operation or location. Compare the numbers above with your own costs and your own past seasons.</p></div>
+</section>
+
+<section id="t-fleet" class="hidden">
+ <div class="card"><h2>Craft types</h2><p class="note">Names, counts, prices and costs are entirely yours. The starting rows are EXAMPLES only.</p><div class="tw"><table id="fleetTbl"></table></div><div class="row"><button class="btn" id="addType">Add craft type</button></div>
+ <p class="mut">Cost per rental = cleaning, fuel and consumables for one rental. Fixed cost per craft per month = slip or storage + insurance share + maintenance reserve + depreciation.</p></div>
+</section>
+
+<section id="t-ass" class="hidden">
+ <div class="card"><h2>Season dates</h2><div class="grid"><div><label>Season start</label><input type="date" id="a_start"></div><div><label>Season end</label><input type="date" id="a_end"></div><div><label>Months of fixed cost charged to the season</label><input type="number" min="0" step="0.5" id="a_fm"></div><div><label>Staff cost per open day</label><input type="number" min="0" id="a_staff"></div></div>
+ <label style="margin-top:8px">Holidays and special days (dates as YYYY-MM-DD, one per line or comma-separated)</label><textarea id="a_hol"></textarea><p class="mut" id="dayCounts"></p></div>
+ <div class="card"><h2>Utilization by day type</h2><p class="mut">Share of craft-days rented (one rental per rented craft-day). Your own figures: past seasons, bookings, local knowledge.</p><div class="grid"><div><label>Weekday %</label><input type="number" min="0" max="100" id="u_wd"></div><div><label>Weekend %</label><input type="number" min="0" max="100" id="u_we"></div><div><label>Holiday %</label><input type="number" min="0" max="100" id="u_hol"></div></div></div>
+ <div class="card"><h2>Weather-lost days</h2><div class="grid"><div><label>Share of days lost to weather % (all months)</label><input type="number" min="0" max="100" id="a_loss"></div></div><label style="margin-top:8px">Optional: override by month % (leave blank to use the figure above)</label><div class="m12" id="lossMonths"></div></div>
+ <div class="card"><h2>Rental length mix</h2><div class="grid"><div><label>Hourly rentals %</label><input type="number" min="0" id="x_h"></div><div><label>Half-day rentals %</label><input type="number" min="0" id="x_hf"></div><div><label>Full-day rentals %</label><input type="number" min="0" id="x_d"></div><div><label>Average hours per hourly rental</label><input type="number" min="0" step="0.5" id="a_hours"></div></div><p class="mut" id="mixNote"></p></div>
+</section>
+
+<section id="t-wi" class="hidden">
+ <div class="card printable"><h2>Profit by utilization and weather loss</h2><p class="mut">Profit for the whole season if every day type had the utilization on the left and the share of days lost to weather across the top. Red = a loss.</p><div class="tw"><table id="sensTbl"></table></div></div>
+ <div class="card"><h2>Price tier what-if</h2><div class="grid"><div><label>Craft type</label><select id="p_type"></select></div><div><label>Price tier</label><select id="p_tier"><option value="hourly">Hourly</option><option value="half">Half-day</option><option value="day">Full-day</option></select></div><div><label>Price change %</label><input type="number" id="p_pct" value="10"></div><div><label>Rentals change % (your guess)</label><input type="number" id="p_vol" value="0"></div></div><div class="kpi" id="priceKpi" style="margin-top:10px"></div><p class="mut">The tool does not know how customers will react: enter your own guess of the change in rentals for that craft type. Revenue per rental uses your length mix.</p></div>
+</section>
+
+<section id="t-data" class="hidden"><div class="card"><h2>Backup and export</h2><div class="row"><button class="btn" id="expcsv">Export results CSV</button><button class="btn sec" id="expjson">Backup JSON</button><label class="btn">Restore JSON<input type="file" id="impjson" accept=".json,application/json" style="display:none"></label><button class="btn sec" id="resetEx">Reset to example</button><button class="btn sec" id="printBtn">Print result</button></div><p class="mut" id="d_msg"></p></div></section>
+
+<section id="t-help" class="hidden"><div class="card"><h2>How SeasonSim works</h2>
+<p><b>Planning tool only.</b> It multiplies your assumptions together. It does not forecast demand, weather or customers, and none of its numbers are benchmarks.</p>
+<p><b>Days.</b> Every date from season start to end is a holiday (if you list it), a weekend (Saturday or Sunday) or a weekday. Each day has a utilization % (share of craft-days rented) and a weather-lost % (global or by month). Open days = days x (1 - weather loss).</p>
+<p><b>Revenue per rental</b> = hourly price x average hours x hourly share + half-day price x half-day share + day price x day share (your mix, scaled to 100%). <b>Rented craft-days</b> = craft count x sum over days of utilization x (1 - weather loss). Revenue = rented x revenue per rental; variable cost = rented x cost per rental.</p>
+<p><b>Fixed cost</b> = craft count x fixed cost per craft per month x months charged; <b>staff cost</b> = staff cost per day x open days. <b>Profit</b> = revenue - variable cost - fixed cost - staff cost.</p>
+<p><b>Break-even utilization</b> = (fixed + staff cost) / (sum over types of craft count x open days x (revenue per rental - cost per rental)): the average utilization on open days at which profit is zero.</p>
+<p><b>Honest notes.</b> One rental per rented craft-day: several short rentals on the same craft in one day are not modelled, nor taxes, loans, seasonality inside the season beyond day type and month weather, or price effects on demand (use the what-if guess). Your figures decide the result.</p></div></section>
+</main>
+<script>
+//CORE
+function num(x,d){var v=parseFloat(x);return isFinite(v)?v:(d||0);}
+function pd(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&new Date(pd(s)).toISOString().slice(0,10)===s;}
+function addDays(s,n){var d=new Date(pd(s));d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function dayDiff(a,b){return Math.round((pd(b)-pd(a))/86400000);}
+function pc(x){return Math.min(1,Math.max(0,num(x)/100));}
+function parseDates(t){return String(t||'').split(/[\s,;]+/).filter(validDate);}
+function dayList(S){if(!validDate(S.start)||!validDate(S.end)||S.end<S.start||dayDiff(S.start,S.end)>400)return [];var hol={};parseDates(S.holidays).forEach(function(h){hol[h]=1;});var out=[],d=S.start;while(d<=S.end){var w=new Date(pd(d)).getUTCDay();out.push({date:d,type:hol[d]?'hol':((w===0||w===6)?'we':'wd'),month:+d.slice(5,7)});d=addDays(d,1);}return out;}
+function dayCounts(S){var c={wd:0,we:0,hol:0};dayList(S).forEach(function(x){c[x.type]++;});c.total=c.wd+c.we+c.hol;return c;}
+function lossFor(S,m){var v=S.lossMonth?S.lossMonth[m]:'';return (v===''||v==null||!isFinite(parseFloat(v)))?pc(S.loss):pc(v);}
+function mixNorm(S){var a=Math.max(0,num(S.mixH)),b=Math.max(0,num(S.mixHf)),c=Math.max(0,num(S.mixD)),t=a+b+c;return t>0?{h:a/t,hf:b/t,d:c/t,total:t}:{h:0,hf:0,d:0,total:0};}
+function revPer(S,T){var m=mixNorm(S);return m.h*num(T.hourly)*num(S.hours)+m.hf*num(T.half)+m.d*num(T.day);}
+function fixedMonthly(T){return num(T.slip)+num(T.ins)+num(T.maint)+num(T.depr);}
+function model(S,opts){opts=opts||{};var days=dayList(S),open=0,ud=0;days.forEach(function(d){var lf=opts.loss!=null?opts.loss:lossFor(S,d.month),u=opts.util!=null?opts.util:pc(S.util[d.type]);open+=1-lf;ud+=(1-lf)*u;});
+ var types=[],R=0,V=0,F=0,cnt=0,rented=0,dem=0;(S.types||[]).forEach(function(T0){var T={id:T0.id,name:T0.name,count:Math.max(0,num(T0.count)),hourly:num(T0.hourly),half:num(T0.half),day:num(T0.day),cost:num(T0.cost),slip:T0.slip,ins:T0.ins,maint:T0.maint,depr:T0.depr},vol=1;
+  if(opts.adj&&opts.adj.type===T0.id){T[opts.adj.tier]=T[opts.adj.tier]*(1+num(opts.adj.pct)/100);vol=Math.max(0,1+num(opts.adj.vol)/100);}
+  var rp=revPer(S,T),r=T.count*ud*vol,rev=r*rp,vc=r*T.cost,fx=T.count*fixedMonthly(T)*Math.max(0,num(S.fixedMonths));
+  types.push({id:T.id,name:T.name,count:T.count,craftDays:T.count*days.length,rented:r,revPer:rp,revenue:rev,varCost:vc,contribution:rev-vc,fixed:fx,perRental:rp-T.cost,openCraftDays:T.count*open});R+=rev;V+=vc;F+=fx;cnt+=T.count;rented+=r;dem+=T.count*open*(rp-T.cost);});
+ var staff=Math.max(0,num(S.staff))*open,profit=R-V-F-staff;
+ return {days:days.length,open:open,lostDays:days.length-open,types:types,revenue:R,variable:V,contribution:R-V,fixed:F,staff:staff,profit:profit,margin:R>0?profit/R:null,rented:rented,avgUtil:(cnt>0&&open>0)?rented/(cnt*open):null,breakEvenUtil:dem>0?(F+staff)/dem:null,craftTotal:cnt};}
+function sens(S,uList,wList){return uList.map(function(u){return wList.map(function(w){return model(S,{util:u/100,loss:w/100}).profit;});});}
+function priceWhatIf(S,adj){var a=model(S),b=model(S,{adj:adj});return {base:a,alt:b,dRevenue:b.revenue-a.revenue,dProfit:b.profit-a.profit};}
+function csvQ(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function r2(x){return typeof x==='number'&&isFinite(x)?Math.round(x*100)/100:x;}
+function resultsCSV(S){var m=model(S),out=[['craft_type','count','rented_craft_days','revenue_per_rental','revenue','variable_cost','fixed_cost','contribution']];m.types.forEach(function(t){out.push([t.name,t.count,t.rented,t.revPer,t.revenue,t.varCost,t.fixed,t.contribution]);});out.push(['TOTAL',m.craftTotal,m.rented,'',m.revenue,m.variable,m.fixed,m.contribution]);out.push(['staff_cost','','','','','','',m.staff]);out.push(['profit','','','','','','',m.profit]);return out.map(function(r){return r.map(function(v){return csvQ(r2(v));}).join(',');}).join('\n');}
+//ENDCORE
+var KEY='seasonsim.v1';function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function ld(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function example(){return {start:'2026-06-01',end:'2026-09-28',holidays:'2026-07-04\n2026-09-07',util:{wd:40,we:70,hol:85},loss:10,lossMonth:{},mixH:50,mixHf:30,mixD:20,hours:2,staff:80,fixedMonths:4,
+ types:[{id:'t1',name:'Kayak (EXAMPLE)',count:10,hourly:20,half:45,day:70,cost:3,slip:40,ins:20,maint:25,depr:15},{id:'t2',name:'Paddleboard (EXAMPLE)',count:6,hourly:18,half:40,day:60,cost:2,slip:30,ins:15,maint:15,depr:10},{id:'t3',name:'Pontoon boat (EXAMPLE)',count:2,hourly:90,half:220,day:380,cost:25,slip:300,ins:80,maint:120,depr:200}]};}
+var S=ld()||example();if(!S.util)S.util={wd:40,we:70,hol:85};if(!S.lossMonth)S.lossMonth={};if(!S.types)S.types=[];
+function money(x){if(x==null||!isFinite(x))return '-';var r=Math.round(x);return (r<0?'-':'')+'$'+Math.abs(r).toLocaleString('en-US');}
+function pct1(x){return x==null||!isFinite(x)?'-':(Math.round(x*1000)/10)+'%';}
+function renderRes(){var m=model(S);if(!m.days){$('kpi').innerHTML='';$('typeTbl').innerHTML='';$('resNote').textContent='Enter a valid season start and end date (end on or after start, within about a year) on the Season assumptions tab.';return;}
+ $('kpi').innerHTML='<div><span class="mut">Revenue</span><b>'+money(m.revenue)+'</b></div><div><span class="mut">Profit</span><b style="color:'+(m.profit<0?'var(--bad)':'inherit')+'">'+money(m.profit)+'</b></div><div><span class="mut">Profit margin</span><b>'+pct1(m.margin)+'</b></div><div><span class="mut">Average utilization (open days)</span><b>'+pct1(m.avgUtil)+'</b></div><div><span class="mut">Break-even utilization</span><b>'+pct1(m.breakEvenUtil)+'</b></div><div><span class="mut">Days lost to weather</span><b>'+(Math.round(m.lostDays*10)/10)+' of '+m.days+'</b></div>';
+ var gap=(m.avgUtil!=null&&m.breakEvenUtil!=null)?(m.avgUtil-m.breakEvenUtil):null;$('resNote').textContent=(gap==null?'':'Modelled utilization is '+(Math.round(Math.abs(gap)*1000)/10)+' points '+(gap>=0?'above':'below')+' break-even. ')+'Fixed cost '+money(m.fixed)+', staff cost '+money(m.staff)+', variable cost '+money(m.variable)+'.';
+ $('typeTbl').innerHTML='<tr><th>Craft type</th><th class="num">Count</th><th class="num">Rented craft-days</th><th class="num">Revenue per rental</th><th class="num">Revenue</th><th class="num">Variable cost</th><th class="num">Fixed cost</th><th class="num">Contribution</th></tr>'+(m.types.length?m.types.map(function(t){return '<tr><td>'+esc(t.name)+'</td><td class="num">'+t.count+'</td><td class="num">'+Math.round(t.rented).toLocaleString('en-US')+'</td><td class="num">'+money(t.revPer)+'</td><td class="num">'+money(t.revenue)+'</td><td class="num">'+money(t.varCost)+'</td><td class="num">'+money(t.fixed)+'</td><td class="num">'+money(t.contribution)+'</td></tr>';}).join('')+'<tr><th>Total</th><th class="num">'+m.craftTotal+'</th><th class="num">'+Math.round(m.rented).toLocaleString('en-US')+'</th><th></th><th class="num">'+money(m.revenue)+'</th><th class="num">'+money(m.variable)+'</th><th class="num">'+money(m.fixed)+'</th><th class="num">'+money(m.contribution)+'</th></tr>':'<tr><td colspan="8" class="mut">No craft types yet. Add one on the Fleet and prices tab.</td></tr>');}
+function renderFleet(){var t=$('fleetTbl');if(t.contains(document.activeElement)&&t.dataset.n===String(S.types.length))return;t.dataset.n=S.types.length;
+ var f=function(id,k,v,w){return '<td><input data-t="'+id+'" data-f="'+k+'" '+(k==='name'?'':'type="number" min="0" ')+'value="'+esc(v)+'" style="min-width:'+(w||70)+'px"></td>';};
+ t.innerHTML='<tr><th>Craft type</th><th>Count</th><th>Hourly price</th><th>Half-day price</th><th>Full-day price</th><th>Cost per rental</th><th>Slip / storage per month</th><th>Insurance per month</th><th>Maintenance reserve per month</th><th>Depreciation per month</th><th></th></tr>'+(S.types.length?S.types.map(function(x){return '<tr>'+f(x.id,'name',x.name,150)+f(x.id,'count',x.count,55)+f(x.id,'hourly',x.hourly)+f(x.id,'half',x.half)+f(x.id,'day',x.day)+f(x.id,'cost',x.cost)+f(x.id,'slip',x.slip)+f(x.id,'ins',x.ins)+f(x.id,'maint',x.maint)+f(x.id,'depr',x.depr)+'<td><button class="btn del" data-del="'+x.id+'">Remove</button></td></tr>';}).join(''):'<tr><td colspan="11" class="mut">No craft types.</td></tr>');}
+function renderAss(){var set=function(id,v){var e=$(id);if(document.activeElement!==e)e.value=v==null?'':v;};set('a_start',S.start);set('a_end',S.end);set('a_fm',S.fixedMonths);set('a_staff',S.staff);set('a_hol',S.holidays);set('u_wd',S.util.wd);set('u_we',S.util.we);set('u_hol',S.util.hol);set('a_loss',S.loss);set('x_h',S.mixH);set('x_hf',S.mixHf);set('x_d',S.mixD);set('a_hours',S.hours);
+ var c=dayCounts(S);$('dayCounts').textContent=c.total?'Season: '+c.total+' days = '+c.wd+' weekdays, '+c.we+' weekend days, '+c.hol+' holidays.':'Enter valid start and end dates.';var mn=mixNorm(S);$('mixNote').textContent=mn.total>0&&Math.abs(mn.total-100)>0.001?'The mix adds up to '+mn.total+'%, so it is scaled to 100%.':(mn.total===0?'Enter a rental length mix.':'');
+ var L=$('lossMonths');if(!L.innerHTML){var nm=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];L.innerHTML=nm.map(function(n,i){return '<div><label>'+n+'</label><input type="number" min="0" max="100" data-lm="'+(i+1)+'" value="'+esc(S.lossMonth[i+1]==null?'':S.lossMonth[i+1])+'"></div>';}).join('');}}
+var UL=[30,40,50,60,70,80,90],WL=[0,5,10,15,20,30];
+function renderWi(){var M=sens(S,UL,WL);$('sensTbl').innerHTML='<tr><th>Utilization \\ weather loss</th>'+WL.map(function(w){return '<th class="num">'+w+'%</th>';}).join('')+'</tr>'+UL.map(function(u,i){return '<tr><th>'+u+'%</th>'+M[i].map(function(v){return '<td class="num'+(v<0?' neg':'')+'">'+money(v)+'</td>';}).join('')+'</tr>';}).join('');
+ var s=$('p_type'),cv=s.value;s.innerHTML=S.types.map(function(t){return '<option value="'+t.id+'">'+esc(t.name)+'</option>';}).join('');if(cv&&S.types.some(function(t){return t.id===cv;}))s.value=cv;
+ if(!s.value){$('priceKpi').innerHTML='';return;}var w=priceWhatIf(S,{type:s.value,tier:$('p_tier').value,pct:$('p_pct').value,vol:$('p_vol').value});
+ $('priceKpi').innerHTML='<div><span class="mut">Profit now</span><b>'+money(w.base.profit)+'</b></div><div><span class="mut">Profit after change</span><b>'+money(w.alt.profit)+'</b></div><div><span class="mut">Change in profit</span><b style="color:'+(w.dProfit<0?'var(--bad)':'var(--ok)')+'">'+(w.dProfit>=0?'+':'')+money(w.dProfit)+'</b></div><div><span class="mut">Change in revenue</span><b>'+(w.dRevenue>=0?'+':'')+money(w.dRevenue)+'</b></div><div><span class="mut">Break-even utilization after</span><b>'+pct1(w.alt.breakEvenUtil)+'</b></div>';}
+function renderAll(){renderRes();renderFleet();renderAss();renderWi();}
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(d.t){var x=S.types.filter(function(y){return y.id===d.t;})[0];x[d.f]=d.f==='name'?t.value:(t.value===''?'':num(t.value));sv();renderRes();renderWi();return;}
+ if(d.lm){if(t.value==='')delete S.lossMonth[d.lm];else S.lossMonth[d.lm]=num(t.value);sv();renderRes();renderWi();return;}
+ var id=t.id;if(!id)return;
+ var map={a_start:['start',1],a_end:['end',1],a_hol:['holidays',1],a_fm:['fixedMonths'],a_staff:['staff'],a_loss:['loss'],x_h:['mixH'],x_hf:['mixHf'],x_d:['mixD'],a_hours:['hours']};
+ if(map[id]){S[map[id][0]]=map[id][1]?t.value:(t.value===''?'':num(t.value));sv();renderRes();renderAss();renderWi();return;}
+ if(id.indexOf('u_')===0){S.util[id.slice(2)]=t.value===''?'':num(t.value);sv();renderRes();renderWi();return;}
+ if(id==='p_pct'||id==='p_vol'){renderWi();}});
+document.addEventListener('change',function(e){var id=e.target.id;if(id==='p_type'||id==='p_tier')renderWi();});
+function dl(name,text,type){var b=new Blob([text],{type:type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();}
+document.addEventListener('click',function(e){var t=e.target,d=t.dataset;
+ if(d.t&&t.parentNode.id==='tabs'){['res','fleet','ass','wi','data','help'].forEach(function(n){$('t-'+n).classList.toggle('hidden',n!==d.t);});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b===t);});renderAll();return;}
+ if(d.del){S.types=S.types.filter(function(x){return x.id!==d.del;});$('fleetTbl').dataset.n='';sv();renderAll();return;}
+ if(t.id==='addType'){S.types.push({id:uid(),name:'New craft type',count:1,hourly:0,half:0,day:0,cost:0,slip:0,ins:0,maint:0,depr:0});$('fleetTbl').dataset.n='';sv();renderAll();return;}
+ if(t.id==='expcsv'){dl('seasonsim-results.csv',resultsCSV(S),'text/csv');return;}
+ if(t.id==='expjson'){dl('seasonsim-backup.json',JSON.stringify(S,null,1),'application/json');return;}
+ if(t.id==='resetEx'){if(confirm('Replace everything with the example?')){S=example();$('lossMonths').innerHTML='';$('fleetTbl').dataset.n='';sv();renderAll();$('d_msg').textContent='Example restored.';}return;}
+ if(t.id==='printBtn'){document.querySelector('#tabs [data-t=res]').click();window.print();}});
+$('impjson').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.types&&x.util){S=x;if(!S.lossMonth)S.lossMonth={};$('lossMonths').innerHTML='';$('fleetTbl').dataset.n='';sv();renderAll();$('d_msg').textContent='Backup restored.';}else $('d_msg').textContent='That file is not a SeasonSim backup.';}catch(err){$('d_msg').textContent='Could not read that file.';}};r.readAsText(f);e.target.value='';});
+renderAll();
+</script></body></html>

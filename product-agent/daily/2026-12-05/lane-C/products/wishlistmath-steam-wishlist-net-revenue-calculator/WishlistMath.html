@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WishlistMath: Steam Wishlist to Net Revenue Calculator</title>
+<style>
+:root{--ink:#1c2433;--mut:#5b667a;--bg:#eef2f8;--card:#fff;--line:#d3dbe8;--acc:#2f5fd0;--bad:#b3261e;--lo:#e8590c;--md:#2f5fd0;--hi:#2b8a3e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}header h1{font-size:20px;margin:0;flex:1 1 auto}
+button,input{font:inherit}button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.45)}
+main{padding:14px 16px 40px;max-width:1100px;margin:0 auto}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;min-width:0}.card h2{margin:0 0 8px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+label{display:block;margin:6px 0 3px;font-weight:600;font-size:13px}input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px}input.bad{border-color:var(--bad);background:#fff3f2}
+.dim{color:var(--mut);font-size:12px}.err{color:var(--bad);font-size:13px;min-height:18px}.note{background:#fff8e1;border:1px solid #f0d78c;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:5px 8px;font-size:13px;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#e8eefb}td.net{font-weight:700}
+canvas{width:100%;height:300px;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}
+</style>
+</head>
+<body>
+<header><h1>WishlistMath</h1><button id="btn-csv">Export CSV</button><button id="btn-reset">Reset</button></header>
+<main>
+<div class="note"><b>Planning scenarios, not predictions.</b> Wishlist-to-sales conversion varies enormously between games and published benchmarks conflict. The three conversion presets below (6%, 22%, 27%) are illustrative placeholders from public discussions: replace them with numbers you trust. The platform share and tax fields start with placeholders too: check your current store agreement and your own tax situation.</div>
+<div class="card"><h2>Your game</h2><div class="grid" id="g1"></div></div>
+<div class="card"><h2>Deductions</h2><div class="grid" id="g2"></div></div>
+<div class="card"><h2>Scenarios</h2><div class="grid" id="g3"></div><div class="err" id="err"></div></div>
+<div class="card"><h2>Results</h2><div class="wrap"><table id="tb"><thead><tr><th></th><th>Low</th><th>Median</th><th>High</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card"><h2>Net revenue in the first month</h2><canvas id="cv" width="1000" height="300"></canvas></div>
+<div class="card"><h2>Wishlists needed for a net target</h2><div class="grid"><div><label for="tg">Target net revenue (first month)</label><input type="number" id="tg" min="0" step="100"></div></div><div class="wrap"><table id="tb2"><thead><tr><th></th><th>Low</th><th>Median</th><th>High</th></tr></thead><tbody></tbody></table></div>
+<p class="dim">How it works: units = wishlists x conversion. Gross = units x price x (1 - average discount). After refunds = gross x (1 - refund %). Platform share and tax are taken from what remains. Month units = week units x the month multiplier. No fixed costs, currency conversion or ongoing sales are modelled.</p></div>
+</main>
+<script>
+(function(){
+'use strict';
+var KEY='wishlistmath_v1';function $(id){return document.getElementById(id)}
+var FIELDS=[['wishlists','Wishlists at launch',1,'g1','1'],['price','Price per unit',0.01,'g1','0.01'],['disc','Average discount / regional pricing %',0,'g2','0.1'],['refund','Refund % of units',0,'g2','0.1'],['share','Platform share %',0,'g2','0.1'],['tax','Tax you set aside % (on what remains)',0,'g2','0.1'],
+ ['cl','Week-1 conversion % low',0,'g3','0.1'],['cm','Week-1 conversion % median',0,'g3','0.1'],['ch','Week-1 conversion % high',0,'g3','0.1'],['mult','Month units = week units x',1,'g3','0.1']];
+function defaults(){return {v:1,wishlists:10000,price:14.99,disc:15,refund:8,share:30,tax:25,cl:6,cm:22,ch:27,mult:1.8,target:20000}}
+var S=load();
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(valid(o))return o}}catch(e){}return defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S,function(k,v){return typeof v==='number'&&isNaN(v)?-1:v}))}catch(e){}}
+function valid(o){var d=defaults();return o&&typeof o==='object'&&Object.keys(d).every(function(k){return k==='v'||typeof o[k]==='number'})}
+function ok(f,v){return typeof v==='number'&&isFinite(v)&&v>=f[2]&&((f[0]==='disc'||f[0]==='refund'||f[0]==='share'||f[0]==='tax')?v<=100:true)&&(!/^c[lmh]$/.test(f[0])||v<=100)}
+function bad(){return FIELDS.filter(function(f){return !ok(f,S[f[0]])}).map(function(f){return f[0]})}
+function scen(c){var u=S.wishlists*c/100,out={};[['week',u],['month',u*S.mult]].forEach(function(p){var units=p[1],gross=units*S.price*(1-S.disc/100),ref=gross*S.refund/100,afterRef=gross-ref,plat=afterRef*S.share/100,after=afterRef-plat,tax=after*S.tax/100;out[p[0]]={units:units,gross:gross,refunds:ref,platform:plat,tax:tax,net:after-tax}});return out}
+function perUnit(){return S.price*(1-S.disc/100)*(1-S.refund/100)*(1-S.share/100)*(1-S.tax/100)}
+function calc(){return bad().length?null:{low:scen(S.cl),med:scen(S.cm),high:scen(S.ch),perUnit:perUnit()}}
+function need(c){var pu=perUnit();return (pu>0&&c>0&&S.mult>0)?(S.target/pu)/(c/100*S.mult):null}
+var M=function(x){return (x<0?'-':'')+Math.abs(x).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')};var N1=function(x){return x.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')};
+function build(){FIELDS.forEach(function(f){$(f[3]).insertAdjacentHTML('beforeend','<div><label for="f-'+f[0]+'">'+f[1]+'</label><input type="number" id="f-'+f[0]+'" data-f="'+f[0]+'" step="'+f[4]+'" min="'+f[2]+'"></div>')})}
+function fill(){FIELDS.forEach(function(f){$('f-'+f[0]).value=S[f[0]]});$('tg').value=S.target}
+var last=null;
+function render(){var b=bad();FIELDS.forEach(function(f){$('f-'+f[0]).classList.toggle('bad',b.indexOf(f[0])>=0)});$('tg').classList.toggle('bad',!(S.target>=0));
+  var tb=$('tb').querySelector('tbody'),t2=$('tb2').querySelector('tbody');
+  if(b.length){$('err').textContent='Fix the red fields (numbers at or above the minimum; percentages up to 100).';tb.innerHTML='<tr><td colspan="4">Fix the red fields to see results.</td></tr>';t2.innerHTML='';last=null;draw(null);return}$('err').textContent='';
+  var r=last=calc(),rows=[['Week-1 units','week','units',N1],['Month-1 units','month','units',N1],['Month-1 gross sales','month','gross',M],['Refunds','month','refunds',function(x){return '-'+M(x)}],['Platform share','month','platform',function(x){return '-'+M(x)}],['Tax set aside','month','tax',function(x){return '-'+M(x)}],['Month-1 NET REVENUE','month','net',M],['Week-1 net revenue','week','net',M]];
+  tb.innerHTML=rows.map(function(x){return '<tr><td>'+x[0]+'</td>'+['low','med','high'].map(function(k){return '<td class="'+(x[2]==='net'&&x[0].indexOf('NET')>=0?'net':'')+'">'+x[3](r[k][x[1]][x[2]])+'</td>'}).join('')+'</tr>'}).join('')+'<tr><td>Net per unit sold</td><td colspan="3">'+r.perUnit.toFixed(2)+'</td></tr>';
+  t2.innerHTML='<tr><td>Wishlists needed</td>'+[S.cl,S.cm,S.ch].map(function(c){var n=need(c);return '<td>'+(n===null?'n/a':N1(Math.ceil(n-1e-9)))+'</td>'}).join('')+'</tr>';draw(r)}
+function draw(r){var cv=$('cv'),x=cv.getContext('2d'),W=cv.width,H=cv.height;x.fillStyle='#fff';x.fillRect(0,0,W,H);if(!r){x.fillStyle='#5b667a';x.font='16px sans-serif';x.fillText('Fix the red fields to see the chart.',20,40);return}
+  var v=[r.low.month.net,r.med.month.net,r.high.month.net],nm=['Low','Median','High'],col=['#e8590c','#2f5fd0','#2b8a3e'],mx=Math.max.apply(null,v.concat([1])),L=70,B=H-40,T=20,bw=(W-L-40)/3*0.6;
+  x.strokeStyle='#d3dbe8';x.fillStyle='#5b667a';x.font='13px sans-serif';for(var g=0;g<=4;g++){var y=B-(B-T)*g/4;x.beginPath();x.moveTo(L,y);x.lineTo(W-20,y);x.stroke();x.fillText(M(mx*g/4),6,y+4)}
+  v.forEach(function(val,i){var cx=L+((W-L-40)/3)*(i+.5),h=(B-T)*Math.max(0,val)/mx;x.fillStyle=col[i];x.fillRect(cx-bw/2,B-h,bw,h);x.fillStyle='#1c2433';x.font='14px sans-serif';x.fillText(nm[i],cx-14,H-16);x.fillText(M(val),cx-24,B-h-6)})}
+function csvCell(v){var s=String(v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function csv(){var rows=[['Input','Value']];FIELDS.forEach(function(f){rows.push([f[1],S[f[0]]])});if(last){rows.push([],['Result','Low','Median','High']);[['Week-1 units','week','units'],['Month-1 units','month','units'],['Month-1 gross','month','gross'],['Month-1 net','month','net']].forEach(function(x){rows.push([x[0]].concat(['low','med','high'].map(function(k){return Math.round(last[k][x[1]][x[2]]*100)/100})))})}return rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')}
+document.addEventListener('input',function(e){var t=e.target;if(!(t instanceof Element))return;if(t.id==='tg'){S.target=t.value===''?NaN:parseFloat(t.value);save();render();return}if(t.dataset.f){S[t.dataset.f]=t.value===''?NaN:parseFloat(t.value);save();render()}});
+$('btn-reset').onclick=function(){if(confirm('Reset to the example numbers?')){S=defaults();save();fill();render()}};
+$('btn-csv').onclick=function(){var b=new Blob([csv()],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='wishlistmath.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+window.__wl={calc:function(){return calc()},need:need,state:function(){return JSON.parse(JSON.stringify(S))},csv:csv};
+build();fill();render();
+})();
+</script>
+</body>
+</html>

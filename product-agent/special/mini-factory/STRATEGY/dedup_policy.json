@@ -1,0 +1,14 @@
+{
+ "unique_key": "(type_id, niche_id) - exactly one product per pair, ever, across all batches",
+ "rules": [
+  "A: a product is unique by (type_id, niche_id). A second format of the same pair is NOT a new product; ship formats together in one listing.",
+  "B: two types in one category must differ in FUNCTION (what job the file does), not in name. A new type needs a function sentence that no existing type in the category could satisfy; reviewed against types.txt before adding.",
+  "C: variant cap per type: 12 (8 for types valid for every group, because generic planners/budgets are the most crowded listings on Etsy/Gumroad). No category may exceed its quota in a batch.",
+  "D: niche cap: at most 25 products per niche in total so one niche does not flood the vault.",
+  "E: only combos marked strong or ok in valid_combos.csv may be built; skip combos are rejected by check_unique.py.",
+  "F: quality floor per niche version (all must be true): niche-specific column/category names; at least 6 niche-specific example rows or items; at least 3 niche-specific tips or notes; title contains the niche name; at least 40 percent of visible labels differ from the same type built for a different niche; reviewer spot-checks 1 in 20 files.",
+  "G: dedupe by content hash of the logical content (not file bytes), and by normalised title, and by title token similarity (Jaccard >= 0.8 is blocked).",
+  "H: cross-check against existing vault slugs (existing_vault_slugs.txt, refreshed before each batch from daily/*/lane-*/products and special/*/pack). Exact or near-exact slug collisions are blocked; a topical overlap with a big product is allowed only if the mini product is a clearly smaller single-purpose file (flagged in MANIFEST)."
+ ],
+ "caps": {"per_type_default": 12, "per_type_generic": 8, "per_niche": 25, "title_jaccard_block": 0.8}
+}

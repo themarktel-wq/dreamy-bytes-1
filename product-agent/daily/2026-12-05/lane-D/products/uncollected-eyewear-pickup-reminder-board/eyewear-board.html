@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uncollected Eyewear and Pickup Reminder Board</title>
+<style>
+:root{--a:#0e7490;--bg:#f4fbfd;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--a);color:#fff;padding:10px 14px}header h1{margin:0;font-size:18px}header small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px;min-width:0}
+input,select,textarea{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:100%;min-width:0}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.g{background:#fff;color:var(--ink);border:1px solid #cbd5e1}button.d{background:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#f3f4f6}.pill.bad{background:#fee2e2;color:var(--bad)}.pill.ok{background:#dcfce7;color:var(--ok)}.pill.warn{background:#fef3c7;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right}
+.mut{color:var(--mut);font-size:13px}.wrap{overflow-x:auto}h2{font-size:16px;margin:4px 0 8px}
+.stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.stop:last-child{border:0}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap}
+.warn{background:#fef3c7;border:1px solid #fcd34d;padding:8px;border-radius:8px;margin-bottom:8px}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:8px;display:none;max-width:90%}
+@media print{nav,header,.noprint,#toast{display:none!important}body{background:#fff}.card{border:0}main{max-width:none}.printonly{display:block!important}}
+.printonly{display:none}
+
+</style></head><body>
+<header><h1>Uncollected Eyewear and Pickup Reminder Board</h1><small>Finished glasses waiting on the shelf: who to remind today and how much cash is tied up. Stays on this device.</small></header>
+<nav id="nav"></nav><main id="main"></main><div id="toast"></div>
+<script>
+'use strict';
+var KEY='eyewearBoard.v1';
+var DEF={today:null,shop:'[Your shop]',steps:[{label:'Ready notice',days:0},{label:'Reminder',days:3},{label:'Second reminder',days:7},{label:'Final notice',days:14}],edges:[7,14,30,60],cleanDays:60,
+ policy:'[Write your own policy for unclaimed orders here, for example when they are returned to stock or the deposit rule.]',
+ tpl:'Hi {name}, this is {shop}. Your glasses (order {orderNo}) have been ready for {days} days. Balance due: {balance}. Please collect them when you can. ({step})'};
+var S={orders:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};
+var tab='today';
+function iso(d){var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();return y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function todayStr(){return S.settings.today||iso(new Date())}
+function daysBetween(a,b){return Math.round((pd(b)-pd(a))/86400000)}
+function r2(x){return Math.round(x*100)/100}
+function money(x){var v=r2(x);return (v<0?'-':'')+'$'+Math.abs(v).toFixed(2)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j);if(o&&o.orders){S=o;S.settings=Object.assign(JSON.parse(JSON.stringify(DEF)),o.settings||{})}}}catch(e){}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2400)}
+/* ---------- pure logic ---------- */
+function order(id){return S.orders.filter(function(o){return o.id===id})[0]}
+function addOrder(o){S.lastId++;var r={id:S.lastId,orderNo:o.orderNo||'',who:o.who||'',ready:o.ready||todayStr(),value:+o.value||0,deposit:+o.deposit||0,notes:o.notes||'',status:'waiting',contacts:o.contacts||[],collected:''};S.orders.push(r);save();return r}
+function waiting(){return S.orders.filter(function(o){return o.status==='waiting'})}
+function age(o){return Math.max(0,daysBetween(o.ready,todayStr()))}
+function balance(o){return r2(o.value-o.deposit)}
+function steps(){return S.settings.steps.map(function(s){return {label:s.label,days:+s.days}}).sort(function(a,b){return a.days-b.days})}
+function doneSteps(o){return o.contacts.map(function(c){return c.step})}
+function nextStep(o){var st=steps();for(var i=0;i<st.length;i++){if(doneSteps(o).indexOf(i)<0)return {idx:i,label:st[i].label,days:st[i].days,due:age(o)>=st[i].days}}return null}
+function dueToday(){return waiting().filter(function(o){var n=nextStep(o);return n&&n.due}).sort(function(a,b){return age(b)-age(a)})}
+function logContact(id,how){var o=order(id),n=nextStep(o);if(!n)return false;o.contacts.push({step:n.idx,label:n.label,date:todayStr(),how:how||''});save();return true}
+function collect(id){var o=order(id);o.status='collected';o.collected=todayStr();save()}
+function bucketOf(a){var e=S.settings.edges.map(Number);for(var i=0;i<e.length;i++){if(a<=e[i])return i}return e.length}
+function bucketLabels(){var e=S.settings.edges.map(Number),L=[];L.push('0-'+e[0]+' days');for(var i=1;i<e.length;i++)L.push((e[i-1]+1)+'-'+e[i]+' days');L.push('over '+e[e.length-1]+' days');return L}
+function buckets(){var L=bucketLabels().map(function(l){return {label:l,count:0,value:0,deposit:0,balance:0}});waiting().forEach(function(o){var b=L[bucketOf(age(o))];b.count++;b.value+=o.value;b.deposit+=o.deposit;b.balance+=balance(o)});L.forEach(function(b){b.value=r2(b.value);b.deposit=r2(b.deposit);b.balance=r2(b.balance)});return L}
+function totals(){var t={count:0,value:0,deposit:0,balance:0};buckets().forEach(function(b){t.count+=b.count;t.value+=b.value;t.deposit+=b.deposit;t.balance+=b.balance});t.value=r2(t.value);t.deposit=r2(t.deposit);t.balance=r2(t.balance);return t}
+function cleanout(){return waiting().filter(function(o){return age(o)>S.settings.cleanDays}).sort(function(a,b){return age(b)-age(a)})}
+function message(o){var n=nextStep(o),s=S.settings;return s.tpl.replace(/\{name\}/g,o.who||'there').replace(/\{shop\}/g,s.shop).replace(/\{orderNo\}/g,o.orderNo).replace(/\{days\}/g,age(o)).replace(/\{balance\}/g,money(balance(o))).replace(/\{step\}/g,n?n.label:'')}
+function csvq(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csv(){var L=['order_no,customer,ready_date,age_days,value,deposit,balance,status,contacts'];S.orders.forEach(function(o){L.push([o.orderNo,o.who,o.ready,age(o),o.value,o.deposit,balance(o),o.status,o.contacts.length].map(csvq).join(','))});return L.join('\n')}
+/* ---------- UI ---------- */
+function nav(){var t=[['today','Today'],['shelf','Shelf and ageing'],['add','Add order'],['set','Settings']];
+  document.getElementById('nav').innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function val(id){return document.getElementById(id).value}
+function render(){nav();var m=document.getElementById('main');m.innerHTML=tab==='today'?vToday():tab==='shelf'?vShelf():tab==='add'?vAdd():vSet()}
+function vToday(){var d=dueToday(),t=totals();
+  var h='<div class="warn">Store only order numbers and customer initials or the last digits of a phone number. Do not type prescriptions or health details here.</div><div class="card"><h2>Cash on the shelf ('+todayStr()+')</h2><div class="row"><div><b>'+t.count+'</b><br><span class="mut">orders waiting</span></div><div><b>'+money(t.deposit)+'</b><br><span class="mut">deposits held</span></div><div><b>'+money(t.balance)+'</b><br><span class="mut">balance still owed to you</span></div><div><b>'+money(t.value)+'</b><br><span class="mut">total order value</span></div></div></div>';
+  h+='<div class="card"><h2>Reminders due today ('+d.length+')</h2>';
+  if(!d.length)h+='<p class="mut">Nothing to send. '+(S.orders.length?'':'Add an order to start.')+'</p>';
+  d.forEach(function(o){var n=nextStep(o);h+='<div class="stop"><span><b>'+esc(o.orderNo)+'</b> '+esc(o.who)+' <span class="pill '+(age(o)>S.settings.edges[2]?'bad':'warn')+'">'+age(o)+' days</span> <span class="pill">'+esc(n.label)+'</span><br><span class="mut">balance '+money(balance(o))+'</span></span><span class="acts"><button class="b g" onclick="uiMsg('+o.id+')">Message</button> <button class="b" onclick="uiLog('+o.id+')">Contacted</button> <button class="b g" onclick="uiCollect('+o.id+')">Collected</button></span></div>'});
+  h+='</div>';if(!S.orders.length)h+='<p><button class="b g" onclick="uiSample()">Load sample orders (fictional)</button></p>';return h}
+function vShelf(){var b=buckets(),h='<div class="card wrap"><h2>Ageing</h2><table><tr><th>Age</th><th class="n">Orders</th><th class="n">Value</th><th class="n">Deposits held</th><th class="n">Balance owed</th></tr>';
+  b.forEach(function(x){h+='<tr><td>'+x.label+'</td><td class="n">'+x.count+'</td><td class="n">'+money(x.value)+'</td><td class="n">'+money(x.deposit)+'</td><td class="n">'+money(x.balance)+'</td></tr>'});
+  h+='</table></div>';var c=cleanout();
+  h+='<div class="card"><h2>Shelf clean-out: waiting over '+S.settings.cleanDays+' days ('+c.length+')</h2>'+(c.length?'<table><tr><th>Order</th><th>Who</th><th class="n">Days</th><th class="n">Balance</th></tr>'+c.map(function(o){return '<tr><td>'+esc(o.orderNo)+'</td><td>'+esc(o.who)+'</td><td class="n">'+age(o)+'</td><td class="n">'+money(balance(o))+'</td></tr>'}).join('')+'</table>':'<p class="mut">None.</p>')+'<p class="mut"><b>Your policy:</b> '+esc(S.settings.policy)+'</p><p class="noprint"><button class="b" onclick="window.print()">Print</button> <button class="b g" onclick="uiCsv()">Download CSV</button></p></div>';
+  h+='<div class="card wrap"><h2>All orders</h2><table><tr><th>Order</th><th>Who</th><th class="n">Days</th><th class="n">Value</th><th class="n">Balance</th><th>Status</th><th>Contacts</th></tr>'+S.orders.map(function(o){return '<tr><td>'+esc(o.orderNo)+'</td><td>'+esc(o.who)+'</td><td class="n">'+age(o)+'</td><td class="n">'+money(o.value)+'</td><td class="n">'+money(balance(o))+'</td><td>'+o.status+'</td><td>'+o.contacts.map(function(c){return esc(c.label)+' '+c.date}).join(', ')+'</td></tr>'}).join('')+'</table></div>';return h}
+function vAdd(){return '<div class="card"><h2>Add a finished order</h2><div class="row"><div><label>Order no.</label><input id="a_no"></div><div><label>Customer initials or phone ending</label><input id="a_who"></div><div><label>Date ready</label><input id="a_rd" type="date" value="'+todayStr()+'"></div><div><label>Order value $</label><input id="a_v" type="number" step="0.01"></div><div><label>Deposit paid $</label><input id="a_d" type="number" step="0.01" value="0"></div></div><p><button class="b" onclick="uiAdd()">Add order</button></p></div>'}
+function vSet(){var s=S.settings;return '<div class="card"><h2>Reminder schedule</h2><p class="mut">Days after the order is ready. Defaults are examples: set your own.</p><div class="row">'+s.steps.map(function(x,i){return '<div><label>Step '+(i+1)+' name</label><input id="sl'+i+'" value="'+esc(x.label)+'"></div><div><label>Step '+(i+1)+' after days</label><input id="sd'+i+'" type="number" value="'+x.days+'"></div>'}).join('')+'</div></div><div class="card"><h2>Ageing buckets (upper day limits) and clean-out</h2><div class="row">'+s.edges.map(function(x,i){return '<div><label>Bucket '+(i+1)+' up to day</label><input id="se'+i+'" type="number" value="'+x+'"></div>'}).join('')+'<div><label>Clean-out after days</label><input id="s_cl" type="number" value="'+s.cleanDays+'"></div></div></div><div class="card"><h2>Shop, policy and message</h2><div><label>Shop name</label><input id="s_sh" value="'+esc(s.shop)+'"></div><div><label>Policy line for unclaimed orders (your own words)</label><textarea id="s_po" rows="2">'+esc(s.policy)+'</textarea></div><div><label>Message template ({name} {shop} {orderNo} {days} {balance} {step})</label><textarea id="s_tp" rows="3">'+esc(s.tpl)+'</textarea></div><p>Test date override: <input id="s_today" type="date" value="'+(s.today||'')+'" style="width:auto"></p><p><button class="b" onclick="uiSet()">Save settings</button></p></div>'}
+function uiAdd(){if(!val('a_no')){toast('Enter an order number');return}addOrder({orderNo:val('a_no'),who:val('a_who'),ready:val('a_rd'),value:val('a_v'),deposit:val('a_d')});tab='today';render();toast('Order added')}
+function uiLog(id){logContact(id,'');render()}
+function uiCollect(id){collect(id);render()}
+function uiMsg(id){var m=message(order(id));try{navigator.clipboard.writeText(m)}catch(e){}prompt('Message (copied if allowed):',m)}
+function uiSet(){var s=S.settings;s.steps=s.steps.map(function(x,i){return {label:val('sl'+i)||x.label,days:+val('sd'+i)}});s.edges=s.edges.map(function(x,i){return +val('se'+i)});s.cleanDays=+val('s_cl');s.shop=val('s_sh');s.policy=val('s_po');s.tpl=val('s_tp');s.today=val('s_today')||null;save();toast('Saved')}
+function uiSample(){var t=todayStr();function a(n){var d=pd(t);d.setDate(d.getDate()-n);return iso(d)}addOrder({orderNo:'S-101 (sample)',who:'AB',ready:a(0),value:300,deposit:100});addOrder({orderNo:'S-102 (sample)',who:'CD',ready:a(9),value:250,deposit:50});addOrder({orderNo:'S-103 (sample)',who:'EF',ready:a(70),value:400,deposit:0});render()}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
+function uiCsv(){dl('eyewear-orders.csv',csv(),'text/csv')}
+window.EyeApp={S:function(){return S},reset:function(){S={orders:[],settings:JSON.parse(JSON.stringify(DEF)),lastId:0};save()},setToday:function(d){S.settings.today=d},addOrder:addOrder,age:age,balance:balance,nextStep:nextStep,dueToday:dueToday,logContact:logContact,collect:collect,buckets:buckets,totals:totals,cleanout:cleanout,message:message,csv:csv,render:render};
+load();render();
+</script></body></html>

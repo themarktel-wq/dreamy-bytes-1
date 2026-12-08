@@ -1,0 +1,227 @@
+# category|id|name|formats|price_rs|distinct function|strong groups|ok groups   (aliases: ALL, SMB, BIZ, PRO)
+Planners|weekly-planner|Weekly Planner|pdf,docx|149|7-day grid, 3 priorities per day, niche routine slots pre-filled|ALL|
+Planners|daily-hourly-planner|Daily Hourly Planner|pdf|99|hour-by-hour schedule with one must-do block|ALL|
+Planners|monthly-calendar|Monthly Calendar Planner|pdf,xlsx|149|month grid plus deadline list and niche key dates|ALL|
+Planners|goal-90day|90-Day Goal Plan|docx,pdf|199|one goal split into 12 weekly milestones with check-in questions|PRO,students,career,SMB|health,fitness
+Planners|yearly-overview|Yearly Overview and Key Dates|xlsx,pdf|149|12-month strip of dates, busy/slow season notes|SMB,teachers,students,events|PRO
+Planners|shift-planner|Weekly Shift Planner|xlsx|199|who works which shift, auto total hours per person|health,fitness,food,retail,services,transport|trades,property
+Planners|appointment-day-planner|Appointment Day Planner|pdf,docx|149|time-slotted bookings with no-show and reminder-sent columns|health,services,fitness,teachers|freelancers,trades
+Planners|time-block-sheet|Time-Block Schedule|xlsx|149|30-minute blocks with category colour legend and hours-by-category totals|PRO,students,freelancers|SMB,health
+Planners|priority-matrix|Urgent-Important Priority Matrix|pdf,html|129|four-quadrant sorter pre-filled with niche tasks|ALL|
+Planners|project-timeline|Project Timeline (Gantt-lite)|xlsx|249|start date and duration produce bars via conditional formatting|trades,events,freelancers,creators,property,students|SMB,teachers
+Planners|kanban-board|Kanban Board (To Do / Doing / Done)|html|199|single-file clickable board that saves in the browser|PRO,students,freelancers|SMB
+Planners|meeting-agenda-log|Meeting Agenda and Action Log|docx|129|agenda, decisions and an owner/due-date action list|SMB,PRO,teachers|health
+Planners|trip-planner|Trip and Travel Planner|docx,pdf|149|itinerary, bookings, packing and cost split|home,transport,services,events|ALL
+Planners|season-peak-planner|Seasonal Peak Prep Planner|xlsx|249|demand peaks (Eid, Ramadan, wedding, exam season) with prep tasks and lead times|SMB|teachers,fitness,freelancers
+Planners|weekly-reset-review|Weekly Reset and Review Sheet|pdf|99|looks back at the week, sets next week's three focus items|ALL|
+Planners|lesson-week-plan|Weekly Lesson Plan Grid|docx,pdf|149|subject-by-day grid with objective, activity and homework cells|teachers|fitness
+Trackers|habit-30day|30-Day Habit Tracker|xlsx|99|checkbox grid with completion percent and best streak per habit|ALL|
+Trackers|habit-web|Habit Streak Tracker (web)|html|149|browser tracker with streak counter that saves locally|ALL|
+Trackers|goal-progress|Goal Progress Tracker|xlsx|149|target versus actual with percent-complete bars|ALL|
+Trackers|mood-energy|Daily Energy and Focus Log|pdf,xlsx|99|1-5 energy/focus scores to spot the best working hours (not medical)|PRO,students,freelancers,health|home,creators
+Trackers|water-sleep|Sleep and Water Log|pdf|79|nightly sleep hours and glasses of water, 4-week page (not medical)|home,fitness,students|ALL
+Trackers|weight-measure|Body Measurements Log|xlsx|129|weekly weight and tape measures with change formula|fitness|home,health
+Trackers|workout-log|Workout Log|xlsx|149|sets, reps, weight with volume formula and personal bests|fitness|home,students
+Trackers|reading-log|Reading and Book Log|pdf,xlsx|99|titles, pages, rating, takeaway|students,creators,career,teachers|home,freelancers
+Trackers|subscription-tracker|Subscription and Recurring Bills Tracker|xlsx|129|renewal dates, monthly/annual cost total, cancel-by flag|ALL|
+Trackers|task-status-tracker|Task Status Tracker|xlsx|149|owner, status drop-down, due date, overdue flag|BIZ,teachers,students|health,home
+Trackers|time-log-hours|Time Log with Hours and Pay|xlsx|179|start/end times to hours and pay total at your rate|freelancers,creators,trades,services,students|SMB
+Trackers|streak-calendar|Year Streak Wall Calendar|pdf|99|365 dots to colour in for one habit|ALL|
+Trackers|skill-practice-log|Skill Practice Log|xlsx|129|minutes practised, skill, difficulty, running total toward 100 hours|students,creators,freelancers,teachers,career|fitness,trades
+Trackers|saving-challenge|Savings Challenge Tracker|xlsx|129|52-week or 100-envelope style grid that sums the saved amount|home,students,career|ALL
+Trackers|vehicle-log|Vehicle Mileage and Fuel Log|xlsx|179|km, fuel litres, cost, km-per-litre formula|transport,trades,services,freelancers|retail,food
+Budget and Finance|monthly-budget|Monthly Budget Sheet|xlsx|199|niche expense categories, planned versus actual, variance formulas|ALL|
+Budget and Finance|income-expense-ledger|Income and Expense Ledger|xlsx|249|date, category drop-down, in/out, summary by category via SUMIFS|BIZ|health,teachers,home
+Budget and Finance|daily-cash-book|Daily Cash Book (Rokar)|xlsx|199|opening cash, receipts, payments, closing balance each day|retail,food,services,trades,transport|property,events
+Budget and Finance|break-even-calculator|Break-Even Calculator|xlsx,html|199|fixed cost, unit margin, units needed to cover costs|retail,food,services,trades,creators,freelancers|property,events,fitness
+Budget and Finance|pricing-calculator|Pricing and Margin Calculator|xlsx|249|cost, overhead share, markup to selling price and margin percent|retail,food,trades,services,creators|freelancers,events
+Budget and Finance|hourly-rate-calc|Hourly Rate Calculator|xlsx,html|149|target income and billable hours to the hourly rate to charge|freelancers,creators,teachers,trades,services,health|career
+Budget and Finance|udhaar-ledger|Udhaar (Credit) Ledger|xlsx|229|customer credit given, payments received, outstanding balance and aging|retail,food,services,trades,property|transport,events
+Budget and Finance|expense-claim|Expense Claim Form|xlsx,docx|129|dated receipts to category totals for reimbursement|PRO,health,SMB|students
+Budget and Finance|invoice-simple|Simple Invoice Template|xlsx,docx|149|line items, tax %, discount, total in words-free numeric form|BIZ,health,teachers|
+Budget and Finance|quotation-estimate|Quotation / Estimate Template|xlsx,docx|179|itemised quote with validity date and terms|trades,events,services,freelancers,property,creators|retail,food
+Budget and Finance|debt-payoff|Debt Payoff Planner|xlsx|199|balances and monthly payment to months-to-clear and interest total|home,career,students|SMB
+Budget and Finance|household-budget|Family Household Budget|xlsx|199|income, fixed and variable bills, savings target for a family|home|career,students
+Budget and Finance|committee-tracker|Committee (BC/Kameti) Tracker|xlsx|179|members, monthly instalment, payout turn and paid-status grid|home,SMB,career,students|ALL
+Budget and Finance|salary-split|Salary Split Planner|xlsx|129|splits monthly income into needs/wants/savings with your own percentages|career,home,students|ALL
+Budget and Finance|quarterly-tax-prep|Quarterly Income Summary for Tax Prep|xlsx|249|income and expense totals per quarter to hand to your accountant (not tax advice)|freelancers,creators|SMB,teachers
+Budget and Finance|petty-cash|Petty Cash Register|xlsx|149|float, vouchers, running balance and top-up needed|SMB,teachers|health,freelancers
+Checklists|opening-closing|Opening and Closing Checklist|pdf,docx|99|two-column daily routine to open and shut the place|food,retail,services,health,fitness,property,transport|trades,teachers
+Checklists|daily-cleaning-log|Daily Cleaning and Hygiene Log|pdf,docx|129|area, task, time and initials sign-off table|food,health,services,fitness,property|retail,teachers
+Checklists|safety-walkthrough|Safety Walk-Through Checklist|pdf,docx|149|hazards, tools, PPE and first-aid check for the premises|trades,food,fitness,property,services|health,retail
+Checklists|inspection-checklist|Job Site Inspection Checklist|pdf,docx|149|before/after work check with pass/fix columns|trades,property,services|events
+Checklists|launch-checklist|Launch Checklist|pdf,html|149|pre-launch steps for a product, shop, channel or service|creators,freelancers,retail,food,services|students,SMB
+Checklists|new-client-checklist|New Client Setup Checklist|pdf,docx|129|steps to complete when a new customer or client signs up|BIZ,health|teachers
+Checklists|packing-checklist|Packing Checklist|pdf|79|categorised packing list for a trip or event day|home,events,transport,students,career|ALL
+Checklists|moving-checklist|Moving House Checklist|pdf,docx|129|timeline of tasks from 4 weeks before to the first week after a move|home,property,services,students|career
+Checklists|event-day-checklist|Event-Day Checklist|pdf,docx|149|hour-by-hour setup and vendor check|events,food,creators,teachers|SMB
+Checklists|handover-checklist|Shift Handover Checklist|pdf,docx|129|what the outgoing shift must tell the incoming shift|health,food,retail,fitness,property,transport|services,trades
+Checklists|equipment-checklist|Equipment and Tool Checklist|pdf,xlsx|99|tool-by-tool check-out and condition list|trades,creators,fitness,services,events|food
+Checklists|exam-day-checklist|Exam-Day Checklist|pdf|79|night-before and morning-of items|students|teachers
+Checklists|weekly-chores|Weekly Chores Rota|pdf,docx|99|who does which chore on which day|home|property
+Checklists|deep-clean-checklist|Deep Clean Room-by-Room Checklist|pdf,docx|129|room-by-room deep-clean steps|home,services,property,food|health
+Checklists|social-post-checklist|Pre-Publish Content Checklist|pdf,html|99|checks before every post or video goes live|creators,freelancers,retail,food|services
+Checklists|audit-self-check|Monthly Self-Audit Checklist|pdf,xlsx|149|scored checklist of standards you set for yourself|SMB,health,fitness,teachers|
+Business Templates and Forms|sop-template|Standard Operating Procedure (SOP) Template|docx,pdf|199|purpose, steps, owner, tools and checkpoints for one repeatable job|SMB,health,fitness|PRO
+Business Templates and Forms|client-intake-form|Client Intake Form|docx,pdf|149|contact, needs, preferences and consent lines|services,health,fitness,freelancers,creators,teachers,events|property,trades
+Business Templates and Forms|onboarding-welcome-pack|Client Welcome Pack|docx|199|what to expect, timeline, how to reach you, how you work|freelancers,creators,services,trades,events,fitness|teachers
+Business Templates and Forms|feedback-form|Customer Feedback Form|docx,pdf|99|five questions and a comment box with scoring tally|SMB,health,fitness,teachers|creators
+Business Templates and Forms|complaint-log|Complaint and Resolution Log|xlsx,docx|149|issue, date, action, resolved flag, days open formula|SMB,health,teachers|
+Business Templates and Forms|job-card|Job Card / Work Order|docx,pdf|149|one job: fault, parts, labour, charges, customer sign-off|trades,services,transport|retail
+Business Templates and Forms|service-menu|Service Menu and Price List|docx,pdf|149|printable price list layout with categories|services,food,fitness,trades,health,events|retail,creators
+Business Templates and Forms|terms-checklist|Service Terms Checklist (not legal advice)|docx|149|list of points to decide and write down: payment, delays, cancellations|freelancers,creators,services,trades,events,property|teachers
+Business Templates and Forms|rent-receipt|Rent Receipt Book|docx,pdf|99|numbered receipts with month, amount, balance|property|home
+Business Templates and Forms|tenant-record|Tenant Record Sheet|xlsx|179|tenant details, rent, due dates, advance, notice flag|property|
+Business Templates and Forms|employee-roster-sheet|Staff Record Sheet|xlsx|179|staff, role, joining date, pay and leave balance|SMB,health,fitness,teachers|
+Business Templates and Forms|staff-leave-tracker|Staff Leave Tracker|xlsx|179|leave taken versus balance with formulas|SMB,health,fitness,teachers|
+Business Templates and Forms|vendor-list|Supplier and Vendor List|xlsx|129|supplier, items, price, lead time, rating|SMB|creators,freelancers
+Business Templates and Forms|proposal-outline|Proposal Outline|docx|199|problem, scope, timeline, price and next-step sections|freelancers,creators,services,trades,events|teachers,property
+Business Templates and Forms|business-plan-1page|One-Page Business Plan|docx,pdf|149|one-page canvas of customers, offer, costs and goals|SMB,freelancers,creators|career,students
+Business Templates and Forms|monthly-report|Monthly Report Template|docx|149|summary, numbers, wins, issues, next month|SMB,health,fitness,teachers,freelancers|creators
+Business Templates and Forms|waiver-checklist|Consent and Disclaimer Points Sheet (not legal advice)|docx|99|what to put in a consent note for your activity, to review with a professional|fitness,services,events,health|trades
+Sales and Customer|lead-tracker|Lead Tracker|xlsx|179|lead source, stage drop-down, next follow-up and value|BIZ|health,teachers
+Sales and Customer|customer-database|Customer Database|xlsx|149|contacts, birthdays, last order and notes with filters|SMB,health,fitness,teachers,creators|
+Sales and Customer|follow-up-planner|Follow-Up Planner|xlsx|149|overdue-follow-up flags driven by the last-contact date|BIZ,teachers|health
+Sales and Customer|sales-log-commission|Sales Log with Commission|xlsx|199|sales by person with commission formula|retail,food,property,services,trades|events
+Sales and Customer|weekly-sales-summary|Weekly Sales Summary|xlsx|179|daily sales to week total, average and best day|retail,food,services,fitness,transport|trades
+Sales and Customer|order-tracker|Order Tracker (Orders and Delivery)|xlsx|199|order, items, address, courier, status, COD amount|retail,food,creators,freelancers|services
+Sales and Customer|cod-reconciliation|COD Reconciliation Sheet|xlsx|229|dispatched, delivered, returned, cash received and gap|retail,food|creators,freelancers
+Sales and Customer|returns-log|Returns and Refunds Log|xlsx|149|reason, amount, restocked flag, return rate|retail,food|creators
+Sales and Customer|membership-tracker|Membership and Renewal Tracker|xlsx|199|start, expiry, fee, days-to-expiry flag|fitness,teachers,services,health|property,creators
+Sales and Customer|attendance-register|Attendance Register|xlsx|179|names by date, present/absent counts and percent|teachers,fitness,students|services,health
+Sales and Customer|class-fee-tracker|Fee Collection Tracker|xlsx|199|monthly fee paid/unpaid grid with pending total|teachers,fitness,services,property|health
+Sales and Customer|referral-tracker|Referral Tracker|xlsx|129|who referred whom, reward owed and paid|SMB,fitness,creators,freelancers|health,teachers
+Sales and Customer|loyalty-card|Loyalty Stamp Card Printable|pdf|79|10-stamp cards, print and cut|food,retail,services,fitness|
+Sales and Customer|testimonial-collector|Testimonial Request Kit|docx|129|request message plus prompts to get specific feedback|freelancers,creators,services,teachers,fitness,health|trades
+Sales and Customer|pipeline-board|Sales Pipeline Board|html|199|stages board with deal values and stage totals|BIZ|
+Operations and Inventory|stock-sheet|Stock and Reorder Sheet|xlsx|249|opening, in, out, closing stock and reorder flag|retail,food,trades,health,services|events,fitness
+Operations and Inventory|stocktake-sheet|Stocktake Count Sheet|pdf,xlsx|129|printable count sheet with variance versus system|retail,food,trades,health|services
+Operations and Inventory|ingredient-costing|Recipe and Ingredient Costing|xlsx|249|ingredient cost to cost per serving and menu margin|food|events
+Operations and Inventory|wastage-log|Wastage and Spoilage Log|xlsx|149|item, qty, reason, cost lost|food,retail,health|services
+Operations and Inventory|menu-engineering|Menu Item Profit Ranking|xlsx|229|sales count and margin ranked for each menu item|food|
+Operations and Inventory|purchase-order|Purchase Order Form|xlsx,docx|149|items, qty, rate, total, approval line|SMB,health|teachers
+Operations and Inventory|parts-inventory|Spare Parts Inventory|xlsx|199|part, bin location, qty, cost, used-on-job|trades,transport,services|retail
+Operations and Inventory|tool-checkout|Tool Check-Out Register|xlsx|129|who has which tool, when out, when back|trades,services,events,property|fitness
+Operations and Inventory|maintenance-schedule|Maintenance Schedule|xlsx|179|assets with service interval and next-due formula|trades,property,transport,fitness,services,food|health
+Operations and Inventory|equipment-register|Equipment Register|xlsx|149|asset list with purchase date, value and condition|SMB,health,teachers|creators
+Operations and Inventory|delivery-route-log|Delivery Route and Drop Log|xlsx|179|stops, times, cash collected and failed drops|transport,retail,food,services|trades
+Operations and Inventory|fleet-fuel-sheet|Trip Earnings and Fuel Sheet|xlsx|179|per-trip earnings less fuel and costs to net per day|transport|trades
+Operations and Inventory|booking-calendar|Booking Calendar Sheet|xlsx|199|rooms/slots by date with clash warning|property,events,services,fitness,teachers|food
+Operations and Inventory|occupancy-sheet|Occupancy and Rent Collection Sheet|xlsx|199|beds or units, occupied flag, rent due and received|property|
+Operations and Inventory|production-batch-log|Production Batch Log|xlsx|149|batch date, quantity, yield and notes|food,trades,retail,creators|
+Study and Education|study-timetable|Study Timetable|pdf,xlsx|99|weekly slots by subject with exam countdown|students|teachers,career
+Study and Education|exam-revision-tracker|Exam Revision Tracker|xlsx|149|topics by subject with confidence rating and percent revised|students|career,teachers
+Study and Education|assignment-tracker|Assignment and Deadline Tracker|xlsx|149|course, due date, weight, status and days left|students|teachers,career
+Study and Education|gpa-calculator|GPA / Marks Calculator|xlsx|179|credit hours and grades to semester and cumulative GPA|students|teachers
+Study and Education|pomodoro-timer|Pomodoro Study Timer|html|149|25/5 timer with task list and session counter|students,career,freelancers,creators|ALL
+Study and Education|flashcard-sheet|Flashcard Printable Sheet|pdf|79|front/back card grid for cutting|students|teachers,career
+Study and Education|syllabus-tracker|Syllabus Coverage Tracker|xlsx|149|chapters ticked off with percent covered|students,teachers|
+Study and Education|past-paper-log|Past Paper Practice Log|xlsx|149|paper, year, time, score and weak topics|students|career
+Study and Education|mistake-notebook|Mistake Notebook Page|pdf,docx|99|question, my error, the correct method, fix-by date|students|teachers
+Study and Education|thesis-planner|Thesis / Research Planner|xlsx,docx|199|chapters, word counts and supervisor meeting log|students|teachers
+Study and Education|lesson-plan|Lesson Plan Template|docx,pdf|129|objective, materials, activities and assessment|teachers|
+Study and Education|gradebook|Class Gradebook|xlsx|199|marks entry with weighted totals, grade, rank|teachers|students
+Study and Education|parent-meeting-log|Parent Meeting Log|docx,xlsx|129|date, topic, agreed action, follow-up|teachers|
+Study and Education|class-timetable|Class Timetable Builder|xlsx|179|period grid with clash highlighting|teachers|
+Study and Education|study-group-planner|Study Group Planner|docx|99|who covers which topic and when|students|
+Study and Education|vocab-tracker|Vocabulary and Language Tracker|xlsx|129|word, meaning, example, review count|students,career,teachers|home
+Study and Education|scholarship-tracker|Scholarship Application Tracker|xlsx|149|deadlines, documents needed and status|students,career|
+Health Fitness and Meal|meal-planner-week|Weekly Meal Planner|pdf,docx|99|7 days x meals with a shopping-list column|home,fitness,students,health|ALL
+Health Fitness and Meal|grocery-list|Grocery List by Aisle|pdf|79|categorised list to print|home|ALL
+Health Fitness and Meal|recipe-card|Recipe Card Set|pdf,docx|99|printable recipe cards with servings and cost line|home,food|fitness
+Health Fitness and Meal|calorie-log|Food Diary (non-medical)|pdf,xlsx|129|meals logged by time with notes, not dietary advice|fitness,home|students
+Health Fitness and Meal|workout-plan|Weekly Workout Plan|pdf,docx|129|day-by-day exercise grid with sets/reps boxes|fitness|home,students
+Health Fitness and Meal|client-progress-sheet|Client Progress Sheet|xlsx|199|per-client sessions, measures and goal progress|fitness|health
+Health Fitness and Meal|session-package-tracker|Session Package Tracker|xlsx|199|sessions bought versus used with expiry|fitness,health,teachers,services|
+Health Fitness and Meal|class-schedule|Class Schedule Poster|docx,pdf|129|weekly class timetable for display|fitness,teachers|services
+Health Fitness and Meal|medication-reminder|Medicine Reminder Chart (non-medical)|pdf|79|time-of-day tick chart; user enters their own prescribed schedule|home,health|
+Health Fitness and Meal|patient-visit-log|Visit and Follow-Up Log|xlsx|199|visit dates, reason code, follow-up due (no clinical advice)|health|
+Health Fitness and Meal|clinic-daily-register|Daily Patient Register|xlsx,pdf|179|token number, arrival, seen time and fee|health|
+Health Fitness and Meal|ward-round-sheet|Task Round Sheet|pdf,docx|129|per-bed tasks to tick during a round|health|
+Health Fitness and Meal|race-training-plan|Race Training Log|xlsx|179|weekly distance with weekly total and long-run tracker|fitness|home
+Health Fitness and Meal|healthy-habits-board|Healthy Habits Board|pdf|79|one-page habit board with weekly check boxes|home,fitness,students|ALL
+Health Fitness and Meal|iftar-sehri-planner|Ramadan Iftar and Sehri Planner|pdf,docx|129|30-day meal and prep planner|home|food
+Health Fitness and Meal|sports-team-roster|Team Roster and Match Log|xlsx|179|players, attendance, scores and results|fitness|teachers
+Home and Family|chore-chart-kids|Kids Chore Chart|pdf|79|star chart per child per day|home|
+Home and Family|family-calendar|Family Calendar|pdf,xlsx|129|one column per family member for the week|home|
+Home and Family|baby-log|Baby Feeding and Sleep Log|pdf|99|feeds, sleeps and nappies, 7-day page (not medical)|home|health
+Home and Family|vaccination-schedule|Family Document and Date Keeper|xlsx|129|expiry dates for ID, passport, insurance, vaccination cards|home|career,students,transport
+Home and Family|utility-bill-tracker|Utility Bill Tracker|xlsx|149|electricity, gas, water, internet, month by month with change flag|home|property,SMB
+Home and Family|home-maintenance|Home Maintenance Calendar|xlsx,pdf|149|seasonal tasks list: AC service, tank cleaning, pest, etc.|home|property
+Home and Family|renovation-budget|Renovation Budget and Tracker|xlsx|249|room-wise quotes, paid and balance|home|property,trades
+Home and Family|wedding-budget-family|Family Function Budget|xlsx|229|one family event budget with contributions|home|events
+Home and Family|eid-planner|Eid Shopping and Gifts Planner|xlsx,pdf|149|people, gifts, eidi amounts and total|home|retail
+Home and Family|ramadan-budget|Ramadan Budget and Ration Planner|xlsx|179|monthly ration and charity budget|home|
+Home and Family|pet-care-log|Pet Care Log|pdf,xlsx|99|feeding, vet visits, vaccine dates|home|services
+Home and Family|garden-planner|Garden Planner|pdf,xlsx|99|bed layout and sowing calendar notes (you add local dates)|home|
+Home and Family|school-routine|School Morning Routine Chart|pdf|79|step-by-step morning chart for children|home|
+Home and Family|remittance-tracker|Remittance Tracker|xlsx|179|amount sent, rate used, receiver and purpose|home|career
+Home and Family|declutter-plan|30-Day Declutter Plan|pdf|99|one small area per day with before/after tick|home|
+Home and Family|emergency-contacts|Emergency Contacts and Info Sheet|pdf,docx|79|numbers and key info for the household|home|ALL
+Content and Social Media|content-calendar-30|30-Day Content Calendar|xlsx|199|date, platform, format, hook, status, with niche post prompts|creators,SMB,freelancers|teachers,health,fitness
+Content and Social Media|post-idea-bank|Post Idea Bank|docx,pdf|149|120 prompts grouped by purpose, written for the niche|creators,SMB,freelancers,fitness,teachers|health
+Content and Social Media|hashtag-sheet|Hashtag Group Sheet|xlsx|99|reusable hashtag groups by topic with usage tracker|creators,SMB,freelancers|
+Content and Social Media|caption-templates|Caption Template Pack|docx|149|fill-in captions for launches, offers, proofs|creators,SMB,freelancers|
+Content and Social Media|reels-script-planner|Short-Video Script Planner|docx,pdf|149|hook, beats, call-to-action boxes and shot list|creators|SMB,fitness,teachers,freelancers
+Content and Social Media|youtube-planner|YouTube Video Planner|xlsx|179|idea, title options, thumbnail note, publish date, status|creators|teachers,freelancers
+Content and Social Media|podcast-planner|Podcast Episode Planner|docx|149|outline, guest questions, show-notes sections|creators|
+Content and Social Media|analytics-log|Social Analytics Log|xlsx|179|weekly followers, reach, posts, engagement formula|creators,SMB,freelancers|
+Content and Social Media|brand-guide-1page|One-Page Brand Guide|docx,pdf|149|colours, fonts, voice words, do/don't|SMB,creators,freelancers|teachers
+Content and Social Media|collab-tracker|Brand Collaboration Tracker|xlsx|179|brand, deliverables, fee, paid flag, due|creators|freelancers
+Content and Social Media|blog-planner|Blog Post Planner|xlsx|149|keyword, outline status, publish date|creators|freelancers,SMB
+Content and Social Media|story-templates-text|Story Prompt Cards|pdf|99|printable daily story-prompt cards|creators,SMB|
+Content and Social Media|launch-content-plan|Product Launch Content Plan|xlsx|199|14-day pre-launch to post-launch posting plan|creators,SMB,freelancers|
+Content and Social Media|review-request-scripts|Review Request Message Pack|docx|99|polite message templates to ask for reviews|retail,food,services,creators,freelancers,health|
+Career and Resume|resume-sections|Resume Content Worksheet|docx|149|guided prompts to build each resume section (not a design template)|career|students,freelancers
+Career and Resume|job-application-tracker|Job Application Tracker|xlsx|149|company, role, date, stage, follow-up|career|students,freelancers
+Career and Resume|interview-prep|Interview Prep Sheet|docx,pdf|129|question bank with your answer boxes|career|students
+Career and Resume|cover-letter-frame|Cover Letter Frame|docx|99|paragraph-by-paragraph fill-in structure|career|students
+Career and Resume|salary-negotiation-prep|Offer Comparison Sheet|xlsx|149|compares pay, benefits, commute and growth by weight|career|freelancers
+Career and Resume|skills-inventory|Skills and Achievements Inventory|docx|99|lists skills with proof for later use in your CV|career,students,freelancers|teachers
+Career and Resume|networking-tracker|Networking Contact Tracker|xlsx|129|contact, how met, last contact, next step|career,freelancers,creators|students
+Career and Resume|portfolio-planner|Portfolio Project Planner|docx,xlsx|149|picks and describes 5 case studies|freelancers,creators,career,students|
+Career and Resume|gulf-job-docs|Overseas Job Documents Checklist|pdf,xlsx|149|passport, attested degrees, medical, visa steps tracker (check embassy rules)|career|students,trades
+Career and Resume|govt-job-prep|Govt Job Test Prep Planner|xlsx,pdf|149|syllabus grid, mock-test score log|career,students|
+Career and Resume|thirty-60-90|30-60-90 Day Plan|docx|129|plan for the first 90 days of a new job|career|PRO
+Career and Resume|freelance-profile-worksheet|Freelance Profile Worksheet|docx|129|headline, overview and proof prompts for a gig profile|freelancers|career,creators
+Career and Resume|one-on-one-notes|One-on-One Meeting Notes|docx|99|recurring agenda for manager meetings|career|SMB
+Events and Weddings|wedding-checklist|Wedding Checklist|pdf,docx|199|12-month countdown with function-by-function tasks|events|home
+Events and Weddings|wedding-budget|Wedding Budget Planner|xlsx|299|category budget, quotes and paid/balance tracking|events,home|
+Events and Weddings|guest-list|Guest List and RSVP Tracker|xlsx|199|family side, invited, confirmed, headcount formulas|events,home|SMB
+Events and Weddings|seating-plan|Table Seating Planner|xlsx,pdf|179|table capacity check and guest assignment|events|home
+Events and Weddings|function-timeline|Function Timeline (Mehndi/Barat/Walima)|docx,pdf|149|run-order per function with owner and time|events|home
+Events and Weddings|vendor-contact-sheet|Vendor Contact and Payment Sheet|xlsx|179|vendor, advance, balance, due dates|events|home,SMB
+Events and Weddings|event-run-sheet|Event Run Sheet|docx,pdf|179|minute-by-minute schedule with owner|events|food,creators,teachers
+Events and Weddings|decor-brief|Decor Brief Form|docx|149|theme, colours, elements, venue size, budget|events|home
+Events and Weddings|booking-form-event|Event Booking Form|docx,pdf|149|date, venue, guests, package, advance|events,food|services
+Events and Weddings|bridal-appointment-sheet|Bridal Appointment and Trial Sheet|docx,pdf|149|trial, final look and day-of timing|services,events|
+Events and Weddings|party-planner|Birthday Party Planner|pdf,docx|129|guest list, games, food, budget on one pack|events,home|food
+Events and Weddings|catering-quantity|Catering Quantity Calculator|xlsx|229|guest count to dish quantities with your own per-head amounts|food,events|
+Events and Weddings|gift-register|Gift and Salami Register|xlsx|129|who gave what and return-gift planner|events,home|
+Events and Weddings|packing-day-of|Bride/Groom Day-Of Kit List|pdf|79|emergency kit and documents list|events,home|
+Printables for Kids|reward-chart|Reward Chart|pdf|79|sticker chart for one goal|home,teachers|
+Printables for Kids|daily-routine-kids|Kids Daily Routine Cards|pdf|79|picture-free word cards for the routine|home,teachers|
+Printables for Kids|tracing-sheets|Name and Letter Tracing Sheets|pdf|99|dotted letters/names to trace|teachers,home|
+Printables for Kids|maths-drill|Maths Drill Sheets|pdf|99|addition/subtraction/times-table drills with answer key|teachers,home|
+Printables for Kids|reading-log-kids|Kids Reading Log|pdf|79|book, pages, drawing box, rating|teachers,home|
+Printables for Kids|weekly-timetable-kids|Kids Weekly Timetable|pdf|79|colourful school/tuition/play grid|home,teachers|
+Printables for Kids|behaviour-chart|Classroom Behaviour Chart|pdf|79|daily tick chart per student|teachers|
+Printables for Kids|birthday-chart|Class Birthday Chart|pdf|79|month-by-month names|teachers|
+Printables for Kids|homework-planner|Homework Planner for Kids|pdf|79|subject, task, done, parent signature|home,teachers|students
+Printables for Kids|kids-allowance|Pocket Money Tracker|xlsx,pdf|99|earned, saved, spent columns for a child|home|
+Printables for Kids|word-search-maker|Vocabulary Word Search Sheets|pdf|99|puzzle sheets built from your subject vocabulary|teachers,home|
+Printables for Kids|certificate-set|Certificate Set|docx,pdf|129|editable achievement certificates|teachers,fitness|home
+Cheat Sheets and Quick References|process-cheatsheet|Process Cheat Sheet|pdf|99|one-page step list for the niche's core job|ALL|
+Cheat Sheets and Quick References|keyboard-shortcuts|Excel and Office Shortcuts Cheat Sheet|pdf|99|shortcuts grouped for the tasks the niche does most|BIZ,students,career|teachers
+Cheat Sheets and Quick References|formula-cheatsheet|Spreadsheet Formulas for Your Work|pdf,xlsx|149|a dozen formulas with niche examples you can copy|SMB,freelancers,students,career|teachers
+Cheat Sheets and Quick References|message-templates|Customer Message Templates (WhatsApp)|docx|149|ready-to-edit messages for orders, delays, thanks and reminders|retail,food,services,trades,events,creators,freelancers|health,fitness,teachers
+Cheat Sheets and Quick References|glossary-sheet|Plain-Language Glossary|pdf|99|common terms of the niche in simple words|ALL|
+Cheat Sheets and Quick References|questions-to-ask|Questions-to-Ask Cheat Sheet|pdf|99|discovery questions to ask a client, supplier or interviewer|BIZ,career,health|
+Cheat Sheets and Quick References|pricing-factors|Pricing Factors Checklist|pdf|99|list of costs people forget when setting prices|SMB,freelancers,creators|
+Cheat Sheets and Quick References|safety-reminders|Safety Reminder Poster|pdf|79|printable safety reminders for the workplace|trades,food,fitness,services,health|property
+Cheat Sheets and Quick References|unit-conversions|Unit Conversion Cheat Sheet|pdf|79|conversions the niche uses (weights, volumes, areas, marla/kanal)|food,trades,property,home,students|retail
+Cheat Sheets and Quick References|study-techniques|Study Techniques Cheat Sheet|pdf|79|spaced repetition, active recall, Feynman steps on one page|students,teachers|career
+Cheat Sheets and Quick References|time-management|Time Management Cheat Sheet|pdf|79|five methods compared on one page|PRO,students,career|home
+Cheat Sheets and Quick References|first-week-guide|First-Week Guide Sheet|pdf,docx|99|what to do in week one as a beginner in the niche|ALL|
+Cheat Sheets and Quick References|daily-rate-card|Rate Card Template|docx,pdf|129|printable rates and add-ons for display|trades,services,freelancers,creators,events,fitness|teachers
+Cheat Sheets and Quick References|handover-notes|Work Handover Notes Template|docx|99|what the next person needs to take over a job|BIZ,health,teachers|

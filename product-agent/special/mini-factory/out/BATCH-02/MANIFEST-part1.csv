@@ -1,0 +1,101 @@
+slug,title,type_id,niche_id,category,niche,group,format,price_rs,price_usd,content_hash,pakistan
+order-tracker-fabric-cloth-merchant,Order Tracker (Orders and Delivery) for Fabric and Cloth Merchants,order-tracker,fabric-cloth-merchant,Sales and Customer,Fabric/cloth merchant,retail,xlsx,199,0.71,d5ff7b49154d7c5c,1
+cod-reconciliation-frozen-food-seller,COD Reconciliation Sheet for Frozen Food Sellers,cod-reconciliation,frozen-food-seller,Sales and Customer,Frozen food seller,food,xlsx,229,0.82,5f9bf6b86be87c42,1
+customer-database-chai-juice-stall,Customer Database for Chai and Juice Stalls,customer-database,chai-juice-stall,Sales and Customer,Chai/juice stall,food,xlsx,149,0.53,1b0c8f8701358b28,1
+weekly-sales-summary-hardware-shop,Weekly Sales Summary for Hardware Shops,weekly-sales-summary,hardware-shop,Sales and Customer,Hardware shop,retail,xlsx,179,0.64,2b6e9c75c5a46478,1
+returns-log-jewellery-seller,Returns and Refunds Log for Jewellery Sellers,returns-log,jewellery-seller,Sales and Customer,Jewellery seller,retail,xlsx,149,0.53,7fb6c31f022e0fc5,1
+sales-log-commission-auto-workshop,Sales Log with Commission for Auto Workshops,sales-log-commission,auto-workshop,Sales and Customer,Auto workshop,trades,xlsx,199,0.71,657e6773ab1c3dec,1
+membership-tracker-laundry-dry-cleaner,Membership and Renewal Tracker for Laundry and Dry Cleaners,membership-tracker,laundry-dry-cleaner,Sales and Customer,Laundry/dry cleaner,services,xlsx,199,0.71,977e26ee1e3a740a,1
+attendance-register-academy-coaching-centre-owner,Attendance Register for Academy and Coaching Centre Owners,attendance-register,academy-coaching-centre-owner,Sales and Customer,Academy/coaching centre owner,teachers,xlsx,179,0.64,a07eb9f77d5f4b39,1
+lead-tracker-construction-contractor,Lead Tracker for Construction Contractors,lead-tracker,construction-contractor,Sales and Customer,Construction contractor,trades,xlsx,179,0.64,5abdd5c0d9108cd7,1
+class-fee-tracker-cricket-academy-coach,Fee Collection Tracker for Cricket Academy Coaches,class-fee-tracker,cricket-academy-coach,Sales and Customer,Cricket academy coach,fitness,xlsx,199,0.71,4ef7c2714e7210be,1
+order-tracker-mithai-sweets-shop,Order Tracker (Orders and Delivery) for Mithai and Sweets Shops,order-tracker,mithai-sweets-shop,Sales and Customer,Mithai/sweets shop,food,xlsx,199,0.71,005a4beee712b4ae,1
+cod-reconciliation-mobile-accessories-shop,COD Reconciliation Sheet for Mobile Accessories Shops,cod-reconciliation,mobile-accessories-shop,Sales and Customer,Mobile accessories shop,retail,xlsx,229,0.82,a7a1a152ea491368,1
+customer-database-makeup-artist,Customer Database for Makeup Artists,customer-database,makeup-artist,Sales and Customer,Makeup artist,services,xlsx,149,0.53,da4cd9b53c0b1c7f,1
+weekly-sales-summary-mehndi-artist,Weekly Sales Summary for Mehndi Artists,weekly-sales-summary,mehndi-artist,Sales and Customer,Mehndi artist,services,xlsx,179,0.64,55827470616b2af9,1
+returns-log-perfume-attar-seller,Returns and Refunds Log for Perfume and Attar Sellers,returns-log,perfume-attar-seller,Sales and Customer,Perfume/attar seller,retail,xlsx,149,0.53,60a374feacfe99e9,1
+sales-log-commission-property-dealer,Sales Log with Commission for Property Dealers,sales-log-commission,property-dealer,Sales and Customer,Property dealer,property,xlsx,199,0.71,c057e4f01e15f1cf,1
+membership-tracker-cricket-academy-coach,Membership and Renewal Tracker for Cricket Academy Coaches,membership-tracker,cricket-academy-coach,Sales and Customer,Cricket academy coach,fitness,xlsx,199,0.71,25824c08c1544c8b,1
+attendance-register-football-coach,Attendance Register for Football Coaches,attendance-register,football-coach,Sales and Customer,Football coach,fitness,xlsx,179,0.64,57d42d037d8800ab,0
+lead-tracker-packers-and-movers,Lead Tracker for Packers and Movers,lead-tracker,packers-and-movers,Sales and Customer,Packers and movers,services,xlsx,179,0.64,66a396964ab7f731,1
+class-fee-tracker-dietitian-nutritionist,Fee Collection Tracker for Dietitians and Nutritionists,class-fee-tracker,dietitian-nutritionist,Sales and Customer,Dietitian/nutritionist,fitness,xlsx,199,0.71,d3c3732bf07d4361,0
+order-tracker-takeaway-karahi-biryani,Order Tracker (Orders and Delivery) for Karahi and Biryani Takeaways,order-tracker,takeaway-karahi-biryani,Sales and Customer,Takeaway (karahi/biryani),food,xlsx,199,0.71,7130a5cf361fbf86,1
+cod-reconciliation-fabric-cloth-merchant,COD Reconciliation Sheet for Fabric and Cloth Merchants,cod-reconciliation,fabric-cloth-merchant,Sales and Customer,Fabric/cloth merchant,retail,xlsx,229,0.82,ba4ac41c14e5fd62,1
+customer-database-printing-photocopy-shop,Customer Database for Printing and Photocopy Shops,customer-database,printing-photocopy-shop,Sales and Customer,Printing/photocopy shop,services,xlsx,149,0.53,1f530359a9d76f72,1
+weekly-sales-summary-chai-juice-stall,Weekly Sales Summary for Chai and Juice Stalls,weekly-sales-summary,chai-juice-stall,Sales and Customer,Chai/juice stall,food,xlsx,179,0.64,463b82691a889f8a,1
+returns-log-hardware-shop,Returns and Refunds Log for Hardware Shops,returns-log,hardware-shop,Sales and Customer,Hardware shop,retail,xlsx,149,0.53,da79fba7d310ab53,1
+sales-log-commission-real-estate-agent,Sales Log with Commission for Real Estate Agents,sales-log-commission,real-estate-agent,Sales and Customer,Real estate agent,property,xlsx,199,0.71,bba3f97e9e7c827a,1
+membership-tracker-physiotherapist,Membership and Renewal Tracker for Physiotherapists,membership-tracker,physiotherapist,Sales and Customer,Physiotherapist,health,xlsx,199,0.71,d310db0cf8613d4d,0
+attendance-register-yoga-instructor,Attendance Register for Yoga Instructors,attendance-register,yoga-instructor,Sales and Customer,Yoga instructor,fitness,xlsx,179,0.64,9ad8d2e26d810a84,0
+lead-tracker-solar-installer,Lead Tracker for Solar Installers,lead-tracker,solar-installer,Sales and Customer,Solar installer,trades,xlsx,179,0.64,903e03d55935d36d,1
+class-fee-tracker-football-coach,Fee Collection Tracker for Football Coaches,class-fee-tracker,football-coach,Sales and Customer,Football coach,fitness,xlsx,199,0.71,a5b69ff87229a9ba,0
+order-tracker-frozen-food-seller,Order Tracker (Orders and Delivery) for Frozen Food Sellers,order-tracker,frozen-food-seller,Sales and Customer,Frozen food seller,food,xlsx,199,0.71,4192511f90099213,1
+cod-reconciliation-jewellery-seller,COD Reconciliation Sheet for Jewellery Sellers,cod-reconciliation,jewellery-seller,Sales and Customer,Jewellery seller,retail,xlsx,229,0.82,c2e3617b7d35fc38,1
+customer-database-laundry-dry-cleaner,Customer Database for Laundry and Dry Cleaners,customer-database,laundry-dry-cleaner,Sales and Customer,Laundry/dry cleaner,services,xlsx,149,0.53,a27fc83846dfc143,1
+weekly-sales-summary-makeup-artist,Weekly Sales Summary for Makeup Artists,weekly-sales-summary,makeup-artist,Sales and Customer,Makeup artist,services,xlsx,179,0.64,427e63e5448c50c2,1
+returns-log-mobile-accessories-shop,Returns and Refunds Log for Mobile Accessories Shops,returns-log,mobile-accessories-shop,Sales and Customer,Mobile accessories shop,retail,xlsx,149,0.53,0e8c84197712e27a,1
+sales-log-commission-travel-agent,Sales Log with Commission for Travel Agents,sales-log-commission,travel-agent,Sales and Customer,Travel agent,services,xlsx,199,0.71,4f8518644e3e2aa3,1
+membership-tracker-dietitian-nutritionist,Membership and Renewal Tracker for Dietitians and Nutritionists,membership-tracker,dietitian-nutritionist,Sales and Customer,Dietitian/nutritionist,fitness,xlsx,199,0.71,c47ce4b26bf8e0d4,0
+attendance-register-gym-owner,Attendance Register for Gym Owners,attendance-register,gym-owner,Sales and Customer,Gym owner,fitness,xlsx,179,0.64,e2a95d84c6515ad4,0
+staff-leave-tracker-mithai-sweets-shop,Staff Leave Tracker for Mithai and Sweets Shops,staff-leave-tracker,mithai-sweets-shop,Business Templates and Forms,Mithai/sweets shop,food,xlsx,179,0.64,28f7d66037434db4,1
+job-card-auto-workshop,Job Card / Work Order for Auto Workshops,job-card,auto-workshop,Business Templates and Forms,Auto workshop,trades,docx+pdf,149,0.53,c27af75ed79474cf,1
+tenant-record-property-dealer,Tenant Record Sheet for Property Dealers,tenant-record,property-dealer,Business Templates and Forms,Property dealer,property,xlsx,179,0.64,c6c7c29aef8e54a6,1
+rent-receipt-real-estate-agent,Rent Receipt Book for Real Estate Agents,rent-receipt,real-estate-agent,Business Templates and Forms,Real estate agent,property,docx+pdf,99,0.35,f702e2620e876eee,1
+sop-template-car-rental-owner,Standard Operating Procedure (SOP) Template for Car Rental Owners,sop-template,car-rental-owner,Business Templates and Forms,Car-rental owner,transport,docx+pdf,199,0.71,e7bdd5478c3487e7,1
+client-intake-form-mehndi-artist,Client Intake Form for Mehndi Artists,client-intake-form,mehndi-artist,Business Templates and Forms,Mehndi artist,services,docx+pdf,149,0.53,481bd67ec1804dd1,1
+feedback-form-construction-contractor,Customer Feedback Form for Construction Contractors,feedback-form,construction-contractor,Business Templates and Forms,Construction contractor,trades,docx+pdf,99,0.35,37996fe9e9066dee,1
+complaint-log-courier-agent,Complaint and Resolution Log for Courier Agents,complaint-log,courier-agent,Business Templates and Forms,Courier agent,services,xlsx,149,0.53,b7ad1a23b7cdd907,1
+service-menu-packers-and-movers,Service Menu and Price List for Packers and Movers,service-menu,packers-and-movers,Business Templates and Forms,Packers and movers,services,docx+pdf,149,0.53,780ba0a929fb84a6,1
+staff-leave-tracker-hardware-shop,Staff Leave Tracker for Hardware Shops,staff-leave-tracker,hardware-shop,Business Templates and Forms,Hardware shop,retail,xlsx,179,0.64,cd98f406904b4382,1
+job-card-printing-photocopy-shop,Job Card / Work Order for Printing and Photocopy Shops,job-card,printing-photocopy-shop,Business Templates and Forms,Printing/photocopy shop,services,docx+pdf,149,0.53,73e2d5d686b7d156,1
+tenant-record-real-estate-agent,Tenant Record Sheet for Real Estate Agents,tenant-record,real-estate-agent,Business Templates and Forms,Real estate agent,property,xlsx,179,0.64,cd1eb6c1b860f6d1,1
+rent-receipt-property-dealer,Rent Receipt Book for Property Dealers,rent-receipt,property-dealer,Business Templates and Forms,Property dealer,property,docx+pdf,99,0.35,82cc7ef6066335e1,1
+sop-template-delivery-rider,Standard Operating Procedure (SOP) Template for Delivery Riders,sop-template,delivery-rider,Business Templates and Forms,Delivery rider,transport,docx+pdf,199,0.71,cee8c92b2bf387ca,1
+client-intake-form-travel-agent,Client Intake Form for Travel Agents,client-intake-form,travel-agent,Business Templates and Forms,Travel agent,services,docx+pdf,149,0.53,4ec330ed87f2efb3,1
+feedback-form-perfume-attar-seller,Customer Feedback Form for Perfume and Attar Sellers,feedback-form,perfume-attar-seller,Business Templates and Forms,Perfume/attar seller,retail,docx+pdf,99,0.35,4bf97641f76c260b,1
+complaint-log-school-van-driver,Complaint and Resolution Log for School Van Drivers,complaint-log,school-van-driver,Business Templates and Forms,School van driver,transport,xlsx,149,0.53,2579d89254b8ba9f,1
+service-menu-solar-installer,Service Menu and Price List for Solar Installers,service-menu,solar-installer,Business Templates and Forms,Solar installer,trades,docx+pdf,149,0.53,1cc411e90515c3a2,1
+staff-leave-tracker-laundry-dry-cleaner,Staff Leave Tracker for Laundry and Dry Cleaners,staff-leave-tracker,laundry-dry-cleaner,Business Templates and Forms,Laundry/dry cleaner,services,xlsx,179,0.64,9bed24abb390721a,1
+job-card-solar-installer,Job Card / Work Order for Solar Installers,job-card,solar-installer,Business Templates and Forms,Solar installer,trades,docx+pdf,149,0.53,169c9163af56ea98,1
+tenant-record-landlord-rental-owner,Tenant Record Sheet for Landlords,tenant-record,landlord-rental-owner,Business Templates and Forms,Landlord/rental owner,property,xlsx,179,0.64,8fc28b53fdebd278,1
+rent-receipt-hostel-owner,Rent Receipt Book for Hostel Owners,rent-receipt,hostel-owner,Business Templates and Forms,Hostel owner,property,docx+pdf,99,0.35,c55cf4cc1aae452f,1
+sop-template-rickshaw-driver,Standard Operating Procedure (SOP) Template for Rickshaw Drivers,sop-template,rickshaw-driver,Business Templates and Forms,Rickshaw driver,transport,docx+pdf,199,0.71,385d3782c6cdf64e,1
+client-intake-form-makeup-artist,Client Intake Form for Makeup Artists,client-intake-form,makeup-artist,Business Templates and Forms,Makeup artist,services,docx+pdf,149,0.53,0feba27d34464747,1
+feedback-form-takeaway-karahi-biryani,Customer Feedback Form for Karahi and Biryani Takeaways,feedback-form,takeaway-karahi-biryani,Business Templates and Forms,Takeaway (karahi/biryani),food,docx+pdf,99,0.35,366f1ff3317e2a85,1
+complaint-log-car-rental-owner,Complaint and Resolution Log for Car Rental Owners,complaint-log,car-rental-owner,Business Templates and Forms,Car-rental owner,transport,xlsx,149,0.53,038260cd0d5c5960,1
+service-menu-auto-workshop,Service Menu and Price List for Auto Workshops,service-menu,auto-workshop,Business Templates and Forms,Auto workshop,trades,docx+pdf,149,0.53,ddbbc7c6e2f995f3,1
+staff-leave-tracker-gp-family-clinic,Staff Leave Tracker for Family Clinics,staff-leave-tracker,gp-family-clinic,Business Templates and Forms,GP/family clinic,health,xlsx,179,0.64,81e2da76f7135bce,1
+occupancy-sheet-landlord-rental-owner,Occupancy and Rent Collection Sheet for Landlords,occupancy-sheet,landlord-rental-owner,Operations and Inventory,Landlord/rental owner,property,xlsx,199,0.71,8badc5e0271c1417,1
+maintenance-schedule-truck-transport-owner,Maintenance Schedule for Truck and Transport Owners,maintenance-schedule,truck-transport-owner,Operations and Inventory,Truck/transport owner,transport,xlsx,179,0.64,a44cb76a029a5fe6,1
+tool-checkout-landlord-rental-owner,Tool Check-Out Register for Landlords,tool-checkout,landlord-rental-owner,Operations and Inventory,Landlord/rental owner,property,xlsx,129,0.46,53695a0b94087fba,1
+stock-sheet-chai-juice-stall,Stock and Reorder Sheet for Chai and Juice Stalls,stock-sheet,chai-juice-stall,Operations and Inventory,Chai/juice stall,food,xlsx,249,0.89,2518f354d149d0fc,1
+occupancy-sheet-hostel-owner,Occupancy and Rent Collection Sheet for Hostel Owners,occupancy-sheet,hostel-owner,Operations and Inventory,Hostel owner,property,xlsx,199,0.71,0babaf729d262311,1
+maintenance-schedule-delivery-rider,Maintenance Schedule for Delivery Riders,maintenance-schedule,delivery-rider,Operations and Inventory,Delivery rider,transport,xlsx,179,0.64,444b7df783455eed,1
+tool-checkout-mobile-repair-shop,Tool Check-Out Register for Mobile Repair Shops,tool-checkout,mobile-repair-shop,Operations and Inventory,Mobile repair shop,trades,xlsx,129,0.46,7471d9a63a339eac,1
+stock-sheet-fabric-cloth-merchant,Stock and Reorder Sheet for Fabric and Cloth Merchants,stock-sheet,fabric-cloth-merchant,Operations and Inventory,Fabric/cloth merchant,retail,xlsx,249,0.89,595fe1e9ea348692,1
+occupancy-sheet-guest-house-hotel,Occupancy and Rent Collection Sheet for Guest Houses and Hotels,occupancy-sheet,guest-house-hotel,Operations and Inventory,Guest house/hotel,property,xlsx,199,0.71,34506423c5a11c1d,0
+maintenance-schedule-rickshaw-driver,Maintenance Schedule for Rickshaw Drivers,maintenance-schedule,rickshaw-driver,Operations and Inventory,Rickshaw driver,transport,xlsx,179,0.64,d2ed1eb96277421f,1
+tool-checkout-home-cleaning-service,Tool Check-Out Register for Home Cleaning Services,tool-checkout,home-cleaning-service,Operations and Inventory,Home cleaning service,services,xlsx,129,0.46,36580c880ed2d520,0
+stock-sheet-frozen-food-seller,Stock and Reorder Sheet for Frozen Food Sellers,stock-sheet,frozen-food-seller,Operations and Inventory,Frozen food seller,food,xlsx,249,0.89,54afa37c531b7921,1
+maintenance-schedule-school-van-driver,Maintenance Schedule for School Van Drivers,maintenance-schedule,school-van-driver,Operations and Inventory,School van driver,transport,xlsx,179,0.64,772c4cb75a9c63d1,1
+tool-checkout-electrician,Tool Check-Out Register for Electricians,tool-checkout,electrician,Operations and Inventory,Electrician,trades,xlsx,129,0.46,48059fdb8caa8edd,0
+stock-sheet-jewellery-seller,Stock and Reorder Sheet for Jewellery Sellers,stock-sheet,jewellery-seller,Operations and Inventory,Jewellery seller,retail,xlsx,249,0.89,7a78c7439c459a5d,1
+seating-plan-couple-planning-wedding,Table Seating Planner for Couples Planning a Wedding,seating-plan,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,179,0.64,11084b4e29b6b92f,1
+gift-register-eid-planner,Gift and Salami Register for Eid Planners,gift-register,eid-planner,Events and Weddings,Eid planner,home,xlsx,129,0.46,1c4250edfce359d8,1
+catering-quantity-mithai-sweets-shop,Catering Quantity Calculator for Mithai and Sweets Shops,catering-quantity,mithai-sweets-shop,Events and Weddings,Mithai/sweets shop,food,xlsx,229,0.82,7f8e6914d3e4d481,1
+party-planner-event-decorator,Birthday Party Planner for Event Decorators,party-planner,event-decorator,Events and Weddings,Event decorator,events,pdf+docx,129,0.46,87762e8f9841a18c,1
+bridal-appointment-sheet-mehndi-artist,Bridal Appointment and Trial Sheet for Mehndi Artists,bridal-appointment-sheet,mehndi-artist,Events and Weddings,Mehndi artist,services,docx+pdf,149,0.53,14ee2f54073b9987,1
+booking-form-event-dj-sound-hire,Event Booking Form for DJs and Sound Hire,booking-form-event,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,149,0.53,3f1d681bc5c0c53b,0
+event-run-sheet-dj-sound-hire,Event Run Sheet for DJs and Sound Hire,event-run-sheet,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,179,0.64,c2bbb36ceb6e03db,0
+function-timeline-dj-sound-hire,Function Timeline for DJs and Sound Hire,function-timeline,dj-sound-hire,Events and Weddings,DJ/sound hire,events,docx+pdf,149,0.53,ed17b611e3d6e1ce,0
+vendor-contact-sheet-dj-sound-hire,Vendor Contact and Payment Sheet for DJs and Sound Hire,vendor-contact-sheet,dj-sound-hire,Events and Weddings,DJ/sound hire,events,xlsx,179,0.64,d360ab9bb361dd78,0
+seating-plan-marquee-banquet-owner,Table Seating Planner for Marquee and Banquet Owners,seating-plan,marquee-banquet-owner,Events and Weddings,Marquee/banquet owner,events,xlsx,179,0.64,2ef82c9cc3748717,1
+gift-register-couple-planning-wedding,Gift and Salami Register for Couples Planning a Wedding,gift-register,couple-planning-wedding,Events and Weddings,Couple planning wedding,events,xlsx,129,0.46,4c481831500c5c02,1
+catering-quantity-home-chef-tiffin-service,Catering Quantity Calculator for Home Chefs and Tiffin Services,catering-quantity,home-chef-tiffin-service,Events and Weddings,Home chef/tiffin service,food,xlsx,229,0.82,41bf6485bde259fb,1
+party-planner-joint-family-household,Birthday Party Planner for Joint Families,party-planner,joint-family-household,Events and Weddings,Joint-family household,home,pdf+docx,129,0.46,c3c0546d08a5c40b,1
+bridal-appointment-sheet-makeup-artist,Bridal Appointment and Trial Sheet for Makeup Artists,bridal-appointment-sheet,makeup-artist,Events and Weddings,Makeup artist,services,docx+pdf,149,0.53,6dbdbfa536e716ed,1
+seating-plan-wedding-planner,Table Seating Planner for Wedding Planners,seating-plan,wedding-planner,Events and Weddings,Wedding planner,events,xlsx,179,0.64,cb6b79d3ed2e80dc,1
+gift-register-wedding-planner,Gift and Salami Register for Wedding Planners,gift-register,wedding-planner,Events and Weddings,Wedding planner,events,xlsx,129,0.46,305960b9bdd3223c,1
+catering-quantity-caterer,Catering Quantity Calculator for Caterers,catering-quantity,caterer,Events and Weddings,Caterer,food,xlsx,229,0.82,1e5962592f55b7e1,1
+party-planner-parent-of-school-kids,Birthday Party Planner for Parents of School Kids,party-planner,parent-of-school-kids,Events and Weddings,Parent of school kids,home,pdf+docx,129,0.46,1e773302eb3f0719,0
+bridal-appointment-sheet-beauty-parlour,Bridal Appointment and Trial Sheet for Beauty Parlours,bridal-appointment-sheet,beauty-parlour,Events and Weddings,Beauty parlour,services,docx+pdf,149,0.53,22687a3e1bda3c8b,1
