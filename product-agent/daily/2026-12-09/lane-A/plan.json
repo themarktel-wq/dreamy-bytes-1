@@ -1,0 +1,352 @@
+[
+ {
+  "id": "d20261209-A01",
+  "niche": "home cleaning services",
+  "type": "single-file-html-app-or-builder",
+  "name": "KeyKeeper: Client Key Tag and Access Method Register with Check-Out Log",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Register of which key tag or access method (lockbox, key tag number, doorman, client home) each cleaning client uses, with a check-out/return log per cleaner; stores no alarm codes or passwords.",
+  "persona": "Owner or office manager of a 3-20 cleaner maid company.",
+  "pain_points": [
+   "Keys lost or unreturned",
+   "Nobody knows who holds a key",
+   "Access notes in texts"
+  ],
+  "pitch_points": [
+   "Key tag register",
+   "Who has which key",
+   "Return reminders"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Clients (name, address, access method type, key tag no., key holder, notes: warning banner NEVER store alarm codes or passwords here). Keys (tag no, client, status in office/with cleaner/with client). Log (date, tag, cleaner, out/in, time). Calc: keys out overnight list, days out, keys per cleaner, keys never returned after N days (user-set). Tests: status transitions, overnight list. Phone-width check. README: admin only; security practices are the owner's. Evidence H3 (no sources found on key control: concept is a gap-fill, confidence medium).",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A02",
+  "niche": "home cleaning services",
+  "type": "excel-google-sheets-template",
+  "name": "Supply Cost per Clean Sheet (products, consumables, restock and waste)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Sheet that turns monthly supply purchases and clean counts into supply cost per clean and percent of revenue by job type, with restock reminders and a waste/over-ordering flag against the owner's own limit.",
+  "persona": "Owner pricing cleans and watching costs.",
+  "pain_points": [
+   "Supply spend creeps up",
+   "Cost per clean unknown",
+   "Cleaners buy their own supplies"
+  ],
+  "pitch_points": [
+   "Supply cost per clean",
+   "Percent of revenue",
+   "Over-order flag"
+  ],
+  "spec": "Sheets: Supplies (item, unit cost, units per pack, packs per month, avg uses per clean), Purchases (date, item, qty, cost, buyer), Cleans (month, job type, count, revenue), Calc (supply cost per clean = purchases/cleans, % revenue, by job type via weights), Dashboard (flag if % > user limit; context only: one vendor page suggests 2-5% healthy and >6% over-ordering, unverified H3; Housecall Pro example $15 supplies and fuel per $160 clean H3). 6 months SAMPLE. Verify recalc and expected values.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261209-A03",
+  "niche": "home cleaning services",
+  "type": "single-file-html-app-or-builder",
+  "name": "SameCleaner: Cleaner-Client Pairing, Cover and Change Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Tool that records which cleaner serves each recurring client, flags clients whose cleaner changed recently, logs cover visits and complaints after changes, and shows pairing stability per cleaner.",
+  "persona": "Scheduler or owner of a residential cleaning company.",
+  "pain_points": [
+   "Clients leave after a cleaner change",
+   "Cover visits uncounted",
+   "No pairing history"
+  ],
+  "pitch_points": [
+   "Change flags",
+   "Cover count",
+   "Complaint after change"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Clients (name, frequency, assigned cleaner, since date), Cleaners, Visits (date, client, cleaner, cover Y/N), Complaints (date, client, text, resolved), Changes auto-detected when cleaner differs from previous visit. Calc: changes per client in last N weeks (user-set), pairing tenure in weeks per cleaner, cover rate = cover visits/visits, complaints within 14 days after a change. Views: change watch list, cleaner stability table. Tests: change detection, tenure, cover rate. Evidence H3 (homeowners want same cleaner), H2.",
+  "score_40": 25,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261209-A04",
+  "niche": "home cleaning services",
+  "type": "excel-google-sheets-template",
+  "name": "Monthly Attrition and Cancellation Notice Calculator",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Calculator for recurring clients: attrition rate (cancellations in month / clients at start), revenue lost per cancellation, late-cancellation fee at the owner's notice window and net effect on monthly recurring revenue.",
+  "persona": "Owner of a recurring-client cleaning business.",
+  "pain_points": [
+   "Attrition unmeasured",
+   "Cancellation policy inconsistent",
+   "Revenue forecast shaky"
+  ],
+  "pitch_points": [
+   "Attrition rate",
+   "Fee calculator",
+   "MRR trend"
+  ],
+  "spec": "Sheets: Clients (start/end dates, frequency, price per visit), Months (starting clients, cancellations, new, MRR), Policy (notice hours user-set e.g. 24-48 as editable example H2, fee % or flat), Calc (attrition = cancellations/starting clients, MRR change, late-cancel fee for entered cancel time, 12-month trend). Instructions: policy is the owner's; not legal advice. 12 months SAMPLE. Verify recalc and expected values. Evidence H2.",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A05",
+  "niche": "plumbers",
+  "type": "single-file-html-app-or-builder",
+  "name": "VanStock: Truck Parts Inventory, Reorder and Markup Calculator",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Per-van parts list with quantities, minimums, supplier cost and the owner's markup rule so techs log parts used, the office sees reorder needs and each job's parts line is priced consistently.",
+  "persona": "Owner or office manager of a 1-8 van plumbing company.",
+  "pain_points": [
+   "Parts missing on the truck",
+   "Markup applied by feel",
+   "Supplier prices change"
+  ],
+  "pitch_points": [
+   "Reorder list",
+   "Markup rule",
+   "Parts used per job"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Parts (SKU/name, unit cost, markup % rule by cost band user-set, min qty, van qty by van), Jobs usage log (date, job ref, van, part, qty), calc: sell price = cost x (1+markup), reorder list = qty < min per van, parts margin per job, stock value. Import supplier price CSV updates cost and shows price change %. Tests: markup bands, reorder, price import. Phone-width check. README: no technical or code content. Evidence M2 (fixture cost +28.4%).",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A06",
+  "niche": "plumbers",
+  "type": "single-file-html-app-or-builder",
+  "name": "CallbackLog: Return Visit, Warranty and Unpaid Rework Tracker",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Log that separates paid repeat visits from unpaid callbacks and warranty work, shows the labour and parts cost of rework per month and per job type and lists addresses that keep coming back.",
+  "persona": "Owner of a small plumbing company.",
+  "pain_points": [
+   "Unpaid return visits hide in the schedule",
+   "Rework cost unknown",
+   "No warranty record"
+  ],
+  "pitch_points": [
+   "Rework cost",
+   "Repeat address list",
+   "Warranty dates"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Jobs (date, ref, address, type, price, warranty days user-set), Return visits (date, original job ref, reason text, paid Y/N, hours, parts cost). Calc: rework cost = hours x labour rate + parts, rework % of revenue, repeat addresses (2+ returns in N days), warranty active flag by date. Tests: cost sums, repeat detection, warranty flags. Phone-width check. README: not legal advice; warranty terms are the owner's. Evidence M2 (no callback data found).",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261209-A07",
+  "niche": "plumbers",
+  "type": "single-file-html-app-or-builder",
+  "name": "QuoteTiers: Good-Better-Best On-Site Quote with Margin Floor",
+  "price_usd": 35,
+  "price_pkr": 9800,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "On-site quote builder where the owner enters parts and hours for three option levels, sets a minimum margin and the tool shows the lowest price allowed and a printable three-column quote.",
+  "persona": "Plumber quoting in the customer's home.",
+  "pain_points": [
+   "Underquoting under pressure",
+   "Options built by hand",
+   "Margin forgotten on small jobs"
+  ],
+  "pitch_points": [
+   "Margin floor",
+   "Three options",
+   "Printable quote"
+  ],
+  "spec": "Single-file HTML. Rates (labour per hour, trip fee, minimum charge, tax %), parts lines per option (qty x cost with markup), hours per option, margin floor % (user-set). Calc: cost = parts + labour hours x labour cost; price = max(minimum charge, cost/(1-floor)) + trip; margin shown; warning below floor. Print quote with three columns, valid-until date, deposit line. Quote log CSV. Tests: floor math, minimum charge, tax. Overlap note: differs from FlatRate Builder (11-27) which builds a pricebook from billable hours. Evidence M1, M2.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261209-A08",
+  "niche": "plumbers",
+  "type": "excel-google-sheets-template",
+  "name": "After-Hours and Emergency Call-Out Rate Sheet",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Sheet that computes call-out, after-hours and weekend pricing from labour cost, on-call pay and expected utilisation so the owner knows the emergency premium needed to cover on-call time.",
+  "persona": "Owner offering emergency plumbing.",
+  "pain_points": [
+   "Premium rates guessed",
+   "On-call cost uncovered",
+   "Overtime not priced"
+  ],
+  "pitch_points": [
+   "Premium rate",
+   "On-call cost per week",
+   "Break-even call-outs"
+  ],
+  "spec": "Sheets: Inputs (labour cost per hour, on-call stipend per week/night user-set, overtime multiplier user-set, van/fuel per call, expected after-hours calls per week), Calc (cost per call-out = on-call stipend/ calls + OT labour + fuel, price needed for target margin, premium % over standard rate, break-even calls per week), Scenarios (calls 2-12). 3 sample setups SAMPLE. Verify recalc and expected values. Evidence M2 (margins 2-8% median).",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A09",
+  "niche": "plumbers",
+  "type": "excel-google-sheets-template",
+  "name": "Supplier Price Change and Re-Price Tracker",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Sheet that logs supplier price lists over time, shows percent change per item and category, and flags which of the owner's standard prices (parts lines, packages) now fall under the target margin.",
+  "persona": "Owner of a plumbing company buying from 1-3 suppliers.",
+  "pain_points": [
+   "Costs rose but sell prices did not",
+   "No price history",
+   "Margins quietly erode"
+  ],
+  "pitch_points": [
+   "Change % per item",
+   "Re-price list",
+   "Margin check"
+  ],
+  "spec": "Sheets: Items (SKU, name, category, current sell price, target margin user-set), Prices (date, SKU, supplier, cost), Calc (latest vs previous cost % change via lookup, current margin = (sell-cost)/sell, re-price flag if below target, suggested sell = cost/(1-target)), Summary (average change by category, count flagged). 40 items 3 dates SAMPLE. Verify recalc and expected values. Evidence M2 (fixtures +28.4% per IBISWorld, context only).",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A10",
+  "niche": "electricians (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Electrical Job Estimate vs Actual Cost Tracker (admin only)",
+  "price_usd": 24,
+  "price_pkr": 6720,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "Sheet that compares each job's estimated hours and materials to actuals, shows variance by job type and rolls up gross margin so the owner learns which job types are underquoted.",
+  "persona": "Owner of a 2-15 person electrical contractor.",
+  "pain_points": [
+   "Jobs run over unseen",
+   "Estimates not learned from",
+   "Per-user suites cost too much"
+  ],
+  "pitch_points": [
+   "Variance by job type",
+   "Margin per job",
+   "Lessons list"
+  ],
+  "spec": "Sheets: Jobs (id, type, customer, quoted price, est hours, est materials), Actuals (job id, hours by worker, materials cost, other), Calc (labour cost = hours x rate user-set, variance %, gross margin $ and %), Summary (by job type averages, worst 5 variances). No code or technical content. 25 jobs SAMPLE. Verify recalc and expected values. Evidence E1 (job costing disputed in suites), E2.",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A11",
+  "niche": "electricians (admin only)",
+  "type": "excel-google-sheets-template",
+  "name": "Apprentice Hours and Training Log (owner-entered, admin only)",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Log for apprentices' on-the-job hours and classroom training dates with totals to date, supervisor sign-off date columns and a summary printable for the apprentice's records; requirements are the owner's own.",
+  "persona": "Electrical contractor with 1-6 apprentices.",
+  "pain_points": [
+   "Hours tracked in notebooks",
+   "Records needed for licensing paperwork",
+   "No overview"
+  ],
+  "pitch_points": [
+   "Hours to date",
+   "Training dates",
+   "Printable summary"
+  ],
+  "spec": "Sheets: Apprentices (name, start date, target hours user-set from their programme), Hours (date, apprentice, hours, job ref, supervisor initials text), Training (date, topic, hours), Summary (total OJT hours, % of target, training hours, last entry date, weeks since last entry), Print. Instructions: programme and licensing rules vary; not compliance advice. 3 apprentices SAMPLE. Verify recalc. Evidence E2 (apprentice counts).",
+  "score_40": 24,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A12",
+  "niche": "electricians (admin only)",
+  "type": "single-file-html-app-or-builder",
+  "name": "ExtraWork: Change Order and Extra Work Authorisation Log (admin only)",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Form and log for extra work requested on site: description, price effect, customer signature box and status, with totals of approved vs unbilled extras per job so nothing is done unpaid.",
+  "persona": "Electrical contractor owner or foreman.",
+  "pain_points": [
+   "Extras done without paperwork",
+   "Unbilled extras",
+   "Disputes at invoice"
+  ],
+  "pitch_points": [
+   "Signed extras",
+   "Unbilled list",
+   "Per-job totals"
+  ],
+  "spec": "Single-file HTML (localStorage, CSV). Jobs, extras (date, job, description text, hours est, materials est, price, status requested/approved/declined/invoiced, signature canvas, signer name). Calc: approved not invoiced total, per-job extras %, aging. Print authorisation form. Tests: totals, aging, status flow. README: not legal advice; contract terms are the owner's. Evidence E1 (change orders in suites cost extra).",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A13",
+  "niche": "electricians (admin only)",
+  "type": "single-file-html-app-or-builder",
+  "name": "FieldTool Cost Compare: Per-User vs Flat Software Cost Calculator for Trades",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Calculator for plumbers and electricians comparing total yearly cost of per-user field software tiers against flat-fee tools using the owner's crew size, add-ons and payment volume, with published prices only as editable examples.",
+  "persona": "Owner of a small trades firm considering software.",
+  "pain_points": [
+   "Per-user prices grow with crew",
+   "Add-ons and processing hidden",
+   "Conflicting price pages"
+  ],
+  "pitch_points": [
+   "Total yearly cost",
+   "Break-even crew size",
+   "Editable price table"
+  ],
+  "spec": "Single-file HTML. Tool rows (name, monthly base, per-user, add-ons, payment processing % user-set, annual discount %), crew size and growth, card volume per month. Calc: yearly cost per tool, cost per tech, crew size where tools cross, 3-year projection. Defaults left empty or marked EXAMPLE from E1/M1 with VERIFY label and source dates. Tests: crossing point, processing fee, annual discount. Phone-width check. Evidence E1, M1.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-A14",
+  "niche": "electricians (admin only)",
+  "type": "n8n-workflows",
+  "name": "Weekly Job Margin Digest Flow (n8n)",
+  "price_usd": 39,
+  "price_pkr": 10920,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "n8n workflow that reads the job cost sheet each week, finds jobs over budget or below target margin and builds a digest message for the owner with a dry-run mode.",
+  "persona": "Trades owner with a job cost sheet.",
+  "pain_points": [
+   "Manual weekly review",
+   "Over-budget jobs noticed late",
+   "Digest by hand"
+  ],
+  "pitch_points": [
+   "Weekly digest",
+   "Over-budget list",
+   "Dry-run safe"
+  ],
+  "spec": "n8n JSON workflow: Schedule -> read sheet rows (Google Sheets/CSV node, credential placeholders) -> Code node variance and margin computation -> filter over threshold (set node) -> compose digest text -> email/Slack placeholder nodes disabled by default; dry-run logs only. Tests with tools/n8n sim.js on sample rows. README: connect accounts yourself. Evidence E2 (margin pressure), E1.",
+  "score_40": 24,
+  "confidence": "low"
+ }
+]

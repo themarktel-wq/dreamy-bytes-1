@@ -1,0 +1,11 @@
+# Research: electricians (small electrical contractors), lane A, 2026-12-09
+Admin and costing tools only: no electrical code, safety, wiring or load-calculation content.
+| # | Claim | URL | Type | Conf. |
+|---|---|---|---|---|
+| E1 | Software prices conflict: Jobber tiers $129/$249/$449 (one roundup) vs $149/$229/$399; Housecall Pro $59/mo annual, $79 monthly, Essentials $189/mo up to 5 users, MAX $299; Workiz, FieldEdge, ServiceTitan quote-based; per-user pricing gets expensive as crews grow, add-ons billed separately; job-costing quality disputed by reviewers; Projul no per-user pricing (vendor). | https://www.quo.com/blog/electrical-business-software/ ; https://www.simprogroup.com/blog/best-electrical-job-management-software ; https://www.guideflow.com/blog/electrical-contractor-software ; https://projul.com/blog/streamline-your-electrical-estimating-process | quant | Low-Med |
+| E2 | Industry: ~68,644 merit shop electrical firms (81% of contractors, IEC 2025 study); 49,150 new apprentices, 35,340 active apprentices (2025); IBISWorld revenue ~$312.2bn 2025 (CAGR 3.7%); top-50 combined revenue $80.4bn (+~35%, data centers); tariffs/inflation/supply-chain margin pressure (EC&M 2025); top performers 20%+ net margin (vendor blog). No licence-renewal or material-price series found. | https://ieci.org/wp-content/uploads/2026/06/IEC-Economic-Impact_2026.pdf ; https://www.ibisworld.com/united-states/market-research-reports/electricians-industry/ ; https://www.ecmweb.com/top-50-electrical-contractors/article/55404067/data-center-buildout-fuels-revenue-blowout-ecms-2026-top-50-electrical-contractors-special-report ; https://simprogroup.com/blog/electrical-industry-statistics-2026 | quant | Med-Low |
+## Gaps (honest)
+- No Reddit/forum threads, no Meta Ad Library, no change-order or job-costing benchmark, no licensing data; WebFetch unavailable.
+- Gate: sources 2 groups; quantitative E1-E2; gap: per-job estimate-vs-actual with change-order authorisation at low one-time price vs per-user suites. Passes at Low-Med.
+## Persona
+Owner of a 2-15 person electrical contracting firm; trigger: extra work done without paperwork, jobs finishing over budget, apprentice hours not tracked.
