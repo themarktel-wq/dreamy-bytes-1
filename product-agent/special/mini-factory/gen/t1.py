@@ -14,6 +14,8 @@ def cyc(l, i): return l[i % len(l)]
 def tbl(rows): return rows
 CHK = '☐'
 
+WED_SERV = ['Venue / hall', 'Caterer', 'Decorator', 'Photographer', 'Makeup and mehndi artist', 'Tailor', 'Transport', 'Cards printing']
+def EV_(n): return WED_SERV if n['group'] == 'home' else n['items']
 # ============ EVENTS ============
 @reg('wedding-checklist', 'doc')
 def _(n):
@@ -24,13 +26,13 @@ def _(n):
          ('h', '3 to 1 month before'), ('check', ['Confirm every vendor in writing', 'Finalise the guest list and send invitations', 'Plan the menu tasting', 'Confirm accommodation for outstation guests', 'Prepare an emergency kit (sewing, safety pins, medicines you already use)']),
          ('h', 'Final week'), ('check', ['Confirm final headcount with caterer and venue', 'Share the timeline with family and vendors', 'Pack the day-of bag and documents', 'Pay balances due and note receipts', 'Assign one family contact for each vendor']),
          ('h', f"Your role: {role} tasks"), ('check', n['tasks']),
-         ('h', 'Things to confirm in your area'), ('check', [f'{x}: who, when, how much' for x in n['items'][:6]]),
+         ('h', 'Things to confirm in your area'), ('check', [f'{x}: who, when, how much' for x in EV_(n)[:6]]),
          ('h', 'After the event'), ('check', ['Collect belongings and return hired items', 'Pay remaining vendors and record receipts', 'Send thank-you messages', 'Back up photos and videos in two places']),
          ('note', 'Tick boxes by hand or edit the Word file. Tips: ' + ' | '.join(n['tips']))]
     return b, False, ['Six countdown stages with tick boxes', f"A section of tasks for {n['aud'].lower()}", 'A confirmation list built from your items', 'After-event wrap-up']
 @reg('wedding-budget', 'xlsx')
 def _(n):
-    cats = n['costs'] + ['Outfits and jewellery', 'Photography', 'Decor and flowers', 'Transport', 'Invitations and gifts', 'Miscellaneous buffer']
+    cats = (n['costs'] if n['group'] != 'home' else ['Venue / hall', 'Catering', 'Mehndi function', 'Barat function', 'Walima function']) + ['Outfits and jewellery', 'Photography', 'Decor and flowers', 'Transport', 'Invitations and gifts', 'Miscellaneous buffer']
     rows = [[c, amt(n, i, 20000, 400000, 5000), amt(n, i + 50, 0, 200000, 5000) if i % 3 else 0, None, None] for i, c in enumerate(cats)]
     return dict(sheet='Budget', howto=['1. Type your own categories in column A (delete the sample ones).', '2. Enter the planned amount, then the amount already paid.', '3. Balance and status are calculated for you.', '4. Totals at the bottom show planned, paid and still to pay.'],
         cols=[('Category', 'text'), ('Planned Rs', 'money'), ('Paid Rs', 'money'), ('Balance Rs', 'f', '=IF({Category}="","",{Planned Rs}-{Paid Rs})', 'money'), ('Status', 'f', '=IF({Category}="","",IF({Paid Rs}>={Planned Rs},"Paid in full",IF({Paid Rs}>0,"Part paid","Not paid")))')],
@@ -58,24 +60,24 @@ def _(n):
     return blocks, False, [f"{len(fn)} stage tables ({', '.join(fn)})", 'Time, activity, owner and notes columns', f"Pre-filled with tasks from the work of {n['aud'].lower()}"]
 @reg('vendor-contact-sheet', 'xlsx')
 def _(n):
-    rows = [[cyc(n['items'], i) + ' vendor', cyc(n['items'], i), nm(n, i), f'0321-55{5000+i}', amt(n, i, 15000, 250000, 5000), amt(n, i + 9, 5000, 80000, 5000), None, dt(10 + i * 9), 'Booked' if i % 2 else 'Quoted'] for i in range(8)]
+    rows = [[cyc(EV_(n), i) + ' vendor', cyc(EV_(n), i), nm(n, i), f'0321-55{5000+i}', amt(n, i, 15000, 250000, 5000), amt(n, i + 9, 5000, 80000, 5000), None, dt(10 + i * 9), 'Booked' if i % 2 else 'Quoted'] for i in range(8)]
     return dict(sheet='Vendors', howto=['1. One row per vendor or supplier.', '2. Enter the quote and advance paid; balance is calculated.', '3. Put the due date of the balance so you can sort by it.'],
-        cols=[('Vendor', 'text'), ('Service', 'list', n['items']), ('Contact person', 'text'), ('Phone', 'text'), ('Quote Rs', 'money'), ('Advance Rs', 'money'), ('Balance Rs', 'f', '=IF({Vendor}="","",{Quote Rs}-{Advance Rs})', 'money'), ('Balance due', 'date'), ('Status', 'list', ['Quoted', 'Booked', 'Paid', 'Cancelled'])],
+        cols=[('Vendor', 'text'), ('Service', 'list', EV_(n)), ('Contact person', 'text'), ('Phone', 'text'), ('Quote Rs', 'money'), ('Advance Rs', 'money'), ('Balance Rs', 'f', '=IF({Vendor}="","",{Quote Rs}-{Advance Rs})', 'money'), ('Balance due', 'date'), ('Status', 'list', ['Quoted', 'Booked', 'Paid', 'Cancelled'])],
         rows=rows, blanks=25, totals={'Quote Rs': 'sum', 'Advance Rs': 'sum', 'Balance Rs': 'sum'})
 @reg('event-run-sheet', 'doc')
 def _(n):
     rows = [[f'{9 + i}:00', t, '', ''] for i, t in enumerate(n['tasks'])] + [['', '', '', '']] * 3
     return [('p', 'One page for the whole day. Print it, give copies to key people, and keep your phone numbers on the back.'), ('fields', ['Event / client', 'Date', 'Venue', 'Main contact and phone', 'Expected guests']),
-            ('h', 'Run order'), ('table', ['Time', 'What happens', 'Owner', 'Done'], rows, [0.12, 0.5, 0.2, 0.18]), ('h', 'Items to bring or check'), ('check', n['items'][:6]),
+            ('h', 'Run order'), ('table', ['Time', 'What happens', 'Owner', 'Done'], rows, [0.12, 0.5, 0.2, 0.18]), ('h', 'Items to bring or check'), ('check', EV_(n)[:6]),
             ('h', 'Problems and decisions on the day'), ('lines', 4), ('note', ' | '.join(n['tips']))], False, ['Fields for client, venue and contact', f"Run order seeded with {n['aud'].lower()} tasks", 'Bring-or-check list from your own items', 'Space for issues on the day']
 @reg('decor-brief', 'doc')
 def _(n):
     return [('p', 'A short brief to agree the look and the limits before anything is bought or booked.'), ('fields', ['Client name and phone', 'Event type and date', 'Venue and size', 'Theme', 'Main colours', 'Budget (Rs)']),
-            ('h', 'Elements wanted (tick and add size or count)'), ('check', n['items']), ('h', 'Inspiration and must-nots'), ('lines', 3), ('h', 'Approval'), ('fields', ['Advance received', 'Client approval date', 'Changes allowed until']), ('note', 'Agree changes in writing. Tips: ' + ' | '.join(n['tips']))], False, ['Client, venue and budget fields', 'Elements list from your own work items', 'Approval and change-cutoff lines']
+            ('h', 'Elements wanted (tick and add size or count)'), ('check', EV_(n)), ('h', 'Inspiration and must-nots'), ('lines', 3), ('h', 'Approval'), ('fields', ['Advance received', 'Client approval date', 'Changes allowed until']), ('note', 'Agree changes in writing. Tips: ' + ' | '.join(n['tips']))], False, ['Client, venue and budget fields', 'Elements list from your own work items', 'Approval and change-cutoff lines']
 @reg('booking-form-event', 'doc')
 def _(n):
     return [('p', 'A one-page booking form to record the details and the advance. It is not a legal contract; have a professional review any contract you use.'), ('fields', ['Name', 'Phone / WhatsApp', 'Address', 'Event date and time', 'Venue', 'Expected guests', 'Package or service chosen']),
-            ('h', 'Services requested'), ('check', n['items']), ('h', 'Payment'), ('table', ['Item', 'Amount Rs', 'Date', 'Received by'], [['Total', '', '', ''], ['Advance', '', '', ''], ['Balance due', '', '', '']]),
+            ('h', 'Services requested'), ('check', EV_(n)), ('h', 'Payment'), ('table', ['Item', 'Amount Rs', 'Date', 'Received by'], [['Total', '', '', ''], ['Advance', '', '', ''], ['Balance due', '', '', '']]),
             ('h', 'Notes and special requests'), ('lines', 3), ('fields', ['Client signature', 'Date'])], False, ['Client and event fields', 'Service tick list from your own items', 'Advance and balance table']
 # ============ KIDS (pdf) ============
 @reg('reward-chart', 'doc')

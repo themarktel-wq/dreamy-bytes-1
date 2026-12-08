@@ -48,7 +48,7 @@ def xlsx(path, title, n, spec):
     names = [c[0] for c in cols]; colof = {nm: L(i + 1) for i, nm in enumerate(names)}
     def resolve(tpl, r): return re.sub(r'\{(\^?)([^}]+)\}', lambda m: (f'${colof[m.group(2)]}$2' if m.group(1) else f'{colof[m.group(2)]}{r}'), tpl)
     for i, (nm, kind, *ex) in enumerate(cols, 1):
-        c = ws.cell(hr, i, nm); c.font = Font(bold=True, color='FFFFFF'); c.fill = _fill(acc); c.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center'); c.border = box
+        c = ws.cell(hr, i, nm + ('\n' + UR[nm] if nm in UR and kind != 'f' else '')); c.font = Font(bold=True, color='FFFFFF'); c.fill = _fill(acc); c.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center'); c.border = box
         ws.column_dimensions[L(i)].width = spec.get('widths', {}).get(nm, {'text': 22, 'date': 13, 'int': 10, 'num': 11, 'money': 14, 'pct': 10, 'list': 18, 'f': 14}[kind])
     ws.row_dimensions[hr].height = 32; ws.freeze_panes = ws.cell(hr + 1, 1)
     rows = spec['rows']; total_rows = len(rows) + spec.get('blanks', 30)
@@ -111,6 +111,8 @@ def docx(path, title, n, blocks, landscape=False):
             for t in b[1]: d.add_paragraph(t, style='List Bullet')
         elif k == 'check':
             for t in b[1]: d.add_paragraph('☐  ' + t)
+        elif k == 'checked':
+            for ci_, t in enumerate(b[1]): d.add_paragraph(('\u2611  ' if ci_ < b[2] else '\u2610  ') + t)
         elif k == 'fields':
             for t in b[1]: d.add_paragraph(f'{t}: ' + '_' * max(8, 62 - len(t)))
         elif k == 'lines':
@@ -138,7 +140,7 @@ def docx(path, title, n, blocks, landscape=False):
     d.save(path)
 
 _FONTS = False
-def pdf(path, title, n, blocks, landscape=False):
+def pdf(path, title, n, blocks, landscape=False, mono=False):
     global _FONTS
     from reportlab.lib.pagesizes import A4, landscape as LS
     from reportlab.lib import colors
@@ -149,15 +151,15 @@ def pdf(path, title, n, blocks, landscape=False):
     from reportlab.pdfbase.ttfonts import TTFont
     if not _FONTS:
         pdfmetrics.registerFont(TTFont('DV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')); pdfmetrics.registerFont(TTFont('DVB', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')); _FONTS = True
-    acc = colors.HexColor(n['color']); esc = lambda s: _html.escape(str(s))
+    acc = colors.HexColor('#222222' if mono else n['color']); esc = lambda s: _html.escape(str(s))
     S = lambda **k: ParagraphStyle('s', fontName=k.pop('fontName', 'DV'), **k)
     sT = S(fontName='DVB', fontSize=19, leading=23, textColor=acc); sSub = S(fontSize=10, textColor=colors.grey, spaceAfter=6)
-    sH = S(fontName='DVB', fontSize=12, leading=15, textColor=acc, spaceBefore=8, spaceAfter=3); sP = S(fontSize=9.5, leading=12); sN = S(fontSize=8, leading=10, textColor=colors.grey)
-    sC = S(fontSize=8.5, leading=11); sCH = S(fontName='DVB', fontSize=8.5, leading=11, textColor=colors.white)
+    sH = S(fontName='DVB', fontSize=12, leading=15, textColor=colors.black if mono else acc, spaceBefore=8, spaceAfter=3); sP = S(fontSize=9.5, leading=12); sN = S(fontSize=8, leading=10, textColor=colors.grey)
+    sC = S(fontSize=8.5, leading=11); sCH = S(fontName='DVB', fontSize=8.5, leading=11, textColor=colors.black if mono else colors.white)
     page = LS(A4) if landscape else A4
     doc = SimpleDocTemplate(path, pagesize=page, leftMargin=1.6 * cm, rightMargin=1.6 * cm, topMargin=1.5 * cm, bottomMargin=1.5 * cm, title=title, author='Vantix mini')
-    W = page[0] - 3.2 * cm; sBT = S(fontName='DVB', fontSize=19, leading=24, textColor=colors.white); sBS = S(fontSize=10, leading=13, textColor=colors.HexColor('#EEEEEE'))
-    bn = Table([[[Paragraph(esc(title), sBT), Paragraph(esc(f"Made for {n['aud']}"), sBS)]]], colWidths=[W]); bn.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), acc), ('LEFTPADDING', (0, 0), (-1, -1), 12), ('TOPPADDING', (0, 0), (-1, -1), 10), ('BOTTOMPADDING', (0, 0), (-1, -1), 10)]))
+    W = page[0] - 3.2 * cm; sBT = S(fontName='DVB', fontSize=19, leading=24, textColor=colors.black if mono else colors.white); sBS = S(fontSize=10, leading=13, textColor=colors.HexColor('#444444') if mono else colors.HexColor('#EEEEEE'))
+    bn = Table([[[Paragraph(esc(title), sBT), Paragraph(esc(f"Made for {n['aud']}"), sBS)]]], colWidths=[W]); bn.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), colors.white if mono else acc), ('BOX', (0, 0), (-1, -1), 1.2, colors.black if mono else acc), ('LEFTPADDING', (0, 0), (-1, -1), 12), ('TOPPADDING', (0, 0), (-1, -1), 10), ('BOTTOMPADDING', (0, 0), (-1, -1), 10)]))
     el = [bn, Spacer(1, 8)]
     for b in blocks:
         k = b[0]
@@ -166,6 +168,7 @@ def pdf(path, title, n, blocks, landscape=False):
         elif k == 'note': el.append(Paragraph(esc(b[1]), sN))
         elif k == 'bullets': el += [Paragraph('• ' + esc(t), sP) for t in b[1]]
         elif k == 'check': el += [Paragraph('☐ &nbsp;' + esc(t), sP) for t in b[1]]
+        elif k == 'checked': el += [Paragraph(('\u2611 &nbsp;' if ci_ < b[2] else '\u2610 &nbsp;') + esc(t), sP) for ci_, t in enumerate(b[1])]
         elif k == 'fields': el += [Paragraph(esc(t) + ': ' + '_' * max(8, 58 - len(t)), S(fontSize=9.5, leading=17)) for t in b[1]]
         elif k == 'lines': el += [Paragraph('_' * 92, S(fontSize=9.5, leading=18)) for _ in range(b[1])]
         elif k == 'big':
@@ -179,7 +182,7 @@ def pdf(path, title, n, blocks, landscape=False):
             hdr, rows = b[1], b[2]; cw = b[3] if len(b) > 3 else None
             data = [[Paragraph(esc(h), sCH) for h in hdr]] + [[Paragraph(esc(v), sC) for v in r] for r in rows]
             t = Table(data, colWidths=[W * x for x in cw] if cw else None, repeatRows=1)
-            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), acc), ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#BBBBBB')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 2), ('BOTTOMPADDING', (0, 0), (-1, -1), 2)]))
+            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#DDDDDD') if mono else acc), ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#BBBBBB')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 2), ('BOTTOMPADDING', (0, 0), (-1, -1), 2)]))
             el += [t, Spacer(1, 6)]
     def foot(cv, dc):
         cv.saveState(); cv.setFont('DV', 7.5); cv.setFillColor(colors.grey); cv.drawString(1.6 * cm, 0.8 * cm, title + '  |  made for ' + n['aud'] + '  |  page %d' % dc.page); cv.restoreState()
@@ -280,12 +283,13 @@ def xlsx(path, title, n, spec):
     blob = repr(spec.get('cols')) + repr(spec.get('extra_sheets', [])) + repr(spec.get('after', []))
     uses_today = 'TODAY()' in blob; TD = "'Start here'!$B$4"
     if len(spec['rows']) < 8: raise ValueError(f'{title}: only {len(spec["rows"])} sample rows (need 8+)')
-    ws0 = wb.active; ws0.title = 'Start here'; ws0.column_dimensions['A'].width = 92; ws0.column_dimensions['B'].width = 16
+    ws0 = wb.active; ws0.title = 'Start here'; ws0.column_dimensions['A'].width = 92; ws0.column_dimensions['B'].width = 16; ws0.page_setup.orientation = 'landscape'; ws0.page_setup.paperSize = 9; ws0.page_setup.fitToWidth = 1; ws0.page_setup.fitToHeight = 0; ws0.sheet_properties.pageSetUpPr.fitToPage = True
     tips = n['tips'] + GROUP_TIPS.get(n['group'], [])
     lines = [(title, 'title'), (f"Made for: {n['aud']}", 'sub'), ('How to use', 'sub')]
     if uses_today: lines.append(('As-of date for "days left" and flags (leave =TODAY(), or type a date to see the sheet on another day):', 'asof'))
     else: lines.append(('', None))
-    lines += [(h, 'body') for h in spec.get('howto', [])] + [('Grey italic rows are SAMPLE data: delete them and type your own. Dropdowns and formulas stay in place.', 'body'), ('', None), ('Tips for your work', 'sub')] + [(f'{i + 1}. ' + t, 'body') for i, t in enumerate(tips)] + \
+    inp_ = ', '.join([c[0] for c in cols if c[1] != 'f'][:6]) + (' ...' if len([c[0] for c in cols if c[1] != 'f']) > 6 else '')
+    lines += [(h, 'body') for h in spec.get('howto', [])] + [('Grey italic rows are SAMPLE data. START FRESH: on the main sheet select only the input cells of the grey rows (' + inp_ + ') and press Delete. Leave the white formula columns alone.', 'body'), ('Sheets in this file: Start here, ' + spec.get('sheet', 'Sheet1') + ', Dashboard (printable summary), Worked example (a filled-in example), Help (FAQ, common mistakes, related files).', 'body'), ('', None), ('Tips for your work', 'sub')] + [(f'{i + 1}. ' + t, 'body') for i, t in enumerate(tips)] + \
             [('', None), (spec.get('disclaimer', 'Amounts and names are examples, not recommendations. Works in Excel, LibreOffice and Google Sheets; no macros. Print: landscape, fit to one page wide.'), 'note')]
     for r, (t, k) in enumerate(lines, 1):
         c = ws0.cell(r, 1, t); c.alignment = Alignment(wrap_text=True, vertical='top')
@@ -299,9 +303,9 @@ def xlsx(path, title, n, spec):
         return t.replace('TODAY()', TD)
     ws = wb.create_sheet(spec.get('sheet', 'Sheet1')); hr = 1
     for i, (nm, kind, *ex) in enumerate(cols, 1):
-        c = ws.cell(hr, i, nm); c.font = Font(bold=True, color='FFFFFF'); c.fill = _fill(acc); c.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center'); c.border = box
+        c = ws.cell(hr, i, nm + ('\n' + UR[nm] if nm in UR and kind != 'f' else '')); c.font = Font(bold=True, color='FFFFFF'); c.fill = _fill(acc); c.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center'); c.border = box
         ws.column_dimensions[L(i)].width = spec.get('widths', {}).get(nm, {'text': 22, 'date': 13, 'int': 10, 'num': 11, 'money': 14, 'pct': 10, 'list': 18, 'f': 14}[kind])
-    ws.row_dimensions[hr].height = 34; ws.freeze_panes = ws.cell(hr + 1, 1)
+    ws.row_dimensions[hr].height = 46 if any(c[0] in UR and c[1] != 'f' for c in cols) else 34; ws.freeze_panes = ws.cell(hr + 1, 1)
     rows = spec['rows']; total_rows = len(rows) + spec.get('blanks', 30)
     fmt = {'date': 'dd-mmm-yyyy', 'money': '#,##0', 'pct': '0%', 'num': '0.0', 'int': '0'}
     for ri in range(total_rows):
@@ -354,6 +358,7 @@ def xlsx(path, title, n, spec):
     sq = "'" + ws.title + "'!"
     wd = wb.create_sheet('Dashboard'); wd.sheet_view.showGridLines = False; wd.sheet_properties.tabColor = acc.lstrip('#'); ws0.sheet_properties.tabColor = acc.lstrip('#'); ws.sheet_properties.tabColor = acc.lstrip('#')
     for c_, w_ in zip('ABCDEFGH', (26, 16, 4, 26, 16, 4, 26, 16)): wd.column_dimensions[c_].width = w_
+    wd['A3'] = 'Prepared by: ______________________    For: ______________________    Date: ______________'; wd['A3'].font = Font(color='666666')
     wd['A1'] = title; wd['A1'].font = Font(size=16, bold=True, color=acc.lstrip('#')); wd['A2'] = 'Dashboard: numbers update from your entries on the main sheet. Nothing to type here.'; wd['A2'].font = Font(italic=True, color='666666')
     kp = [('Entries', f'=COUNTA({sq}A{hr+1}:A{last})', '0')]
     for nm_, fn_ in (spec.get('totals') or {}).items():
@@ -363,7 +368,7 @@ def xlsx(path, title, n, spec):
     for k_, (lab, fx, nf) in enumerate(kp[:3]):
         cc = 'ADG'[k_]; c1 = wd[f'{cc}4']; c1.value = lab; c1.font = Font(size=10, color='FFFFFF', bold=True); c1.fill = _fill(acc); c1.alignment = Alignment(horizontal='left', indent=1)
         nx = chr(ord(cc) + 1); wd.merge_cells(f'{cc}4:{nx}4'); wd.merge_cells(f'{cc}5:{nx}6'); v1 = wd[f'{cc}5']; v1.value = fx; v1.number_format = nf; v1.font = Font(size=22, bold=True, color=acc.lstrip('#')); v1.fill = _fill(_tint(acc, .9)); v1.alignment = Alignment(horizontal='left', vertical='center', indent=1)
-    lc = [(i, c) for i, c in enumerate(cols, 1) if c[1] == 'list' and 2 <= len(c[2]) <= 8]
+    lc = [(i, c) for i, c in enumerate(cols, 1) if c[1] == 'list' and 2 <= len(c[2]) <= 8 and not c[0].isdigit() and not re.match(r'^M\d$', c[0]) and c[0] not in ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun')]
     if not lc:   # flag columns made by formulas: read the quoted labels out of the formula
         for i, c in enumerate(cols, 1):
             if c[1] == 'f' and len(c) > 2 and len(c) == 3 and c[0] in ('Flag', 'Status', 'Check', 'Renewal flag', 'Goal met?', 'Reorder?', 'Priority', 'Follow-up'):
@@ -383,17 +388,53 @@ def xlsx(path, title, n, spec):
             for k_ in range(len(opts)):
                 dp = DataPoint(idx=k_); dp.graphicalProperties.solidFill = pal[k_ % 5]; ch.series[0].dPt.append(dp)
         wd.add_chart(ch, f'D{r_}'); r_ += max(len(opts) + 2, 17)
-    vc = [] if spec.get('no_value_chart') else [(i, c) for i, c in enumerate(cols, 1) if c[1] in ('money', 'num') or (c[1] == 'f' and len(c) > 3 and c[3] in ('money', 'num'))] or [(i, c) for i, c in enumerate(cols, 1) if c[1] in ('int', 'pct') or (c[1] == 'f' and len(c) > 3 and c[3] in ('int', 'pct'))]
+    _all_v = [(i, c) for i, c in enumerate(cols, 1) if c[1] in ('money', 'num') or (c[1] == 'f' and len(c) > 3 and c[3] in ('money', 'num'))]
+    _money = [(i, c) for i, c in _all_v if c[1] == 'money' or (c[1] == 'f' and len(c) > 3 and c[3] == 'money')]
+    vc = [] if spec.get('no_value_chart') else (_money or _all_v or [(i, c) for i, c in enumerate(cols, 1) if c[1] in ('int', 'pct') or (c[1] == 'f' and len(c) > 3 and c[3] in ('int', 'pct'))])
     if vc:
         vi, vcol = vc[0]; wd.cell(r_, 1, f'Top entries: {vcol[0]}').font = Font(bold=True, size=12); nrow = min(10, len(rows))
         for k_ in range(nrow):
             wd.cell(r_ + 1 + k_, 1, f'={sq}A{hr + 1 + k_}'); wd.cell(r_ + 1 + k_, 2, f'={sq}{L(vi)}{hr + 1 + k_}')
         ch2 = BarChart(); ch2.type = 'bar'; ch2.title = vcol[0] + ' (first entries)'; ch2.height = 8; ch2.width = 16; ch2.legend = None
         ch2.add_data(Reference(wd, min_col=2, min_row=r_ + 1, max_row=r_ + nrow), titles_from_data=False); ch2.series[0].graphicalProperties.solidFill = acc.lstrip('#'); ch2.set_categories(Reference(wd, min_col=1, min_row=r_ + 1, max_row=r_ + nrow)); wd.add_chart(ch2, f'D{r_}')
-    wd.page_setup.orientation = 'landscape'; wd.page_setup.paperSize = 9; wd.page_setup.fitToWidth = 1; wd.page_setup.fitToHeight = 0; wd.sheet_properties.pageSetUpPr.fitToPage = True
-    wb.move_sheet('Dashboard', offset=-(len(wb.sheetnames) - 3))
+    wd.page_setup.orientation = 'landscape'; wd.page_setup.paperSize = 9; wd.page_setup.fitToWidth = 1; wd.page_setup.fitToHeight = 1; wd.sheet_properties.pageSetUpPr.fitToPage = True
+    # ---- Worked example sheet (same table, filled, plus reading guide) ----
+    we = wb.create_sheet('Worked example'); we.sheet_properties.tabColor = acc.lstrip('#'); nr = len(rows)
+    for rr_ in range(1, nr + 2):
+        for cc_ in range(1, nc + 1):
+            sc = ws.cell(rr_, cc_); dc = we.cell(rr_, cc_, sc.value); _copy_style(sc, dc)
+    for cc_ in range(1, nc + 1): we.column_dimensions[L(cc_)].width = ws.column_dimensions[L(cc_)].width
+    we.row_dimensions[1].height = ws.row_dimensions[1].height; we.freeze_panes = 'A2'
+    r0 = nr + 4; we.cell(r0, 1, 'Worked example: how to read this page').font = Font(size=13, bold=True, color=acc.lstrip('#'))
+    story = spec.get('story') or f"A realistic set of {nr} entries for {n['aud'].lower()}. The numbers and names are invented. Notice how the calculated columns fill themselves and how the totals below change when you edit a sample."
+    we.cell(r0 + 1, 1, story).alignment = Alignment(wrap_text=False); rr2 = r0 + 3
+    for nm_, kind_, *ex_ in cols:
+        we.cell(rr2, 1, nm_).font = Font(bold=True)
+        we.cell(rr2, 2, 'calculated for you, never type here' if kind_ == 'f' else {'list': 'pick from the dropdown', 'date': 'type a date', 'text': 'type text', 'money': 'type a number in rupees', 'int': 'type a whole number', 'num': 'type a number', 'pct': 'type a percentage'}.get(kind_, 'type here')); rr2 += 1
+    rr2 += 1; we.cell(rr2, 1, 'What the example tells you (live formulas)').font = Font(bold=True)
+    for nm_, fn_ in (spec.get('totals') or {}).items():
+        rr2 += 1; col_ = colof[nm_]; f_ = {'sum': 'SUM', 'avg': 'AVERAGE', 'count': 'COUNTA'}[fn_]
+        we.cell(rr2, 1, ('Total ' if fn_ == 'sum' else 'Average ' if fn_ == 'avg' else 'Count of ') + nm_); cv_ = we.cell(rr2, 2, f'={f_}({col_}2:{col_}{nr + 1})'); cv_.font = Font(bold=True)
+    we.page_setup.orientation = 'landscape'; we.page_setup.paperSize = 9; we.page_setup.fitToWidth = 1; we.page_setup.fitToHeight = 0; we.sheet_properties.pageSetUpPr.fitToPage = True
+    # ---- Help sheet ----
+    hp = wb.create_sheet('Help'); hp.sheet_properties.tabColor = acc.lstrip('#'); hp.column_dimensions['A'].width = 120; hp.sheet_view.showGridLines = False; rows_h = []
+    rows_h += [(f'Help: {title}', 'title'), ('', None), ('Start fresh (reset sample data)', 'sub'), ('1. Open the main sheet and select ONLY the input cells of the grey italic rows (' + inp_ + ').', None), ('2. Press Delete. Do not delete whole rows: the white columns hold formulas.', None), ('3. The Dashboard and totals update by themselves. The Worked example sheet keeps the original example for reference.', None), ('', None), ('Common mistakes', 'sub')]
+    rows_h += [(f'- {m}', None) for m in _GEN_MIST] + [('', None), ('FAQ', 'sub')]
+    for q_, a_ in _GEN_FAQ: rows_h += [(f'Q: {q_}', 'bold'), (f'A: {a_}', None)]
+    rows_h += [('', None), ('Next steps and related files', 'sub'), ('After one month of use, review the Dashboard and decide what to improve first. Other files made for ' + n['aud'].lower() + ':', None)]
+    rows_h += [(f'- {t_}', None) for t_ in (n.get('related') or ['(see the other products in the same pack)'])[:6]]
+    rows_h += [('', None), ('Compatibility', 'sub'), ('Made to open in Microsoft Excel, LibreOffice and Google Sheets (no macros, no external links). Tested by recalculating in LibreOffice. In Google Sheets, upload to Drive and choose Open with > Google Sheets.', None), ('Examples, names and amounts are invented. This file is an organising aid, not professional, legal, medical or tax advice.', 'note')]
+    hp.page_setup.orientation = 'landscape'; hp.page_setup.paperSize = 9; hp.page_setup.fitToWidth = 1; hp.page_setup.fitToHeight = 0; hp.sheet_properties.pageSetUpPr.fitToPage = True
+    for rr_, (t_, k_) in enumerate(rows_h, 1):
+        c_ = hp.cell(rr_, 1, t_); c_.alignment = Alignment(wrap_text=True, vertical='top')
+        if k_ == 'title': c_.font = Font(size=16, bold=True, color=acc.lstrip('#'))
+        elif k_ == 'sub': c_.font = Font(size=12, bold=True, color=acc.lstrip('#'))
+        elif k_ == 'bold': c_.font = Font(bold=True)
+        elif k_ == 'note': c_.font = Font(italic=True, color='666666')
+    wb.move_sheet('Dashboard', offset=-(wb.sheetnames.index('Dashboard') - 2))
     ws.print_area = f'A1:{L(nc)}{min(last, len(rows) + 22)}'
     wb.active = 1; wb.properties.title = title; wb.properties.creator = 'Vantix mini'; wb.save(path)
+    return dict(sheets=wb.sheetnames, charts=len(wd._charts), sample_rows=nr, formula_cols=sum(1 for c in cols if c[1] == 'f'), dropdown_cols=sum(1 for c in cols if c[1] == 'list'), flags=any(c[1] in ('f', 'list') for c in cols), urdu_headers=sum(1 for c in cols if c[0] in UR and c[1] != 'f'), has_totals=bool(spec.get('totals')), inputs=len([c for c in cols if c[1] != 'f']))
 
 # ---- category visual identity covers ----
 CAT_STYLE = {'Planners': '#6D28D9', 'Trackers': '#0F766E', 'Budget and Finance': '#15803D', 'Checklists': '#0369A1', 'Business Templates and Forms': '#1D4ED8', 'Sales and Customer': '#C2410C', 'Operations and Inventory': '#92400E',
@@ -583,3 +624,68 @@ def bundle_collage_cover(path, title, aud, color, count, member_covers):
         r_, q_ = divmod(i, cols); t = Image.open(mc).convert('RGB').resize((tw, th), Image.LANCZOS); xx = x0 + q_ * (tw + gap); yy = top + r_ * (th + gap)
         d.rectangle([xx + 8, yy + 8, xx + tw + 8, yy + th + 8], fill=(200, 200, 208)); im.paste(t, (xx, yy)); d.rectangle([xx, yy, xx + tw, yy + th], outline=(120, 120, 130), width=3)
     im = im.resize((900, 675), Image.LANCZOS).quantize(128, method=Image.MEDIANCUT, dither=Image.NONE); im.save(path, optimize=True)
+
+# ======================= VALUE-ADD LAYER (v3) =======================
+UR = {'Date': 'تاریخ', 'Name': 'نام', 'Phone': 'فون', 'Notes': 'نوٹس', 'Customer': 'گاہک', 'Balance Rs': 'بقایا رقم', 'Amount Rs': 'رقم', 'Total': 'کل', 'Price Rs': 'قیمت', 'Qty': 'مقدار', 'Description': 'تفصیل', 'Paid Rs': 'ادا شدہ رقم', 'Receipt Rs': 'وصولی', 'Payment Rs': 'ادائیگی', 'Credit given Rs': 'ادھار دیا', 'Address': 'پتہ', 'Item': 'چیز'}
+_GEN_FAQ = [('Why do I see #### in a cell?', 'The column is too narrow for the number or date. Drag the column border wider.'), ('A calculated column shows nothing.', 'That is normal when the row is empty: the formula waits for your entries. Type in the input columns of that row.'),
+            ('How do I add more rows?', 'The sheet already has empty formatted rows below the samples. If you run out, copy the last row and paste it below (formulas copy with it).'), ('Can I change the dropdown choices?', 'Yes. In Excel: Data > Data Validation. In Google Sheets: Data > Data validation. Edit the list of options separated by commas.'),
+            ('Will it work in Google Sheets?', 'Yes: upload the file to Google Drive and open it with Google Sheets. Formulas, dropdowns, colours and charts are supported; check the first screen after upload.'), ('How do I print the summary?', 'Open the Dashboard sheet, then File > Print and choose 1 page wide. Type the name and date in the Prepared lines at the top first.')]
+_GEN_MIST = ['Typing over the calculated columns (the white formula cells). Type only in the input columns.', 'Deleting whole rows that contain formulas. Clear only the input cells instead.', 'Entering amounts with text such as "Rs 500". Type just 500: the Rs is in the column title.', 'Mixing date formats. Type dates like 15-Dec-2026 or use the date picker.', 'Forgetting to change the as-of date cell on the Start here sheet when you want to see another day.']
+
+def _copy_style(src, dst):
+    from copy import copy
+    dst.font = copy(src.font); dst.fill = copy(src.fill); dst.border = copy(src.border); dst.alignment = copy(src.alignment); dst.number_format = src.number_format
+
+
+
+# ---- doc value-add helpers ----
+def _ex_val(label, n, i=0):
+    l = str(label).lower()
+    if any(k in l for k in ('date', 'week of', 'month', 'promised', 'delivered on')): return '15 Dec 2026'
+    if any(k in l for k in ('phone', 'whatsapp', 'contact')): return '0300-1234567'
+    if any(k in l for k in ('amount', ' rs', 'budget', 'price', 'fee', 'total', 'advance', 'balance', 'cost', 'quote')): return 'Rs ' + format(8000 + 1500 * (i % 5), ',')
+    if any(k in l for k in ('venue', 'address', 'area', 'place', 'location')): return 'Gulberg, Lahore'
+    if 'time' in l: return '10:30 am'
+    if 'signature' in l: return '(signed)'
+    if any(k in l for k in ('name', 'client', 'customer', 'student', 'parent', 'host', 'tenant', 'member', 'owner', 'guest', 'who', 'player', 'child')): return ['Ayesha Khan', 'Bilal Ahmed', 'Hina Malik', 'Usman Raza'][i % 4]
+    if l in ('qty', 'quantity', 'no', 'no.', 'sets', 'reps'): return str(2 + i)
+    return n['items'][i % len(n['items'])]
+def example_blocks(blocks, n):
+    if any(b[0] in ('big', 'grid') for b in blocks): return None
+    out = [('h', f"Worked example: filled in for {n['aud'].lower()}"), ('p', 'The names and numbers below are invented. Use this page as a model for your own entries.')]; got = False
+    for b in blocks:
+        k = b[0]
+        if k == 'h':
+            if not b[1].startswith('Tips'): out.append(b)
+        elif k == 'fields': out.append(('table', ['Field', 'Example entry'], [[l, _ex_val(l, n, i)] for i, l in enumerate(b[1])], [0.4, 0.6])); got = True
+        elif k == 'check': out.append(('checked', b[1], (len(b[1]) + 1) // 2)); got = True
+        elif k == 'table':
+            hdr, rows = b[1], [list(r) for r in b[2]]; w = b[3] if len(b) > 3 else None
+            for ri in range(min(3, len(rows))):
+                rows[ri] = [c if str(c).strip() else _ex_val(hdr[ci], n, ri + ci) for ci, c in enumerate(rows[ri])]
+            out.append(('table', hdr, rows[:5], w)); got = True
+    return out if got else None
+def quickstart_blocks(function, has_example):
+    return [('h', 'Quick start (1 minute)'), ('p', function[0].upper() + function[1:] + '.'), ('check', ['Read the short note at the top of the next page.', 'Fill in the top fields, then tick or write as you go.'] + (['The last pages show a filled-in example to copy the style from.'] if has_example else []) + ['Print the black-and-white LOW-INK PDF for everyday use; keep the colour PDF for display.', 'Open the Word file when you want to change wording, add your logo or edit the items.']), ('note', 'Examples are invented. This is an organising aid, not professional, legal, medical or tax advice.'), ('break',)]
+def usage_guide_pdf(path, title, n, features, steps, mistakes):
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib import colors
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import cm
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    global _FONTS
+    if not _FONTS:
+        pdfmetrics.registerFont(TTFont('DV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')); pdfmetrics.registerFont(TTFont('DVB', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')); _FONTS = True
+    acc = colors.HexColor(n['color']); esc = lambda s_: _html.escape(str(s_))
+    S = lambda **k: ParagraphStyle('s', fontName=k.pop('fontName', 'DV'), **k)
+    doc = SimpleDocTemplate(path, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.5 * cm, bottomMargin=1.4 * cm, title='Usage guide: ' + title, author='Vantix mini')
+    W = A4[0] - 3.6 * cm; bn = Table([[[Paragraph(esc('Usage guide'), S(fontName='DVB', fontSize=11, leading=14, textColor=colors.HexColor('#EEEEEE'))), Paragraph(esc(title), S(fontName='DVB', fontSize=16, leading=20, textColor=colors.white))]]], colWidths=[W])
+    bn.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), acc), ('LEFTPADDING', (0, 0), (-1, -1), 12), ('TOPPADDING', (0, 0), (-1, -1), 8), ('BOTTOMPADDING', (0, 0), (-1, -1), 8)]))
+    sH = S(fontName='DVB', fontSize=11.5, leading=15, textColor=acc, spaceBefore=8, spaceAfter=3); sP = S(fontSize=9.3, leading=12.5)
+    el = [bn, Spacer(1, 6), Paragraph(esc(f"Made for {n['aud']}. One page: what is inside, how to start, what to avoid."), S(fontSize=9, textColor=colors.grey)), Paragraph('What you get', sH)]
+    el += [Paragraph('\u2022 ' + esc(f), sP) for f in features]; el += [Paragraph('Start in 5 steps', sH)] + [Paragraph(f'{i}. ' + esc(t), sP) for i, t in enumerate(steps[:5], 1)]
+    el += [Paragraph('Common mistakes to avoid', sH)] + [Paragraph('\u2022 ' + esc(t), sP) for t in mistakes[:4]] + [Paragraph('Tips for your work', sH)] + [Paragraph('\u2022 ' + esc(t), sP) for t in (n['tips'] + GROUP_TIPS.get(n['group'], []))[:4]]
+    el += [Paragraph('Works with', sH), Paragraph('Microsoft Excel, LibreOffice and Google Sheets (no macros) for spreadsheets; Microsoft Word or any editor for .docx; any PDF viewer or printer for PDFs; any browser for .html tools.', sP), Spacer(1, 6), Paragraph('Examples, names and amounts are invented. An organising aid, not professional, legal, medical or tax advice; no results are promised.', S(fontSize=8, leading=10, textColor=colors.grey))]
+    doc.build(el)

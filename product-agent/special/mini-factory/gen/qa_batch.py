@@ -4,7 +4,7 @@ import sys, os, glob, subprocess, shutil, csv, tempfile
 import openpyxl
 from pypdf import PdfReader
 from PIL import Image
-H = os.path.dirname(os.path.abspath(__file__)); B = f'{H}/../out/BATCH-{sys.argv[1]}'; os.chdir(B)
+H = os.path.dirname(os.path.abspath(__file__)); B = f'{H}/../out/' + (sys.argv[1] if sys.argv[1].startswith(('UPGRADE', 'BUNDLES')) else f'BATCH-{sys.argv[1]}'); os.chdir(B)
 T = tempfile.mkdtemp(); rep = []
 def run(*a, **k): return subprocess.run(a, capture_output=True, text=True, **k)
 xl = sorted(glob.glob('*/*.xlsx')); os.makedirs(T + '/x'); os.makedirs(T + '/d')
