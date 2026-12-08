@@ -22,3 +22,6 @@ Run autonomously, quality first, loop: BATCH-04 (new niches/types with v3 layer)
 
 ## BUNDLES-02 (done)
 18 bundles in out/BUNDLES-02 (zip out/BUNDLES-02.zip, 16 MB, unzip -tq OK); 151/198 members from BATCH-04; max reuse 3 across both bundle sets. Next: BATCH-05 only if capacity check finds genuinely new valid combos (needs new niches/types).
+
+## BATCH-05 (done)
+287 products (leftover valid combos in checklist/cheat-sheet/content/health/kids types; 25 nonsense combos filtered after visual review, 1 more dropped by value check). Zips out/BATCH-05-part1..3.zip. Gates: LO recalc 0 errors (73 xlsx), docx->pdf 211/211, value check 0 problems, check_unique 0 violations, visual QA every 4th @110dpi (VIEW-05 shows one product since dropped). Curated valid combos are now exhausted; BATCH-06 needs genuinely new niches+types.
