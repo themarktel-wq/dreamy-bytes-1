@@ -33,7 +33,9 @@ for f in xl:
 rep.append(f'XLSX structure (Start here sheet, A4 landscape print setup + titles, dropdown/number validation, colour-flag rules, 8+ sample rows, 4+ tips + how-to): {len(xl)} checked, problems: {len(struct)} {struct[:6]}; sheets without dropdown/number validation (text/date-only layouts): {len(nodv)}; without colour-flag rules (no status columns): {len(nocf)}')
 rep.append(f'XLSX recalculated in LibreOffice: {len(xl)} files, {nform} formulas, files with errors: {len(bad)} {bad[:5]}')
 dx = sorted(glob.glob('*/*.docx'))
-if dx: run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', T + '/d', *dx)
+for _i in range(0, len(dx), 25): run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', T + '/d', *dx[_i:_i+25])
+for _f in dx:
+    if not os.path.exists(T + '/d/' + os.path.basename(_f)[:-5] + '.pdf'): run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', T + '/d', _f)
 pb = []
 for f in glob.glob('*/*.pdf') + glob.glob(T + '/d/*.pdf'):
     try:

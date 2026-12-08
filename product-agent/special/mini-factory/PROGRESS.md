@@ -31,3 +31,6 @@ Run autonomously, quality first, loop: BATCH-04 (new niches/types with v3 layer)
 
 ## BATCH-06 (done)
 135 products from 12 NEW functionally-distinct types (qist instalments, worker wages, supplier quote comparison, savings goals, zakat worksheet, warranty register, job-offer comparison, project milestones, loan schedule, trip budget, salah/Quran tracker, meeting actions) + 11 new niches. zip out/BATCH-06.zip. Gates: LO recalc 0 errors (127 xlsx, 21.6k formulas), value check 0 problems, check_unique 0, loan PMT/FV schedule verified by hand (500k/14%/24m = 24,006). Loan/zakat defaults now vary per niche (was clone risk). Next: final consolidation (MANIFEST-ALL, LISTING-COPY, QUALITY-NOTES).
+
+## UPGRADE-PACK-2 + consolidation (done)
+771 older products rebuilt with the v3 value layer (same slugs, +Rs 50/100): out/UPGRADE-PACK-2-part1..6.zip (22 MB each, product folders at zip top level). Gates: LO recalc 0 errors (286 xlsx), docx->pdf 461/461, value check 0 problems after dropping 17 that failed, check_unique 0. Master files: out/MANIFEST-ALL.csv (1,916 rows = 1,829 products + 87 bundles, latest version+zip), out/LISTING-COPY.csv, out/QUALITY-NOTES.md. NEXT: INTERNATIONAL strategy (STRATEGY-INTL/) then INTL-BATCH-01..
