@@ -16,7 +16,7 @@ def load_niches():
     tax = json.load(open(os.path.join(HERE, '../STRATEGY/taxonomy.json')))
     meta = {n['id']: n for g in tax['niche_groups'].values() for n in g}
     out = {}
-    for ln in open(os.path.join(HERE, 'niche_data.txt'), encoding='utf-8').readlines() + open(os.path.join(HERE, 'niche_data2.txt'), encoding='utf-8').readlines():
+    for ln in open(os.path.join(HERE, 'niche_data.txt'), encoding='utf-8').readlines() + open(os.path.join(HERE, 'niche_data2.txt'), encoding='utf-8').readlines() + open(os.path.join(HERE, 'niche_data3.txt'), encoding='utf-8').readlines():
         if ln.startswith('#') or not ln.strip(): continue
         i, aud, client, items, tasks, costs, tips = ln.rstrip('\n').split('|')
         m = meta[i]
@@ -121,7 +121,16 @@ def docx(path, title, n, blocks, landscape=False):
                 c = t.rows[0].cells[i]; c.text = ''; rr = c.paragraphs[0].add_run(h); rr.bold = True; rr.font.size = Pt(9.5); rr.font.color.rgb = RGBColor(255, 255, 255); shade(c, n['color'])
             for ri, row in enumerate(rows, 1):
                 for ci, v in enumerate(row):
-                    c = t.rows[ri].cells[ci]; c.text = ''; rr = c.paragraphs[0].add_run(str(v)); rr.font.size = Pt(9.5)
+                    c = t.rows[ri].cells[ci]; c.text = ''; c.paragraphs[0].paragraph_format.space_after = Pt(0); rr = c.paragraphs[0].add_run(str(v)); rr.font.size = Pt(9.5)
+            d.add_paragraph()
+        elif k == 'big':
+            p = d.add_paragraph(); r = p.add_run(b[1]); r.font.size = Pt(b[2]); r.font.color.rgb = RGBColor(*tuple(int(b[3][i:i+2], 16) for i in (1, 3, 5)))
+            if len(b) > 4: p.alignment = {'c': 1, 'r': 2}.get(b[4], 0)
+        elif k == 'grid':
+            g = b[1]; t = d.add_table(rows=len(g), cols=len(g[0])); t.style = 'Table Grid'
+            for ri, row in enumerate(g):
+                for ci, v in enumerate(row):
+                    c = t.rows[ri].cells[ci]; c.text = ''; pr = c.paragraphs[0]; pr.alignment = 1; rr = pr.add_run(str(v)); rr.font.size = Pt(b[2] if len(b) > 2 else 12); rr.bold = True
             d.add_paragraph()
         elif k == 'break': d.add_page_break()
     fp = sec.footer.paragraphs[0]; fr = fp.add_run(title + '  |  made for ' + n['aud']); fr.font.size = Pt(8); fr.font.color.rgb = RGBColor(130, 130, 130)
@@ -159,12 +168,18 @@ def pdf(path, title, n, blocks, landscape=False):
         elif k == 'check': el += [Paragraph('☐ &nbsp;' + esc(t), sP) for t in b[1]]
         elif k == 'fields': el += [Paragraph(esc(t) + ': ' + '_' * max(8, 58 - len(t)), S(fontSize=9.5, leading=17)) for t in b[1]]
         elif k == 'lines': el += [Paragraph('_' * 92, S(fontSize=9.5, leading=18)) for _ in range(b[1])]
+        elif k == 'big':
+            el.append(Paragraph(esc(b[1]), ParagraphStyle('big', fontName='DVB', fontSize=b[2], leading=b[2] * 1.25, textColor=colors.HexColor(b[3]), alignment={'c': 1, 'r': 2}.get(b[4] if len(b) > 4 else '', 0))))
+        elif k == 'grid':
+            g = b[1]; fs_ = b[2] if len(b) > 2 else 12; cw = min(W / len(g[0]), 1.15 * cm)
+            tg = Table([[Paragraph(esc(v), ParagraphStyle('g', fontName='DVB', fontSize=fs_, leading=fs_ + 2, alignment=1)) for v in row] for row in g], colWidths=[cw] * len(g[0]), rowHeights=[cw * 0.95] * len(g))
+            tg.setStyle(TableStyle([('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#CCCCCC')), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')])); el += [tg, Spacer(1, 6)]
         elif k == 'break': el.append(PageBreak())
         elif k == 'table':
             hdr, rows = b[1], b[2]; cw = b[3] if len(b) > 3 else None
             data = [[Paragraph(esc(h), sCH) for h in hdr]] + [[Paragraph(esc(v), sC) for v in r] for r in rows]
             t = Table(data, colWidths=[W * x for x in cw] if cw else None, repeatRows=1)
-            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), acc), ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#BBBBBB')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 3)]))
+            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), acc), ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#BBBBBB')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 2), ('BOTTOMPADDING', (0, 0), (-1, -1), 2)]))
             el += [t, Spacer(1, 6)]
     def foot(cv, dc):
         cv.saveState(); cv.setFont('DV', 7.5); cv.setFillColor(colors.grey); cv.drawString(1.6 * cm, 0.8 * cm, title + '  |  made for ' + n['aud'] + '  |  page %d' % dc.page); cv.restoreState()
@@ -466,10 +481,79 @@ def cover(path, title, n, ttype, fmts):
     ny = y + 24; nt = f"For {n['aud']}"; nf = _F(1, 70)
     while d.textlength(nt, font=nf) > W - 240 and nf.size > 44: nf = _F(1, nf.size - 4)
     d.rounded_rectangle([80, ny, 80 + int(d.textlength(nt, font=nf)) + 80, ny + 112], 56, fill=c2); d.text((120, ny + 18), nt, font=nf, fill='white')
-    top_ = ny + 130; avail = 1150 - top_; iu = max(8.0, min(19.0, avail / 34.0)); _icon(d, cat, 1400, int(top_ + 17 * iu), int(iu * 10), c, c2)
+    top_ = ny + 130; avail = 1150 - top_; iu = max(8.0, min(19.0, avail / 34.0)); _icon(d, cat, 1400, int(top_ + 17 * iu), int(iu * 10), c, c2, ttype.get('id'))
     chips = {'xlsx': 'Excel / Google Sheets', 'docx': 'Word (editable)', 'pdf': 'Printable PDF', 'html': 'Opens in any browser'}; cx = 80
     for f in fmts:
         t = chips[f]; w = int(d.textlength(t, font=_F(1, 44))) + 64
         d.rounded_rectangle([cx, H - 130, cx + w, H - 50], 40, fill=c); d.text((cx + 32, H - 118), t, font=_F(1, 44), fill='white'); cx += w + 20
     d.text((80, H - 190), 'Ready to use  |  sample data included' if fmts[0] != 'pdf' else 'Print and use  |  A4', font=_F(0, 38), fill=(90, 94, 110))
+    im = im.resize((900, 675), Image.LANCZOS).quantize(96, method=Image.MEDIANCUT, dither=Image.NONE); im.save(path, optimize=True)
+
+# ---- type-specific kids motifs ----
+_old_icon = _icon
+def _kid_icon(d, tid, cx, cy, s, c, c2):
+    K = (30, 33, 45); u = s / 10.0; Y = (255, 214, 51); R = (239, 68, 68); B = (59, 130, 246); G = (34, 197, 94); P = (168, 85, 247)
+    def rr(x0, y0, x1, y1, r=1.2, **k): d.rounded_rectangle([cx + x0 * u, cy + y0 * u, cx + x1 * u, cy + y1 * u], int(r * u), **k)
+    def el(x0, y0, x1, y1, **k): d.ellipse([cx + x0 * u, cy + y0 * u, cx + x1 * u, cy + y1 * u], **k)
+    def pg(pts, **k): d.polygon([(cx + x * u, cy + y * u) for x, y in pts], **k)
+    def ln(pts, w=0.5, col=None): d.line([(cx + x * u, cy + y * u) for x, y in pts], fill=col or K, width=max(2, int(w * u)), joint='curve')
+    ft = _F(1, int(7 * u))
+    if tid == 'tracing-sheets':
+        rr(-12, -10, 12, 12, 1.5, fill='white', outline=K, width=int(.35 * u)); d.text((cx - 9 * u, cy - 9 * u), 'A B C', font=ft, fill=(200, 200, 205)); ln([(-9, 6), (9, 6)], .3, (170, 170, 180)); ln([(-9, 2), (9, 2)], .3, (170, 170, 180))
+        pg([(8, -14), (11, -11), (-1, 4), (-4, 5), (-3, 2)], fill=Y, outline=K); pg([(-3, 2), (-4, 5), (-1, 4)], fill=K)
+    elif tid == 'word-search-maker':
+        for r in range(4):
+            for q in range(4): rr(-12 + q * 5.5, -11 + r * 5.5, -7.5 + q * 5.5, -6.5 + r * 5.5, .5, fill=Y if (r == q) else 'white', outline=K, width=int(.25 * u))
+        el(2, 3, 12, 13, outline=B, width=int(1.1 * u)); ln([(10, 11), (14, 15)], 1.4, B)
+    elif tid == 'certificate-set':
+        rr(-13, -10, 13, 8, 1, fill='white', outline=c, width=int(.7 * u)); ln([(-8, -4), (8, -4)], .4, (190, 190, 200)); ln([(-8, 0), (8, 0)], .4, (190, 190, 200)); el(-4, 4, 4, 12, fill=Y, outline=K, width=int(.35 * u)); pg([(-3, 10), (-5, 15), (-1, 13)], fill=R); pg([(3, 10), (5, 15), (1, 13)], fill=B)
+    elif tid == 'chore-chart-kids':
+        rr(-12, -11, 12, 12, 1.5, fill='white', outline=K, width=int(.35 * u))
+        for k, col in enumerate((R, Y, G, B)): ln([(-8, -6 + k * 5), (-6, -4.2 + k * 5), (-2.5, -8 + k * 5)], .8, col); ln([(0, -6 + k * 5), (9, -6 + k * 5)], .5, (190, 190, 200))
+    elif tid == 'birthday-chart':
+        rr(-11, 0, 11, 11, 1, fill=(255, 190, 200), outline=K, width=int(.35 * u)); rr(-11, -3, 11, 2, 1, fill=Y, outline=K, width=int(.35 * u))
+        for k in range(3): rr(-7 + k * 7, -9, -5.5 + k * 7, -3, .3, fill=(R, B, G)[k]); pg([(-6.2 + k * 7, -12), (-7.4 + k * 7, -9), (-5 + k * 7, -9)], fill=(255, 160, 0))
+    elif tid == 'behaviour-chart':
+        el(-11, -11, 11, 11, fill=Y, outline=K, width=int(.5 * u)); el(-5, -5, -2.5, -2, fill=K); el(2.5, -5, 5, -2, fill=K); d.arc([cx - 6 * u, cy - 5 * u, cx + 6 * u, cy + 7 * u], 20, 160, fill=K, width=int(.7 * u))
+    elif tid == 'daily-routine-kids':
+        el(-11, -11, 11, 11, fill='white', outline=K, width=int(.7 * u))
+        for k in range(12): ang = k * 30; import math; ln([(8.5 * math.sin(math.radians(ang)), -8.5 * math.cos(math.radians(ang))), (10 * math.sin(math.radians(ang)), -10 * math.cos(math.radians(ang)))], .4)
+        ln([(0, 0), (0, -7)], .8, R); ln([(0, 0), (5, 2)], .8, B); el(-1, -1, 1, 1, fill=K)
+    elif tid == 'maths-drill':
+        for (t, x, y, col) in (('+', -11, -11, R), ('−', 1, -11, B), ('×', -11, 1, G), ('=', 1, 1, P)): rr(x, y, x + 10, y + 10, 1.5, fill=col); d.text((cx + (x + 2.5) * u, cy + (y - 0.5) * u), t, font=_F(1, int(9 * u)), fill='white')
+    elif tid == 'reading-log-kids':
+        pg([(-13, -7), (0, -10), (0, 9), (-13, 12)], fill=B, outline=K, width=int(.4 * u)); pg([(13, -7), (0, -10), (0, 9), (13, 12)], fill=G, outline=K, width=int(.4 * u)); pg([(0, -17), (2, -13), (6, -13), (3, -10), (4, -6), (0, -8.5), (-4, -6), (-3, -10), (-6, -13), (-2, -13)], fill=Y, outline=K)
+    else:
+        return None
+    return True
+def _icon(d, cat, cx, cy, s, c, c2, tid=None):
+    if cat == 'Printables for Kids' and tid and _kid_icon(d, tid, cx, cy, s, c, c2): return
+    return _old_icon(d, cat, cx, cy, s, c, c2)
+
+# ---- bundle cover ----
+def bundle_cover(path, title, aud, color, count, kinds):
+    W, H = 1800, 1350; c = _hx(color); soft = tuple(int(v * .10 + 255 * .90) for v in c); im = Image.new('RGB', (W, H), soft); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 70], fill=c); d.text((60, 12), 'BUNDLE  |  STARTER KIT', font=_F(1, 44), fill='white'); d.polygon([(W, 70), (W, 560), (W - 520, 70)], fill=tuple(int(v * .25 + 255 * .75) for v in c))
+    fs = 124; lines = ['']
+    while True:
+        lines = ['']
+        for w in title.split():
+            if d.textlength((lines[-1] + ' ' + w).strip(), font=_F(1, fs)) > W - 560: lines.append(w)
+            else: lines[-1] = (lines[-1] + ' ' + w).strip()
+        lines = [l for l in lines if l]
+        if len(lines) <= 3 or fs <= 84: break
+        fs -= 10
+    y = 150
+    for ln_ in lines[:4]: d.text((80, y), ln_, font=_F(1, fs), fill=(24, 27, 38)); y += int(fs * 1.12)
+    bf = _F(1, 60)
+    while d.textlength(f'For {aud}', font=bf) > 1000 and bf.size > 36: bf = _F(1, bf.size - 4)
+    d.rounded_rectangle([80, y + 20, 80 + int(d.textlength(f'For {aud}', font=bf)) + 80, y + 120], 50, fill=c); d.text((120, y + 34), f'For {aud}', font=bf, fill='white')
+    d.ellipse([W - 560, 360, W - 100, 820], fill=c); d.text((W - 330 - d.textlength(str(count), font=_F(1, 260)) / 2, 400), str(count), font=_F(1, 260), fill='white'); d.text((W - 330 - d.textlength('ready files', font=_F(1, 64)) / 2, 690), 'ready files', font=_F(1, 64), fill='white')
+    col = {'xlsx': ((22, 163, 74), 'X'), 'docx': ((37, 99, 235), 'W'), 'pdf': ((220, 38, 38), 'P'), 'html': ((234, 88, 12), 'H')}
+    x0, y0 = 80, max(y + 220, 880); per = 6
+    for i, k in enumerate(kinds[:12]):
+        r_, q_ = divmod(i, per); x = x0 + q_ * 205; yy = y0 + r_ * 200; cc, lt = col[k]
+        d.polygon([(x, yy), (x + 120, yy), (x + 160, yy + 40), (x + 160, yy + 170), (x, yy + 170)], fill='white', outline=cc); d.polygon([(x + 120, yy), (x + 120, yy + 40), (x + 160, yy + 40)], fill=cc)
+        d.rectangle([x + 20, yy + 90, x + 140, yy + 150], fill=cc); d.text((x + 80 - d.textlength(lt, font=_F(1, 52)) / 2, yy + 93), lt, font=_F(1, 52), fill='white')
+    d.text((80, H - 80), 'Excel, Word and printable files  |  sample data included', font=_F(0, 40), fill=(90, 94, 110))
     im = im.resize((900, 675), Image.LANCZOS).quantize(96, method=Image.MEDIANCUT, dither=Image.NONE); im.save(path, optimize=True)

@@ -25,7 +25,7 @@ for f in xl:
     if len(m.conditional_formatting) == 0: nocf.append(f)
     nsamp = sum(1 for r in m.iter_rows(min_row=2) if r[0].font and r[0].font.i and r[0].value is not None)
     if nsamp < 8 and sum(1 for r in m.iter_rows(min_row=2) if any(c.font and c.font.i and c.value is not None for c in r)) < 8: struct.append((f, f'samples {nsamp}'))
-    if 'Dashboard' not in w.sheetnames or len(w['Dashboard']._charts) < 1 and 'salary-negotiation' not in f: struct.append((f, 'no dashboard/chart'))
+    if 'Dashboard' not in w.sheetnames or len(w['Dashboard']._charts) < 1 and 'salary-negotiation' not in f and 'hashtag-sheet' not in f: struct.append((f, 'no dashboard/chart'))
     tx = ' '.join(str(c.value) for r in w['Start here'].iter_rows() for c in r if c.value)
     if tx.count('\n') < 0 or sum(1 for ln in w['Start here']['A'] if ln.value and ln.value[:2] in ('1.', '2.', '3.', '4.', '5.')) < 5: struct.append((f, 'tips/howto short'))
 rep.append(f'XLSX structure (Start here sheet, A4 landscape print setup + titles, dropdown/number validation, colour-flag rules, 8+ sample rows, 4+ tips + how-to): {len(xl)} checked, problems: {len(struct)} {struct[:6]}; sheets without dropdown/number validation (text/date-only layouts): {len(nodv)}; without colour-flag rules (no status columns): {len(nocf)}')

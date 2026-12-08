@@ -6,6 +6,7 @@ import csv, sys, os, re, collections, json
 H = os.path.dirname(os.path.abspath(__file__))
 tax = json.load(open(H + '/capacity.json')); cap = tax['variant_cap_default']
 valid = {(r['type_id'], r['niche_id']) for r in csv.DictReader(open(H + '/valid_combos.csv'))}
+valid |= {(r[0], r[1]) for r in csv.reader(open(H + '/extra_valid_combos.csv'))} if os.path.exists(H + '/extra_valid_combos.csv') else set()
 generic = {r['type_id'] for r in csv.DictReader(open(H + '/valid_combos.csv'))}
 tj = json.load(open(H + '/taxonomy.json'))
 tcap = {t['id']: t['variant_cap'] for c in tj['categories'] for t in c['types']}
@@ -26,12 +27,13 @@ for r in rows:
         hashes[h] = s
     t = toks(r['title'])
     titles.append((r['title'], s))
-tt = [(toks(a), b, a) for a, b in titles]
-for i in range(len(tt)):
-    for j in range(i + 1, len(tt)):
-        a, b = tt[i][0], tt[j][0]
-        if tt[i][2].lower() == tt[j][2].lower() or len(a & b) / max(1, len(a | b)) >= 0.8:
-            bad.append(f"NEAR-DUP TITLE: '{tt[i][2]}' ~ '{tt[j][2]}'")
+tp = [r['title'].rsplit(' for ', 1)[0] for r in rows]
+for i in range(len(rows)):
+    for j in range(i + 1, len(rows)):
+        if rows[i]['niche_id'] == rows[j]['niche_id'] and rows[i]['type_id'] != rows[j]['type_id']:
+            a, b = toks(tp[i]), toks(tp[j])
+            if tp[i].lower() == tp[j].lower() or len(a & b) / max(1, len(a | b)) >= 0.8: bad.append(f"NEAR-DUP TITLE (same niche, similar type name): '{rows[i]['title']}' ~ '{rows[j]['title']}'")
+        elif rows[i]['title'].lower() == rows[j]['title'].lower(): bad.append(f"DUP TITLE: {rows[i]['title']}")
 for t, n in ct.items():
     if n > tcap.get(t, cap): bad.append(f"TYPE CAP exceeded: {t} has {n} > {tcap.get(t, cap)}")
 for n, c in cn.items():

@@ -182,7 +182,7 @@ def _(n):
 def _(n):
     import re as _re; t = [_re.sub('[^a-z0-9]', '', n['items'][i % len(n['items'])].lower()) for i in range(10)]; tag = _re.sub('[^a-z0-9]', '', n['aud'].lower())
     rows = [[f'Group {i + 1}: {n["items"][i % len(n["items"])]}', '#' + t[i] + ' #' + tag + ' #pakistan' + (' #lahore' if i % 2 else ' #karachi'), 0, ''] for i in range(10)]
-    return dict(sheet='Hashtags', howto=['1. Each row is a reusable group of hashtags for one topic; edit the text to what fits you.', '2. Add 1 to "Times used" when you use a group so you rotate them.', '3. Keep tags relevant; do not copy huge lists.'], cols=[('Topic', 'text'), ('Hashtags', 'text'), ('Times used', 'int'), ('Notes', 'text')], rows=rows, blanks=20, widths={'Topic': 34, 'Hashtags': 70})
+    return dict(no_value_chart=True, sheet='Hashtags', howto=['1. Each row is a reusable group of hashtags for one topic; edit the text to what fits you.', '2. Add 1 to "Times used" when you use a group so you rotate them.', '3. Keep tags relevant; do not copy huge lists.'], cols=[('Topic', 'text'), ('Hashtags', 'text'), ('Times used', 'int'), ('Notes', 'text')], rows=rows, blanks=20, widths={'Topic': 34, 'Hashtags': 70})
 @reg('brand-guide-1page', 'doc')
 def _(n):
     return [('p', 'One page to keep your look and tone the same everywhere.'), ('fields', ['Business / page name', 'Tagline (one line)', 'Main colour (hex or name)', 'Second colour', 'Font for headings', 'Font for text']), ('h', 'Voice'), ('check', ['Friendly', 'Professional', 'Fun', 'Simple Urdu / English mix', 'Always polite']),

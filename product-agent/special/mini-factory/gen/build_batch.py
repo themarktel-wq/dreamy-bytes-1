@@ -4,7 +4,7 @@ Selects (type,niche) combos from STRATEGY, builds products into ../out/BATCH-NN/
 import os, sys, csv, json, hashlib, shutil, collections, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine
-from t5 import REG
+from t7 import REG
 HERE = os.path.dirname(os.path.abspath(__file__)); ST = HERE + '/../STRATEGY'
 NICHES = engine.load_niches()
 tax = json.load(open(ST + '/taxonomy.json')); TYPES = {t['id']: t for c in tax['categories'] for t in c['types']}
@@ -52,11 +52,16 @@ def allowed(t, n):
     if t in OFFER_TYPES and n in OFFER_BAD: return False
     if t in KIDS and n not in KID_OK: return False
     return True
-def select(quota, used_pairs, seed_t=None, seed_n=None):
+def select(quota, used_pairs, seed_t=None, seed_n=None, spill=True, extra=None):
     valid = collections.defaultdict(list)
     for r in csv.DictReader(open(ST + '/valid_combos.csv')):
         t, n = r['type_id'], r['niche_id']
         if t in REG and n in NICHES and allowed(t, n) and (t, n) not in used_pairs: valid[t].append((n, r['fit']))
+    for t_ in REG:
+        for n_ in ONLY.get(t_, ()):
+            if n_ in NICHES and (t_, n_) not in used_pairs and allowed(t_, n_) and all(n_ != x for x, _f in valid[t_]):
+                valid[t_].append((n_, 'ok'))
+                if extra is not None: extra.append((t_, n_))
     chosen = []; niche_use = collections.Counter(seed_n or {}); tcount = collections.Counter(seed_t or {}); short = {}
     bycat = collections.defaultdict(list)
     for t in REG: bycat[TYPES[t]['category']].append(t)
@@ -67,14 +72,14 @@ def select(quota, used_pairs, seed_t=None, seed_n=None):
             for t in sorted(bycat[cat], key=lambda t: tcount[t]):
                 if got >= want: break
                 if tcount[t] >= TYPES[t]['variant_cap']: continue
-                cands = [(0 if f == 'strong' else 1, 0 if NICHES[n]['pakistan'] else 1, niche_use[n], n) for n, f in valid[t] if (t, n) not in {(a, b) for a, b in chosen}]
+                cands = [(0 if f == 'strong' else 1, 0 if NICHES[n]['pakistan'] else 1, niche_use[n], n) for n, f in valid[t] if (t, n) not in {(a, b) for a, b in chosen} and niche_use[n] < 25]
                 if not cands: continue
                 n = min(cands)[3]; chosen.append((t, n)); niche_use[n] += 1; tcount[t] += 1; got += 1; progress = True
         return got
     for cat, q in quota.items():
         g = take(cat, q)
         if g < q: short[cat] = q - g
-    spare = sum(short.values())
+    spare = sum(short.values()) if spill else 0
     for cat in CAP['priority_rank']:
         if spare <= 0: break
         if cat in quota:
@@ -96,7 +101,7 @@ def build_one(out_root, t, nid):
         content = json.dumps(blocks, sort_keys=True)
     else:
         body, js, feats = res; f = f'{d}/{slug}.html'; engine.html(f, title, n, body, js); files.append(f); content = body + js; fm = ['html']
-    ty['formats_built'] = fm; engine.cover(f'{d}/cover.png', title, n, ty, fm); engine.readme(f'{d}/README.md', title, n, ty, files, feats)
+    ty['formats_built'] = fm; ty['id'] = t; engine.cover(f'{d}/cover.png', title, n, ty, fm); engine.readme(f'{d}/README.md', title, n, ty, files, feats)
     return dict(slug=slug, title=title, type_id=t, niche_id=nid, category=ty['category'], niche=n['name'], group=n['group'], format='+'.join(fm), price_rs=ty['price_rs'], price_usd=round(ty['price_rs'] / 280, 2),
                 content_hash=hashlib.sha1((content + nid).encode()).hexdigest()[:16], pakistan=int(n['pakistan']))
 
@@ -154,6 +159,7 @@ for _t, _v in WEAK.items(): NOT.setdefault(_t, set()).update(_v)
 BATCH2 = {'Sales and Customer': 38, 'Business Templates and Forms': 28, 'Operations and Inventory': 15, 'Events and Weddings': 32, 'Study and Education': 33, 'Career and Resume': 28, 'Content and Social Media': 26, 'Home and Family': 30,
           'Budget and Finance': 28, 'Checklists': 10, 'Health Fitness and Meal': 8, 'Printables for Kids': 8, 'Cheat Sheets and Quick References': 8, 'Planners': 5, 'Trackers': 3}
 
+exec(open(HERE + '/rules3.py', encoding='utf-8').read())
 if __name__ == '__main__':
     OUT = HERE + '/../out'
     if sys.argv[1] == 'upgrade':     # re-generate a sample of batch-1 products (same slugs) with the v2 engine
@@ -171,13 +177,18 @@ if __name__ == '__main__':
         with open(out + '/UPGRADED.csv', 'w', newline='') as f:
             w = csv.writer(f); w.writerow(['slug', 'title', 'what_changed']); [w.writerow([r['slug'], r['title'], 'v2: new category cover with icon; as-of date cell instead of silent TODAY(); 8+ sample rows; 5 tips; dropdown + number validation; colour flags; A4 print setup + footer']) for r in rows]
         print('upgraded', len(rows)); sys.exit()
-    bn = int(sys.argv[1]); out = f'{OUT}/BATCH-{bn:02d}'; quota = BATCH2 if bn == 2 else CAP['batch_quotas_300_each'][f'batch{bn}']
+    bn = int(sys.argv[1]); out = f'{OUT}/BATCH-{bn:02d}'; quota = {2: BATCH2, 3: BATCH3}.get(bn) or CAP['batch_quotas_300_each'][f'batch{bn}']
     prev = set(); st = collections.Counter(); sn = collections.Counter()
     for f in sorted(os.listdir(OUT)) if os.path.isdir(OUT) else []:
         m = f'{OUT}/{f}/MANIFEST.csv'
         if f.startswith('BATCH-') and f != f'BATCH-{bn:02d}' and not f.endswith('-v2') and os.path.exists(m):
             for r in csv.DictReader(open(m)): prev.add((r['type_id'], r['niche_id'])); st[r['type_id']] += 1; sn[r['niche_id']] += 1
-    chosen, short, spare = select(quota, prev, st, sn)
+    extra_used = []; chosen, short, spare = select(quota, prev, st, sn, spill=(bn == 2), extra=extra_used)
+    ex_path = ST + '/extra_valid_combos.csv'; old_ex = set(tuple(r) for r in csv.reader(open(ex_path))) if os.path.exists(ex_path) else set(); cs_ = set(chosen); keep = {(a, b_) for a, b_ in extra_used if (a, b_) in cs_}
+    if '--dry' not in sys.argv:
+        with open(ex_path, 'w', newline='') as f_:
+            w_ = csv.writer(f_)
+            for r_ in sorted(old_ex | keep): w_.writerow(r_)
     lim = int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else None
     if lim: chosen = chosen[:lim]
     print('selected', len(chosen), 'short', short, 'unfilled', spare)

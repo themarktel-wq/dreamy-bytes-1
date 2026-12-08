@@ -17,7 +17,7 @@ def _(n):
             ('table', ['Day', 'Focus', 'Exercises', 'Sets x reps', 'Done'], [[d, f, ', '.join(e), '', ''] for d, f, e in plan], [0.1, 0.18, 0.37, 0.25, 0.1]), ('h', 'Week notes'), ('lines', 3), ('note', ' | '.join(n['tips']))], False, ['7-day split with exercises and a sets x reps column', 'Weekly notes lines', 'Sample split for editing (not a prescription)']
 @reg('client-progress-sheet', 'xlsx')
 def _(n):
-    rows = [[nm(n, i), dt(i * 7), 70 + i % 5 * 2 - i // 3, 70 + i % 5 * 2 - i // 3 - 1, (i % 5) + 3, cyc(n['items'], i), None] for i in range(8)]
+    rows = [[nm(n, i), dt(i * 7), 70 + i % 5 * 2 - i // 3, 70 + i % 5 * 2 - i // 3 - 1 - i % 4, (i % 5) + 3, cyc(n['items'], i), None] for i in range(8)]
     return dict(sheet='Progress', howto=['1. One row per check-in per ' + n['client'] + '.', '2. Enter starting and current values (any measure you track: kg, minutes, reps).', '3. Change and a feedback flag are calculated.'],
         cols=[(n['client'].title(), 'text'), ('Check-in date', 'date'), ('Start value', 'num'), ('Current value', 'num'), ('Sessions this month', 'int'), ('Focus area', 'list', n['items']), ('Change', 'f', '=IF({Check-in date}="","",{Current value}-{Start value})', 'num')],
         rows=rows, blanks=60, totals={'Sessions this month': 'sum'}, disclaimer='Sample values only. Track the measures you and your ' + n['client'] + ' agreed; this is not medical advice.')
