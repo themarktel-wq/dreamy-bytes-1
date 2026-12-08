@@ -557,3 +557,29 @@ def bundle_cover(path, title, aud, color, count, kinds):
         d.rectangle([x + 20, yy + 90, x + 140, yy + 150], fill=cc); d.text((x + 80 - d.textlength(lt, font=_F(1, 52)) / 2, yy + 93), lt, font=_F(1, 52), fill='white')
     d.text((80, H - 80), 'Excel, Word and printable files  |  sample data included', font=_F(0, 40), fill=(90, 94, 110))
     im = im.resize((900, 675), Image.LANCZOS).quantize(96, method=Image.MEDIANCUT, dither=Image.NONE); im.save(path, optimize=True)
+
+# ---- collage bundle cover ----
+def bundle_collage_cover(path, title, aud, color, count, member_covers):
+    W, H = 1800, 1350; c = _hx(color); soft = tuple(int(v * .10 + 255 * .90) for v in c); im = Image.new('RGB', (W, H), soft); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 64], fill=c); d.text((60, 8), 'BUNDLE  |  SAVE VS BUYING ONE BY ONE', font=_F(1, 40), fill='white')
+    fs = 112
+    while True:
+        lines = ['']
+        for w in title.split():
+            if d.textlength((lines[-1] + ' ' + w).strip(), font=_F(1, fs)) > W - 600: lines.append(w)
+            else: lines[-1] = (lines[-1] + ' ' + w).strip()
+        lines = [l for l in lines if l]
+        if len(lines) <= 3 or fs <= 80: break
+        fs -= 8
+    y = 120
+    for ln_ in lines[:3]: d.text((70, y), ln_, font=_F(1, fs), fill=(24, 27, 38)); y += int(fs * 1.1)
+    bf = _F(1, 54)
+    while d.textlength(f'For {aud}', font=bf) > 1050 and bf.size > 34: bf = _F(1, bf.size - 4)
+    d.rounded_rectangle([70, y + 12, 70 + int(d.textlength(f'For {aud}', font=bf)) + 70, y + 100], 44, fill=c); d.text((105, y + 22), f'For {aud}', font=bf, fill='white')
+    d.ellipse([W - 470, 90, W - 70, 490], fill=c); nf = _F(1, 200); d.text((W - 270 - d.textlength(str(count), font=nf) / 2, 120), str(count), font=nf, fill='white'); d.text((W - 270 - d.textlength('files', font=_F(1, 60)) / 2, 380), 'files', font=_F(1, 60), fill='white')
+    top = max(y + 140, 520); cols = 4; rows_ = 3 if len(member_covers) > 8 else 2; gap = 24; tw = (W - 2 * 70 - gap * (cols - 1)) // cols; th = int(tw * 0.75)
+    th = min(th, (H - top - 60 - gap * (rows_ - 1)) // rows_); tw = int(th / 0.75); x0 = (W - (tw * cols + gap * (cols - 1))) // 2
+    for i, mc in enumerate(member_covers[:cols * rows_]):
+        r_, q_ = divmod(i, cols); t = Image.open(mc).convert('RGB').resize((tw, th), Image.LANCZOS); xx = x0 + q_ * (tw + gap); yy = top + r_ * (th + gap)
+        d.rectangle([xx + 8, yy + 8, xx + tw + 8, yy + th + 8], fill=(200, 200, 208)); im.paste(t, (xx, yy)); d.rectangle([xx, yy, xx + tw, yy + th], outline=(120, 120, 130), width=3)
+    im = im.resize((900, 675), Image.LANCZOS).quantize(128, method=Image.MEDIANCUT, dither=Image.NONE); im.save(path, optimize=True)
