@@ -1,0 +1,451 @@
+{
+ "date": "2026-12-09",
+ "lane": "D",
+ "timezone": "Asia/Karachi",
+ "niches": [
+  "pool maintenance",
+  "real-estate agents",
+  "property managers"
+ ],
+ "niche_pool_index": [
+  9,
+  10,
+  11
+ ],
+ "total": 14,
+ "software_count": 7,
+ "software_share": 0.5,
+ "stage_counts": {
+  "build1": 5,
+  "build2": 5,
+  "build3": 4
+ },
+ "products": [
+  {
+   "id": "d20261209-D01",
+   "niche": "pool maintenance",
+   "name": "Pool Route Profit and Density Calculator",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Route workbook that takes each stop's price, visit minutes, drive minutes, chemicals and equipment wear and shows profit per hour per account, the effect of dropping distant stops and an editable route-value estimate.",
+   "persona": "Owner-operator or small pool service company with 30-150 stops",
+   "pain_points": "Prices local ($80-$292/month), chemical and margin figures conflict, drive time hides low-profit stops, route sale multiples range 6x-15x",
+   "pitch_points": "Know which stops lose money; test dropping or adding accounts; route value with your own multiple",
+   "features": [
+    "Stops table: customer, price/month, visits/month, visit minutes, drive minutes, chemicals cost, zone",
+    "Profit per hour per stop and per route day; labour and vehicle costs from settings",
+    "What-if: remove stops, add stops, raise prices x%",
+    "Route value estimate with user-chosen multiple (6-15x shown as conflicting ranges)",
+    "Zone summary and chart"
+   ],
+   "build_spec": "openpyxl live formulas, validation, charts. LibreOffice recalc test: 12-stop sample with hand-computed profit per hour and what-if. Benchmarks shown only as labelled examples with sources.",
+   "evidence_refs": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin, pricing and records only: no chemical dosing or water-safety advice; readings are user-entered and logged, not interpreted."
+  },
+  {
+   "id": "d20261209-D02",
+   "niche": "pool maintenance",
+   "name": "Visit Proof Log and Customer Report",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Phone-friendly visit log that records time, services done, chemicals added and your own test readings with a photo checklist and generates a customer-ready visit note, so skipped-visit disputes are answered from the record.",
+   "persona": "Pool technician or small company handling complaints",
+   "pain_points": "Customers claim skipped visits; readings written from memory; vacation pump-off disputes",
+   "pitch_points": "A record per visit; customer note in one tap; dispute evidence; works offline",
+   "features": [
+    "Visit: customer, date/time stamp, services done checklist, chemicals added (free text), readings (typed by tech, no advice)",
+    "Photo checklist (surface, skimmer basket, pump basket, filter gauge): done flags, notes (no file upload)",
+    "Customer note generator and history per customer",
+    "Skipped/rescheduled log with reason; dispute search by date",
+    "CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 10 visits for 3 customers, history filters, note generator output, 390px width. Banner: not water-safety advice; check local record rules.",
+   "evidence_refs": [
+    "P7"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin, pricing and records only: no chemical dosing or water-safety advice; readings are user-entered and logged, not interpreted."
+  },
+  {
+   "id": "d20261209-D03",
+   "niche": "pool maintenance",
+   "name": "Seasonal Booking and Churn Guard",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Season board that tracks each customer through open, summer service, closing and winter, prompts closing bookings from the date you set and flags customers with no next visit booked.",
+   "persona": "Pool company in a seasonal market",
+   "pain_points": "Fall closing becomes an endpoint; churn is high when no next visit is booked; early churn in first 30 days",
+   "pitch_points": "Next visit always booked; closing/opening booking waves; add-on prices; customer sign-off sheet",
+   "features": [
+    "Customers with season status and next booked date",
+    "Wave settings: closing booking starts (example August), opening booking (example February)",
+    "Price list: opening, closing, add-ons (user prices)",
+    "Flags: no next visit, first-30-days customers, closed-no-opening-booking",
+    "Printable sign-off checklist; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 15 customers, status transitions, wave date flags, price totals, 390px width. Dates and prices are user-set.",
+   "evidence_refs": [
+    "P5",
+    "P6"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin, pricing and records only: no chemical dosing or water-safety advice; readings are user-entered and logged, not interpreted."
+  },
+  {
+   "id": "d20261209-D04",
+   "niche": "pool maintenance",
+   "name": "Pool Repair and Equipment Quote Builder",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Itemised quote sheet for pumps, motors and heaters with parts, labor and your markup, a repair-versus-replace check using a threshold you set and a comparison against public price ranges.",
+   "persona": "Pool service pro adding repair revenue",
+   "pain_points": "Repairs are quoted ad hoc; public ranges are wide ($300-$2,700 pumps); markups unpublished",
+   "pitch_points": "Quote in minutes; replace-vs-repair rule; margin visible; customer-ready sheet",
+   "features": [
+    "Parts and labor lines with markup %; trip and disposal",
+    "Repair vs replace: repair cost / new price vs threshold (example 50%, user editable)",
+    "Reference ranges panel (labelled examples with sources)",
+    "Customer quote page; margin and gross profit per quote",
+    "Quote log with won/lost"
+   ],
+   "build_spec": "openpyxl live formulas; LibreOffice recalc with hand-computed pump and heater examples.",
+   "evidence_refs": [
+    "P8"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin, pricing and records only: no chemical dosing or water-safety advice; readings are user-entered and logged, not interpreted."
+  },
+  {
+   "id": "d20261209-D05",
+   "niche": "pool maintenance",
+   "name": "Service Agreement and Terms Pack for Pool Pros",
+   "type": "docx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Fill-in service agreement pack covering visit frequency, what is included, chemicals included or billed, weather skips, pump-off or vacation clause, price-change notice and cancellation notice.",
+   "persona": "Pool company formalising terms",
+   "pain_points": "Terms unwritten; chemical billing disputes; vacation pump-off blamed on the company; price increases surprise customers",
+   "pitch_points": "Clear included/not included list; price-change notice wording; cancellation terms",
+   "features": [
+    "Service agreement with option boxes (chemicals included vs billed, frequency)",
+    "Included/excluded services table",
+    "Customer responsibilities page (pump running, access, pets, equipment) with blanks",
+    "Price-increase notice letter and cancellation notice templates",
+    "Disclaimer: not legal advice; check local requirements"
+   ],
+   "build_spec": "python-docx via tools/builders; render to PDF and check pages. No legal claims.",
+   "evidence_refs": [
+    "P1",
+    "P5",
+    "P7"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Admin, pricing and records only: no chemical dosing or water-safety advice; readings are user-entered and logged, not interpreted."
+  },
+  {
+   "id": "d20261209-D06",
+   "niche": "real-estate agents",
+   "name": "Transaction Deadline Tracker",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Enter the acceptance date and your contract's day counts and the tracker builds every deadline, shows amber and red flags, and shifts dependent dates when a milestone like inspection completion moves.",
+   "persona": "Solo agent or team with 3-30 deals under contract",
+   "pain_points": "Missed dates can waive contingencies; 150-200 tasks per deal; contract and state set day counts",
+   "pitch_points": "Never miss a date; milestone shift; printable timeline per deal; works offline",
+   "features": [
+    "Contract template editor: user defines deadline names and day counts from acceptance or closing (no built-in state rules)",
+    "Deal card: parties (initials), addresses, key dates, milestone completion",
+    "Amber warning window and red overdue flags; weekend/holiday roll option (user)",
+    "Dependent-date shift when a milestone completes early/late",
+    "Calendar list, ICS-free; print timeline; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 4 deals, date maths from acceptance and closing anchors, shift logic, weekend roll, flag boundaries, 390px width. Banner: check contract and local law for actual dates; not legal advice.",
+   "evidence_refs": [
+    "R2"
+   ],
+   "score": 27,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  },
+  {
+   "id": "d20261209-D07",
+   "niche": "real-estate agents",
+   "name": "Open House Lead Grader and Seller Feedback Report",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Open-house sign-in capture with hot/warm/cold grading, a timed follow-up queue and a one-page seller feedback report built from visitor comments.",
+   "persona": "Listing agent holding open houses",
+   "pain_points": "Leads go cold; sign-in sheets are paper; seller update takes an hour",
+   "pitch_points": "Follow-up queue by grade; feedback summary for the seller; per-event lead count",
+   "features": [
+    "Event: address, date, hours; sign-in form for visitor name, contact, buying status, working with an agent, comments",
+    "Auto-grade rules editable; follow-up queue with due times",
+    "Feedback summary: visitor count, grades, common comments grouped by tags",
+    "Seller report print; CSV; localStorage",
+    "Consent line for follow-up contact (user text)"
+   ],
+   "build_spec": "Single-file HTML. Tests: 15 visitors, grading, queue ordering, report totals, 390px width. Privacy note: store minimal data; follow local anti-spam and privacy rules.",
+   "evidence_refs": [
+    "R3"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  },
+  {
+   "id": "d20261209-D08",
+   "niche": "real-estate agents",
+   "name": "Referral Fee Ledger",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build2",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Ledger for referrals sent and received with fee percentage, brokerage share, status, expiry and payment tracking, so referral income and obligations are never kept in memory.",
+   "persona": "Agent exchanging referrals",
+   "pain_points": "Standard fee about 25% but negotiable 20-40%; agreements expire; payment follows closing",
+   "pitch_points": "Every referral tracked to payment; expected income; expiring agreements",
+   "features": [
+    "Referral rows: direction, agent/brokerage, client initials, fee %, agreement date/expiry, status",
+    "Expected fee at closing from price and commission % inputs",
+    "Brokerage split and net; paid/unpaid; reminders for expiring agreements",
+    "Summary by quarter; sample data",
+    "Notes: licensed-agent and agency-agreement rules vary: verify with your commission"
+   ],
+   "build_spec": "openpyxl live formulas; LibreOffice recalc with hand-computed $500,000 at 3% and 25% = $3,750 example.",
+   "evidence_refs": [
+    "R4"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  },
+  {
+   "id": "d20261209-D09",
+   "niche": "real-estate agents",
+   "name": "Listing Prep Timeline and Seller Task Board",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Board that starts from the listing date, schedules photos, inspections, repairs, staging and disclosures backwards over 60-90 days and shows the seller's task list and progress.",
+   "persona": "Listing agent managing seller prep",
+   "pain_points": "Sellers start late; vendor scheduling scattered; state disclosures differ",
+   "pitch_points": "Backward plan from list date; seller view; vendor schedule; progress report",
+   "features": [
+    "Task templates with lead times (editable: deep clean, pre-inspection, repairs, declutter, staging, photography, disclosures)",
+    "List date to timeline; per-task owner and status",
+    "State disclosure list entered by agent with source/date checked",
+    "Seller progress summary print; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 2 listings, backward date maths, status counts, 390px width.",
+   "evidence_refs": [
+    "R5"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  },
+  {
+   "id": "d20261209-D10",
+   "niche": "real-estate agents",
+   "name": "Prospecting Scorecard (Expired, FSBO, Circle)",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 15,
+   "price_pkr": 4200,
+   "unique_concept": "Daily prospecting scorecard with source dropdowns (expired, FSBO, circle, open house, SOI), call outcomes, follow-up dates and conversion by source across a three-tab layout.",
+   "persona": "Agent building a pipeline",
+   "pain_points": "Many agents do not follow up after the first call; sources untracked",
+   "pitch_points": "Daily numbers; follow-up due list; conversion by source",
+   "features": [
+    "Scorecard tab with daily targets and totals",
+    "Lead tracker: source, date, outcome, next follow-up",
+    "Pipeline tab: appointment, signed, under contract, closed",
+    "Conversion funnel by source; weekly review sheet"
+   ],
+   "build_spec": "openpyxl live formulas and charts; LibreOffice recalc with 40 sample leads.",
+   "evidence_refs": [
+    "R6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  },
+  {
+   "id": "d20261209-D11",
+   "niche": "property managers",
+   "name": "Owner Statement and Three-Way Reconciliation Sheet",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build1",
+   "price_usd": 29,
+   "price_pkr": 8120,
+   "unique_concept": "Workbook that builds each owner's monthly statement from rent, fees and expenses and runs a three-way reconciliation of bank, book and ledgers so differences are explained before statements go out.",
+   "persona": "Small property manager with 20-200 doors",
+   "pain_points": "Hand-made statements cause errors; three-way reconciliation is monthly; spreadsheets do not prevent commingling",
+   "pitch_points": "Statements in minutes; reconciliation check; owner ledger history",
+   "features": [
+    "Owners and units; rent roll; income and expense entry by owner",
+    "Management fee % and maintenance markup % applied by owner contract (user entered)",
+    "Owner statement page and distribution amount",
+    "Three-way reconciliation: adjusted bank balance vs book vs owner+tenant ledgers with difference highlighted",
+    "Trust funds separate-account reminder row; month-end close checklist"
+   ],
+   "build_spec": "openpyxl live formulas (SUMIFS), validation; LibreOffice recalc with 3 owners and 6 units, hand-computed distributions and a reconciling difference. Not accounting advice; trust rules vary by state.",
+   "evidence_refs": [
+    "M1",
+    "M6"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  },
+  {
+   "id": "d20261209-D12",
+   "niche": "property managers",
+   "name": "Unit Turnover Make-Ready Board",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build1",
+   "price_usd": 25,
+   "price_pkr": 7000,
+   "unique_concept": "Board showing every vacant unit's stage, days since notice and since move-out, vacancy cost per day from rent, vendor bookings and a final walkthrough gate before release to leasing.",
+   "persona": "Property manager handling frequent turns",
+   "pain_points": "Typical make-ready 7-10 days vs 5-7 benchmark; vacancy about $50-$67 a day; poor make-ready triggers second turn",
+   "pitch_points": "Days vacant and cost visible; vendor sequence; final walkthrough; turn cost per unit",
+   "features": [
+    "Units: rent, notice date, move-out date, stage (notice, prep, make-ready, final walk, listed, leased)",
+    "Vacancy cost = rent / 30 x days; accumulated cost and turn cost items",
+    "Vendor tasks with dates; blocked/waiting flags; target days (example 5-7 editable)",
+    "Final walkthrough checklist gate; before/after photo note fields",
+    "Report: average turn days, cost per turn; CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 8 units, date maths, vacancy cost $2,000 example = $66.67/day, stage gating, 390px width.",
+   "evidence_refs": [
+    "M2",
+    "M3"
+   ],
+   "score": 26,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  },
+  {
+   "id": "d20261209-D13",
+   "niche": "property managers",
+   "name": "Vendor Compliance and COI Register",
+   "type": "html tool",
+   "software": true,
+   "is_software": true,
+   "assigned_stage": "build2",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Vendor register with trade, insurance and licence expiry dates, status computed at assignment, a 'COI before keys' rule toggle and a work-order approval limit field per vendor.",
+   "persona": "Property manager using contractors and handymen",
+   "pain_points": "Spreadsheet works a month then nobody updates; copied expiry dates mislead; no preferred list",
+   "pitch_points": "Know who is cleared today; expiry alerts; block assignment of expired vendors; approval limits",
+   "features": [
+    "Vendor: trade, areas, contact, documents with expiry (GL, workers comp, licence)",
+    "Status engine: cleared, expiring in N days, expired; check at assignment",
+    "Work order assignment with approval limit check and override reason",
+    "Expiry alert list; request-update message templates",
+    "CSV; localStorage"
+   ],
+   "build_spec": "Single-file HTML. Tests: 10 vendors, expiry boundary maths, assignment gating, limit checks, 390px width. Requirements are user-set, not legal advice.",
+   "evidence_refs": [
+    "M5"
+   ],
+   "score": 25,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  },
+  {
+   "id": "d20261209-D14",
+   "niche": "property managers",
+   "name": "Management Fee and Per-Door Profit Calculator",
+   "type": "xlsx",
+   "software": false,
+   "is_software": false,
+   "assigned_stage": "build3",
+   "price_usd": 19,
+   "price_pkr": 5320,
+   "unique_concept": "Pricing workbook that builds your fee schedule (percentage, flat, leasing, renewal, setup, markup) and shows per-door profit and break-even doors after software minimums and staff time.",
+   "persona": "Property manager pricing services or onboarding a portfolio",
+   "pain_points": "Fee ranges 5-12% conflict; software minimums ($298 AppFolio example) distort small portfolios; owners negotiate",
+   "pitch_points": "Know profit per door; compare fee structures; break-even doors; proposal sheet",
+   "features": [
+    "Fee builder: % of collected rent, flat fee, leasing fee, renewal fee, setup fee, maintenance markup",
+    "Cost side: staff hours per door, software (per-unit and minimum), insurance, marketing",
+    "Per-door and portfolio profit; break-even doors; negotiation what-if (discount %)",
+    "Owner proposal one-pager",
+    "Reference panel: ranges with sources labelled examples"
+   ],
+   "build_spec": "openpyxl live formulas; LibreOffice recalc with hand-computed 40-door example including a monthly software minimum.",
+   "evidence_refs": [
+    "M4",
+    "M6"
+   ],
+   "score": 24,
+   "confidence": "medium",
+   "novelty_check": "No overlap with memory/products.json: no pool products; real-estate-agents memory holds Lead Clock, Past-Client Touch Planner, Net Income sheet, Instant Inquiry Reply flow (this plan avoids those); small-landlords products are for owners, this plan targets managers. Other lanes' plans for today not pushed at planning time.",
+   "scope_note": "Rules (contract deadlines, referral fees, trust accounting, entry notice, disclosures) differ by state/province: templates and trackers only; user enters their own rules; not legal or accounting advice."
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+[
+ {
+  "id": "d20261209-C01",
+  "niche": "painters and decorators",
+  "type": "single-file-html-app-or-builder",
+  "name": "PaintQuote: Production-Rate Painting Estimate Builder",
+  "price_usd": 29,
+  "price_pkr": 8120,
+  "software": true,
+  "assigned_stage": "build1",
+  "unique_concept": "Prices a paint job from area, coats and the crew's own production rate, with prep multipliers and margin (not markup) so quotes are consistent.",
+  "persona": "Small painting contractor or decorator pricing interiors and exteriors.",
+  "pain_points": [
+   "Prep (peeling, rot, stucco, access) is underpriced (Housecall Pro/Jobber)",
+   "Markup vs margin confusion (Jobber example 25% markup is not 25% margin)"
+  ],
+  "pitch_points": [
+   "Quote in minutes",
+   "Shows margin and markup separately",
+   "Printable estimate"
+  ],
+  "spec": "Single HTML file, localStorage + JSON export. Settings: crew production rate sq ft/hr (editable, default hint 150 from Jobber example), loaded labor rate, paint cost per gallon, coverage sq ft/gal (default 350, note 350-400), coats, overhead %, target margin. Job: areas (name, paintable sq ft, prep level multiplier editable, coats), extras. Output: hours, materials with 10% spare, cost, price = cost/(1-margin), implied markup, print estimate. Tests: Jobber worked example (2400 sf x ... 16 h), margin/markup distinction.",
+  "score_40": 31,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C02",
+  "niche": "painters and decorators",
+  "type": "excel-google-sheets-template",
+  "name": "Paint Quantity and Colour-Change Order Sheet",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Room-by-room paint quantity with coverage by surface, primer, spare allowance and an add-a-coat change-order pricing table.",
+  "persona": "Painters ordering paint and handling colour changes.",
+  "pain_points": [
+   "Coverage varies 350-400 sf per gallon; textured and stucco lower; drastic colour change can add a coat (calculator sources)"
+  ],
+  "pitch_points": [
+   "Order the right amount",
+   "Price colour changes fairly"
+  ],
+  "spec": "Sheets: Settings (coverage by surface type editable: smooth, textured, siding, brick, stucco, primer), Rooms (dims, doors/windows deducted, coats, surface), Order (gallons by product, +spare % editable), ChangeOrder (extra coat labor+paint cost, price at margin). Sample 6 rooms.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C03",
+  "niche": "painters and decorators",
+  "type": "excel-google-sheets-template",
+  "name": "Painting Job Profit Tracker: Quoted vs Actual Hours and Real Production Rate",
+  "price_usd": 22,
+  "price_pkr": 6160,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Records actual hours and materials per job, computes achieved production rate and margin, and feeds a rates table for future quotes.",
+  "persona": "Painters wanting real data behind their estimates.",
+  "pain_points": [
+   "Inconsistent pricing comes from unclear production rates and prep scope (Housecall Pro)"
+  ],
+  "pitch_points": [
+   "Know your real rate",
+   "Margin per job"
+  ],
+  "spec": "Sheets: Jobs (client, type, quoted price, quoted hours, sq ft painted, actual hours, materials, other costs), Calc (production rate sq ft/hr, margin %, hours variance), Rates (average by job type), Dashboard. 15 sample jobs.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C04",
+  "niche": "painters and decorators",
+  "type": "excel-google-sheets-template",
+  "name": "Painting Lead Funnel Tracker: Set, Show, Close Rates by Source",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Tracks leads by source with speed-to-first-contact, estimate shown, closed and value, to see which source pays.",
+  "persona": "Painting business owners buying leads or running ads.",
+  "pain_points": [
+   "Close rates 20-40% average (vendor claims); referral vs ad lead differ; your own data is more reliable"
+  ],
+  "pitch_points": [
+   "Close rate by source",
+   "Speed to lead view"
+  ],
+  "spec": "Sheets: Leads (date, source, minutes to first reply, estimate set Y/N, estimate shown, outcome, job value, lead cost), Funnel (set rate, show rate, close rate by source), Cost per job won, Dashboard. Benchmarks shown as labelled example ranges only. Sample 40 rows.",
+  "score_40": 26,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C05",
+  "niche": "painters and decorators",
+  "type": "docx-pdf-doc-template",
+  "name": "Painting Job Handover Pack: Punch List, Colour Record and Change Order Forms",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build1",
+  "unique_concept": "Editable docx forms: pre-start scope, change order, punch list, colour/product record and care notes. Templates only.",
+  "persona": "Painters and decorators.",
+  "pain_points": [
+   "Changes and touch-ups cause disputes; no scope record"
+  ],
+  "pitch_points": [
+   "Professional paperwork",
+   "Colour record for touch-ups"
+  ],
+  "spec": "python-docx: scope and exclusions form, change order form (price, extra coat), punch list, paint colour/sheen/batch record per room, aftercare sheet. 'Template, not legal advice' line.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261209-C06",
+  "niche": "carpenters and furniture makers",
+  "type": "single-file-html-app-or-builder",
+  "name": "ShopRate: Loaded Hourly Rate and Furniture Project Price Calculator",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Derives a loaded shop rate including unbillable time and overhead, then prices a piece from materials with waste, finishing, labor and margin.",
+  "persona": "Furniture makers and small joinery shops.",
+  "pain_points": [
+   "Forum advice to include unbillable time (glue-ups, finish curing); price formulas vary (Fine Woodworking, Beancount)"
+  ],
+  "pitch_points": [
+   "Real hourly rate",
+   "Consistent project prices",
+   "Printable quote"
+  ],
+  "spec": "Single HTML file. Shop rate: annual overhead, owner draw target, billable hours per year (account for unbillable %), result rate. Project: materials list (qty, cost), waste % (default 20, editable), finishing % (5-10% of lumber), hardware, labor hours by operation, margin %. Output: price = (materials+labor+overhead)/(1-margin) with markup shown; print quote. localStorage. Tests.",
+  "score_40": 29,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C07",
+  "niche": "carpenters and furniture makers",
+  "type": "single-file-html-app-or-builder",
+  "name": "CutCost: Board Foot and Lumber Waste Estimator",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build2",
+  "unique_concept": "Turns a cut list into board feet, applies a waste factor by stock type (rough, surfaced, sheet goods priced by full sheet) and gives material cost.",
+  "persona": "Woodworkers pricing jobs from a cut list.",
+  "pain_points": [
+   "Waste 10-30% depending on milling and selectivity (sources); sheet goods priced as full sheets"
+  ],
+  "pitch_points": [
+   "Material cost fast",
+   "Waste by stock type"
+  ],
+  "spec": "Single HTML file. Cut list table (part, qty, thickness in, width in, length in, species, stock type), species price per bf, waste % per stock type (editable, defaults noted as range 10-30%), sheet goods mode (parts area / sheet area, round up sheets). Output: board feet, with waste, cost per species, total; CSV export. Tests: bf formula = T*W*L/144.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C08",
+  "niche": "carpenters and furniture makers",
+  "type": "docx-pdf-doc-template",
+  "name": "Furniture Commission Agreement Pack: Deposit, Changes and Lead Times",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Fill-in templates for custom furniture commissions: quote, deposit terms, change/variation process, lead-time dependencies and cancellation. Templates only, not legal advice.",
+  "persona": "Makers taking commissions.",
+  "pain_points": [
+   "Starting on a handshake; deposit not automatically non-refundable; lead times depend on materials and approvals (UK/AU legal blogs)"
+  ],
+  "pitch_points": [
+   "Clear terms",
+   "Variation process",
+   "Lead-time wording"
+  ],
+  "spec": "python-docx: quote template, commission agreement with bracketed deposit %, included revisions, variation clause, lead-time clause (clock starts on deposit and materials), cancellation placeholder, delivery/acceptance sheet. 'Template; check local consumer law and a solicitor'.",
+  "score_40": 24,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261209-C09",
+  "niche": "carpenters and furniture makers",
+  "type": "excel-google-sheets-template",
+  "name": "Furniture Job Time Log: Estimate vs Actual by Operation",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Logs time by operation (milling, joinery, glue-up, sanding, finishing) against estimates to build a personal time library.",
+  "persona": "Makers who underestimate time.",
+  "pain_points": [
+   "Estimating time is the hard part (forum threads)"
+  ],
+  "pitch_points": [
+   "Time library by operation",
+   "Overrun report"
+  ],
+  "spec": "Sheets: Jobs, Operations list, TimeLog (job, operation, estimate h, actual h), Library (avg hours per operation per piece type), Overrun summary. Sample 3 jobs.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C10",
+  "niche": "carpenters and furniture makers",
+  "type": "excel-google-sheets-template",
+  "name": "Commission Pipeline Tracker: Enquiry to Delivery and Balance Due",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": false,
+  "assigned_stage": "build2",
+  "unique_concept": "Pipeline of commissions with deposit received, materials-received date starting the lead-time clock, build stage and balance due.",
+  "persona": "Custom makers juggling several commissions.",
+  "pain_points": [
+   "Lead time clock often starts after deposit and materials (terms examples)"
+  ],
+  "pitch_points": [
+   "Know due dates",
+   "Cash due list"
+  ],
+  "spec": "Sheets: Commissions (client, piece, price, deposit %, deposit date, materials received date, lead weeks, due date formula, stage, balance due), Pipeline summary, Cash due. Sample 8.",
+  "score_40": 25,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C11",
+  "niche": "handyman services",
+  "type": "single-file-html-app-or-builder",
+  "name": "FixQuote: Handyman Job Quote with Minimum Fee, Trip Charge and Markup",
+  "price_usd": 19,
+  "price_pkr": 5320,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Quotes handyman jobs with itemized labor, materials markup, trip charge and a minimum service fee, and suggests bundling small tasks.",
+  "persona": "Solo handyman or two-person handyman service.",
+  "pain_points": [
+   "Minimum service fee protects small jobs; 10-minute jobs cost the minimum (Housecall Pro/HomeGuide)"
+  ],
+  "pitch_points": [
+   "Itemized quote",
+   "Minimum fee logic",
+   "Bundling prompt"
+  ],
+  "spec": "Single HTML file. Settings: hourly rate (editable; hint source range $50-$80 solo), minimum fee (default 1.5x hourly, editable), trip charge, materials markup % (range 10-50% in sources, editable), tax %. Job: tasks (hours, materials cost). Output: itemized quote, applies minimum, flags small tasks to bundle, print/copy. localStorage. Tests.",
+  "score_40": 28,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C12",
+  "niche": "handyman services",
+  "type": "excel-google-sheets-template",
+  "name": "Job Value Threshold Watch: Unlicensed Work Limit Log (Not Legal Advice)",
+  "price_usd": 15,
+  "price_pkr": 4200,
+  "software": false,
+  "assigned_stage": "build3",
+  "unique_concept": "User enters their own jurisdiction's limit and conditions; sheet flags jobs near or over the limit including labor and materials, and notes trades excluded.",
+  "persona": "Handymen working under a licensing dollar threshold.",
+  "pain_points": [
+   "Limits vary widely by state and include labor and materials; splitting jobs does not work (Wolters Kluwer, Housecall Pro)"
+  ],
+  "pitch_points": [
+   "Early warning on job value",
+   "Record of limit used"
+  ],
+  "spec": "Sheets: Settings (jurisdiction text, limit amount, conditions checklist, excluded trades list, all user-entered with note 'check your licensing board'), Jobs (client, labor, materials, total, trade category, flag), Summary. No state data is shipped. Disclaimer.",
+  "score_40": 23,
+  "confidence": "low"
+ },
+ {
+  "id": "d20261209-C13",
+  "niche": "handyman services",
+  "type": "single-file-html-app-or-builder",
+  "name": "PlanBuilder: Handyman Hours-Based Maintenance Plan Designer",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Designs an hours-per-quarter maintenance plan and shows price, margin and results at different customer usage levels, with a printable plan card.",
+  "persona": "Handymen wanting recurring revenue.",
+  "pain_points": [
+   "51% of homeowners expect membership plans (Housecall Pro survey claim); retention claims are vendor-sourced"
+  ],
+  "pitch_points": [
+   "Plan economics",
+   "Printable plan card"
+  ],
+  "spec": "Single HTML file. Inputs: plan price per month/year, included hours per quarter, hourly cost, travel cost per visit, discount to non-members, materials policy. Output: margin at 50/75/100/125% usage, break-even usage, plan card print. localStorage. Tests.",
+  "score_40": 27,
+  "confidence": "medium"
+ },
+ {
+  "id": "d20261209-C14",
+  "niche": "handyman services",
+  "type": "n8n-workflows",
+  "name": "Plan Visit Reminder and Renewal n8n Flow",
+  "price_usd": 25,
+  "price_pkr": 7000,
+  "software": true,
+  "assigned_stage": "build3",
+  "unique_concept": "Reminds customers of their next maintenance visit, books the seasonal checklist and sends renewal notices.",
+  "persona": "Handymen with maintenance plan customers.",
+  "pain_points": [
+   "Renewals and visits tracked by memory; auto billing flagged as best practice (vendors)"
+  ],
+  "pitch_points": [
+   "Fewer missed visits",
+   "Renewal reminders"
+  ],
+  "spec": "n8n JSON: Schedule daily -> Sheets read plans (customer, next visit, renewal date, hours used) -> IF visit within N days -> email customer to book; IF renewal within 30 days -> renewal notice; log. Sample sheet, README, simulator test only.",
+  "score_40": 25,
+  "confidence": "medium"
+ }
+]

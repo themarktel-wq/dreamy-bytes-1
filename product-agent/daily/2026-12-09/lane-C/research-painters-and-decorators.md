@@ -1,0 +1,8 @@
+# Research: painters and decorators (searched 2026-12-09, 4 searches, snippets only)
+Format: claim | URL | date | quant/qual | confidence
+- Prices: interiors about $2-$6/sq ft, exteriors $1.50-$4 (Housecall Pro 2026); HomeAdvisor exteriors $0.50-$4.50; cost-then-margin method; target margin 20-40% | https://www.housecallpro.com/resources/painting-price-guide/ , https://getjobber.com/academy/painting/how-to-estimate-a-painting-job/ | 2026-12-09 | quant | medium-low
+- Labor hours = sq ft x coats / production rate (Jobber example 2,400/150 = 16 h); markup differs from margin; prep underpriced | https://getjobber.com/academy/painting/how-to-estimate-a-painting-job/ , https://www.angi.com/articles/how-much-charge-painting.htm | 2026-12-09 | quant | medium
+- Software: PaintScout $79-$119/user/month (sources differ, about $149 per Projul); Jobber $29-$49/user/month; QuoteIQ $29.99 | https://paintscout.com/pricing , https://www.capterra.com/p/201082/PaintScout/ | 2026-12-09 | quant | low-medium
+- Coverage 350-400 sq ft/gal interior latex; primer 200-300; textured/stucco lower; 10-20% extra; dark-to-light may need extra coat | https://www.bobvila.com/articles/how-much-paint-do-i-need/ , https://www.homeadvisor.com/r/paint-calculator | 2026-12-09 | quant | medium
+- Close rates 20-40% typical, referral 40-60%; speed-to-lead claims from vendors | https://www.getjobber.com/academy/painting/painting-leads/ , https://dripjobs.com/blog/close-more-painting-estimates | 2026-12-09 | quant (vendor) | low
+Gate: 3+ sources yes; quant yes; gap: offline production-rate estimator, actual-vs-quoted rate tracker and funnel tracker not seen at low price. Caveat: no source on customer complaints or punch-list workflows; vendor-heavy.
