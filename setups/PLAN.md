@@ -101,3 +101,6 @@ AI-workflows niche, owner-given name. 25 importable n8n workflows in 5 departmen
 
 ## Setup 27 — Autonoma (owner request, Dec 2026)
 International (USD). 20 ready-to-deploy AI agents for n8n, presented as a roster of hireable team members in 5 teams (Growth, Customer, Marketing, Operations, Finance & People); every agent drafts or hands off and asks before it acts. Concept `roster` (agent ID cards, pastel team tiles, yellow highlighter). Hand-built site: home with live-run demo + 20 SEO-optimised agent pages (clean URLs, JSON-LD Product/Breadcrumb/FAQ, sitemap, robots, OG images). Full Team bundle $299 (single $39–$89). Checkout placeholders (mailto fallback). Name risk: an existing funded "Autonoma AI" (app-testing agents) — flagged to owner. `setups/dist/Autonoma-Setup.zip`, `Autonoma-Website-Code.zip`, `Autonoma-Website-Preview.mp4`.
+
+## Flow Mart social kit (owner request, Dec 2026)
+Owner's existing Flow Mart logo (black + purple bag with F) → vector logo pack, profile picture, 4 banners, 5 highlight covers, 30 days of posts (1080x1350), 6 ad concepts × 3 sizes (1x1, 4x5, 9x16 story-safe), playbook PDF (research, brand, calendar, ad copy, targeting) and calendar XLSX with captions. Generator: `setups/28-flowmart-social/` (`gen.py`, `extras.py`, copy in `content.py`). `setups/dist/Flow-Mart-Social-Kit.zip`.
