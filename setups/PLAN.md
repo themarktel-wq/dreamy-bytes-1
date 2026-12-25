@@ -98,3 +98,6 @@ All 10 batch-2 setups were done; all zips verified. Sent in chat: `setups/All-Ba
 
 ## Setup 26 — Automora (owner request, Dec 2026)
 AI-workflows niche, owner-given name. 25 importable n8n workflows in 5 departments (Sales, Marketing, Support, Operations, Admin & Finance), Pakistan (PKR, WhatsApp) + US (USD, checkout) with a market switch. Concept `rack` (industrial hardware faceplates). Hand-built site (home + 25 product pages), 6 posts, 3 ads (PK + US), 4 banners, video. `setups/dist/Automora-Setup.zip`, `Automora-Website-Code.zip`, `Automora-Website-Preview.mp4`.
+
+## Setup 27 — Autonoma (owner request, Dec 2026)
+International (USD). 20 ready-to-deploy AI agents for n8n, presented as a roster of hireable team members in 5 teams (Growth, Customer, Marketing, Operations, Finance & People); every agent drafts or hands off and asks before it acts. Concept `roster` (agent ID cards, pastel team tiles, yellow highlighter). Hand-built site: home with live-run demo + 20 SEO-optimised agent pages (clean URLs, JSON-LD Product/Breadcrumb/FAQ, sitemap, robots, OG images). Full Team bundle $299 (single $39–$89). Checkout placeholders (mailto fallback). Name risk: an existing funded "Autonoma AI" (app-testing agents) — flagged to owner. `setups/dist/Autonoma-Setup.zip`, `Autonoma-Website-Code.zip`, `Autonoma-Website-Preview.mp4`.
