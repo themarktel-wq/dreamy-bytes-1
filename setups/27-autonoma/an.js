@@ -54,6 +54,16 @@
     new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { play(panel); o.disconnect(); } }); }, { threshold: 0.3 }).observe(panel);
   });
 
+  /* product gallery: image / live run */
+  $$('[data-gal]').forEach(function (g) {
+    var bs = $$('.gal-t button', g), vs = $$('.gal-v', g);
+    bs.forEach(function (b) { b.addEventListener('click', function () {
+      var i = b.getAttribute('data-i');
+      bs.forEach(function (x) { x.classList.toggle('on', x === b); }); vs.forEach(function (v) { v.classList.toggle('on', v.getAttribute('data-v') === i); });
+      var r = $('.run', vs[+i]); if (r && !reduce) play(r);
+    }); });
+  });
+
   /* roster filter (chips + team links, across pages) */
   var grid = $('#roster-grid'), chips = $$('.chips .chip');
   function filter(t) {
@@ -66,7 +76,7 @@
     });
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { filter(c.getAttribute('data-team')); }); });
-  $$('a[data-team]').forEach(function (a) {
+  $$('a[data-team]:not(.ag)').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (!grid) { try { sessionStorage.setItem('an-team', a.getAttribute('data-team')); } catch (_) {} return; }
       e.preventDefault(); filter(a.getAttribute('data-team')); $('#roster').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });

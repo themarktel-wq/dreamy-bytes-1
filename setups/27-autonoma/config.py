@@ -652,7 +652,7 @@ def EXTRA_PRODUCT_FILES(out, cfg):
             z.writestr(f"autonoma-agents/{slug}.json", json.dumps(wf, indent=2, ensure_ascii=False))
 
 
-# ================================================================ website: home + one profile page per agent (agents/<slug>/)
+# ================================================================ website: home + one product page per agent (products/<slug>.html)
 SITE = dict(lang="en", hero_covers=["lead-qualifier-agent", "support-agent", "invoice-agent"], og_banner="og-image",
             bar="", kicker="", h1=("AI agents", "that ask first"), lead="", trust=[], how_title="", products_title="", products_sub="", bundle_points=[], faq_title="",
             labels=dict(all="All", view="View", includes="Included", buy="Buy", bundle_link="Full Team", nav_products="Agents", nav_how="How it works", nav_bundle="Full Team",
@@ -697,7 +697,7 @@ def buy_href(p):
 
 
 def page_url(p):
-    return f"agents/{p['slug']}/index.html"
+    return f"products/{p['slug']}.html"
 
 
 def head(title, desc, root, canon, og_img, og_type="website", ld=None):
@@ -731,7 +731,7 @@ def footer(root=""):
 def card(p, root=""):
     badge = f'<span class="badge">{escape(p["badge"])}</span>' if p.get("badge") else ""
     skills = "".join(f"<li>{escape(s)}</li>" for s in p["skills"])
-    return (f'<a class="ag rv" href="{root}{page_url(p)}" data-team="{p["cat"]}"><div class="ag-top">{tile(p)}<span class="ag-code">{p["code"]}</span>{badge}</div>'
+    return (f'<a class="ag rv" href="{root}{page_url(p)}" data-team="{p["cat"]}"><img class="ag-img" src="{root}assets/products/{p["slug"]}.jpg" alt="{escape(p["name"])} — product image" width="1152" height="600" loading="lazy"><div class="ag-top"><span class="ag-code">{p["code"]} · {escape(CATEGORIES[p["cat"]])}</span>{badge}</div>'
             f'<h3>{escape(p["name"])}</h3><p class="ag-role">{escape(p["role"])}</p><ul class="skills">{skills}</ul>'
             f'<div class="ag-foot"><span class="ag-when">{CLOCK}{escape(p["schedule"])}</span><b>${p["price"]}</b></div></a>')
 
@@ -768,7 +768,7 @@ def _home(cfg):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": "Autonoma", "url": f"https://{DOMAIN}/", "logo": f"https://{DOMAIN}/assets/favicon.svg"},
         {"@type": "WebSite", "name": "Autonoma", "url": f"https://{DOMAIN}/"},
-        {"@type": "ItemList", "name": "AI agents for n8n", "itemListElement": [{"@type": "ListItem", "position": p["id"], "url": f"https://{DOMAIN}/agents/{p['slug']}/", "name": p["name"]} for p in P]},
+        {"@type": "ItemList", "name": "AI agents for n8n", "itemListElement": [{"@type": "ListItem", "position": p["id"], "url": f"https://{DOMAIN}/products/{p['slug']}.html", "name": p["name"]} for p in P]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
     body = f'''
 <section class="hero"><div class="wrap hero-in">
@@ -830,9 +830,9 @@ def _home(cfg):
 
 
 def _agent(cfg, p):
-    root = "../../"
+    root = "../"
     team = CATEGORIES[p["cat"]]
-    canon = f"agents/{p['slug']}/"
+    canon = f"products/{p['slug']}.html"
     files = "".join(f'<li><span class="ext">{f.rsplit(".", 1)[-1].upper()}</span><div><b>{escape(f)}</b><small>{escape(d)}</small></div></li>' for f, d in FILES[p["slug"]])
     jobs = "".join(f'<li class="rv"><span class="n">0{i}</span><h3>{escape(t)}</h3><p>{escape(d)}</p></li>' for i, (t, d) in enumerate(p["jobs"], 1))
     steps = "".join(f'<li class="rv"><span>{i:02d}</span><p>{escape(s)}</p></li>' for i, s in enumerate(p["steps"], 1))
@@ -847,7 +847,7 @@ def _agent(cfg, p):
     desc = f"{p['name']}: {p['role']} Ready-to-deploy n8n agent with setup guide — ${p['price']} one-time."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Product", "name": p["name"], "sku": p["code"], "description": p["summary"], "category": f"AI agent · {team}", "brand": {"@type": "Brand", "name": "Autonoma"},
-         "image": f"https://{DOMAIN}/assets/og/{p['slug']}.jpg", "url": f"https://{DOMAIN}/{canon}",
+         "image": f"https://{DOMAIN}/assets/products/{p['slug']}.jpg", "url": f"https://{DOMAIN}/{canon}",
          "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": f"https://{DOMAIN}/{canon}"}},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agents", "item": f"https://{DOMAIN}/#roster"},
                                                          {"@type": "ListItem", "position": 2, "name": team, "item": f"https://{DOMAIN}/#roster"},
@@ -864,7 +864,8 @@ def _agent(cfg, p):
 <a class="btn btn-ink btn-lg" href="{buy_href(p)}">Hire this agent {ARROW}</a><a class="ap-kit" href="#kit">What's in the kit</a></div>
 <ul class="proof"><li>{CHECK}Runs in your own n8n</li><li>{CHECK}Asks before it acts</li><li>{CHECK}14-day fix-or-refund</li></ul>
 </div>
-<div class="ap-r">{runpanel(p)}</div>
+<div class="ap-r"><div class="gal" data-gal><div class="gal-v on" data-v="0"><img class="gal-img" src="{root}assets/products/{p["slug"]}.jpg" alt="{escape(p["name"])} — product image" width="1152" height="600"></div><div class="gal-v" data-v="1">{runpanel(p)}</div>
+<div class="gal-t" role="tablist" aria-label="Product views"><button type="button" class="on" data-i="0" role="tab"><img src="{root}assets/products/{p["slug"]}.jpg" alt="">Product</button><button type="button" data-i="1" role="tab"><span class="gal-ic">{tile(p, "tile xs")}</span>See it run</button></div></div></div>
 </section>
 <dl class="facts rv"><div><dt>Trigger</dt><dd>{escape(p["trigger"])}</dd></div><div><dt>Runs</dt><dd>{escape(p["schedule"])}</dd></div><div><dt>Works in</dt><dd>{escape(", ".join(p["tools"][1:]))}</dd></div><div><dt>Workflow</dt><dd>{p["nodes"]} nodes</dd></div><div><dt>Setup</dt><dd>{len(p["steps"])} guided steps</dd></div></dl>
 
@@ -891,22 +892,22 @@ def _agent(cfg, p):
 <nav class="pn" aria-label="More agents"><a href="{root}{page_url(prv)}"><small>← {prv["code"]}</small><b>{escape(prv["name"])}</b></a><a href="{root}{page_url(nxt)}"><small>{nxt["code"]} →</small><b>{escape(nxt["name"])}</b></a></nav>
 </div>
 <div class="sticky" id="sticky"><div class="wrap sticky-in"><span><b>{escape(p["name"])}</b><em>${p["price"]} one-time</em></span><a class="btn btn-ink" href="{buy_href(p)}">Hire this agent</a></div></div>'''
-    return page(f"{p['name']} — AI agent for n8n | Autonoma", desc, body, root, canon, f"assets/og/{p['slug']}.jpg", "agent", "product", ld)
+    return page(f"{p['name']} — AI agent for n8n | Autonoma", desc, body, root, canon, f"assets/products/{p['slug']}.jpg", "agent", "product", ld)
 
 
 def SITE_EXTRA(E, cfg, out, img):
     from PIL import Image
-    os.makedirs(os.path.join(out, "assets", "og"), exist_ok=True)
+    os.makedirs(os.path.join(out, "assets", "products"), exist_ok=True)
     covers = os.path.join(out, "..", "..", "visuals", "covers")
     for p in cfg.PRODUCTS:
-        Image.open(os.path.join(covers, f"{p['id']:02d}-{p['slug']}.png")).convert("RGB").save(os.path.join(out, "assets", "og", f"{p['slug']}.jpg"), quality=86)
-    shutil.rmtree(os.path.join(out, "assets", "covers"), ignore_errors=True)  # cards are HTML; covers only used as OG images
+        Image.open(os.path.join(covers, f"{p['id']:02d}-{p['slug']}.png")).convert("RGB").crop((64, 60, 1216, 660)).save(os.path.join(out, "assets", "products", f"{p['slug']}.jpg"), quality=90)
+    shutil.rmtree(os.path.join(out, "assets", "covers"), ignore_errors=True)
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(_home(cfg))
     urls = [""]
     for p in cfg.PRODUCTS:
-        d = os.path.join(out, "agents", p["slug"]); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(_agent(cfg, p))
-        urls.append(f"agents/{p['slug']}/")
+        os.makedirs(os.path.join(out, "products"), exist_ok=True)
+        open(os.path.join(out, "products", f"{p['slug']}.html"), "w", encoding="utf-8").write(_agent(cfg, p))
+        urls.append(f"products/{p['slug']}.html")
     for f, n in (("an.css", "an.css"), ("an.js", "an.js")):
         shutil.copy(os.path.join(HERE, f), os.path.join(out, "assets", n))
     for f in ("style.css", "app.js"):
@@ -958,7 +959,7 @@ RESEARCH_SUMMARY = ("**Why this niche:** teams want AI agents that do real work 
                     "sell as premium digital products and demo well when you show a live run. Autonoma presents 20 of them as a roster of hireable team members, each with a clear job, tools and a manager: you.")
 LAUNCH_LOCAL = ""
 LAUNCH_INTL = """1. **Checkout** — create the 20 agents + The Full Team in Lemon Squeezy, Gumroad or Stripe and upload the kits from `01-Products` (Full Team buyers get the whole folder, including `00-all-agents-workflows.zip`). Paste the links into `CHECKOUT` / `CHECKOUT_ALL` in `config.py` and rebuild. Until then the buttons open an email to you with the agent's name.
-2. **Website** — drag `02-Website` onto app.netlify.com/drop and connect your domain. Agent pages use clean URLs (`/agents/<name>/`); the files assume autonoma.ai for canonical links, OG images and the sitemap — change `DOMAIN` if different.
+2. **Website** — drag `02-Website` onto app.netlify.com/drop and connect your domain. Product pages are in `products/` (one file per agent, e.g. `products/support-agent.html`); product images are in `assets/products/`. The files assume autonoma.ai for canonical links, OG images and the sitemap — change `DOMAIN` if different.
 3. **Email** — the site uses hello@autonoma.ai; create it or change `EMAIL`.
 4. **Socials** — logo files and banners are in `03-Logo-and-Banners`; post the 6 posts with their captions.
 5. **Ads** — ads 01 and 02 first, retarget with 03."""
