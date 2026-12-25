@@ -104,3 +104,6 @@ International (USD). 20 ready-to-deploy AI agents for n8n, presented as a roster
 
 ## Flow Mart social kit (owner request, Dec 2026)
 Owner's existing Flow Mart logo (black + purple bag with F) → vector logo pack, profile picture, 4 banners, 5 highlight covers, 30 days of posts (1080x1350), 6 ad concepts × 3 sizes (1x1, 4x5, 9x16 story-safe), playbook PDF (research, brand, calendar, ad copy, targeting) and calendar XLSX with captions. Generator: `setups/28-flowmart-social/` (`gen.py`, `extras.py`, copy in `content.py`). `setups/dist/Flow-Mart-Social-Kit.zip`.
+
+## Setup 29 — Digi Vault (owner request, Dec 2026)
+Exact duplicate of setup 27 (Autonoma) under the owner-given name Digi Vault: same 20 agents, site, visuals, posts, ads and video; codes DV-01…DV-20; domain placeholder digivault.io, hello@digivault.io, @digivault. Concept `vaultroster` (copy of `roster` with the new wordmark). Name check: a London crypto-custody firm trades as Digivault — flagged. `setups/dist/DigiVault-Setup.zip`, `DigiVault-Website-Code.zip`, `DigiVault-Video.mp4`.
