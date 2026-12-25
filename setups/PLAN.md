@@ -95,3 +95,6 @@ Owner feedback on batch 1: the creatives all use **the same concept** (fanned pr
 
 ## Final delivery — batch 2 (done 5 Dec)
 All 10 batch-2 setups were done; all zips verified. Sent in chat: `setups/All-Batch2-Setups.zip` (43 MB — 356 PNGs quantised to 256 colours, videos re-encoded crf 30, zip -9) + `setups/BATCH2-SUMMARY.pdf` (niche, brand, concept, 12 products & prices per setup).
+
+## Setup 26 — Automora (owner request, Dec 2026)
+AI-workflows niche, owner-given name. 25 importable n8n workflows in 5 departments (Sales, Marketing, Support, Operations, Admin & Finance), Pakistan (PKR, WhatsApp) + US (USD, checkout) with a market switch. Concept `rack` (industrial hardware faceplates). Hand-built site (home + 25 product pages), 6 posts, 3 ads (PK + US), 4 banners, video. `setups/dist/Automora-Setup.zip`, `Automora-Website-Code.zip`, `Automora-Website-Preview.mp4`.
